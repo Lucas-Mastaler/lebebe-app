@@ -28,6 +28,7 @@ import {
   type ResponsiveTableColumn,
 } from '@/components/design-system'
 import { dateToBr, dateToIso, parseBrDate } from '@/lib/design-system/dates'
+import { dataMinimaEncomenda, validarDataEncomenda, INICIO_ENCOMENDAS_APOS_FERIAS, PRAZO_ENCOMENDA_DIAS } from '@/lib/procurar-datas/data-minima-encomenda'
 import { calcularTempoServicoMinutos, formatarMinutosParaHHMM } from '@/lib/procurar-datas/tempo-servico'
 import { formatarDataBrasileira } from '@/lib/procurar-datas/formatar-apresentacao'
 import {
@@ -167,13 +168,6 @@ function isoDatePlus(days: number) {
   d.setHours(0, 0, 0, 0)
   d.setDate(d.getDate() + days)
   return d.toISOString().slice(0, 10)
-}
-
-function formatDatePlusDays(days: number) {
-  const d = new Date()
-  d.setHours(0, 0, 0, 0)
-  d.setDate(d.getDate() + days)
-  return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' })
 }
 
 function hhmmToMinutes(hhmm: string) {
@@ -328,7 +322,8 @@ export default function ProcurarDatasPage() {
   const currentRunIdRef = useRef<string | null>(null)
   const validationTokenRef = useRef('')
 
-  const minDate = useMemo(() => isoDatePlus(form.isEncomenda ? 42 : 2), [form.isEncomenda])
+  const minimoEncomenda = dataMinimaEncomenda()
+  const minDate = form.isEncomenda ? minimoEncomenda : isoDatePlus(2)
   const maxDate = useMemo(() => isoDatePlus(90), [])
   const candidates = searchPayload?.candidates || []
   const normalCandidates = candidates.filter(isNormalCandidate).slice(0, 3)
@@ -1007,6 +1002,10 @@ export default function ProcurarDatasPage() {
     if (!form.dataInicial) {
       nextErrors.dataInicial = 'Informe a data inicial.'
     }
+    if (form.isEncomenda) {
+      const erroData = validarDataEncomenda(dataInicialDisplay, form.dataInicial)
+      if (erroData) nextErrors.dataInicial = erroData
+    }
     const tempoError = mensagemErroTempo(tempoNecessario, tempoTooLong)
     if (tempoError) {
       nextErrors.tempo = tempoError
@@ -1223,7 +1222,7 @@ export default function ProcurarDatasPage() {
           <CardHeader title="Dados da busca" description={`Status: ${phase}`} action={loadingOptions && <Spinner size={20} label="Carregando opções" />} />
           <CardContent>
             <Alert tone="warning" className="mb-4">
-              <p>AVISO: SE FOR ENCOMENDA, UTILIZAR 42 DIAS OU MAIS ({formatDatePlusDays(42)}).</p>
+              <p>AVISO: ENCOMENDAS A PARTIR DE {dateToBr(isoParaDate(minimoEncomenda))}. PRAZO MÍNIMO DE {PRAZO_ENCOMENDA_DIAS} DIAS{minimoEncomenda === INICIO_ENCOMENDAS_APOS_FERIAS ? ', COM DATA MÍNIMA DE 25/01/2027 DEVIDO ÀS FÉRIAS DO FORNECEDOR' : ''}.</p>
               <p className="mt-1">AVISO: SE FOR VENDA SHOWROOM FALAR COM PÓS VENDA SOBRE DATA PRA DESMONTAR E MONTAR.</p>
             </Alert>
 

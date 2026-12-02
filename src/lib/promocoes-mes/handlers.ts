@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { requireModuleAccess } from '@/lib/auth/module-access'
+import { requireAuthenticatedUser } from '@/lib/auth/api-auth'
 import { createServiceClient } from '@/lib/supabase/service'
 import { ErroFormularioPromocao, lerFormularioPromocao } from './formulario'
 import {
@@ -37,8 +38,8 @@ function ok(corpo: Record<string, unknown>, status = 200) {
 
 // Administração: módulo `promocoes_mes` (perfil gestao via migration; superadmin sempre).
 const exigirAdmin = () => requireModuleAccess('promocoes_mes')
-// Leitura das vigentes: quem acessa a Prancheta Virtual.
-const exigirLeitura = () => requireModuleAccess('atendimento_presencial_ficha')
+// Consulta das vigentes disponível a qualquer usuário ativo autenticado.
+const exigirLeitura = () => requireAuthenticatedUser({ requireAllowedUser: true, requireActive: true })
 
 export async function listarAdmin(request?: Request) {
   const acesso = await exigirAdmin()

@@ -1,4 +1,4 @@
-export type AppModuleAccess = 'profile' | 'superadmin' | 'public'
+export type AppModuleAccess = 'profile' | 'superadmin' | 'public' | 'authenticated'
 
 export type NavigationIconKey =
   | 'activity'
@@ -158,6 +158,18 @@ export const APP_MODULES = [
     ordem: 67,
     access: 'profile',
     menuLabel: 'Gestão de pedidos personalizados',
+  },
+  {
+    moduleKey: 'promocoes_mes_view',
+    nome: 'Promoção do mês - Visualização',
+    descricao: 'Consulta de promoções vigentes para usuários autenticados',
+    rotaBase: '/promocoes-mes/view',
+    categoria: 'interno',
+    publico: false,
+    somenteSuperadmin: false,
+    ativo: true,
+    ordem: 69,
+    access: 'authenticated',
   },
   {
     moduleKey: 'promocoes_mes',
@@ -404,6 +416,12 @@ export const NAVIGATION_GROUPS = [
       navigationItem('pedidos_personalizados_novo', 'clipboardList'),
       navigationItem('pedidos_personalizados_gestao', 'package'),
       navigationItem('promocoes_mes', 'shoppingBag'),
+      {
+        ...navigationItem('promocoes_mes_view', 'shoppingBag'),
+        label: 'Promoção do mês - Visualização',
+        href: '/promocoes-mes/view',
+        access: 'authenticated',
+      },
     ],
   },
   {

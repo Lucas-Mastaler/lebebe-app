@@ -2,9 +2,11 @@ import { NextResponse } from 'next/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const requireModuleAccess = vi.hoisted(() => vi.fn())
+const requireAuthenticatedUser = vi.hoisted(() => vi.fn())
 const createServiceClient = vi.hoisted(() => vi.fn())
 
 vi.mock('@/lib/auth/module-access', () => ({ requireModuleAccess }))
+vi.mock('@/lib/auth/api-auth', () => ({ requireAuthenticatedUser }))
 vi.mock('@/lib/supabase/service', () => ({ createServiceClient }))
 
 import { atualizar, criar, excluir, listarAdmin, obter, reconciliar, vigentes } from './handlers'
@@ -15,6 +17,8 @@ const ID = '11111111-1111-4111-8111-111111111111'
 describe('permissões da API de promoções', () => {
   beforeEach(() => {
     requireModuleAccess.mockReset()
+    requireAuthenticatedUser.mockReset()
+    requireAuthenticatedUser.mockResolvedValue(negado())
     createServiceClient.mockReset()
     requireModuleAccess.mockResolvedValue(negado())
   })
@@ -27,9 +31,10 @@ describe('permissões da API de promoções', () => {
     expect(createServiceClient).not.toHaveBeenCalled()
   })
 
-  it('a consulta de vigentes exige acesso à Prancheta (não ao módulo admin)', async () => {
+  it('a consulta de vigentes exige usuário ativo autenticado', async () => {
     expect((await vigentes()).status).toBe(403)
-    expect(requireModuleAccess).toHaveBeenCalledWith('atendimento_presencial_ficha')
+    expect(requireAuthenticatedUser).toHaveBeenCalledWith({ requireAllowedUser: true, requireActive: true })
+    expect(requireModuleAccess).not.toHaveBeenCalled()
     expect(createServiceClient).not.toHaveBeenCalled()
   })
 

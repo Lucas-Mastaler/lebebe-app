@@ -89,7 +89,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
     }
 
     function isItemVisible(item: NavItem) {
-        if (item.access === 'public') return true;
+        if (item.access === 'public' || item.access === 'authenticated') return true;
         if (item.access === 'superadmin') return acessoTotal;
         if (!acessoTotal && !chavesPermitidas.includes(item.moduleKey)) return false;
         return true;

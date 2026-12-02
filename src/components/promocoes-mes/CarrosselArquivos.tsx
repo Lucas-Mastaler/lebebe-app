@@ -48,7 +48,7 @@ export function CarrosselArquivos({ promocoes, aoTentarNovamente }: { promocoes:
         </p>
         <span className="shrink-0 text-xs text-slate-500">Arquivo {indice + 1} de {slides.length}</span>
       </div>
-      <div ref={trilho} className="flex h-[65dvh] snap-x snap-mandatory overflow-x-auto overflow-y-hidden scroll-smooth">
+      <div ref={trilho} className="flex h-[65dvh] snap-x snap-mandatory overflow-x-auto overflow-y-hidden scroll-smooth lg:h-auto lg:min-h-0 lg:flex-1">
         {slides.map((s, i) => (
           <div key={s.chave} className="h-full w-full shrink-0 snap-center snap-always px-3" aria-hidden={i !== indice}>
             {/* só o slide visível é montado: evita renderizar todos os PDFs de uma vez */}

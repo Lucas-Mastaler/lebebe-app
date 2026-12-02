@@ -532,7 +532,7 @@ export default function PromocoesDoMesPageClient() {
       </Dialog>
 
       <Dialog open={visualizando !== null} onOpenChange={(aberto) => { if (!aberto) setVisualizando(null) }}>
-        <DialogContent className="w-[calc(100vw-1rem)] max-w-3xl max-h-[95dvh]">
+        <DialogContent className="w-[calc(100vw-1rem)] max-w-3xl max-h-[95dvh] lg:h-[94dvh] lg:w-[96vw] lg:max-w-[100rem]">
           <DialogHeader title={visualizando?.titulo ?? 'Promoção'} description={visualizando ? `${periodo(visualizando)} · ${SITUACAO[visualizando.situacao].rotulo}` : undefined} />
           {visualizando && <CarrosselArquivos promocoes={[visualizando]} aoTentarNovamente={() => void visualizar(visualizando)} />}
         </DialogContent>

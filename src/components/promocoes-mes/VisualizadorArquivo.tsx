@@ -4,16 +4,19 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 import { Minus, Plus } from 'lucide-react'
 import { Button, LoadingLeBebe } from '@/components/design-system'
 
-const ZOOM_MIN = 1
+const ZOOM_MIN = 0.5
 const ZOOM_MAX = 4
 const limitarZoom = (z: number) => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z))
 
 /**
  * Zoom por pinça (touch), Ctrl+roda / pinça do trackpad (desktop), botões +/− e
  * duplo clique. O conteúdo cresce em largura; o scroller rola nos dois eixos.
- * Com zoom 1 só rola na vertical (a troca de slide por swipe horizontal continua livre).
+ * Até 100% só rola na vertical (a troca de slide por swipe horizontal continua livre).
  */
-function ZoomArea({ children }: { children: (zoom: number) => ReactNode }) {
+function ZoomArea({ children, ajustarAltura = false }: {
+  children: (zoom: number) => ReactNode
+  ajustarAltura?: boolean
+}) {
   const scroller = useRef<HTMLDivElement>(null)
   const [zoom, setZoom] = useState(1)
   const zoomRef = useRef(1)
@@ -29,7 +32,7 @@ function ZoomArea({ children }: { children: (zoom: number) => ReactNode }) {
     const fx = focoX === undefined ? el.clientWidth / 2 : focoX - rect.left
     const fy = focoY === undefined ? el.clientHeight / 2 : focoY - rect.top
     const razao = alvo / atual
-    pendente.current = alvo === 1
+    pendente.current = alvo <= 1
       ? { x: 0, y: (el.scrollTop + fy) * razao - fy }
       : { x: (el.scrollLeft + fx) * razao - fx, y: (el.scrollTop + fy) * razao - fy }
     zoomRef.current = alvo
@@ -84,9 +87,14 @@ function ZoomArea({ children }: { children: (zoom: number) => ReactNode }) {
         ref={scroller}
         data-zoom-scroller
         onDoubleClick={(e) => aplicarZoom(zoomRef.current > 1 ? 1 : 2, e.clientX, e.clientY)}
-        className={`h-full overflow-auto ${zoom > 1 ? 'touch-pan-x touch-pan-y overscroll-contain' : 'touch-pan-y'}`}
+        className={`h-full overflow-auto bg-white ${zoom > 1 ? 'touch-pan-x touch-pan-y overscroll-contain' : 'touch-pan-y'}`}
       >
-        <div style={{ width: `${zoom * 100}%`, height: zoom === 1 ? '100%' : undefined }}>{children(zoom)}</div>
+        <div
+          className="mx-auto min-h-full p-2 pb-14"
+          style={{ width: `${zoom * 100}%`, height: ajustarAltura && zoom <= 1 ? '100%' : undefined }}
+        >
+          {children(zoom)}
+        </div>
       </div>
       <div className="absolute bottom-2 right-2 flex items-center gap-1 rounded-full bg-background/90 p-1 shadow">
         <Button type="button" variant="secondary" size="icon" aria-label="Diminuir zoom" disabled={zoom <= ZOOM_MIN} onClick={() => aplicarZoom(zoomRef.current / 1.5)}><Minus /></Button>
@@ -186,10 +194,17 @@ export function VisualizadorArquivo({ url, nome, mimeType, aoTentarNovamente }: 
     return <ZoomArea>{() => <PdfPaginas url={url} nome={nome} aoFalhar={() => setUrlComFalha(url)} />}</ZoomArea>
   }
   return (
-    <ZoomArea>
+    <ZoomArea ajustarAltura>
       {(zoom) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={url} alt={nome} draggable={false} className={zoom === 1 ? 'mx-auto block h-auto max-h-full w-auto max-w-full object-contain' : 'block h-auto w-full max-w-none'} onError={() => setUrlComFalha(url)} />
+        <img
+          src={url}
+          alt={nome}
+          draggable={false}
+          className={zoom <= 1 ? 'mx-auto block h-full w-full object-contain' : 'block h-auto w-full max-w-none'}
+          style={zoom < 1 ? { height: `${zoom * 100}%` } : undefined}
+          onError={() => setUrlComFalha(url)}
+        />
       )}
     </ZoomArea>
   )

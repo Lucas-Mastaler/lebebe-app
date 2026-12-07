@@ -5,7 +5,7 @@ import { OAuth2Client } from "google-auth-library";
 // 1.0 – Configuração e Autenticação OAuth 2.0
 // ─────────────────────────────────────────────────────────
 
-export async function criarClienteCalendar() {
+export async function criarClienteCalendar(opcoes?: { signal?: AbortSignal; timeout?: number }) {
   const clientId = process.env.GOOGLE_OAUTH_CLIENT_ID;
   const clientSecret = process.env.GOOGLE_OAUTH_CLIENT_SECRET;
   const refreshToken = process.env.GOOGLE_OAUTH_REFRESH_TOKEN;
@@ -21,6 +21,7 @@ export async function criarClienteCalendar() {
   const oauth2Client = new OAuth2Client({
     clientId: clientId,
     clientSecret: clientSecret,
+    ...(opcoes ? { transporterOptions: { ...opcoes, retry: false } } : {}),
   });
 
   oauth2Client.setCredentials({

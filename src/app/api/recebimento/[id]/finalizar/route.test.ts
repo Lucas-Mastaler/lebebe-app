@@ -5,12 +5,19 @@ import { createClient } from '@/lib/supabase/server'
 import { encerrarTimerParaFinalizacao } from '@/lib/recebimento/timer-activity'
 import { enviarRecebimentoParaPlanilha } from '@/lib/google/sheets-service'
 import { dispararAutomacaoBaixaEncomendas } from '@/lib/integracoes/automacao-vps'
+import { sincronizarAgendaRecebimento } from '@/lib/recebimento/sincronizar-agenda'
 
 vi.mock('@/lib/auth/matic-auth', () => ({ validateMaticUser: vi.fn() }))
 vi.mock('@/lib/supabase/server', () => ({ createClient: vi.fn() }))
 vi.mock('@/lib/recebimento/timer-activity', () => ({ encerrarTimerParaFinalizacao: vi.fn() }))
 vi.mock('@/lib/google/sheets-service', () => ({ enviarRecebimentoParaPlanilha: vi.fn() }))
 vi.mock('@/lib/integracoes/automacao-vps', () => ({ dispararAutomacaoBaixaEncomendas: vi.fn() }))
+vi.mock('@/lib/recebimento/sincronizar-agenda', () => ({ sincronizarAgendaRecebimento: vi.fn() }))
+
+beforeEach(() => {
+  vi.mocked(sincronizarAgendaRecebimento).mockReset()
+  vi.mocked(sincronizarAgendaRecebimento).mockResolvedValue({ status: 'empty', simulacao: false, resultados: [] })
+})
 
 const recebimentoId = 'rec-1'
 
@@ -106,6 +113,49 @@ describe('POST /api/recebimento/[id]/finalizar — fallback manual de tempo (>12
     const updateFinal = updatePayloads.find(p => p.tabela === 'recebimentos')
     expect(updateFinal).toMatchObject({ timer_segundos_totais: 8 * 3600, tempo_correcao_manual: false, timer_rodando: false })
     expect(enviarRecebimentoParaPlanilha).toHaveBeenCalledWith(expect.objectContaining({ tempo_total_formatado: '08:00:00' }))
+  })
+
+  it('falha na agenda não desfaz fechamento nem impede Sheets e VPS', async () => {
+    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(3600)
+    vi.mocked(sincronizarAgendaRecebimento).mockRejectedValueOnce(new Error('falha'))
+    mockSupabase(queuesBase(), updatePayloads)
+    const response = await POST(requestBody(), { params: Promise.resolve({ id: recebimentoId }) })
+    expect(response.status).toBe(200)
+    expect((await response.json()).agenda.status).toBe('error')
+    expect(updatePayloads.find(p => p.tabela === 'recebimentos')).toMatchObject({ status: 'fechado' })
+    expect(enviarRecebimentoParaPlanilha).toHaveBeenCalled()
+    expect(dispararAutomacaoBaixaEncomendas).toHaveBeenCalled()
+    expect(vi.mocked(sincronizarAgendaRecebimento).mock.invocationCallOrder[0]).toBeGreaterThan(vi.mocked(dispararAutomacaoBaixaEncomendas).mock.invocationCallOrder[0])
+  })
+
+  it('inclui resumo da agenda sem alterar os campos anteriores da resposta', async () => {
+    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(3600)
+    vi.mocked(sincronizarAgendaRecebimento).mockResolvedValueOnce({ status: 'empty', simulacao: false, resultados: [] })
+    mockSupabase(queuesBase(), updatePayloads)
+    const response = await POST(requestBody(), { params: Promise.resolve({ id: recebimentoId }) })
+    expect(await response.json()).toMatchObject({ sheets_status: 'success', sheets_error: null, agenda: { status: 'empty' } })
+  })
+
+  it('não aciona a agenda quando a gravação do fechamento falha', async () => {
+    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(3600)
+    const queues = queuesBase()
+    queues.recebimentos[1] = { error: { message: 'falha na gravação' } } as never
+    mockSupabase(queues, updatePayloads)
+    const response = await POST(requestBody(), { params: Promise.resolve({ id: recebimentoId }) })
+    expect(response.status).toBe(500)
+    expect(sincronizarAgendaRecebimento).not.toHaveBeenCalled()
+    expect(dispararAutomacaoBaixaEncomendas).not.toHaveBeenCalled()
+  })
+
+  it('falha no Sheets não impede a integração da agenda nem o gatilho VPS', async () => {
+    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(3600)
+    vi.mocked(enviarRecebimentoParaPlanilha).mockResolvedValueOnce({ sucesso: false, erro: 'indisponível' })
+    mockSupabase(queuesBase(), updatePayloads)
+    const response = await POST(requestBody(), { params: Promise.resolve({ id: recebimentoId }) })
+    expect(response.status).toBe(200)
+    expect(await response.json()).toMatchObject({ sheets_status: 'error', agenda: { status: 'empty' } })
+    expect(sincronizarAgendaRecebimento).toHaveBeenCalled()
+    expect(dispararAutomacaoBaixaEncomendas).toHaveBeenCalled()
   })
 
   it('exatamente 12h: finaliza normalmente (sem fallback)', async () => {

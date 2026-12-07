@@ -3,6 +3,8 @@ import { createClient } from '@/lib/supabase/server'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
 import { enviarRecebimentoParaPlanilha } from '@/lib/google/sheets-service'
 import { dispararAutomacaoBaixaEncomendas } from '@/lib/integracoes/automacao-vps'
+import { sincronizarAgendaRecebimento } from '@/lib/recebimento/sincronizar-agenda'
+import type { ResumoAgenda } from '@/lib/recebimento/agenda-chegada'
 import { isDescricaoVolumeAvulso } from '@/lib/recebimento/volume-avulso'
 import { registroPodeFinalizar } from '@/lib/recebimento/finalizacao'
 import { encerrarTimerParaFinalizacao } from '@/lib/recebimento/timer-activity'
@@ -478,6 +480,14 @@ export async function POST(
   // Disparar gatilho VPS (não bloqueia a finalização em caso de falha)
   await dispararAutomacaoBaixaEncomendas(id, dataFim.toISOString(), auth.email ?? '')
 
+  let agenda: ResumoAgenda
+  try {
+    agenda = await sincronizarAgendaRecebimento(supabase, id)
+  } catch {
+    console.error('[LOG][AGENDA-OS]', { recebimentoId: id, etapa: 'selecao', status: 'erro' })
+    agenda = { status: 'error', simulacao: false, resultados: [], erro: 'Falha ao consultar assistências para a agenda; reprocessar' }
+  }
+
   console.log(`[LOG] Recebimento ${id} finalizado por ${auth.email}`)
   console.log(`[LOG][SHEETS] Status final: ${sheetsStatus}${sheetsError ? ` - Erro: ${sheetsError}` : ''}`)
 
@@ -485,5 +495,6 @@ export async function POST(
     message: 'Recebimento finalizado com sucesso',
     sheets_status: sheetsStatus,
     sheets_error: sheetsError,
+    agenda,
   })
 }

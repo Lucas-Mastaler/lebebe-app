@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { NextRequest } from 'next/server'
 import { POST } from './route'
 
@@ -35,6 +35,7 @@ function request(secret: unknown) {
 }
 
 describe('POST /api/auth/agente', () => {
+  afterEach(() => vi.unstubAllEnvs())
   beforeEach(() => {
     vi.clearAllMocks()
     Object.assign(process.env, baseEnvironment)
@@ -62,7 +63,7 @@ describe('POST /api/auth/agente', () => {
   })
 
   it('rejects the bootstrap in production', async () => {
-    process.env.NODE_ENV = 'production'
+    vi.stubEnv('NODE_ENV', 'production')
 
     const response = await POST(request('bootstrap-secret'))
 

@@ -38,13 +38,18 @@ export async function validarPerfilAtribuivel(
     return { ok: false, status: 403, message: 'Acesso negado' }
   }
 
-  const { data: permissaoUsuarios } = await supabaseAdmin
+  const { data: permissaoUsuarios, error: permissaoError } = await supabaseAdmin
     .from('app_permissoes_perfil')
     .select('id')
     .eq('perfil_id', perfil.id)
     .eq('modulo_id', moduloUsuarios.id)
     .eq('permitido', true)
     .maybeSingle()
+
+  if (permissaoError) {
+    console.error('[SUPERADMIN PERFIL] Falha ao validar perfil atribuível', { code: permissaoError.code })
+    return { ok: false, status: 503, message: 'Não foi possível validar as permissões do perfil' }
+  }
 
   if (permissaoUsuarios) {
     return { ok: false, status: 403, message: 'Perfil não permitido para esta operação' }

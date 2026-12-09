@@ -28,6 +28,13 @@ vi.mock('googleapis', () => {
   }
 })
 
+vi.mock('google-auth-library', () => ({
+  OAuth2Client: class {
+    setCredentials() {}
+    async refreshAccessToken() { return { credentials: { access_token: 'synthetic-token' } } }
+  },
+}))
+
 // Importar após mock
 import { buscarAgendaRealDiagnostica, buscarAgendaRealDiagnosticaComDados } from './agenda-real-helper'
 
@@ -88,7 +95,7 @@ describe('agenda-real-helper', () => {
 
       mockGet.mockResolvedValueOnce({
         data: {
-          sheets: [{ properties: { sheetId: 1324794210, title: 'AGENDA' } }],
+          sheets: [{ properties: { sheetId: 14790013, title: 'AGENDA' } }],
         },
       })
 
@@ -139,7 +146,7 @@ describe('agenda-real-helper', () => {
 
       mockGet.mockResolvedValueOnce({
         data: {
-          sheets: [{ properties: { sheetId: 1324794210, title: 'AGENDA' } }],
+          sheets: [{ properties: { sheetId: 14790013, title: 'AGENDA' } }],
         },
       })
 
@@ -179,7 +186,7 @@ describe('agenda-real-helper', () => {
 
       mockGet.mockResolvedValueOnce({
         data: {
-          sheets: [{ properties: { sheetId: 1324794210, title: 'AGENDA' } }],
+          sheets: [{ properties: { sheetId: 14790013, title: 'AGENDA' } }],
         },
       })
 
@@ -216,7 +223,7 @@ describe('agenda-real-helper', () => {
 
       mockGet.mockResolvedValueOnce({
         data: {
-          sheets: [{ properties: { sheetId: 1324794210, title: 'AGENDA' } }],
+          sheets: [{ properties: { sheetId: 14790013, title: 'AGENDA' } }],
         },
       })
 
@@ -238,7 +245,7 @@ describe('agenda-real-helper', () => {
 
       mockGet.mockResolvedValueOnce({
         data: {
-          sheets: [{ properties: { sheetId: 1324794210, title: 'AGENDA' } }],
+          sheets: [{ properties: { sheetId: 14790013, title: 'AGENDA' } }],
         },
       })
 
@@ -265,7 +272,7 @@ describe('agenda-real-helper', () => {
 
       mockGet.mockResolvedValueOnce({
         data: {
-          sheets: [{ properties: { sheetId: 1324794210, title: 'AGENDA' } }],
+          sheets: [{ properties: { sheetId: 14790013, title: 'AGENDA' } }],
         },
       })
 
@@ -290,7 +297,7 @@ describe('agenda-real-helper', () => {
 
       mockGet.mockResolvedValueOnce({
         data: {
-          sheets: [{ properties: { sheetId: 1324794210, title: 'AGENDA' } }],
+          sheets: [{ properties: { sheetId: 14790013, title: 'AGENDA' } }],
         },
       })
 

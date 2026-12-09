@@ -5,7 +5,7 @@ import {
   isAgentBootstrapEnabled,
 } from './agent-bootstrap'
 
-const enabledEnvironment = {
+const enabledEnvironment: NodeJS.ProcessEnv = {
   NODE_ENV: 'development',
   AGENT_TEST_BOOTSTRAP_ENABLED: 'true',
   AGENT_TEST_BOOTSTRAP_SECRET: 'bootstrap-secret',

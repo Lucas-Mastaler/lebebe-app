@@ -1,36 +1,43 @@
 'use client'
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
-import { ChevronDown, ChevronRight, Search, ShieldCheck, SlidersHorizontal } from 'lucide-react'
-import { Checkbox } from '@/components/ui/checkbox'
+import { Check, ChevronDown, ChevronRight, Layers, Pencil, Search } from 'lucide-react'
+import { CheckboxCapacidade as Checkbox } from './CheckboxCapacidade'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Alert, Badge, Button, Card, CardContent, CardHeader, Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, FilterFieldGroup, FilterPanel, FormField, Input, MobileActionBar, UnsavedChangesNotice, useAsyncAction, useFilterState } from '@/components/design-system'
+import { Alert, Badge, Button, Card, CardContent, Input, useAsyncAction } from '@/components/design-system'
 import { CATALOGO_PERMISSOES, obterPermissao } from '@/lib/auth/permissoes-app'
-import { consultaDaPagina, concedida, diferenca, estadoColetivo, filtrarEntradas, paginasDoCatalogo, proporAlteracao, temAlteracoes, type FiltroPermissoes } from '@/lib/auth/permissoes/editor-modelo'
+import { consultaDaPagina, concedida, dependenciasInvalidas, diferenca, estadoColetivo, filtrarEntradas, paginasDoCatalogo, proporAlteracao, temAlteracoes } from '@/lib/auth/permissoes/editor-modelo'
+import { COLUNAS_MATRIZ, itensDaColuna, type ItemMatriz } from '@/lib/auth/permissoes/editor-matriz'
 import { criarEditorStore, type PerfilEditor, type TransporteEditor } from '@/lib/auth/permissoes/editor-store'
+import LinhaPermissoes from './LinhaPermissoes'
 
 const PAGINAS = paginasDoCatalogo()
-const FILTROS = { busca: '', estado: 'todas' as string }
-type Proposta = ReturnType<typeof proporAlteracao>
 const nome = (chave: string) => obterPermissao(chave)?.nome ?? chave
+const GRADE = 'lg:grid lg:grid-cols-[minmax(12rem,2.5fr)_repeat(5,minmax(4rem,1fr))] lg:items-center'
+type EscolhaPendente = { itens: ItemMatriz[]; habilitar: boolean; escolhas: Record<string, string> }
 
 export default function EditorCapacidades({ transporte, demonstracao = false }: { transporte: TransporteEditor; demonstracao?: boolean }) {
   const store = useMemo(() => criarEditorStore(transporte), [transporte])
   const estado = useSyncExternalStore(store.assinar, store.obter, store.obter)
   const [lista, setLista] = useState<{ perfis: PerfilEditor[]; carregando: boolean; erro: boolean }>({ perfis: [], carregando: true, erro: false })
   const [tentativa, setTentativa] = useState(0)
+  const [busca, setBusca] = useState('')
+  const [modulo, setModulo] = useState('todos')
   const [expandidas, setExpandidas] = useState<Set<string>>(new Set())
-  const [proposta, setProposta] = useState<Proposta | null>(null)
-  const [revisao, setRevisao] = useState(false)
+  const [recolhidos, setRecolhidos] = useState<Set<string>>(new Set())
+  const [aviso, setAviso] = useState('')
+  const [pendencia, setPendencia] = useState<EscolhaPendente | null>(null)
   const [destino, setDestino] = useState<{ tipo: 'perfil'; id: string } | { tipo: 'url'; href: string } | { tipo: 'recarregar' } | null>(null)
-  const filtros = useFilterState(FILTROS)
   const alterado = temAlteracoes(estado.base, estado.rascunho)
-  const perfil = lista.perfis.find(p => p.id === estado.perfilId)
   const diff = diferenca(estado.base, estado.rascunho)
-  const paginas = PAGINAS.map(pagina => ({ ...pagina, visiveis: filtrarEntradas(pagina, estado.rascunho, estado.base, filtros.applied.busca, filtros.applied.estado as FiltroPermissoes) })).filter(p => p.visiveis.length)
+  const quantidade = diff.adicionadas.length + diff.removidas.length
+  const paginas = PAGINAS.filter(p => modulo === 'todos' || p.modulo === modulo).map(pagina => ({ ...pagina, visiveis: filtrarEntradas(pagina, estado.rascunho, estado.base, busca, 'todas') })).filter(p => p.visiveis.length)
   const grupos = [...new Set(paginas.map(p => p.grupo))]
+  const modulos = PAGINAS.filter((p, i, todas) => todas.findIndex(a => a.modulo === p.modulo) === i)
   const totalPaginas = PAGINAS.filter(p => { const consulta = consultaDaPagina(p); return consulta && concedida(estado.rascunho, consulta.chave) }).length
   const totalCapacidades = CATALOGO_PERMISSOES.filter(p => concedida(estado.rascunho, p.chave)).length
+  const propostaPendente = pendencia ? proporAlteracao(estado.rascunho, pendencia.itens, pendencia.habilitar, pendencia.escolhas) : null
+  const bloqueado = estado.salvando || estado.somenteLeitura || !!pendencia
 
   useEffect(() => {
     let ativo = true
@@ -47,7 +54,6 @@ export default function EditorCapacidades({ transporte, demonstracao = false }: 
         e.preventDefault(); e.stopPropagation(); if (!estado.salvando) setDestino({ tipo: 'url', href: alvo.href })
       }
     }
-    // Tabs do shell consultam este evento antes de desmontar o editor.
     function navegar(e: Event) {
       if (!(e instanceof CustomEvent) || (!alterado && !estado.salvando)) return
       e.preventDefault(); if (!estado.salvando) setDestino({ tipo: 'url', href: e.detail.href })
@@ -61,139 +67,85 @@ export default function EditorCapacidades({ transporte, demonstracao = false }: 
   function selecionar(id: string) {
     if (id === estado.perfilId || estado.salvando) return
     if (alterado) setDestino({ tipo: 'perfil', id })
-    else { setExpandidas(new Set()); void store.selecionar(id) }
+    else { setExpandidas(new Set()); setPendencia(null); setAviso(''); void store.selecionar(id) }
   }
   function confirmarDescarte() {
     if (!destino || estado.salvando) return
-    store.descartar()
+    store.descartar(); setPendencia(null); setAviso('')
     if (destino.tipo === 'url') window.location.assign(destino.href)
     else { setExpandidas(new Set()); void store.selecionar(destino.tipo === 'perfil' ? destino.id : estado.perfilId, true) }
     setDestino(null)
   }
+  function alterar(itens: ItemMatriz[], habilitar: boolean, escolhas: Record<string, string> = {}) {
+    if (estado.salvando || estado.somenteLeitura) return
+    const proposta = proporAlteracao(estado.rascunho, itens, habilitar, escolhas)
+    if (proposta.pendentes.length) { setPendencia({ itens, habilitar, escolhas }); return }
+    store.editar(proposta.proxima); setPendencia(null)
+    const solicitadas = new Set(itens.map(i => i.chave))
+    const automaticas = [...proposta.adicionadas, ...proposta.removidas].filter(c => !solicitadas.has(c))
+    const compartilhadas = itens.filter(i => obterPermissao(i.chave)!.entradas.length > 1).map(i => i.chave)
+    setAviso([automaticas.length ? `Dependências ajustadas automaticamente: ${automaticas.map(nome).join('; ')}.` : '', compartilhadas.length ? `Permissões compartilhadas atualizadas nas páginas relacionadas: ${[...new Set(compartilhadas)].map(nome).join('; ')}.` : ''].filter(Boolean).join(' '))
+  }
   const salvar = useAsyncAction(async () => {
-    if (await store.salvar()) {
-      setRevisao(false)
-      window.dispatchEvent(new Event('permissoes-administrativas-alteradas'))
-    }
+    if (await store.salvar()) { setAviso(''); window.dispatchEvent(new Event('permissoes-administrativas-alteradas')) }
   })
-  function revisar() { setRevisao(true) }
-  const podeSalvar = alterado && estado.estado === 'pronto' && !estado.salvando && !estado.conflito && !estado.somenteLeitura
-  const acaoSalvar = <Button type="button" disabled={!podeSalvar} onClick={revisar}>Revisar alterações ({diff.adicionadas.length + diff.removidas.length})</Button>
+  const podeSalvar = alterado && estado.estado === 'pronto' && !bloqueado && !estado.conflito && dependenciasInvalidas(estado.rascunho).length === 0
 
-  return <div className="space-y-5 pb-24 md:pb-0" aria-busy={estado.salvando}>
-    <Card>
-      <CardHeader className="[&_p]:whitespace-normal [&_p]:break-words" icon={<ShieldCheck />} title="Permissões por perfil" description="Escolha um perfil e revise as capacidades de cada página." action={<Badge tone="info">{demonstracao ? 'Demonstração' : 'DEV · leitura'}</Badge>} />
-      <CardContent className="space-y-4">
-        {demonstracao ? <Alert tone="info" title="Ambiente de demonstração">Perfis e alterações são sintéticos, mantidos somente nesta sessão. Nenhuma permissão operacional é alterada. Recarregar a página reinicia os dados.</Alert> : <Alert tone="warning" title="Preparação em DEV">As capacidades ainda não controlam o aplicativo. Perfis existentes são somente leitura nesta rodada; acessos por módulo e horários continuam na seção atual.</Alert>}
-        <FormField id="perfil-capacidades" label="Perfil" required>
-          {props => (
-            <Select
-              value={estado.perfilId}
-              onValueChange={selecionar}
-              disabled={lista.carregando || lista.erro || estado.salvando}
-            >
-              <SelectTrigger {...props} className="w-full">
-                <SelectValue placeholder="Escolha um perfil" />
-              </SelectTrigger>
-              <SelectContent position="popper" align="start">
-                {lista.perfis.map(p => (
-                  <SelectItem key={p.id} value={p.id}>{p.nome}</SelectItem>
-                ))}
-              </SelectContent>
+  return <div className="min-w-0 space-y-4" aria-busy={estado.salvando}>
+    {!demonstracao && <h2 className="text-lg font-bold text-slate-900">Gerenciamento de perfis</h2>}
+    <Card className="shadow-none">
+      <CardContent className="space-y-3">
+        <div className="grid items-end gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(12rem,1fr)_minmax(12rem,1fr)_minmax(12rem,1fr)_auto]">
+          <div className="min-w-0 space-y-1.5"><label htmlFor="perfil-capacidades" className="text-xs font-semibold text-slate-700">Perfil</label>
+            <Select value={estado.perfilId} onValueChange={selecionar} disabled={lista.carregando || lista.erro || estado.salvando}>
+              <SelectTrigger id="perfil-capacidades" className="w-full"><SelectValue placeholder="Escolha um perfil" /></SelectTrigger>
+              <SelectContent position="popper" align="start">{lista.perfis.map(p => <SelectItem key={p.id} value={p.id}>{p.nome}</SelectItem>)}</SelectContent>
             </Select>
-          )}
-        </FormField>
+          </div>
+          <div className="min-w-0 space-y-1.5"><label htmlFor="busca-capacidades" className="text-xs font-semibold text-slate-700">Buscar página ou recurso</label><div className="relative"><Search className="pointer-events-none absolute left-3 top-2.5 size-4 text-slate-400" /><Input id="busca-capacidades" className="pl-9" placeholder="Ex.: recebimento" value={busca} onChange={e => setBusca(e.target.value)} /></div></div>
+          <div className="min-w-0 space-y-1.5"><label htmlFor="modulo-capacidades" className="text-xs font-semibold text-slate-700">Módulo</label><Select value={modulo} onValueChange={setModulo}><SelectTrigger id="modulo-capacidades" className="w-full"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="todos">Todos os módulos</SelectItem>{modulos.map(p => <SelectItem key={p.modulo} value={p.modulo}>{p.nome}</SelectItem>)}</SelectContent></Select></div>
+          <div className="flex min-h-9 flex-wrap items-center gap-2" aria-label="Resumo do perfil"><Badge tone="brand"><Layers className="mr-1 size-3.5" />{totalPaginas} {totalPaginas === 1 ? 'página habilitada' : 'páginas habilitadas'}</Badge><Badge tone="info"><Check className="mr-1 size-3.5" />{totalCapacidades} {totalCapacidades === 1 ? 'permissão habilitada' : 'permissões habilitadas'}</Badge></div>
+        </div>
+        <p className="text-xs text-slate-500">{demonstracao ? 'Demonstração · dados de teste nesta sessão. Nenhum acesso real é alterado.' : 'Preparação em DEV · perfis operacionais somente leitura. Acessos atuais preservados.'}</p>
         {lista.carregando && <p role="status" className="text-sm text-slate-500">Carregando perfis…</p>}
         {lista.erro && <Alert tone="danger" title="Não foi possível carregar os perfis"><Button variant="secondary" onClick={() => { setLista({ perfis: [], carregando: true, erro: false }); setTentativa(t => t + 1) }}>Tentar novamente</Button></Alert>}
-        {perfil && <div className="flex flex-wrap items-center justify-between gap-3">
-          <div><h2 className="font-semibold text-slate-900">{perfil.nome}</h2><p className="text-sm text-slate-500">{perfil.descricao}</p></div>
-          {estado.estado === 'pronto' && <div className="flex flex-wrap gap-2"><Badge tone="brand">{totalPaginas} páginas</Badge><Badge tone="neutral">{totalCapacidades} de {CATALOGO_PERMISSOES.length} permissões</Badge><Badge tone="neutral">Versão {estado.versao}</Badge></div>}
-        </div>}
-        {alterado && <UnsavedChangesNotice onDiscard={() => setDestino({ tipo: 'recarregar' })} />}
-        {destino && <Alert tone="warning" title="Descartar alterações antes de continuar?">
-          <p>Sua edição ainda não foi salva. Você pode continuar editando ou descartá-la explicitamente.</p>
-          <div className="mt-3 flex flex-wrap gap-2"><Button variant="secondary" onClick={() => setDestino(null)}>Continuar editando</Button><Button variant="destructive" onClick={confirmarDescarte}>Descartar e continuar</Button></div>
-        </Alert>}
       </CardContent>
     </Card>
-    {estado.estado === 'carregando' && <p role="status">Carregando permissões do perfil selecionado…</p>}
-    {estado.erro && !revisao && <Alert tone="danger" title="Operação não confirmada">{estado.erro}{estado.estado === 'erro' && <Button onClick={() => void store.selecionar(estado.perfilId, true)} variant="secondary">Tentar novamente</Button>}</Alert>}
+    {destino && <Alert tone="warning" title="Descartar alterações antes de continuar?"><p>Sua edição ainda não foi salva.</p><div className="mt-2 flex flex-wrap gap-2"><Button variant="secondary" onClick={() => setDestino(null)}>Continuar editando</Button><Button variant="destructive" onClick={confirmarDescarte}>Descartar e continuar</Button></div></Alert>}
+    {estado.estado === 'vazio' && <p className="py-10 text-center text-sm text-slate-500">Selecione um perfil para configurar suas permissões.</p>}
+    {estado.estado === 'carregando' && <p role="status">Carregando permissões…</p>}
+    {estado.erro && <Alert tone="danger" title="Operação não confirmada">{estado.erro}{estado.estado === 'erro' && <Button onClick={() => void store.selecionar(estado.perfilId, true)} variant="secondary">Tentar novamente</Button>}{estado.conflito && <Button variant="secondary" onClick={() => setDestino({ tipo: 'recarregar' })}>Recarregar versão atual</Button>}</Alert>}
+    {aviso && <p role="status" className="border-l-2 border-primary/40 pl-3 text-xs leading-relaxed text-slate-600">{aviso}</p>}
+    {propostaPendente && pendencia && <Alert tone="info" title="Escolha por onde liberar o acesso necessário"><p className="mb-2">Existem caminhos alternativos. Escolha a página que será habilitada.</p>{propostaPendente.pendentes.map(p => <div key={p.chave} className="my-2 space-y-1"><label htmlFor={`dependencia-${p.chave}`} className="text-sm font-semibold">{nome(p.chave)}</label><Select onValueChange={id => alterar(pendencia.itens, pendencia.habilitar, { ...pendencia.escolhas, [p.chave]: id })}><SelectTrigger id={`dependencia-${p.chave}`} className="w-full"><SelectValue placeholder="Escolha uma página" /></SelectTrigger><SelectContent>{p.opcoes.map(e => <SelectItem key={e.id} value={e.id}>{PAGINAS.find(pagina => pagina.modulo === e.modulo && pagina.rota === e.rota)?.nome ?? e.modulo} · {e.rota}</SelectItem>)}</SelectContent></Select></div>)}<Button variant="ghost" onClick={() => setPendencia(null)}>Cancelar esta seleção</Button></Alert>}
     {estado.estado === 'pronto' && <>
-      <FilterPanel dirty={filtros.dirty} onApply={filtros.apply} onClear={filtros.clear} activeCount={Number(!!filtros.applied.busca) + Number(filtros.applied.estado !== 'todas')}>
-        <FilterFieldGroup label="Localizar permissões" icon={<Search />} description="Busca local por página, módulo, funcionalidade ou descrição.">
-          <FormField id="busca-capacidades" label="Buscar">{props => <Input {...props} value={filtros.draft.busca} onChange={e => filtros.setField('busca', e.target.value)} placeholder="Ex.: cadastrar cliente" />}</FormField>
-        </FilterFieldGroup>
-        <FilterFieldGroup label="Situação" icon={<SlidersHorizontal />} description="Filtra a exibição sem alterar as permissões.">
-          <FormField id="situacao-capacidades" label="Exibir">{props => <Select value={filtros.draft.estado} onValueChange={v => filtros.setField('estado', v)}><SelectTrigger {...props} className="w-full"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="todas">Todas</SelectItem><SelectItem value="habilitadas">Habilitadas</SelectItem><SelectItem value="bloqueadas">Bloqueadas</SelectItem><SelectItem value="alteradas">Alteradas</SelectItem></SelectContent></Select>}</FormField>
-        </FilterFieldGroup>
-      </FilterPanel>
-      <p className="text-sm text-slate-500">Permissões compartilhadas são configuradas uma vez. O acesso geral corresponde à consulta da página; unidade, autoria, horário, prazo, estado, whitelist e sigilo continuam válidos.</p>
-      {!paginas.length && <Card><CardContent>Nenhuma permissão encontrada. Limpe os filtros para ver o catálogo completo.</CardContent></Card>}
-      {grupos.map(grupo => <section key={grupo} className="space-y-3" aria-label={grupo}>
-        <h2 className="text-sm font-bold uppercase tracking-wide text-slate-500">{grupo}</h2>
-        {paginas.filter(p => p.grupo === grupo).map(pagina => {
-          const aberta = expandidas.has(pagina.id)
-          const consulta = consultaDaPagina(pagina)
-          const habilitadas = pagina.entradas.filter(e => concedida(estado.rascunho, e.chave)).length
-          const coletiva = estadoColetivo(estado.rascunho, pagina.visiveis.map(e => e.chave))
-          return <Card key={pagina.id}>
-            <CardHeader className="[&_p]:whitespace-normal [&_p]:break-words" title={pagina.nome} description={pagina.rota} action={<Button variant="ghost" aria-label={`${aberta ? 'Recolher' : 'Expandir'} ${pagina.nome} ${pagina.rota}`} aria-expanded={aberta} aria-controls={`pagina-${pagina.entradas[0].entrada.id}`} onClick={() => setExpandidas(atual => { const n = new Set(atual); if (n.has(pagina.id)) n.delete(pagina.id); else n.add(pagina.id); return n })}>{aberta ? <ChevronDown /> : <ChevronRight />}<span className="hidden sm:inline">{aberta ? 'Recolher' : 'Expandir'}</span></Button>} />
-            <CardContent className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                {consulta ? <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-medium"><Checkbox aria-label={`${pagina.nome}: acesso geral (${pagina.rota})`} checked={concedida(estado.rascunho, consulta.chave)} disabled={estado.salvando || estado.somenteLeitura || (consulta.chave === 'hub_vendas_recuperacao.visualizar' && !estado.rascunho[consulta.chave] && concedida(estado.rascunho, consulta.chave))} onCheckedChange={v => setProposta(proporAlteracao(estado.rascunho, [consulta], v === true))} />Acesso geral {consulta.chave === 'hub_vendas_recuperacao.visualizar' && concedida(estado.rascunho, consulta.chave) && !estado.rascunho[consulta.chave] ? '(incluído pela gestão)' : ''}</label> : <span className="text-sm text-slate-500">Ações específicas · acesso depende da entrada operacional</span>}
-                <Badge tone={habilitadas ? 'brand' : 'neutral'}>{habilitadas} de {pagina.entradas.length} habilitadas</Badge>
-              </div>
-              {aberta && <div id={`pagina-${pagina.entradas[0].entrada.id}`} className="space-y-3">
-                <label className="flex min-h-11 cursor-pointer items-start gap-3 border-b border-slate-100 pb-3 text-sm font-semibold"><Checkbox className="mt-1" checked={coletiva} disabled={estado.salvando || estado.somenteLeitura} onCheckedChange={() => setProposta(proporAlteracao(estado.rascunho, pagina.visiveis, coletiva !== true))} /><span>{coletiva === true ? 'Desabilitar' : 'Habilitar'} as {pagina.visiveis.length} permissões visíveis desta página<span className="block text-xs font-normal text-slate-500">{coletiva === 'indeterminate' ? 'Seleção parcial. ' : ''}Itens ocultos por filtros ficam fora da seleção. Dependências relacionadas aparecem para revisão.</span></span></label>
-                {pagina.visiveis.filter(e => e.chave !== consulta?.chave).map(({ chave, entrada }) => {
-                  const p = obterPermissao(chave)!
-                  return <div key={chave} className="border-b border-slate-100 py-2 last:border-0">
-                    <label className="flex min-h-11 cursor-pointer items-start gap-3"><Checkbox className="mt-1" checked={concedida(estado.rascunho, chave)} disabled={estado.salvando || estado.somenteLeitura} onCheckedChange={v => setProposta(proporAlteracao(estado.rascunho, [{ chave, entrada }], v === true))} /><span className="min-w-0"><span className="text-sm font-semibold text-slate-900">{p.nome}</span><span className="block text-xs leading-relaxed text-slate-500">{p.descricao}</span></span></label>
-                    <div className="ml-7 space-y-1 text-xs leading-relaxed text-slate-500">
-                      {!!entrada.dependencias.length && <p>Requer nesta entrada: {entrada.dependencias.map(nome).join('; ')}.</p>}
-                      {p.entradas.length > 1 && <p>Compartilhada com outras entradas; basta uma alternativa válida. Alterá-la repercute onde a mesma capacidade é usada.</p>}
-                      {p.chave.startsWith('hub_vendas_gestao.') && <p>Requer também o módulo legado de gerenciamento do Hub; a capacidade não o concede.</p>}<p>{entrada.regrasPreservadas}</p>
-                      {!!p.pendencias.length && <p>Regra pendente de decisão: {p.pendencias.join('; ')}.</p>}
-                      {p.sensibilidade === 'custo_interno' && <p>O sigilo fixo de consultora e supervisora permanece mesmo com esta capacidade.</p>}
-                    </div>
-                  </div>
-                })}
-              </div>}
-            </CardContent>
+      {!paginas.length && <p className="py-8 text-center text-sm text-slate-500">Nenhuma permissão encontrada. <Button variant="ghost" onClick={() => { setBusca(''); setModulo('todos') }}>Limpar busca e módulo</Button></p>}
+      <div className="space-y-3">
+        <p className="text-xs text-slate-500">Selecione por página ou use o cabeçalho para alterar uma coluna do grupo. A seleção coletiva inclui somente permissões visíveis.</p>
+        {grupos.map(grupo => {
+          const doGrupo = paginas.filter(p => p.grupo === grupo)
+          const fechado = recolhidos.has(grupo)
+          return <Card key={grupo} className="shadow-none" aria-label={grupo}>
+            <div className={`${GRADE} border-b border-slate-100 bg-primary/5 px-3 py-2`}>
+              <button type="button" className="flex min-h-8 min-w-0 cursor-pointer items-center gap-2 text-left text-sm font-bold text-slate-900" aria-expanded={!fechado} aria-controls={`grupo-${doGrupo[0].entradas[0].entrada.id}`} onClick={() => setRecolhidos(atual => { const n = new Set(atual); if (n.has(grupo)) n.delete(grupo); else n.add(grupo); return n })}>{fechado ? <ChevronRight className="size-4 shrink-0 text-primary" /> : <ChevronDown className="size-4 shrink-0 text-primary" />}<span className="break-words">{grupo}</span><span className="text-xs font-normal text-slate-500">{doGrupo.length}</span></button>
+              {COLUNAS_MATRIZ.map(coluna => <div key={coluna.id} className="hidden flex-col items-center gap-1 lg:flex"><span className="text-xs font-medium text-slate-600">{coluna.nome}</span>{!fechado && <ControleColetivo itens={doGrupo.flatMap(p => itensDaColuna(p, p.visiveis, coluna.id))} label={`${grupo}: ${coluna.nome} de todas as páginas visíveis`} concessoes={estado.rascunho} disabled={bloqueado} onChange={alterar} />}</div>)}
+            </div>
+            {!fechado && <div id={`grupo-${doGrupo[0].entradas[0].entrada.id}`} className="divide-y divide-slate-100">
+              {doGrupo.map(pagina => <LinhaPermissoes key={pagina.id} pagina={pagina} concessoes={estado.rascunho} base={estado.base} aberta={expandidas.has(pagina.id)} disabled={bloqueado} onToggle={() => setExpandidas(atual => { const n = new Set(atual); if (n.has(pagina.id)) n.delete(pagina.id); else n.add(pagina.id); return n })} onChange={alterar} />)}
+            </div>}
           </Card>
         })}
-      </section>)}
-      <Card><CardHeader title="Revisão e histórico" description="As alterações se aplicam somente ao perfil selecionado." /><CardContent className="space-y-3">
-        <p className="text-sm">{diff.adicionadas.length} adicionadas · {diff.removidas.length} removidas</p>
-        {estado.conflito && <Button variant="secondary" onClick={() => setDestino({ tipo: 'recarregar' })}>Recarregar versão atual para revisar</Button>}
-        {estado.salvo && <p role="status" className="text-sm text-emerald-700">{demonstracao ? 'Configuração de demonstração salva nesta sessão.' : 'Permissões salvas.'} Versão {estado.versao}.</p>}
-        <div className="hidden md:block">{acaoSalvar}</div>
-        <Button variant="ghost" disabled={estado.salvando || alterado} onClick={() => void store.selecionar(estado.perfilId, true)}>Atualizar histórico</Button>
-        {estado.auditoria.length ? <ul className="space-y-2 text-xs text-slate-500">{estado.auditoria.map(a => <li key={a.versao}>Versão {a.versao} · {new Date(a.criadoEm).toLocaleString('pt-BR')} · +{a.adicionadas.length} / −{a.removidas.length}{demonstracao ? ' · administrador sintético' : ''}</li>)}</ul> : <p className="text-xs text-slate-500">Nenhuma alteração funcional registrada para este perfil.</p>}
-      </CardContent></Card>
-      <MobileActionBar>{acaoSalvar}</MobileActionBar>
+      </div>
+      <details className="text-xs text-slate-500"><summary className="min-h-8 cursor-pointer py-2">Histórico e informações do perfil</summary><div className="space-y-2 py-2"><p>Versão {estado.versao}. Permissões compartilhadas valem nas páginas relacionadas. Restrições de unidade, autoria, horário e operação continuam válidas.</p><Button size="sm" variant="ghost" disabled={estado.salvando || alterado} onClick={() => void store.selecionar(estado.perfilId, true)}>Atualizar histórico</Button>{estado.auditoria.length ? <ul className="space-y-1">{estado.auditoria.map(a => <li key={a.versao}>Versão {a.versao} · {new Date(a.criadoEm).toLocaleString('pt-BR')} · +{a.adicionadas.length} / −{a.removidas.length}</li>)}</ul> : <p>Nenhuma alteração registrada.</p>}</div></details>
+      <div className="sticky bottom-0 z-20 -mx-1 border-t border-primary/15 bg-sky-50 px-3 py-3 shadow-sm sm:rounded-xl" aria-label="Ações de edição">
+        <div className="flex flex-wrap items-center justify-between gap-3"><div className="flex min-w-0 items-center gap-2 text-sm font-semibold text-slate-900"><Pencil className="size-4 shrink-0 text-primary" /><span>{quantidade ? `${quantidade} ${quantidade === 1 ? 'alteração não salva' : 'alterações não salvas'}` : 'Nenhuma alteração pendente'}</span></div><div className="flex w-full gap-2 sm:w-auto"><Button className="flex-1 sm:flex-none" variant="secondary" disabled={!alterado || estado.salvando} onClick={() => { store.descartar(); setPendencia(null); setAviso('') }}>Descartar<span className="hidden sm:inline"> alterações</span></Button><Button className="flex-1 sm:flex-none" loading={salvar.loading || estado.salvando} disabled={!podeSalvar} onClick={() => void salvar.run()}><Check />{estado.salvando ? 'Salvando…' : 'Salvar alterações'}</Button></div></div>
+        {estado.salvo && <p role="status" className="mt-2 text-xs text-emerald-700">{demonstracao ? 'Configuração de demonstração salva nesta sessão.' : 'Permissões salvas.'}</p>}
+      </div>
     </>}
-    <Dialog open={!!proposta} onOpenChange={aberto => { if (!aberto) setProposta(null) }}>
-      <DialogContent><DialogHeader title="Revisar alteração relacionada" description="Confira as consequências antes de atualizar o rascunho." /><DialogBody className="space-y-3">
-        <p className="text-sm">Perfil: <strong>{perfil?.nome}</strong>. Nenhuma alteração será salva agora.</p>
-        <ListaMudancas titulo="Habilitar" chaves={proposta?.adicionadas ?? []} /><ListaMudancas titulo="Desabilitar" chaves={proposta?.removidas ?? []} />
-        <p className="text-xs text-slate-500">Esta lista inclui todas as dependências afetadas, inclusive em outras páginas ou ocultas pelos filtros.</p>
-      </DialogBody><DialogFooter className="border-t p-4"><Button variant="ghost" onClick={() => setProposta(null)}>Cancelar</Button><Button onClick={() => { if (proposta) store.editar(proposta.proxima); setProposta(null) }}>Aplicar ao rascunho</Button></DialogFooter></DialogContent>
-    </Dialog>
-    <Dialog open={revisao} onOpenChange={aberto => { if (!estado.salvando) setRevisao(aberto) }}>
-      <DialogContent onEscapeKeyDown={e => { if (estado.salvando) e.preventDefault() }} onPointerDownOutside={e => { if (estado.salvando) e.preventDefault() }}>
-        <DialogHeader title="Confirmar configuração do perfil" description={perfil?.nome} />
-        <DialogBody className="space-y-4"><ListaMudancas titulo="Permissões adicionadas" chaves={diff.adicionadas} /><ListaMudancas titulo="Permissões removidas" chaves={diff.removidas} />
-          <Alert tone="info" title="Restrições preservadas">Dependências relacionadas estão incluídas na revisão. Horários, unidades, autoria, estado, prazo, whitelist Matic e sigilo de custos continuam válidos. Exceções individuais não são alteradas. O sistema operacional permanece no modo legado.</Alert>
-          {estado.erro && <Alert tone="danger" title="Salvamento não confirmado">{estado.erro}</Alert>}
-          {estado.conflito && <Button variant="secondary" onClick={() => { setRevisao(false); setDestino({ tipo: 'recarregar' }) }}>Recarregar para revisar</Button>}
-        </DialogBody>
-        <DialogFooter className="border-t p-4"><Button variant="ghost" disabled={estado.salvando} onClick={() => setRevisao(false)}>Voltar à edição</Button><Button loading={salvar.loading || estado.salvando} disabled={!podeSalvar} onClick={() => void salvar.run()}>Confirmar salvamento</Button></DialogFooter>
-      </DialogContent>
-    </Dialog>
   </div>
 }
 
-function ListaMudancas({ titulo, chaves }: { titulo: string; chaves: string[] }) {
-  return <div><h3 className="text-sm font-semibold">{titulo} ({chaves.length})</h3>{chaves.length ? <ul className="mt-1 list-inside list-disc space-y-1 text-sm text-slate-600">{chaves.map(chave => <li key={chave}>{nome(chave)}</li>)}</ul> : <p className="text-xs text-slate-500">Nenhuma.</p>}</div>
+function ControleColetivo({ itens, label, concessoes, disabled, onChange }: { itens: ItemMatriz[]; label: string; concessoes: Parameters<typeof concedida>[0]; disabled: boolean; onChange: (itens: ItemMatriz[], habilitar: boolean) => void }) {
+  const unicos = itens.filter((item, i, todos) => todos.findIndex(e => e.chave === item.chave) === i)
+  const coletiva = estadoColetivo(concessoes, unicos.map(i => i.chave))
+  return unicos.length ? <label className="flex min-h-7 min-w-8 cursor-pointer items-center justify-center" title={label}><Checkbox aria-label={label} checked={coletiva} disabled={disabled} onCheckedChange={() => onChange(unicos, coletiva !== true)} /></label> : <span className="flex min-h-7 items-center text-slate-300" aria-label="Operação inexistente">—</span>
 }

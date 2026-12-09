@@ -1,5 +1,7 @@
 # Proposta documentada — gerenciamento de perfis
 
+> Atualização D-017 (09/12/2026): build completo aprovado e interface isolada implementada. Estado atual em INTERFACE-IMPLEMENTADA.md e STATUS.md; afirmações de pendência/proposta abaixo registram a etapa histórica anterior. Nenhuma ativação operacional autorizada.
+
 Somente proposta. Nenhum protótipo, componente ou alteração do Design System foi produzido.
 
 ## Estado atual e composição

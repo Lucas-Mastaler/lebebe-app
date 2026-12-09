@@ -1,40 +1,33 @@
-# Status — Fundação central de permissões
+# Status — Permissões: interface DEV para revisão
 
 Projeto: auditoria-geral-permissoes
-Estado: EM_EXECUCAO — fundação entregue para revisão; gate de build completo pendente
-Fase atual: F1 implementada; componentes independentes F2 implementados, sem integração operacional
+Estado: EM_EXECUCAO — entrega local disponível; homologação autenticada pendente
+Fase atual: F3 DEV/local; operação permanece legada
 Atualizado: 09/12/2026
 PR: https://github.com/Lucas-Mastaler/lebebe-app/pull/4 — Draft
 Branch: codex/auditoria-geral-permissoes → main
 
-## Entrega atual — D-016
+## Entrega vigente — D-017
 
-- Catálogo oficial tipado: 92 chaves; 112 entradas + 19 controles específicos cobrem CAP-001 a CAP-131. Consulta de Clientes unificada; Hub gestão inclui consulta.
-- Resolvedor puro e adapters isolados: sessão/ativo/perfil/exceções/dependências/contexto/gates, custo e whitelist preservados, erros técnicos sem fallback indevido.
-- Modos legado/comparação/aplicação implementados em núcleo testável. Nenhum consumidor operacional foi alterado. Provider/DTO/contexto são opt-in e não estão ligados ao layout/hook/editor atuais.
-- Seis tabelas aditivas e duas migrations aplicadas somente no DEV lwsahhiivxewvwlctppx: registros 20261209130331 e 20261209130347. Catálogo92; zero concessões/exceções/versões/auditorias novas; 24 módulos legados; aplicação bloqueada por constraint.
-- Auditoria e alteração funcional em uma transação, lock por alvo, versão esperada e 409 no adapter. Escrita de serviço somente pela RPC; definer privado e wrappers invoker. Fixture SQL não toca dados operacionais reais.
-- Proposta de compatibilidade revisável por perfil, módulos, dependências, exceções, restrições e pendências. Captura atual dos cinco perfis sem dados de usuários; consultas básicas candidatas, demais direitos sujeitos à revisão antes de carga.
-- MCP confirmou preservação das assinaturas de concessões antigas, exceções, ACL/RLS antigas e índices SGI. Módulos Promoções ausentes no DEV não foram criados; suas cinco capacidades têm referência declarada, sem vínculo ativo ao módulo ausente.
-- Typecheck0; lint0erros/60avisos; suíte integral4638aprovados/0falhas/8não executados,4646casos/316arquivos, incluindo25SQL antigos e17SQL novos. Regressão final81/81.
-- Build completo não aprovado nesta sessão: fontes externas inacessíveis; ensaios de cache real encontraram limitações de subprocesso isolado e validador específico do Webpack. Nenhum guard/check/rota foi alterado para ocultar o bloqueio.
+- Build padrão completo aprovado no baseline 3206e33a9 e no código 1d67ed580 (130/130 páginas). Falha intermediária Next/Turbopack com URL extensionless Caveat registrada; repetição passou sem mudar fontes/checks/dependências. Sensibilidade ao provedor documentada.
+- Revisão localizada: 92 chaves / 131 capacidades, resolvedor/adapters/DTO/provider/versões/auditoria e bloqueio de aplicação. Corrigidos dependências da RPC (migration apenas local), projeção aninhada do DTO e falso conflito CRLF do verificador do seed.
+- Editor usa catálogo/DS oficiais: seleção, grupos/páginas, busca/filtros locais, mixed/coletivo explícito, dependências/revisão/rascunho/save e conflitos. Rota real superadmin-only; perfis existentes somente leitura funcional. Módulos/horários e abas atuais preservados.
+- Demonstração: http://127.0.0.1:3104/demonstracao-perfis. Worktree C:/Users/lebeb/.codex/worktrees/lebebe-auditoria-documentacao; npm run dev:perfis:safe, sem editar env. Dados sintéticos na sessão da página; sem autorização operacional.
+- Matriz revisada: 92 × cinco perfis, quatro ativos, estados C/B/R/P com fontes/restrições. Consultora mantém cadastro de cliente, criação de pedido e conclusão própria válida no levantamento. Nenhuma carga aplicada.
+- Typecheck 0; lint 0 erros/60 avisos preexistentes. Suíte final no commit 229a31cba: 4681 aprovados/0 falhas/8 não executados, 4689 casos/318 arquivos, incluindo 23 SQL novos e 25 anteriores. Guard/catálogo Node 9/9. CUA desktop/mobile com fixtures e três capturas, sem erros de console/overflow.
+- Produção local: demo/endpoint 404 mesmo com flags; Superadmin sem sessão → login. DEV final: demo200, APIs protegidas401. Sem deployment, merge, escrita PROD, concessão funcional real ou alteração do DS global.
 
-Worktree original preservada: a escrita foi rejeitada fora das raízes permitidas. Implementação na cópia isolada C:/workspace/lebebe-permissoes, mesma branch/histórico e ambiente DEV ignorado, sem atualização de dependências. Base e guard de deploy da branch preservados. Commits de código: 374a1ad5c,96970fd24,79efe4c6c,a6daac9fe,88c33ddfa; documentação no fechamento.
+## Pendências / próximo passo
 
-## Próximo passo
+Revisar INTERFACE-IMPLEMENTADA.md, MATRIZ-COMPATIBILIDADE.md e DECISOES-PARA-REVISAO.md. Obter aceite de UX/matriz e homologar administração autenticada em alvo sintético reservado antes da migração operacional.
 
-Concluir o build padrão em ambiente com acesso permitido às fontes, revisar FUNDACAO-IMPLEMENTADA.md e a entrega da PR Draft. Depois, autorizar interface administrativa e/ou piloto incremental. Não fazer merge/deploy, conceder capacidades ou migrar telas automaticamente.
+- D-004 horários/continuidade/janelas individuais; D-013 etapas posteriores a RASCUNHO; D-007 laboratórios; whitelist/custos/versões preservados. Células P não são deny nem carga automática.
+- DEV atual tem somente um perfil sintético de gestão; não é espelho operacional. Correção SQL desta rodada foi ensaiada localmente, sem aplicação remota. Revalidar drift antes de aplicar.
+- Conta técnica prevista possui gestão, sem autorização de Perfis; Auth POST permanece bloqueado. Sem login administrativo real, dispositivo físico, integração comercial/paga ou ensaio multissessão remoto. Retorno/gestos/leitor de tela pendentes de homologação.
+- Constraint de aplicação e 24 modos legado preservados; MCP confirmou catálogo92 e zero concessões/exceções/versões/auditorias funcionais. Ativação, migração de telas, dependências e publicação continuam fora deste recorte.
 
-## Pendências e limites
+## Retomada
 
-- D-004 horários/continuidade/janelas individuais; D-013 status Pedidos; D-007 laboratórios; whitelist Matic e versões de dependências permanecem sem nova regra.
-- DEV não é espelho integral. Lacunas de Prancheta/essenciais/negociações/vendas digitais, Promoções/bucket e RPCs Matic continuam em PREPARACAO-BASE. Não promover SGI Fase4B nem reaplicar migrations históricas.
-- Nenhum login técnico/browser/E2E/visual, homologação operacional ou integração comercial real foi executado. Recuperação ensaiada é transacional local, sem alegar restore nativo/full.
-- Oito casos não executados: seis já pulados de consulta-datas-mere e Drive/Redis opt-in. Não são integrações reais aprovadas.
-- Não remover temporários/worktrees de etapas anteriores; log legado permanece congelado.
+Comandos e limites: INTERFACE-IMPLEMENTADA.md e verificacoes-interface-fase3.json. Configuração atual MCP: evidencias-dev-revisao-fase3.json e evidencias-perfis-fase3-20261209.json. Revalidar somente drift/lacunas. Worktree principal e cópia antiga preservadas; log legado congelado intacto. PR Draft mantém bloqueio de deployment automático.
 
-## Retomada sem repetir investigação
-
-Entrada principal: FUNDACAO-IMPLEMENTADA.md. Evidências atuais: evidencias-fundacao-banco-20261209.json, verificacoes-fundacao-20261209.json, compatibilidade-modulos-20261209.json e compatibilidade-perfis-preliminar.json. As capturas/manifesto anteriores permanecem históricos datados. Diferença de testes explicada:4661 -98experimentaisMère +2Resend +81fundação =4646. Nenhum teste foi removido nesta rodada.
-
-**Veredito:** fundação implementada e testes/SQL/MCP aprovados, com build completo pendente; sistema operacional continua legado e sem novas concessões.
+**Veredito:** interface local disponível para visualizar/testar/aprovar, com build completo. F3 ainda não homologada; operação permanece legada.

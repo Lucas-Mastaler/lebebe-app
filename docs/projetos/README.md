@@ -7,7 +7,7 @@ detalhado de cada um vive em `<slug>/STATUS.md`; não duplique aqui.
 
 | Projeto | Status | Fase atual | Entrada |
 |---|---|---|---|
-| auditoria-geral-permissoes | EM_EXECUCAO | F1 + fundação independente F2 implementadas; DEV legado sem concessões; build completo pendente | [STATUS.md](auditoria-geral-permissoes/STATUS.md) |
+| auditoria-geral-permissoes | EM_EXECUCAO | F3 DEV/local para revisão; build completo aprovado; homologação autenticada/matriz pendentes, operação legada | [STATUS.md](auditoria-geral-permissoes/STATUS.md) |
 | confidencialidade-custos | EM_EXECUCAO | Fase 2 validada e publicada | [STATUS.md](confidencialidade-custos/STATUS.md) |
 | prancheta-virtual | EM_EXECUCAO | D-031/D-032 publicados; ajustes visuais D-033 no commit 6b9877d, READY em lebebe.cloud; homologação humana pendente | [STATUS.md](prancheta-virtual/STATUS.md) |
 | mere-ia | EM_EXECUCAO | D-020: cinco reais analisados; 2 sintéticos válidos; 8 tentativas; revisão humana pendente, Fase 1C não aprovada | [STATUS.md](mere-ia/STATUS.md) |

@@ -1,6 +1,16 @@
 # Decisões — Evolução de permissões, desempenho e confiabilidade
 
-D-001 a D-015 conservam o contexto anterior. D-016 é a autorização vigente para a fundação estrutural; pendências operacionais continuam explícitas.
+D-001 a D-015 conservam o contexto anterior. D-017 autoriza a validação e a interface isolada; D-016 registra a fundação estrutural; pendências operacionais continuam explícitas.
+
+## D-017 — Validação da fundação e interface administrativa em DEV/local
+
+09/12/2026. **APROVADA pelo pedido explícito anexado nesta rodada (Texto colado.txt).** Concluir build padrão e revisão localizada da D-016; implementar Fase 3 isolada com o Design System oficial, testes, demonstração sintética acessível sem configuração manual de env e matriz operacional revisável das 92 chaves. Build ambientalmente bloqueado não impede componentes/matriz, mas impede declarar homologação. A aprovação do build permite avançar a interface, sem nova confirmação.
+
+Preservar abas, módulos/horários atuais, um perfil por usuário, catálogo oficial, dependências por entrada em OR, auditoria transacional e versão esperada. Nenhuma concessão funcional em perfis operacionais. Persistência real ensaiada somente em PostgreSQL/PGlite isolado; demonstração em memória com dados identificados e auditáveis de teste. Endpoint real continua superadmin-only, configuração de desenvolvimento explícita e perfis existentes somente leitura. Alvo sintético futuro exige allowlist de servidor, chave de teste e zero vínculos, sem relaxar o transporte que bloqueia escritas DEV.
+
+Não ativar aplicação ou remover sua constraint, migrar telas, alterar PROD, publicar deployment, fazer merge, atualizar dependências, alterar regras comerciais ou ampliar delegação. D-004/D-007/D-013, whitelist Matic e sigilo permanecem. Commits por finalidade/publicação na PR #4 Draft autorizados, mantendo o bloqueio de deployment automático. Esta autorização substitui somente a pendência de autorização da interface existente no texto histórico da D-016.
+
+Decisões técnicas desta execução: worktree original disponível foi atualizada por fast-forward até 3206e33a9, sem modificar C:/le-bebe nem a cópia antiga C:/workspace/lebebe-permissoes. Build padrão passou no Windows com as fontes remotas originais e a exceção de transporte já aprovada; não é necessário substituir fontes. Lacuna de dependências na RPC corrigida em migration aditiva **local, não aplicada remotamente**. DEV compartilhado atualmente tem um único perfil sintético de gestão, diferindo da captura anterior; nenhuma correção de dados foi tentada. Demonstração é um laboratório sintético de loopback, sem acesso a dados internos, sem autenticação operacional e com 404 fora do desenvolvimento explícito; não torna laboratórios disponíveis em PROD.
 
 ## D-016 — Implementação da fundação autorizada, sem ativação
 

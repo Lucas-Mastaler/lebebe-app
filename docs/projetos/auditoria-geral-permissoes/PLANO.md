@@ -1,8 +1,8 @@
 # Plano — Evolução de permissões, desempenho e confiabilidade
 
-**Estado do planejamento:** DEFINIDO — F0/F0B autorizadas em D-014; F1 e componentes independentes F2 autorizados em D-016; integração/ativação permanecem pendentes.
+**Estado do planejamento:** DEFINIDO — F0/F0B autorizadas em D-014; F1 e componentes independentes F2 autorizados em D-016; F3 DEV/local autorizada em D-017; integração/ativação operacional permanecem pendentes.
 
-Fundação estrutural autorizada em D-016. Migração funcional, interface administrativa nova e aplicação não autorizadas. Checkbox concluído significa entrega verificada, não autorização de mudança futura. Não há estimativa de prazo. A implementação desta rodada está descrita em FUNDACAO-IMPLEMENTADA.md; propostas de etapas posteriores continuam propostas.
+Fundação estrutural autorizada em D-016. Interface administrativa isolada autorizada em D-017; migração funcional e aplicação não autorizadas. Checkbox concluído significa entrega verificada, não autorização de mudança futura. Não há estimativa de prazo. A implementação desta rodada está descrita em FUNDACAO-IMPLEMENTADA.md; propostas de etapas posteriores continuam propostas.
 
 ## Ordem recomendada
 
@@ -103,7 +103,7 @@ Dependências: F0→F1→F2; F2 permite F3 e lotes F4. F5 deve anteceder otimiza
 
 **Escopo:** Resolvedor, adapters, contexto, DTO, provider cliente, auditoria e modos de migração.
 
-**Recorte D-016 entregue:** resolvedor puro/adapters opt-in; contexto por requisição; DTO/provider isolados; RPC transacional/auditoria e versão; modos testáveis com aplicação bloqueada no banco; 81 testes novos. Os checkboxes de integração abaixo permanecem abertos onde exigem mudar consumidores atuais ou decidir política operacional. Não interpretar a preparação como migração funcional. Gate de build completo pendente; detalhes em FUNDACAO-IMPLEMENTADA.md.
+**Recorte D-016 entregue:** resolvedor puro/adapters opt-in; contexto por requisição; DTO/provider isolados; RPC transacional/auditoria e versão; modos testáveis com aplicação bloqueada no banco; 81 testes novos. Os checkboxes de integração abaixo permanecem abertos onde exigem mudar consumidores atuais ou decidir política operacional. Não interpretar a preparação como migração funcional. Gate de build completo concluído em D-017; detalhes atuais em INTERFACE-IMPLEMENTADA.md.
 
 **Tarefas:**
 
@@ -136,12 +136,14 @@ Dependências: F0→F1→F2; F2 permite F3 e lotes F4. F5 deve anteceder otimiza
 
 **Escopo:** Evolução da interface existente, mantendo Perfis superadmin-only e horários separados.
 
+**D-017:** editor local/fixtures/testes/build entregue; aceite e homologação autenticada pendentes. RPC integrada e ensaiada em SQL sintético, com correção ainda local e perfis existentes somente leitura. A tarefa de persistência/homologação abaixo permanece aberta por esse limite. Matriz revisada sem carga.
+
 **Tarefas:**
 
-- [ ] Compor INTERFACE-PERFIS com componentes reais do Design System, grupos/páginas expansíveis, contadores e busca local.
-- [ ] Implementar seleção coletiva de escopo explícito, estado indeterminado, descrições e dependências.
-- [ ] Associar respostas ao perfil selecionado, cancelar resultados antigos e impedir save do conjunto errado (CON-002).
-- [ ] Preservar edição em erro/conflito, apresentar concessões/remoções antes de salvar e tratar 409 sem sobrescrever automaticamente.
+- [x] Compor INTERFACE-PERFIS com componentes reais do Design System, grupos/páginas expansíveis, contadores e busca local.
+- [x] Implementar seleção coletiva de escopo explícito, estado indeterminado, descrições e dependências.
+- [x] Associar respostas ao perfil selecionado, cancelar resultados antigos e impedir save do conjunto errado (CON-002).
+- [x] Preservar edição em erro/conflito, apresentar concessões/remoções antes de salvar e tratar 409 sem sobrescrever automaticamente.
 - [ ] Salvar pelo contrato transacional; manter janelas atuais, overrides e restrições administrativas sem nova delegação.
 
 **Arquivos envolvidos:** src/app/superadmin/PageClient.tsx, _components/PerfilEditor.tsx, endpoints de permissões/janelas e composição local/testes. Não alterar src/components/ui/*.

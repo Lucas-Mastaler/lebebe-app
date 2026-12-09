@@ -1,5 +1,7 @@
 # Fundação central de permissões — entrega D-016
 
+> Atualização D-017 (09/12/2026): build completo aprovado e interface isolada implementada. Estado atual em INTERFACE-IMPLEMENTADA.md e STATUS.md; afirmações de pendência/proposta abaixo registram a etapa histórica anterior. Nenhuma ativação operacional autorizada.
+
 09/12/2026. Fase 1 implementada e componentes independentes da Fase 2 entregues. **Não houve integração operacional, concessão funcional, merge ou deploy. Build completo permanece pendente pelos bloqueios descritos abaixo.**
 
 ## 1. Arquitetura entregue

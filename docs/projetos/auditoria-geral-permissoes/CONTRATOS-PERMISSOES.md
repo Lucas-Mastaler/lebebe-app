@@ -1,5 +1,7 @@
 # Catálogo consolidado e contrato do futuro resolvedor
 
+> Atualização D-017 (09/12/2026): build completo aprovado e interface isolada implementada. Estado atual em INTERFACE-IMPLEMENTADA.md e STATUS.md; afirmações de pendência/proposta abaixo registram a etapa histórica anterior. Nenhuma ativação operacional autorizada.
+
 09/12/2026. D-016 aprovou a fundação estrutural, implementada isoladamente. Fonte oficial: `src/lib/auth/permissoes-app.ts` e seu catálogo tipado; `catalogo-proposto-v2.json` é a referência documental anterior, mantida para rastreabilidade. Nenhum consumidor operacional de autorização foi substituído. Estado, contratos executáveis, schema e evidências atuais estão em FUNDACAO-IMPLEMENTADA.md. As seções abaixo preservam a preparação que fundamentou a implementação.
 
 ## Granularidade sem duplicidade

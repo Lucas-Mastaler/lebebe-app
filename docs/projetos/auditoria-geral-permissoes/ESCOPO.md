@@ -1,6 +1,6 @@
 # Escopo — Auditoria geral e evolução de permissões
 
-**Estado:** APROVADO — preparação D-014 e fundação estrutural D-016; ativação funcional não autorizada
+**Estado:** APROVADO — preparação D-014, fundação D-016 e interface DEV/local D-017; ativação funcional não autorizada
 
 Auditoria e planejamento autorizados em 08/12/2026. Complexidade grande; risco crítico por autorização, custos e fluxos operacionais. A preparação foi aprovada. Em 09/12/2026, D-016 autoriza implementar Fase 1 e partes independentes da Fase 2, com testes e migrations aditivas DEV sob os critérios do pedido. O novo sistema de permissões continua sem autorização de ativação.
 
@@ -34,3 +34,7 @@ Continuação do projeto já existente no índice; não criar segundo slug. Base
 ## Base vigente da preparação
 
 Main/PROD 9ea091ef7 e worktree exclusiva da PR #4; o estado ae2823ba acima é a fonte histórica da auditoria. PREPARACAO-BASE e snapshots de09/12 registram o delta sem reinvestigar arquivos intactos.
+
+## Recorte autorizado D-017 — interface antes da migração
+
+Validar build/fundação, corrigir contratos técnicos localizados, implementar editor administrativo isolado, preparar demonstração sintética local, revisar matriz operacional das 92 chaves e explicar decisões pendentes. Validar componentes/contratos/SQL, suíte, typecheck, lint, build e desktop/mobile quando possível. Sem conceder direitos funcionais a perfis reais, sem ativar aplicação, sem migrations PROD, merge/deploy ou mudança de dependências/DS global. Fonte: pedido atual anexado em 09/12/2026; detalhamento em D-017 e INTERFACE-IMPLEMENTADA.md.

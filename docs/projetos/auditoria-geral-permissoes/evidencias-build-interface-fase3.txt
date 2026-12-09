@@ -1,0 +1,528 @@
+Build D-017 — 09/12/2026
+Windows, Node 24.13.0, Next 16.1.4, worktree lebebe-auditoria-documentacao
+Comando: npm run build:safe
+Código: 1d67ed580; commit documental 229a31cba durante execução
+
+Tentativa intermediária (exit 1, excerto):
+
+> le-bebe@0.1.0 build:safe
+> node scripts/dev-safety/run.mjs build
+
+▲ Next.js 16.1.4 (Turbopack)
+- Environments: .env.local
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+
+> Build error occurred
+Error: Turbopack build failed with 8 errors:
+[next]/internal/font/google/caveat_ce39e6a9.module.css:8:9
+Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+   6 |   font-display: swap;
+   7 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.gstatic.com/l/font%3Fkit=WnzQHAc5bAfYB2QRah7pcpNvOx-pjcB9KomBkMTTKQ2ysvY6K_gjvzEJ99YUvUw&skey=7833cd5b856b60c9&v=v23%22,%22preload%22:false,%22has_size_adjust%22:true}) format('woff2');
+>  8 |   unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+     |         ^
+   9 | }
+  10 | /* cyrillic */
+  11 | @font-face {
+
+next/font/google queries have exactly one entry
+
+Debug info:
+- Execution of *AssetContext::process_resolve_result failed
+- Execution of resolve failed
+- Execution of resolve_internal failed
+- Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+- next/font/google queries have exactly one entry
+Error while looking up import map: next/font/google queries have exactly one entry
+
+Debug info:
+- Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+- next/font/google queries have exactly one entry
+
+
+Import traces:
+  Client Component Browser:
+    [next]/internal/font/google/caveat_ce39e6a9.module.css [Client Component Browser]
+    [next]/internal/font/google/caveat_ce39e6a9.js [Client Component Browser]
+    ./src/components/inicio/InicioBoasVindas.tsx [Client Component Browser]
+    ./src/components/inicio/InicioBoasVindas.tsx [Server Component]
+    ./src/app/inicio/page.tsx [Server Component]
+
+  Client Component SSR:
+    [next]/internal/font/google/caveat_ce39e6a9.module.css [Client Component SSR]
+    [next]/internal/font/google/caveat_ce39e6a9.js [Client Component SSR]
+    ./src/components/inicio/InicioBoasVindas.tsx [Client Component SSR]
+    ./src/components/inicio/InicioBoasVindas.tsx [Server Component]
+    ./src/app/inicio/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[next]/internal/font/google/caveat_ce39e6a9.module.css:17:9
+Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+  15 |   font-display: swap;
+  16 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.gstatic.com/l/font%3Fkit=WnzQHAc5bAfYB2QRah7pcpNvOx-pjcB9KomBkMTTKQ2ysvY6K_gqvzEJ99YUvUw&skey=7833cd5b856b60c9&v=v23%22,%22preload%22:false,%22has_size_adjust%22:true}) format('woff2');
+> 17 |   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+     |         ^
+  18 | }
+  19 | /* latin-ext */
+  20 | @font-face {
+
+next/font/google queries have exactly one entry
+
+Debug info:
+- Execution of *AssetContext::process_resolve_result failed
+- Execution of resolve failed
+- Execution of resolve_internal failed
+- Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+- next/font/google queries have exactly one entry
+Error while looking up import map: next/font/google queries have exactly one entry
+
+Debug info:
+- Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+- next/font/google queries have exactly one entry
+
+
+Import traces:
+  Client Component Browser:
+    [next]/internal/font/google/caveat_ce39e6a9.module.css [Client Component Browser]
+    [next]/internal/font/google/caveat_ce39e6a9.js [Client Component Browser]
+    ./src/components/inicio/InicioBoasVindas.tsx [Client Component Browser]
+    ./src/components/inicio/InicioBoasVindas.tsx [Server Component]
+    ./src/app/inicio/page.tsx [Server Component]
+
+  Client Component SSR:
+    [next]/internal/font/google/caveat_ce39e6a9.module.css [Client Component SSR]
+    [next]/internal/font/google/caveat_ce39e6a9.js [Client Component SSR]
+    ./src/components/inicio/InicioBoasVindas.tsx [Client Component SSR]
+    ./src/components/inicio/InicioBoasVindas.tsx [Server Component]
+    ./src/app/inicio/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[next]/internal/font/google/caveat_ce39e6a9.module.css:26:9
+Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+  24 |   font-display: swap;
+  25 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.gstatic.com/l/font%3Fkit=WnzQHAc5bAfYB2QRah7pcpNvOx-pjcB9KomBkMTTKQ2ysvY6K_ggvzEJ99YUvUw&skey=7833cd5b856b60c9&v=v23%22,%22preload%22:false,%22has_size_adjust%22:true}) format('woff2');
+> 26 |   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7
+
+Repetição padrão completa (exit 0):
+
+> le-bebe@0.1.0 build:safe
+> node scripts/dev-safety/run.mjs build
+
+▲ Next.js 16.1.4 (Turbopack)
+- Environments: .env.local
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+✓ Compiled successfully in 46s
+  Running TypeScript ...
+  Collecting page data using 11 workers ...
+[RL] Upstash credentials not found. Rate limiting is DISABLED (fail-open).
+[RL] Upstash credentials not found. Rate limiting is DISABLED (fail-open).
+  Generating static pages using 11 workers (0/130) ...
+  Generating static pages using 11 workers (32/130) 
+[RL] Upstash credentials not found. Rate limiting is DISABLED (fail-open).
+[api-auth] Erro ao validar autenticação: Error: Dynamic server usage: Route /digisac/finalizacoes-automaticas couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_858711b0._.js:37:58146)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_5c010488._.js:12:27145)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:2608)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:4243)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:6608) {
+  description: "Route /digisac/finalizacoes-automaticas couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+  Generating static pages using 11 workers (64/130) 
+[api-auth] Erro ao validar autenticação: Error: Dynamic server usage: Route /configuracoes/procurar-datas couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_858711b0._.js:37:58146)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_5c010488._.js:12:27145)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__4a6db1e3._.js:1:2608)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__4a6db1e3._.js:1:4243)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__926ff373._.js:1:6592) {
+  description: "Route /configuracoes/procurar-datas couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+[api-auth] Erro ao validar autenticação: Error: Dynamic server usage: Route /dashboard couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_858711b0._.js:37:58146)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_5c010488._.js:12:27145)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:2608)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:4243)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__0479bb5d._.js:1:6516) {
+  description: "Route /dashboard couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+[api-auth] Erro ao validar autenticação: Error: Dynamic server usage: Route /hub-vendas couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_858711b0._.js:37:58146)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_5c010488._.js:12:27145)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:2608)
+    at j (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:4737)
+    at l (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:4898)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__4a6db1e3._.js:1:6527) {
+  description: "Route /hub-vendas couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+[HUB VENDAS ACESSO] negado nivel=visualizacao motivo=unauthenticated
+[api-auth] Erro ao validar autenticação: Error: Dynamic server usage: Route /horarios-agendamentos couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_858711b0._.js:37:58146)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_5c010488._.js:12:27145)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:2608)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:4243)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__f0ca8e68._.js:1:6554) {
+  description: "Route /horarios-agendamentos couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+[api-auth] Erro ao validar autenticação: Error: Dynamic server usage: Route /inicio couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_858711b0._.js:37:58146)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_5c010488._.js:12:27145)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__619d5d8d._.js:1:1438)
+    at stringify (<anonymous>) {
+  description: "Route /inicio couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+[api-auth] Erro ao validar autenticação: Error: Dynamic server usage: Route /chamados-finalizados couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_858711b0._.js:37:58146)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_5c010488._.js:12:27145)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__4a6db1e3._.js:1:2608)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__4a6db1e3._.js:1:4243)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__1823acf2._.js:1:6560) {
+  description: "Route /chamados-finalizados couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+[api-auth] Erro ao validar autenticação: Error: Dynamic server usage: Route /inteligencia-comercial couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_858711b0._.js:37:58146)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_5c010488._.js:12:27145)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:2608)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:4243)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__73a40729._.js:1:6565) {
+  description: "Route /inteligencia-comercial couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+[api-auth] Erro ao validar autenticação: Error: Dynamic server usage: Route /pos-venda/atendimento-automatico couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_858711b0._.js:37:58146)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_5c010488._.js:12:27145)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:2608)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:4243)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__fe262a5c._.js:1:7410) {
+  description: "Route /pos-venda/atendimento-automatico couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+[api-auth] Erro ao validar autenticação: Error: Dynamic server usage: Route /pos-venda/importar-nfe-matic couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_858711b0._.js:37:58146)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_5c010488._.js:12:27145)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:2608)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:4243)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__ab6cd5e8._.js:1:6591) {
+  description: "Route /pos-venda/importar-nfe-matic couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+[api-auth] Erro ao validar autenticação: Error: Dynamic server usage: Route /pos-venda/importar-nfe couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_858711b0._.js:37:58146)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_5c010488._.js:12:27145)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:2608)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:4243)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__24ff7f59._.js:1:6568) {
+  description: "Route /pos-venda/importar-nfe couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+[api-auth] Erro ao validar autenticação: Error: Dynamic server usage: Route /pos-venda couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_858711b0._.js:37:58146)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_5c010488._.js:12:27145)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:2608)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:4243)
+    at d (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__70426f85._.js:1:5492) {
+  description: "Route /pos-venda couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+  Generating static pages using 11 workers (97/130) 
+[api-auth] Erro ao validar autenticação: Error: Dynamic server usage: Route /agendamentos couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_858711b0._.js:37:58146)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_5c010488._.js:12:27145)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__3ba7d06c._.js:1:2608)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__3ba7d06c._.js:1:4243)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__3ba7d06c._.js:1:6474) {
+  description: "Route /agendamentos couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+[api-auth] Erro ao validar autenticação: Error: Dynamic server usage: Route /procurar-datas/auditoria couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_858711b0._.js:37:58146)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_5c010488._.js:12:27145)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:2608)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:4243)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__ad2095d8._.js:1:6576) {
+  description: "Route /procurar-datas/auditoria couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+[RL] Upstash credentials not found. Rate limiting is DISABLED (fail-open).
+[api-auth] Erro ao validar autenticação: Error: Dynamic server usage: Route /procurar-datas couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_858711b0._.js:37:58146)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_5c010488._.js:12:27145)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:2608)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:4243)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__c7cc6055._.js:1:6536) {
+  description: "Route /procurar-datas couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+[api-auth] Erro ao validar autenticação: Error: Dynamic server usage: Route /promocoes-do-mes couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_858711b0._.js:37:58146)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_5c010488._.js:12:27145)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:2608)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__546c7285._.js:1:4243)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__e11d9a52._.js:1:6544) {
+  description: "Route /promocoes-do-mes couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+[api-auth] Erro ao validar autenticação: Error: Dynamic server usage: Route /promocoes-mes/view couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_858711b0._.js:37:58146)
+    at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_5c010488._.js:12:27145)
+    at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\[root-of-the-server]__156ee5e1._.js:1:1499)
+    at stringify (<anonymous>) {
+  description: "Route /promocoes-mes/view couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+✓ Generating static pages using 11 workers (130/130) in 1707.5ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /acesso-negado
+├ ƒ /agendamentos
+├ ○ /agente
+├ ƒ /api/agendamentos/pesquisar
+├ ƒ /api/atendimento-presencial/atendimentos
+├ ƒ /api/atendimento-presencial/atendimentos/[id]
+├ ƒ /api/atendimento-presencial/atendimentos/[id]/concluir
+├ ƒ /api/atendimento-presencial/atendimentos/[id]/rascunho
+├ ƒ /api/atendimento-presencial/atendimentos/rascunhos
+├ ƒ /api/atendimento-presencial/clientes
+├ ƒ /api/atendimento-presencial/clientes/[id]
+├ ƒ /api/atendimento-presencial/clientes/[id]/criancas
+├ ƒ /api/atendimento-presencial/clientes/[id]/essenciais
+├ ƒ /api/atendimento-presencial/clientes/[id]/historico
+├ ƒ /api/atendimento-presencial/consultoras-recentes
+├ ƒ /api/atendimento-presencial/fluxo-lojas
+├ ƒ /api/atendimento-presencial/fluxo-lojas/atendimentos
+├ ƒ /api/atendimento-presencial/fluxo-lojas/atendimentos/[id]
+├ ƒ /api/atendimento-presencial/fluxo-lojas/atualizar
+├ ƒ /api/atendimento-presencial/negociacoes
+├ ƒ /api/auditoria/registrar
+├ ƒ /api/auth/agente
+├ ƒ /api/auth/convite/[token]
+├ ƒ /api/auth/convite/[token]/confirm
+├ ƒ /api/auth/logout
+├ ƒ /api/auth/recuperar-senha
+├ ƒ /api/autocomplete/departments
+├ ƒ /api/autocomplete/users
+├ ƒ /api/chamados-finalizados/agendamentos
+├ ƒ /api/chamados-finalizados/pesquisar
+├ ƒ /api/configuracoes/procurar-datas
+├ ƒ /api/configuracoes/procurar-datas/[chave]
+├ ƒ /api/configuracoes/procurar-datas/auditoria
+├ ƒ /api/configuracoes/procurar-datas/config-normalizada
+├ ƒ /api/configuracoes/procurar-datas/importar
+├ ƒ /api/configuracoes/procurar-datas/snapshot
+├ ƒ /api/cron/atendimento-presencial-limpar-rascunhos
+├ ƒ /api/cron/auto-logout
+├ ƒ /api/cron/digisac-finalizacoes-automaticas
+├ ƒ /api/cron/hub-vendas-preparar-fila
+├ ƒ /api/cron/hub-vendas-processar-fila
+├ ƒ /api/cron/hub-vendas-recuperar-filas
+├ ƒ /api/cron/hub-vendas-resumo-diario
+├ ƒ /api/cron/hub-vendas-status
+├ ƒ /api/cron/posvenda-inatividade
+├ ƒ /api/dashboard/estatisticas
+├ ƒ /api/dashboard/estatisticas/servicos
+├ ƒ /api/dashboard/pesquisar
+├ ƒ /api/dashboard/vacuo-ativo
+├ ƒ /api/departments
+├ ƒ /api/digisac/finalizacoes-automaticas
+├ ƒ /api/digisac/finalizacoes-automaticas/[id]/fechar
+├ ƒ /api/digisac/finalizacoes-automaticas/[id]/verificar-status
+├ ƒ /api/digisac/finalizacoes-automaticas/conexoes
+├ ƒ /api/digisac/finalizacoes-automaticas/diagnostico
+├ ƒ /api/digisac/finalizacoes-automaticas/execucoes
+├ ƒ /api/digisac/finalizacoes-automaticas/executar
+├ ƒ /api/digisac/finalizacoes-automaticas/fechar-selecionados
+├ ƒ /api/digisac/finalizacoes-automaticas/registrar-pendentes
+├ ƒ /api/digisac/finalizacoes-automaticas/resumo
+├ ƒ /api/digisac/schedule
+├ ƒ /api/digisac/webhook
+├ ƒ /api/digisac/webhook/posvenda
+├ ƒ /api/google/apps-script/executar
+├ ƒ /api/google/calendar/reagendar-cliente
+├ ƒ /api/hub-vendas/alertas
+├ ƒ /api/hub-vendas/alertas/teste
+├ ƒ /api/hub-vendas/filas
+├ ƒ /api/hub-vendas/filas/[id]
+├ ƒ /api/hub-vendas/filas/[id]/acao
+├ ƒ /api/hub-vendas/limite
+├ ƒ /api/hub-vendas/pausar
+├ ƒ /api/hub-vendas/reativar
+├ ƒ /api/hub-vendas/resumo
+├ ƒ /api/hub-vendas/status
+├ ƒ /api/interno/pedidos-personalizados/produto-sgi/checkpoint
+├ ƒ /api/interno/pedidos-personalizados/produto-sgi/proximo
+├ ƒ /api/matic/importar-nfe
+├ ƒ /api/matic/importar-via-appscript
+├ ƒ /api/matic/sku
+├ ƒ /api/matic/sku/[codigo]
+├ ƒ /api/me/permissoes
+├ ƒ /api/nfe/importar
+├ ƒ /api/pedidos-personalizados/anexos/[anexoId]
+├ ƒ /api/pedidos-personalizados/catalogo/lebebe-exclusive
+├ ƒ /api/pedidos-personalizados/decorisi/opcoes
+├ ƒ /api/pedidos-personalizados/decorisi/pedidos
+├ ƒ /api/pedidos-personalizados/decorisi/pedidos/[id]
+├ ƒ /api/pedidos-personalizados/decorisi/pedidos/[id]/fechar
+├ ƒ /api/pedidos-personalizados/decorisi/pedidos/[id]/itens/[itemId]/anexos
+├ ƒ /api/pedidos-personalizados/decorisi/pedidos/[id]/itens/[itemId]/anexos/[anexoId]
+├ ƒ /api/pedidos-personalizados/decorisi/referencias
+├ ƒ /api/pedidos-personalizados/gestao/anexos/[anexoId]
+├ ƒ /api/pedidos-personalizados/gestao/pedidos/[id]/tapetes/[tapeteId]/anexos
+├ ƒ /api/pedidos-personalizados/opcoes
+├ ƒ /api/pedidos-personalizados/pedidos
+├ ƒ /api/pedidos-personalizados/pedidos/[id]
+├ ƒ /api/pedidos-personalizados/pedidos/[id]/administrativo
+├ ƒ /api/pedidos-personalizados/pedidos/[id]/comercial
+├ ƒ /api/pedidos-personalizados/pedidos/[id]/cotacao
+├ ƒ /api/pedidos-personalizados/pedidos/[id]/observacoes
+├ ƒ /api/pedidos-personalizados/pedidos/[id]/produto-sgi
+├ ƒ /api/pedidos-personalizados/pedidos/[id]/produtos
+├ ƒ /api/pedidos-personalizados/pedidos/[id]/status
+├ ƒ /api/pedidos-personalizados/pedidos/[id]/tapetes/[tapeteId]/anexos
+├ ƒ /api/pedidos-personalizados/pedidos/contagem-status
+├ ƒ /api/pedidos-personalizados/storage/limpar-pendencias
+├ ƒ /api/pos-venda/atendimento-automatico/[id]/bloquear-24h
+├ ƒ /api/pos-venda/atendimento-automatico/[id]/bloquear-cliente
+├ ƒ /api/pos-venda/atendimento-automatico/[id]/desbloquear-cliente
+├ ƒ /api/pos-venda/atendimento-automatico/[id]/parar
+├ ƒ /api/pos-venda/atendimento-automatico/listar
+├ ƒ /api/procurar-datas/auditoria
+├ ƒ /api/procurar-datas/auditoria-legado
+├ ƒ /api/procurar-datas/buscar-cep
+├ ƒ /api/procurar-datas/calcular-tempo
+├ ƒ /api/procurar-datas/interno/deslocamentos/calcular/v1
+├ ƒ /api/procurar-datas/localizacao-maps
+├ ƒ /api/procurar-datas/opcoes
+├ ƒ /api/procurar-datas/performance
+├ ƒ /api/procurar-datas/pesquisar
+├ ƒ /api/procurar-datas/pre-agendar
+├ ƒ /api/procurar-datas/progresso
+├ ƒ /api/procurar-datas/v2/auditar-run
+├ ƒ /api/procurar-datas/v2/comparar
+├ ƒ /api/procurar-datas/v2/diagnostico
+├ ƒ /api/procurar-datas/v2/disponibilidade-diagnostico
+├ ƒ /api/procurar-datas/v2/pesquisar
+├ ƒ /api/procurar-datas/v2/pesquisar-compat
+├ ƒ /api/procurar-datas/v2/pesquisar-compat-async
+├ ƒ /api/procurar-datas/v2/progresso-compat
+├ ƒ /api/procurar-datas/validar-endereco
+├ ƒ /api/procurar-datas/valor-inicial
+├ ƒ /api/promocoes-mes
+├ ƒ /api/promocoes-mes/[id]
+├ ƒ /api/promocoes-mes/reconciliar
+├ ƒ /api/promocoes-mes/vigentes
+├ ƒ /api/recebimento
+├ ƒ /api/recebimento/[id]
+├ ƒ /api/recebimento/[id]/agenda
+├ ƒ /api/recebimento/[id]/cancelar
+├ ƒ /api/recebimento/[id]/check-inactivity
+├ ƒ /api/recebimento/[id]/finalizar
+├ ƒ /api/recebimento/[id]/item/[itemId]
+├ ƒ /api/recebimento/[id]/item/[itemId]/conferir-todos
+├ ƒ /api/recebimento/[id]/item/[itemId]/volume/[volumeNumero]
+├ ƒ /api/recebimento/[id]/os/[osNumero]
+├ ƒ /api/recebimento/[id]/pausas/[pausaId]
+├ ƒ /api/recebimento/[id]/recalcular
+├ ƒ /api/recebimento/[id]/timer
+├ ƒ /api/recebimento/categorias
+├ ƒ /api/recebimento/categorias/historico
+├ ƒ /api/recebimento/consultar-chave
+├ ƒ /api/recebimento/importar-xml
+├ ƒ /api/recebimento/notas-vinculadas
+├ ƒ /api/recebimento/problemas-pendentes
+├ ƒ /api/recebimento/problemas-pendentes/resolver
+├ ƒ /api/sgi/agendamentos-futuros
+├ ƒ /api/sgi/classificacao-referencia/importar
+├ ƒ /api/sgi/classificar-pendentes
+├ ƒ /api/sgi/classificar-vendas
+├ ƒ /api/sgi/digisac/chamados-ciclo
+├ ƒ /api/sgi/digisac/mensagens
+├ ƒ /api/sgi/digisac/processar-fila
+├ ƒ /api/sgi/digisac/sincronizar-venda
+├ ƒ /api/sgi/digisac/sync-status
+├ ƒ /api/sgi/filtros
+├ ƒ /api/sgi/ia/analise-status
+├ ƒ /api/sgi/ia/iniciar-analise
+├ ƒ /api/sgi/ia/processar-proximo
+├ ƒ /api/sgi/observacoes
+├ ƒ /api/sgi/observacoes/[id]
+├ ƒ /api/sgi/observacoes/cliente
+├ ƒ /api/sgi/vendas
+├ ƒ /api/sgi/vendas/[numero_lancamento]
+├ ƒ /api/superadmin/adicionar-usuario
+├ ƒ /api/superadmin/diagnostico/access-window
+├ ƒ /api/superadmin/diagnostico/module-access
+├ ƒ /api/superadmin/modulos
+├ ƒ /api/superadmin/perfis
+├ ƒ /api/superadmin/perfis/[id]/capacidades
+├ ƒ /api/superadmin/perfis/[id]/janelas
+├ ƒ /api/superadmin/perfis/[id]/permissoes
+├ ƒ /api/superadmin/reenviar-convite
+├ ƒ /api/superadmin/unidades
+├ ƒ /api/superadmin/usuarios
+├ ƒ /api/superadmin/usuarios/[id]/perfil
+├ ƒ /api/superadmin/usuarios/[id]/role
+├ ƒ /api/superadmin/usuarios/[id]/status
+├ ƒ /api/superadmin/usuarios/[id]/unidades
+├ ƒ /api/superadmin/usuarios/perfis-disponiveis
+├ ƒ /api/users
+├ ƒ /api/usuarios-info
+├ ƒ /atendimento-presencial/clientes
+├ ƒ /atendimento-presencial/fluxo-lojas
+├ ƒ /atendimento-presencial/prancheta
+├ ƒ /atendimento-presencial/prancheta/teste-produtos-essenciais
+├ ƒ /atendimento-presencial/registros
+├ ƒ /auth/callback
+├ ƒ /chamados-finalizados
+├ ƒ /configuracoes/procurar-datas
+├ ƒ /convite/[token]
+├ ƒ /dashboard
+├ ○ /definir-senha
+├ ƒ /demonstracao-perfis
+├ ƒ /design-system
+├ ƒ /digisac/finalizacoes-automaticas
+├ ○ /fora-do-horario
+├ ƒ /horarios-agendamentos
+├ ƒ /hub-vendas
+├ ƒ /inicio
+├ ƒ /inteligencia-comercial
+├ ○ /login
+├ ƒ /pedidos-personalizados
+├ ƒ /pedidos-personalizados/novo
+├ ƒ /pos-venda
+├ ƒ /pos-venda/atendimento-automatico
+├ ƒ /pos-venda/importar-nfe
+├ ƒ /pos-venda/importar-nfe-matic
+├ ○ /preview-pv-batido
+├ ƒ /procurar-datas
+├ ƒ /procurar-datas/auditoria
+├ ƒ /procurar-datas/dev-v2
+├ ƒ /procurar-datas/performance
+├ ƒ /promocoes-do-mes
+├ ƒ /promocoes-mes/view
+├ ƒ /recebimento
+├ ƒ /recebimento/[id]
+├ ƒ /recebimento/produtos
+├ ○ /recuperar-senha
+├ ○ /resetar-senha
+└ ƒ /superadmin
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand

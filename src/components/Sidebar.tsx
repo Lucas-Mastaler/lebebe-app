@@ -68,9 +68,11 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
     async function handleLogout() {
         setLoggingOut(true);
         try {
-            await fetch('/api/auth/logout', {
+            const response = await fetch('/api/auth/logout', {
                 method: 'POST',
             });
+            if (!response.ok) throw new Error('Logout não confirmado');
+            window.dispatchEvent(new Event('permissoes-logout'));
             router.push('/login');
             router.refresh();
         } catch (error) {

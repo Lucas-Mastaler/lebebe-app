@@ -4,6 +4,8 @@ import { Suspense, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
+import { ProviderPermissoes } from '@/lib/auth/permissoes/ProviderPermissoes';
+import { carregarPermissoesCliente } from '@/lib/auth/permissoes/carregar-cliente';
 
 export function LayoutWrapper({ children }: { children: React.ReactNode }) {
     const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -59,7 +61,7 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
     }
 
     return (
-        <>
+        <ProviderPermissoes carregar={carregarPermissoesCliente}>
             <Suspense fallback={null}>
                 <Sidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
             </Suspense>
@@ -73,6 +75,6 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
                     {children}
                 </div>
             </main>
-        </>
+        </ProviderPermissoes>
     );
 }

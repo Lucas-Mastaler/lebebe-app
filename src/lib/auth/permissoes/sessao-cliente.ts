@@ -32,6 +32,7 @@ export function criarSessaoPermissoes(carregar: () => Promise<PermissoesDTO>, va
     obterEstado: () => estado,
     assinar: (ouvir: () => void) => { ouvintes.add(ouvir); return () => { ouvintes.delete(ouvir) } },
     atualizar, invalidar,
+    reiniciar: () => { geracao++; pendente = null; validoAte = 0; publicar({ estado:'carregando',dados:null }); return atualizar(true) },
     aoFoco: () => atualizar(true),
     aoAlterarVersao: (versao: string) => versao !== estado.dados?.versao ? invalidar() : Promise.resolve(),
     sair: () => { geracao++; pendente = null; validoAte = 0; publicar({ estado: 'desconectado', dados: null }) },

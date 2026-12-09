@@ -1,0 +1,55 @@
+{
+  "referenceDate": "2026-12-08",
+  "pages": 40,
+  "capabilities": 130,
+  "permissionKeys": 92,
+  "independentKeys": 70,
+  "sourceFilesAST": 743,
+  "apiFiles": 189,
+  "findings": 38,
+  "priorities": {
+    "P1": 19,
+    "P2": 16,
+    "P3": 3
+  },
+  "sourcePointersChecked": 384,
+  "jsonFilesParsed": [
+    "ACHADOS.json",
+    "compatibilidade-estatica-schema.json",
+    "evidencias-advisors-20261208.json",
+    "evidencias-ambientes-20261208.json",
+    "evidencias-npm-audit.json",
+    "evidencias-planos-estimados-20261208.json",
+    "evidencias-prod-config-20261208.json",
+    "evidencias-prod-config.json",
+    "evidencias-prod-estatisticas-20261208.json",
+    "evidencias-prod-metadados-20261208.json",
+    "evidencias-prod-schema.json",
+    "evidencias-sql-isolado.json",
+    "evidencias-testes.json",
+    "inventario-estatico.json",
+    "inventario-funcional.json",
+    "reconciliacao-migrations.json"
+  ],
+  "baselineExistingFilesChecked": 1458,
+  "baselineChangedOnlyIndex": [
+    "docs\\projetos\\README.md"
+  ],
+  "unexpectedExistingChanges": [],
+  "newGitStatusLines": [],
+  "sensitiveMarkerFiles": {},
+  "errors": [],
+  "ownTemporaryDirectory": "C:\\Users\\lebeb\\AppData\\Local\\Temp\\lebebe-auditoria-aw7z0h6y",
+  "temporaryCleanup": "blocked by automatic policy review; no more specific reason provided; deletion not completed and no bypass attempted",
+  "applicationCodeEdited": false,
+  "migrationsExecuted": false,
+  "remoteWrites": false,
+  "commitPushDeploy": false,
+  "limits": "Semantic coverage and operational/environment limitations remain those in COBERTURA; source/link/JSON checks are not E2E or production validation.",
+  "temporaryStillExists": true,
+  "persistentDocumentationFiles": 37,
+  "finalBaselineChanged": [
+    "docs\\projetos\\README.md"
+  ],
+  "finalUnexpectedExistingChanges": []
+}

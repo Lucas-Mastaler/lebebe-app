@@ -1,0 +1,592 @@
+{
+  "metodo": "Name/version comparison only, NOT a list of pending SQL. Verify objects/definitions before applying. DEV unavailable.",
+  "local_count": 148,
+  "prod_count": 117,
+  "so_local": [
+    {
+      "arquivo": "supabase/migrations/001_initial_schema.sql",
+      "version": "001",
+      "name": "initial_schema"
+    },
+    {
+      "arquivo": "supabase/migrations/002_fix_rls_recursion.sql",
+      "version": "002",
+      "name": "fix_rls_recursion"
+    },
+    {
+      "arquivo": "supabase/migrations/003_add_invite_tracking.sql",
+      "version": "003",
+      "name": "add_invite_tracking"
+    },
+    {
+      "arquivo": "supabase/migrations/004_add_invite_token.sql",
+      "version": "004",
+      "name": "add_invite_token"
+    },
+    {
+      "arquivo": "supabase/migrations/005_add_invite_token_used_at.sql",
+      "version": "005",
+      "name": "add_invite_token_used_at"
+    },
+    {
+      "arquivo": "supabase/migrations/006_auto_logout_audit.sql",
+      "version": "006",
+      "name": "auto_logout_audit"
+    },
+    {
+      "arquivo": "supabase/migrations/007_fix_sessoes_logout_unique.sql",
+      "version": "007",
+      "name": "fix_sessoes_logout_unique"
+    },
+    {
+      "arquivo": "supabase/migrations/008_create_usuarios_info.sql",
+      "version": "008",
+      "name": "create_usuarios_info"
+    },
+    {
+      "arquivo": "supabase/migrations/009_recebimento_matic.sql",
+      "version": "009",
+      "name": "recebimento_matic"
+    },
+    {
+      "arquivo": "supabase/migrations/010_nfe_itens_nitem_unique.sql",
+      "version": "010",
+      "name": "nfe_itens_nitem_unique"
+    },
+    {
+      "arquivo": "supabase/migrations/011_add_volumes_por_item_to_recebimento_itens.sql",
+      "version": "011",
+      "name": "add_volumes_por_item_to_recebimento_itens"
+    },
+    {
+      "arquivo": "supabase/migrations/012_fix_status_constraint_add_cancelado.sql",
+      "version": "012",
+      "name": "fix_status_constraint_add_cancelado"
+    },
+    {
+      "arquivo": "supabase/migrations/013_create_recebimento_os.sql",
+      "version": "013",
+      "name": "create_recebimento_os"
+    },
+    {
+      "arquivo": "supabase/migrations/014_add_prateleira.sql",
+      "version": "014",
+      "name": "add_prateleira"
+    },
+    {
+      "arquivo": "supabase/migrations/015_problemas_pendentes_recebimento.sql",
+      "version": "015",
+      "name": "problemas_pendentes_recebimento"
+    },
+    {
+      "arquivo": "supabase/migrations/016_add_refs_display.sql",
+      "version": "016",
+      "name": "add_refs_display"
+    },
+    {
+      "arquivo": "supabase/migrations/016_digisac_triagem_loja.sql",
+      "version": "016",
+      "name": "digisac_triagem_loja"
+    },
+    {
+      "arquivo": "supabase/migrations/017_fix_rls_recebimento_os.sql",
+      "version": "017",
+      "name": "fix_rls_recebimento_os"
+    },
+    {
+      "arquivo": "supabase/migrations/018_add_numero_recebimento.sql",
+      "version": "018",
+      "name": "add_numero_recebimento"
+    },
+    {
+      "arquivo": "supabase/migrations/019_sgi_inteligencia_comercial.sql",
+      "version": "019",
+      "name": "sgi_inteligencia_comercial"
+    },
+    {
+      "arquivo": "supabase/migrations/021_procurar_datas_config.sql",
+      "version": "021",
+      "name": "procurar_datas_config"
+    },
+    {
+      "arquivo": "supabase/migrations/20260626170000_hardening_rls_grants_fase_0_4_audit_tables.sql",
+      "version": "20260626170000",
+      "name": "hardening_rls_grants_fase_0_4_audit_tables"
+    },
+    {
+      "arquivo": "supabase/migrations/20260626180000_hardening_revoke_audit_views_fase_0_4.sql",
+      "version": "20260626180000",
+      "name": "hardening_revoke_audit_views_fase_0_4"
+    },
+    {
+      "arquivo": "supabase/migrations/20260708210000_create_digisac_finalizacoes_execucoes.sql",
+      "version": "20260708210000",
+      "name": "create_digisac_finalizacoes_execucoes"
+    },
+    {
+      "arquivo": "supabase/migrations/20260715120000_add_superadmin_users_units.sql",
+      "version": "20260715120000",
+      "name": "add_superadmin_users_units"
+    },
+    {
+      "arquivo": "supabase/migrations/20260715130000_ensure_menu_catalog_modules.sql",
+      "version": "20260715130000",
+      "name": "ensure_menu_catalog_modules"
+    },
+    {
+      "arquivo": "supabase/migrations/20260715140000_fix_profile_visible_menu_modules.sql",
+      "version": "20260715140000",
+      "name": "fix_profile_visible_menu_modules"
+    },
+    {
+      "arquivo": "supabase/migrations/20260715150000_order_profile_modules_like_sidebar.sql",
+      "version": "20260715150000",
+      "name": "order_profile_modules_like_sidebar"
+    },
+    {
+      "arquivo": "supabase/migrations/20260715160000_add_atendimento_presencial_modules.sql",
+      "version": "20260715160000",
+      "name": "add_atendimento_presencial_modules"
+    },
+    {
+      "arquivo": "supabase/migrations/20260715170000_create_atendimento_presencial_clientes.sql",
+      "version": "20260715170000",
+      "name": "create_atendimento_presencial_clientes"
+    },
+    {
+      "arquivo": "supabase/migrations/20260716100000_conclude_atendimento_presencial.sql",
+      "version": "20260716100000",
+      "name": "conclude_atendimento_presencial"
+    },
+    {
+      "arquivo": "supabase/migrations/20260717120000_atendimento_presencial_melhorias_ficha_edicao.sql",
+      "version": "20260717120000",
+      "name": "atendimento_presencial_melhorias_ficha_edicao"
+    },
+    {
+      "arquivo": "supabase/migrations/20260718100000_atendimento_presencial_consultora_nome.sql",
+      "version": "20260718100000",
+      "name": "atendimento_presencial_consultora_nome"
+    },
+    {
+      "arquivo": "supabase/migrations/20260722190000_atendimento_presencial_concluir_perfil.sql",
+      "version": "20260722190000",
+      "name": "atendimento_presencial_concluir_perfil"
+    },
+    {
+      "arquivo": "supabase/migrations/20260729210000_hub_vendas_fase4_processamento.sql",
+      "version": "20260729210000",
+      "name": "hub_vendas_fase4_processamento"
+    },
+    {
+      "arquivo": "supabase/migrations/20260729213000_hub_vendas_fase4_retry_counter_fix.sql",
+      "version": "20260729213000",
+      "name": "hub_vendas_fase4_retry_counter_fix"
+    },
+    {
+      "arquivo": "supabase/migrations/20260730120000_hub_vendas_adiciona_nome_mensagem_recuperacao.sql",
+      "version": "20260730120000",
+      "name": "hub_vendas_adiciona_nome_mensagem_recuperacao"
+    },
+    {
+      "arquivo": "supabase/migrations/20260806140000_hub_vendas_gestao_modulo.sql",
+      "version": "20260806140000",
+      "name": "hub_vendas_gestao_modulo"
+    },
+    {
+      "arquivo": "supabase/migrations/20260806150000_hub_vendas_alertas.sql",
+      "version": "20260806150000",
+      "name": "hub_vendas_alertas"
+    },
+    {
+      "arquivo": "supabase/migrations/20260806170000_hub_vendas_auditoria_transacional.sql",
+      "version": "20260806170000",
+      "name": "hub_vendas_auditoria_transacional"
+    },
+    {
+      "arquivo": "supabase/migrations/20260909180000_harden_google_oauth_setup.sql",
+      "version": "20260909180000",
+      "name": "harden_google_oauth_setup"
+    },
+    {
+      "arquivo": "supabase/migrations/20261015182000_atendimento_presencial_normalizador_entradas.sql",
+      "version": "20261015182000",
+      "name": "atendimento_presencial_normalizador_entradas"
+    },
+    {
+      "arquivo": "supabase/migrations/20261015185406_atendimento_presencial_contratos_fluxo_v2.sql",
+      "version": "20261015185406",
+      "name": "atendimento_presencial_contratos_fluxo_v2"
+    },
+    {
+      "arquivo": "supabase/migrations/20261015203309_atendimento_presencial_criancas_permanentes.sql",
+      "version": "20261015203309",
+      "name": "atendimento_presencial_criancas_permanentes"
+    },
+    {
+      "arquivo": "supabase/migrations/20261015212015_atendimento_presencial_presente_idade_aproximada.sql",
+      "version": "20261015212015",
+      "name": "atendimento_presencial_presente_idade_aproximada"
+    }
+  ],
+  "so_prod": [
+    {
+      "name": "digisac_base_sync_tabelas",
+      "version": "20260602181812"
+    },
+    {
+      "name": "remove_posVenda_tickets_comercial",
+      "version": "20260602201146"
+    },
+    {
+      "name": "classificacao_produtos_e_observacoes",
+      "version": "20260602211016"
+    },
+    {
+      "name": "enable_unaccent_extension",
+      "version": "20260603121132"
+    },
+    {
+      "name": "021_ia_bebe_e_clientes_comerciais",
+      "version": "20260605130348"
+    },
+    {
+      "name": "add_deposito_coords_to_procurar_datas_config",
+      "version": "20260612200227"
+    },
+    {
+      "name": "add_motor_fields_search_execution_audit",
+      "version": "20260626130504"
+    },
+    {
+      "name": "criar_digisac_fechamentos_automaticos",
+      "version": "20260703211526"
+    },
+    {
+      "name": "hub_vendas_fase4_registrar_erro_fila_retry_counter_fix",
+      "version": "20260729194911"
+    },
+    {
+      "name": "criar_cache_precos_sgi",
+      "version": "20260812144103"
+    },
+    {
+      "name": "sgi_produtos_cache_authenticated_read",
+      "version": "20260812150240"
+    },
+    {
+      "name": "20260909180000_harden_google_oauth_setup",
+      "version": "20260909180654"
+    },
+    {
+      "name": "p1_entrega2_fonte_20261015185406",
+      "version": "20261016143217"
+    },
+    {
+      "name": "promocoes_mes_view",
+      "version": "20261202185125"
+    }
+  ],
+  "mesmo_nome_versao_distinta": [
+    {
+      "arquivo": "supabase/migrations/020_ia_analise_chamados.sql",
+      "name": "ia_analise_chamados",
+      "local_version": "020",
+      "prod_version": "20260603203026"
+    },
+    {
+      "arquivo": "supabase/migrations/20260623180000_ia_consolidado_campos_comerciais.sql",
+      "name": "ia_consolidado_campos_comerciais",
+      "local_version": "20260623180000",
+      "prod_version": "20260623193732"
+    },
+    {
+      "arquivo": "supabase/migrations/20260623200000_ia_negociacoes_comerciais.sql",
+      "name": "ia_negociacoes_comerciais",
+      "local_version": "20260623200000",
+      "prod_version": "20260623205845"
+    },
+    {
+      "arquivo": "supabase/migrations/20260626140000_create_procurar_datas_auditoria_operacional.sql",
+      "name": "create_procurar_datas_auditoria_operacional",
+      "local_version": "20260626140000",
+      "prod_version": "20260626135209"
+    },
+    {
+      "arquivo": "supabase/migrations/20260626150000_fix_procurar_datas_auditoria_operacional.sql",
+      "name": "fix_procurar_datas_auditoria_operacional",
+      "local_version": "20260626150000",
+      "prod_version": "20260626142120"
+    },
+    {
+      "arquivo": "supabase/migrations/20260626160000_hardening_rls_grants_fase_0_3.sql",
+      "name": "hardening_rls_grants_fase_0_3",
+      "local_version": "20260626160000",
+      "prod_version": "20260626151029"
+    },
+    {
+      "arquivo": "supabase/migrations/20260629120000_create_app_permissions_schema.sql",
+      "name": "create_app_permissions_schema",
+      "local_version": "20260629120000",
+      "prod_version": "20260629140218"
+    },
+    {
+      "arquivo": "supabase/migrations/20260629130000_create_access_profiles_schema.sql",
+      "name": "create_access_profiles_schema",
+      "local_version": "20260629130000",
+      "prod_version": "20260629141757"
+    },
+    {
+      "arquivo": "supabase/migrations/20260629140000_seed_access_profile_permissions.sql",
+      "name": "seed_access_profile_permissions",
+      "local_version": "20260629140000",
+      "prod_version": "20260629142955"
+    },
+    {
+      "arquivo": "supabase/migrations/20260629150000_seed_procurar_datas_auditoria_module.sql",
+      "name": "seed_procurar_datas_auditoria_module",
+      "local_version": "20260629150000",
+      "prod_version": "20260629211220"
+    },
+    {
+      "arquivo": "supabase/migrations/20260715180000_create_atendimento_presencial_atendimentos.sql",
+      "name": "create_atendimento_presencial_atendimentos",
+      "local_version": "20260715180000",
+      "prod_version": "20260715184751"
+    },
+    {
+      "arquivo": "supabase/migrations/20260715181000_harden_atendimento_presencial_atendimentos.sql",
+      "name": "harden_atendimento_presencial_atendimentos",
+      "local_version": "20260715181000",
+      "prod_version": "20260715184940"
+    },
+    {
+      "arquivo": "supabase/migrations/20260722203000_atendimento_presencial_criancas_presente_data.sql",
+      "name": "atendimento_presencial_criancas_presente_data",
+      "local_version": "20260722203000",
+      "prod_version": "20260722225810"
+    },
+    {
+      "arquivo": "supabase/migrations/20260723120000_atendimento_presencial_clientes_origem.sql",
+      "name": "atendimento_presencial_clientes_origem",
+      "local_version": "20260723120000",
+      "prod_version": "20260812203926"
+    },
+    {
+      "arquivo": "supabase/migrations/20260728120000_hub_vendas_fase2_conversao_rpc.sql",
+      "name": "hub_vendas_fase2_conversao_rpc",
+      "local_version": "20260728120000",
+      "prod_version": "20260728181501"
+    },
+    {
+      "arquivo": "supabase/migrations/20260728180000_hub_vendas_fase3_preparacao.sql",
+      "name": "hub_vendas_fase3_preparacao",
+      "local_version": "20260728180000",
+      "prod_version": "20260728215510"
+    },
+    {
+      "arquivo": "supabase/migrations/20260729183000_hub_vendas_corrige_ambiguidade_conversao.sql",
+      "name": "hub_vendas_corrige_ambiguidade_conversao",
+      "local_version": "20260729183000",
+      "prod_version": "20260729180349"
+    },
+    {
+      "arquivo": "supabase/migrations/20260729220000_hub_vendas_corrige_conexao_destino_erro_fila.sql",
+      "name": "hub_vendas_corrige_conexao_destino_erro_fila",
+      "local_version": "20260729220000",
+      "prod_version": "20260729201026"
+    },
+    {
+      "arquivo": "supabase/migrations/20260731120000_hub_vendas_recuperacao_crons_status.sql",
+      "name": "hub_vendas_recuperacao_crons_status",
+      "local_version": "20260731120000",
+      "prod_version": "20260731154757"
+    },
+    {
+      "arquivo": "supabase/migrations/20260731162000_hub_vendas_recuperacao_limite_total.sql",
+      "name": "hub_vendas_recuperacao_limite_total",
+      "local_version": "20260731162000",
+      "prod_version": "20260731160301"
+    },
+    {
+      "arquivo": "supabase/migrations/20260810193000_pedidos_personalizados_tipo_tapete_catalogo_personalizado.sql",
+      "name": "pedidos_personalizados_tipo_tapete_catalogo_personalizado",
+      "local_version": "20260810193000",
+      "prod_version": "20260810193837"
+    },
+    {
+      "arquivo": "supabase/migrations/20260812120000_hub_vendas_conversao_pos_recuperacao.sql",
+      "name": "hub_vendas_conversao_pos_recuperacao",
+      "local_version": "20260812120000",
+      "prod_version": "20260812193620"
+    },
+    {
+      "arquivo": "supabase/migrations/20260813120000_hub_vendas_fila_manual_gap_elegibilidade.sql",
+      "name": "hub_vendas_fila_manual_gap_elegibilidade",
+      "local_version": "20260813120000",
+      "prod_version": "20260812204634"
+    },
+    {
+      "arquivo": "supabase/migrations/20260813130000_hub_vendas_periodo_protocolo_timestamps.sql",
+      "name": "hub_vendas_periodo_protocolo_timestamps",
+      "local_version": "20260813130000",
+      "prod_version": "20260812213143"
+    },
+    {
+      "arquivo": "supabase/migrations/20260814122816_pedidos_personalizados_transicao_lancamento_atomica.sql",
+      "name": "pedidos_personalizados_transicao_lancamento_atomica",
+      "local_version": "20260814122816",
+      "prod_version": "20260814160620"
+    },
+    {
+      "arquivo": "supabase/migrations/20260814170000_pedidos_personalizados_produto_sgi.sql",
+      "name": "pedidos_personalizados_produto_sgi",
+      "local_version": "20260814170000",
+      "prod_version": "20260814192912"
+    },
+    {
+      "arquivo": "supabase/migrations/20260814170100_pedidos_personalizados_produto_sgi_integridade.sql",
+      "name": "pedidos_personalizados_produto_sgi_integridade",
+      "local_version": "20260814170100",
+      "prod_version": "20260814193108"
+    },
+    {
+      "arquivo": "supabase/migrations/20260814170200_pedidos_personalizados_produto_sgi_worker_token.sql",
+      "name": "pedidos_personalizados_produto_sgi_worker_token",
+      "local_version": "20260814170200",
+      "prod_version": "20260814193757"
+    },
+    {
+      "arquivo": "supabase/migrations/20260814200000_hub_vendas_protocolo_venda.sql",
+      "name": "hub_vendas_protocolo_venda",
+      "local_version": "20260814200000",
+      "prod_version": "20260814200856"
+    },
+    {
+      "arquivo": "supabase/migrations/20260910160057_pedidos_personalizados_exclusive_sgi_lancamento_posterior.sql",
+      "name": "pedidos_personalizados_exclusive_sgi_lancamento_posterior",
+      "local_version": "20260910160057",
+      "prod_version": "20260910213417"
+    },
+    {
+      "arquivo": "supabase/migrations/20260911141500_corrige_version_ambigua_transicao_pedido.sql",
+      "name": "corrige_version_ambigua_transicao_pedido",
+      "local_version": "20260911141500",
+      "prod_version": "20260911140857"
+    },
+    {
+      "arquivo": "supabase/migrations/20260911143000_corrige_returning_version_ambigua_transicao_pedido.sql",
+      "name": "corrige_returning_version_ambigua_transicao_pedido",
+      "local_version": "20260911143000",
+      "prod_version": "20260911141002"
+    },
+    {
+      "arquivo": "supabase/migrations/20260911144500_corrige_regex_nome_produto_exclusive.sql",
+      "name": "corrige_regex_nome_produto_exclusive",
+      "local_version": "20260911144500",
+      "prod_version": "20260911141907"
+    },
+    {
+      "arquivo": "supabase/migrations/20260915120000_pedidos_personalizados_observacoes.sql",
+      "name": "pedidos_personalizados_observacoes",
+      "local_version": "20260915120000",
+      "prod_version": "20260915182215"
+    },
+    {
+      "arquivo": "supabase/migrations/20260915120100_pedidos_personalizados_observacoes_grants.sql",
+      "name": "pedidos_personalizados_observacoes_grants",
+      "local_version": "20260915120100",
+      "prod_version": "20260915182253"
+    },
+    {
+      "arquivo": "supabase/migrations/20260917130000_recebimento_os_divergencias.sql",
+      "name": "recebimento_os_divergencias",
+      "local_version": "20260917130000",
+      "prod_version": "20260917185732"
+    },
+    {
+      "arquivo": "supabase/migrations/20260918120000_recebimentos_correcao_manual_tempo.sql",
+      "name": "recebimentos_correcao_manual_tempo",
+      "local_version": "20260918120000",
+      "prod_version": "20260918124225"
+    },
+    {
+      "arquivo": "supabase/migrations/20260918150000_recebimento_pausas.sql",
+      "name": "recebimento_pausas",
+      "local_version": "20260918150000",
+      "prod_version": "20260918131400"
+    },
+    {
+      "arquivo": "supabase/migrations/20260923120000_pedidos_personalizados_separa_produtos_dados_comerciais.sql",
+      "name": "pedidos_personalizados_separa_produtos_dados_comerciais",
+      "local_version": "20260923120000",
+      "prod_version": "20260923133436"
+    },
+    {
+      "arquivo": "supabase/migrations/20260923120500_pedidos_personalizados_corrige_nome_funcao_dados_comerciais.sql",
+      "name": "pedidos_personalizados_corrige_nome_funcao_dados_comerciais",
+      "local_version": "20260923120500",
+      "prod_version": "20260923133649"
+    },
+    {
+      "arquivo": "supabase/migrations/20261015193000_hub_vendas_permissoes_visualizacao_gerenciamento.sql",
+      "name": "hub_vendas_permissoes_visualizacao_gerenciamento",
+      "local_version": "20261015193000",
+      "prod_version": "20261015201836"
+    },
+    {
+      "arquivo": "supabase/migrations/20261026183000_atendimento_automatico_transferencia_pos_venda.sql",
+      "name": "atendimento_automatico_transferencia_pos_venda",
+      "local_version": "20261026183000",
+      "prod_version": "20261026184551"
+    },
+    {
+      "arquivo": "supabase/migrations/20261029133606_prancheta_essenciais_edicao_historica.sql",
+      "name": "prancheta_essenciais_edicao_historica",
+      "local_version": "20261029133606",
+      "prod_version": "20261029142655"
+    },
+    {
+      "arquivo": "supabase/migrations/20261103202757_prancheta_rascunho_contexto_autorizacao.sql",
+      "name": "prancheta_rascunho_contexto_autorizacao",
+      "local_version": "20261103202757",
+      "prod_version": "20261103203114"
+    },
+    {
+      "arquivo": "supabase/migrations/20261104131151_prancheta_negociacoes.sql",
+      "name": "prancheta_negociacoes",
+      "local_version": "20261104131151",
+      "prod_version": "20261104174947"
+    },
+    {
+      "arquivo": "supabase/migrations/20261104175043_prancheta_negociacoes_acl_service.sql",
+      "name": "prancheta_negociacoes_acl_service",
+      "local_version": "20261104175043",
+      "prod_version": "20261104175130"
+    },
+    {
+      "arquivo": "supabase/migrations/20261104180238_prancheta_negociacoes_marcador_produto.sql",
+      "name": "prancheta_negociacoes_marcador_produto",
+      "local_version": "20261104180238",
+      "prod_version": "20261104181004"
+    },
+    {
+      "arquivo": "supabase/migrations/20261104193112_prancheta_negociacoes_fluxo_explicito.sql",
+      "name": "prancheta_negociacoes_fluxo_explicito",
+      "local_version": "20261104193112",
+      "prod_version": "20261105141724"
+    },
+    {
+      "arquivo": "supabase/migrations/20261105130000_prancheta_unica_digital.sql",
+      "name": "prancheta_unica_digital",
+      "local_version": "20261105130000",
+      "prod_version": "20261105141735"
+    },
+    {
+      "arquivo": "supabase/migrations/20261109120000_promocoes_mes.sql",
+      "name": "promocoes_mes",
+      "local_version": "20261109120000",
+      "prod_version": "20261109175021"
+    }
+  ]
+}

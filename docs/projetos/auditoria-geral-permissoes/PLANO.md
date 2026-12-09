@@ -1,0 +1,315 @@
+# Plano — Evolução de permissões, desempenho e confiabilidade
+
+**Estado do planejamento:** DEFINIDO — proposta aguardando revisão e aprovação.
+
+Implementação não autorizada. Checkbox concluído significa evidência obtida, não aprovação de mudança futura. Não há estimativa de prazo. Nomes novos de arquivo/tabela são propostas, não estruturas já existentes.
+
+## Ordem recomendada
+
+Resolver base de release/DEV e tabela de verdade; aprovar catálogo/arquitetura; implementar núcleo compatível e piloto; interface; migração por módulo; confiabilidade crítica; otimizações confirmadas; regressão e publicação. Pequenas correções P1 podem seguir em paralelo depois de aprovadas, com reserva de arquivos.
+
+AUT-004/005, CON-002/007/009 e mocks/tipagens são candidatos a entregas pequenas. Atomicidade Matic, RLS, whitelist e sigilo exigem aprovação específica e regressão crítica. DEP-001 merece triagem própria prioritária, sem upgrade indiscriminado.
+
+Dependências: F0→F1→F2; F2 permite F3 e lotes F4. F5 deve anteceder otimizações dos mesmos fluxos. F6 depende de baseline e paridade. F7 valida cada lote e o candidato; F8 exige autorização própria.
+
+## Fase 0 — Diagnóstico e preparação dos ambientes
+
+**Objetivo:** Consolidar as evidências e preparar um ambiente compatível com a base de implementação.
+
+**Dependências:** Revisão humana; responsável do DEV; projeto SGI e releases de Promoções/Recebimento.
+
+**Escopo:** A parte documental desta fase está entregue para revisão. A preparação do ambiente é trabalho futuro, sem autorização de escrita nesta etapa.
+
+**Tarefas:**
+
+- [x] Ler Harness, conferir Git/worktrees, projeto equivalente e atividades concorrentes.
+- [x] Inventariar 40 páginas, 130 capacidades/fluxos, 189 arquivos de API e suas dependências.
+- [x] Mapear autorização atual e consultar metadados/configuração funcional do PROD pelo MCP.
+- [x] Identificar DEV e registrar a indisponibilidade SQL após três tentativas, sem intervir no ambiente.
+- [x] Executar verificações locais seguras e 25 testes SQL em memória; documentar falhas e limitações.
+- [x] Produzir matriz, arquitetura, proposta administrativa, achados, cobertura e plano para revisão.
+- [ ] Obter aprovação das propostas e decisões pendentes; implementação ainda não autorizada.
+- [ ] Cumprir a preparação específica de AMBIENTES: disponibilidade/reserva DEV, catálogo atual, manifesto aditivo, configuração isolada e validação de recuperação.
+- [ ] Reconciliar somente os releases conflitantes identificados e fixar um SHA candidato. Não repetir levantamentos de arquivos que permanecerem iguais.
+
+**Arquivos envolvidos:** Documentos deste projeto; futuramente configuração de teste ignorada, manifesto de migrations e fontes conflitantes apontadas em AMBIENTES. Não alterar essas configurações agora.
+
+**Riscos:** Local aponta para PROD; DEV contém evolução SGI; replay histórico e reset do banco compartilhado são inseguros.
+
+**Entregáveis:** Diagnóstico revisado, manifesto de equivalência por objeto, SHA candidato, ambiente isolado e evidências por alvo.
+
+**Testes:** SELECT e catálogos DEV em READ ONLY; comparar funções/assinaturas/ACL, constraints, índices, policies, triggers, Auth e Storage. Ensaiar o pacote incremental em PostgreSQL efêmero com fixtures.
+
+**Critérios de aceite:** Alvo DEV explícito e saudável, diferenças intencionais SGI preservadas, integrações de teste separadas e restauração ensaiada sem dados pessoais.
+
+**Estratégia de reversão:** Descartar temporários próprios; reverter somente configuração de teste. Restauração DEV, se necessária, é dirigida e coordenada, nunca reset global.
+
+**Condição para avançar:** Aprovação da proposta. Fase 1 e testes puros podem começar em paralelo à preparação DEV após autorização; integração remota espera a prontidão do ambiente.
+
+## Fase 1 — Catálogo e arquitetura de permissões
+
+**Objetivo:** Definir e materializar um catálogo estável, reaproveitando perfis, módulos e escopos existentes.
+
+**Dependências:** Fase 0 e decisões D-003, D-004, D-010 e D-011; DEV disponível para integração SQL.
+
+**Escopo:** Modelo aditivo com um perfil por usuário, permissões de módulo preservadas e capacidades de negócio adicionais.
+
+**Tarefas:**
+
+- [ ] Revisar as 92 chaves propostas, dependências, capacidades herdadas e entradas alternativas em OR.
+- [ ] Criar o catálogo proposto src/lib/auth/permissoes-app.ts com descrições, sensibilidade, ordem e modo de migração; nomes novos são propostas, ainda inexistentes.
+- [ ] Manter APP_MODULES/NAVIGATION_GROUPS; representar Hub gestão→visualização e a restrição fixa de custos sem ampliar concessões.
+- [ ] Preparar migrations novas e aditivas do catálogo/associações funcionais/versão; validar FK, UNIQUE e índices pelos acessos confirmados.
+- [ ] Definir contexto por requisição, DTO compacto e atualização/invalidação da sessão.
+- [ ] Gerar proposta de carga por perfil/override com base nas capacidades atuais, para revisão antes de aplicar.
+
+**Arquivos envolvidos:** Novo catálogo/tipos/testes propostos; src/lib/auth/modulos-app.ts, src/types/supabase.ts e futuras migrations novas.
+
+**Riscos:** Herança ambígua, ciclos, concessões excessivas, múltiplos perfis introduzidos sem requisito e perda de gates de objeto.
+
+**Entregáveis:** Catálogo aprovado, contrato de decisão, desenho SQL validado localmente e carga de compatibilidade revisável.
+
+**Testes:** Chaves únicas, dependências existentes e sem ciclos; fixtures de ausência/deny/override e regras de dados sensíveis; DDL em PostgreSQL isolado.
+
+**Critérios de aceite:** Nenhuma capacidade remove janela, unidade, autoria, status, prazo, whitelist ou sigilo. Módulo aplicado nega capacidade ausente; novos módulos continuam sem concessão automática.
+
+**Estratégia de reversão:** Não consumir tabelas novas até ativação; catálogo antigo continua funcional. Manter schema aditivo sem efeito no modo legado.
+
+**Condição para avançar:** Aprovação do contrato e dos aditivos; integração no DEV somente sob autorização própria e com evidência de prontidão.
+
+## Fase 2 — Núcleo de autorização e atualização de sessão
+
+**Objetivo:** Preparar todas as camadas para resolver e impor a mesma política.
+
+**Dependências:** Fase 1; definição da janela de API e das exceções operacionais; DEV isolado para integração.
+
+**Escopo:** Resolvedor, adapters, contexto, DTO, provider cliente, auditoria e modos de migração.
+
+**Tarefas:**
+
+- [ ] Implementar resolvedor puro e adapters checkPermission/requirePermission propostos, reutilizando autenticação na mesma requisição.
+- [ ] Adicionar a tabela de verdade e tratar erros de exceções/delegação conforme AUT-004/005, em entregas mínimas aprovadas.
+- [ ] Compartilhar permissões no cliente com versão, invalidação após administração, foco e logout; manter backend como autoridade.
+- [ ] Salvar concessões e auditoria em transação com versão esperada e conflito 409.
+- [ ] Criar modos explícitos legado/comparação/aplicação por módulo, sem payload comercial nos logs.
+- [ ] Mapear caminhos diretos de cada lote em RLS/RPC/Storage; service_role não herda RLS e não pode confiar em concessão enviada pelo cliente.
+
+**Arquivos envolvidos:** src/lib/auth/module-access.ts, api-auth.ts, access-window.ts, superadmin-users-access.ts, hooks/usePermissoes.ts, /api/me/permissoes, /api/superadmin/*, helpers de contexto e migrations aprovadas.
+
+**Riscos:** Cache obsoleto, erro tratado como ausência, grants que mantêm outro caminho e janela interrompendo operação legítima.
+
+**Entregáveis:** Núcleo testado, auditoria atômica, atualização de sessão e evidências de comparação com a decisão anterior.
+
+**Testes:** Tabela de verdade de ARQUITETURA; integração SQL por anon/authenticated/service_role, contexto inválido, unidade/autoria e versão concorrente; chamadas diretas de API.
+
+**Critérios de aceite:** Falha de leitura nunca concede; revogação vale no servidor; Início continua disponível ao usuário ativo sem perfil; comparação não muda o resultado entregue.
+
+**Estratégia de reversão:** Retornar o lote ao modo legado e à aplicação anterior, preservando schema aditivo/auditoria. Não abrir policies para recuperar a tela.
+
+**Condição para avançar:** Piloto sem divergências não aprovadas e carga de compatibilidade revisada.
+
+## Fase 3 — Interface administrativa de perfis
+
+**Objetivo:** Administrar as capacidades com clareza, busca, agrupamento e revisão de mudanças.
+
+**Dependências:** Contrato de catálogo/API da Fase 2 estável; proposta visual documentada revisada.
+
+**Escopo:** Evolução da interface existente, mantendo Perfis superadmin-only e horários separados.
+
+**Tarefas:**
+
+- [ ] Compor INTERFACE-PERFIS com componentes reais do Design System, grupos/páginas expansíveis, contadores e busca local.
+- [ ] Implementar seleção coletiva de escopo explícito, estado indeterminado, descrições e dependências.
+- [ ] Associar respostas ao perfil selecionado, cancelar resultados antigos e impedir save do conjunto errado (CON-002).
+- [ ] Preservar edição em erro/conflito, apresentar concessões/remoções antes de salvar e tratar 409 sem sobrescrever automaticamente.
+- [ ] Salvar pelo contrato transacional; manter janelas atuais, overrides e restrições administrativas sem nova delegação.
+
+**Arquivos envolvidos:** src/app/superadmin/PageClient.tsx, _components/PerfilEditor.tsx, endpoints de permissões/janelas e composição local/testes. Não alterar src/components/ui/*.
+
+**Riscos:** Editar o perfil errado, seleção coletiva ambígua, perda de edição e falhas de teclado/mobile.
+
+**Entregáveis:** Editor com revisão de diferença/versão, feedback e instruções concisas para o gestor.
+
+**Testes:** Critérios de INTERFACE-PERFIS: busca/alterados/dependências, teclado/foco/checkbox mixed, A lento→B rápido, duplo clique, 403/409/500 e preservação de edição; E2E técnico em DEV.
+
+**Critérios de aceite:** Filtrar/expandir/cancelar nunca altera direitos; não há save com contexto incompleto; UI e API concordam; custo/role/cron não ganham delegação acidental.
+
+**Estratégia de reversão:** Manter tela antiga para a camada de módulo durante a transição, sem apagar concessões funcionais já aprovadas.
+
+**Condição para avançar:** Aceite de UX, acessibilidade e persistência; nenhum padrão novo global do DS criado sem decisão própria.
+
+## Fase 4 — Migração progressiva dos módulos
+
+**Objetivo:** Aplicar capacidades ao fluxo completo de cada lote com aceite individual.
+
+**Dependências:** Fase 2; Fase 3 quando a administração do lote depender dela; base reconciliada e DEV pronto.
+
+**Escopo:** UI, consultas, handlers, RLS/RPC e Storage pertinentes. A ordem dos lotes aparece na tabela abaixo.
+
+**Tarefas:**
+
+- [ ] Revalidar somente drift nos arquivos reservados; reutilizar os registros TEL/CAP e a superfície de APIs.
+- [ ] Revisar carga compatível para perfis/overrides, sem ler dados de clientes nem liberar ações indiscriminadamente.
+- [ ] Proteger render/queries, ações/API e caminhos diretos SQL/Storage/RPC; não carregar dados de capacidade negada.
+- [ ] Comparar legado e novo; ativar aplicação apenas depois de resolver diferenças e aprovar o lote.
+- [ ] Registrar testes por perfil, unidade, prazo/status, erro e integração; distinguir mocks de homologação real.
+
+**Arquivos envolvidos:** Wrappers, PageClients, filhos/hooks/serviços e APIs por TEL/CAP; operações e linhas específicas em inventario-funcional.json e MATRIZ-PERMISSOES.
+
+**Riscos:** Implementação apenas visual, caminho direto ainda autorizado, mudança silenciosa de regra e conflito com projetos ativos.
+
+**Entregáveis:** Matriz por lote aprovada, proteção em todas as camadas relevantes e relatório de regressão.
+
+**Testes:** Cenários específicos de VERIFICACOES e da matriz: allow/deny/erro, acesso direto, dados ausentes no JSON e regra operacional preservada.
+
+**Critérios de aceite:** Quem já podia operar mantém a capacidade prevista com seus gates; revogação é imposta em UI/API/SQL; não há concessão automática nova.
+
+**Estratégia de reversão:** Desativar aplicação do lote e reverter código, mantendo schema aditivo. Reconciliar apenas concessões afetadas com auditoria, sem restaurar banco inteiro.
+
+**Condição para avançar:** Aceite individual. Bloqueio de um lote não permite ignorar seu gate nem impede trabalho independente autorizado.
+
+## Fase 5 — Confiabilidade e recuperação
+
+**Objetivo:** Corrigir problemas confirmados de consistência antes de otimizar os mesmos fluxos.
+
+**Dependências:** Aprovação dos recortes críticos; contratos operacionais preservados; núcleo para lotes já migrados.
+
+**Escopo:** Achados de persistência, concorrência, recuperação, erros e qualidade; sem refactor por estilo.
+
+**Tarefas:**
+
+- [ ] Tratar CON-001/002/007/009/010/011 em entregas distintas: auditoria/versão, race, HTTP, recuperação Auth, erros e bloqueios atômicos.
+- [ ] Corrigir OS pendente, validação/lock e finalização local atômica/idempotente (CON-003/004/005/012), preservando volumes/timer/pausas/manual.
+- [ ] Registrar entrega externa por recebimento e recuperação dirigida de estado incerto, sem bloquear fechamento por erro Sheets (CON-006).
+- [ ] Tornar agregados SGI completos e falhas explícitas, preservando metodologia e identidade vigente (CON-008).
+- [ ] Enumerar DTO da sessão/metadata e política contextual de cache local (PRIV-001), sem extrair dados pessoais.
+- [ ] Corrigir fixtures/mocks e tipagens por causa documentada (QA-001/002); não mudar regra operacional para fazer teste passar.
+
+**Arquivos envolvidos:** Trechos exatos em ACHADOS, helpers/rotas e testes diretamente afetados; migrations novas somente quando aprovadas.
+
+**Riscos:** Ordem de efeitos alterada, retries duplicando integração, teste que mascara erro e sobreposição com Recebimento em andamento.
+
+**Entregáveis:** Caso de regressão por achado, feedback explícito, recuperação e trilha sem duplicação.
+
+**Testes:** Falhar cada escrita/integração, timeout antes/depois do efeito, resposta perdida, dois atores/duplo clique e rollback. Em Matic: NF normal/OS/avulso, pausa/manual e concorrência com fechamento.
+
+**Critérios de aceite:** Nenhuma perda silenciosa de OS pendente; nenhuma repetição de delta incerto; finalização mantém regras e Sheets best-effort; erro não vira sucesso visual.
+
+**Estratégia de reversão:** Pacote pequeno por achado; SQL aditivo/versionado; reverter aplicação e suspender apenas o processamento aprovado daquele fluxo, sem reexecutar dados comerciais.
+
+**Condição para avançar:** Teste significativo aprovado e risco residual/homologação operacional explicitados. Correções pequenas autorizadas podem anteceder Fases 3/4.
+
+## Fase 6 — Otimizações fundamentadas
+
+**Objetivo:** Reduzir trabalho desnecessário preservando dados, autorização e experiência.
+
+**Dependências:** Baseline comparável em DEV; consistência corrigida no fluxo; contrato de capacidades estável.
+
+**Escopo:** DES confirmados; hipóteses entram somente após medição. Sem percentual de ganho inventado.
+
+**Tarefas:**
+
+- [ ] Coletar baseline pelos cenários DESEMPENHO: requests/bytes/queries, tempo até resumo útil, primeira expansão e frescor.
+- [ ] Aplicar lotes, projeções, lazy load, contexto compartilhado e status leve de AUT-006/DES-001/003/004/005/007, com paridade.
+- [ ] Otimizar finalização DES-002 junto do fluxo estabilizado, sem reabrir regra de SKU/volumes.
+- [ ] Tratar polling DES-006 após acordo de frescor e índices DES-008 apenas com revisão DDL autorizada.
+- [ ] DES-009/010 só avançam se profiler/plano/medição mostrar impacto; sem memoização ou índice indiscriminado.
+
+**Arquivos envolvidos:** Fontes DES em ACHADOS; nenhum framework/cache/dependência nova sem necessidade demonstrada.
+
+**Riscos:** Filtro ou agregado alterado, cache obsoleto, custo exposto e lentidão transferida para a primeira expansão.
+
+**Entregáveis:** Relatório antes/depois com cenário, amostra, ambiente, resultado real e diff mínimo.
+
+**Testes:** Mesmas fixtures, perfis, filial, rede e cache; paridade exata, consultas negadas ausentes e comportamento de erro/foco/expansão preservado.
+
+**Critérios de aceite:** Benefício medido no cenário alvo, sem regressão funcional ou de dados. Requisições menores não bastam se a interação relevante piorar.
+
+**Estratégia de reversão:** Reverter cada otimização isoladamente, manter definições anteriores de índices e invalidar cache do fluxo com segurança.
+
+**Condição para avançar:** Benefício evidenciado e aceite de UX/regressão; hipóteses sem benefício permanecem fora do escopo de implementação.
+
+## Fase 7 — Validação geral e homologação
+
+**Objetivo:** Demonstrar preservação operacional e proteção completa do candidato.
+
+**Dependências:** Lotes candidatos, correções/otimizações integradas e DEV preparado.
+
+**Escopo:** Checks, E2E técnico, regressão operacional, recuperação e avaliação de dependências.
+
+**Tarefas:**
+
+- [ ] Estabilizar os gates typecheck/lint/suites/SQL/build completo e concluir a triagem DEP-001 com decisões documentadas.
+- [ ] Executar E2E técnico conforme autenticacao-tecnica-agentes em DEV, sem credenciais PROD, desktop/mobile e perfis representados por fixtures.
+- [ ] Validar API/RLS/Storage por chamada direta, revogação com sessão aberta, carregamentos negados e omissão de campos.
+- [ ] Regredir Recebimento, Pedidos, Prancheta, SGI e Datas; usar mocks/sandboxes primeiro e homologação operacional em janela própria.
+- [ ] Ensaiar recuperação/rollback e monitoramento sanitizado; produzir matriz CAP×cenário×resultado.
+
+**Arquivos envolvidos:** Testes afetados, catálogo/contratos e evidências deste projeto; nenhum log global.
+
+**Riscos:** Confundir local/DEV com PROD, substituir aceite operacional por simulação e criar efeitos reais fora do ambiente de teste.
+
+**Entregáveis:** Relatório de aceite, evidências autenticadas, cobertura por capacidade e pendências reais.
+
+**Testes:** Toda a regressão de VERIFICACOES; build completo do candidato; recuperação de falhas e ausência de concessão indevida.
+
+**Critérios de aceite:** Nenhum bloqueador P0/P1 sem decisão explícita; implementação, integração, fluxo completo e homologação são distinguidos; responsável aceita os fluxos críticos.
+
+**Estratégia de reversão:** Interromper teste com efeito imprevisto, preservar evidência e restaurar somente fixtures alvo; nenhuma correção automática em PROD.
+
+**Condição para avançar:** Aceite do candidato e decisão explícita sobre preparação/publicação; não inferir autorização de deploy.
+
+## Fase 8 — Preparação de publicação e rollback
+
+**Objetivo:** Produzir um pacote imutável e revisável, publicando apenas sob autorização explícita.
+
+**Dependências:** Fase 7 aceita, base alinhada e autorização própria para cada efeito de publicação.
+
+**Escopo:** SHA, allowlist, migrations aditivas, concessões, sequência de publicação, monitoramento e reversão.
+
+**Tarefas:**
+
+- [ ] Fixar SHA e arquivos aprovados, migrations/concessões revisadas e compatibilidade com aplicação antiga/nova.
+- [ ] Validar backup/restauração e sequência banco→app→ativação por módulo sem remover legado prematuramente.
+- [ ] Definir canário aprovado e contadores de 403/500, auditoria, versão, integrações incertas e latência sem conteúdo pessoal.
+- [ ] Preparar reversão de app/flag/concessão com objetos alvo; não desfazer schema aditivo nem restaurar dados comerciais globalmente.
+- [ ] Apresentar candidato e evidências para aprovação final. Não fazer commit, push, migration PROD ou deploy sob a autorização atual.
+
+**Arquivos envolvidos:** Pacote e runbook deste projeto; arquivos funcionais aprovados nominalmente no candidato.
+
+**Riscos:** Drift entre validado/publicado, concorrência de migrations, concessão incompleta, perda de dados e duplicação externa no rollback.
+
+**Entregáveis:** Candidato imutável, runbook, monitoramento, critérios de abortar e reversão ensaiada.
+
+**Testes:** Aplicação antiga com SQL novo, Auth/navegação/capacidades/API/Storage e fluxos críticos do candidato; canário conforme autorização.
+
+**Critérios de aceite:** Evidência corresponde ao SHA publicado e os sinais operacionais permanecem dentro do critério aprovado; validação PROD só após publicação autorizada e no escopo acordado.
+
+**Estratégia de reversão:** Reverter aplicação/ativação do lote primeiro; manter schema aditivo e dados. Recuperação comercial é dirigida, nunca replay global.
+
+**Condição para avançar:** Autorização expressa de publicação. Aprovação deste diagnóstico ou do plano não equivale a essa autorização.
+
+## Lotes da Fase 4
+
+| Lote | Escopo e arquivos | Gate e regressão |
+|---|---|---|
+| 4A — Piloto | Agendamentos, Horários, Dashboard, Chamados e APIs/filhos correspondentes | Filtros/paginação/modal e observações separadas; RLS acompanha a escrita; não inventar CRUD de agenda. |
+| 4B — Promoções | Release de 02/12 reconciliado, módulos view/gestão, handlers/repositorio/Storage e vigentes na Prancheta | Resolver AUT-007; vigência, URLs privadas, formato/tamanho, CRUD/limpeza e leitura sem gestão. |
+| 4C — Hub/DigiSac | PageClients, guards Hub, APIs de filas/execuções e SQL pertinente | Gestão implica visualização; motivos/confirmado/status e cron separado; testes sem mensagens ou fechamento reais. |
+| 4D — Pedidos | Formulários/gestão, server/contexto/handlers/status/anexos, RPCs e workers | Moriah/Exclusive/Decorisi, unidade, estado/versão/idempotência, custo fora do JSON, fechamento e SGI. Coordenar poltronas apenas se entrar no candidato. |
+| 4E — Atendimento | Ficha, Registros, Clientes, Fluxo e rascunhos/crianças/essenciais/negociações/histórico/RPCs | Autoria/unidade/prazo 3 dias e rascunho 5 dias; gestao continua sem edição; snapshot, cache, flush e negociação preservados. |
+| 4F — Comercial/Datas | SGI venda/detalhe/observações/sync/IA e Datas UI/API/config/auditoria/performance | Coordenar identidade por filial; SGI primário e sem cliente; Datas Frente 0 com engine intacto; IA sem custo real no teste. |
+| 4G — Recebimento | PageClients, OSItemCard, categorias/SKU/XML/DF-e, APIs/RLS/RPC, timer/pausas/finalização/Sheets/Calendar | Condicionado a CON-003 a CON-006 e decisão de whitelist/janela. Último lote pela criticidade, com homologação operacional completa. |
+
+## Paralelismo e reservas propostas
+
+| Frente futura | Pode ocorrer em paralelo com | Reserva/condição |
+|---|---|---|
+| Preparação DEV | Catálogo e testes puros F1 | Um responsável por schema/migrations; coordenar SGI, sem reset. |
+| Editor DS | Adapters de módulos após contrato F2 estável | Reservar PerfilEditor/PageClient; DTO/API central tem responsável único. |
+| Lotes 4A/4B/4C | Entre si após núcleo estável | Reservar arquivos exatos por módulo; alterações de auth/catalogo são coordenadas e sequenciais. |
+| Correções pequenas | Plano estrutural e testes | Aprovação por recorte, fontes distintas e teste do fluxo, sem sobreposição. |
+| Recebimento, Prancheta e Pedidos | Fontes distintas | Coordenar DDL, sigilo e contratos centrais; respeitar worktrees ativas. |
+| Medição frontend e revisão de índices | Regressão com fixtures | Sem carga PROD ou DDL implícito; hipótese só avança com benefício demonstrado. |
+
+A tabela descreve possibilidades futuras. Nenhum agente paralelo ou trabalho de implementação foi iniciado nesta etapa.

@@ -147,6 +147,7 @@ Dependências: F0→F1→F2; F2 permite F3 e lotes F4. F5 deve anteceder otimiza
 - [x] Reformular a composição em matriz compacta, classificação sem CRUD fictício, mixed visual, expansão por página e seleção coletiva filtrada; detalhes técnicos secundários.
 - [x] Aplicar alterações/dependências inequívocas localmente sem modal, reaproveitar alternativas válidas e oferecer escolha inline em ambiguidade; manter persistência/lock/versão existentes.
 - [x] Concluir validação visual final, capturas desktop/mobile/expandida e checks da reformulação D-018; entrega para revisão na PR Draft, sem iniciar piloto.
+- [x] Refinar hierarquia em três níveis, remover expansões somente de acesso e substituir informação inline por balão oficial com texto simples; conferir recuos/colunas, páginas abertas/fechadas, mobile e save direto.
 - [ ] Salvar pelo contrato transacional; manter janelas atuais, overrides e restrições administrativas sem nova delegação.
 
 **Arquivos envolvidos:** src/app/superadmin/PageClient.tsx, _components/PerfilEditor.tsx, endpoints de permissões/janelas e composição local/testes. Não alterar src/components/ui/*.

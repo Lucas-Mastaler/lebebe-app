@@ -4,6 +4,19 @@
 
 ## 0. Reformulação vigente D-018
 
+### Refinamento vigente — hierarquia e informação em balão
+
+Pedido posterior de 09/12: reforçar os três níveis e transformar o “i” em balão com linguagem simples. Alteração exclusivamente de apresentação em EditorCapacidades.tsx, LinhaPermissoes.tsx e o componente local InformacaoPermissao.tsx. Nenhum catálogo, regra de dependência, store, transporte, autorização, RPC, schema ou dado remoto foi alterado.
+
+- Grupo: fundo tonal e título maior/em negrito. Página: semibold com recuo de 24px. Rota e funcionalidades: menores, novo recuo de 24px e uma linha vertical discreta. Divisor separa a página seguinte, que retorna ao alinhamento da página anterior. O padding fica dentro da coluna de identificação; o template das cinco colunas permanece idêntico.
+- Páginas somente de acesso, como Dashboard/Agendamentos, não expandem nem repetem o checkbox. Nas outras, a expansão lista só funcionalidades adicionais, com menor espaço vertical, sem bordas individuais. A seleção coletiva mantém o mesmo escopo anterior.
+- O “i” usa Tooltip/TooltipContent do projeto, com portal/seta e contenção na viewport. Abre por hover/foco e também clique/toque; fecha por Escape/saída/clique fora. O conteúdo não ocupa espaço no fluxo da linha. A ajuda usa o nome operacional real ou uma paráfrase simples da mesma ação; não apresenta regrasPreservadas, pendências técnicas ou jargões de implementação. Exemplo de Agendamentos: “Pesquisar, paginar e ler agendamentos.”
+- CUA: grupo Vendas com Chamados finalizados aberto e páginas seguintes fechadas, desktop 1365×900 e mobile 390×844. Recuos medidos: grupo x69, página x93, funcionalidade x118 (24/25px); página seguinte também x93. Checkbox Acesso de Dashboard e Chamados em x541. Informação de Agendamentos manteve altura da linha em 45px. Balões simples por hover/clique, dentro da viewport; largura 320 sem overflow. Edição e dependência automáticas mantiveram zero dialogs e um único save sintético; console sem erros.
+
+Capturas vigentes: [desktop com hierarquia e balão](capturas/hierarquia-perfis-desktop.jpg) e [mobile com página expandida](capturas/hierarquia-perfis-mobile.jpg). As evidências/build/suíte completa descritos abaixo pertencem à reformulação anterior; este refinamento usa checks dirigidos, sem repetir build ou SQL, pois não altera contratos ou persistência.
+
+Checks aprovados: `npm run test:safe -- src/lib/auth/permissoes/editor.test.ts src/lib/auth/permissoes/editor-matriz.test.ts` (33/33, dois arquivos), `npm run typecheck:safe` e `npm run lint:safe --` os três componentes TSX alterados (zero erros/avisos). Logs locais ignorados: hierarquia-testes.log, hierarquia-baloes-typecheck.log e hierarquia-baloes-lint.log, no diretório de evidências já existente.
+
 Implementação: commit `5e675f60b`. Build padrão completo aprovado também após o último ajuste de colunas (matriz-build-final.log); nenhuma alteração funcional posterior. Logs locais ignorados em `.vercel/perfis-fase3-20261209/`, com matriz-regressao-sql.log, matriz-typecheck-final.log e matriz-lint-final/layout-final.log. O aviso de convenção middleware→proxy do Next continua preexistente, sem impedir o build.
 
 O usuário reprovou a composição em cards e o excesso de confirmações. A referência anexada orientou a densidade/hierarquia, sem copiar módulos inexistentes ou alterar o Sidebar. Esta seção prevalece sobre a descrição histórica D-017 de filtros volumosos, revisão pré-save e modais nas seções seguintes.
@@ -13,7 +26,7 @@ O usuário reprovou a composição em cards e o excesso de confirmações. A ref
 - Topo compacto: perfil com portal, busca local imediata, filtro de módulo e totais de páginas/permissões. Grupos e ordem derivados da navegação oficial. Extensão local aprovada em D-018; nenhum componente/token/padrão global do DS alterado.
 - Matriz responsiva: cada página recolhida ocupa uma linha no desktop, com Acesso, Criar, Editar, Excluir e Outras ações. Sem Visualizar duplicado ou CRUD fictício. Cancelar/finalizar/gerenciar continuam com seus nomes e granularidade reais na expansão.
 - Colunas alinhadas por grid comum. Mobile usa linha de página, controles com rótulos e expansão vertical; não reduz a tabela desktop. Traço para ausência, checkbox vazio/marcado/parcial, ponto para edição e escopo explícito de seleção coletiva. Itens fora da busca não entram na seleção; tooltip distingue operação ausente de operação filtrada.
-- Detalhes por página: nomes operacionais compactos; informações técnicas acessíveis por ícone e abertas abaixo da ação. Permissões compartilhadas mantêm a mesma chave e são sincronizadas nas entradas relacionadas.
+- Detalhes por página: nomes operacionais compactos. No refinamento vigente, o ícone mostra somente ajuda simples em balão, sem expandir a linha. Permissões compartilhadas mantêm a mesma chave e são sincronizadas nas entradas relacionadas.
 - Cada clique aplica o estado local imediatamente. Dependências inequívocas e revogações necessárias são automáticas, com aviso inline. Uma alternativa já válida evita habilitar outra página. Contrato de ambiguidade não escolhe o primeiro caminho arbitrariamente: apresenta escolha inline. Todos os cliques do catálogo atual são inequívocos; a escolha é coberta também por fixture sintética de contrato.
 - Barra aderente ao rodapé da área de conteúdo: quantidade de alterações, descarte e Salvar alterações direto. Nenhum modal intermediário ou confirmação normal de salvamento. Navegação/troca com edição mantém confirmação inline de descarte. O estado local sobrevive a erro e 409; conflito bloqueia sobrescrita até recarregar explicitamente.
 

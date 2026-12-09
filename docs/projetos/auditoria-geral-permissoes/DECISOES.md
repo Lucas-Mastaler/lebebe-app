@@ -4,6 +4,8 @@ D-001 a D-015 conservam o contexto anterior. D-018 rege a reformulação visual 
 
 ## D-018 — Matriz compacta e edição direta, com salvamento único
 
+**Refinamento aprovado em 09/12, após revisão da matriz:** três níveis visuais (grupo tonal/forte, página com recuo de 24px e semibold, funcionalidades com mais 24px e linha guia). O recuo afeta a identificação, nunca o alinhamento das cinco colunas. Detalhes ficam mais compactos e não repetem o checkbox de acesso. Páginas com apenas consulta deixam de ser expansíveis. A orientação posterior do usuário substitui a ajuda inline: o “i” abre o Tooltip oficial, com seta, por hover/foco/clique/toque, sem aumentar a linha. Conteúdo estritamente simples e operacional, sem regras internas, CRUD, gates, SQL ou outros textos de implementação. Nenhuma mudança de catálogo/autorizações/backend/DS global.
+
 09/12/2026. **APROVADA pelo pedido explícito “Reformulação da interface de gerenciamento de perfis”, acompanhado da referência visual.** A apresentação D-017 não foi aprovada pelo usuário. Substituir os cards de página pela matriz compacta organizada pela navegação oficial, preservar todas as 92 chaves, expandir detalhes por página e adaptar os controles para mobile. Não copiar módulos fictícios da imagem nem alterar o menu global.
 
 Fluxo aprovado: selecionar perfil → marcar/desmarcar → salvar. Sem modal de aplicação ao rascunho ou confirmação normal de save. Dependências inequívocas aplicadas localmente e informadas inline; caminhos genuinamente ambíguos exigem escolha inline, sem concessão arbitrária. Reaproveitar alternativas já válidas, sem abrir páginas desnecessárias. Bulk limitado aos itens visíveis, exceto consequências obrigatórias informadas. Completo/parcial/vazio/inexistente devem ser distintos.

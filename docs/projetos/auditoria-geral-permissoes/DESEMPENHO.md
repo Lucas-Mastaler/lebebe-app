@@ -1,5 +1,14 @@
 # Desempenho e carregamento sob demanda
 
+## Entrega D-020
+
+- AUT-006: duas instâncias anteriores (Sidebar e Início) disparavam buscas independentes. Provider/store existentes agora compartilham a consulta; browser autenticado real no DEV observou **1 GET inicial**. Erro/logout/troca de identidade descartam a projeção; foco/evento administrativo revalidam. Backend relê por requisição, sem cache persistente de autorização.
+- DES-006: Hub mantém 60s visível. Teste de relógio controlado: 11 chamadas em 10min visíveis incluindo a inicial, **zero chamadas adicionais** nos 10min ocultos, uma imediata ao retornar. Consulta lenta não se sobrepõe a outro tick/foco. Não mede TTFB, latência real ou notificações externas.
+- Loader global usa validação estrutural do DTO sem importar o catálogo administrativo completo em cada página. Nenhuma biblioteca nova ou fonte foi substituída.
+
+Demais oportunidades abaixo continuam pendentes; não se alegam percentuais ou melhoria de tempo de carregamento.
+
+
 Nenhuma otimização aplicada e nenhum percentual de ganho inventado. Evidência estática confirma consultas/cadências/volumes transferidos potencialmente; latência real de abertura, render e interação ainda não foi medida em ambiente autenticado isolado. IDs completos, risco, complexidade e testes estão em ACHADOS.
 
 ## Oportunidades fundamentadas

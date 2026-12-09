@@ -1,6 +1,20 @@
 # Decisões — Evolução de permissões, desempenho e confiabilidade
 
-D-001 a D-015 conservam o contexto anterior. D-018 rege a reformulação visual vigente; D-017 autoriza a validação/interface isolada; D-016 registra a fundação estrutural. Pendências operacionais continuam explícitas.
+## D-020 — Continuidade autônoma F3–F8 em isolamento
+
+09/12/2026. **APROVADA por novo pedido explícito do usuário:** retomar este projeto e avançar em todas as atividades autorizadas e viáveis, sem parar ao concluir cada fase. Substitui a parada de D-019. O usuário homologou pessoalmente a interface visual e funcional; preservar integralmente layout e fluxo selecionar perfil → marcar/desmarcar → salvar, sem confirmações intermediárias. Esse aceite não substitui validação técnica autenticada, matriz operacional ou decisões pendentes.
+
+Autorizados: fechar lacunas técnicas F3 com identidade/perfil sintéticos reservados; integração progressiva F4 na ordem do plano; correções fundamentadas F5; otimizações medidas F6; regressões incrementais/gerais F7; preparação do candidato F8. Comparação/aplicação somente em ambientes descartáveis ou alvos sintéticos delimitados, preservando bloqueio padrão do DEV e todos os usuários/perfis operacionais. Migrations exclusivamente DEV, aditivas, necessárias, com MCP/ensaio/recuperação e sem conflito SGI. Commits pequenos e push na PR #4 Draft após conferir bloqueio de deployment automático.
+
+Sem merge/deployment/escrita ou migration PROD/ativação operacional. D-004/D-013/D-007, whitelist Matic, sigilo de custos e versões de dependências continuam pendentes: preservar legado nesses recortes. Não ampliar privilégios de usuário real nem da conta técnica operacional. Impedimento localizado deve ser documentado e atividades independentes devem continuar. Evidências históricas válidas devem ser reutilizadas.
+
+D-001 a D-015 conservam o contexto anterior. D-019 registra o aceite visual e a parada solicitada; D-018 rege a reformulação visual vigente; D-017 autoriza a validação/interface isolada; D-016 registra a fundação estrutural. Pendências operacionais continuam explícitas.
+
+## D-019 — Visual aprovado e encerramento desta rodada
+
+09/12/2026. **APROVADO expressamente pelo usuário:** “otimo aprovado esse visual, so registre isso no harness e pare.” Aceito o visual atual da demonstração: matriz compacta, hierarquia em três níveis, edição direta com salvamento único e ícones de informação próximos do texto, exibidos somente quando acrescentam informação complementar simples.
+
+Registrar o aceite e parar. Não iniciar outra etapa, piloto, homologação autenticada, migração, concessão funcional, merge ou deployment. O aceite é visual; não aprova automaticamente a matriz operacional, decisões de negócio pendentes ou mudanças em banco/autorizações. PR #4 permanece Draft. Nova execução depende de nova orientação do usuário. Esta rodada de registro altera somente os documentos do projeto, sem commit/push ou outra ação externa.
 
 ## D-018 — Matriz compacta e edição direta, com salvamento único
 

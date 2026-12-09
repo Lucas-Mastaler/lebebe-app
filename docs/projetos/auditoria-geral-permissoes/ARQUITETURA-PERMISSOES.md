@@ -1,5 +1,8 @@
 # Permissões — diagnóstico e arquitetura
 
+> D-020 (09/12/2026): F3 técnica autenticada encerrada e consumidores 4A–4C integrados **somente em isolamento DEV**, com 21 chaves, provider compartilhado e modos sintéticos por reserva. Produção permanece legada. CONTINUIDADE-D020.md/STATUS.md registram os contratos executados e limites atuais; as descrições anteriores abaixo são históricas.
+
+
 > Atualização D-017 (09/12/2026): build completo aprovado e interface isolada implementada. Estado atual em INTERFACE-IMPLEMENTADA.md e STATUS.md; afirmações de pendência/proposta abaixo registram a etapa histórica anterior. Nenhuma ativação operacional autorizada.
 
 D-016 autoriza a fundação estrutural de 09/12/2026. Implementação isolada e estado atual em FUNDACAO-IMPLEMENTADA.md. O diagnóstico histórico abaixo permanece como evidência da arquitetura existente; integrações e ativações operacionais continuam pendentes.

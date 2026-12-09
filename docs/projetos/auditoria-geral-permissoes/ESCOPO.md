@@ -1,6 +1,10 @@
 # Escopo — Auditoria geral e evolução de permissões
 
-**Estado:** APROVADO — preparação D-014, fundação D-016, interface DEV/local D-017 e reformulação D-018; ativação funcional não autorizada
+**Estado:** APROVADO — continuidade F3–F8 isolada em D-020; ativação operacional/publicação não autorizadas
+
+## Continuidade autorizada D-020
+
+Interface visual e funcional homologada pessoalmente pelo usuário. Preservar integralmente o layout e o salvamento direto aprovados em D-018/D-019. Autorizadas integração progressiva por lotes F4, correções técnicas fundamentadas F5, desempenho medido F6, regressões F7 e preparação do candidato F8. F3 deve fechar lacunas autenticadas com identidades/perfis sintéticos. Migrations somente DEV, aditivas, ensaiadas e sem conflito; aplicação/comparação somente em alvo sintético ou descartável expressamente reservado, mantendo bloqueio padrão e todos os perfis/usuários operacionais legados. Não parar ao concluir uma fase; avançar nas atividades independentes viáveis. Commit/push na PR #4 Draft após conferir bloqueio de deployment. Sem merge/deploy/PROD ou atualização indiscriminada de dependências. D-004/D-013/D-007, whitelist e sigilo continuam pendentes. Os limites de execução históricos abaixo são substituídos apenas nesse recorte.
 
 ## Reformulação autorizada D-018
 

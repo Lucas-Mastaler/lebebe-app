@@ -1,5 +1,10 @@
 # Registro de achados
 
+## Situação D-020 — 09/12/2026
+
+AUT-004/AUT-005 corrigidos com testes; AUT-006 implementado e deduplicação confirmada em browser autenticado DEV. CON-007 corrigido/testado em componente real com transporte sintético desktop/mobile; CON-009 corrigido e coberto por 11 testes, sem envio real. DES-006 corrigido/medido em relógio controlado. QA-004 parcialmente coberto. Nenhum achado de atomicidade Matic, metodologia SGI, índices, dependências ou decisões pendentes foi declarado resolvido. Detalhes/limites atuais em CONTINUIDADE-D020.md e nos campos statusD020/evidenciasD020 do JSON. A descrição original abaixo é o diagnóstico histórico, não o estado de implementação atual.
+
+
 Referência:08/12/2026. Nenhuma correção aplicada. Prioridade é proposta para revisão: P0 crítico imediato, P1 alta, P2 média, P3 baixa. **Nenhum P0 demonstrado**. Risco condicional é identificado como tal; leitura de código/metadados não equivale a reprodução em produção.
 
 | ID | Prioridade | Classe | Módulo | Achado |

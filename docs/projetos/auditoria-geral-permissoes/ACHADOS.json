@@ -61,7 +61,9 @@
     "dependencias": "Teste de resolvedor e revisão de resposta500/403.",
     "efeitosColaterais": "Falha de infraestrutura passa a bloquear temporariamente, com mensagem apropriada.",
     "testesNecessarios": "Perfil allow + override deny + erro na consulta; ausência de override; comparabilidade com /me/permissoes.",
-    "medicao": "Não aplicável a latência; medir conformidade do comportamento."
+    "medicao": "Não aplicável a latência; medir conformidade do comportamento.",
+    "statusD020": "CORRIGIDO_LOCAL",
+    "evidenciasD020": "module-access.test.ts: erro de override nega, sem fallback; diagnóstico nega."
   },
   {
     "id": "AUT-005",
@@ -77,7 +79,9 @@
     "dependencias": "Matriz de delegação atual.",
     "efeitosColaterais": "Pode evidenciar erro antes silencioso; sem mudança na lista de perfis autorizados.",
     "testesNecessarios": "Erro de módulo/perfil/permissão; perfil que gerencia usuários; autoalteração e alvo superadmin.",
-    "medicao": "Não aplicável a latência; medir conformidade do comportamento."
+    "medicao": "Não aplicável a latência; medir conformidade do comportamento.",
+    "statusD020": "CORRIGIDO_LOCAL",
+    "evidenciasD020": "usuarios.test.ts: erro de permissão administrativa impede atribuição limitada (503)."
   },
   {
     "id": "AUT-006",
@@ -93,7 +97,9 @@
     "dependencias": "Arquitetura e testes de atualização.",
     "efeitosColaterais": "Cache inadequado pode prolongar concessões; janela e revogação continuam no servidor.",
     "testesNecessarios": "Duas instâncias compartilham uma busca; falha bloqueia; mudar perfil e voltar ao foco; logout limpa cache.",
-    "medicao": "Contar GETs em mount/navegação e consultas de autorização por requisição; sem estimar ganho percentual."
+    "medicao": "Contar GETs em mount/navegação e consultas de autorização por requisição; sem estimar ganho percentual.",
+    "statusD020": "IMPLEMENTADO_VALIDADO_DEV",
+    "evidenciasD020": "Provider/store existentes integrados; browser Auth real Início/Sidebar: um GET inicial; revalidação e descarte testados."
   },
   {
     "id": "AUT-007",
@@ -221,7 +227,9 @@
     "dependencias": "API de observações e direito específico.",
     "efeitosColaterais": "Tratar rede e HTTP separadamente; preservar autoria/escopo.",
     "testesNecessarios": "DELETE200/403/409/500 e erro de rede, UI só remove após confirmação.",
-    "medicao": "Não aplicável a latência; medir conformidade do comportamento."
+    "medicao": "Não aplicável a latência; medir conformidade do comportamento.",
+    "statusD020": "CORRIGIDO_LOCAL_BROWSER",
+    "evidenciasD020": "Seis testes HTTP/rede e browser desktop/mobile com componente real/fixture: falha mantém item, sucesso remove."
   },
   {
     "id": "CON-008",
@@ -253,7 +261,9 @@
     "dependencias": "Validar contrato com mecanismo atual de convite e revisão de rate limit.",
     "efeitosColaterais": "Não abrir SELECT anônimo nem revelar existência de email; não testar com conta operacional.",
     "testesNecessarios": "Anon com email autorizado/inativo/ausente, erro SQL, envio que falha, rate limit, resposta externa indistinguível.",
-    "medicao": "Não aplicável a latência; medir conformidade do comportamento."
+    "medicao": "Não aplicável a latência; medir conformidade do comportamento.",
+    "statusD020": "CORRIGIDO_LOCAL",
+    "evidenciasD020": "Lookup via serviço, resposta pública uniforme, rate limiter e auditoria com destino confiável; 11 testes; email real não enviado."
   },
   {
     "id": "CON-010",
@@ -381,7 +391,9 @@
     "dependencias": "Contrato de atualização do monitor operacional.",
     "efeitosColaterais": "Exibir dado antigo ao retornar seria regressão; não atrasar alarmes externos.",
     "testesNecessarios": "Visibilidade, foco, resposta lenta, desmontagem e mudança de período.",
-    "medicao": "Requisições em10min visível/oculto; idade do status ao retornar."
+    "medicao": "Requisições em10min visível/oculto; idade do status ao retornar.",
+    "statusD020": "CORRIGIDO_LOCAL",
+    "evidenciasD020": "Polling visível 60s, zero polls adicionais em 10min oculto, retomada e single-flight; dois testes de relógio controlado."
   },
   {
     "id": "DES-007",
@@ -557,7 +569,9 @@
     "dependencias": "Arquitetura e ambiente isolado.",
     "efeitosColaterais": "Não inferir cobertura0% nem instalar ferramentas/atualizarlock nesta etapa.",
     "testesNecessarios": "Casos descritos em ARQUITETURA e regressão de cada capacidade; E2E por perfil/unidade.",
-    "medicao": "Não aplicável a latência; medir conformidade do comportamento."
+    "medicao": "Não aplicável a latência; medir conformidade do comportamento.",
+    "statusD020": "PARCIAL",
+    "evidenciasD020": "Adicionados testes do resolvedor legado de módulo e integração capacidade/API/RLS; não equivale a cobertura integral de janelas ou E2E operacional."
   },
   {
     "id": "DEP-001",

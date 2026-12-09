@@ -1,8 +1,8 @@
 # Plano — Evolução de permissões, desempenho e confiabilidade
 
-**Estado do planejamento:** DEFINIDO — F0/F0B autorizadas em D-014; F1 e componentes independentes F2 autorizados em D-016; F3 DEV/local autorizada em D-017; integração/ativação operacional permanecem pendentes.
+**Estado do planejamento:** DEFINIDO — continuidade técnica F3–F8 em isolamento autorizada em D-020; operação real/publicação permanecem bloqueadas.
 
-Fundação estrutural autorizada em D-016. Interface administrativa isolada autorizada em D-017; migração funcional e aplicação não autorizadas. Checkbox concluído significa entrega verificada, não autorização de mudança futura. Não há estimativa de prazo. A implementação desta rodada está descrita em FUNDACAO-IMPLEMENTADA.md; propostas de etapas posteriores continuam propostas.
+Fundação estrutural autorizada em D-016. Interface administrativa isolada autorizada em D-017; D-020 autoriza integração funcional e aplicação somente em alvos sintéticos isolados. Checkbox concluído significa entrega verificada, não autorização de mudança futura. Não há estimativa de prazo. A fundação anterior está em FUNDACAO-IMPLEMENTADA.md; a entrega vigente D-020 está em CONTINUIDADE-D020.md. Propostas operacionais não aprovadas continuam propostas.
 
 ## Ordem recomendada
 
@@ -136,7 +136,7 @@ Dependências: F0→F1→F2; F2 permite F3 e lotes F4. F5 deve anteceder otimiza
 
 **Escopo:** Evolução da interface existente, mantendo Perfis superadmin-only e horários separados.
 
-**D-017:** editor local/fixtures/testes/build entregue; aceite e homologação autenticada pendentes. RPC integrada e ensaiada em SQL sintético, com correção ainda local e perfis existentes somente leitura. A tarefa de persistência/homologação abaixo permanece aberta por esse limite. Matriz revisada sem carga.
+**D-017:** editor local/fixtures/testes/build entregue. Aceite visual concluído em D-019, com parada expressa solicitada pelo usuário; homologação autenticada pendente, sem autorização para iniciá-la agora. RPC integrada e ensaiada em SQL sintético, com correção ainda local e perfis existentes somente leitura. A tarefa de persistência/homologação abaixo permanece aberta por esse limite. Matriz revisada sem carga.
 
 **Tarefas:**
 
@@ -148,7 +148,8 @@ Dependências: F0→F1→F2; F2 permite F3 e lotes F4. F5 deve anteceder otimiza
 - [x] Aplicar alterações/dependências inequívocas localmente sem modal, reaproveitar alternativas válidas e oferecer escolha inline em ambiguidade; manter persistência/lock/versão existentes.
 - [x] Concluir validação visual final, capturas desktop/mobile/expandida e checks da reformulação D-018; entrega para revisão na PR Draft, sem iniciar piloto.
 - [x] Refinar hierarquia em três níveis, remover expansões somente de acesso e substituir informação inline por balão oficial com texto simples; conferir recuos/colunas, páginas abertas/fechadas, mobile e save direto.
-- [ ] Salvar pelo contrato transacional; manter janelas atuais, overrides e restrições administrativas sem nova delegação.
+- [x] Obter aprovação visual do usuário e registrar no Harness (D-019, 09/12/2026); parar sem iniciar a próxima etapa.
+- [x] Salvar pelo contrato transacional em alvo sintético; Auth real DEV/cookies SSR, persistência/revogação, dependências 422, dois administradores concorrentes 200/409 e auditoria confirmados em D-020. Janelas, overrides e restrições administrativas preservados; sem nova delegação operacional.
 
 **Arquivos envolvidos:** src/app/superadmin/PageClient.tsx, _components/PerfilEditor.tsx, endpoints de permissões/janelas e composição local/testes. Não alterar src/components/ui/*.
 
@@ -193,6 +194,24 @@ Dependências: F0→F1→F2; F2 permite F3 e lotes F4. F5 deve anteceder otimiza
 **Estratégia de reversão:** Desativar aplicação do lote e reverter código, mantendo schema aditivo. Reconciliar apenas concessões afetadas com auditoria, sem restaurar banco inteiro.
 
 **Condição para avançar:** Aceite individual. Bloqueio de um lote não permite ignorar seu gate nem impede trabalho independente autorizado.
+
+### Progresso técnico D-020 — 09/12/2026
+
+| Lote | Implementado | Local | DEV integrado | Homologação operacional |
+|---|---|---|---|---|
+| 4A | Páginas/menu/10 handlers + RLS de observações | Allow/deny/erro/legado/comparação/aplicação | Auth real, oito APIs 403, concessão/revogação na mesma sessão e RLS zero→1→zero | Pendente DigiSac positivo; ação P mantida legada |
+| 4B | Páginas/CRUD/handlers e URLs privadas | 52 testes dirigidos + 4 SQL de preparação | Aditivo aplicado; consulta Auth real desktop/mobile, CRUD negado para leitor | Upload/CRUD completo/Storage pendentes |
+| 4C | Páginas e 22 handlers, DTO de conexões mínimo | 24 testes de negação/projeção + regressão existente | 403 com Auth real nos 22 handlers, sem efeitos externos | Pendente provedor de teste e fluxos positivos |
+
+- [x] Fechar persistência técnica F3 com alvos sintéticos e Auth real, mantendo o aceite visual do usuário separado.
+- [x] Corrigir AUT-004/AUT-005 com regressão, sem alterar delegação legítima.
+- [x] Corrigir CON-007 e CON-009; testes de erros HTTP/rede e recuperação sem envio real.
+- [x] Conectar provider/store existentes (AUT-006); 1 GET compartilhado confirmado em browser.
+- [x] Pausar polling Hub oculto/single-flight e retomar no foco (DES-006), preservando 60s visível.
+- [x] Ensaiar e aplicar quatro aditivos exclusivamente DEV, preservar SGI e limpar reservas/identidades/fixtures; resíduo de cadastro em quarentena explicitado no STATUS.
+- [ ] Fechar build/regressão do candidato e runbook/commits finais desta continuidade.
+
+Os checkboxes gerais F4–F7 não são encerrados pelos recortes acima. D-020 autoriza o avanço isolado; os limites históricos D-016/D-017 que vedavam integração foram substituídos nesse recorte. Publicação/ativação operacional permanecem proibidas.
 
 ## Fase 5 — Confiabilidade e recuperação
 
@@ -295,11 +314,11 @@ Dependências: F0→F1→F2; F2 permite F3 e lotes F4. F5 deve anteceder otimiza
 
 **Tarefas:**
 
-- [ ] Fixar SHA e arquivos aprovados, migrations/concessões revisadas e compatibilidade com aplicação antiga/nova.
+- [x] Fixar SHA e manifesto do candidato D-020, migrations DEV e compatibilidade legada ensaiada; manifesto PROD depende de revisão própria do destino.
 - [ ] Validar backup/restauração e sequência banco→app→ativação por módulo sem remover legado prematuramente.
 - [ ] Definir canário aprovado e contadores de 403/500, auditoria, versão, integrações incertas e latência sem conteúdo pessoal.
 - [ ] Preparar reversão de app/flag/concessão com objetos alvo; não desfazer schema aditivo nem restaurar dados comerciais globalmente.
-- [ ] Apresentar candidato e evidências para aprovação final. Não fazer commit, push, migration PROD ou deploy sob a autorização atual.
+- [x] Apresentar candidato e evidências na PR #4 Draft, com commits/push autorizados em D-020. Migration PROD, merge, deploy e ativação operacional continuam proibidos.
 
 **Arquivos envolvidos:** Pacote e runbook deste projeto; arquivos funcionais aprovados nominalmente no candidato.
 
@@ -339,3 +358,7 @@ Dependências: F0→F1→F2; F2 permite F3 e lotes F4. F5 deve anteceder otimiza
 | Medição frontend e revisão de índices | Regressão com fixtures | Sem carga PROD ou DDL implícito; hipótese só avança com benefício demonstrado. |
 
 A tabela descreve possibilidades futuras. Nenhum agente paralelo ou trabalho de implementação foi iniciado nesta etapa.
+
+## Fechamento da continuidade D-020
+
+F3 técnica fechada. 4A–C implementados e integrados em isolamento; aceite operacional positivo não concluído. F5 AUT-004/005, CON-007/009 e F6 leitura compartilhada/polling entregues. F7 do candidato: 4.797 pass/0 fail/8 não executados, lint 0 erros/60 avisos existentes e build/TypeScript aprovados. DEP-001 e os demais módulos preservam gates originais. F8: SHA, manifesto DEV, monitoramento proposto e reversão preparados em PUBLICACAO-CONTROLADA.md; backup/restore nativo, canário operacional e ativação não executados. Fixture em quarentena e bloqueios restantes em STATUS.md.

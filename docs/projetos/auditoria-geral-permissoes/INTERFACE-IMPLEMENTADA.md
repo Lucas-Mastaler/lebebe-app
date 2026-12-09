@@ -1,6 +1,6 @@
 # Interface administrativa — entrega vigente D-018
 
-09/12/2026. Fase 3 reformulada para revisão em desenvolvimento/local. **Build completo aprovado; aceite visual humano, homologação autenticada e migração operacional permanecem pendentes.** PR #4 em Draft, sem merge/deploy, concessões funcionais em perfis reais ou mudanças PROD.
+09/12/2026. **Visual atual aprovado expressamente pelo usuário (D-019). Registro realizado e trabalho parado conforme solicitado.** Build completo aprovado na entrega anterior; homologação autenticada e migração operacional permanecem pendentes, sem autorização para iniciá-las agora. PR #4 em Draft, sem merge/deploy, concessões funcionais em perfis reais ou mudanças PROD.
 
 ## 0. Reformulação vigente D-018
 

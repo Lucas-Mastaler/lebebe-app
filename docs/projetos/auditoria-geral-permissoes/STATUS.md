@@ -1,45 +1,40 @@
-# Status — Permissões: matriz compacta DEV para revisão
+# Status — Permissões, confiabilidade e desempenho
 
 Projeto: auditoria-geral-permissoes
-Estado: EM_EXECUCAO — entrega local disponível; homologação autenticada pendente
-Fase atual: F3 DEV/local; operação permanece legada
+Estado: PARCIAL_VALIDADO — D-020, candidato preparado; gates operacionais pendentes
 Atualizado: 09/12/2026
 PR: https://github.com/Lucas-Mastaler/lebebe-app/pull/4 — Draft
-Branch: codex/auditoria-geral-permissoes → main
+Branch/worktree: codex/auditoria-geral-permissoes — C:/Users/lebeb/.codex/worktrees/lebebe-auditoria-documentacao
 
-## Entrega vigente — D-018
+## Entrega vigente
 
-- Ajuda redundante removida: o “i” não é mais exibido por padrão nem com paráfrases do nome. Ficou somente em informações complementares confirmadas: compartilhamento da permissão de criar/editar cliente entre Prancheta e Clientes, e inclusão da consulta pelo gerenciamento da fila do Hub. Registrar pendentes e Dashboard sem ícone repetitivo. CUA desktop/mobile e lint aprovados; seleção preservada. Captura ajuda-complementar-desktop.jpg.
+Interface visual e funcional homologada pessoalmente pelo usuário. Layout e fluxo selecionar perfil → marcar/desmarcar → salvar preservados; EditorCapacidades e ui/* intactos. D-020 substitui a parada D-019. Operação permanece legada; sem merge/deployment/escrita PROD, grants reais ou atualização de dependências.
 
-- Ajuste simples posterior: o “i” fica à esquerda do texto, junto ao próprio item, em vez da extremidade direita da coluna. Nas funcionalidades, ordem checkbox → informação → texto; label explícito mantém clique no nome. CUA desktop/mobile, largura 320 sem overflow, informação não marca a opção e nome marca; lint do arquivo aprovado. Capturas atuais: informacao-alinhamento-desktop/mobile.jpg.
+- **F3 técnica concluída:** Auth DEV real/cookies SSR em RAM, perfil e administradores sintéticos. Persistência/revogação, dependências 422, auditoria e concorrência real 200/409 confirmadas. Correção de dependências aplicada DEV. Aceite do usuário e evidências técnicas são distintos.
+- **F4A integrada em isolamento:** páginas/menu/dez handlers; aplicação sintética validou negação antes de dados, concessão/revogação na mesma sessão e RLS direto zero→uma linha sintética→zero. Edição de observação P continua legada, condicionada à consulta. DigiSac operacional não homologado.
+- **F4B integrada em isolamento:** páginas/CRUD/handlers/URLs privadas. DEV preparado com três tabelas server-only, bucket privado e catálogo vinculado, sem concessões operacionais. Browser Auth real desktop/mobile confirmou consulta com CRUD ausente no perfil leitor, 1 GET compartilhado em Início/Sidebar e zero erros de console. Upload/CRUD autenticado completo pendentes.
+- **F4C integrada em isolamento:** Hub/DigiSac: páginas e 22 handlers; 403 autenticado confirmado em todos, sem comandos externos. Capacidades de gestão separadas; nomes de filtros preservados, configuração exclusiva omitida sem leitura dos campos exclusivos. RPCs/RLS existentes preservados. Fluxos externos positivos pendentes.
+- **F5 parcial:** AUT-004/AUT-005 corrigidos; CON-007 exclusão após HTTP confirmado, erro mantém item (browser desktop/mobile com fixture); CON-009 recuperação anônima usa serviço, resposta pública uniforme e rate limiter existente. Correção adicional do isolamento impede JWT de identidade Auth excluída de cair no legado, com regressão SQL.
+- **F6 parcial:** provider/store existentes conectados; deduplicação e revalidação sem cache de autorização no servidor. Início/Sidebar: duas buscas independentes anteriores → **1 GET observado no browser**. Polling Hub visível mantém 60s, oculto sem consultas e retomada imediata/single-flight, em relógio controlado. Sem ganho de latência ou percentual alegado.
+- **F7:** suíte integral **4.797 aprovados, zero falhas, 8 não executados**; lint integral zero erros/60 avisos preexistentes. A suíte final inclui os 15 testes SQL de isolamento e quatro do loader; 12 testes Node de catálogo/isolamento também aprovados. Build final sequencial aprovado, incluindo TypeScript, sem excluir verificações.
+- **F8 preparada parcialmente:** código candidato 767557a15001febb6060bcfef4108258ab109224 e runbook/manifesto/reversão documentados; publicação, restore nativo e aceite operacional não executados.
 
-- Refinamento visual após nova revisão: grupo tonal em negrito, páginas semibold com recuo de 24px, funcionalidades menores com mais 24px e linha guia. Próxima página retorna ao mesmo alinhamento. Colunas da matriz preservadas; detalhes compactados e consulta não repetida. Dashboard/Agendamentos só têm o checkbox de acesso e informação, sem expansão redundante.
-- Informação agora em balão oficial com seta, por hover/clique/foco, sem aumentar a linha (Agendamentos mediu 45px antes/depois no desktop). Conteúdo simples, por exemplo “Pesquisar, paginar e ler agendamentos.”; regras técnicas não são renderizadas. CUA conferiu desktop 1365×900, mobile 390×844 e largura 320, mixed de páginas abertas/fechadas e save direto. Capturas atuais: hierarquia-perfis-desktop/mobile.jpg.
-- Checks deste refinamento: 33/33 testes de editor/matriz, typecheck e lint dos três componentes aprovados. Build/SQL/suíte ampliada abaixo são evidências da etapa anterior, sem repetição neste ajuste de apresentação.
+Relatório/limites: [CONTINUIDADE-D020.md](CONTINUIDADE-D020.md). Visual anterior/evidências reutilizadas: INTERFACE-IMPLEMENTADA.md e D-018/D-019.
 
-- Reformulação visual solicitada pelo usuário: matriz compacta por grupo/página real, acesso/CRUD/outras ações e detalhes expansíveis. As 92 chaves permanecem acessíveis; operações inexistentes exibem traço, seleção parcial possui símbolo próprio. Busca/módulo/perfil/contadores em uma composição compacta. Sem alteração de menu global ou DS.
-- Fluxo direto: clique atualiza estado local; dependências válidas são automáticas e informadas inline, alternativa existente é reutilizada e ambiguidade exige escolha inline. Sem modal de aplicar/revisar/confirmar save. Barra inferior mantém descarte, quantidade e salvamento único. Confirmação inline somente para perda de edição ao navegar/trocar perfil.
-- CUA da reformulação anterior validou seleção coletiva filtrada sem tocar operações ocultas não obrigatórias, capacidade compartilhada, revogação de dependente, falha com edição preservada, conflito 409/recarregamento e save por teclado. As capturas matriz-perfis-desktop/mobile/expandida.jpg registram essa etapa; os balões atuais substituem a descrição técnica inline anterior.
-- Regressão relacionada: 143/143 testes em seis arquivos, incluindo oito novos testes de matriz e 23 SQL locais em PGlite; zero skip nessa execução. Typecheck e lint dos arquivos alterados aprovados. Build padrão completo aprovado; evidência e limites em INTERFACE-IMPLEMENTADA.md.
-- Build padrão completo aprovado no baseline 3206e33a9 e no código 1d67ed580 (130/130 páginas). Falha intermediária Next/Turbopack com URL extensionless Caveat registrada; repetição passou sem mudar fontes/checks/dependências. Sensibilidade ao provedor documentada.
-- Revisão localizada: 92 chaves / 131 capacidades, resolvedor/adapters/DTO/provider/versões/auditoria e bloqueio de aplicação. Corrigidos dependências da RPC (migration apenas local), projeção aninhada do DTO e falso conflito CRLF do verificador do seed.
-- Editor usa catálogo/DS oficiais. Rota real superadmin-only; perfis existentes somente leitura funcional. Módulos/horários e abas atuais preservados. Transação, auditoria, versão, lock e validação do backend não foram modificados pela reformulação.
-- Demonstração: http://127.0.0.1:3104/demonstracao-perfis. Worktree C:/Users/lebeb/.codex/worktrees/lebebe-auditoria-documentacao; npm run dev:perfis:safe, sem editar env. Dados sintéticos na sessão da página; sem autorização operacional.
-- Matriz revisada: 92 × cinco perfis, quatro ativos, estados C/B/R/P com fontes/restrições. Consultora mantém cadastro de cliente, criação de pedido e conclusão própria válida no levantamento. Nenhuma carga aplicada.
-- Suíte geral anterior em 229a31cba: 4681 aprovados/0 falhas/8 não executados; não foi reexecutada integralmente na D-018. A rodada atual usa regressão dirigida de UI/modelo/store/resolvedor/SQL/catálogo e build completo. Console sem erros na revisão final.
-- Produção local: demo/endpoint 404 mesmo com flags; Superadmin sem sessão → login. DEV final: demo200, APIs protegidas401. Sem deployment, merge, escrita PROD, concessão funcional real ou alteração do DS global.
+## DEV após limpeza dirigida
 
-## Pendências / próximo passo
+Alvo de escrita exclusivo: lwsahhiivxewvwlctppx. Quatro aditivos aplicados nesta rodada: dependências, reserva sintética/RLS, preparação Promoções e correção de identidade Auth excluída. **26 modos globais legados**, constraint de aplicação intacta, zero reservas/concessões/exceções/versões/auditorias funcionais, zero perfis de teste e zero identidades Auth desta rodada. Escopo local expirado. Fixtures de observação e promoção removidas. Hash SGI preservado: 752d52c6d9c43f75d87a6fd3cc7fdbc7.
 
-Revisar INTERFACE-IMPLEMENTADA.md, MATRIZ-COMPATIBILIDADE.md e DECISOES-PARA-REVISAO.md. Obter aceite de UX/matriz e homologar administração autenticada em alvo sintético reservado antes da migração operacional.
+**Resíduo de limpeza, sem acesso:** o DEV não tinha outro superadmin; o trigger existente impede remover/desativar o último, inclusive uma fixture. Não foi desativado/contornado. Uma linha sintética foi colocada em quarentena com email aleatório sem identidade Auth correspondente, sem perfil, grants, tokens emitidos para o novo email ou reservas. As três identidades Auth foram excluídas. O vínculo do token anterior não corresponde mais ao cadastro. Remover essa linha depende de tratar a regra de bootstrap do DEV com seu responsável; não promover conta real/técnica para resolver a limpeza.
 
-- D-004 horários/continuidade/janelas individuais; D-013 etapas posteriores a RASCUNHO; D-007 laboratórios; whitelist/custos/versões preservados. Células P não são deny nem carga automática.
-- DEV atual tem somente um perfil sintético de gestão; não é espelho operacional. Correção SQL desta rodada foi ensaiada localmente, sem aplicação remota. Revalidar drift antes de aplicar.
-- Conta técnica prevista possui gestão, sem autorização de Perfis; Auth POST permanece bloqueado. Sem login administrativo real, dispositivo físico, integração comercial/paga ou ensaio multissessão remoto. Retorno/gestos/leitor de tela pendentes de homologação.
-- Constraint de aplicação e 24 modos legado preservados; MCP confirmou catálogo92 e zero concessões/exceções/versões/auditorias funcionais. Ativação, migração de telas, dependências e publicação continuam fora deste recorte.
+DEV continua parcial e contém a evolução SGI por filial. Sem reset/replay/repair ou sincronização integral.
 
-## Retomada
+## Gates e próxima atividade
 
-Comandos e limites: INTERFACE-IMPLEMENTADA.md e verificacoes-interface-fase3.json. Configuração atual MCP: evidencias-dev-revisao-fase3.json e evidencias-perfis-fase3-20261209.json. Revalidar somente drift/lacunas. Worktree principal e cópia antiga preservadas; log legado congelado intacto. PR Draft mantém bloqueio de deployment automático.
+1. Candidato e regressão encerrados; oito commits funcionais por finalidade e documentação na PR Draft. Deployment automático permanece bloqueado. Ver PUBLICACAO-CONTROLADA.md e verificacoes-continuidade-d020.json.
+2. Antes do aceite operacional 4A–4C: fluxos positivos em provedor/Storage de teste reservado. Não usar mensagens/conexões operacionais para suprir ausência de sandbox.
+3. 4D/4E/4F: preparar contratos específicos dos consumidores SGI/Prancheta/negociações e regressões de escopo/RPC/Storage. PREP-001/002 continuam nos recortes restantes. Não remover unicidades nem promover SGI F4B para acomodar main legado. Os STATUS atuais foram conferidos em C:/le-bebe/docs/projetos/; fontes de outros projetos preservadas.
+4. 4G: contratos/ensaios CON-003 a CON-006/012, atomicidade, recuperação e homologação Matic representativa. Regras de NFe/volumes/timer/OS/Sheets/Calendar intactas.
+5. D-004 horários/continuidade/janelas, D-013 status Pedidos, D-007 laboratórios, whitelist, sigilo e versões de dependências continuam pendentes. Células P não viraram deny nem concessões automáticas. Fontes e dependências originais preservadas.
 
-**Veredito:** interface local disponível para visualizar/testar/aprovar, com build completo. F3 ainda não homologada; operação permanece legada.
+**Veredito:** F3 fechada tecnicamente; F4A–C e recortes F5/F6 entregues em isolamento. Projeto não concluído nem liberado operacionalmente. Fixture, Auth real, integração DEV e homologação operacional permanecem distinguidos.

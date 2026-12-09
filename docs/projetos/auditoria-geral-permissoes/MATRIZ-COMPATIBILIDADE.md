@@ -6,6 +6,10 @@
 
 As células detalhadas, fontes, dependências por entrada, restrições e hashes de código estão em `compatibilidade-operacional-revisada.json`. O relatório anterior de consultas básicas permanece histórico e passa a apontar esta revisão.
 
+## Delta de integração D-020
+
+As 92 × cinco classificações C/B/R/P continuam como referência legada, sem carga em perfis operacionais. O JSON de revisão preserva os hashes da captura anterior; o diff de integração e suas evidências estão em CONTINUIDADE-D020.md. Foram integradas **21 chaves** de 4A–4C, somente em DEV explícito e alvos sintéticos. Aplicação operacional continua bloqueada. Dados/versões/grants das fixtures foram removidos na limpeza. Nenhuma célula P foi convertida em deny ou grant automático; observações de Chamados conservam a ação legada condicionada à consulta. Custos, whitelist, unidade/autoria/status/prazo/janelas existentes preservados.
+
 ## Atividades que devem ser preservadas
 
 - Consultora: cadastrar/editar cliente, criar pedido e concluir o próprio atendimento válido estão confirmados (C/R). Edição de atendimento concluído é própria e até três dias. Nenhuma carga deve ignorar essas ações.

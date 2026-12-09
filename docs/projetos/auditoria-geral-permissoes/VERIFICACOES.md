@@ -1,6 +1,14 @@
 # Verificações executadas e plano de regressão
 
-## Preparação/estabilização de09/12/2026 — resultado vigente
+## Continuidade D-020 — candidato vigente
+
+Código `767557a15001febb6060bcfef4108258ab109224`. `npm run test:safe -- --maxWorkers=2 --reporter=json`: **4.797 pass / 0 fail / 8 não executados**, 4.805 casos, runtime PGlite existente configurado; sem alterar assertion/timeout ou desabilitar cobertura. Os oito são seis casos Datas já pulados e Drive/Redis reais opt-in. `npm run lint:safe`: zero erros/60 avisos preexistentes. `npm run build:safe`: exit 0, TypeScript incluído. Doze testes Node de catálogo/isolamento aprovados.
+
+Auth DEV real: sessão SSR em RAM, 401/403/422, concorrência 200/409, persistência/versionamento/auditoria e revogação. Aplicação sintética na mesma sessão: API/menu e RLS 0→1→0; 22 handlers Hub/DigiSac negaram antes dos efeitos. Promoções desktop/mobile com Auth real: leitor sem CRUD e sem erros de página; upload/CRUD completo ainda não homologado. Observações: browser com componente real/fixture, 403 mantém item e 200 remove; não é E2E operacional SGI.
+
+Build final sequencial após regeneração oficial de tipos Next; tentativa de remoção do gerado foi recusada pela revisão automática e não executada. Execução inicial de testes irrestrita teve falhas de recursos; repetição com dois workers passou, sem relaxar verificações. Ver CONTINUIDADE-D020.md, PUBLICACAO-CONTROLADA.md e verificacoes-continuidade-d020.json. Resultados abaixo são históricos e não substituem estes limites.
+
+## Preparação/estabilização de09/12/2026 — histórico
 
 Base candidata publicada9ea091ef7; a auditoria histórica abaixo usava outra base+diffs. Evidências em verificacoes-preparacao-20261209.json, evidencias-build-preparacao.txt e PREPARACAO-BASE.
 

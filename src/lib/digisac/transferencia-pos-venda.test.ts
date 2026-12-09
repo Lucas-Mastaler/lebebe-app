@@ -68,7 +68,7 @@ function criarBanco() {
           filtros[coluna] = valor
           return builder
         },
-        insert(row: Evento) {
+        insert(row: Omit<Evento, 'id' | 'created_at'> & Partial<Pick<Evento, 'id' | 'created_at'>>) {
           const conflito = table === 'atendimento_automatico_eventos'
             && eventos.some((evento) => evento.sessao_id === row.sessao_id && evento.tipo === row.tipo)
           const criado: Evento = {

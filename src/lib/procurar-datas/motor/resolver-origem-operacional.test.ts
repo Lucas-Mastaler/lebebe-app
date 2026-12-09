@@ -276,7 +276,7 @@ describe('resolverOrigemOperacionalV2', () => {
         latCasaE2: -25.494297,
         lngCasaE2: -49.277091,
       }
-      const input = criarInput('2026-06-15', 'EQUIPE 1', configComoDoSupabase as any)
+      const input = criarInput('2026-06-15', 'EQUIPE 1', configComoDoSupabase)
       const result = resolverOrigemOperacionalV2(input)
 
       expect(result.ok).toBe(true)

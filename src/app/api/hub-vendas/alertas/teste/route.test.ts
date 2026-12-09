@@ -1,4 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { NextResponse } from 'next/server'
+import type { RequireModuleAccessResult } from '@/lib/auth/module-access'
 
 // Mocks
 vi.mock('@/lib/auth/module-access', () => ({
@@ -17,11 +19,11 @@ const { requireHubVendasManageAccess } = await import('@/lib/auth/module-access'
 const { alertarTesteManual } = await import('@/lib/digisac/hub-vendas/alertas')
 const { POST } = await import('./route')
 
-function criarAuthResponse(ok: boolean, acessoTotal = false, extra: Record<string, unknown> = {}) {
+function criarAuthResponse(ok: boolean, acessoTotal = false): RequireModuleAccessResult {
   if (!ok) {
     return {
       ok: false as const,
-      response: new Response(JSON.stringify({ ok: false, message: 'Acesso negado' }), {
+      response: new NextResponse(JSON.stringify({ ok: false, message: 'Acesso negado' }), {
         status: 403,
         headers: { 'Content-Type': 'application/json' },
       }),
@@ -29,13 +31,12 @@ function criarAuthResponse(ok: boolean, acessoTotal = false, extra: Record<strin
   }
   return {
     ok: true as const,
-    user: { id: 'user-1' },
+    user: { id: 'user-1', app_metadata: {}, user_metadata: {}, aud: 'authenticated', created_at: '2026-01-01T00:00:00Z' },
     email: 'admin@example.com',
-    allowedUser: { id: 'user-1', email: 'admin@example.com', role: 'superadmin' },
+    allowedUser: { id: 'user-1', email: 'admin@example.com', role: 'superadmin', ativo: true },
     acessoTotal,
     moduleKey: 'hub_vendas_gestao',
     origem: 'superadmin' as const,
-    ...extra,
   }
 }
 

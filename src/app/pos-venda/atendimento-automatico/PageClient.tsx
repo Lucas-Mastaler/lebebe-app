@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
+import { criarSolicitadorControle } from '@/lib/atendimento-automatico/solicitar-controle'
 import { Bot, Ban, Unlock, Square, RefreshCw, Search } from 'lucide-react'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import {
@@ -205,6 +206,7 @@ function formatarData(data: string | null): string {
 }
 
 export function PageClient() {
+  const solicitarControle = useRef(criarSolicitadorControle())
   const [sessoes, setSessoes] = useState<Sessao[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -251,13 +253,7 @@ export function PageClient() {
   async function executarAcao(sessaoId: string, acao: string) {
     setActionLoading(`${sessaoId}-${acao}`)
     try {
-      const res = await fetch(`/api/pos-venda/atendimento-automatico/${sessaoId}/${acao}`, {
-        method: 'POST',
-      })
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}))
-        throw new Error(data.message ?? 'Erro ao executar acao')
-      }
+      await solicitarControle.current(sessaoId, acao)
       await carregar()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Erro desconhecido')

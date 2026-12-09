@@ -1,15 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireModuleAccess } from '@/lib/auth/module-access'
 import { createServiceClient } from '@/lib/supabase/service'
-
-function mascararDocumentoMensagem(msg: string | null): string | null {
-  if (!msg) return null
-  const digitos = msg.replace(/\D/g, '')
-  if (digitos.length === 11 || digitos.length === 14) {
-    return '[documento informado]'
-  }
-  return msg
-}
+import { COLUNAS_SESSAO_LISTAGEM, projetarSessaoListagem } from '@/lib/atendimento-automatico/sessao-listagem-dto'
 
 export async function GET(request: NextRequest) {
   const access = await requireModuleAccess('pos_venda_atendimento_automatico')
@@ -24,7 +16,7 @@ export async function GET(request: NextRequest) {
 
     let query = supabase
       .from('atendimento_automatico_sessoes')
-      .select('*')
+      .select(COLUNAS_SESSAO_LISTAGEM)
       .order('updated_at', { ascending: false })
       .limit(100)
 
@@ -41,10 +33,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ ok: false, message: 'Erro ao listar sessoes' }, { status: 500 })
     }
 
-    const sessoesMascaradas = (data ?? []).map((s) => ({
-      ...s,
-      ultima_mensagem_cliente: mascararDocumentoMensagem(s.ultima_mensagem_cliente),
-    }))
+    const sessoesMascaradas = (data ?? []).map(projetarSessaoListagem)
 
     return NextResponse.json({ ok: true, sessoes: sessoesMascaradas })
   } catch (err) {

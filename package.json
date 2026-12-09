@@ -8,7 +8,12 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "dev:safe": "node scripts/dev-safety/run.mjs dev",
+    "build:safe": "node scripts/dev-safety/run.mjs build",
+    "test:safe": "node scripts/dev-safety/run.mjs test",
+    "typecheck:safe": "node scripts/dev-safety/run.mjs typecheck",
+    "lint:safe": "node scripts/dev-safety/run.mjs lint"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.3.3",

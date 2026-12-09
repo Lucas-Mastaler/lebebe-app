@@ -18,6 +18,8 @@ As restrições históricas abaixo são lidas à luz da autorização mais recen
 - [ ] Encerrar avaliação independente dos candidatos A/B/C e publicar somente se todos os gates D-022 forem atendidos.
 - [x] Publicar A e B por PRs5/6 e deployments separados, sem migration PROD; pós-check A aprovado.
 - [ ] Concluir consulta autenticada pós-B após login normal/devolução do navegador pelo usuário; novas publicações bloqueadas até estabilidade verificável. C segue sem publicação por gates próprios.
+- [x] Extrair candidatos locais B2 e B3 sobre a produçãoad7ea5442, sem gates4F ou estruturas DEV, com testes de paridade/contagem e QA completo próprios; sem publicação.
+- [ ] Encerrar checks dos candidatos B4/B5 e do integrado após as regressões de resposta lenta/erro isolado/sinal de sincronização; preparar manifestos separados sem publicar antes do gate de B.
 - [ ] CON-001 legado, CON-005/006, DES-002, homologação Matic representativa, provedores reais e versões de dependências continuam com gates próprios.
 
 Fundação estrutural autorizada em D-016. Interface administrativa isolada autorizada em D-017; D-020 autoriza integração funcional e aplicação somente em alvos sintéticos isolados. Checkbox concluído significa entrega verificada, não autorização de mudança futura. Não há estimativa de prazo. A fundação anterior está em FUNDACAO-IMPLEMENTADA.md; a entrega vigente D-020 está em CONTINUIDADE-D020.md. Propostas operacionais não aprovadas continuam propostas.

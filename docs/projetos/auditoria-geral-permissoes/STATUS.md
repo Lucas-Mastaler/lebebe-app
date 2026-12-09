@@ -29,6 +29,8 @@ DEV é parcial. O caminho de duração manual consolidado em timer_segundos_tota
 
 ## Validação em fechamento
 
+- Revisão adicional isolou regressões introduzidas nos recortes de desempenho: detalhe lento descartado pelo reinício do polling, lista válida retida por falha do detalhe e sinal de sincronização perdido ao reabrir seção. Corrigidas em0e9465a30/7c955e04e/bd59aeab7. Browser real/HTTP fixture passou resposta lenta, edição, detalhe500 com lista válida, recuperação e callback de sincronização;48 testes dirigidos aprovados. Nova bateria geral/build/lint em fechamento; não substituir os checks finais antigos por resultados ainda pendentes.
+- Mainad7ea5442 reconciliada emc6238458f: conflito restrito ao ModalObservacoes resolvido preservando a exclusão confirmada de A e os gates4F; única adição de árvore foi o teste histórico de B,11 casos aprovados. Nenhuma alteração funcional publicada por essa reconciliação.
 - Lint integrado: **zero erros/59 avisos**,14 testes Node de isolamento/catálogo aprovados. Suites dirigidas SQL/HTTP/browser passaram nos recortes relatados.
 - Geral intermediária:5.100 aprovados/uma falha/oito não executados; falha era import de SDK Google no teste de negação. Mock de provider e assertions de não execução corrigidos;27 guards dirigidos passaram. A rodada final com Next16.5.1 passou:5.103 aprovações/zero falhas/oito não executados, build completo com TypeScript e lint zero erros/59 avisos. Evidência verificacoes-continuidade-d021.json.
 - Componentes reais desktop/mobile com transporte fixture: Pedidos/Novo/Clientes/Fluxo, Recebimento, Comercial, catálogo/admin legado e conflitos409. Zero pageerrors nos cenários; aviso Radix preexistente identificado.
@@ -42,6 +44,8 @@ A e B publicados por PRs5/6 separadas, sem migration PROD. Main atualad7ea5442; 
 - A runtime: codex/release-a-runtime, base A1, apenas Next16.5.1 e lock seletivo; preserva configuração/plugin/parser de lint. Comparação efetiva confirmou113 regras TS/TSX e90 JS idênticas, sem redução de severidade. TypeScript e lint zero erros/60 avisos aprovados; geral4.575/zero falhas/oito skips e build aprovados; publicado em A. D-023 registra explicitamente a migração de linter adiada e seus137 apontamentos.
 - B: codex/release-b-historico em checkout exclusivo; extração DES-003 sem CON-008/4F, com paridade e medição de volume/serialização próprias. Publicado após os pós-checks de A, como PR6; validação autenticada de B pendente de login manual.
 - C: manifesto mínimo preparado por leitura; FKs RESTRICT introduzem diferença de lifecycle não demonstrada compatível, então C não liberado. Fundação na PR não é allowlist automática de DDL PROD.
+
+Próximos recortes independentes, **somente locais, sem push/deploy**: B2 DES-005 ed87d9ad4 (quatro arquivos;4.601/0/8, lint0/60, TS/build aprovados,12 paridades); B3 DES-004 d5046f0b2 (um componente;4.586/0/8, lint0/60, TS/build e browser aprovados); B4 DES-007 8705f4f99 (quatro arquivos, regressão final após isolamento de falha); B5 DES-001 (três arquivos,4.603/0/8 e20→0 GETs de detalhe no mount, checks finais em curso). Gates de produção continuam independentes e bloqueados pelo pós-check autenticado de B. Artefatos .next usados no QA DEV nunca serão promovidos prebuilt para PROD.
 
 Procedimentos, fontes, gates e rollback: [RELEASES-CONTROLADAS.md](RELEASES-CONTROLADAS.md). Bloqueio de deployment automático de codex/auditoria-geral-permissoes continua ativo; PR #4 permanece acompanhamento Draft.
 

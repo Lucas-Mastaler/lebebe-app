@@ -1,0 +1,178 @@
+{
+  "data": "2026-12-09",
+  "codigo_aplicacao": "0e9465a30af7dec0976db666f669a32626acc436",
+  "codigo_harness_comercial": "7c955e04e",
+  "ambiente": "loopback isolado; componentes reais e HTTP/Auth simulados; sem provedor operacional",
+  "polling": {
+    "antes": {
+      "resultados": [
+        {
+          "caso": "estavel",
+          "listas": 13,
+          "detalhes": 1,
+          "pageErrors": 0
+        },
+        {
+          "caso": "versao-lenta",
+          "listas": 2,
+          "detalhes": 2,
+          "detalheAtualizado": false,
+          "pageErrors": 0
+        }
+      ],
+      "erro": "Detalhe lento descartado após atualização da lista"
+    },
+    "depois": {
+      "metodo": "componentes reais + fixtures locais, sem Auth real",
+      "resultados": [
+        {
+          "tela": "pedidos",
+          "width": 1365,
+          "requests": 16,
+          "listas": 13,
+          "detalhes": 1,
+          "pageErrors": 0
+        },
+        {
+          "tela": "novo",
+          "width": 1365,
+          "requests": 2,
+          "listas": 0,
+          "detalhes": 0,
+          "pageErrors": 0
+        },
+        {
+          "tela": "clientes",
+          "width": 1365,
+          "requests": 1,
+          "listas": 0,
+          "detalhes": 0,
+          "pageErrors": 0
+        },
+        {
+          "tela": "fluxo",
+          "width": 1365,
+          "requests": 1,
+          "listas": 0,
+          "detalhes": 0,
+          "pageErrors": 0
+        },
+        {
+          "tela": "pedidos",
+          "width": 390,
+          "requests": 4,
+          "listas": 1,
+          "detalhes": 1,
+          "pageErrors": 0
+        },
+        {
+          "tela": "novo",
+          "width": 390,
+          "requests": 2,
+          "listas": 0,
+          "detalhes": 0,
+          "pageErrors": 0
+        },
+        {
+          "tela": "clientes",
+          "width": 390,
+          "requests": 1,
+          "listas": 0,
+          "detalhes": 0,
+          "pageErrors": 0
+        },
+        {
+          "tela": "fluxo",
+          "width": 390,
+          "requests": 1,
+          "listas": 0,
+          "detalhes": 0,
+          "pageErrors": 0
+        }
+      ],
+      "versoes": [
+        {
+          "caso": "versao-lenta",
+          "listas": 2,
+          "detalhes": 2,
+          "pageErrors": 0
+        },
+        {
+          "caso": "edicao-preservada",
+          "listas": 2,
+          "detalhes": 1,
+          "pageErrors": 0
+        }
+      ],
+      "polling60s": {
+        "antesDerivadoCodigo": {
+          "lista": 13,
+          "detalhe": 13
+        },
+        "depoisObservado": {
+          "lista": 13,
+          "detalhe": 1
+        }
+      },
+      "negadosSemConsultas": true
+    },
+    "dirigidos_aprovados": 48,
+    "causa": "Publicar lista reiniciava efeito e abortava detalhe lento válido; concluir leituras antes de publicar estados.",
+    "isolamento_erro_e_recuperacao": {
+      "metodo": "componentes reais + fixtures locais, sem Auth real",
+      "resultados": [],
+      "versoes": [
+        {
+          "caso": "versao-lenta",
+          "listas": 2,
+          "detalhes": 2,
+          "pageErrors": 0
+        },
+        {
+          "caso": "edicao-preservada",
+          "listas": 2,
+          "detalhes": 1,
+          "pageErrors": 0
+        },
+        {
+          "caso": "falha-detalhe-recuperavel",
+          "listas": 3,
+          "detalhes": 3,
+          "pageErrors": 0
+        }
+      ],
+      "polling60s": null,
+      "negadosSemConsultas": null
+    },
+    "revisao_independente": "Callback real: lista confirmada publicada apesar de detalhe500; recuperação limpa erro; edição e resposta abortada preservadas; demais104198 bytes do componente idênticos ao baseline no recorteB4"
+  },
+  "comercial": {
+    "depois": {
+      "componente": "ModalDetalheVenda real",
+      "transporte": "fixture HTTP local",
+      "desktopMobile": true,
+      "opcionaisAntes": 3,
+      "opcionaisAberturaDepois": 0,
+      "iaPrimeiroConsultaElegibilidade": 2,
+      "historicoReutilizaStatus": true,
+      "opcionaisSobDemanda": 3,
+      "negadosSemConsulta": true,
+      "semConversasOuSomenteLeituraNaoConsultaStatus": true,
+      "trocaVendaRecolhe": true,
+      "trocaVendaAbortaStatusAntigo": true,
+      "statusAntigoNaoHabilitaIa": true,
+      "sinalSincronizacaoPreservadoAposRecolherReabrir": true,
+      "comandosSomenteHttpSintetico": true,
+      "pageErrors": 0
+    },
+    "antes_fornecido_pelo_agente": "Efeito integrado restaurado isoladamente em B3: callback0 versus esperado1; .env.b3-browser-efeito-integrado.log exit1",
+    "causa": "Reabrir seção redefinia syncedInSession; reset agora só por venda/modal."
+  },
+  "limites": [
+    "Não é Auth/produção/integração comercial.",
+    "Dois POSTs comerciais são interceptados por fixtures; nenhum comando saiu do loopback.",
+    "Aviso Radix Description preexistente preservado.",
+    "Geral/build do novo candidato são registrados separadamente."
+  ],
+  "codigo_aplicacao_final": "bd59aeab7dd7d58d461d888227fa76ae32f09c7c"
+}

@@ -1,0 +1,153 @@
+{
+  "criadoEmUTC": "2026-12-09T23:50:09.075Z",
+  "candidato": "B3 DES-004",
+  "base": "ad7ea5442574cb9f450aa64b9a6202e059e4637e",
+  "commit": "d5046f0b29db296075041b4739522e163b3180d5",
+  "branch": "codex/release-b3-lazy-comercial",
+  "allowlist": [
+    {
+      "caminho": "src/components/inteligencia-comercial/ModalDetalheVenda.tsx",
+      "sha256": "d20005596bb870e681c94dcb6fe1853e76acaf50648c7fabd5fff33f453e2380"
+    }
+  ],
+  "versoes": {
+    "next": "16.5.1",
+    "eslint-config-next": "16.1.4",
+    "react": "19.2.3",
+    "sharp": "0.35.6"
+  },
+  "checks": {
+    "typecheck": {
+      "exitCode": 0,
+      "logLocalIgnorado": ".env.b3-typecheck-final.log",
+      "sha256": "c1e97067c5f479a44a6f57297a0a8f87a59d181c3c529910f8bf059094bc3abb"
+    },
+    "lint": {
+      "exitCode": 0,
+      "logLocalIgnorado": ".env.b3-lint.log",
+      "sha256": "44b19e7151b9567a3cbd61f2ffd9fb68c304dfe7f588ed47de27ec3b7098ca27",
+      "erros": 0,
+      "avisos": 60,
+      "regrasOuConfiguracaoAlteradas": false
+    },
+    "geral": {
+      "exitCode": 0,
+      "logLocalIgnorado": ".env.b3-geral.log",
+      "sha256": "ad30d0f6d0dbb103dc36abf652268f650166cd0bb2bb465929bdd9f2c33c873e",
+      "testesAprovados": 4586,
+      "testesIgnorados": 8,
+      "arquivosAprovados": 314,
+      "arquivosIgnorados": 2,
+      "workers": 1,
+      "pgliteRuntimeExterno": true
+    },
+    "build": {
+      "exitCode": 0,
+      "logLocalIgnorado": ".env.b3-build.log",
+      "sha256": "2e901ccbfec11609cce309e17d56fdb6c29554dd25d086e3fce1bcf64ebf5c78",
+      "next": "16.5.1",
+      "compilacao": "25.1s",
+      "typescriptInterno": "43s ...",
+      "paginas": 130,
+      "logsDynamicServerUsage": 17,
+      "avisoMiddlewareDeprecated": true
+    },
+    "browser": {
+      "exitCode": 0,
+      "logLocalIgnorado": ".env.b3-browser.log",
+      "sha256": "2e1af7261b312c8a2496505d06f3545d5867412bb90334ace270e68903061766"
+    }
+  },
+  "browser": {
+    "componente": "ModalDetalheVenda real",
+    "transporte": "HTTP sintético local",
+    "authReal": false,
+    "provedoresReais": false,
+    "resultados": [
+      {
+        "largura": 1365,
+        "resumoIgualAoBaseline": true,
+        "opcionaisAbertura": 0,
+        "iaPrimeiro": 2,
+        "historicoReutilizaStatus": true,
+        "historicoPrimeiro": 1,
+        "agendaSobDemanda": 1,
+        "leiturasAntigasAbortadas": 3,
+        "trocaEReaberturaRecolhem": true,
+        "sinalSincronizacaoPreservado": true,
+        "errosPagina": 0
+      },
+      {
+        "largura": 390,
+        "resumoIgualAoBaseline": true,
+        "opcionaisAbertura": 0,
+        "iaPrimeiro": 2,
+        "historicoReutilizaStatus": true,
+        "historicoPrimeiro": 1,
+        "agendaSobDemanda": 1,
+        "leiturasAntigasAbortadas": 3,
+        "trocaEReaberturaRecolhem": true,
+        "sinalSincronizacaoPreservado": true,
+        "errosPagina": 0
+      }
+    ]
+  },
+  "baselineHttp": {
+    "base": "ad7ea5442574cb9f450aa64b9a6202e059e4637e",
+    "opcionaisAbertura": 3,
+    "resumoIgualDesktopMobile": true,
+    "logSha256": "50871a27fc2d034035e52ddb3f296f8df01e05e766e5743313805a05aec33036"
+  },
+  "regressao": {
+    "efeitoIntegradoOrigem": "33ceb5e392e82434f7f2cbfa5dcac405aede50a7",
+    "cenario": "Sincronizar, recolher IA e Histórico, reabrir Histórico, fechar modal",
+    "antesCallback": 0,
+    "depoisCallback": 1,
+    "antesExitCode": 1,
+    "logAntesSha256": "64b1a95248c5e8d15e5d40dbfb018d682b9a32f8fc0a051b67c40d41639eaf3a"
+  },
+  "callbacksDeComandoPreservados": [
+    {
+      "nome": "iniciarSincronizacao",
+      "identicoAoBaseline": true,
+      "sha256": "4945d1dc6af80840bfa7f34999fd8f6faaf218922b27d5595a1b03307e210f33"
+    },
+    {
+      "nome": "executarLoop",
+      "identicoAoBaseline": true,
+      "sha256": "fb2f3853508a39e5f4ee21148c230105321e159f60d3798e4c00b759e700eda9"
+    },
+    {
+      "nome": "iniciarAnaliseIA",
+      "identicoAoBaseline": true,
+      "sha256": "6e0345981a5de0adb41d43eea0d2bce81c2fec9de81f6bf41cc88c3739384cc2"
+    },
+    {
+      "nome": "continuarAnaliseIA",
+      "identicoAoBaseline": true,
+      "sha256": "ccb85f6dfe97742807620b094d6fa954ea7fd895d96842a550e9735ad9749800"
+    }
+  ],
+  "qaForaDoGit": {
+    "runner": "node_modules/.cache/release-b3/validar-lazy-browser.mjs",
+    "sha256": "50834c348f5c9aa74ffb564b34555470f3e0bafcf63cb331d1b90d11c823fb9f",
+    "capturas": [
+      {
+        "caminho": ".env.b3-comercial-1365.png",
+        "sha256": "005d22aa7edb8a766fe0ff8ef2f6646d167eb401f4e7bdb6b73e96c7f3c345ae"
+      },
+      {
+        "caminho": ".env.b3-comercial-390.png",
+        "sha256": "7b9ef61564bf099e2e74edc2b0c9087e4c52797f254bb53bf12b65a642a1de21"
+      }
+    ]
+  },
+  "qualificacoes": [
+    "Primeiro TypeScript interrompido por coordenação de RAM; substituído pelo check final aprovado.",
+    "Aviso Radix de descrição do Dialog também observado no baseline; zero pageerrors nos cenários.",
+    "Leituras opcionais têm abort e descarte por venda; comandos assíncronos existentes permanecem idênticos ao baseline.",
+    "Dados e dois POSTs de sincronização no browser são sintéticos locais. Não homologa Auth, SGI, IA, DigiSac, custos reais ou produção.",
+    "Sem migration, alteração de API, configuração, dependência ou permissão nesta extração.",
+    "Nenhum ganho de TTFB, latência operacional ou percentual de desempenho é alegado."
+  ]
+}

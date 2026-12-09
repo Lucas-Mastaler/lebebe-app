@@ -1,6 +1,6 @@
 # Candidato D-020 — publicação e reversão
 
-09/12/2026. **Preparação documental; publicação e ativação operacional não autorizadas.**
+09/12/2026. **Registro histórico do candidato D-020.** A autorização posterior D-022 permite publicação condicionada por pacote; ver [RELEASES-CONTROLADAS.md](RELEASES-CONTROLADAS.md). Este manifesto histórico não é uma allowlist PROD. Ativação operacional de permissões permanece não autorizada.
 
 ## Candidato e limites
 

@@ -1,8 +1,24 @@
-# Diagnóstico para revisão — Le Bébé App
+# Relatório executivo — Le Bébé App
+
+## Checkpoint vigente — D-021/D-022/D-023
+
+09/12/2026. Candidato integrado: **5.103 testes aprovados / zero falhas / oito não executados**, lint **zero erros / 59 avisos**, build completo e TypeScript aprovados. São resultados do candidato integrado; as releases A/B têm recortes e evidências próprios. **75 capacidades** integradas, com legado como padrão operacional, sem carga de matriz ou ativação funcional em perfis reais. Cinco migrations aditivas desta continuidade aplicadas exclusivamente em DEV; **zero migrations PROD**.
+
+- **A:** [PR #5](https://github.com/Lucas-Mastaler/lebebe-app/pull/5), merge `b1a8dafc9e522513639d644bf4550bfab8079a2e`, publicado/READY e pós-checado.
+- **B:** [PR #6](https://github.com/Lucas-Mastaler/lebebe-app/pull/6), merge `ad7ea5442574cb9f450aa64b9a6202e059e4637e`, publicado/READY; consulta positiva com Auth aguarda login manual do usuário. Não avançar outra publicação sem estabilidade verificável.
+- **C:** preparado e pendente dos gates de compatibilidade/ensaio/recuperação, incluindo o efeito das novas FKs `RESTRICT` sobre a exclusão de módulos. Não liberado. PR #4 permanece Draft, com deployment automático bloqueado; seu conteúdo integral não foi publicado.
+
+CON-001 tem recorte transacional validado em DEV, mas continua parcial no legado. O ensaio MCP em duas conexões teve PIDs distintos, **sem sobreposição**: equivalentes SQL 200/409, uma concessão e uma auditoria; prova de lock concorrente **não demonstrada**. Cleanup deixou atores/perfil/concessões/auditoria em zero, com o outro administrador ativo preservado. Não foi um teste HTTP/Auth real.
+
+Estado detalhado e próximos passos: [STATUS](STATUS.md), [continuidade D-021/D-022/D-023](CONTINUIDADE-D021.md), [verificações](VERIFICACOES.md), [releases controladas](RELEASES-CONTROLADAS.md) e [candidato C](CANDIDATO-C.md). Evidências: [QA integrado](verificacoes-continuidade-d021.json) e [ensaio CON-001](verificacoes-con001-concorrencia-d023.json).
+
+## Checkpoint histórico de preparação — D-014
 
 Atualização09/12/2026: direção arquitetural aprovada (D-014); preparação/estabilização executada. DEV recuperado; worktree DEV isolada; uma migration aditiva DEV aplicada e SGI preservado; TS0/lint0/4532 testes+25SQL aprovados/build completo. Catálogo revisado41páginas/131capacidades/92chaves. Reconciliação integral e homologação por módulo têm limites explícitos. Entradas abaixo preservam a auditoria histórica; resultado vigente em [PREPARACAO-BASE](PREPARACAO-BASE.md), [VERIFICACOES](VERIFICACOES.md), [DEPENDENCIAS](DEPENDENCIAS.md), [CONTRATOS-PERMISSOES](CONTRATOS-PERMISSOES.md) e STATUS. Nenhuma implementação estrutural de permissões autorizada/ativada; PR#4 continua Draft.
 
-Referência: 08/12/2026. Projeto `auditoria-geral-permissoes`, continuado para evitar duplicidade. **Diagnóstico e propostas aguardam revisão/aprovação; nenhuma implementação autorizada foi iniciada.**
+## Diagnóstico histórico — 08/12/2026
+
+Referência: 08/12/2026. Projeto `auditoria-geral-permissoes`, continuado para evitar duplicidade. **Naquele levantamento, diagnóstico e propostas aguardavam revisão/aprovação; nenhuma implementação autorizada havia sido iniciada.** Os itens abaixo preservam a evidência e os limites daquela etapa, sem substituir o checkpoint vigente acima.
 
 1. **Resumo executivo:** há base reaproveitável de módulos, um perfil por usuário, overrides, horários e escopos. A evolução deve centralizar capacidades sem substituir Auth nem descartar essas estruturas. Diferenças entre UI, API e RLS, erros administrativos e persistência parcial precisam de prioridade.
 2. **Páginas:** 40 encontradas e inventariadas individualmente, inclusive Auth, redirecionamentos e laboratórios. 189 arquivos de API e 743 fontes na rastreabilidade AST. Levantamento e limites por página em [INVENTARIO-TELAS](INVENTARIO-TELAS.md) e [COBERTURA](COBERTURA.md).
@@ -23,6 +39,6 @@ Referência: 08/12/2026. Projeto `auditoria-geral-permissoes`, continuado para e
 17. **Limitações:** DEV atual, configuração Management API de Auth, equivalência integral de conteúdo das migrations, release Promoções, HAR/Profiler e integrações/fluxos reais não foram concluídos/validados. O engine Datas não foi migrado nem recálculos comerciais executados. Nenhuma validação local foi chamada de validação PROD.
 18. **Ordem recomendada:** base/DEV e tabela de verdade → catálogo/núcleo e piloto simples → editor → lotes de módulos → consistência crítica → desempenho medido → regressão operacional → publicação sob autorização própria. Correções pequenas P1 e testes puros podem seguir em paralelo depois de aprovados, sem disputar arquivos centrais.
 
-Únicas alterações persistentes: documentação deste projeto e sua entrada no índice. Código funcional, banco, permissões, integrações, infraestrutura, dependências/lockfiles e Git não foram alterados para implementar melhorias.
+Escopo da auditoria original: as únicas alterações persistentes daquele levantamento eram a documentação deste projeto e sua entrada no índice. Código funcional, banco, permissões, integrações, infraestrutura, dependências/lockfiles e Git não foram alterados para implementar melhorias naquela etapa.
 
-**Pendência local:** a revisão automática bloqueou a exclusão do temporário próprio por política. A pasta `C:\Users\lebeb\AppData\Local\Temp\lebebe-auditoria-aw7z0h6y` permanece sem env reais; ver VERIFICACOES/validacao-documental.json.
+**Pendência local histórica, não revalidada neste checkpoint:** a revisão automática bloqueou a exclusão do temporário próprio por política. Foi registrada a pasta `C:\Users\lebeb\AppData\Local\Temp\lebebe-auditoria-aw7z0h6y`, sem env reais; ver VERIFICACOES/validacao-documental.json.

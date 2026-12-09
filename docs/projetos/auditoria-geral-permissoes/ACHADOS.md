@@ -1,5 +1,11 @@
 # Registro de achados
 
+## Situação D-021/D-022/D-023 — 09/12/2026
+
+4D–4G integrados nos recortes confirmados. CON-002/003/008/010/012 e PRIV-001 implementados no candidato; CON-001/004/011 têm recortes transacionais com limites explícitos e não são considerados globalmente resolvidos. Cinco aditivos DEV aplicados/checados, sem alterar SGI ou conceder direitos reais. CON-005/006 e DES-002 permanecem com contrato/recuperação pendentes. DES-001/003/004/005/007 têm evidências locais de redução de trabalho/paridade, sem ganho de latência PROD alegado. Nova bateria encontrou e corrigiu IA antes de Histórico e o indicador do avulso legado. Detalhes em [CONTINUIDADE-D021.md](CONTINUIDADE-D021.md) e campos statusD021/evidenciasD021 no JSON.
+
+DEP-001: ensaio seletivo autorizado em D-023; audit novo sem críticos, mas migração conjunta de linter apontou137 diagnósticos adicionais. Recorte runtime com lint baseline está em validação separada, sem desligar regras. Nenhuma publicação PROD ocorreu até este marco. Descrições originais e evidências D-020 abaixo permanecem históricas.
+
 ## Situação D-020 — 09/12/2026
 
 AUT-004/AUT-005 corrigidos com testes; AUT-006 implementado e deduplicação confirmada em browser autenticado DEV. CON-007 corrigido/testado em componente real com transporte sintético desktop/mobile; CON-009 corrigido e coberto por 11 testes, sem envio real. DES-006 corrigido/medido em relógio controlado. QA-004 parcialmente coberto. Nenhum achado de atomicidade Matic, metodologia SGI, índices, dependências ou decisões pendentes foi declarado resolvido. Detalhes/limites atuais em CONTINUIDADE-D020.md e nos campos statusD020/evidenciasD020 do JSON. A descrição original abaixo é o diagnóstico histórico, não o estado de implementação atual.

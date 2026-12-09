@@ -1,5 +1,17 @@
 # Desempenho e carregamento sob demanda
 
+## Entrega D-021 — isolamento, sem medição PROD
+
+| Recorte | Evidência antes/depois | Limite |
+|---|---|---|
+| DES-001 |20 cartões fechados:20 GETs de detalhe derivados do código anterior→zero observados; expandir um→um GET |17 testes de GET incluem normal/OS/avulsos e legado33; SKU em lote somente quando a divergência exige classificar avulso |
+| DES-003 |Histórico integral→somente telefones/tickets vinculados e deduplicados |Mesma informação pertinente; ganho de TTFB não medido |
+| DES-004 |Resumo fazia três carregamentos opcionais→zero; IA primeiro faz análise+elegibilidade; Histórico posterior reutiliza status |Oito cenários desktop/mobile, abort de venda anterior e escopos negados; primeira expansão paga seu custo |
+| DES-005 |Seis leituras-base→três globais/quatro com filtro, economia global preservada |Paginação completa agrega chamadas por volume; fixture1501/paridade |
+| DES-007 |60s com detalhe:13 lista+13 detalhe derivados do fluxo antigo→13+um observados |Mantém5s, single-flight, versão e edição; não é endpoint de status leve |
+
+Metodologia/limites e scripts em [CONTINUIDADE-D021.md](CONTINUIDADE-D021.md). Nenhum percentual, p95 ou melhora de latência foi inferido dessas contagens. DES-002 aguarda fechamento consistente e ordem de aprendizado SKU; índices e hipóteses permanecem sem alteração.
+
 ## Entrega D-020
 
 - AUT-006: duas instâncias anteriores (Sidebar e Início) disparavam buscas independentes. Provider/store existentes agora compartilham a consulta; browser autenticado real no DEV observou **1 GET inicial**. Erro/logout/troca de identidade descartam a projeção; foco/evento administrativo revalidam. Backend relê por requisição, sem cache persistente de autorização.

@@ -1,5 +1,13 @@
 # Contratos operacionais a preservar
 
+## Continuidade D-021 — contratos técnicos e limites
+
+OS CAS e criação atômica, controle administrativo automático e perfil/permissões/janelas com auditoria transacional foram ensaiados e aplicados incrementalmente em DEV. Whitelist, cálculos, metodologia SGI, sigilo, status, horários e semântica de clientes antigos foram preservados. Cinco aditivos não alteraram o hash das funções SGI nem habilitaram modos/concessões operacionais. API, RLS legado, mocks, Auth DEV, Storage real e homologação operacional são camadas distintas; nenhuma entrega parcial é uma mudança automática de todas elas.
+
+CON-005/006/DES-002: finalizar deve obter estado consistente de itens normais/OS/pausas/tempo, fazer aprendizado SKU e fechamento local com registro de efeitos em transação e só depois integrar externamente. Manter Sheets não bloqueante; append incerto exige reconciliação antes de retry. A ordem atual de aprendizado entre itens não pode ser perdida por um batch. Este é o contrato proposto do próximo recorte, não implementação concluída. DEV exige revisão do caminho de tempo manual sem remover constraint por conveniência.
+
+CON-001: revisão é SHA-256 do estado por recurso, com lock comum do perfil e auditoria na mesma transação; não é contador monotônico. Clientes antigos sem revisão e escritores diretos externos não recebem CAS automaticamente. Outras seis escritas administrativas, inclusive convite/e-mail, ainda exigem recortes próprios. Ver CONTINUIDADE-D021.md.
+
 Levantamento estático do estado local e comparação de metadados PROD em 08/12/2026. Este documento registra os pontos que a implementação futura não deve redescobrir nem reinterpretar. Não é autorização para mudar as regras.
 
 ## Recebimento Matic

@@ -1,6 +1,12 @@
 # Escopo — Auditoria geral e evolução de permissões
 
-**Estado:** APROVADO — continuidade F3–F8 isolada em D-020; ativação operacional/publicação não autorizadas
+**Estado:** APROVADO — continuidade D-021 e meta D-022; publicação condicionada aos gates, operação de permissões em legado
+
+## Autorização vigente D-022
+
+O pedido de meta amplia a execução para o máximo viável e autoriza releases independentes A (confiabilidade), B (desempenho) e C (estrutura de permissões), somente após todos os critérios de segurança, compatibilidade, testes, rollback e monitoramento. Não publicar a PR #4 integralmente. Banco PROD somente com aditivos necessários, destino MCP confirmado, ensaio e recuperação demonstrados. Nenhuma carga/ativação de permissões em usuários reais; decisões P, horários, status, laboratórios, whitelist, sigilo e versões de dependências continuam preservados. Crons, webhooks e integrações existentes permanecem operacionais. A PR #4 segue Draft de acompanhamento e a branch mantém o bloqueio de deploy automático.
+
+D-022 prevalece sobre as proibições históricas de publicação abaixo apenas para pacotes que satisfaçam seus critérios. Não equivale a liberar migrations exclusivas DEV, fixtures, reservas ou configurações temporárias. Estado dos candidatos e gates: [RELEASES-CONTROLADAS.md](RELEASES-CONTROLADAS.md).
 
 ## Continuidade autorizada D-020
 

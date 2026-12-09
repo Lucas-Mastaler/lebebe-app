@@ -1,5 +1,15 @@
 # Triagem seletiva de dependências
 
+## Resultado vigente D-023
+
+A atualização seletiva e os ensaios foram autorizados pelo usuário. O pacote A, PR5/merge b1a8dafc9, publicou Next16.5.1, sharp0.35.6 e a resolução seletiva cross-spawn7.1.2. A mesma combinação está no candidato integrado eb5dcdf8e. Audit omit=dev final: zero críticos, oito altos e nove moderados; os17 alertas restantes continuam abertos e não autorizam upgrades por arrasto.
+
+O ensaio conjunto com eslint-config-next16.5.1 passou TypeScript,4.575 testes e build, mas apresentou137 erros/64 avisos de lint. A migração dessa ferramenta foi adiada explicitamente em D-023. O runtime publicado preserva eslint-config-next16.1.4, plugin/parser e todas as113 regras TS/TSX e90 JS efetivas do baseline, sem reduzir severidade. Lint do pacote A: zero erros/60 avisos; candidato integrado: zero erros/59 avisos. Nenhuma verificação foi desabilitada. Os137 apontamentos do ensaio permanecem pendência técnica registrada.
+
+Regressão integrada com a combinação final:5.103 aprovados, zero falhas e oito não executados; build completo com TypeScript aprovado. Gates de release, manifestos e limites estão em [RELEASES-CONTROLADAS.md](RELEASES-CONTROLADAS.md). B usa o mesmo runtime, sem novo delta de dependências. As versões e propostas abaixo são a triagem histórica anterior ao ensaio, não o estado instalado atual.
+
+## Triagem histórica anterior ao ensaio
+
 09/12/2026. `npm audit --omit=dev`: 23 entradas (2 críticas, 11 altas, 10 moderadas). São alertas de componentes e cadeias, sem exploração ou incidente demonstrado. Nenhum pacote/lock foi atualizado. O JSON complementar contém locais instalados, pais no lock, imports reais, advisories, ranges, engines e peerDependencies consultados no registry.
 
 | Pacote | Direta / uso | Instalada(s) | Candidata(s) fora do range alertado | Prioridade / validação |

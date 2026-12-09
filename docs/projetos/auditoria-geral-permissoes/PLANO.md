@@ -1,6 +1,24 @@
 # Plano — Evolução de permissões, desempenho e confiabilidade
 
-**Estado do planejamento:** DEFINIDO — continuidade técnica F3–F8 em isolamento autorizada em D-020; operação real/publicação permanecem bloqueadas.
+**Estado do planejamento:** DEFINIDO — D-021/D-022 em execução; publicação condicionada por pacote, permissões reais em legado.
+
+## Marco vigente D-021/D-022
+
+As restrições históricas abaixo são lidas à luz da autorização mais recente D-022. Checkboxes das fases inteiras não são encerrados por homologação parcial.
+
+- [x] Integrar os recortes confirmados 4D/4E/4F/4G ao mesmo resolvedor, com entrada explícita, whitelists e regras operacionais preservadas.
+- [x] Ensaiar/aplicar individualmente em DEV OS com versão, criação atômica/idempotente e controle administrativo transacional; preparar a conferência canônica ausente sem replay.
+- [x] Homologar Promoções com repositório/Storage DEV real, compensação/reconciliação e limpeza; Auth sintética com negação/concessão/revogação na mesma sessão.
+- [x] Encadear Auth DEV real, capacidades, HTTP Next e CRUD/Storage privado de Promoções; cleanup MCP dirigido e escopo expirado, sem levar gerador UUID fixture ao produto.
+- [x] Contratos positivos 4A/4C com provedores simulados, incluindo timeout/erro/concorrência; sem equiparar ao provedor operacional.
+- [x] Corrigir CON-002/010 no editor legado e catálogo administrativo; browser desktop/mobile com respostas fora de ordem e falha explícita.
+- [x] Implementar recortes CON-003/004/008/011/012 e DES-001/003/004/005/007 com limites registrados no relatório.
+- [x] Preparar proposta local de carga das 75 capacidades integradas e ensaio puro de canário/comparação/reversão; nenhuma conexão de ativação operacional.
+- [x] Concluir regressão geral/build do candidato integrado, evidência sanitizada e commits por finalidade; publicação documental na PR #4 em fechamento.
+- [ ] Encerrar avaliação independente dos candidatos A/B/C e publicar somente se todos os gates D-022 forem atendidos.
+- [x] Publicar A e B por PRs5/6 e deployments separados, sem migration PROD; pós-check A aprovado.
+- [ ] Concluir consulta autenticada pós-B após login normal/devolução do navegador pelo usuário; novas publicações bloqueadas até estabilidade verificável. C segue sem publicação por gates próprios.
+- [ ] CON-001 legado, CON-005/006, DES-002, homologação Matic representativa, provedores reais e versões de dependências continuam com gates próprios.
 
 Fundação estrutural autorizada em D-016. Interface administrativa isolada autorizada em D-017; D-020 autoriza integração funcional e aplicação somente em alvos sintéticos isolados. Checkbox concluído significa entrega verificada, não autorização de mudança futura. Não há estimativa de prazo. A fundação anterior está em FUNDACAO-IMPLEMENTADA.md; a entrega vigente D-020 está em CONTINUIDADE-D020.md. Propostas operacionais não aprovadas continuam propostas.
 

@@ -13,7 +13,9 @@
     "dependencias": "Arquitetura, matriz, contratos SGI e Frente0 de datas.",
     "efeitosColaterais": "Pode reduzir acessos historicamente aceitos pelas APIs; revisar diferenças antes de aplicar.",
     "testesNecessarios": "Tabela de verdade por perfil/override; API direta autorizada/negada; grants/RLS e scopes de dados em PostgreSQL isolado.",
-    "medicao": "Não aplicável a latência; medir conformidade do comportamento."
+    "medicao": "Não aplicável a latência; medir conformidade do comportamento.",
+    "statusD021": "Parcial: gates 4F em isolamento; RLS direto legado não foi promovido.",
+    "evidenciasD021": "src/lib/inteligencia-comercial/acesso.ts; src/lib/procurar-datas/api.ts; CONTINUIDADE-D021.md"
   },
   {
     "id": "AUT-002",
@@ -29,7 +31,9 @@
     "dependencias": "D-004; regressão operacional Matic e banco isolado.",
     "efeitosColaterais": "Remover whitelist ou presumir bypass superadmin mudaria contrato atual; preservar ambos até decisão.",
     "testesNecessarios": "JWT válido com usuário operacional bloqueado; whitelist sim/não; módulo sim/não; role e RPC, sem dados reais.",
-    "medicao": "Não aplicável a latência; medir conformidade do comportamento."
+    "medicao": "Não aplicável a latência; medir conformidade do comportamento.",
+    "statusD021": "Parcial: gates 4G preservam whitelist; RLS/contratos operacionais legados permanecem.",
+    "evidenciasD021": "src/lib/recebimento/permissoes-servidor.ts; permissoes-rotas.test.ts"
   },
   {
     "id": "AUT-003",
@@ -131,7 +135,9 @@
     "dependencias": "Schema aditivo e UI de revisão.",
     "efeitosColaterais": "Auditoria indisponível deve abortar alteração; UX precisa manter edição para retentar de modo consciente.",
     "testesNecessarios": "Falha do audit insert, duas versões concorrentes, rollback e conteúdo antes/depois.",
-    "medicao": "Não aplicável a latência; medir conformidade do comportamento."
+    "medicao": "Não aplicável a latência; medir conformidade do comportamento.",
+    "statusD021": "Parcial: perfil/permissões/janelas transacionais em DEV; demais rotas administrativas legadas pendentes. Cliente antigo sem revisão continua last-writer-wins.",
+    "evidenciasD021": "20261209215513_perfis_legados_transacionais.sql; perfil-legado-sql.test.ts; perfil-legado-http.test.ts; browser conflito desktop/mobile"
   },
   {
     "id": "CON-002",
@@ -147,7 +153,9 @@
     "dependencias": "UI administrativa; manter mudanças não salvas.",
     "efeitosColaterais": "Descartar respostas antigas não deve descartar edição atual.",
     "testesNecessarios": "A lento/B rápido, permissão e janela respondendo em ordens distintas, troca durante save, falha de fetch.",
-    "medicao": "Não aplicável a latência; medir conformidade do comportamento."
+    "medicao": "Não aplicável a latência; medir conformidade do comportamento.",
+    "statusD021": "Corrigido no editor legado com id/revisão de seleção, descarte de respostas antigas e save condicionado ao perfil carregado.",
+    "evidenciasD021": "PerfilEditor.tsx; validar-admin-legado-browser.mjs"
   },
   {
     "id": "CON-003",
@@ -163,7 +171,9 @@
     "dependencias": "Regra OS e coordenação com trabalho ativo de Recebimento.",
     "efeitosColaterais": "Flush no unmount isolado não garante finalização aguardar; considerar UI de pendência e erro.",
     "testesNecessarios": "Fake timers/clique→troca de aba→reabertura; falha HTTP, encerramento e incerteza de resposta.",
-    "medicao": "Não aplicável a latência; medir conformidade do comportamento."
+    "medicao": "Não aplicável a latência; medir conformidade do comportamento.",
+    "statusD021": "Corrigido no candidato: fila de OS na página, flush antes de finalizar e reconciliação explícita na falha. Homologação Matic representativa pendente.",
+    "evidenciasD021": "recebimento/[id]/PageClient.tsx; OSItemCard.tsx; validar-recebimento-browser.mjs"
   },
   {
     "id": "CON-004",
@@ -179,7 +189,9 @@
     "dependencias": "Inventário de chaves OS/avulsos, finalização e D-004.",
     "efeitosColaterais": "Deltas não podem ser reexecutados automaticamente após resposta incerta; preservar sobras quando a regra permitir.",
     "testesNecessarios": "Concorrência entre sessões, finalização concorrente, NaN/decimal/negativo/excedente conforme contrato, OS avulsa e divergência.",
-    "medicao": "Não aplicável a latência; medir conformidade do comportamento."
+    "medicao": "Não aplicável a latência; medir conformidade do comportamento.",
+    "statusD021": "Parcial: RPC OS CAS aditiva aplicada DEV; cliente antigo sem precondição/DML direto e fechamento global continuam legados.",
+    "evidenciasD021": "salvar_recebimento_os_com_versao.sql; os-concorrencia.test.ts"
   },
   {
     "id": "CON-005",
@@ -195,7 +207,9 @@
     "dependencias": "Regressões completas Recebimento; auditoria do SQL atual; aprovação específica.",
     "efeitosColaterais": "Pode alterar ordem de efeitos; comprovar equivalência e evitar reprocessar SKU/Sheets em duplicidade.",
     "testesNecessarios": "Falhar cada etapa de banco; pausa pendente; manual inválido; volume concorre; duas finalizações; reenvio após timeout.",
-    "medicao": "Não aplicável a latência; medir conformidade do comportamento."
+    "medicao": "Não aplicável a latência; medir conformidade do comportamento.",
+    "statusD021": "Pendente implementação: contrato de fechamento local consistente definido; regressões de falhas externas não equivalem a atomicidade.",
+    "evidenciasD021": "CONTINUIDADE-D021.md; finalizar/route.test.ts"
   },
   {
     "id": "CON-006",
@@ -211,7 +225,9 @@
     "dependencias": "CON-005; contrato Sheets/VPS/Calendar e mapeamento de chave externa.",
     "efeitosColaterais": "Não transformar falha externa em rollback do fechamento, nem duplicar linha de planilha.",
     "testesNecessarios": "Timeout antes/depois do append, resposta perdida, reenvio dirigido, indisponibilidade e recuperação; fixtures isoladas.",
-    "medicao": "Não aplicável a latência; medir conformidade do comportamento."
+    "medicao": "Não aplicável a latência; medir conformidade do comportamento.",
+    "statusD021": "Pendente outbox/reconciliação durável: Sheets best-effort preservado; efeito incerto não deve ser repetido automaticamente.",
+    "evidenciasD021": "CONTINUIDADE-D021.md; finalizar/route.test.ts"
   },
   {
     "id": "CON-007",
@@ -245,7 +261,9 @@
     "dependencias": "Projeto identidade por filial; regra comercial e fonte SGI.",
     "efeitosColaterais": "Mudança de agregação pode alterar metodologia; comparar datasets sintéticos e evidência SGI autorizada antes.",
     "testesNecessarios": "Mais de1000 registros/limite configurado, erro só em cards, filtro telefone/filial/devolução/crédito e registro sem cliente.",
-    "medicao": "Contar linhas/resultados e bytes de cards; medir consulta/agregação e paridade exata, sem prometer percentual."
+    "medicao": "Contar linhas/resultados e bytes de cards; medir consulta/agregação e paridade exata, sem prometer percentual.",
+    "statusD021": "Corrigido no candidato: paginação estável/count exato/erro explícito; paridade com 2507 documentos sintéticos. Sem snapshot transacional entre páginas.",
+    "evidenciasD021": "api/sgi/vendas/route.test.ts"
   },
   {
     "id": "CON-009",
@@ -279,7 +297,9 @@
     "dependencias": "Interface DS e CON-002.",
     "efeitosColaterais": "Não adicionar retries automáticos em mutações.",
     "testesNecessarios": "Falha de rede/403/500, catálogo vazio legítimo, recuperação manual sem perder edição.",
-    "medicao": "Não aplicável a latência; medir conformidade do comportamento."
+    "medicao": "Não aplicável a latência; medir conformidade do comportamento.",
+    "statusD021": "Corrigido no candidato: erro não vira vazio; retry explícito e geração por recurso impedem resposta antiga de revalidar catálogo.",
+    "evidenciasD021": "superadmin/carregar-lista.test.ts; validar-admin-catalogos-browser.mjs"
   },
   {
     "id": "CON-011",
@@ -295,7 +315,9 @@
     "dependencias": "Mère e definição vigente dos estados.",
     "efeitosColaterais": "Repetição não pode criar bloqueios duplicados nem reabrir sessão indevidamente.",
     "testesNecessarios": "Falha em cada escrita, requisição repetida, concorrência com webhook e desbloqueio, histórico atômico.",
-    "medicao": "Não aplicável a latência; medir conformidade do comportamento."
+    "medicao": "Não aplicável a latência; medir conformidade do comportamento.",
+    "statusD021": "Parcial: controle administrativo transacional/idempotente aplicado DEV; outros writers/webhooks não recebem CAS automaticamente.",
+    "evidenciasD021": "controle-administrativo-sql.test.ts; controle-administrativo.test.ts; solicitar-controle.test.ts"
   },
   {
     "id": "DES-001",
@@ -311,7 +333,9 @@
     "dependencias": "CON-005 e regra normal/OS/avulsos.",
     "efeitosColaterais": "Resumo não pode mudar indicador de divergência; manter detalhe acessível.",
     "testesNecessarios": "Página com0/1/20 fechados, divergências normais/OS e erro parcial.",
-    "medicao": "HAR: requests/bytes, TTFB e tempo até cartões úteis; comparar mesmas fixtures e20 registros."
+    "medicao": "HAR: requests/bytes, TTFB e tempo até cartões úteis; comparar mesmas fixtures e20 registros.",
+    "statusD021": "Implementado no candidato: 20 cards fechados com zero GET detalhe; resumo paritário normal/OS/avulso, inclusive legado33.",
+    "evidenciasD021": "route-lista.test.ts; validar-recebimento-browser.mjs"
   },
   {
     "id": "DES-002",
@@ -327,7 +351,9 @@
     "dependencias": "CON-005, contrato de aprendizado e schema real.",
     "efeitosColaterais": "Tratar referências que colidem, item OS e leitura truncada; não remover aprendizado.",
     "testesNecessarios": "Paridade de totais/SKU em fixtures1/50/200itens e falha em lote.",
-    "medicao": "Contar queries por item, bytes e duração por etapa; comparação antes/depois com mesmo dataset."
+    "medicao": "Contar queries por item, bytes e duração por etapa; comparação antes/depois com mesmo dataset.",
+    "statusD021": "Pendente: depende CON-005/006 e preservação da ordem de aprendizado SKU.",
+    "evidenciasD021": "CONTINUIDADE-D021.md"
   },
   {
     "id": "DES-003",
@@ -343,7 +369,9 @@
     "dependencias": "Identidade SGI por filial e joins existentes.",
     "efeitosColaterais": "Filtragem incorreta de DDI pode omitir vínculo; não usar lançamento global após migração de identidade.",
     "testesNecessarios": "Telefone normalizado/DDI, vários contatos/vendas e lista vazia.",
-    "medicao": "Linhas/bytes retornados e chamadas por página com mesmos filtros."
+    "medicao": "Linhas/bytes retornados e chamadas por página com mesmos filtros.",
+    "statusD021": "Implementado no candidato: histórico filtrado pelos telefones/tickets vinculados; sem medição de latência PROD.",
+    "evidenciasD021": "api/sgi/vendas/route.ts; route.test.ts"
   },
   {
     "id": "DES-004",
@@ -359,7 +387,9 @@
     "dependencias": "Matriz IA/conversas/agenda e tratamento de erros.",
     "efeitosColaterais": "Não ocultar resumo já esperado nem atrasar informação crítica sem placeholder; evitar reprocessar IA.",
     "testesNecessarios": "Abrir/fechar/trocar venda rápido, seção nunca aberta, permissão negada e reabertura.",
-    "medicao": "Chamadas/bytes e tempo até resumo útil; medir abertura e primeira expansão separadamente."
+    "medicao": "Chamadas/bytes e tempo até resumo útil; medir abertura e primeira expansão separadamente.",
+    "statusD021": "Implementado: resumo zero leituras opcionais, IA primeiro carrega elegibilidade compartilhada; oito cenários browser.",
+    "evidenciasD021": "ModalDetalheVenda.tsx; validar-comercial-browser.mjs"
   },
   {
     "id": "DES-005",
@@ -375,7 +405,9 @@
     "dependencias": "Frente0; equivalência dos filtros e escopo por página.",
     "efeitosColaterais": "Filtros não são todos equivalentes: não fundir recortes que perderiam status/provider/cache.",
     "testesNecessarios": "Períodos amplos, limite REST, filtros combinados e resultados vazios/erro.",
-    "medicao": "Requests/bytes/linhas por bloco e paridade de resumo/evolução/CEPs; EXPLAIN sem ANALYZE não mede duração real."
+    "medicao": "Requests/bytes/linhas por bloco e paridade de resumo/evolução/CEPs; EXPLAIN sem ANALYZE não mede duração real.",
+    "statusD021": "Implementado: seis leituras-base para três globais/quatro filtradas, paginação completa e economia global preservada.",
+    "evidenciasD021": "api/procurar-datas/performance/route.test.ts; ler-consulta-completa.test.ts"
   },
   {
     "id": "DES-006",
@@ -409,7 +441,9 @@
     "dependencias": "Workflow SGI/Exclusive; CON de edição e versão.",
     "efeitosColaterais": "Não perder confirmação de produto concluído nem atrasar transição operacional.",
     "testesNecessarios": "Pendente com/sem modal, resposta>5s, erro, edição em andamento e conclusão.",
-    "medicao": "GETs/bytes por60s e tempo para refletir conclusão, preservando UX."
+    "medicao": "GETs/bytes por60s e tempo para refletir conclusão, preservando UX.",
+    "statusD021": "Implementado: polling único/single-flight; fixture 60s observou 13 lista + 1 detalhe contra 13+13 derivados do fluxo anterior; versão/edição preservadas.",
+    "evidenciasD021": "polling-pedidos.test.ts; validar-pedidos-atendimento-browser.mjs"
   },
   {
     "id": "DES-008",
@@ -473,7 +507,9 @@
     "dependencias": "Mère e matriz de diagnóstico.",
     "efeitosColaterais": "Omitir metadata usada na UI pode quebrar diagnóstico; enumerar campos antes, sem ler dados pessoais reais.",
     "testesNecessarios": "Fixtures com CPF+telefone/texto, arrays/metadata, erro de permissão; garantir ausência de campos no JSON.",
-    "medicao": "Não aplicável a latência; medir conformidade do comportamento."
+    "medicao": "Não aplicável a latência; medir conformidade do comportamento.",
+    "statusD021": "Implementado DTO de12 campos e metadata projetada na listagem; documento mascarado no servidor; PageClient preservado.",
+    "evidenciasD021": "sessao-listagem-dto.test.ts; listar/route.test.ts"
   },
   {
     "id": "AMB-001",
@@ -587,7 +623,9 @@
     "dependencias": "Gate de dependências, regressão Auth/Next/XML/email e publicação.",
     "efeitosColaterais": "AtualizaçãoNext/SSR/SDK pode alterar contrato; não adotar versão apenas por recomendação automática.",
     "testesNecessarios": "Build/testes/fluxos críticos e comparação de lock emPR próprio, avaliação especializada se necessário.",
-    "medicao": "Não aplicável a latência; medir conformidade do comportamento."
+    "medicao": "Não aplicável a latência; medir conformidade do comportamento.",
+    "statusD021": "Parcial: D-023 aprovou ensaio seletivo. Next/eslint16.5.1 eliminou críticos do audit, mas gerou137 diagnósticos lint adicionais; recorte runtime com lint baseline em ensaio. Não publicado.",
+    "evidenciasD021": "RELEASES-CONTROLADAS.md; DECISOES.md D-023"
   },
   {
     "id": "DB-001",
@@ -619,6 +657,8 @@
     "dependencias": "CON-005 e regras de agrupamento SKU/NF normal/OS/avulso; aprovação específica e SQL isolado.",
     "efeitosColaterais": "Não alterar agrupamento/ref/volumes nem duplicar recebimento em nova tentativa após resposta incerta.",
     "testesNecessarios": "Falhar criação de item e lote de volumes, criar apenasOS, agrupar múltiplasNFes, repetir pedido depois de timeout; garantir conjunto íntegro ou estado parcial explícito e sem duplicação.",
-    "medicao": "Não aplicável a latência; medir conformidade do comportamento."
+    "medicao": "Não aplicável a latência; medir conformidade do comportamento.",
+    "statusD021": "Corrigido no candidato/DEV por operação: pai/NFs/itens/volumes/recibo atômicos e idempotentes; reabertura de modal gera outra operação.",
+    "evidenciasD021": "criar_recebimento_atomico_idempotente.sql; criacao-atomica.test.ts; recebimento/route.test.ts"
   }
 ]

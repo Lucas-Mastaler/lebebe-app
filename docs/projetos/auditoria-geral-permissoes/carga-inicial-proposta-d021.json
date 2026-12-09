@@ -1,0 +1,1759 @@
+{
+  "somenteProposta": true,
+  "aplicarAoBanco": false,
+  "revalidacaoOperacional": "pendente; matriz histórica não prova comportamento por usuário",
+  "codigoBase": "eb5dcdf8e5f5dcd2992359f2938d061bc878f538",
+  "fonte": "docs/projetos/auditoria-geral-permissoes/compatibilidade-operacional-revisada.json",
+  "fonteSha256": "97b0223c2a70217acee1324e62e8ae7216386bda4661f268e35045119fc4847a",
+  "capacidadesIntegradas": 75,
+  "perfis": [
+    {
+      "perfil": "consultora",
+      "somenteProposta": true,
+      "exigeRevisao": true,
+      "concessoes": {
+        "agendamentos.visualizar": false,
+        "atendimento_presencial.clientes_criar": true,
+        "atendimento_presencial.clientes_editar": true,
+        "atendimento_presencial.clientes_visualizar": true,
+        "atendimento_presencial.concluir": true,
+        "atendimento_presencial.criancas_gerenciar": true,
+        "atendimento_presencial.historico_visualizar": true,
+        "atendimento_presencial.rascunhos_operar": true,
+        "atendimento_presencial.registros_editar": true,
+        "atendimento_presencial_ficha.visualizar": true,
+        "atendimento_presencial_fluxo_lojas.atualizar": false,
+        "atendimento_presencial_fluxo_lojas.visualizar": false,
+        "atendimento_presencial_registros.visualizar": true,
+        "chamados_finalizados.visualizar": false,
+        "dashboard.visualizar": false,
+        "digisac_finalizacoes_automaticas.configurar": false,
+        "digisac_finalizacoes_automaticas.executar": false,
+        "digisac_finalizacoes_automaticas.fechar": false,
+        "digisac_finalizacoes_automaticas.fechar_lote": false,
+        "digisac_finalizacoes_automaticas.sincronizar": false,
+        "digisac_finalizacoes_automaticas.verificar": false,
+        "digisac_finalizacoes_automaticas.visualizar": false,
+        "horarios_agendamentos.visualizar": false,
+        "hub_vendas_gestao.alerta_testar": false,
+        "hub_vendas_gestao.estado_alterar": false,
+        "hub_vendas_gestao.fila_operar": false,
+        "hub_vendas_gestao.limite_editar": false,
+        "hub_vendas_recuperacao.visualizar": false,
+        "inteligencia_comercial.conversas_visualizar": false,
+        "inteligencia_comercial.ia_executar": false,
+        "inteligencia_comercial.ia_visualizar": false,
+        "inteligencia_comercial.observacoes_criar": false,
+        "inteligencia_comercial.observacoes_excluir": false,
+        "inteligencia_comercial.sincronizar": false,
+        "inteligencia_comercial.sincronizar_lote": false,
+        "inteligencia_comercial.visualizar": false,
+        "pedidos_personalizados.administrativo_editar": true,
+        "pedidos_personalizados.anexos_gerenciar": true,
+        "pedidos_personalizados.anexos_visualizar": true,
+        "pedidos_personalizados.cancelar": true,
+        "pedidos_personalizados.comercial_editar": true,
+        "pedidos_personalizados.criar": true,
+        "pedidos_personalizados.decorisi_fechar": true,
+        "pedidos_personalizados.observacoes_criar": true,
+        "pedidos_personalizados.produto_sgi_solicitar": true,
+        "pedidos_personalizados.produtos_editar": true,
+        "pedidos_personalizados_gestao.visualizar": true,
+        "pedidos_personalizados_novo.visualizar": true,
+        "procurar_datas.visualizar": true,
+        "procurar_datas_auditoria.visualizar": false,
+        "procurar_datas_performance.visualizar": false,
+        "promocoes_mes.criar": false,
+        "promocoes_mes.editar": false,
+        "promocoes_mes.excluir": false,
+        "promocoes_mes.vigentes_visualizar": true,
+        "promocoes_mes.visualizar": false,
+        "recebimento.agenda_sincronizar": false,
+        "recebimento.cancelar": false,
+        "recebimento.categorias_editar": false,
+        "recebimento.conferir": false,
+        "recebimento.criar": false,
+        "recebimento.divergencias_gerenciar": false,
+        "recebimento.finalizar": false,
+        "recebimento.metricas_visualizar": false,
+        "recebimento.nfe_importar": false,
+        "recebimento.notas_visualizar": false,
+        "recebimento.sku_editar": false,
+        "recebimento.sku_visualizar": false,
+        "recebimento.tempo_revisar": false,
+        "recebimento.timer_operar": false,
+        "recebimento.visualizar": false
+      },
+      "pendentes": [
+        "atendimento_presencial.negociacoes_corrigir",
+        "atendimento_presencial.negociacoes_operar",
+        "procurar_datas.pesquisar",
+        "procurar_datas.pre_agendar"
+      ],
+      "restricoes": {
+        "agendamentos.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "atendimento_presencial.clientes_criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Telefone normalizado/unicidade, validações e versão continuam obrigatórios.",
+          "Uma entrada alternativa basta; não exigir as duas páginas."
+        ],
+        "atendimento_presencial.clientes_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Telefone normalizado/unicidade, validações e versão continuam obrigatórios.",
+          "Uma entrada alternativa basta; não exigir as duas páginas."
+        ],
+        "atendimento_presencial.clientes_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Telefone normalizado/unicidade, validações e versão continuam obrigatórios.",
+          "Uma entrada alternativa basta; não exigir as duas páginas."
+        ],
+        "atendimento_presencial.concluir": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
+          "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
+        ],
+        "atendimento_presencial.criancas_gerenciar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
+          "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
+        ],
+        "atendimento_presencial.historico_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
+          "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
+        ],
+        "atendimento_presencial.rascunhos_operar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
+          "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
+        ],
+        "atendimento_presencial.registros_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Somente atendimento próprio, até três dias após a conclusão.",
+          "Versão esperada, estado e validação da ficha."
+        ],
+        "atendimento_presencial_ficha.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
+          "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
+        ],
+        "atendimento_presencial_fluxo_lojas.atualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "atendimento_presencial_fluxo_lojas.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "atendimento_presencial_registros.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
+          "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
+        ],
+        "chamados_finalizados.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "dashboard.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "digisac_finalizacoes_automaticas.configurar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "digisac_finalizacoes_automaticas.executar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "digisac_finalizacoes_automaticas.fechar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "digisac_finalizacoes_automaticas.fechar_lote": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "digisac_finalizacoes_automaticas.sincronizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "digisac_finalizacoes_automaticas.verificar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "digisac_finalizacoes_automaticas.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "horarios_agendamentos.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "hub_vendas_gestao.alerta_testar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "hub_vendas_gestao.estado_alterar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "hub_vendas_gestao.fila_operar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "hub_vendas_gestao.limite_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "hub_vendas_recuperacao.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "inteligencia_comercial.conversas_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "inteligencia_comercial.ia_executar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "inteligencia_comercial.ia_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "inteligencia_comercial.observacoes_criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "inteligencia_comercial.observacoes_excluir": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "inteligencia_comercial.sincronizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "inteligencia_comercial.sincronizar_lote": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "inteligencia_comercial.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "pedidos_personalizados.administrativo_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.anexos_gerenciar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.anexos_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.cancelar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.comercial_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi."
+        ],
+        "pedidos_personalizados.decorisi_fechar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.observacoes_criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.produto_sgi_solicitar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.produtos_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados_gestao.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados_novo.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi.",
+          "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi."
+        ],
+        "procurar_datas.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Frente 0 nesta tarefa; preservar equivalência, OSRM/Haversine, mínimos/encomendas/férias, ranking, preços, validade do resultado e pré-agendamento."
+        ],
+        "procurar_datas_auditoria.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "procurar_datas_performance.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "promocoes_mes.criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "promocoes_mes.editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "promocoes_mes.excluir": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "promocoes_mes.vigentes_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Vigência e URLs privadas permanecem."
+        ],
+        "promocoes_mes.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.agenda_sincronizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.cancelar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.categorias_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.conferir": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.divergencias_gerenciar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.finalizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.metricas_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.nfe_importar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.notas_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.sku_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.sku_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.tempo_revisar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.timer_operar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ]
+      }
+    },
+    {
+      "perfil": "gestao",
+      "somenteProposta": true,
+      "exigeRevisao": true,
+      "concessoes": {
+        "agendamentos.visualizar": true,
+        "atendimento_presencial.clientes_criar": true,
+        "atendimento_presencial.clientes_editar": true,
+        "atendimento_presencial.clientes_visualizar": true,
+        "atendimento_presencial.concluir": true,
+        "atendimento_presencial.criancas_gerenciar": true,
+        "atendimento_presencial.historico_visualizar": true,
+        "atendimento_presencial.rascunhos_operar": true,
+        "atendimento_presencial.registros_editar": false,
+        "atendimento_presencial_ficha.visualizar": true,
+        "atendimento_presencial_fluxo_lojas.atualizar": true,
+        "atendimento_presencial_fluxo_lojas.visualizar": true,
+        "atendimento_presencial_registros.visualizar": true,
+        "chamados_finalizados.visualizar": true,
+        "dashboard.visualizar": true,
+        "digisac_finalizacoes_automaticas.configurar": true,
+        "digisac_finalizacoes_automaticas.executar": true,
+        "digisac_finalizacoes_automaticas.fechar": true,
+        "digisac_finalizacoes_automaticas.fechar_lote": true,
+        "digisac_finalizacoes_automaticas.sincronizar": true,
+        "digisac_finalizacoes_automaticas.verificar": true,
+        "digisac_finalizacoes_automaticas.visualizar": true,
+        "horarios_agendamentos.visualizar": true,
+        "hub_vendas_gestao.alerta_testar": false,
+        "hub_vendas_gestao.estado_alterar": false,
+        "hub_vendas_gestao.fila_operar": false,
+        "hub_vendas_gestao.limite_editar": false,
+        "hub_vendas_recuperacao.visualizar": true,
+        "inteligencia_comercial.conversas_visualizar": true,
+        "inteligencia_comercial.ia_executar": true,
+        "inteligencia_comercial.ia_visualizar": true,
+        "inteligencia_comercial.observacoes_criar": true,
+        "inteligencia_comercial.observacoes_excluir": true,
+        "inteligencia_comercial.sincronizar": true,
+        "inteligencia_comercial.sincronizar_lote": true,
+        "inteligencia_comercial.visualizar": true,
+        "pedidos_personalizados.administrativo_editar": true,
+        "pedidos_personalizados.anexos_gerenciar": true,
+        "pedidos_personalizados.anexos_visualizar": true,
+        "pedidos_personalizados.cancelar": true,
+        "pedidos_personalizados.comercial_editar": true,
+        "pedidos_personalizados.criar": true,
+        "pedidos_personalizados.decorisi_fechar": true,
+        "pedidos_personalizados.observacoes_criar": true,
+        "pedidos_personalizados.produto_sgi_solicitar": true,
+        "pedidos_personalizados.produtos_editar": true,
+        "pedidos_personalizados_gestao.visualizar": true,
+        "pedidos_personalizados_novo.visualizar": true,
+        "procurar_datas.visualizar": true,
+        "procurar_datas_auditoria.visualizar": true,
+        "procurar_datas_performance.visualizar": true,
+        "promocoes_mes.criar": true,
+        "promocoes_mes.editar": true,
+        "promocoes_mes.excluir": true,
+        "promocoes_mes.vigentes_visualizar": true,
+        "promocoes_mes.visualizar": true,
+        "recebimento.agenda_sincronizar": true,
+        "recebimento.cancelar": true,
+        "recebimento.categorias_editar": true,
+        "recebimento.conferir": true,
+        "recebimento.criar": true,
+        "recebimento.divergencias_gerenciar": true,
+        "recebimento.finalizar": true,
+        "recebimento.metricas_visualizar": true,
+        "recebimento.nfe_importar": true,
+        "recebimento.notas_visualizar": true,
+        "recebimento.sku_editar": true,
+        "recebimento.sku_visualizar": true,
+        "recebimento.tempo_revisar": true,
+        "recebimento.timer_operar": true,
+        "recebimento.visualizar": true
+      },
+      "pendentes": [
+        "atendimento_presencial.negociacoes_corrigir",
+        "atendimento_presencial.negociacoes_operar",
+        "procurar_datas.pesquisar",
+        "procurar_datas.pre_agendar"
+      ],
+      "restricoes": {
+        "agendamentos.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inventar CRUD de agenda nesta tela."
+        ],
+        "atendimento_presencial.clientes_criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Telefone normalizado/unicidade, validações e versão continuam obrigatórios.",
+          "Uma entrada alternativa basta; não exigir as duas páginas."
+        ],
+        "atendimento_presencial.clientes_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Telefone normalizado/unicidade, validações e versão continuam obrigatórios.",
+          "Uma entrada alternativa basta; não exigir as duas páginas."
+        ],
+        "atendimento_presencial.clientes_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Telefone normalizado/unicidade, validações e versão continuam obrigatórios.",
+          "Uma entrada alternativa basta; não exigir as duas páginas."
+        ],
+        "atendimento_presencial.concluir": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
+          "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
+        ],
+        "atendimento_presencial.criancas_gerenciar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
+          "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
+        ],
+        "atendimento_presencial.historico_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
+          "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
+        ],
+        "atendimento_presencial.rascunhos_operar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
+          "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
+        ],
+        "atendimento_presencial.registros_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida."
+        ],
+        "atendimento_presencial_ficha.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
+          "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
+        ],
+        "atendimento_presencial_fluxo_lojas.atualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Somente unidades autorizadas; janela e validação de origem da atualização."
+        ],
+        "atendimento_presencial_fluxo_lojas.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Somente unidades autorizadas; janela e validação de origem da atualização."
+        ],
+        "atendimento_presencial_registros.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
+          "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
+        ],
+        "chamados_finalizados.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Observação tem limite de 100 caracteres; não conceder operações em chamados inexistentes nesta UI."
+        ],
+        "dashboard.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não alterar definição de métricas ou períodos."
+        ],
+        "digisac_finalizacoes_automaticas.configurar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Conexão habilitada, estado do chamado, confirmação e limites atuais de lote/execução."
+        ],
+        "digisac_finalizacoes_automaticas.executar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Conexão habilitada, estado do chamado, confirmação e limites atuais de lote/execução."
+        ],
+        "digisac_finalizacoes_automaticas.fechar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Conexão habilitada, estado do chamado, confirmação e limites atuais de lote/execução."
+        ],
+        "digisac_finalizacoes_automaticas.fechar_lote": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Conexão habilitada, estado do chamado, confirmação e limites atuais de lote/execução."
+        ],
+        "digisac_finalizacoes_automaticas.sincronizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Conexão habilitada, estado do chamado, confirmação e limites atuais de lote/execução."
+        ],
+        "digisac_finalizacoes_automaticas.verificar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Conexão habilitada, estado do chamado, confirmação e limites atuais de lote/execução."
+        ],
+        "digisac_finalizacoes_automaticas.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Conexão habilitada, estado do chamado, confirmação e limites atuais de lote/execução."
+        ],
+        "horarios_agendamentos.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Intervalo de 7min e folga de 6min59s preservados; tela não cria agendamento."
+        ],
+        "hub_vendas_gestao.alerta_testar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida."
+        ],
+        "hub_vendas_gestao.estado_alterar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida."
+        ],
+        "hub_vendas_gestao.fila_operar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida."
+        ],
+        "hub_vendas_gestao.limite_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida."
+        ],
+        "hub_vendas_recuperacao.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Máquina de estados, motivos, confirmado=true, limites/gradualidade e cron preservados."
+        ],
+        "inteligencia_comercial.conversas_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Vendas sem cliente excluídas; disponibilidade/sincronização dos chamados antes de IA; limites da integração e estado da fila.",
+          "Backend mais permissivo para quem não tem tela não fundamenta concessão a outros perfis."
+        ],
+        "inteligencia_comercial.ia_executar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Vendas sem cliente excluídas; disponibilidade/sincronização dos chamados antes de IA; limites da integração e estado da fila.",
+          "Backend mais permissivo para quem não tem tela não fundamenta concessão a outros perfis."
+        ],
+        "inteligencia_comercial.ia_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Vendas sem cliente excluídas; disponibilidade/sincronização dos chamados antes de IA; limites da integração e estado da fila.",
+          "Backend mais permissivo para quem não tem tela não fundamenta concessão a outros perfis."
+        ],
+        "inteligencia_comercial.observacoes_criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Vendas sem cliente excluídas; disponibilidade/sincronização dos chamados antes de IA; limites da integração e estado da fila.",
+          "Backend mais permissivo para quem não tem tela não fundamenta concessão a outros perfis."
+        ],
+        "inteligencia_comercial.observacoes_excluir": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Vendas sem cliente excluídas; disponibilidade/sincronização dos chamados antes de IA; limites da integração e estado da fila.",
+          "Backend mais permissivo para quem não tem tela não fundamenta concessão a outros perfis."
+        ],
+        "inteligencia_comercial.sincronizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Vendas sem cliente excluídas; disponibilidade/sincronização dos chamados antes de IA; limites da integração e estado da fila.",
+          "Backend mais permissivo para quem não tem tela não fundamenta concessão a outros perfis."
+        ],
+        "inteligencia_comercial.sincronizar_lote": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Vendas sem cliente excluídas; disponibilidade/sincronização dos chamados antes de IA; limites da integração e estado da fila.",
+          "Backend mais permissivo para quem não tem tela não fundamenta concessão a outros perfis."
+        ],
+        "inteligencia_comercial.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Vendas sem cliente excluídas; disponibilidade/sincronização dos chamados antes de IA; limites da integração e estado da fila.",
+          "Backend mais permissivo para quem não tem tela não fundamenta concessão a outros perfis."
+        ],
+        "pedidos_personalizados.administrativo_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.anexos_gerenciar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.anexos_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.cancelar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.comercial_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi."
+        ],
+        "pedidos_personalizados.decorisi_fechar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.observacoes_criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.produto_sgi_solicitar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.produtos_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados_gestao.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados_novo.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi.",
+          "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi."
+        ],
+        "procurar_datas.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Frente 0 nesta tarefa; preservar equivalência, OSRM/Haversine, mínimos/encomendas/férias, ranking, preços, validade do resultado e pré-agendamento."
+        ],
+        "procurar_datas_auditoria.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Distinguir snapshot salvo, produção à época e recálculo atual; não executar recálculo/motor nesta auditoria.",
+          "Distinguir snapshot salvo, produção à época e recálculo atual; não executar recálculo/motor nesta auditoria."
+        ],
+        "procurar_datas_performance.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não alterar motor nem definir ganho por estimativa; economia em segundos não representa custo financeiro.",
+          "Não alterar motor nem definir ganho por estimativa; economia em segundos não representa custo financeiro."
+        ],
+        "promocoes_mes.criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Vigência, limites de arquivo e vínculo privado de Storage."
+        ],
+        "promocoes_mes.editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Vigência, limites de arquivo e vínculo privado de Storage."
+        ],
+        "promocoes_mes.excluir": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Vigência, limites de arquivo e vínculo privado de Storage."
+        ],
+        "promocoes_mes.vigentes_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Vigência e URLs privadas permanecem."
+        ],
+        "promocoes_mes.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Vigência, limites de arquivo e vínculo privado de Storage."
+        ],
+        "recebimento.agenda_sincronizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.cancelar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.categorias_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.conferir": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.divergencias_gerenciar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.finalizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.metricas_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.nfe_importar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.notas_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.sku_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.sku_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.tempo_revisar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.timer_operar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ]
+      }
+    },
+    {
+      "perfil": "pos_venda",
+      "somenteProposta": true,
+      "exigeRevisao": true,
+      "concessoes": {
+        "agendamentos.visualizar": false,
+        "atendimento_presencial.clientes_criar": true,
+        "atendimento_presencial.clientes_editar": true,
+        "atendimento_presencial.clientes_visualizar": true,
+        "atendimento_presencial.concluir": true,
+        "atendimento_presencial.criancas_gerenciar": true,
+        "atendimento_presencial.historico_visualizar": true,
+        "atendimento_presencial.rascunhos_operar": true,
+        "atendimento_presencial.registros_editar": false,
+        "atendimento_presencial_ficha.visualizar": true,
+        "atendimento_presencial_fluxo_lojas.atualizar": false,
+        "atendimento_presencial_fluxo_lojas.visualizar": false,
+        "atendimento_presencial_registros.visualizar": true,
+        "chamados_finalizados.visualizar": false,
+        "dashboard.visualizar": false,
+        "digisac_finalizacoes_automaticas.configurar": false,
+        "digisac_finalizacoes_automaticas.executar": false,
+        "digisac_finalizacoes_automaticas.fechar": false,
+        "digisac_finalizacoes_automaticas.fechar_lote": false,
+        "digisac_finalizacoes_automaticas.sincronizar": false,
+        "digisac_finalizacoes_automaticas.verificar": false,
+        "digisac_finalizacoes_automaticas.visualizar": false,
+        "horarios_agendamentos.visualizar": false,
+        "hub_vendas_gestao.alerta_testar": false,
+        "hub_vendas_gestao.estado_alterar": false,
+        "hub_vendas_gestao.fila_operar": false,
+        "hub_vendas_gestao.limite_editar": false,
+        "hub_vendas_recuperacao.visualizar": false,
+        "inteligencia_comercial.conversas_visualizar": false,
+        "inteligencia_comercial.ia_executar": false,
+        "inteligencia_comercial.ia_visualizar": false,
+        "inteligencia_comercial.observacoes_criar": false,
+        "inteligencia_comercial.observacoes_excluir": false,
+        "inteligencia_comercial.sincronizar": false,
+        "inteligencia_comercial.sincronizar_lote": false,
+        "inteligencia_comercial.visualizar": false,
+        "pedidos_personalizados.administrativo_editar": true,
+        "pedidos_personalizados.anexos_gerenciar": true,
+        "pedidos_personalizados.anexos_visualizar": true,
+        "pedidos_personalizados.cancelar": true,
+        "pedidos_personalizados.comercial_editar": true,
+        "pedidos_personalizados.criar": true,
+        "pedidos_personalizados.decorisi_fechar": true,
+        "pedidos_personalizados.observacoes_criar": true,
+        "pedidos_personalizados.produto_sgi_solicitar": true,
+        "pedidos_personalizados.produtos_editar": true,
+        "pedidos_personalizados_gestao.visualizar": true,
+        "pedidos_personalizados_novo.visualizar": true,
+        "procurar_datas.visualizar": true,
+        "procurar_datas_auditoria.visualizar": true,
+        "procurar_datas_performance.visualizar": true,
+        "promocoes_mes.criar": false,
+        "promocoes_mes.editar": false,
+        "promocoes_mes.excluir": false,
+        "promocoes_mes.vigentes_visualizar": true,
+        "promocoes_mes.visualizar": false,
+        "recebimento.agenda_sincronizar": true,
+        "recebimento.cancelar": true,
+        "recebimento.categorias_editar": true,
+        "recebimento.conferir": true,
+        "recebimento.criar": true,
+        "recebimento.divergencias_gerenciar": true,
+        "recebimento.finalizar": true,
+        "recebimento.metricas_visualizar": true,
+        "recebimento.nfe_importar": true,
+        "recebimento.notas_visualizar": true,
+        "recebimento.sku_editar": true,
+        "recebimento.sku_visualizar": true,
+        "recebimento.tempo_revisar": true,
+        "recebimento.timer_operar": true,
+        "recebimento.visualizar": true
+      },
+      "pendentes": [
+        "atendimento_presencial.negociacoes_corrigir",
+        "atendimento_presencial.negociacoes_operar",
+        "procurar_datas.pesquisar",
+        "procurar_datas.pre_agendar"
+      ],
+      "restricoes": {
+        "agendamentos.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "atendimento_presencial.clientes_criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Telefone normalizado/unicidade, validações e versão continuam obrigatórios.",
+          "Uma entrada alternativa basta; não exigir as duas páginas."
+        ],
+        "atendimento_presencial.clientes_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Telefone normalizado/unicidade, validações e versão continuam obrigatórios.",
+          "Uma entrada alternativa basta; não exigir as duas páginas."
+        ],
+        "atendimento_presencial.clientes_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Telefone normalizado/unicidade, validações e versão continuam obrigatórios.",
+          "Uma entrada alternativa basta; não exigir as duas páginas."
+        ],
+        "atendimento_presencial.concluir": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
+          "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
+        ],
+        "atendimento_presencial.criancas_gerenciar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
+          "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
+        ],
+        "atendimento_presencial.historico_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
+          "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
+        ],
+        "atendimento_presencial.rascunhos_operar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
+          "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
+        ],
+        "atendimento_presencial.registros_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida."
+        ],
+        "atendimento_presencial_ficha.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
+          "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
+        ],
+        "atendimento_presencial_fluxo_lojas.atualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "atendimento_presencial_fluxo_lojas.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "atendimento_presencial_registros.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
+          "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
+        ],
+        "chamados_finalizados.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "dashboard.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "digisac_finalizacoes_automaticas.configurar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "digisac_finalizacoes_automaticas.executar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "digisac_finalizacoes_automaticas.fechar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "digisac_finalizacoes_automaticas.fechar_lote": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "digisac_finalizacoes_automaticas.sincronizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "digisac_finalizacoes_automaticas.verificar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "digisac_finalizacoes_automaticas.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "horarios_agendamentos.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "hub_vendas_gestao.alerta_testar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "hub_vendas_gestao.estado_alterar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "hub_vendas_gestao.fila_operar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "hub_vendas_gestao.limite_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "hub_vendas_recuperacao.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "inteligencia_comercial.conversas_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "inteligencia_comercial.ia_executar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "inteligencia_comercial.ia_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "inteligencia_comercial.observacoes_criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "inteligencia_comercial.observacoes_excluir": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "inteligencia_comercial.sincronizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "inteligencia_comercial.sincronizar_lote": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "inteligencia_comercial.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "pedidos_personalizados.administrativo_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.anexos_gerenciar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.anexos_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.cancelar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.comercial_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi."
+        ],
+        "pedidos_personalizados.decorisi_fechar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.observacoes_criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.produto_sgi_solicitar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.produtos_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados_gestao.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados_novo.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi.",
+          "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi."
+        ],
+        "procurar_datas.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Frente 0 nesta tarefa; preservar equivalência, OSRM/Haversine, mínimos/encomendas/férias, ranking, preços, validade do resultado e pré-agendamento."
+        ],
+        "procurar_datas_auditoria.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Distinguir snapshot salvo, produção à época e recálculo atual; não executar recálculo/motor nesta auditoria.",
+          "Distinguir snapshot salvo, produção à época e recálculo atual; não executar recálculo/motor nesta auditoria."
+        ],
+        "procurar_datas_performance.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não alterar motor nem definir ganho por estimativa; economia em segundos não representa custo financeiro.",
+          "Não alterar motor nem definir ganho por estimativa; economia em segundos não representa custo financeiro."
+        ],
+        "promocoes_mes.criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "promocoes_mes.editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "promocoes_mes.excluir": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "promocoes_mes.vigentes_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Vigência e URLs privadas permanecem."
+        ],
+        "promocoes_mes.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.agenda_sincronizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.cancelar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.categorias_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.conferir": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.divergencias_gerenciar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.finalizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.metricas_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.nfe_importar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.notas_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.sku_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.sku_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.tempo_revisar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.timer_operar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "recebimento.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ]
+      }
+    },
+    {
+      "perfil": "supervisora_loja",
+      "somenteProposta": true,
+      "exigeRevisao": true,
+      "concessoes": {
+        "agendamentos.visualizar": true,
+        "atendimento_presencial.clientes_criar": true,
+        "atendimento_presencial.clientes_editar": true,
+        "atendimento_presencial.clientes_visualizar": true,
+        "atendimento_presencial.concluir": true,
+        "atendimento_presencial.criancas_gerenciar": true,
+        "atendimento_presencial.historico_visualizar": true,
+        "atendimento_presencial.rascunhos_operar": true,
+        "atendimento_presencial.registros_editar": true,
+        "atendimento_presencial_ficha.visualizar": true,
+        "atendimento_presencial_fluxo_lojas.atualizar": true,
+        "atendimento_presencial_fluxo_lojas.visualizar": true,
+        "atendimento_presencial_registros.visualizar": true,
+        "chamados_finalizados.visualizar": true,
+        "dashboard.visualizar": true,
+        "digisac_finalizacoes_automaticas.configurar": true,
+        "digisac_finalizacoes_automaticas.executar": true,
+        "digisac_finalizacoes_automaticas.fechar": true,
+        "digisac_finalizacoes_automaticas.fechar_lote": true,
+        "digisac_finalizacoes_automaticas.sincronizar": true,
+        "digisac_finalizacoes_automaticas.verificar": true,
+        "digisac_finalizacoes_automaticas.visualizar": true,
+        "horarios_agendamentos.visualizar": true,
+        "hub_vendas_gestao.alerta_testar": true,
+        "hub_vendas_gestao.estado_alterar": true,
+        "hub_vendas_gestao.fila_operar": true,
+        "hub_vendas_gestao.limite_editar": true,
+        "hub_vendas_recuperacao.visualizar": true,
+        "inteligencia_comercial.conversas_visualizar": true,
+        "inteligencia_comercial.ia_executar": true,
+        "inteligencia_comercial.ia_visualizar": true,
+        "inteligencia_comercial.observacoes_criar": true,
+        "inteligencia_comercial.observacoes_excluir": true,
+        "inteligencia_comercial.sincronizar": true,
+        "inteligencia_comercial.sincronizar_lote": true,
+        "inteligencia_comercial.visualizar": true,
+        "pedidos_personalizados.administrativo_editar": true,
+        "pedidos_personalizados.anexos_gerenciar": true,
+        "pedidos_personalizados.anexos_visualizar": true,
+        "pedidos_personalizados.cancelar": true,
+        "pedidos_personalizados.comercial_editar": true,
+        "pedidos_personalizados.criar": true,
+        "pedidos_personalizados.decorisi_fechar": true,
+        "pedidos_personalizados.observacoes_criar": true,
+        "pedidos_personalizados.produto_sgi_solicitar": true,
+        "pedidos_personalizados.produtos_editar": true,
+        "pedidos_personalizados_gestao.visualizar": true,
+        "pedidos_personalizados_novo.visualizar": true,
+        "procurar_datas.visualizar": true,
+        "procurar_datas_auditoria.visualizar": false,
+        "procurar_datas_performance.visualizar": false,
+        "promocoes_mes.criar": false,
+        "promocoes_mes.editar": false,
+        "promocoes_mes.excluir": false,
+        "promocoes_mes.vigentes_visualizar": true,
+        "promocoes_mes.visualizar": false,
+        "recebimento.agenda_sincronizar": false,
+        "recebimento.cancelar": false,
+        "recebimento.categorias_editar": false,
+        "recebimento.conferir": false,
+        "recebimento.criar": false,
+        "recebimento.divergencias_gerenciar": false,
+        "recebimento.finalizar": false,
+        "recebimento.metricas_visualizar": false,
+        "recebimento.nfe_importar": false,
+        "recebimento.notas_visualizar": false,
+        "recebimento.sku_editar": false,
+        "recebimento.sku_visualizar": false,
+        "recebimento.tempo_revisar": false,
+        "recebimento.timer_operar": false,
+        "recebimento.visualizar": false
+      },
+      "pendentes": [
+        "atendimento_presencial.negociacoes_corrigir",
+        "atendimento_presencial.negociacoes_operar",
+        "procurar_datas.pesquisar",
+        "procurar_datas.pre_agendar"
+      ],
+      "restricoes": {
+        "agendamentos.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inventar CRUD de agenda nesta tela."
+        ],
+        "atendimento_presencial.clientes_criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Telefone normalizado/unicidade, validações e versão continuam obrigatórios.",
+          "Uma entrada alternativa basta; não exigir as duas páginas."
+        ],
+        "atendimento_presencial.clientes_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Telefone normalizado/unicidade, validações e versão continuam obrigatórios.",
+          "Uma entrada alternativa basta; não exigir as duas páginas."
+        ],
+        "atendimento_presencial.clientes_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Telefone normalizado/unicidade, validações e versão continuam obrigatórios.",
+          "Uma entrada alternativa basta; não exigir as duas páginas."
+        ],
+        "atendimento_presencial.concluir": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
+          "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
+        ],
+        "atendimento_presencial.criancas_gerenciar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
+          "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
+        ],
+        "atendimento_presencial.historico_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
+          "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
+        ],
+        "atendimento_presencial.rascunhos_operar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
+          "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
+        ],
+        "atendimento_presencial.registros_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades autorizadas; supervisora pode editar, sem transformar gestão em editora.",
+          "Versão esperada, estado e validação da ficha."
+        ],
+        "atendimento_presencial_ficha.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
+          "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
+        ],
+        "atendimento_presencial_fluxo_lojas.atualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Somente unidades autorizadas; janela e validação de origem da atualização."
+        ],
+        "atendimento_presencial_fluxo_lojas.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Somente unidades autorizadas; janela e validação de origem da atualização."
+        ],
+        "atendimento_presencial_registros.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
+          "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
+        ],
+        "chamados_finalizados.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Observação tem limite de 100 caracteres; não conceder operações em chamados inexistentes nesta UI."
+        ],
+        "dashboard.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não alterar definição de métricas ou períodos."
+        ],
+        "digisac_finalizacoes_automaticas.configurar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Conexão habilitada, estado do chamado, confirmação e limites atuais de lote/execução."
+        ],
+        "digisac_finalizacoes_automaticas.executar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Conexão habilitada, estado do chamado, confirmação e limites atuais de lote/execução."
+        ],
+        "digisac_finalizacoes_automaticas.fechar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Conexão habilitada, estado do chamado, confirmação e limites atuais de lote/execução."
+        ],
+        "digisac_finalizacoes_automaticas.fechar_lote": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Conexão habilitada, estado do chamado, confirmação e limites atuais de lote/execução."
+        ],
+        "digisac_finalizacoes_automaticas.sincronizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Conexão habilitada, estado do chamado, confirmação e limites atuais de lote/execução."
+        ],
+        "digisac_finalizacoes_automaticas.verificar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Conexão habilitada, estado do chamado, confirmação e limites atuais de lote/execução."
+        ],
+        "digisac_finalizacoes_automaticas.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Conexão habilitada, estado do chamado, confirmação e limites atuais de lote/execução."
+        ],
+        "horarios_agendamentos.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Intervalo de 7min e folga de 6min59s preservados; tela não cria agendamento."
+        ],
+        "hub_vendas_gestao.alerta_testar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Estado da fila, motivos, confirmação e limites/gradualidade. Consulta incluída sem checkbox equivalente adicional."
+        ],
+        "hub_vendas_gestao.estado_alterar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Estado da fila, motivos, confirmação e limites/gradualidade. Consulta incluída sem checkbox equivalente adicional."
+        ],
+        "hub_vendas_gestao.fila_operar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Estado da fila, motivos, confirmação e limites/gradualidade. Consulta incluída sem checkbox equivalente adicional."
+        ],
+        "hub_vendas_gestao.limite_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Estado da fila, motivos, confirmação e limites/gradualidade. Consulta incluída sem checkbox equivalente adicional."
+        ],
+        "hub_vendas_recuperacao.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Máquina de estados, motivos, confirmado=true, limites/gradualidade e cron preservados."
+        ],
+        "inteligencia_comercial.conversas_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Vendas sem cliente excluídas; disponibilidade/sincronização dos chamados antes de IA; limites da integração e estado da fila.",
+          "Backend mais permissivo para quem não tem tela não fundamenta concessão a outros perfis."
+        ],
+        "inteligencia_comercial.ia_executar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Vendas sem cliente excluídas; disponibilidade/sincronização dos chamados antes de IA; limites da integração e estado da fila.",
+          "Backend mais permissivo para quem não tem tela não fundamenta concessão a outros perfis."
+        ],
+        "inteligencia_comercial.ia_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Vendas sem cliente excluídas; disponibilidade/sincronização dos chamados antes de IA; limites da integração e estado da fila.",
+          "Backend mais permissivo para quem não tem tela não fundamenta concessão a outros perfis."
+        ],
+        "inteligencia_comercial.observacoes_criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Vendas sem cliente excluídas; disponibilidade/sincronização dos chamados antes de IA; limites da integração e estado da fila.",
+          "Backend mais permissivo para quem não tem tela não fundamenta concessão a outros perfis."
+        ],
+        "inteligencia_comercial.observacoes_excluir": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Vendas sem cliente excluídas; disponibilidade/sincronização dos chamados antes de IA; limites da integração e estado da fila.",
+          "Backend mais permissivo para quem não tem tela não fundamenta concessão a outros perfis."
+        ],
+        "inteligencia_comercial.sincronizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Vendas sem cliente excluídas; disponibilidade/sincronização dos chamados antes de IA; limites da integração e estado da fila.",
+          "Backend mais permissivo para quem não tem tela não fundamenta concessão a outros perfis."
+        ],
+        "inteligencia_comercial.sincronizar_lote": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Vendas sem cliente excluídas; disponibilidade/sincronização dos chamados antes de IA; limites da integração e estado da fila.",
+          "Backend mais permissivo para quem não tem tela não fundamenta concessão a outros perfis."
+        ],
+        "inteligencia_comercial.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Vendas sem cliente excluídas; disponibilidade/sincronização dos chamados antes de IA; limites da integração e estado da fila.",
+          "Backend mais permissivo para quem não tem tela não fundamenta concessão a outros perfis."
+        ],
+        "pedidos_personalizados.administrativo_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.anexos_gerenciar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.anexos_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.cancelar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.comercial_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi."
+        ],
+        "pedidos_personalizados.decorisi_fechar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.observacoes_criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.produto_sgi_solicitar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados.produtos_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados_gestao.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
+        ],
+        "pedidos_personalizados_novo.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Unidades ativas vinculadas ao executor; janela atual.",
+          "Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.",
+          "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
+          "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi.",
+          "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi."
+        ],
+        "procurar_datas.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Frente 0 nesta tarefa; preservar equivalência, OSRM/Haversine, mínimos/encomendas/férias, ranking, preços, validade do resultado e pré-agendamento."
+        ],
+        "procurar_datas_auditoria.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "procurar_datas_performance.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "promocoes_mes.criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "promocoes_mes.editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "promocoes_mes.excluir": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "promocoes_mes.vigentes_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Vigência e URLs privadas permanecem."
+        ],
+        "promocoes_mes.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.agenda_sincronizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.cancelar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.categorias_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.conferir": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.divergencias_gerenciar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.finalizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.metricas_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.nfe_importar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.notas_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.sku_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.sku_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.tempo_revisar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.timer_operar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "recebimento.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ]
+      }
+    }
+  ]
+}

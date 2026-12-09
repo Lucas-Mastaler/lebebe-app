@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "projeto": "auditoria-geral-permissoes",
+  "decisao": "D-023",
+  "data": "2026-12-09",
+  "base": "b1a8dafc9e522513639d644bf4550bfab8079a2e",
+  "commit_release": "bde5292861cf759496c11581cbea9ef98fe44666",
+  "branch": "codex/release-b-historico",
+  "pull_request": {
+    "numero": 6,
+    "url": "https://github.com/Lucas-Mastaler/lebebe-app/pull/6",
+    "estado": "merged"
+  },
+  "coletado_em_utc": "2026-12-09T22:58:51Z",
+  "metodo": "Diff Git exato A publicada para B candidata. SHA-256 dos bytes dos blobs de cada commit, sem conversao de final de linha da worktree.",
+  "quantidade_arquivos": 2,
+  "contagens": {
+    "adicionados": 1,
+    "modificados": 1,
+    "testes": 1,
+    "fontes_aplicacao": 1,
+    "dependencias": 0,
+    "ddl": 0
+  },
+  "rastreabilidade_qa": {
+    "commit_arvore_original_testada": "4d3f9cf076ab0280b9fd2ab824cde2df9b49275d",
+    "commit_candidato_apos_rebase": "bde5292861cf759496c11581cbea9ef98fe44666",
+    "git_tree_original": "1c5e674e0002be4b838389f3c8d2955b7c6ee100",
+    "git_tree_candidato": "1c5e674e0002be4b838389f3c8d2955b7c6ee100",
+    "comparacao_arvores_exit_code": 0,
+    "arvores_inteiras_identicas": true,
+    "nota": "QA executada antes do rebase. A equivalencia integral das arvores permite reaproveitar os resultados; nao se declara nova execucao de QA apos o rebase."
+  },
+  "escopo": {
+    "achado": "DES-003",
+    "mudancas": [
+      "Restringir historico aos telefones DDI exatos dos vinculos da pagina.",
+      "Deduplicar telefones e tickets nos parametros das consultas, preservando contagens por vinculo.",
+      "Executar historico e interacoes em paralelo apos a consulta dos vinculos."
+    ],
+    "preservado": [
+      "validateComercialUser legado e resposta 403 existente.",
+      "JSON, cards, filtros, joins e metodologia de calculo existentes.",
+      "Enriquecimento IA e tratamento best-effort existentes."
+    ],
+    "fora_do_delta": [
+      "CON-008 e paginacao completa dos cards.",
+      "Integracao de permissoes 4F.",
+      "Schema, migrations, RLS, RPCs e dados do banco.",
+      "Dependencias, configuracao de lint e ambientes."
+    ]
+  },
+  "entradas": [
+    {
+      "arquivo": "src/app/api/sgi/vendas/route-historico.test.ts",
+      "status": "adicionado",
+      "tipo": "teste",
+      "bytes_release": 12362,
+      "sha256_release": "6ab8160a2e6060bc06612b0c4cfb35477aeb510c7de7842511f16b7f9cf2640c",
+      "sha256_base": null,
+      "git_blob_release": "1697556e934ce0e3ca1fe0dc1a404d20024e5417",
+      "git_blob_base": null
+    },
+    {
+      "arquivo": "src/app/api/sgi/vendas/route.ts",
+      "status": "modificado",
+      "tipo": "fonte_aplicacao",
+      "bytes_release": 18569,
+      "sha256_release": "a78ab136c5ae7ffa223704a4e34df6d51a31eea9efbd908445a32669cb202603",
+      "sha256_base": "cc8ffdcf2a625a91b5776bb0d25867c778ebe36de7427ddf502a1255cff59145",
+      "git_blob_release": "502b5469e07d6d573f4e796684d5ab16eadbf528",
+      "git_blob_base": "8a190d4cfb8345150cfbd68b3e4fda5cdd3d3ac2"
+    }
+  ],
+  "rollback_app": {
+    "referencia_anterior": "b1a8dafc9e522513639d644bf4550bfab8079a2e",
+    "tipo": "Reverter somente o aplicativo para a release A anterior.",
+    "rollback_banco_necessario_por_este_pacote": false
+  },
+  "limites": [
+    "B publicada e READY, com negacao anonima 403 e amostra de logs confirmadas; consulta Auth positiva pos-B pendente de login manual. Novas publicacoes continuam suspensas ate validacao adequada.",
+    "Este manifesto nao autoriza DDL, ativacao de permissoes ou alteracao de dados.",
+    "Os limites de leitura preexistentes dos demais consumidores nao foram corrigidos por este recorte."
+  ],
+  "merge_commit": "ad7ea5442574cb9f450aa64b9a6202e059e4637e",
+  "merged_at_utc": "2026-12-09T22:57:30Z",
+  "deployment_producao": {
+    "id": "dpl_A61C7KRPYj23b9m2tYq5rSNUpDKF",
+    "url": "https://lebebe-ezi8i2d3x-lebebes-projects.vercel.app",
+    "estado": "READY",
+    "alias": "https://lebebe.cloud",
+    "git_sha": "ad7ea5442574cb9f450aa64b9a6202e059e4637e",
+    "arvore_igual_ao_candidato": true
+  },
+  "pos_publicacao": {
+    "post_consulta_sem_cookie": 403,
+    "runtime_error_fatal": "sem linhas no agrupamento por rota, janela15min filtrada neste deployment",
+    "auth_positivo": "Pendente de login manual do usuario para validar a consulta autenticada pos-B; nenhuma prova positiva acrescentada nesta revisao e nenhuma causa inferida para a solicitacao de login.",
+    "novas_publicacoes": "suspensas até validação adequada",
+    "migrations_prod": 0,
+    "operacoes_comerciais_de_teste": 0,
+    "rollback_executado": false,
+    "limites": "negacao anonima e READY nao substituem teste autenticado da consulta; codigo Auth byte-identico a A"
+  },
+  "atualizado_em_utc": "2026-12-09T23:26:08Z",
+  "fonte_atualizacao": "Fatos pos-publicacao informados pelo coordenador root; esta revisao documental nao executou novos checks operacionais.",
+  "commit_release_papel": "Candidato testado; o SHA publicado consta em merge_commit e deployment_producao.git_sha.",
+  "estado_publicacao": "PUBLICADA_READY_AUTH_POSITIVO_PENDENTE"
+}

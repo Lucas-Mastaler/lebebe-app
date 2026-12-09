@@ -1,0 +1,60 @@
+{
+  "destino": "DEV lwsahhiivxewvwlctppx",
+  "data": "2026-12-09",
+  "verificacao": [
+    {
+      "verificacao": {
+        "audits": 1,
+        "limite": "Sem PIDs distintos, overlap e espera medida: apenas CAS serial/inconclusivo; não alegar row lock concorrente.",
+        "escritas": 1,
+        "overlap_sql": false,
+        "resultado_a": {
+          "pid": 110010,
+          "writer": "a",
+          "fim_sql": "2026-12-09T23:22:07.626083+00:00",
+          "rpc_fim": "2026-12-09T23:22:07.623771+00:00",
+          "sqlstate": "00000",
+          "inicio_sql": "2026-12-09T23:22:05.603543+00:00",
+          "rpc_inicio": "2026-12-09T23:22:07.610126+00:00",
+          "antes_lock_pai": "2026-12-09T23:22:05.606194+00:00",
+          "duracao_rpc_ms": 13.645,
+          "lock_pai_obtido": "2026-12-09T23:22:05.606425+00:00",
+          "http_equivalente": 200,
+          "revisao_esperada": "510aaa3f6c8613fb28a3d32e2e1db239d673012849b4a140aa407da5a523e0bb",
+          "revisao_resultante": "57335ead40f0e0a0016a53cb05d85911778640b64499cdc1cefa03878e81b9f2"
+        },
+        "resultado_b": {
+          "pid": 110012,
+          "writer": "b",
+          "fim_sql": "2026-12-09T23:22:08.12741+00:00",
+          "rpc_fim": "2026-12-09T23:22:08.126904+00:00",
+          "sqlstate": "40001",
+          "inicio_sql": "2026-12-09T23:22:08.115711+00:00",
+          "rpc_inicio": "2026-12-09T23:22:08.119211+00:00",
+          "antes_lock_pai": null,
+          "duracao_rpc_ms": 7.693,
+          "lock_pai_obtido": null,
+          "http_equivalente": 409,
+          "revisao_esperada": "510aaa3f6c8613fb28a3d32e2e1db239d673012849b4a140aa407da5a523e0bb",
+          "revisao_resultante": null
+        },
+        "cas_coerente": true,
+        "pids_distintos": true,
+        "b_entrou_durante_hold_a": false,
+        "lock_concorrente_demonstrado": false
+      }
+    }
+  ],
+  "limpeza": [
+    {
+      "residuos": {
+        "atores": 0,
+        "perfil": 0,
+        "auditoria": 0,
+        "permissoes": 0,
+        "outros_superadmins_ativos": 1
+      }
+    }
+  ],
+  "limite": "Requests MCP disparados com 300ms de intervalo, mas timestamps SQL sem sobreposição. CAS serial real aprovado; lock concorrente não demonstrado. Nenhum resultado HTTP real."
+}

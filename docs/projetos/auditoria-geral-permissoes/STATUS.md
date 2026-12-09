@@ -1,40 +1,53 @@
 # Status — Permissões, confiabilidade e desempenho
 
 Projeto: auditoria-geral-permissoes
-Estado: PARCIAL_VALIDADO — D-020, candidato preparado; gates operacionais pendentes
+Estado: EM_EXECUCAO — D-021/D-022/D-023, regressão e releases separados
 Atualizado: 09/12/2026
 PR: https://github.com/Lucas-Mastaler/lebebe-app/pull/4 — Draft
 Branch/worktree: codex/auditoria-geral-permissoes — C:/Users/lebeb/.codex/worktrees/lebebe-auditoria-documentacao
 
-## Entrega vigente
+## Estado técnico
 
-Interface visual e funcional homologada pessoalmente pelo usuário. Layout e fluxo selecionar perfil → marcar/desmarcar → salvar preservados; EditorCapacidades e ui/* intactos. D-020 substitui a parada D-019. Operação permanece legada; sem merge/deployment/escrita PROD, grants reais ou atualização de dependências.
+- Interface homologada pessoalmente pelo usuário; EditorCapacidades e ui/* preservados. Legado é o padrão operacional; nenhuma carga de matriz ou ativação funcional em usuários reais.
+- Lotes4D–4G integrados nos recortes confirmados ao mesmo resolvedor: **75 capacidades**, entrada explícita, unidade/autoria/versão/status/sigilo/whitelist preservados. Células P e D-004/D-007/D-013 continuam legadas. RLS direto de módulos legados não foi promovido automaticamente.
+- CON-002/003/008/010/012 e PRIV-001 implementados no candidato. CON-001/004/011 têm recortes transacionais com limites explícitos. CON-005/006/DES-002 permanecem pendentes de contrato global, recuperação e homologação Matic representativa.
+- DES-001/003/004/005/007 implementados com paridade/contagens locais; IA antes do Histórico e badge de avulso antigo foram corrigidos após nova bateria. Nenhum ganho de TTFB/percentual PROD alegado.
+- Promoções passou repositório/Storage DEV real, compensação/reconciliação e HTTP Next autenticado completo: projeção das quatro capacidades, criação201, consulta/edição/troca de PDF200, exclusão200 e leitura final404; bytes privados conferidos. Auth/cookies reais somente em RAM. Fixture tinha gerador privado de três UUIDs no checkout exclusivo; não é UI/PROD. MCP confirmou zero objetos/linhas, Auth/perfil/usuário/grants/reservas removidos e escopo expirado. Contratos positivos4A/4C usam provedores simulados; isso não é homologação operacional.
+- Proposta local das75 capacidades e ensaiador puro de ativação/comparação/canário/reversão preparados sem conexão runtime ou escrita de concessões.
 
-- **F3 técnica concluída:** Auth DEV real/cookies SSR em RAM, perfil e administradores sintéticos. Persistência/revogação, dependências 422, auditoria e concorrência real 200/409 confirmadas. Correção de dependências aplicada DEV. Aceite do usuário e evidências técnicas são distintos.
-- **F4A integrada em isolamento:** páginas/menu/dez handlers; aplicação sintética validou negação antes de dados, concessão/revogação na mesma sessão e RLS direto zero→uma linha sintética→zero. Edição de observação P continua legada, condicionada à consulta. DigiSac operacional não homologado.
-- **F4B integrada em isolamento:** páginas/CRUD/handlers/URLs privadas. DEV preparado com três tabelas server-only, bucket privado e catálogo vinculado, sem concessões operacionais. Browser Auth real desktop/mobile confirmou consulta com CRUD ausente no perfil leitor, 1 GET compartilhado em Início/Sidebar e zero erros de console. Upload/CRUD autenticado completo pendentes.
-- **F4C integrada em isolamento:** Hub/DigiSac: páginas e 22 handlers; 403 autenticado confirmado em todos, sem comandos externos. Capacidades de gestão separadas; nomes de filtros preservados, configuração exclusiva omitida sem leitura dos campos exclusivos. RPCs/RLS existentes preservados. Fluxos externos positivos pendentes.
-- **F5 parcial:** AUT-004/AUT-005 corrigidos; CON-007 exclusão após HTTP confirmado, erro mantém item (browser desktop/mobile com fixture); CON-009 recuperação anônima usa serviço, resposta pública uniforme e rate limiter existente. Correção adicional do isolamento impede JWT de identidade Auth excluída de cair no legado, com regressão SQL.
-- **F6 parcial:** provider/store existentes conectados; deduplicação e revalidação sem cache de autorização no servidor. Início/Sidebar: duas buscas independentes anteriores → **1 GET observado no browser**. Polling Hub visível mantém 60s, oculto sem consultas e retomada imediata/single-flight, em relógio controlado. Sem ganho de latência ou percentual alegado.
-- **F7:** suíte integral **4.797 aprovados, zero falhas, 8 não executados**; lint integral zero erros/60 avisos preexistentes. A suíte final inclui os 15 testes SQL de isolamento e quatro do loader; 12 testes Node de catálogo/isolamento também aprovados. Build final sequencial aprovado, incluindo TypeScript, sem excluir verificações.
-- **F8 preparada parcialmente:** código candidato 767557a15001febb6060bcfef4108258ab109224 e runbook/manifesto/reversão documentados; publicação, restore nativo e aceite operacional não executados.
+Relatório e limites: [CONTINUIDADE-D021.md](CONTINUIDADE-D021.md). Histórico anterior: [CONTINUIDADE-D020.md](CONTINUIDADE-D020.md).
 
-Relatório/limites: [CONTINUIDADE-D020.md](CONTINUIDADE-D020.md). Visual anterior/evidências reutilizadas: INTERFACE-IMPLEMENTADA.md e D-018/D-019.
+## DEV e limpeza
 
-## DEV após limpeza dirigida
+Destino exclusivo de escrita nesta continuidade: lwsahhiivxewvwlctppx. Cinco aditivos aplicados via MCP e pós-checados: OS CAS20261209210532, controle transacional20261209211907, criação atômica20261209212121, conferência canônica ausente20261209212815 e perfil legado transacional20261209220536. Sem reset/replay/repair ou promoção SGI por filial.
 
-Alvo de escrita exclusivo: lwsahhiivxewvwlctppx. Quatro aditivos aplicados nesta rodada: dependências, reserva sintética/RLS, preparação Promoções e correção de identidade Auth excluída. **26 modos globais legados**, constraint de aplicação intacta, zero reservas/concessões/exceções/versões/auditorias funcionais, zero perfis de teste e zero identidades Auth desta rodada. Escopo local expirado. Fixtures de observação e promoção removidas. Hash SGI preservado: 752d52c6d9c43f75d87a6fd3cc7fdbc7.
+CON-001 passou integração SQL real como serviço em transação descartável: GET/PUT dos dois recursos, revisão obsoleta, auditoria/cliente antigo e rollback integral. Um ensaio MCP adicional teve PIDs distintos e CAS serial correto (uma escrita/uma auditoria, equivalentesSQL200/409), mas nenhum overlap pelos timestamps: lock concorrente não demonstrado. Limpeza dirigida de atores/perfil/concessão/auditoria: todos zero. Não é sessão Auth de administrador ou resultado HTTP.
 
-**Resíduo de limpeza, sem acesso:** o DEV não tinha outro superadmin; o trigger existente impede remover/desativar o último, inclusive uma fixture. Não foi desativado/contornado. Uma linha sintética foi colocada em quarentena com email aleatório sem identidade Auth correspondente, sem perfil, grants, tokens emitidos para o novo email ou reservas. As três identidades Auth foram excluídas. O vínculo do token anterior não corresponde mais ao cadastro. Remover essa linha depende de tratar a regra de bootstrap do DEV com seu responsável; não promover conta real/técnica para resolver a limpeza.
+26 modos globais legados/constraint contra aplicação intacta, zero reservas/grants funcionais/identidades Auth desta rodada. Hash SGI bd49b7f44208a1081b71109702e276ba preservado com a fórmula deste relatório. Resta a quarentena herdada D-020: uma linha sintética sem Auth/perfil/grants/reserva, protegida pelo trigger de último superadmin; não contornado, nenhuma conta real/técnica promovida para limpar.
 
-DEV continua parcial e contém a evolução SGI por filial. Sem reset/replay/repair ou sincronização integral.
+DEV é parcial. O caminho de duração manual consolidado em timer_segundos_totais diverge de uma constraint de início/fim; não remover/relaxar a regra para forçar homologação. Finalização/outbox e compatibilidade dos demais consumidores exigem recortes próprios.
 
-## Gates e próxima atividade
+## Validação em fechamento
 
-1. Candidato e regressão encerrados; oito commits funcionais por finalidade e documentação na PR Draft. Deployment automático permanece bloqueado. Ver PUBLICACAO-CONTROLADA.md e verificacoes-continuidade-d020.json.
-2. Antes do aceite operacional 4A–4C: fluxos positivos em provedor/Storage de teste reservado. Não usar mensagens/conexões operacionais para suprir ausência de sandbox.
-3. 4D/4E/4F: preparar contratos específicos dos consumidores SGI/Prancheta/negociações e regressões de escopo/RPC/Storage. PREP-001/002 continuam nos recortes restantes. Não remover unicidades nem promover SGI F4B para acomodar main legado. Os STATUS atuais foram conferidos em C:/le-bebe/docs/projetos/; fontes de outros projetos preservadas.
-4. 4G: contratos/ensaios CON-003 a CON-006/012, atomicidade, recuperação e homologação Matic representativa. Regras de NFe/volumes/timer/OS/Sheets/Calendar intactas.
-5. D-004 horários/continuidade/janelas, D-013 status Pedidos, D-007 laboratórios, whitelist, sigilo e versões de dependências continuam pendentes. Células P não viraram deny nem concessões automáticas. Fontes e dependências originais preservadas.
+- Lint integrado: **zero erros/59 avisos**,14 testes Node de isolamento/catálogo aprovados. Suites dirigidas SQL/HTTP/browser passaram nos recortes relatados.
+- Geral intermediária:5.100 aprovados/uma falha/oito não executados; falha era import de SDK Google no teste de negação. Mock de provider e assertions de não execução corrigidos;27 guards dirigidos passaram. A rodada final com Next16.5.1 passou:5.103 aprovações/zero falhas/oito não executados, build completo com TypeScript e lint zero erros/59 avisos. Evidência verificacoes-continuidade-d021.json.
+- Componentes reais desktop/mobile com transporte fixture: Pedidos/Novo/Clientes/Fluxo, Recebimento, Comercial, catálogo/admin legado e conflitos409. Zero pageerrors nos cenários; aviso Radix preexistente identificado.
 
-**Veredito:** F3 fechada tecnicamente; F4A–C e recortes F5/F6 entregues em isolamento. Projeto não concluído nem liberado operacionalmente. Fixture, Auth real, integração DEV e homologação operacional permanecem distinguidos.
+## Candidatos de publicação D-022/D-023
+
+A e B publicados por PRs5/6 separadas, sem migration PROD. Main atualad7ea5442; deploymentREADY dpl_A61C7KRPYj23b9m2tYq5rSNUpDKF. A passou pós-check autenticado/HTTP/logs; B tem403 anônimo e logs sem erros, mas consulta autenticada aguarda login manual do usuário. Nenhuma outra publicação até validar. Supabase PROD saudável e contratos legados/ausência de duplicidade conferidos por leitura. Browser confirmou sessão normal e navegação existente; bootstrap técnico não foi usado em PROD. Monitoramento MCP disponível.
+
+- A1:21 arquivos extraídos sobre main, commit e3c8481d718cdb372bd70f92851883e53f413663 em codex/release-a-d022.4.575 testes/zero falhas/oito skip, lint zero erros/60 avisos, TypeScript/build aprovados com Next16.1.4; ainda sujeito ao gate de dependências.
+- Ensaio A0 conjunto: Next/eslint16.5.1, sharp0.35.6/cross-spawn7.1.2. Audit zero críticos/17 altos-moderados, TypeScript/geral4.575/build aprovados, lint com137 diagnósticos adicionais/64 avisos. Não liberado; logs preservados, sem desligar regras.
+- A runtime: codex/release-a-runtime, base A1, apenas Next16.5.1 e lock seletivo; preserva configuração/plugin/parser de lint. Comparação efetiva confirmou113 regras TS/TSX e90 JS idênticas, sem redução de severidade. TypeScript e lint zero erros/60 avisos aprovados; geral4.575/zero falhas/oito skips e build aprovados; publicado em A. D-023 registra explicitamente a migração de linter adiada e seus137 apontamentos.
+- B: codex/release-b-historico em checkout exclusivo; extração DES-003 sem CON-008/4F, com paridade e medição de volume/serialização próprias. Publicado após os pós-checks de A, como PR6; validação autenticada de B pendente de login manual.
+- C: manifesto mínimo preparado por leitura; FKs RESTRICT introduzem diferença de lifecycle não demonstrada compatível, então C não liberado. Fundação na PR não é allowlist automática de DDL PROD.
+
+Procedimentos, fontes, gates e rollback: [RELEASES-CONTROLADAS.md](RELEASES-CONTROLADAS.md). Bloqueio de deployment automático de codex/auditoria-geral-permissoes continua ativo; PR #4 permanece acompanhamento Draft.
+
+## Próximos passos
+
+1. Organizar as evidências e os commits finais na PR #4 Draft; geral/build/TypeScript e lint do código eb5dcdf8e já aprovados.
+2. Após o usuário concluir login normal e devolver o navegador, validar consulta somente leitura de Inteligência Comercial no pacote B, Auth/permissões e logs. Não usar bootstrap em PROD. Nenhuma nova publicação enquanto esse pós-check estiver pendente.
+3. C permanece sem publicação por compatibilidade de lifecycle FKRESTRICT, ensaio/recuperação e gates próprios. Demais recortes de desempenho exigem extração e QA independentes sobre a base então vigente.
+4. Continuar recortes independentes viáveis; decisões D-004/D-007/D-013, ativação/matriz real, Matic representativo/concorrência real, finalização/efeitos externos e restante CON-001 seguem pendentes. Regressão relevante exige parar releases e usar rollback do app, nunca restore indiscriminado do banco.

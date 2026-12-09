@@ -1,12 +1,38 @@
 # Verificações executadas e plano de regressão
 
-## Continuidade D-020 — candidato vigente
+## Checkpoint vigente D-021/D-022/D-023 — 09/12/2026
+
+Resultados do candidato integrado, distintos dos recortes publicados A/B. Legado permanece como padrão; **75 capacidades** integradas sem carga de matriz ou ativação funcional em perfis reais. Evidência primária: [verificacoes-continuidade-d021.json](verificacoes-continuidade-d021.json).
+
+| Verificação | Comando / evidência | Resultado |
+| --- | --- | --- |
+| Suíte final com PGlite configurado | `node scripts/dev-safety/run.mjs test --maxWorkers=1 --reporter=json` | **5.103 aprovados / 0 falhas / 8 não executados**; 5.111 casos, 357 arquivos. |
+| Lint integrado | `node scripts/dev-safety/run.mjs lint --format json` | **0 erros / 59 avisos**, sem desativar checks. |
+| Build e TypeScript | `node scripts/dev-safety/run.mjs build` | Exit 0; build completo com TypeScript incluído. |
+| Isolamento/catálogo | Testes Node registrados no JSON | 14 aprovados / 0 falhas. |
+| Banco nesta continuidade | Cinco migrations aditivas DEV pós-checadas | **5 DEV / 0 PROD**; modos globais legados e constraint contra aplicação preservados. |
+
+As cinco migrations são os recortes de OS CAS, controle administrativo automático, criação atômica de Recebimento, preparação exclusivamente DEV da conferência canônica e perfis legados transacionais. Datas/registros e limites estão no [STATUS](STATUS.md) e na [continuidade atual](CONTINUIDADE-D021.md). Não representam paridade integral DEV/PROD nem autorização de ativação.
+
+Publicações independentes:
+
+- **A / [PR #5](https://github.com/Lucas-Mastaler/lebebe-app/pull/5):** merge `b1a8dafc9e522513639d644bf4550bfab8079a2e`, READY, pós-check autenticado/HTTP/logs realizado no recorte descrito em [RELEASES-CONTROLADAS](RELEASES-CONTROLADAS.md).
+- **B / [PR #6](https://github.com/Lucas-Mastaler/lebebe-app/pull/6):** merge `ad7ea5442574cb9f450aa64b9a6202e059e4637e`, READY. Negação anônima/logs verificados; **consulta positiva autenticada pendente de login manual do usuário**. Isso impede afirmar pós-validação completa de B ou avançar outra publicação.
+- **C:** não liberado; gates de compatibilidade, ensaio representativo e recuperação em [CANDIDATO-C](CANDIDATO-C.md), incluindo FKs `RESTRICT`. Nenhuma migration PROD executada.
+
+### CON-001 — evidência real DEV e limite da concorrência
+
+Ensaio SQL transacional com serviço passou GET/PUT de permissões e janelas, revisão obsoleta e cliente antigo auditado, com rollback integral. O ensaio posterior por dois requests MCP usou PIDs **110010 / 110012**, mas os timestamps SQL mostraram **ausência de sobreposição**: equivalentes SQL 200/409, uma concessão e uma auditoria, CAS coerente e `lock_concorrente_demonstrado=false`. Não houve resultado HTTP real nem prova de disputa simultânea de row lock. Evidência: [verificacoes-con001-concorrencia-d023.json](verificacoes-con001-concorrencia-d023.json).
+
+Cleanup dirigido do ensaio deixou atores/perfil/permissões/auditoria em **0**, preservando **1 outro superadmin ativo**. Identidades reais e a quarentena herdada não foram alteradas. A validação não fecha CON-001 globalmente: demais escritas administrativas e clientes sem revisão mantêm os limites documentados.
+
+## Histórico D-020 — candidato daquela etapa
 
 Código `767557a15001febb6060bcfef4108258ab109224`. `npm run test:safe -- --maxWorkers=2 --reporter=json`: **4.797 pass / 0 fail / 8 não executados**, 4.805 casos, runtime PGlite existente configurado; sem alterar assertion/timeout ou desabilitar cobertura. Os oito são seis casos Datas já pulados e Drive/Redis reais opt-in. `npm run lint:safe`: zero erros/60 avisos preexistentes. `npm run build:safe`: exit 0, TypeScript incluído. Doze testes Node de catálogo/isolamento aprovados.
 
 Auth DEV real: sessão SSR em RAM, 401/403/422, concorrência 200/409, persistência/versionamento/auditoria e revogação. Aplicação sintética na mesma sessão: API/menu e RLS 0→1→0; 22 handlers Hub/DigiSac negaram antes dos efeitos. Promoções desktop/mobile com Auth real: leitor sem CRUD e sem erros de página; upload/CRUD completo ainda não homologado. Observações: browser com componente real/fixture, 403 mantém item e 200 remove; não é E2E operacional SGI.
 
-Build final sequencial após regeneração oficial de tipos Next; tentativa de remoção do gerado foi recusada pela revisão automática e não executada. Execução inicial de testes irrestrita teve falhas de recursos; repetição com dois workers passou, sem relaxar verificações. Ver CONTINUIDADE-D020.md, PUBLICACAO-CONTROLADA.md e verificacoes-continuidade-d020.json. Resultados abaixo são históricos e não substituem estes limites.
+Build final sequencial após regeneração oficial de tipos Next; tentativa de remoção do gerado foi recusada pela revisão automática e não executada. Execução inicial de testes irrestrita teve falhas de recursos; repetição com dois workers passou, sem relaxar verificações. Ver CONTINUIDADE-D020.md, PUBLICACAO-CONTROLADA.md e verificacoes-continuidade-d020.json. Esta seção e os resultados abaixo são históricos; não substituem o checkpoint D-021/D-022/D-023 acima.
 
 ## Preparação/estabilização de09/12/2026 — histórico
 
@@ -53,7 +79,7 @@ Drive real e Redis real foram explicitamente desabilitados (TESTAR_DRIVE_XML=0/D
 
 Considerando os casos únicos da rodada geral e a execução SQL complementar:4634 casos passaram,19 falharam,8 não foram executados. Não somar os 25SQL como testes novos além dos 4661. O relatório Vitest também conta blocos describe como suites; por isso 882 suites aprovadas/12 falhas não significam 882 arquivos. Os 5 arquivos com casos falhando estão abaixo.
 
-## Falhas atuais, com causa delimitada
+## Falhas da auditoria original, com causa delimitada — histórico
 
 | Arquivo/grupo | Quantidade | Diagnóstico e próximo tratamento |
 |---|---|---|
@@ -101,6 +127,6 @@ Detalhes individuais e mensagens sem stacks/identidades reais: `evidencias-teste
 
 Executar as suites afetadas por cada entrega; suite global e build no fechamento de fase/candidato. Comparar falhas conhecidas sem aceitá-las silenciosamente como novas. Ambiente local com banco PROD não é sandbox.
 
-## Pendência de limpeza local
+## Pendência de limpeza local — registro histórico, não revalidado
 
 A revisão automática rejeitou a exclusão do temporário próprio por política, sem motivo mais específico no retorno. Permanece `C:\Users\lebeb\AppData\Local\Temp\lebebe-auditoria-aw7z0h6y`, com cópia de fontes/dependências/fixtures e logs, sem arquivos env reais. Nenhum output/worktree anterior foi removido. A pendência não afeta código ou bancos, mas a limpeza solicitada não foi concluída.

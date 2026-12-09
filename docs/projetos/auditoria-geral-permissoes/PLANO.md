@@ -130,7 +130,7 @@ Dependências: F0→F1→F2; F2 permite F3 e lotes F4. F5 deve anteceder otimiza
 
 ## Fase 3 — Interface administrativa de perfis
 
-**Objetivo:** Administrar as capacidades com clareza, busca, agrupamento e revisão de mudanças.
+**Objetivo:** Administrar as capacidades com matriz compacta, edição direta, busca/agrupamento e salvamento único (D-018).
 
 **Dependências:** Contrato de catálogo/API da Fase 2 estável; proposta visual documentada revisada.
 
@@ -143,7 +143,10 @@ Dependências: F0→F1→F2; F2 permite F3 e lotes F4. F5 deve anteceder otimiza
 - [x] Compor INTERFACE-PERFIS com componentes reais do Design System, grupos/páginas expansíveis, contadores e busca local.
 - [x] Implementar seleção coletiva de escopo explícito, estado indeterminado, descrições e dependências.
 - [x] Associar respostas ao perfil selecionado, cancelar resultados antigos e impedir save do conjunto errado (CON-002).
-- [x] Preservar edição em erro/conflito, apresentar concessões/remoções antes de salvar e tratar 409 sem sobrescrever automaticamente.
+- [x] Preservar edição em erro/conflito, apresentar quantidade de mudanças e tratar 409 sem sobrescrever automaticamente. D-018 remove a revisão/modal pré-save.
+- [x] Reformular a composição em matriz compacta, classificação sem CRUD fictício, mixed visual, expansão por página e seleção coletiva filtrada; detalhes técnicos secundários.
+- [x] Aplicar alterações/dependências inequívocas localmente sem modal, reaproveitar alternativas válidas e oferecer escolha inline em ambiguidade; manter persistência/lock/versão existentes.
+- [x] Concluir validação visual final, capturas desktop/mobile/expandida e checks da reformulação D-018; entrega para revisão na PR Draft, sem iniciar piloto.
 - [ ] Salvar pelo contrato transacional; manter janelas atuais, overrides e restrições administrativas sem nova delegação.
 
 **Arquivos envolvidos:** src/app/superadmin/PageClient.tsx, _components/PerfilEditor.tsx, endpoints de permissões/janelas e composição local/testes. Não alterar src/components/ui/*.

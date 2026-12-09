@@ -1,6 +1,16 @@
 # Decisões — Evolução de permissões, desempenho e confiabilidade
 
-D-001 a D-015 conservam o contexto anterior. D-017 autoriza a validação e a interface isolada; D-016 registra a fundação estrutural; pendências operacionais continuam explícitas.
+D-001 a D-015 conservam o contexto anterior. D-018 rege a reformulação visual vigente; D-017 autoriza a validação/interface isolada; D-016 registra a fundação estrutural. Pendências operacionais continuam explícitas.
+
+## D-018 — Matriz compacta e edição direta, com salvamento único
+
+09/12/2026. **APROVADA pelo pedido explícito “Reformulação da interface de gerenciamento de perfis”, acompanhado da referência visual.** A apresentação D-017 não foi aprovada pelo usuário. Substituir os cards de página pela matriz compacta organizada pela navegação oficial, preservar todas as 92 chaves, expandir detalhes por página e adaptar os controles para mobile. Não copiar módulos fictícios da imagem nem alterar o menu global.
+
+Fluxo aprovado: selecionar perfil → marcar/desmarcar → salvar. Sem modal de aplicação ao rascunho ou confirmação normal de save. Dependências inequívocas aplicadas localmente e informadas inline; caminhos genuinamente ambíguos exigem escolha inline, sem concessão arbitrária. Reaproveitar alternativas já válidas, sem abrir páginas desnecessárias. Bulk limitado aos itens visíveis, exceto consequências obrigatórias informadas. Completo/parcial/vazio/inexistente devem ser distintos.
+
+Composição compacta de perfil, busca local imediata, módulo e contadores autorizada especificamente nesta tela, substituindo o painel de filtros volumoso anterior. Extensão local da matriz interativa com grid responsivo permite a expansão de largura completa e mantém os controles DS/Radix, tokens e semântica de checkbox mixed. Essa decisão não altera FilterPanel, ResponsiveTable, componentes ui, tokens ou o padrão global do DS. Barra de ações aderente ao rodapé da área de conteúdo, com quantidade, descarte e save direto. Informações técnicas em expansão secundária.
+
+Manter transação, auditoria, versão, lock de save, dependências do backend e 409 com edição preservada. Confirmar somente perda de edição ao navegar/trocar perfil. Demonstração exclusivamente sintética, perfis reais continuam somente leitura. Testes locais/SQL descartável/build e avaliação visual desktop/mobile obrigatórios. Publicar os commits na PR #4 Draft, preservando deployment automático bloqueado. Sem merge, deploy, PROD, grants reais, ativação de aplicação, migração de outras telas ou início do piloto antes do aceite humano.
 
 ## D-017 — Validação da fundação e interface administrativa em DEV/local
 

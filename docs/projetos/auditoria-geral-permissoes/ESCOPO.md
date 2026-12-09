@@ -1,6 +1,10 @@
 # Escopo — Auditoria geral e evolução de permissões
 
-**Estado:** APROVADO — preparação D-014, fundação D-016 e interface DEV/local D-017; ativação funcional não autorizada
+**Estado:** APROVADO — preparação D-014, fundação D-016, interface DEV/local D-017 e reformulação D-018; ativação funcional não autorizada
+
+## Reformulação autorizada D-018
+
+Matriz compacta com as 92 chaves existentes, agrupamento pela navegação real, controles de acesso/CRUD/outras ações, detalhes expansíveis e estados parciais. Perfil, busca local, módulo e contadores no topo; seleção coletiva apenas visível; edição imediata com dependências automáticas/alternativas válidas e escolhas inline quando ambíguas. Uma barra inferior com descarte e salvamento direto, sem confirmações intermediárias. Preservar backend, segurança, versão/auditoria/conflitos e isolamento da demonstração. Entregar URL, capturas desktop/mobile/expansão, testes e commits na PR #4 Draft. Sem piloto, merge, deployment, PROD ou permissões reais. D-018 prevalece sobre propostas anteriores de revisão/modal/aplicação ao rascunho.
 
 Auditoria e planejamento autorizados em 08/12/2026. Complexidade grande; risco crítico por autorização, custos e fluxos operacionais. A preparação foi aprovada. Em 09/12/2026, D-016 autoriza implementar Fase 1 e partes independentes da Fase 2, com testes e migrations aditivas DEV sob os critérios do pedido. O novo sistema de permissões continua sem autorização de ativação.
 

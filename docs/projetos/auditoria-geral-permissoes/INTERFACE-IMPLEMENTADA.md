@@ -1,6 +1,45 @@
-# Interface administrativa — entrega D-017
+# Interface administrativa — entrega vigente D-018
 
-09/12/2026. Fase 3 implementada para revisão em desenvolvimento/local. **Build completo aprovado; homologação autenticada e migração operacional permanecem pendentes.** PR #4 em Draft, sem merge/deploy, concessões funcionais em perfis reais ou mudanças PROD.
+09/12/2026. Fase 3 reformulada para revisão em desenvolvimento/local. **Build completo aprovado; aceite visual humano, homologação autenticada e migração operacional permanecem pendentes.** PR #4 em Draft, sem merge/deploy, concessões funcionais em perfis reais ou mudanças PROD.
+
+## 0. Reformulação vigente D-018
+
+Implementação: commit `5e675f60b`. Build padrão completo aprovado também após o último ajuste de colunas (matriz-build-final.log); nenhuma alteração funcional posterior. Logs locais ignorados em `.vercel/perfis-fase3-20261209/`, com matriz-regressao-sql.log, matriz-typecheck-final.log e matriz-lint-final/layout-final.log. O aviso de convenção middleware→proxy do Next continua preexistente, sem impedir o build.
+
+O usuário reprovou a composição em cards e o excesso de confirmações. A referência anexada orientou a densidade/hierarquia, sem copiar módulos inexistentes ou alterar o Sidebar. Esta seção prevalece sobre a descrição histórica D-017 de filtros volumosos, revisão pré-save e modais nas seções seguintes.
+
+### Composição e interação
+
+- Topo compacto: perfil com portal, busca local imediata, filtro de módulo e totais de páginas/permissões. Grupos e ordem derivados da navegação oficial. Extensão local aprovada em D-018; nenhum componente/token/padrão global do DS alterado.
+- Matriz responsiva: cada página recolhida ocupa uma linha no desktop, com Acesso, Criar, Editar, Excluir e Outras ações. Sem Visualizar duplicado ou CRUD fictício. Cancelar/finalizar/gerenciar continuam com seus nomes e granularidade reais na expansão.
+- Colunas alinhadas por grid comum. Mobile usa linha de página, controles com rótulos e expansão vertical; não reduz a tabela desktop. Traço para ausência, checkbox vazio/marcado/parcial, ponto para edição e escopo explícito de seleção coletiva. Itens fora da busca não entram na seleção; tooltip distingue operação ausente de operação filtrada.
+- Detalhes por página: nomes operacionais compactos; informações técnicas acessíveis por ícone e abertas abaixo da ação. Permissões compartilhadas mantêm a mesma chave e são sincronizadas nas entradas relacionadas.
+- Cada clique aplica o estado local imediatamente. Dependências inequívocas e revogações necessárias são automáticas, com aviso inline. Uma alternativa já válida evita habilitar outra página. Contrato de ambiguidade não escolhe o primeiro caminho arbitrariamente: apresenta escolha inline. Todos os cliques do catálogo atual são inequívocos; a escolha é coberta também por fixture sintética de contrato.
+- Barra aderente ao rodapé da área de conteúdo: quantidade de alterações, descarte e Salvar alterações direto. Nenhum modal intermediário ou confirmação normal de salvamento. Navegação/troca com edição mantém confirmação inline de descarte. O estado local sobrevive a erro e 409; conflito bloqueia sobrescrita até recarregar explicitamente.
+
+### Arquivos e arquitetura
+
+EditorCapacidades.tsx coordena perfil, filtros locais, ações/dependências e barra. LinhaPermissoes.tsx compõe página/colunas/expansão, CheckboxCapacidade.tsx distingue mixed usando Radix sem editar ui. editor-matriz.ts projeta a classificação visual do catálogo e editor-matriz.test.ts cobre os contratos. editor-modelo.ts reaproveita ordem/grupo oficiais e alternativas já consistentes. PageClient.tsx da demonstração reduz avisos técnicos e mantém cenários de teste secundários.
+
+Catálogo central, resolvedor, store/transporte, RPC/schema/migrations, auditoria, versão, controle de save, validações de backend, flags de ambiente e vercel.json não foram alterados nesta rodada. Perfis reais seguem somente leitura e modo aplicação bloqueado. Nenhuma chamada de escrita remota, grant real, merge ou deployment foi executado. A demonstração continua exclusivamente em memória.
+
+### Validação da reformulação
+
+| Verificação | Resultado |
+|---|---|
+| npm run test:safe -- src/lib/auth/permissoes src/lib/auth/modulos-app.test.ts, com PRANCHETA_PGLITE_RUNTIME local existente | 143 aprovados, zero falhas/skip, seis arquivos; inclui oito novos testes de matriz e 23 SQL descartáveis. |
+| npm run typecheck:safe | Aprovado, sem erros. |
+| npm run lint:safe -- arquivos TS/TSX alterados | Aprovado, sem erros/avisos. |
+| npm run build:safe | Padrão completo aprovado; repetido após refinamento final de layout. |
+| CUA desktop 1365×800 e mobile 390×844; larguras 320 e 768 | Visual inspecionado, sem overflow horizontal; barra acessível, textos legíveis e detalhes sem sobreposição. |
+| CUA edição direta | Zero dialogs em marcação/bulk/save; dependência automática, mixed, filtro de módulo e busca conferidos. |
+| CUA regressão sintética | Revogação dependente, bulk filtrado sem afetar pedido oculto, troca com edição, falha/retry, 409 com bloqueio e preservação, descarte/reload e save por Enter conferidos. Console final sem erros. |
+
+Os testes exercitam isolamento, resposta A/B atrasada, lock de duplo clique, somente leitura, erros 403/500/503, versão, OR/AND de dependências, SQL transacional/auditoria e catálogo. A suíte geral histórica de 4681 testes não foi repetida nesta reformulação. Não se declara fluxo administrativo remoto autenticado, dispositivo físico ou operação comercial homologados.
+
+Capturas atuais: [desktop](capturas/matriz-perfis-desktop.jpg), [mobile](capturas/matriz-perfis-mobile.jpg), [página expandida](capturas/matriz-perfis-expandida.jpg). A primeira recolhe Vendas para mostrar grupos seguintes; a expansão usa o filtro Recebimento e edição sintética. Capturas anteriores permanecem como histórico, não como UI vigente.
+
+**Disponível para teste/aceite visual:** http://127.0.0.1:3104/demonstracao-perfis, sem login. npm run dev:perfis:safe na mesma worktree. PR #4 permanece Draft; piloto operacional depende do aceite humano e autorização própria.
 
 ## 1. Retomada e ambiente
 

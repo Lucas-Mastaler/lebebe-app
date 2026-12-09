@@ -1,4 +1,4 @@
-# Status — Permissões: interface DEV para revisão
+# Status — Permissões: matriz compacta DEV para revisão
 
 Projeto: auditoria-geral-permissoes
 Estado: EM_EXECUCAO — entrega local disponível; homologação autenticada pendente
@@ -7,15 +7,18 @@ Atualizado: 09/12/2026
 PR: https://github.com/Lucas-Mastaler/lebebe-app/pull/4 — Draft
 Branch: codex/auditoria-geral-permissoes → main
 
-## Entrega vigente — D-017
+## Entrega vigente — D-018
 
-- Correção após revisão visual: seletor de perfil passou a usar Select controlado com portal. Clique na seta e teclado abrem as quatro fixtures sem digitar; lista não é recortada pelo cartão. Cabeçalhos locais quebram linha no mobile. Regressão: 25/25 testes do editor, typecheck/lint aprovados; CUA 1365×800 e 390×844, troca com edição e salvamento sintético conferidos. Capturas seletor-perfil-desktop/mobile.jpg.
+- Reformulação visual solicitada pelo usuário: matriz compacta por grupo/página real, acesso/CRUD/outras ações e detalhes expansíveis. As 92 chaves permanecem acessíveis; operações inexistentes exibem traço, seleção parcial possui símbolo próprio. Busca/módulo/perfil/contadores em uma composição compacta. Sem alteração de menu global ou DS.
+- Fluxo direto: clique atualiza estado local; dependências válidas são automáticas e informadas inline, alternativa existente é reutilizada e ambiguidade exige escolha inline. Sem modal de aplicar/revisar/confirmar save. Barra inferior mantém descarte, quantidade e salvamento único. Confirmação inline somente para perda de edição ao navegar/trocar perfil.
+- CUA validou seleção coletiva filtrada sem tocar operações ocultas não obrigatórias, capacidade compartilhada, revogação de dependente, falha com edição preservada, conflito 409/recarregamento e save por teclado. Desktop 1365×800, mobile 390×844 e larguras 320/768 sem overflow horizontal. Detalhes técnicos abaixo da ação, sem estreitar seu nome. Capturas matriz-perfis-desktop/mobile/expandida.jpg.
+- Regressão relacionada: 143/143 testes em seis arquivos, incluindo oito novos testes de matriz e 23 SQL locais em PGlite; zero skip nessa execução. Typecheck e lint dos arquivos alterados aprovados. Build padrão completo aprovado; evidência e limites em INTERFACE-IMPLEMENTADA.md.
 - Build padrão completo aprovado no baseline 3206e33a9 e no código 1d67ed580 (130/130 páginas). Falha intermediária Next/Turbopack com URL extensionless Caveat registrada; repetição passou sem mudar fontes/checks/dependências. Sensibilidade ao provedor documentada.
 - Revisão localizada: 92 chaves / 131 capacidades, resolvedor/adapters/DTO/provider/versões/auditoria e bloqueio de aplicação. Corrigidos dependências da RPC (migration apenas local), projeção aninhada do DTO e falso conflito CRLF do verificador do seed.
-- Editor usa catálogo/DS oficiais: seleção, grupos/páginas, busca/filtros locais, mixed/coletivo explícito, dependências/revisão/rascunho/save e conflitos. Rota real superadmin-only; perfis existentes somente leitura funcional. Módulos/horários e abas atuais preservados.
+- Editor usa catálogo/DS oficiais. Rota real superadmin-only; perfis existentes somente leitura funcional. Módulos/horários e abas atuais preservados. Transação, auditoria, versão, lock e validação do backend não foram modificados pela reformulação.
 - Demonstração: http://127.0.0.1:3104/demonstracao-perfis. Worktree C:/Users/lebeb/.codex/worktrees/lebebe-auditoria-documentacao; npm run dev:perfis:safe, sem editar env. Dados sintéticos na sessão da página; sem autorização operacional.
 - Matriz revisada: 92 × cinco perfis, quatro ativos, estados C/B/R/P com fontes/restrições. Consultora mantém cadastro de cliente, criação de pedido e conclusão própria válida no levantamento. Nenhuma carga aplicada.
-- Typecheck 0; lint 0 erros/60 avisos preexistentes. Suíte final no commit 229a31cba: 4681 aprovados/0 falhas/8 não executados, 4689 casos/318 arquivos, incluindo 23 SQL novos e 25 anteriores. Guard/catálogo Node 9/9. CUA desktop/mobile com fixtures e três capturas, sem erros de console/overflow.
+- Suíte geral anterior em 229a31cba: 4681 aprovados/0 falhas/8 não executados; não foi reexecutada integralmente na D-018. A rodada atual usa regressão dirigida de UI/modelo/store/resolvedor/SQL/catálogo e build completo. Console sem erros na revisão final.
 - Produção local: demo/endpoint 404 mesmo com flags; Superadmin sem sessão → login. DEV final: demo200, APIs protegidas401. Sem deployment, merge, escrita PROD, concessão funcional real ou alteração do DS global.
 
 ## Pendências / próximo passo

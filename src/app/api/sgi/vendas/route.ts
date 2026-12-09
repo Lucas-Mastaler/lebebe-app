@@ -197,7 +197,7 @@ export async function POST(request: NextRequest) {
 
   if (numeroLancamentos.length > 0) {
     try {
-      const [vinculosResult, jobsResult, historicoResult] = await Promise.all([
+      const [vinculosResult, jobsResult] = await Promise.all([
         supabase
           .from('venda_conversa_vinculos')
           .select('numero_lancamento, digisac_ticket_id, considerada_na_janela_90_dias, considerada_no_ciclo_venda, inicio_chamado, ordem_conversa_para_venda, data_conversa, telefone_normalizado_ddi')
@@ -208,13 +208,22 @@ export async function POST(request: NextRequest) {
           .in('numero_lancamento', numeroLancamentos)
           .in('status', ['concluido', 'ignorado_cache_valido', 'erro', 'pendente', 'processando'])
           .order('created_at', { ascending: false }),
-        supabase
-          .from('digisac_cliente_historico_resumo')
-          .select('telefone_normalizado_ddi, total_chamados_historico'),
       ])
 
       const vinculos = vinculosResult.data ?? []
-      const allTicketIds = vinculos.map((v) => v.digisac_ticket_id).filter(Boolean)
+      const allTicketIds = [...new Set(vinculos.map((v) => v.digisac_ticket_id).filter(Boolean))]
+      const telefones = [...new Set(vinculos.map(v => v.telefone_normalizado_ddi).filter(Boolean))]
+      // O DDI já vem normalizado do vínculo: não reconstruir nem truncar o telefone.
+      const [historicoResult, conversasResult] = await Promise.all([
+        telefones.length ? supabase
+          .from('digisac_cliente_historico_resumo')
+          .select('telefone_normalizado_ddi, total_chamados_historico')
+          .in('telefone_normalizado_ddi', telefones) : { data: [] },
+        allTicketIds.length ? supabase
+          .from('digisac_conversas_resumo')
+          .select('digisac_ticket_id, quantidade_interacoes')
+          .in('digisac_ticket_id', allTicketIds) : { data: [] },
+      ])
 
       // Mapa telefone → total histórico
       const historicoTelefoneMap = new Map<string, number>()
@@ -226,14 +235,8 @@ export async function POST(request: NextRequest) {
       const historicoLancamentoMap = new Map<string, number>()
 
       const interacoesMap = new Map<string, number>()
-      if (allTicketIds.length > 0) {
-        const { data: conversas } = await supabase
-          .from('digisac_conversas_resumo')
-          .select('digisac_ticket_id, quantidade_interacoes')
-          .in('digisac_ticket_id', allTicketIds)
-        for (const c of (conversas ?? [])) {
-          interacoesMap.set(c.digisac_ticket_id, c.quantidade_interacoes ?? 0)
-        }
+      for (const c of (conversasResult.data ?? [])) {
+        interacoesMap.set(c.digisac_ticket_id, c.quantidade_interacoes ?? 0)
       }
 
       // Deduplica jobs (primeiro por numero_lancamento = mais recente)

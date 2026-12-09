@@ -148,7 +148,7 @@ describe('modelo da gestão de pedidos personalizados', () => {
     expect(componente).toContain('renomeacaoProdutoSgiEstaPendente(item.produtoSgi)')
     expect(componente).toContain('renomeacoesPendentesRef.current.add(pedido.id)')
     expect(componente).toContain("pedido.produtoSgi?.statusRenomeacao === 'ERRO'")
-    expect(componente).toContain('window.clearInterval(intervalId)')
+    expect(componente).toContain('return iniciarPollingPedidos(async signal =>')
     expect(componente).toContain("produtosSgiAtualizadosNaSessao.has(item.id) ? 'Produto SGI atualizado' : 'Produto SGI criado'")
   })
   it('converte detalhe sem perder IDs, ordem, medidas, cores e anexos', () => {

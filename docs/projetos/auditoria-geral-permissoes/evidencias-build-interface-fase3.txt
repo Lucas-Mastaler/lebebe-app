@@ -124,7 +124,7 @@ Repetição padrão completa (exit 0):
 [RL] Upstash credentials not found. Rate limiting is DISABLED (fail-open).
 [RL] Upstash credentials not found. Rate limiting is DISABLED (fail-open).
   Generating static pages using 11 workers (0/130) ...
-  Generating static pages using 11 workers (32/130) 
+  Generating static pages using 11 workers (32/130)
 [RL] Upstash credentials not found. Rate limiting is DISABLED (fail-open).
 [api-auth] Erro ao validar autenticação: Error: Dynamic server usage: Route /digisac/finalizacoes-automaticas couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
     at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_858711b0._.js:37:58146)
@@ -135,7 +135,7 @@ Repetição padrão completa (exit 0):
   description: "Route /digisac/finalizacoes-automaticas couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
   digest: 'DYNAMIC_SERVER_USAGE'
 }
-  Generating static pages using 11 workers (64/130) 
+  Generating static pages using 11 workers (64/130)
 [api-auth] Erro ao validar autenticação: Error: Dynamic server usage: Route /configuracoes/procurar-datas couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
     at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_858711b0._.js:37:58146)
     at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_5c010488._.js:12:27145)
@@ -236,7 +236,7 @@ Repetição padrão completa (exit 0):
   description: "Route /pos-venda couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
   digest: 'DYNAMIC_SERVER_USAGE'
 }
-  Generating static pages using 11 workers (97/130) 
+  Generating static pages using 11 workers (97/130)
 [api-auth] Erro ao validar autenticação: Error: Dynamic server usage: Route /agendamentos couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
     at f (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_858711b0._.js:37:58146)
     at g (C:\Users\lebeb\.codex\worktrees\lebebe-auditoria-documentacao\.next\server\chunks\ssr\_5c010488._.js:12:27145)

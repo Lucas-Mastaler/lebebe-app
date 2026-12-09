@@ -13,8 +13,8 @@ const server = await createServer({ configFile:false, root, esbuild:{jsx:'automa
     if(!req.url?.startsWith('/?') && req.url!=='/')return next();
     const html=`<!doctype html><html lang="pt-BR"><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/src/app/globals.css"></head><body><div id="root"></div><script type="module">
       import React,{useState}from'react';import{createRoot}from'react-dom/client';import{ModalDetalheVenda}from'/src/components/inteligencia-comercial/ModalDetalheVenda.tsx';import{TooltipProvider}from'/src/components/ui/tooltip.tsx';
-      function App(){const[numero,setNumero]=useState('SINTETICO_A');window.trocarVenda=setNumero;const modo=new URLSearchParams(location.search).get('modo');const negado=modo==='negado';
-      return React.createElement(ModalDetalheVenda,{open:true,onOpenChange:()=>{},venda:{id:numero,numero_lancamento:numero,cliente:'Cliente sintético',valor_total:100},podeConversas:!negado&&modo!=='sem-conversas',podeIa:!negado,podeExecutarIa:!negado&&modo!=='ia-leitura',podeSincronizar:!negado,podeCriarObservacao:!negado});}
+      window.sincronizacoesConcluidas=0;function App(){const[numero,setNumero]=useState('SINTETICO_A');const[aberto,setAberto]=useState(true);window.trocarVenda=setNumero;window.abrirModal=setAberto;const modo=new URLSearchParams(location.search).get('modo');const negado=modo==='negado';
+      return React.createElement(ModalDetalheVenda,{open:aberto,onOpenChange:setAberto,onSyncCompleted:()=>{window.sincronizacoesConcluidas++},venda:{id:numero,numero_lancamento:numero,cliente:'Cliente sintético',valor_total:100},podeConversas:!negado&&modo!=='sem-conversas',podeIa:!negado,podeExecutarIa:!negado&&modo!=='ia-leitura',podeSincronizar:!negado,podeCriarObservacao:!negado});}
       createRoot(document.getElementById('root')).render(React.createElement(TooltipProvider,null,React.createElement(App)));</script></body></html>`;
     res.setHeader('Content-Type','text/html');res.end(await server.transformIndexHtml('/',html));
   });}}]});
@@ -24,14 +24,21 @@ try {
   for(const viewport of [{width:1365,height:900},{width:390,height:844}]){
     for(const modo of ['permitido','negado','sem-conversas','ia-leitura']){
       const negado=modo==='negado';
-      const chamadas=[];const erros=[];
+      const chamadas=[];const erros=[];let comandosSinteticosPermitidos=false;let totalComandos=0;
       let liberarStatus;
       const statusRetido=new Promise(resolve=>{liberarStatus=resolve});
       const context=await browser.newContext({viewport});
       await context.route('**/*',async route=>{
         const u=new URL(route.request().url());if(u.origin!==origem)return route.abort('blockedbyclient');
         if(!u.pathname.startsWith('/api/'))return route.continue();
-        assert.equal(route.request().method(),'GET','Nenhum comando deve ser disparado neste ensaio');
+        if(route.request().method()==='POST'){
+          assert.equal(comandosSinteticosPermitidos,true,'Comando apenas no cenário de regressão explicitamente sintético');
+          assert.ok(['/api/sgi/digisac/sincronizar-venda','/api/sgi/digisac/processar-fila'].includes(u.pathname));
+          totalComandos++;
+          const payload=u.pathname.endsWith('/sincronizar-venda')?{jobId:'job-sintetico',status:'pendente'}:{status:'concluido',totalCicloVenda:1,totalHistorico:2};
+          return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(payload)});
+        }
+        assert.equal(route.request().method(),'GET');
         chamadas.push(u.pathname+u.search);
         if(u.pathname.endsWith('/sync-status')&&u.searchParams.get('numeroLancamento')==='SINTETICO_ATRASADO')await statusRetido;
         const detalhe=u.pathname.startsWith('/api/sgi/vendas/');
@@ -77,6 +84,22 @@ try {
         await page.getByText('Sincronize o Digisac primeiro e certifique-se de que há chamados no ciclo da venda.',{exact:true}).waitFor();
         await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
         assert.equal(await page.getByRole('button',{name:'Analisar com IA',exact:true}).count(),0,'Status atrasado da venda anterior não habilita IA na venda sem sync');
+        // Componente real; os dois POSTs abaixo são interceptados neste contexto local.
+        assert.equal(totalComandos,0,'Abrir/consultar/trocar venda não dispara comando');
+        await page.getByRole('button',{name:'Consultar Digisac — Histórico de Chamados',exact:true}).click();
+        comandosSinteticosPermitidos=true;
+        await Promise.all([page.waitForResponse(r=>r.url().includes('/sincronizar-venda')),page.waitForResponse(r=>r.url().includes('/processar-fila')),page.getByRole('button',{name:'Sincronizar com Digisac',exact:true}).click()]);
+        await page.getByRole('button',{name:'Atualizar',exact:true}).waitFor();
+        await page.getByRole('button',{name:'Recolher Análise IA dos Chamados',exact:true}).click();
+        await page.getByRole('button',{name:'Recolher Digisac — Histórico de Chamados',exact:true}).click();
+        await Promise.all([page.waitForResponse(r=>r.url().includes('/sync-status')),page.getByRole('button',{name:'Consultar Digisac — Histórico de Chamados',exact:true}).click()]);
+        await page.evaluate(()=>window.abrirModal(false));
+        await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+        assert.equal(await page.evaluate(()=>window.sincronizacoesConcluidas),1,'Fechar após sincronizar atualiza a lista mesmo após recolher/reabrir');
+        assert.equal(totalComandos,2);
+        comandosSinteticosPermitidos=false;
+        await page.evaluate(()=>window.abrirModal(true));
+        await page.getByRole('button',{name:'Consultar Análise IA dos Chamados',exact:true}).waitFor();
       }else{
         await Promise.all([page.waitForResponse(r=>r.url().includes('/analise-status')),page.getByRole('button',{name:'Consultar Análise IA dos Chamados',exact:true}).click()]);
         assert.equal(opcionais().length,1);
@@ -84,10 +107,11 @@ try {
         if(modo==='sem-conversas') await page.getByRole('button',{name:'Analisar com IA',exact:true}).waitFor();
         else assert.equal(await page.getByRole('button',{name:'Analisar com IA',exact:true}).count(),0);
       }
+      assert.equal(totalComandos,modo==='permitido'?2:0,'Negados, sem conversas e IA somente leitura não disparam comandos');
       assert.equal(erros.length,0,erros.join('\n'));
       await page.screenshot({path:`docs/projetos/auditoria-geral-permissoes/capturas/d022-comercial-${viewport.width}-${modo}.png`,fullPage:true});
       liberarStatus();await context.close();
     }
   }
-  console.log(JSON.stringify({componente:'ModalDetalheVenda real',transporte:'fixture HTTP local',desktopMobile:true,opcionaisAntes:3,opcionaisAberturaDepois:0,iaPrimeiroConsultaElegibilidade:2,historicoReutilizaStatus:true,opcionaisSobDemanda:3,negadosSemConsulta:true,semConversasOuSomenteLeituraNaoConsultaStatus:true,trocaVendaRecolhe:true,trocaVendaAbortaStatusAntigo:true,statusAntigoNaoHabilitaIa:true,pageErrors:0}));
+  console.log(JSON.stringify({componente:'ModalDetalheVenda real',transporte:'fixture HTTP local',desktopMobile:true,opcionaisAntes:3,opcionaisAberturaDepois:0,iaPrimeiroConsultaElegibilidade:2,historicoReutilizaStatus:true,opcionaisSobDemanda:3,negadosSemConsulta:true,semConversasOuSomenteLeituraNaoConsultaStatus:true,trocaVendaRecolhe:true,trocaVendaAbortaStatusAntigo:true,statusAntigoNaoHabilitaIa:true,sinalSincronizacaoPreservadoAposRecolherReabrir:true,comandosSomenteHttpSintetico:true,pageErrors:0}));
 }finally{await browser.close();await server.close();}

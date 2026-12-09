@@ -9,6 +9,8 @@ Branch: codex/auditoria-geral-permissoes → main
 
 ## Entrega vigente — D-018
 
+- Ajuda redundante removida: o “i” não é mais exibido por padrão nem com paráfrases do nome. Ficou somente em informações complementares confirmadas: compartilhamento da permissão de criar/editar cliente entre Prancheta e Clientes, e inclusão da consulta pelo gerenciamento da fila do Hub. Registrar pendentes e Dashboard sem ícone repetitivo. CUA desktop/mobile e lint aprovados; seleção preservada. Captura ajuda-complementar-desktop.jpg.
+
 - Ajuste simples posterior: o “i” fica à esquerda do texto, junto ao próprio item, em vez da extremidade direita da coluna. Nas funcionalidades, ordem checkbox → informação → texto; label explícito mantém clique no nome. CUA desktop/mobile, largura 320 sem overflow, informação não marca a opção e nome marca; lint do arquivo aprovado. Capturas atuais: informacao-alinhamento-desktop/mobile.jpg.
 
 - Refinamento visual após nova revisão: grupo tonal em negrito, páginas semibold com recuo de 24px, funcionalidades menores com mais 24px e linha guia. Próxima página retorna ao mesmo alinhamento. Colunas da matriz preservadas; detalhes compactados e consulta não repetida. Dashboard/Agendamentos só têm o checkbox de acesso e informação, sem expansão redundante.

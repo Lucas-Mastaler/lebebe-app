@@ -19,6 +19,10 @@ describe('6. Adapters isolados de servidor',()=>{
     const c=normalizarSnapshot({...snapshot(),token:'nao_expor',email:'fixture@example.invalid'})
     expect(c).not.toHaveProperty('token');expect(c).not.toHaveProperty('email')
   })
+  it('omite campos extras aninhados dos módulos no DTO',()=>{
+    const c=normalizarSnapshot({...snapshot(),modulos:{dashboard:{...snapshot().modulos.dashboard,email:'nao_expor'}}})
+    expect(JSON.stringify(c)).not.toContain('nao_expor')
+  })
   it('consulta uma vez com ID operacional do Auth confirmado',async()=>{
     rpc.mockResolvedValue({data:snapshot(),error:null});const a=criarAutorizadorServidor()
     const p={chave:'dashboard.visualizar',modulo:'dashboard' as const,rota:'/dashboard',gates}

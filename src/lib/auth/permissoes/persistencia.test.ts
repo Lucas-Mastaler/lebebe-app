@@ -1,12 +1,14 @@
 import { beforeAll, afterAll, beforeEach, afterEach, describe, expect, it } from 'vitest'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
+import { CATALOGO_PERMISSOES } from '../permissoes-app'
+import { proporAlteracao } from './editor-modelo'
 
 type Banco = { exec: (sql:string)=>Promise<unknown>; query:<T=Record<string,unknown>>(sql:string,args?:unknown[])=>Promise<{rows:T[]}>; close:()=>Promise<void> }
 const runtime=process.env.PRANCHETA_PGLITE_RUNTIME
 const admin='00000000-0000-4000-8000-000000000001', usuario='00000000-0000-4000-8000-000000000002', inativo='00000000-0000-4000-8000-000000000003', perfil='00000000-0000-4000-8000-000000000004'
 let db:Banco
-const migrations=()=>readdirSync('supabase/migrations').filter(f=>/_(fundacao|catalogo)_permissoes_funcionais\.sql$/.test(f)).sort().map(f=>readFileSync('supabase/migrations/'+f,'utf8'))
+const migrations=()=>readdirSync('supabase/migrations').filter(f=>/_(fundacao|catalogo|validar_dependencias)_permissoes_funcionais\.sql$/.test(f)).sort().map(f=>readFileSync('supabase/migrations/'+f,'utf8'))
 async function salvar(versao=0,concessoes:Record<string,boolean>={'dashboard.visualizar':true},ator=admin,tipo='perfil',alvo=perfil) {
   return db.query<{versao:number}>('select public.alterar_permissoes_funcionais($1,$2,$3,$4,$5::jsonb) versao',[ator,tipo,alvo,versao,JSON.stringify(concessoes)])
 }
@@ -104,5 +106,33 @@ describe.skipIf(!runtime||!existsSync(runtime))('5. PostgreSQL isolado: schema, 
     const ler=async()=>String((await db.query('select public.consultar_contexto_permissoes($1)->>\'versao\' versao',[usuario])).rows[0].versao)
     const antes=await ler();await salvar();const depois=await ler();expect(antes).not.toBe(depois)
     await salvar(1,{});expect(await ler()).not.toBe(depois)
+  })
+  it('RPC rejeita dependência ausente sem escrita parcial',async()=>{
+    await db.exec('savepoint dependencias')
+    await expect(salvar(0,{'atendimento_presencial.clientes_criar':true})).rejects.toMatchObject({code:'22023'})
+    await db.exec('rollback to savepoint dependencias')
+    expect(await quantidade('app_permissoes_auditoria')).toBe(0)
+    expect(await quantidade('app_permissoes_versoes')).toBe(0)
+  })
+  it.each(['atendimento_presencial.clientes_visualizar','atendimento_presencial_ficha.visualizar'])('RPC aceita alternativa Clientes somente por %s',async consulta=>{
+    await salvar(0,{'atendimento_presencial.clientes_criar':true,[consulta]:true})
+    expect(await quantidade('app_permissoes_funcionais_perfil')).toBe(2)
+  })
+  it('SQL e modelo do editor concordam para todas as 112 entradas das 92 chaves',async()=>{
+    for(const p of CATALOGO_PERMISSOES)for(const entrada of p.entradas){
+      const proposta=proporAlteracao({},[{chave:p.chave,entrada}],true)
+      const r=await db.query<{ok:boolean}>('select permissoes_privado.dependencias_satisfeitas($1,$2::jsonb,null,null,\'{}\'::text[]) ok',[p.chave,JSON.stringify(proposta.proxima)])
+      expect(r.rows[0].ok,entrada.id).toBe(true)
+    }
+  })
+  it('gestão Hub inclui consulta sem linha redundante e audita somente concessões explícitas',async()=>{
+    await salvar(0,{'hub_vendas_gestao.fila_operar':true})
+    expect(await quantidade('app_permissoes_funcionais_perfil')).toBe(1)
+    expect((await db.query('select adicionadas from public.app_permissoes_auditoria')).rows[0].adicionadas).toEqual(['hub_vendas_gestao.fila_operar'])
+  })
+  it('override parcial considera o perfil, preservando a diferença entre ausência e deny',async()=>{
+    await salvar(0,{'atendimento_presencial_ficha.visualizar':true})
+    await salvar(0,{'atendimento_presencial.concluir':true},admin,'usuario',usuario)
+    expect(await quantidade('app_permissoes_funcionais_usuario')).toBe(1)
   })
 })

@@ -26,7 +26,10 @@ export function normalizarSnapshot(valor: unknown): ContextoPermissoes & { versa
     usuario: { ativo: valor.usuario.ativo, superadmin: valor.usuario.superadmin },
     perfil: valor.perfil === null ? null : { ativo: valor.perfil.ativo, chave: valor.perfil.chave },
     registradas: valor.registradas, perfilConcessoes: valor.perfilConcessoes, excecoes: valor.excecoes,
-    modulos: valor.modulos, versao: valor.versao } as ContextoPermissoes & { versao: string }
+    modulos: Object.fromEntries(Object.entries(valor.modulos).map(([chave, modulo]) => {
+      const m = modulo as { ativo: boolean; permitido: boolean; somenteSuperadmin: boolean; modo: string }
+      return [chave, { ativo: m.ativo, permitido: m.permitido, somenteSuperadmin: m.somenteSuperadmin, modo: m.modo }]
+    })), versao: valor.versao } as ContextoPermissoes & { versao: string }
 }
 
 async function carregarContextoServidor(): Promise<ContextoPermissoes> {

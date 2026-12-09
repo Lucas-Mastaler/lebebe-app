@@ -553,11 +553,11 @@ export async function executarFinalizacoesAutomaticas(
 
     // 2. Registrar pendentes via diagnostico interno (chamada direta a funcao de diagnostico nao existe,
     //    usamos a rota via sub-request se disponivel — mas aqui usamos a tabela diretamente via supabase)
-    let totalInseridos = 0;
-    let totalJaExistentes = 0;
-    let totalIgnoradosDiag = 0;
-    let totalErrosRegistro = 0;
-    let totalElegiveisGlobal = 0;
+    const totalInseridos = 0;
+    const totalJaExistentes = 0;
+    const totalIgnoradosDiag = 0;
+    const totalErrosRegistro = 0;
+    const totalElegiveisGlobal = 0;
 
     // Nota: o diagnostico e feito via fetch interno na rota do cron.
     // Aqui registramos apenas os pendentes ja existentes no banco (etapa 2 do fluxo).

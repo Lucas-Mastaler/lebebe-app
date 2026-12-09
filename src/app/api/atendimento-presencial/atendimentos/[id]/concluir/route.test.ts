@@ -113,7 +113,7 @@ describe('api concluir atendimento presencial', () => {
     const rascunho = { ...rowRascunho, cliente_id: tipoAtendimento === 'cliente' ? clienteId : null,
       dados_rascunho: tipoAtendimento === 'cliente'
         ? { ...rowRascunho.dados_rascunho, versaoFluxo: 2, tipoAtendimento }
-        : { versaoFluxo: 2, tipoAtendimento, motivoVisita: 'outros', consultoraNome: 'Ana' } }
+        : { versaoFluxo: 2, tipoAtendimento, motivoVisita: 'outros', motivoVisitaOutro: 'RETIRADA DE CATALOGO', consultoraNome: 'Ana' } }
     const { rpc } = mockSupabase({
       app_usuarios_perfis: [{ data: { app_perfis_acesso: { chave: 'consultora', ativo: true } }, error: null }],
       app_usuarios_unidades: [{ data: [{ app_unidades: { id: unidadeId, ativo: true } }], error: null }],

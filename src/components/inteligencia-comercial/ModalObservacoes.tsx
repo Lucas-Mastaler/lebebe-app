@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { MessageSquarePlus, Trash2, ChevronDown, ChevronUp } from 'lucide-react'
-import { Button, Dialog, DialogBody, DialogContent, DialogHeader, Spinner, Textarea } from '@/components/design-system'
+import { Alert, Button, ConfirmDialog, Dialog, DialogBody, DialogContent, DialogHeader, Spinner, Textarea, useAsyncAction } from '@/components/design-system'
+import { excluirObservacaoConfirmada } from '@/lib/inteligencia-comercial/excluir-observacao'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -40,15 +41,20 @@ function ObsItem({
   obs: Observacao
   onDelete: (id: string) => void
 }) {
-  const [deleting, setDeleting] = useState(false)
+  const [confirmar, setConfirmar] = useState(false)
+  const [erroExclusao, setErroExclusao] = useState<string | null>(null)
+  const excluir = useAsyncAction(async () => {
+    await excluirObservacaoConfirmada(obs.id,onDelete)
+    setConfirmar(false)
+  })
+  const deleting = excluir.loading
 
   async function handleDelete() {
-    setDeleting(true)
-    try {
-      await fetch(`/api/sgi/observacoes/${obs.id}`, { method: 'DELETE' })
-      onDelete(obs.id)
-    } finally {
-      setDeleting(false)
+    setErroExclusao(null)
+    try { await excluir.run() }
+    catch (error) {
+      setConfirmar(false)
+      setErroExclusao(error instanceof Error ? error.message : 'Não foi possível excluir a observação.')
     }
   }
 
@@ -59,17 +65,21 @@ function ObsItem({
         <p className="text-[10px] text-slate-400 mt-1">
           {obs.criado_por} · {formatDt(obs.created_at)}
         </p>
+        {erroExclusao && <Alert tone="danger">{erroExclusao}</Alert>}
       </div>
       <Button
         variant="ghost"
         size="icon"
         className="opacity-0 group-hover:opacity-100 text-red-400 hover:text-red-600 shrink-0"
-        onClick={handleDelete}
+        onClick={() => setConfirmar(true)}
         disabled={deleting}
         title="Excluir"
       >
         {deleting ? <Spinner size={16} label="Excluindo" /> : <Trash2 className="w-3 h-3" />}
       </Button>
+      <ConfirmDialog open={confirmar} onOpenChange={value => { if (!deleting) setConfirmar(value) }}
+        title="Excluir observação?" description="Esta observação será excluída permanentemente."
+        confirmLabel="Excluir" loading={deleting} onConfirm={() => { void handleDelete() }} />
     </div>
   )
 }

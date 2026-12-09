@@ -182,7 +182,12 @@ describe('POST /api/procurar-datas/v2/pesquisar-compat', () => {
       fretesMontados: 1,
       freteOrigem: 'dist-km-deposito-destino',
     })
-    expect(pesquisarDatasV2Mock).toHaveBeenCalledWith(payloadBase)
+    expect(pesquisarDatasV2Mock).toHaveBeenCalledWith(payloadBase, {
+      diagnosticoResultadoTelaV2SantoAmaro: undefined,
+      modoLogsPerformance: undefined,
+      diagnosticoDeltaSantoAmaro16Jul: undefined,
+      diagnosticoDeltaMajorHardy31Jul: undefined,
+    })
     expect(buscarConfigMock).toHaveBeenCalledTimes(1)
     expect(criarBuscarRotaMock).toHaveBeenCalledWith({
       baseUrl: 'https://osrm.lebebe.cloud',

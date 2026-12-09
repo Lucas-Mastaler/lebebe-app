@@ -147,8 +147,13 @@ export async function checkModuleAccess(
       .single(),
   ])
 
+  // Uma falha pode ocultar um deny individual; nunca recorrer ao perfil.
+  if (excecaoResult.error) {
+    console.error('[MODULE ACCESS] Falha ao consultar exceção individual', { moduleKey, code: excecaoResult.error.code })
+    return { ok: false, reason: 'error' }
+  }
   // Exceção individual prevalece se existir
-  if (!excecaoResult.error && excecaoResult.data !== null) {
+  if (excecaoResult.data !== null) {
     const permitido = excecaoResult.data.permitido === true
     if (permitido) {
       return {
@@ -341,7 +346,14 @@ export async function diagnosticoModuleAccess(
       .single(),
   ])
 
-  if (!excecaoResult.error && excecaoResult.data !== null) {
+  if (excecaoResult.error) {
+    return {
+      moduleKey, moduloEncontrado: true, moduloAtivo: true, acessoTotal: false,
+      perfilAtual: null, origem: null, permitido: false,
+      motivo: 'Erro ao consultar exceção individual',
+    }
+  }
+  if (excecaoResult.data !== null) {
     const permitido = excecaoResult.data.permitido === true
     return {
       moduleKey,

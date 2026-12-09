@@ -404,7 +404,7 @@ describe('respostaDataAjustadaD2', () => {
     d2.setDate(d2.getDate() + 2);
     const dataMinimaBR = `${String(d2.getDate()).padStart(2, '0')}/${String(d2.getMonth() + 1).padStart(2, '0')}`;
     const r = respostaDataAjustadaD2(dataMinimaBR);
-    expect(r.texto).toBe('Para conseguir verificar automaticamente, preciso considerar pelo menos 2 dias de antecedência.\n\nComo a primeira data possível para pesquisa é 12/07, vou verificar as possibilidades a partir dessa data.');
+    expect(r.texto).toBe('Para conseguir verificar automaticamente, preciso considerar pelo menos 2 dias de antecedência.\n\nComo a primeira data possível para pesquisa é 12/07, vou verificar as possibilidades a partir dessa data.\n\nAguarde um Momento...');
   });
 });
 

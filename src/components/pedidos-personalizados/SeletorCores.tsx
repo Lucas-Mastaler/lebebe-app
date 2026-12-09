@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import Image from 'next/image'
 import { AlertCircle, Search, X } from 'lucide-react'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -24,9 +24,10 @@ export function SeletorCores({ tapeteNumero, cores, selecionadas, disabled, onCh
   const [avisoLimite, setAvisoLimite] = useState(false)
   const filtradas = useMemo(() => filtrarCores(cores, busca), [cores, busca])
 
-  useEffect(() => {
-    if (selecionadas.length < LIMITE_CORES_POR_TAPETE) setAvisoLimite(false)
-  }, [selecionadas.length])
+  // Clear the warning before committing a render when a parent removes a color.
+  if (avisoLimite && selecionadas.length < LIMITE_CORES_POR_TAPETE) {
+    setAvisoLimite(false)
+  }
 
   function alternar(id: string) {
     if (selecionadas.includes(id)) {

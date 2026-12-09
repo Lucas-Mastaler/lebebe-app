@@ -5,6 +5,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { describe, it, expect, vi, beforeEach } from 'vitest'
+import type { CandidatoComparacaoLegadoV2, DivergenciaComparacaoLegadoV2 } from '@/lib/procurar-datas/motor/comparacao-legado-v2'
 import { POST } from './route'
 import { NextRequest } from 'next/server'
 import {
@@ -601,7 +602,7 @@ describe('POST /api/procurar-datas/v2/diagnostico', () => {
   })
 
   // 1. Comportamento padrão sem flag (não deve chamar leitura real)
-  it('1. sem flag usarDisponibilidadeRealDiagnostica, retorna diagnosticoDisponibilidadeReal null', async () => {
+  it('1. sem flag usarDisponibilidadeRealDiagnostica, retorna diagnosticoDisponibilidadeReal desativado', async () => {
     const res = await POST(
       criarRequest({
         cep: '80000-000',
@@ -615,9 +616,9 @@ describe('POST /api/procurar-datas/v2/diagnostico', () => {
 
     expect(res.status).toBe(200)
     expect(body.ok).toBe(true)
-    expect(body.diagnosticoDisponibilidadeReal).toBeNull()
-    expect(body.diagnosticoCandidatosDisponibilidadeReal).toBeNull()
-    expect(body.diagnosticoCandidatosReaisAdaptados).toBeNull()
+    expect(body.diagnosticoDisponibilidadeReal).toEqual({ executado: false, motivo: 'usarDisponibilidadeRealDiagnostica nao ativado no payload.' })
+    expect(body.diagnosticoCandidatosDisponibilidadeReal).toEqual({ executado: false, motivo: 'usarDisponibilidadeRealDiagnostica nao ativado ou sem dados de disponibilidade real.' })
+    expect(body.diagnosticoCandidatosReaisAdaptados).toEqual({ executado: false, motivo: 'usarDisponibilidadeRealDiagnostica nao ativado ou candidatos reais nao gerados.' })
     expect(body.diagnosticoKmAdicionalAgenda).toBeNull()
     expect(body.diagnosticoKmAdicionalRealControlado).toBeNull()
     expect(body.diagnosticoComparacaoHaversineOsrm).toBeNull()
@@ -766,9 +767,9 @@ describe('POST /api/procurar-datas/v2/diagnostico', () => {
     expect(body.diagnosticoClassificacao.executado).toBe(true)
     expect(body.diagnosticoCandidatos.executado).toBe(true)
     expect(body.diagnosticoOrdenacao.executado).toBe(true)
-    expect(body.diagnosticoDisponibilidadeReal).toBeNull()
-    expect(body.diagnosticoCandidatosDisponibilidadeReal).toBeNull()
-    expect(body.diagnosticoCandidatosReaisAdaptados).toBeNull()
+    expect(body.diagnosticoDisponibilidadeReal).toEqual({ executado: false, motivo: 'usarDisponibilidadeRealDiagnostica nao ativado no payload.' })
+    expect(body.diagnosticoCandidatosDisponibilidadeReal).toEqual({ executado: false, motivo: 'usarDisponibilidadeRealDiagnostica nao ativado ou sem dados de disponibilidade real.' })
+    expect(body.diagnosticoCandidatosReaisAdaptados).toEqual({ executado: false, motivo: 'usarDisponibilidadeRealDiagnostica nao ativado ou candidatos reais nao gerados.' })
     expect(body.diagnosticoKmAdicionalAgenda).toBeNull()
     expect(body.diagnosticoComparacaoHaversineOsrm).toBeNull()
   })
@@ -796,7 +797,7 @@ describe('POST /api/procurar-datas/v2/diagnostico', () => {
     expect(body.diagnosticoDisponibilidadeReal.ok).toBe(false)
     expect(body.diagnosticoCandidatosDisponibilidadeReal.executado).toBe(false)
     expect(body.diagnosticoCandidatosDisponibilidadeReal.ok).toBe(false)
-    expect(body.diagnosticoCandidatosReaisAdaptados).toBeNull()
+    expect(body.diagnosticoCandidatosReaisAdaptados).toEqual({ executado: false, motivo: 'usarDisponibilidadeRealDiagnostica nao ativado ou candidatos reais nao gerados.' })
     expect(gerarCandidatosReaisMock).not.toHaveBeenCalled()
     expect(adaptarCandidatosReaisMock).not.toHaveBeenCalled()
     expect(body.diagnosticoDisponibilidadeReal.erro).toContain('autenticação')
@@ -836,9 +837,9 @@ describe('POST /api/procurar-datas/v2/diagnostico', () => {
     const body = await res.json()
 
     expect(res.status).toBe(200)
-    expect(body.diagnosticoDisponibilidadeReal).toBeNull()
-    expect(body.diagnosticoCandidatosDisponibilidadeReal).toBeNull()
-    expect(body.diagnosticoCandidatosReaisAdaptados).toBeNull()
+    expect(body.diagnosticoDisponibilidadeReal).toEqual({ executado: false, motivo: 'usarDisponibilidadeRealDiagnostica nao ativado no payload.' })
+    expect(body.diagnosticoCandidatosDisponibilidadeReal).toEqual({ executado: false, motivo: 'usarDisponibilidadeRealDiagnostica nao ativado ou sem dados de disponibilidade real.' })
+    expect(body.diagnosticoCandidatosReaisAdaptados).toEqual({ executado: false, motivo: 'usarDisponibilidadeRealDiagnostica nao ativado ou candidatos reais nao gerados.' })
     expect(body.diagnosticoKmAdicionalAgenda).toBeNull()
     expect(body.diagnosticoComparacaoHaversineOsrm).toBeNull()
     expect(lerPlanilhaMock).not.toHaveBeenCalled()
@@ -1154,7 +1155,7 @@ describe('POST /api/procurar-datas/v2/diagnostico', () => {
     )
     const body = await res.json()
 
-    expect(body.diagnosticoCandidatosReaisAdaptados).toBeNull()
+    expect(body.diagnosticoCandidatosReaisAdaptados).toEqual({ executado: false, motivo: 'usarDisponibilidadeRealDiagnostica nao ativado ou candidatos reais nao gerados.' })
     expect(adaptarCandidatosReaisMock).not.toHaveBeenCalled()
   })
 
@@ -1295,9 +1296,9 @@ describe('POST /api/procurar-datas/v2/diagnostico', () => {
     expect(body.diagnosticoCandidatos.executado).toBe(true)
     expect(body.diagnosticoOrdenacao.executado).toBe(true)
     expect(body.diagnosticoKmAdicionalAgenda.executado).toBe(true)
-    expect(body.diagnosticoDisponibilidadeReal).toBeNull()
-    expect(body.diagnosticoCandidatosDisponibilidadeReal).toBeNull()
-    expect(body.diagnosticoCandidatosReaisAdaptados).toBeNull()
+    expect(body.diagnosticoDisponibilidadeReal).toEqual({ executado: false, motivo: 'usarDisponibilidadeRealDiagnostica nao ativado no payload.' })
+    expect(body.diagnosticoCandidatosDisponibilidadeReal).toEqual({ executado: false, motivo: 'usarDisponibilidadeRealDiagnostica nao ativado ou sem dados de disponibilidade real.' })
+    expect(body.diagnosticoCandidatosReaisAdaptados).toEqual({ executado: false, motivo: 'usarDisponibilidadeRealDiagnostica nao ativado ou candidatos reais nao gerados.' })
     expect(body.diagnosticoComparacaoHaversineOsrm).toBeNull()
     expect(lerPlanilhaMock).not.toHaveBeenCalled()
     expect(gerarCandidatosReaisMock).not.toHaveBeenCalled()
@@ -1431,9 +1432,9 @@ describe('POST /api/procurar-datas/v2/diagnostico', () => {
     expect(body.diagnosticoClassificacao.executado).toBe(true)
     expect(body.diagnosticoCandidatos.executado).toBe(true)
     expect(body.diagnosticoOrdenacao.executado).toBe(true)
-    expect(body.diagnosticoDisponibilidadeReal).toBeNull()
-    expect(body.diagnosticoCandidatosDisponibilidadeReal).toBeNull()
-    expect(body.diagnosticoCandidatosReaisAdaptados).toBeNull()
+    expect(body.diagnosticoDisponibilidadeReal).toEqual({ executado: false, motivo: 'usarDisponibilidadeRealDiagnostica nao ativado no payload.' })
+    expect(body.diagnosticoCandidatosDisponibilidadeReal).toEqual({ executado: false, motivo: 'usarDisponibilidadeRealDiagnostica nao ativado ou sem dados de disponibilidade real.' })
+    expect(body.diagnosticoCandidatosReaisAdaptados).toEqual({ executado: false, motivo: 'usarDisponibilidadeRealDiagnostica nao ativado ou candidatos reais nao gerados.' })
     expect(gerarCandidatosReaisMock).not.toHaveBeenCalled()
     expect(adaptarCandidatosReaisMock).not.toHaveBeenCalled()
   })
@@ -1637,9 +1638,9 @@ describe('POST /api/procurar-datas/v2/diagnostico', () => {
     expect(body.diagnosticoCandidatos.executado).toBe(true)
     expect(body.diagnosticoOrdenacao.executado).toBe(true)
     expect(body.diagnosticoMapaKmAdicionalPorSlot.executado).toBe(true)
-    expect(body.diagnosticoDisponibilidadeReal).toBeNull()
-    expect(body.diagnosticoCandidatosDisponibilidadeReal).toBeNull()
-    expect(body.diagnosticoCandidatosReaisAdaptados).toBeNull()
+    expect(body.diagnosticoDisponibilidadeReal).toEqual({ executado: false, motivo: 'usarDisponibilidadeRealDiagnostica nao ativado no payload.' })
+    expect(body.diagnosticoCandidatosDisponibilidadeReal).toEqual({ executado: false, motivo: 'usarDisponibilidadeRealDiagnostica nao ativado ou sem dados de disponibilidade real.' })
+    expect(body.diagnosticoCandidatosReaisAdaptados).toEqual({ executado: false, motivo: 'usarDisponibilidadeRealDiagnostica nao ativado ou candidatos reais nao gerados.' })
     expect(gerarCandidatosReaisMock).not.toHaveBeenCalled()
     expect(lerPlanilhaMock).not.toHaveBeenCalled()
   })
@@ -2506,7 +2507,7 @@ describe('POST /api/procurar-datas/v2/diagnostico', () => {
     }
     const grupoComMultiplos = Array.from(grupos.values()).find((g) => g.length > 1)
     if (grupoComMultiplos) {
-      const keys = grupoComMultiplos.map((c: any) => c.comparacaoKey)
+      const keys = grupoComMultiplos.map((c: CandidatoComparacaoLegadoV2) => c.comparacaoKey)
       const keysUnicas = new Set(keys)
       expect(keysUnicas.size).toBe(keys.length)
     }
@@ -2526,11 +2527,11 @@ describe('POST /api/procurar-datas/v2/diagnostico', () => {
       })
     )
     const base = await resBase.json()
-    const v2Keys = base.diagnosticoComparacaoLegadoV2.amostras.v2.map((c: any) => c.comparacaoKey)
+    const v2Keys = base.diagnosticoComparacaoLegadoV2.amostras.v2.map((c: CandidatoComparacaoLegadoV2) => c.comparacaoKey)
     const v2Candidatos = base.diagnosticoComparacaoLegadoV2.amostras.v2
 
     // Montar legado espelhando v2 com as mesmas comparacaoKey
-    const legadoCandidatos = v2Candidatos.map((c: any, i: number) => ({
+    const legadoCandidatos = v2Candidatos.map((c: CandidatoComparacaoLegadoV2, i: number) => ({
       dataISO: c.dataISO,
       equipe: c.equipe,
       tipo: c.tipo,
@@ -2582,11 +2583,11 @@ describe('POST /api/procurar-datas/v2/diagnostico', () => {
       })
     )
     const base = await resBase.json()
-    const v2Keys = base.diagnosticoComparacaoLegadoV2.amostras.v2.map((c: any) => c.comparacaoKey)
+    const v2Keys = base.diagnosticoComparacaoLegadoV2.amostras.v2.map((c: CandidatoComparacaoLegadoV2) => c.comparacaoKey)
     const v2Candidatos = base.diagnosticoComparacaoLegadoV2.amostras.v2
 
     // Montar legado com tipo diferente mas mesma comparacaoKey
-    const legadoCandidatos = v2Candidatos.map((c: any, i: number) => ({
+    const legadoCandidatos = v2Candidatos.map((c: CandidatoComparacaoLegadoV2, i: number) => ({
       dataISO: c.dataISO,
       equipe: c.equipe,
       tipo: c.tipo === 'normal' ? 'especial' : 'normal', // inverter tipo
@@ -2618,7 +2619,7 @@ describe('POST /api/procurar-datas/v2/diagnostico', () => {
     expect(body.diagnosticoComparacaoLegadoV2.resumo.divergenciasTipo).toBeGreaterThan(0)
     // Divergencia de tipo deve ser tipo, nao ausente
     const divergenciaTipo = body.diagnosticoComparacaoLegadoV2.divergencias.find(
-      (d: any) => d.tipoDivergencia === 'tipo'
+      (d: DivergenciaComparacaoLegadoV2) => d.tipoDivergencia === 'tipo'
     )
     expect(divergenciaTipo).toBeDefined()
     expect(divergenciaTipo.campo).toBe('tipo')

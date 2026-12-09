@@ -30,7 +30,7 @@
     "google-auth-library": "^10.6.1",
     "googleapis": "^171.4.0",
     "lucide-react": "^0.562.0",
-    "next": "16.1.4",
+    "next": "16.5.1",
     "node-forge": "^1.4.0",
     "pdfjs-dist": "^5.4.149",
     "radix-ui": "^1.4.3",

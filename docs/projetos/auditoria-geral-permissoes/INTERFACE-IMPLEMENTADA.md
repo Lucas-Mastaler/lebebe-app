@@ -6,6 +6,8 @@
 
 ### Refinamento vigente — hierarquia e informação em balão
 
+**Ajuste posterior de posição, 09/12:** pedido para aproximar o “i” do texto atendido somente em LinhaPermissoes.tsx. Nas páginas simples, ele ocupa o espaço à esquerda do nome sem deslocar o alinhamento dos títulos. Nas funcionalidades, a ordem é checkbox → informação → texto, com label associado por id; não há botão dentro de label. Os balões e as colunas mantêm o comportamento anterior. CUA confirmou desktop 1365×900, mobile 390×844 e largura 320 sem overflow; clicar no “i” não altera seleção e clicar no texto marca a opção. Console sem erros e lint do arquivo aprovado. Sem repetir testes/typecheck/build neste ajuste localizado de markup. Capturas atuais: [desktop](capturas/informacao-alinhamento-desktop.jpg), [mobile](capturas/informacao-alinhamento-mobile.jpg).
+
 Pedido posterior de 09/12: reforçar os três níveis e transformar o “i” em balão com linguagem simples. Alteração exclusivamente de apresentação em EditorCapacidades.tsx, LinhaPermissoes.tsx e o componente local InformacaoPermissao.tsx. Nenhum catálogo, regra de dependência, store, transporte, autorização, RPC, schema ou dado remoto foi alterado.
 
 - Grupo: fundo tonal e título maior/em negrito. Página: semibold com recuo de 24px. Rota e funcionalidades: menores, novo recuo de 24px e uma linha vertical discreta. Divisor separa a página seguinte, que retorna ao alinhamento da página anterior. O padding fica dentro da coluna de identificação; o template das cinco colunas permanece idêntico.

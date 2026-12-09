@@ -45,8 +45,10 @@ export default function LinhaPermissoes({ pagina, concessoes, base, aberta, disa
         {expansivel ? <Button variant="ghost" size="sm" className="h-auto min-h-9 min-w-0 flex-1 justify-start whitespace-normal px-0 text-left text-sm text-slate-800 has-[>svg]:px-0" aria-label={`${expandida ? 'Recolher' : 'Expandir'} ${pagina.nome} ${pagina.rota}`} aria-expanded={expandida} aria-controls={id} onClick={onToggle}>
           {expandida ? <ChevronDown className="size-4 shrink-0 text-primary" /> : <ChevronRight className="size-4 shrink-0 text-slate-400" />}{titulo}
         </Button> : <>
-          <div className="flex min-h-9 min-w-0 flex-1 items-center gap-2 text-sm text-slate-800"><span className="size-4 shrink-0" aria-hidden="true" />{titulo}</div>
-          {consulta && <InformacaoPermissao chave={consulta.chave} label={pagina.nome} />}
+          <div className="flex min-h-9 min-w-0 flex-1 items-center gap-2 text-sm text-slate-800">
+            <span className="flex h-8 w-4 shrink-0 items-center justify-center">{consulta && <InformacaoPermissao chave={consulta.chave} label={pagina.nome} />}</span>
+            {titulo}
+          </div>
         </>}
       </div>
       <div className="grid grid-cols-5 gap-1 pb-1 pt-1 lg:contents">
@@ -72,9 +74,10 @@ export default function LinhaPermissoes({ pagina, concessoes, base, aberta, disa
           const p = obterPermissao(item.chave)!
           const incluida = herdada(concessoes, item)
           const mudou = (base[item.chave] === true) !== (concessoes[item.chave] === true)
-          return <div key={item.chave} className="flex min-w-0 flex-wrap items-start gap-1">
-            <label className="flex min-h-8 min-w-0 flex-1 cursor-pointer items-start gap-2 py-1 text-xs leading-5 text-slate-600"><Checkbox className="mt-0.5 shrink-0" checked={concedida(concessoes, item.chave)} disabled={disabled || incluida} aria-label={`${pagina.nome}: ${p.nome} (${pagina.rota})`} onCheckedChange={v => onChange([item], v === true)} /><span className="min-w-0 break-words">{p.nome}{mudou && <span className="ml-1 text-amber-700">· alterada</span>}{incluida && <span className="block text-slate-500">Incluído pela gestão</span>}</span></label>
+          return <div key={item.chave} className="flex min-w-0 items-start gap-1">
+            <Checkbox id={`capacidade-${item.entrada.id}`} className="mt-1.5 shrink-0" checked={concedida(concessoes, item.chave)} disabled={disabled || incluida} aria-label={`${pagina.nome}: ${p.nome} (${pagina.rota})`} onCheckedChange={v => onChange([item], v === true)} />
             <InformacaoPermissao chave={item.chave} label={p.nome} />
+            <label htmlFor={`capacidade-${item.entrada.id}`} className="min-h-8 min-w-0 flex-1 cursor-pointer break-words py-1 text-xs leading-5 text-slate-600">{p.nome}{mudou && <span className="ml-1 text-amber-700">· alterada</span>}{incluida && <span className="block text-slate-500">Incluído pela gestão</span>}</label>
           </div>
         })}
       </div>

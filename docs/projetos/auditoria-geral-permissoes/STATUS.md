@@ -9,6 +9,8 @@ Branch: codex/auditoria-geral-permissoes → main
 
 ## Entrega vigente — D-018
 
+- Ajuste simples posterior: o “i” fica à esquerda do texto, junto ao próprio item, em vez da extremidade direita da coluna. Nas funcionalidades, ordem checkbox → informação → texto; label explícito mantém clique no nome. CUA desktop/mobile, largura 320 sem overflow, informação não marca a opção e nome marca; lint do arquivo aprovado. Capturas atuais: informacao-alinhamento-desktop/mobile.jpg.
+
 - Refinamento visual após nova revisão: grupo tonal em negrito, páginas semibold com recuo de 24px, funcionalidades menores com mais 24px e linha guia. Próxima página retorna ao mesmo alinhamento. Colunas da matriz preservadas; detalhes compactados e consulta não repetida. Dashboard/Agendamentos só têm o checkbox de acesso e informação, sem expansão redundante.
 - Informação agora em balão oficial com seta, por hover/clique/foco, sem aumentar a linha (Agendamentos mediu 45px antes/depois no desktop). Conteúdo simples, por exemplo “Pesquisar, paginar e ler agendamentos.”; regras técnicas não são renderizadas. CUA conferiu desktop 1365×900, mobile 390×844 e largura 320, mixed de páginas abertas/fechadas e save direto. Capturas atuais: hierarquia-perfis-desktop/mobile.jpg.
 - Checks deste refinamento: 33/33 testes de editor/matriz, typecheck e lint dos três componentes aprovados. Build/SQL/suíte ampliada abaixo são evidências da etapa anterior, sem repetição neste ajuste de apresentação.

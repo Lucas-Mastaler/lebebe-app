@@ -28,6 +28,7 @@ export type PermissoesDTO = {
   somenteComparacao: readonly ChavePermissao[]
   modulos?: { acessoTotal: boolean; chavesPermitidas: string[]; perfilChave: string | null }
   funcionais?: Partial<Record<ChavePermissao, boolean>>
+  funcionaisPorEntrada?: Record<string, Partial<Record<ChavePermissao, boolean>>>
 }
 
 export function criarDTO(versao: string, decisoes: readonly { chave: ChavePermissao; aplicada: boolean; permitido: boolean }[], agora = Date.now()): PermissoesDTO {

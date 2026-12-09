@@ -3,7 +3,7 @@
 import { usePermissoesCentrais } from '@/lib/auth/permissoes/ProviderPermissoes'
 
 // Uma sessão compartilhada; o backend relê autorização em cada requisição.
-export function usePermissoes() {
+export function usePermissoes(entrada?: { modulo: string; rota: string }) {
   const { estado, dados } = usePermissoesCentrais()
   return {
     loading: estado === 'carregando',
@@ -11,6 +11,6 @@ export function usePermissoes() {
     acessoTotal: dados?.modulos?.acessoTotal ?? false,
     chavesPermitidas: dados?.modulos?.chavesPermitidas ?? [],
     perfilChave: dados?.modulos?.perfilChave ?? null,
-    capacidades: dados?.funcionais ?? {},
+    capacidades: { ...dados?.funcionais, ...(entrada ? dados?.funcionaisPorEntrada?.[`${entrada.modulo}:${entrada.rota}`] : {}) },
   }
 }

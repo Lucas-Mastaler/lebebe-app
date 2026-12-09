@@ -36,4 +36,14 @@ describe('AUT-006: uma consulta de permissões por sessão',()=>{
     vi.stubGlobal('fetch',vi.fn(async()=>Response.json({...resposta(),capacidades:{'dashboard.visualizar':'true'}})))
     await expect(carregarPermissoesCliente()).rejects.toThrow('capacidade_invalida')
   })
+  it('mantém decisões distintas para a mesma capacidade em entradas diferentes',async()=>{
+    vi.stubGlobal('fetch',vi.fn(async()=>Response.json({...resposta(),capacidadesPorEntrada:{
+      'pedidos_personalizados_novo:/pedidos-personalizados/novo':{'pedidos_personalizados.anexos_gerenciar':true},
+      'pedidos_personalizados_gestao:/pedidos-personalizados':{'pedidos_personalizados.anexos_gerenciar':false},
+      'recebimento:/recebimento/[id]':{'recebimento.visualizar':false},
+    }})))
+    const dto=await carregarPermissoesCliente()
+    expect(dto.funcionaisPorEntrada?.['pedidos_personalizados_novo:/pedidos-personalizados/novo']).toEqual({'pedidos_personalizados.anexos_gerenciar':true})
+    expect(dto.funcionaisPorEntrada?.['pedidos_personalizados_gestao:/pedidos-personalizados']).toEqual({'pedidos_personalizados.anexos_gerenciar':false})
+  })
 })

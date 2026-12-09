@@ -1,6 +1,6 @@
 'use client'
 
-// 1. Provider opt-in. Não está montado no layout nem substitui usePermissoes.
+// Sessão compartilhada do shell operacional; a demonstração tem estado próprio.
 import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
 import type { PermissoesDTO } from './contexto'
 import { criarSessaoPermissoes } from './sessao-cliente'

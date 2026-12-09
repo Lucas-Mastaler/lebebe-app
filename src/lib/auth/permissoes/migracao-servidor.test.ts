@@ -50,8 +50,26 @@ describe('F4: adapter único, isolado e compatível',()=>{
     await Promise.all([adapter.consultar('dashboard.visualizar',gatesConsulta()),adapter.consultar('dashboard.visualizar',gatesConsulta())])
     expect(carregarContextoServidor).toHaveBeenCalledExactlyOnceWith(auth)
   })
+  it('capacidade compartilhada exige a entrada real do catálogo',async()=>{
+    const adapter=criarMigracaoServidor(auth)
+    expect((await adapter.exigir('pedidos_personalizados.anexos_gerenciar'))?.status).toBe(503)
+    expect(carregarContextoServidor).not.toHaveBeenCalled()
+    expect(await adapter.exigir('pedidos_personalizados.anexos_gerenciar',gatesConsulta(),{
+      modulo:'pedidos_personalizados_novo',rota:'/pedidos-personalizados/novo',
+    })).toBeNull()
+    expect(carregarContextoServidor).toHaveBeenCalledExactlyOnceWith(auth)
+  })
+  it('entrada explícita inválida é recusada antes da leitura',async()=>{
+    const res=await exigirCapacidade(auth,'dashboard.visualizar',gatesConsulta(),{modulo:'dashboard',rota:'/outra'})
+    expect(res?.status).toBe(503)
+    expect(carregarContextoServidor).not.toHaveBeenCalled()
+  })
+  it('entradas duplicadas com o mesmo módulo e rota usam o mesmo núcleo',async()=>{
+    expect(await exigirCapacidade(auth,'procurar_datas_performance.visualizar')).toBeNull()
+    expect(carregarContextoServidor).toHaveBeenCalledExactlyOnceWith(auth)
+  })
   it('menu omite página negada; consulta pendente não revoga capacidade legada',async()=>{
     vi.mocked(carregarContextoServidor).mockResolvedValue({...snapshot(),perfilConcessoes:{}})
-    expect(await projetarCapacidades(auth,['inicio','dashboard','chamados_finalizados'])).toEqual({chavesPermitidas:['inicio','chamados_finalizados'],capacidades:{'dashboard.visualizar':false}})
+    expect(await projetarCapacidades(auth,['inicio','dashboard','chamados_finalizados'])).toEqual({chavesPermitidas:['inicio','chamados_finalizados'],capacidades:{'dashboard.visualizar':false},capacidadesPorEntrada:{'dashboard:/dashboard':{'dashboard.visualizar':false}}})
   })
 })

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { ShieldCheck, Ban, Search, X } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
@@ -10,6 +10,7 @@ import { format } from 'date-fns'
 import { ptBR } from 'date-fns/locale'
 import PerfilEditor from './_components/PerfilEditor'
 import EditorCapacidades from './_components/EditorCapacidades'
+import { carregarListaAdministrativa } from '@/lib/superadmin/carregar-lista'
 import { transporteAdministrativo } from '@/lib/auth/permissoes/editor-http'
 import {
   PageContainer, PageHeader, Card, CardHeader, CardContent, Button, IconButton,
@@ -76,6 +77,10 @@ export default function SuperAdminPageClient({
   const [unidadesDisponiveis, setUnidadesDisponiveis] = useState<UnidadeResumida[]>([])
   const [auditoria, setAuditoria] = useState<AuditoriaAcesso[]>([])
   const [loading, setLoading] = useState(true)
+  const [errosLeitura, setErrosLeitura] = useState({ usuarios: false, perfis: false, unidades: false })
+  const [catalogosConfirmados, setCatalogosConfirmados] = useState({ perfis: false, unidades: false })
+  const [carregandoCatalogos, setCarregandoCatalogos] = useState({ perfis: true, unidades: true })
+  const revisoesLeitura = useRef({ usuarios: 0, perfis: 0, unidades: 0 })
   const [activeTab, setActiveTab] = useState<SuperAdminTab>(initialTab)
 
   const [novoEmail, setNovoEmail] = useState('')
@@ -132,39 +137,54 @@ export default function SuperAdminPageClient({
   }
 
   async function loadUsuarios() {
+    const revisao = ++revisoesLeitura.current.usuarios
     setLoading(true)
     try {
-      const res = await fetch('/api/superadmin/usuarios')
-      const data = await res.json()
-      if (data.ok) {
-        setUsuarios(data.usuarios)
-      }
-    } finally {
-      setLoading(false)
-    }
+      const dados = await carregarListaAdministrativa<UsuarioComPerfil>('/api/superadmin/usuarios', 'usuarios')
+      if (revisao !== revisoesLeitura.current.usuarios) return
+      setUsuarios(dados)
+      setErrosLeitura(atual => ({ ...atual, usuarios: false }))
+    } catch {
+      if (revisao !== revisoesLeitura.current.usuarios) return
+      setErrosLeitura(atual => ({ ...atual, usuarios: true }))
+    } finally { if (revisao === revisoesLeitura.current.usuarios) setLoading(false) }
   }
 
   async function loadPerfisDisponiveis() {
+    const revisao = ++revisoesLeitura.current.perfis
+    setCarregandoCatalogos(atual => ({ ...atual, perfis: true }))
+    setCatalogosConfirmados(atual => ({ ...atual, perfis: false }))
     try {
-      const res = await fetch('/api/superadmin/usuarios/perfis-disponiveis')
-      const data = await res.json()
-      if (data.ok) {
-        setPerfisDisponiveis(data.perfis)
-      }
+      const dados = await carregarListaAdministrativa<PerfilResumido>('/api/superadmin/usuarios/perfis-disponiveis', 'perfis')
+      if (revisao !== revisoesLeitura.current.perfis) return
+      setPerfisDisponiveis(dados)
+      setErrosLeitura(atual => ({ ...atual, perfis: false }))
+      setCatalogosConfirmados(atual => ({ ...atual, perfis: true }))
     } catch {
-      // perfis ficam vazios; UI degrada graciosamente
+      if (revisao !== revisoesLeitura.current.perfis) return
+      setErrosLeitura(atual => ({ ...atual, perfis: true }))
+      setCatalogosConfirmados(atual => ({ ...atual, perfis: false }))
+    } finally {
+      if (revisao === revisoesLeitura.current.perfis) setCarregandoCatalogos(atual => ({ ...atual, perfis: false }))
     }
   }
 
   async function loadUnidades() {
+    const revisao = ++revisoesLeitura.current.unidades
+    setCarregandoCatalogos(atual => ({ ...atual, unidades: true }))
+    setCatalogosConfirmados(atual => ({ ...atual, unidades: false }))
     try {
-      const res = await fetch('/api/superadmin/unidades')
-      const data = await res.json()
-      if (data.ok) {
-        setUnidadesDisponiveis(data.unidades)
-      }
+      const dados = await carregarListaAdministrativa<UnidadeResumida>('/api/superadmin/unidades', 'unidades')
+      if (revisao !== revisoesLeitura.current.unidades) return
+      setUnidadesDisponiveis(dados)
+      setErrosLeitura(atual => ({ ...atual, unidades: false }))
+      setCatalogosConfirmados(atual => ({ ...atual, unidades: true }))
     } catch {
-      // unidades ficam vazias; UI degrada graciosamente
+      if (revisao !== revisoesLeitura.current.unidades) return
+      setErrosLeitura(atual => ({ ...atual, unidades: true }))
+      setCatalogosConfirmados(atual => ({ ...atual, unidades: false }))
+    } finally {
+      if (revisao === revisoesLeitura.current.unidades) setCarregandoCatalogos(atual => ({ ...atual, unidades: false }))
     }
   }
 
@@ -206,6 +226,7 @@ export default function SuperAdminPageClient({
     if (!novoEmail) return
     if (addingUser) return
 
+    if (!catalogosConfirmados.perfis || !catalogosConfirmados.unidades) return
     setAddingUser(true)
     setAddUserError('')
     setAddUserSuccess('')
@@ -331,6 +352,7 @@ export default function SuperAdminPageClient({
   }
 
   async function handleAtribuirPerfil(usuario: UsuarioComPerfil, perfilId: string) {
+    if (!catalogosConfirmados.perfis) return
     setPerfilLoadingId(usuario.id)
     try {
       const response = await fetch(`/api/superadmin/usuarios/${usuario.id}/perfil`, {
@@ -359,6 +381,7 @@ export default function SuperAdminPageClient({
     const confirm = window.confirm(`Remover perfil de ${usuario.email}?`)
     if (!confirm) return
 
+    if (!catalogosConfirmados.perfis) return
     setPerfilLoadingId(usuario.id)
     try {
       const response = await fetch(`/api/superadmin/usuarios/${usuario.id}/perfil`, {
@@ -403,7 +426,7 @@ export default function SuperAdminPageClient({
   }
 
   async function handleSalvarUnidades() {
-    if (!unidadesDialogUsuario) return
+    if (!unidadesDialogUsuario || !catalogosConfirmados.unidades) return
 
     setSavingUnidades(true)
     try {
@@ -449,6 +472,9 @@ export default function SuperAdminPageClient({
           </SegmentedTabsList>
 
           <TabsContent value="usuarios">
+            {Object.values(errosLeitura).some(Boolean) && <Alert tone="danger">Não foi possível confirmar {[
+              errosLeitura.usuarios && 'usuários', errosLeitura.perfis && 'perfis', errosLeitura.unidades && 'unidades',
+            ].filter(Boolean).join(', ')}. As alterações que dependem dessas informações estão indisponíveis. <Button variant="secondary" size="sm" onClick={() => void loadData()} disabled={loading || carregandoCatalogos.perfis || carregandoCatalogos.unidades}>Tentar novamente</Button></Alert>}
             <Card>
               <CardHeader
                 title="Usuários Permitidos"
@@ -535,7 +561,7 @@ export default function SuperAdminPageClient({
 
                           <Button
                             onClick={handleAdicionarUsuario}
-                            disabled={!novoEmail}
+                            disabled={!novoEmail || !catalogosConfirmados.perfis || !catalogosConfirmados.unidades}
                             loading={addingUser}
                             className="w-full"
                           >
@@ -589,7 +615,7 @@ export default function SuperAdminPageClient({
                                 if (v === SEM_PERFIL) return
                                 handleAtribuirPerfil(u, v)
                               }}
-                              disabled={isPerfilLoading}
+                              disabled={isPerfilLoading || !catalogosConfirmados.perfis}
                             >
                               <SelectTrigger className="h-8 w-full min-w-[140px] text-sm">
                                 <SelectValue />
@@ -613,7 +639,7 @@ export default function SuperAdminPageClient({
                                 variant="ghost"
                                 aria-label="Remover perfil"
                                 title="Remover perfil"
-                                disabled={isPerfilLoading}
+                                disabled={isPerfilLoading || !catalogosConfirmados.perfis}
                                 onClick={() => handleRemoverPerfil(u)}
                               >
                                 <X className="size-3.5" />
@@ -635,7 +661,7 @@ export default function SuperAdminPageClient({
                           <button
                             type="button"
                             onClick={() => abrirDialogUnidades(u)}
-                            disabled={!acessoTotal && u.role === 'superadmin'}
+                            disabled={(!acessoTotal && u.role === 'superadmin') || !catalogosConfirmados.unidades}
                             className="text-xs font-medium text-primary hover:text-primary/80 disabled:cursor-not-allowed disabled:opacity-50"
                           >
                             Editar
@@ -656,7 +682,7 @@ export default function SuperAdminPageClient({
                       render: (u) => format(new Date(u.created_at), "dd/MM/yyyy 'às' HH:mm", { locale: ptBR }),
                     },
                   ]}
-                  rows={usuarios}
+                  rows={errosLeitura.usuarios ? [] : usuarios}
                   rowKey={(u) => u.id}
                   firstColumnSticky
                   loading={loading}

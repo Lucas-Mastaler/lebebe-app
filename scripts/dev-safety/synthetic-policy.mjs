@@ -1,4 +1,5 @@
-// Exceção fechada para homologação D-020. Não libera DML REST nem integrações.
+// Exceção fechada: D-020 Auth/RPC e D-021 recursos sintéticos reservados.
+import { promotionRequestAllowed } from './promocoes-policy.mjs';
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const authHashes = new Set();
 // Hash de uso único recebido pelo runner do admin.generateLink, somente em RAM.
@@ -17,7 +18,9 @@ export function syntheticScopeValid(scope, now = Date.now()) {
 export function syntheticRequestAllowed(url, options) {
   const scope = options.syntheticScope;
   if (!syntheticScopeValid(scope) || url.protocol !== 'https:' || url.hostname !== scope.project + '.supabase.co'
-    || url.username || url.password || url.search || url.hash || (url.port && url.port !== '443')) return false;
+    || url.username || url.password || url.hash || (url.port && url.port !== '443')) return false;
+  if (promotionRequestAllowed(url, options, scope)) return true;
+  if (url.search) return false;
   const method = String(options.method ?? 'GET').toUpperCase();
   if (method === 'DELETE' && scope.actors.some(a => url.pathname === '/auth/v1/admin/users/' + a.authId)) return true;
   if (method !== 'POST' || typeof options.body !== 'string') return false;

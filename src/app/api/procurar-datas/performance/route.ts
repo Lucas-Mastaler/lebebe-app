@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requireAuthenticatedUser } from '@/lib/auth/api-auth';
 import { requireModuleAccess } from '@/lib/auth/module-access';
 import { createServiceClient } from '@/lib/supabase/service';
+import { lerConsultaCompleta } from '@/lib/supabase/ler-consulta-completa';
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor';
 import { normalizarListaBairros } from '@/lib/procurar-datas/normalizar-bairro';
 import type { PerformanceResponse, FiltrosPerformance } from '@/types/procurar-datas-performance';
 
@@ -36,6 +38,8 @@ export async function POST(request: NextRequest) {
 
     const moduleAccess = await requireModuleAccess('procurar_datas_performance');
     if (!moduleAccess.ok) return moduleAccess.response;
+    const negada = await exigirCapacidade(auth, 'procurar_datas_performance.visualizar');
+    if (negada) return negada;
 
     const body = await request.json();
     const filtros: FiltrosPerformance = {
@@ -58,15 +62,15 @@ export async function POST(request: NextRequest) {
     // --- Bloco A: Resumo legado x v2 ---
     let resumoQuery = supabase
       .from('search_execution_audit')
-      .select('motor, total_duration_ms, status')
+      .select('motor, total_duration_ms, status, created_at, cep', { count: 'exact' })
+      .order('id', { ascending: true })
       .gte('created_at', inicio)
       .lte('created_at', fim);
 
     if (motorFilter) resumoQuery = resumoQuery.eq('motor', motorFilter);
     if (statusFilter) resumoQuery = resumoQuery.eq('status', statusFilter);
 
-    const { data: resumoRaw, error: resumoErr } = await resumoQuery;
-    if (resumoErr) throw new Error('Erro ao buscar resumo: ' + resumoErr.message);
+    const resumoRaw = await lerConsultaCompleta((inicio, fim) => resumoQuery.range(inicio, fim), 'resumo_performance');
 
     const resumoMap = new Map<string, { total: number; durations: number[]; erros: number; ate30: number; acima60: number }>([]);
     for (const row of resumoRaw || []) {
@@ -114,17 +118,8 @@ export async function POST(request: NextRequest) {
     }
 
     // --- Bloco C: Evolução diária ---
-    let evolucaoQuery = supabase
-      .from('search_execution_audit')
-      .select('motor, total_duration_ms, created_at')
-      .gte('created_at', inicio)
-      .lte('created_at', fim);
-
-    if (motorFilter) evolucaoQuery = evolucaoQuery.eq('motor', motorFilter);
-    if (statusFilter) evolucaoQuery = evolucaoQuery.eq('status', statusFilter);
-
-    const { data: evolucaoRaw, error: evolucaoErr } = await evolucaoQuery;
-    if (evolucaoErr) throw new Error('Erro ao buscar evolução: ' + evolucaoErr.message);
+    // Mesmo recorte de motor/status/período do resumo; reutiliza suas linhas.
+    const evolucaoRaw = resumoRaw;
 
     const evolucaoMap = new Map<string, { motor: string; total: number; durations: number[] }>([]);
     for (const row of evolucaoRaw || []) {
@@ -156,7 +151,8 @@ export async function POST(request: NextRequest) {
     // --- Bloco D: Provedores e cache ---
     let providerQuery = supabase
       .from('geocoding_audit')
-      .select('provider, cache_hit, duration_ms, confidence')
+      .select('provider, cache_hit, duration_ms, confidence', { count: 'exact' })
+      .order('id', { ascending: true })
       .gte('created_at', inicio)
       .lte('created_at', fim)
       .not('duration_ms', 'is', null);
@@ -167,8 +163,7 @@ export async function POST(request: NextRequest) {
     if (filtros.cache === 'hit') providerQuery = providerQuery.eq('cache_hit', true);
     if (filtros.cache === 'miss') providerQuery = providerQuery.eq('cache_hit', false);
 
-    const { data: providerRaw, error: providerErr } = await providerQuery;
-    if (providerErr) throw new Error('Erro ao buscar provedores: ' + providerErr.message);
+    const providerRaw = await lerConsultaCompleta((inicio, fim) => providerQuery.range(inicio, fim), 'provedores_performance');
 
     const providerMap = new Map<string, { provider: string; cache_hit: boolean; durations: number[]; confidences: number[] }>([]);
     for (const row of providerRaw || []) {
@@ -201,15 +196,15 @@ export async function POST(request: NextRequest) {
     // --- Bloco E: Bairros (do geo_cache) ---
     let bairroQuery = supabase
       .from('geo_cache')
-      .select('bairro, cidade, uf, provider')
+      .select('bairro, cidade, uf, provider', { count: 'exact' })
+      .order('id', { ascending: true })
       .gte('updated_at', inicio);
 
     if (filtros.cidade && filtros.cidade !== 'todas') {
       bairroQuery = bairroQuery.eq('cidade', filtros.cidade);
     }
 
-    const { data: bairroRaw, error: bairroErr } = await bairroQuery;
-    if (bairroErr) throw new Error('Erro ao buscar bairros: ' + bairroErr.message);
+    const bairroRaw = await lerConsultaCompleta((inicio, fim) => bairroQuery.range(inicio, fim), 'bairros_performance');
 
     const bairrosNormalizados = normalizarListaBairros(
       (bairroRaw || []).map(r => ({
@@ -222,18 +217,8 @@ export async function POST(request: NextRequest) {
     ).slice(0, 30);
 
     // --- Bloco E: CEPs mais pesquisados ---
-    let cepQuery = supabase
-      .from('search_execution_audit')
-      .select('cep, motor')
-      .gte('created_at', inicio)
-      .lte('created_at', fim)
-      .not('cep', 'is', null);
-
-    if (motorFilter) cepQuery = cepQuery.eq('motor', motorFilter);
-    if (statusFilter) cepQuery = cepQuery.eq('status', statusFilter);
-
-    const { data: cepRaw, error: cepErr } = await cepQuery;
-    if (cepErr) throw new Error('Erro ao buscar CEPs: ' + cepErr.message);
+    // Apenas remove CEP nulo do mesmo recorte já carregado, sem alterar o filtro.
+    const cepRaw = resumoRaw.filter(row => row.cep !== null);
 
     const cepMap = new Map<string, { cep: string; total: number; motor: string }>();
     for (const row of cepRaw || []) {
@@ -274,12 +259,15 @@ export async function POST(request: NextRequest) {
     // --- Economia estimada do cache ---
     let totalEconomiaCacheSec: number | null = null;
     try {
-      const { data: econData } = await supabase
-        .from('geocoding_audit')
-        .select('cache_hit, duration_ms')
-        .gte('created_at', inicio)
-        .lte('created_at', fim)
-        .not('duration_ms', 'is', null);
+      // Economia é global no período: não herda provider/cache do bloco D.
+      // Somente quando esse bloco também é global suas linhas são equivalentes.
+      const usaRecorteGlobal = (!filtros.provider || filtros.provider === 'todos') && filtros.cache === 'todos';
+      const economiaQuery = () => supabase.from('geocoding_audit')
+        .select('cache_hit, duration_ms', { count: 'exact' })
+        .order('id', { ascending: true })
+        .gte('created_at', inicio).lte('created_at', fim).not('duration_ms', 'is', null);
+      const econData = usaRecorteGlobal ? providerRaw : await lerConsultaCompleta(
+        (inicio, fim) => economiaQuery().range(inicio, fim), 'economia_performance');
 
       if (econData) {
         const apiDurations = econData.filter(r => !r.cache_hit).map(r => r.duration_ms || 0);
@@ -292,7 +280,8 @@ export async function POST(request: NextRequest) {
         }
       }
     } catch {
-      // não bloquear a tela se esta query falhar
+      // O indicador opcional continua indisponível; nunca inventar economia zero.
+      console.warn('[API][PERFORMANCE] Economia de cache não confirmada');
     }
 
     const response: PerformanceResponse = {

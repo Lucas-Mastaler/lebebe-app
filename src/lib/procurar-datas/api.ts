@@ -1,9 +1,11 @@
 import { NextResponse } from 'next/server'
 import { validateComercialUser } from '@/lib/auth/sgi-auth'
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor'
+import type { ChavePermissao } from '@/lib/auth/permissoes-app'
 import { isTimeoutError } from './apps-script'
 import { ErroConsumoLocalizacao } from './consumo-localizacao'
 
-export async function validarAcessoProcurarDatas() {
+export async function validarAcessoProcurarDatas(capacidade?: ChavePermissao) {
   const auth = await validateComercialUser()
 
   if (!auth.authorized) {
@@ -13,7 +15,9 @@ export async function validarAcessoProcurarDatas() {
     }
   }
 
-  return { auth, response: null }
+  // Laboratórios sem contrato funcional explícito continuam no guard legado (D-007).
+  const response = capacidade ? await exigirCapacidade(auth.autenticacao, capacidade) : null
+  return { auth, response }
 }
 
 export function respostaErroProcurarDatas(error: unknown) {

@@ -122,8 +122,8 @@ export async function POST(request: NextRequest) {
 
   try {
     const acesso = await (medidorPerformanceQuery?.medirAsync('validacao-auth', () =>
-      validarAcessoProcurarDatas()
-    ) ?? validarAcessoProcurarDatas())
+      validarAcessoProcurarDatas('procurar_datas.pesquisar')
+    ) ?? validarAcessoProcurarDatas('procurar_datas.pesquisar'))
     if (acesso.response) return acesso.response
 
     const body = (await (medidorPerformanceQuery?.medirAsync('parse-request', () =>

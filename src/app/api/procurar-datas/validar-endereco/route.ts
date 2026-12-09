@@ -20,7 +20,7 @@ export async function POST(request: NextRequest) {
   console.log('[PROCURAR_DATAS][validar-endereco] inicio')
 
   try {
-    const acesso = await validarAcessoProcurarDatas()
+    const acesso = await validarAcessoProcurarDatas('procurar_datas.visualizar')
     if (acesso.response) return acesso.response
 
     const body = (await request.json()) as ValidarEnderecoRequest

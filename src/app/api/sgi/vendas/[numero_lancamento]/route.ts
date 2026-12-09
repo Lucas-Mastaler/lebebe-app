@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
-import { validateComercialUser } from '@/lib/auth/sgi-auth'
+import { validarAcessoComercial } from '@/lib/inteligencia-comercial/acesso'
 import type { SgiVendaDetalhe, SgiVendaClienteResumo } from '@/types/sgi'
 import { gerarVariacoesTelefone } from '@/lib/digisac/sgi-sync'
 import { carregarContextoPedidosPersonalizados } from '@/lib/pedidos-personalizados/server/contexto'
@@ -12,10 +12,8 @@ export async function GET(
   _request: NextRequest,
   { params }: { params: Promise<{ numero_lancamento: string }> }
 ) {
-  const auth = await validateComercialUser()
-  if (!auth.authorized) {
-    return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
-  }
+  const acesso = await validarAcessoComercial('inteligencia_comercial.visualizar')
+  if (!acesso.ok) return acesso.response
 
   const { numero_lancamento } = await params
 

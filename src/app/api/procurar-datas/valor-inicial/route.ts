@@ -11,7 +11,7 @@ export async function POST(request: NextRequest) {
   console.log('[PROCURAR_DATAS][valor-inicial] inicio')
 
   try {
-    const acesso = await validarAcessoProcurarDatas()
+    const acesso = await validarAcessoProcurarDatas('procurar_datas.visualizar')
     if (acesso.response) return acesso.response
 
     const body = (await request.json()) as ValorInicialRequest

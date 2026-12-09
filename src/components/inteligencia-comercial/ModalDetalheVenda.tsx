@@ -155,7 +155,7 @@ function formatDataSimples(iso: string | null | undefined): string {
 
 type ObsItem = { id: string; observacao: string; criado_por: string | null; created_at: string; numero_lancamento?: string }
 
-function ObservacoesInline({ numeroLancamento, open }: { numeroLancamento: string; open: boolean }) {
+function ObservacoesInline({ numeroLancamento, open, podeCriar = true }: { numeroLancamento: string; open: boolean; podeCriar?: boolean }) {
   const [novaObs, setNovaObs] = useState('')
   const [savingObs, setSavingObs] = useState(false)
   const [obsLista, setObsLista] = useState<ObsItem[]>([])
@@ -182,7 +182,7 @@ function ObservacoesInline({ numeroLancamento, open }: { numeroLancamento: strin
   }, [open, numeroLancamento])
 
   async function handleSalvarObs() {
-    if (!novaObs.trim() || !numeroLancamento) return
+    if (!podeCriar || !novaObs.trim() || !numeroLancamento) return
     setSavingObs(true)
     try {
       const res = await fetch('/api/sgi/observacoes', {
@@ -200,7 +200,7 @@ function ObservacoesInline({ numeroLancamento, open }: { numeroLancamento: strin
   return (
     <div className="space-y-2">
       {/* Campo nova observação */}
-      <div className="flex gap-2">
+      {podeCriar && <div className="flex gap-2">
         <Textarea
           className="flex-1 resize-none"
           rows={2}
@@ -212,7 +212,7 @@ function ObservacoesInline({ numeroLancamento, open }: { numeroLancamento: strin
         <Button size="sm" className="self-end" onClick={handleSalvarObs} disabled={savingObs || !novaObs.trim()}>
           {savingObs ? <Loader2 className="w-3 h-3 animate-spin" /> : <Tag className="w-3 h-3" />}
         </Button>
-      </div>
+      </div>}
 
       {/* Observações deste lançamento */}
       {!obsCarregada ? (
@@ -260,16 +260,31 @@ function ObservacoesInline({ numeroLancamento, open }: { numeroLancamento: strin
 // ─── ModalDetalheVenda ────────────────────────────────────────────────────────
 
 interface ModalDetalheVendaProps {
+  podeConversas?: boolean
+  podeIa?: boolean
+  podeExecutarIa?: boolean
+  podeSincronizar?: boolean
+  podeCriarObservacao?: boolean
   venda: SgiDocumento | null
   open: boolean
   onOpenChange: (open: boolean) => void
   onSyncCompleted?: () => void
 }
 
-export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }: ModalDetalheVendaProps) {
+export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted, podeConversas = true, podeIa = true, podeExecutarIa = true, podeSincronizar = true, podeCriarObservacao = true }: ModalDetalheVendaProps) {
   const [detalhe, setDetalhe] = useState<SgiVendaDetalhe | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [historicoAberto, setHistoricoAberto] = useState(false)
+  const [iaAberta, setIaAberta] = useState(false)
+  const [agendaAberta, setAgendaAberta] = useState(false)
+  const [secoesDaVenda, setSecoesDaVenda] = useState<string | null>(null)
+  const historicoAtivo = historicoAberto && secoesDaVenda === venda?.numero_lancamento
+  const iaAtiva = iaAberta && secoesDaVenda === venda?.numero_lancamento
+  const agendaAtiva = agendaAberta && secoesDaVenda === venda?.numero_lancamento
+  // IA executável também precisa da elegibilidade Digisac, mesmo sem abrir o histórico.
+  // Uma condição compartilhada evita repetir a leitura ao abrir a segunda seção.
+  const consultarStatusDigisac = podeConversas && (historicoAtivo || (iaAtiva && podeIa && podeExecutarIa))
 
   const [digisacStatus, setDigisacStatus] = useState<DigisacSyncStatus | null>(null)
   const [digisacLoading, setDigisacLoading] = useState(false)
@@ -290,11 +305,12 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
     }
   }, [])
 
-  const fetchDigisacStatus = useCallback(async (numeroLancamento: string) => {
+  const fetchDigisacStatus = useCallback(async (numeroLancamento: string, signal?: AbortSignal) => {
     try {
-      const r = await fetch(`/api/sgi/digisac/sync-status?numeroLancamento=${encodeURIComponent(numeroLancamento)}`)
+      const r = await fetch(`/api/sgi/digisac/sync-status?numeroLancamento=${encodeURIComponent(numeroLancamento)}`, { signal })
       if (!r.ok) return
       const data: DigisacSyncStatus = await r.json()
+      if (signal?.aborted) return
       setDigisacStatus(data)
       if (data.status !== 'pendente' && data.status !== 'processando') {
         stopPolling()
@@ -337,7 +353,7 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
   }, [])
 
   const iniciarSincronizacao = useCallback(async (forcarAtualizacao: boolean) => {
-    if (!venda?.numero_lancamento) return
+    if (!podeSincronizar || !venda?.numero_lancamento) return
     setDigisacLoading(true)
     setDigisacError(null)
     stopPolling()
@@ -400,19 +416,21 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
       setDigisacError('Erro de conexão')
       setDigisacLoading(false)
     }
-  }, [venda?.numero_lancamento, stopPolling])
+  }, [venda?.numero_lancamento, stopPolling, podeSincronizar])
 
-  // Busca status Digisac ao abrir o modal
+  // Consultas opcionais só ao abrir a seção; troca/fechamento aborta a leitura.
   useEffect(() => {
-    if (!open || !venda?.numero_lancamento) {
-      setDigisacStatus(null)
-      setDigisacError(null)
+    setDigisacStatus(null)
+    setDigisacError(null)
+    if (!open || !venda?.numero_lancamento || !consultarStatusDigisac) {
       stopPolling()
       return
     }
     syncedInSession.current = false
-    fetchDigisacStatus(venda.numero_lancamento)
-  }, [open, venda?.numero_lancamento, fetchDigisacStatus, stopPolling])
+    const controller = new AbortController()
+    void fetchDigisacStatus(venda.numero_lancamento, controller.signal)
+    return () => controller.abort()
+  }, [open, venda?.numero_lancamento, consultarStatusDigisac, fetchDigisacStatus, stopPolling])
 
   // Cleanup polling ao fechar + trigger refresh da tabela se houve sync
   useEffect(() => {
@@ -604,11 +622,12 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
   const [agendamentosCarregado, setAgendamentosCarregado] = useState(false)
   const [agendamentoExpandido, setAgendamentoExpandido] = useState<string | null>(null)
 
-  const carregarStatusIA = useCallback(async (numeroLancamento: string) => {
+  const carregarStatusIA = useCallback(async (numeroLancamento: string, signal?: AbortSignal) => {
     try {
-      const r = await fetch(`/api/sgi/ia/analise-status?numeroLancamento=${encodeURIComponent(numeroLancamento)}`)
+      const r = await fetch(`/api/sgi/ia/analise-status?numeroLancamento=${encodeURIComponent(numeroLancamento)}`, { signal })
       if (!r.ok) return
       const data = await r.json()
+      if (signal?.aborted) return
       if (data.job) setIaJob(data.job)
       if (data.chamados) setIaChamados(data.chamados)
       // Sempre sobrescreve iaConsolidado, inclusive quando null,
@@ -620,39 +639,47 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
   }, [])
 
   useEffect(() => {
-    if (!open || !venda?.numero_lancamento) {
-      setIaJob(null)
-      setIaChamados([])
-      setIaConsolidado(null)
-      setIaProcessando(false)
-      setIaPausado(false)
-      setIaErro(null)
-      iaFilaIdRef.current = null
-      setDigisacChamadosCiclo([])
-      setDigisacChamadosCicloAberto(false)
-      setAgendamentosFuturos([])
-      setAgendamentosCarregado(false)
-      setAgendamentoExpandido(null)
-      return
-    }
-    carregarStatusIA(venda.numero_lancamento)
-  }, [open, venda?.numero_lancamento, carregarStatusIA])
-
-  // Carrega agendamentos futuros ao abrir o modal
-  useEffect(() => {
-    if (!open || !venda?.numero_lancamento) return
-    let cancelled = false
-    setAgendamentosLoading(true)
+    setIaJob(null)
+    setIaChamados([])
+    setIaConsolidado(null)
+    setIaProcessando(false)
+    setIaPausado(false)
+    setIaErro(null)
+    iaFilaIdRef.current = null
+    setDigisacChamadosCiclo([])
+    setDigisacChamadosCicloAberto(false)
+    setAgendamentosFuturos([])
     setAgendamentosCarregado(false)
-    fetch(`/api/sgi/agendamentos-futuros?numeroLancamento=${encodeURIComponent(venda.numero_lancamento)}`)
-      .then(r => r.ok ? r.json() : Promise.reject(r.status))
-      .then(data => { if (!cancelled) { setAgendamentosFuturos(data.agendamentos ?? []); setAgendamentosCarregado(true) } })
-      .catch(() => { if (!cancelled) setAgendamentosCarregado(true) })
-      .finally(() => { if (!cancelled) setAgendamentosLoading(false) })
-    return () => { cancelled = true }
+    setAgendamentoExpandido(null)
+    setSecoesDaVenda(venda?.numero_lancamento ?? null)
+    setHistoricoAberto(false)
+    setIaAberta(false)
+    setAgendaAberta(false)
+    return () => { iaCanceladoRef.current = true }
   }, [open, venda?.numero_lancamento])
 
+  useEffect(() => {
+    if (!open || !venda?.numero_lancamento || !iaAtiva || !podeIa) return
+    const controller = new AbortController()
+    void carregarStatusIA(venda.numero_lancamento, controller.signal)
+    return () => controller.abort()
+  }, [open, venda?.numero_lancamento, iaAtiva, podeIa, carregarStatusIA])
+
+  useEffect(() => {
+    if (!open || !venda?.numero_lancamento || !agendaAtiva) return
+    const controller = new AbortController()
+    setAgendamentosLoading(true)
+    setAgendamentosCarregado(false)
+    fetch(`/api/sgi/agendamentos-futuros?numeroLancamento=${encodeURIComponent(venda.numero_lancamento)}`, { signal: controller.signal })
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(data => { if (!controller.signal.aborted) { setAgendamentosFuturos(data.agendamentos ?? []); setAgendamentosCarregado(true) } })
+      .catch(() => { if (!controller.signal.aborted) setAgendamentosCarregado(true) })
+      .finally(() => { if (!controller.signal.aborted) setAgendamentosLoading(false) })
+    return () => controller.abort()
+  }, [open, venda?.numero_lancamento, agendaAtiva])
+
   const executarLoop = useCallback(async (filaId: string) => {
+    if (!podeExecutarIa) return
     iaCanceladoRef.current = false
     setIaProcessando(true)
     setIaPausado(false)
@@ -699,10 +726,10 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
     } finally {
       setIaProcessando(false)
     }
-  }, [venda, carregarStatusIA])
+  }, [venda, carregarStatusIA, podeExecutarIa])
 
   const iniciarAnaliseIA = useCallback(async (reanalisar = false) => {
-    if (!venda?.numero_lancamento) return
+    if (!podeExecutarIa || !venda?.numero_lancamento) return
     setIaErro(null)
     setIaProcessando(true)
 
@@ -740,7 +767,7 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
     }
 
     await executarLoop(filaId)
-  }, [venda?.numero_lancamento, iaJob, executarLoop])
+  }, [venda?.numero_lancamento, iaJob, executarLoop, podeExecutarIa])
 
   const continuarAnaliseIA = useCallback(async () => {
     const filaId = iaFilaIdRef.current ?? iaJob?.id
@@ -754,7 +781,7 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
 
   const digisacSincronizado = digisacStatus?.status === 'concluido' || digisacStatus?.status === 'ignorado_cache_valido'
   const chamadosCiclo = digisacStatus?.resultadoJson?.totalCicloVenda ?? digisacStatus?.resultadoJson?.resultadoCache?.totalCicloVenda ?? 0
-  const podeAnalisarIA = digisacSincronizado && chamadosCiclo > 0
+  const podeAnalisarIA = podeExecutarIa && (!podeConversas || (digisacSincronizado && chamadosCiclo > 0))
 
   // Chamados influentes IA: Sim ou Parcialmente, só se há análise concluída
   const temAnaliseIa = iaJob?.status === 'concluido' || (iaChamados.length > 0 && iaChamados.some(c => c.status === 'concluido'))
@@ -764,10 +791,12 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
 
   let sectionIndex = 0
 
-  function Section({ icon: Icon, title, children }: {
+  function Section({ icon: Icon, title, children, aberta, onAlternar }: {
     icon: React.ElementType
     title: string
     children: React.ReactNode
+    aberta?: boolean
+    onAlternar?: () => void
   }) {
     return (
       <DsSection
@@ -775,7 +804,8 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
         title={title}
         tone={getSectionToneAt(sectionIndex++)}
       >
-        {children}
+        {onAlternar && <Button type="button" variant="outline" size="sm" aria-expanded={aberta} aria-label={`${aberta ? 'Recolher' : 'Consultar'} ${title}`} onClick={onAlternar}>{aberta ? 'Recolher' : 'Consultar seção'}</Button>}
+        {aberta !== false && children}
       </DsSection>
     )
   }
@@ -978,7 +1008,7 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
             )}
 
             {/* Digisac */}
-            <Section icon={MessageCircle} title="Digisac — Histórico de Chamados">
+            {podeConversas && <Section icon={MessageCircle} title="Digisac — Histórico de Chamados" aberta={historicoAtivo} onAlternar={() => setHistoricoAberto(v => !v)}>
               {venda?.digisac_dias_ate_fechamento != null && (
                 <div className="flex items-center gap-2 pb-2 border-b border-violet-100">
                   <span className="text-xs text-slate-500">Dias até fechamento</span>
@@ -988,6 +1018,7 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
               )}
               <DigisacSyncPanel
                 status={digisacStatus}
+                podeSincronizar={podeSincronizar}
                 loading={digisacLoading}
                 error={digisacError}
                 onSincronizar={() => iniciarSincronizacao(false)}
@@ -1041,6 +1072,7 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
 
               {/* Agendamentos futuros */}
               <div className="mt-4 pt-4 border-t border-violet-100">
+                <Button type="button" variant="outline" size="sm" aria-expanded={agendaAtiva} onClick={() => setAgendaAberta(v => !v)}>Consultar agendamentos futuros</Button>
                 <div className="flex items-center gap-2 mb-3">
                   <Clock className="w-3.5 h-3.5 text-violet-500" />
                   <span className="text-xs font-semibold text-violet-700">Agendamentos futuros</span>
@@ -1091,10 +1123,10 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
                   </div>
                 )}
               </div>
-            </Section>
+            </Section>}
 
             {/* Análise IA dos Chamados */}
-            <Section icon={Brain} title="Análise IA dos Chamados">
+            {podeIa && <Section icon={Brain} title="Análise IA dos Chamados" aberta={iaAtiva} onAlternar={() => setIaAberta(v => !v)}>
               <IaAnalisePanel
                 job={iaJob}
                 chamados={iaChamados}
@@ -1103,6 +1135,8 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
                 pausado={iaPausado}
                 erro={iaErro}
                 podeAnalisar={podeAnalisarIA}
+                podeExecutar={podeExecutarIa}
+                podeConversas={podeConversas}
                 chamadoExpandido={iaChamadoExpandido}
                 onExpandirChamado={setIaChamadoExpandido}
                 onAnalisar={() => iniciarAnaliseIA(false)}
@@ -1110,7 +1144,7 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
                 onContinuar={continuarAnaliseIA}
                 onCancelar={() => { iaCanceladoRef.current = true }}
               />
-            </Section>
+            </Section>}
 
             {/* Pagamentos */}
             <Section icon={CreditCard} title={`Pagamentos (${detalhe.pagamentos.length})`}>
@@ -1137,7 +1171,7 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
 
             {/* Observações Comerciais */}
             <Section icon={MessageSquarePlus} title="Observações Comerciais">
-              <ObservacoesInline numeroLancamento={venda?.numero_lancamento ?? ''} open={open} />
+              <ObservacoesInline numeroLancamento={venda?.numero_lancamento ?? ''} open={open} podeCriar={podeCriarObservacao} />
             </Section>
 
           </div>
@@ -1245,6 +1279,7 @@ function DigisacSyncPanel({
   onSincronizar,
   onForcar,
   chamadosInfluentesIa,
+  podeSincronizar,
 }: {
   status: DigisacSyncStatus | null
   loading: boolean
@@ -1252,6 +1287,7 @@ function DigisacSyncPanel({
   onSincronizar: () => void
   onForcar: () => void
   chamadosInfluentesIa: number | null
+  podeSincronizar: boolean
 }) {
   const resultado = status?.resultadoJson
   const cacheData = resultado?.resultadoCache ?? resultado
@@ -1374,7 +1410,7 @@ function DigisacSyncPanel({
       )}
 
       {/* ── Botões ──────────────────────────────────────────── */}
-      <div className="flex gap-2 pt-1">
+      {podeSincronizar && <div className="flex gap-2 pt-1">
         <Button
           size="sm"
           variant="outline"
@@ -1402,7 +1438,7 @@ function DigisacSyncPanel({
             Forçar atualização
           </Button>
         )}
-      </div>
+      </div>}
     </div>
   )
 }
@@ -1437,6 +1473,8 @@ function IaAnalisePanel({
   pausado,
   erro,
   podeAnalisar,
+  podeExecutar,
+  podeConversas,
   chamadoExpandido,
   onExpandirChamado,
   onAnalisar,
@@ -1479,6 +1517,8 @@ function IaAnalisePanel({
   pausado: boolean
   erro: string | null
   podeAnalisar: boolean
+  podeExecutar: boolean
+  podeConversas: boolean
   chamadoExpandido: string | null
   onExpandirChamado: (id: string | null) => void
   onAnalisar: () => void
@@ -1643,7 +1683,9 @@ function IaAnalisePanel({
                 <span className="font-mono text-slate-600">{renderProtocoloLink(c.protocolo, c.digisac_ticket_id)}</span>
                 {c.status === 'concluido' ? (
                   <button
+                    disabled={!podeConversas}
                     onClick={async () => {
+                      if (!podeConversas) return
                       if (conversaExpandida === c.digisac_ticket_id) {
                         setConversaExpandida(null)
                         return
@@ -1960,7 +2002,7 @@ function IaAnalisePanel({
       )}
 
       {/* ── Botões ── */}
-      <div className="flex gap-2 pt-1 flex-wrap">
+      {podeExecutar && <div className="flex gap-2 pt-1 flex-wrap">
         {/* Ainda não iniciado */}
         {nunca && !emAndamento && podeAnalisar && (
           <Button size="sm" variant="outline" type="button" onClick={onAnalisar}
@@ -2011,7 +2053,7 @@ function IaAnalisePanel({
             Pausar
           </Button>
         )}
-      </div>
+      </div>}
     </div>
   )
 }

@@ -1,5 +1,6 @@
 'use client'
 
+import { usePermissoes } from '@/lib/hooks/usePermissoes'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { LocalizacaoGoogleMaps } from '@/components/procurar-datas/LocalizacaoGoogleMaps'
 import type { LocalizacaoMapsVerificada } from '@/lib/procurar-datas/acesso-viario-maps'
@@ -280,6 +281,10 @@ function EnderecoDaBusca({ porCoordenadas, children }: { porCoordenadas: boolean
 }
 
 export default function ProcurarDatasPage() {
+  const permissoes = usePermissoes()
+  const podeConsultar = !permissoes.loading && !permissoes.error && permissoes.capacidades['procurar_datas.visualizar'] !== false
+  const podePesquisar = podeConsultar && permissoes.capacidades['procurar_datas.pesquisar'] !== false
+  const podePreAgendar = podePesquisar && permissoes.capacidades['procurar_datas.pre_agendar'] !== false
   const [form, setForm] = useState<FormState>(initialForm)
   const [mapsReset, setMapsReset] = useState(0)
   const camposEnderecoEditados = useRef(new Set<string>())
@@ -379,6 +384,7 @@ export default function ProcurarDatasPage() {
   }, [form.dataInicial])
 
   useEffect(() => {
+    if (!podeConsultar) return
     let active = true
 
     async function loadOptions() {
@@ -405,7 +411,7 @@ export default function ProcurarDatasPage() {
     return () => {
       active = false
     }
-  }, [])
+  }, [podeConsultar])
 
   useEffect(() => {
     if (!tempoMapLoaded) return
@@ -995,6 +1001,7 @@ export default function ProcurarDatasPage() {
   }
 
   async function pesquisarDatas() {
+    if (!podePesquisar) return
     const nextErrors: FormErrors = {}
     if (!addressConfirmed || !addressConfirmedResult?.ok || !coordenadasMapsValidas(addressConfirmedResult.lat, addressConfirmedResult.lng)) {
       nextErrors.endereco = 'Valide e confirme o endereco antes de pesquisar.'
@@ -1104,6 +1111,7 @@ export default function ProcurarDatasPage() {
   }
 
   async function preAgendar(candidate: Candidate, index: number) {
+    if (!podePreAgendar) return
     if (!searchPayload) return
     setSchedulingIndex(index)
     setPhase('Pre-agendando')
@@ -1181,7 +1189,7 @@ export default function ProcurarDatasPage() {
         rowActions={(candidate) => {
           const actionIndex = indexOffset + data.indexOf(candidate)
           return (
-            <Button type="button" size="sm" onClick={() => preAgendar(candidate, actionIndex)} disabled={schedulingIndex !== null} loading={schedulingIndex === actionIndex}>
+            <Button type="button" size="sm" onClick={() => preAgendar(candidate, actionIndex)} disabled={!podePreAgendar || schedulingIndex !== null} loading={schedulingIndex === actionIndex}>
               {schedulingIndex !== actionIndex && <Send className="h-4 w-4" />}
               Pre-agendar
             </Button>
@@ -1202,6 +1210,9 @@ export default function ProcurarDatasPage() {
       />
     )
   }
+
+  if (permissoes.loading) return <LoadingLeBebe />
+  if (!podeConsultar) return <Alert tone="danger">Acesso não confirmado.</Alert>
 
   return (
     <PageContainer>
@@ -1599,7 +1610,7 @@ export default function ProcurarDatasPage() {
                 <Button
                   type="button"
                   onClick={pesquisarDatas}
-                  disabled={searching || validatingAddress || calculatingTime}
+                  disabled={!podePesquisar || searching || validatingAddress || calculatingTime}
                   loading={searching}
                 >
                   {!searching && <Search className="h-4 w-4" />}

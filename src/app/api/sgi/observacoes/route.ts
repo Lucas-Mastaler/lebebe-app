@@ -1,14 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createServiceClient } from '@/lib/supabase/service'
-import { validateComercialUser } from '@/lib/auth/sgi-auth'
+import { validarAcessoComercial } from '@/lib/inteligencia-comercial/acesso'
 
 export const runtime = 'nodejs'
 
 // GET /api/sgi/observacoes?numeroLancamento=X
 export async function GET(request: NextRequest) {
-  const auth = await validateComercialUser()
-  if (!auth.authorized) return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
+  const acesso = await validarAcessoComercial('inteligencia_comercial.visualizar')
+  if (!acesso.ok) return acesso.response
 
   const numeroLancamento = request.nextUrl.searchParams.get('numeroLancamento')
   if (!numeroLancamento) return NextResponse.json({ error: 'numeroLancamento obrigatório' }, { status: 400 })
@@ -27,8 +27,9 @@ export async function GET(request: NextRequest) {
 
 // POST /api/sgi/observacoes
 export async function POST(request: NextRequest) {
-  const auth = await validateComercialUser()
-  if (!auth.authorized) return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
+  const acesso = await validarAcessoComercial('inteligencia_comercial.observacoes_criar')
+  if (!acesso.ok) return acesso.response
+  const auth = acesso.auth
 
   const body = await request.json()
   const { numeroLancamento, observacao } = body

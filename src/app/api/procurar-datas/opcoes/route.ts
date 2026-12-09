@@ -10,7 +10,7 @@ export async function GET() {
   console.log('[PROCURAR_DATAS][opcoes] inicio')
 
   try {
-    const acesso = await validarAcessoProcurarDatas()
+    const acesso = await validarAcessoProcurarDatas('procurar_datas.visualizar')
     if (acesso.response) return acesso.response
 
     const { opcoes, tempoMap } = await montarOpcoesProcurarDatasLocais()

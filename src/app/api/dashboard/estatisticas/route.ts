@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAuthenticatedUser } from '@/lib/auth/api-auth';
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor';
 import { buscarEstatisticasDigisac } from '@/lib/digisac/estatisticas';
 
 export const runtime = 'nodejs';
@@ -11,6 +12,8 @@ export async function POST(request: NextRequest) {
       requireActive: true,
     });
     if (!auth.ok) return auth.response;
+    const negada = await exigirCapacidade(auth, 'dashboard.visualizar');
+    if (negada) return negada;
 
     const body = await request.json();
     const { dataInicio, dataFim, serviceIds } = body || {};

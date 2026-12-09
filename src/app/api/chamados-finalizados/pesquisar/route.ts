@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAuthenticatedUser } from '@/lib/auth/api-auth';
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor';
 import { pesquisarChamadosFinalizados } from '@/lib/digisac/chamadosFinalizados';
 import { TABLE_PAGE_SIZE } from '@/lib/design-system/pagination';
 
@@ -12,6 +13,8 @@ export async function POST(request: NextRequest) {
       requireActive: true,
     });
     if (!auth.ok) return auth.response;
+    const negada = await exigirCapacidade(auth, 'chamados_finalizados.visualizar');
+    if (negada) return negada;
 
     const body = await request.json();
     const {

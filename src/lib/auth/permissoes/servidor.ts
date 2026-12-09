@@ -1,5 +1,5 @@
 // 1. Adapter opt-in: identidade vem do Auth SSR existente, nunca do navegador.
-import { requireAuthenticatedUser } from '../api-auth'
+import { requireAuthenticatedUser, type RequireAuthenticatedUserSuccess } from '../api-auth'
 import { createServiceClient } from '@/lib/supabase/service'
 import { criarAutorizador } from './contexto'
 import type { ContextoPermissoes } from './resolvedor'
@@ -32,8 +32,8 @@ export function normalizarSnapshot(valor: unknown): ContextoPermissoes & { versa
     })), versao: valor.versao } as ContextoPermissoes & { versao: string }
 }
 
-async function carregarContextoServidor(): Promise<ContextoPermissoes> {
-  const auth = await requireAuthenticatedUser({ requireAllowedUser: true, requireActive: true })
+export async function carregarContextoServidor(autenticacao?: RequireAuthenticatedUserSuccess): Promise<ContextoPermissoes & { versao?: string }> {
+  const auth = autenticacao ?? await requireAuthenticatedUser({ requireAllowedUser: true, requireActive: true })
   if (!auth.ok && auth.response.status >= 500) throw Error('falha_leitura')
   if (!auth.ok || !auth.allowedUser) return { autenticado: !auth.ok && auth.response.status !== 401, leitura: 'ok', usuario: null, perfil: null, registradas: [], perfilConcessoes: {}, excecoes: {}, modulos: {} }
   const { data, error } = await createServiceClient().rpc('consultar_contexto_permissoes', { p_usuario: auth.allowedUser.id })

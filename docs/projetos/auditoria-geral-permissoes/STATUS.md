@@ -9,6 +9,7 @@ Branch: codex/auditoria-geral-permissoes → main
 
 ## Entrega vigente — D-017
 
+- Correção após revisão visual: seletor de perfil passou a usar Select controlado com portal. Clique na seta e teclado abrem as quatro fixtures sem digitar; lista não é recortada pelo cartão. Cabeçalhos locais quebram linha no mobile. Regressão: 25/25 testes do editor, typecheck/lint aprovados; CUA 1365×800 e 390×844, troca com edição e salvamento sintético conferidos. Capturas seletor-perfil-desktop/mobile.jpg.
 - Build padrão completo aprovado no baseline 3206e33a9 e no código 1d67ed580 (130/130 páginas). Falha intermediária Next/Turbopack com URL extensionless Caveat registrada; repetição passou sem mudar fontes/checks/dependências. Sensibilidade ao provedor documentada.
 - Revisão localizada: 92 chaves / 131 capacidades, resolvedor/adapters/DTO/provider/versões/auditoria e bloqueio de aplicação. Corrigidos dependências da RPC (migration apenas local), projeção aninhada do DTO e falso conflito CRLF do verificador do seed.
 - Editor usa catálogo/DS oficiais: seleção, grupos/páginas, busca/filtros locais, mixed/coletivo explícito, dependências/revisão/rascunho/save e conflitos. Rota real superadmin-only; perfis existentes somente leitura funcional. Módulos/horários e abas atuais preservados.

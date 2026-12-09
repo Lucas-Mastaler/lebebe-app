@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { ChevronDown, ChevronRight, Search, ShieldCheck, SlidersHorizontal } from 'lucide-react'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Alert, Badge, Button, Card, CardContent, CardHeader, Combobox, Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, FilterFieldGroup, FilterPanel, FormField, Input, MobileActionBar, UnsavedChangesNotice, useAsyncAction, useFilterState } from '@/components/design-system'
+import { Alert, Badge, Button, Card, CardContent, CardHeader, Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, FilterFieldGroup, FilterPanel, FormField, Input, MobileActionBar, UnsavedChangesNotice, useAsyncAction, useFilterState } from '@/components/design-system'
 import { CATALOGO_PERMISSOES, obterPermissao } from '@/lib/auth/permissoes-app'
 import { consultaDaPagina, concedida, diferenca, estadoColetivo, filtrarEntradas, paginasDoCatalogo, proporAlteracao, temAlteracoes, type FiltroPermissoes } from '@/lib/auth/permissoes/editor-modelo'
 import { criarEditorStore, type PerfilEditor, type TransporteEditor } from '@/lib/auth/permissoes/editor-store'
@@ -19,7 +19,6 @@ export default function EditorCapacidades({ transporte, demonstracao = false }: 
   const estado = useSyncExternalStore(store.assinar, store.obter, store.obter)
   const [lista, setLista] = useState<{ perfis: PerfilEditor[]; carregando: boolean; erro: boolean }>({ perfis: [], carregando: true, erro: false })
   const [tentativa, setTentativa] = useState(0)
-  const [selecao, setSelecao] = useState(0)
   const [expandidas, setExpandidas] = useState<Set<string>>(new Set())
   const [proposta, setProposta] = useState<Proposta | null>(null)
   const [revisao, setRevisao] = useState(false)
@@ -61,7 +60,7 @@ export default function EditorCapacidades({ transporte, demonstracao = false }: 
 
   function selecionar(id: string) {
     if (id === estado.perfilId || estado.salvando) return
-    if (alterado) { setSelecao(s => s + 1); setDestino({ tipo: 'perfil', id }) }
+    if (alterado) setDestino({ tipo: 'perfil', id })
     else { setExpandidas(new Set()); void store.selecionar(id) }
   }
   function confirmarDescarte() {
@@ -83,14 +82,26 @@ export default function EditorCapacidades({ transporte, demonstracao = false }: 
 
   return <div className="space-y-5 pb-24 md:pb-0" aria-busy={estado.salvando}>
     <Card>
-      <CardHeader icon={<ShieldCheck />} title="Permissões por perfil" description="Escolha um perfil e revise as capacidades de cada página." action={<Badge tone="info">{demonstracao ? 'Demonstração' : 'DEV · leitura'}</Badge>} />
+      <CardHeader className="[&_p]:whitespace-normal [&_p]:break-words" icon={<ShieldCheck />} title="Permissões por perfil" description="Escolha um perfil e revise as capacidades de cada página." action={<Badge tone="info">{demonstracao ? 'Demonstração' : 'DEV · leitura'}</Badge>} />
       <CardContent className="space-y-4">
         {demonstracao ? <Alert tone="info" title="Ambiente de demonstração">Perfis e alterações são sintéticos, mantidos somente nesta sessão. Nenhuma permissão operacional é alterada. Recarregar a página reinicia os dados.</Alert> : <Alert tone="warning" title="Preparação em DEV">As capacidades ainda não controlam o aplicativo. Perfis existentes são somente leitura nesta rodada; acessos por módulo e horários continuam na seção atual.</Alert>}
         <FormField id="perfil-capacidades" label="Perfil" required>
-          {props => <Combobox {...props} key={`${estado.perfilId}:${selecao}`} minChars={0} value={perfil ? { value: perfil.id, label: perfil.nome } : null}
-            disabled={lista.carregando || lista.erro || estado.salvando} placeholder="Escolha um perfil"
-            onChange={opcao => { if (opcao) selecionar(opcao.value) }}
-            onSearch={async query => lista.perfis.filter(p => p.nome.toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR'))).map(p => ({ value: p.id, label: p.nome }))} />}
+          {props => (
+            <Select
+              value={estado.perfilId}
+              onValueChange={selecionar}
+              disabled={lista.carregando || lista.erro || estado.salvando}
+            >
+              <SelectTrigger {...props} className="w-full">
+                <SelectValue placeholder="Escolha um perfil" />
+              </SelectTrigger>
+              <SelectContent position="popper" align="start">
+                {lista.perfis.map(p => (
+                  <SelectItem key={p.id} value={p.id}>{p.nome}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          )}
         </FormField>
         {lista.carregando && <p role="status" className="text-sm text-slate-500">Carregando perfis…</p>}
         {lista.erro && <Alert tone="danger" title="Não foi possível carregar os perfis"><Button variant="secondary" onClick={() => { setLista({ perfis: [], carregando: true, erro: false }); setTentativa(t => t + 1) }}>Tentar novamente</Button></Alert>}
@@ -126,7 +137,7 @@ export default function EditorCapacidades({ transporte, demonstracao = false }: 
           const habilitadas = pagina.entradas.filter(e => concedida(estado.rascunho, e.chave)).length
           const coletiva = estadoColetivo(estado.rascunho, pagina.visiveis.map(e => e.chave))
           return <Card key={pagina.id}>
-            <CardHeader title={pagina.nome} description={pagina.rota} action={<Button variant="ghost" aria-label={`${aberta ? 'Recolher' : 'Expandir'} ${pagina.nome} ${pagina.rota}`} aria-expanded={aberta} aria-controls={`pagina-${pagina.entradas[0].entrada.id}`} onClick={() => setExpandidas(atual => { const n = new Set(atual); if (n.has(pagina.id)) n.delete(pagina.id); else n.add(pagina.id); return n })}>{aberta ? <ChevronDown /> : <ChevronRight />}<span className="hidden sm:inline">{aberta ? 'Recolher' : 'Expandir'}</span></Button>} />
+            <CardHeader className="[&_p]:whitespace-normal [&_p]:break-words" title={pagina.nome} description={pagina.rota} action={<Button variant="ghost" aria-label={`${aberta ? 'Recolher' : 'Expandir'} ${pagina.nome} ${pagina.rota}`} aria-expanded={aberta} aria-controls={`pagina-${pagina.entradas[0].entrada.id}`} onClick={() => setExpandidas(atual => { const n = new Set(atual); if (n.has(pagina.id)) n.delete(pagina.id); else n.add(pagina.id); return n })}>{aberta ? <ChevronDown /> : <ChevronRight />}<span className="hidden sm:inline">{aberta ? 'Recolher' : 'Expandir'}</span></Button>} />
             <CardContent className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 {consulta ? <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-medium"><Checkbox aria-label={`${pagina.nome}: acesso geral (${pagina.rota})`} checked={concedida(estado.rascunho, consulta.chave)} disabled={estado.salvando || estado.somenteLeitura || (consulta.chave === 'hub_vendas_recuperacao.visualizar' && !estado.rascunho[consulta.chave] && concedida(estado.rascunho, consulta.chave))} onCheckedChange={v => setProposta(proporAlteracao(estado.rascunho, [consulta], v === true))} />Acesso geral {consulta.chave === 'hub_vendas_recuperacao.visualizar' && concedida(estado.rascunho, consulta.chave) && !estado.rascunho[consulta.chave] ? '(incluído pela gestão)' : ''}</label> : <span className="text-sm text-slate-500">Ações específicas · acesso depende da entrada operacional</span>}

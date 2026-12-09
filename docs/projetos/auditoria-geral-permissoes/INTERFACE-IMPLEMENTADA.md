@@ -110,6 +110,14 @@ Limites reais: DEV parcial/alterado por outros recortes; login administrativo re
 
 ## 8. Arquivos e commits
 
+### Correção do seletor após revisão do usuário — 09/12/2026
+
+Reproduzidos: a seta do Combobox era somente um SVG sem ação; a busca inicial podia guardar resultados vazios antes da lista assíncrona de perfis; o dropdown absoluto ficava recortado pelo overflow-hidden do Card. O teste anterior digitava no campo, cobrindo apenas a busca e deixando o clique direto sem validação suficiente.
+
+Correção localizada em EditorCapacidades.tsx: usar o Select controlado já existente no projeto, com opções da lista carregada, trigger de largura completa e conteúdo em portal/poppers. Não foram alterados componentes globais do DS ou ui/*. O controle continua respeitando loading/erro/save e descarte explícito antes de trocar o perfil. Cabeçalhos deste editor receberam quebra de linha local para título/descrição no mobile.
+
+Validação desta correção: clique na extremidade da seta a partir da tela vazia lista todas as quatro fixtures; menu fora do cartão e dentro da viewport em desktop 1365×800/mobile 390×844; seleção por ArrowDown/Enter e troca entre os quatro perfis; edição preservada até confirmação de descarte; seleção, edição, revisão e salvamento sintético no mobile; nenhum overflow horizontal/erro de console observado. Typecheck integral e lint do arquivo aprovados; 25/25 testes do modelo/store do editor. Não foi repetido o build/suíte geral nesta correção de UI localizada; os resultados completos acima pertencem à entrega anterior. Novas capturas: capturas/seletor-perfil-desktop.jpg e capturas/seletor-perfil-mobile.jpg.
+
 - Fundação: editor-modelo.ts, servidor.ts e testes; migration aditiva; normalização CRLF do verificador do seed. Commit `acfd4f761`.
 - Interface/isolamento: EditorCapacidades.tsx, editor-store/editor-http/editor-ambiente/editor-fixtures e testes; endpoint capacidades e testes; demonstracao-perfis; integração condicional em superadmin/page/PageClient; shell exclusivo da demonstração no LayoutWrapper; comando dev:perfis:safe/NODE_ENV explícito. Commit `1d67ed580`.
 - Matriz: gerador offline, matriz Markdown/JSON, captura MCP atual de perfis e indicação na prévia antiga. Commit `229a31cba`.

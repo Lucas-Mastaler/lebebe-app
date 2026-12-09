@@ -23,7 +23,7 @@ export async function GET(_request: Request, { params }: Contexto) {
   if (!uuid.test(id)) return resposta({ ok: false }, 422)
   try {
     const db = createServiceClient()
-    const perfil = await db.from('app_perfis_acesso').select('id').eq('id', id).eq('ativo', true).maybeSingle()
+    const perfil = await db.from('app_perfis_acesso').select('id,chave').eq('id', id).eq('ativo', true).maybeSingle()
     if (perfil.error) throw new Error('perfil_leitura')
     if (!perfil.data) return resposta({ ok: false }, 404)
     const versaoInicial = await db.from('app_permissoes_versoes').select('id,versao').eq('perfil_id', id).maybeSingle()
@@ -36,7 +36,13 @@ export async function GET(_request: Request, { params }: Contexto) {
     if (versaoFinal.error) throw new Error('versao_final_leitura')
     const versao = versaoFinal.data?.versao ?? 0
     if (versao !== (versaoInicial.data?.versao ?? 0)) return resposta({ ok: false, motivo: 'conflito_versao' }, 409)
-    return resposta({ ok: true, snapshot: { perfilId: id, versao, somenteLeitura: true,
+    let somenteLeitura = true
+    if (id === process.env.LEBEBE_PERFIS_ALVO_SINTETICO && perfil.data.chave?.startsWith('teste_permissoes_')) {
+      const vinculos = await db.from('app_usuarios_perfis').select('usuario_id', { count: 'exact', head: true }).eq('perfil_id', id)
+      if (vinculos.error) throw new Error('vinculos_leitura')
+      somenteLeitura = vinculos.count !== 0
+    }
+    return resposta({ ok: true, snapshot: { perfilId: id, versao, somenteLeitura,
       concessoes: Object.fromEntries((concessoes.data ?? []).map(c => [c.permissao_chave, c.permitido])),
       auditoria: (auditoria.data ?? []).map(a => ({ versao: a.versao_resultante, adicionadas: a.adicionadas, removidas: a.removidas, criadoEm: a.criado_em })) } })
   } catch (error) {

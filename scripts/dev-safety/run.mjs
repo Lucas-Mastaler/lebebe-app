@@ -21,7 +21,7 @@ const child = spawn(process.execPath, [...commands[command], ...args], {
     NEXT_TELEMETRY_DISABLED: '1',
     LEBEBE_PERFIS_EDITOR: command === 'dev-perfis' ? 'true' : '',
     LEBEBE_PERFIS_DEMO: command === 'dev-perfis' ? 'true' : '',
-    LEBEBE_PERFIS_ALVO_SINTETICO: '',
+    LEBEBE_PERFIS_ALVO_SINTETICO: process.env.LEBEBE_PERMISSOES_ESCOPO ? process.env.LEBEBE_PERFIS_ALVO_SINTETICO ?? '' : '',
   },
 });
 child.on('error', () => { console.error('DEV: falha ao iniciar processo'); process.exitCode = 1; });

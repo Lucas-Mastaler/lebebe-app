@@ -1,3 +1,4 @@
+import { syntheticRequestAllowed } from './synthetic-policy.mjs';
 export const DEV_REF='lwsahhiivxewvwlctppx';
 export function assertDevUrl(value) {
  let u;try{u=new URL(value)}catch{throw Error('DEV: URL invalida')}
@@ -25,6 +26,7 @@ export function assertAllowedRequest(value,options={}) {
  }
  if(u.protocol==='https:'&&u.hostname===DEV_REF+'.supabase.co'&&!u.username&&!u.password&&(!u.port||u.port==='443')){
   if(['GET','HEAD'].includes(String(options.method??'GET').toUpperCase()))return;
+  if(syntheticRequestAllowed(u,options))return;
   throw Error('DEV: escrita remota bloqueada nesta etapa de preparacao');
  }
  if(['http:','https:'].includes(u.protocol)&&['localhost','127.0.0.1','[::1]'].includes(u.hostname))return;

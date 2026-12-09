@@ -1,8 +1,8 @@
 # Plano — Evolução de permissões, desempenho e confiabilidade
 
-**Estado do planejamento:** DEFINIDO — direção aprovada; F0/F0B autorizadas em D-014; arquitetura estrutural e demais ativações aguardam autorização própria.
+**Estado do planejamento:** DEFINIDO — F0/F0B autorizadas em D-014; F1 e componentes independentes F2 autorizados em D-016; integração/ativação permanecem pendentes.
 
-Correções técnicas/preparação do recorte D-014 autorizadas. Implementação estrutural de permissões e migração funcional não autorizadas. Checkbox concluído significa entrega verificada, não autorização de mudança futura. Não há estimativa de prazo. Nomes novos de arquivo/tabela são propostas, não estruturas já existentes.
+Fundação estrutural autorizada em D-016. Migração funcional, interface administrativa nova e aplicação não autorizadas. Checkbox concluído significa entrega verificada, não autorização de mudança futura. Não há estimativa de prazo. A implementação desta rodada está descrita em FUNDACAO-IMPLEMENTADA.md; propostas de etapas posteriores continuam propostas.
 
 ## Ordem recomendada
 
@@ -74,12 +74,12 @@ Dependências: F0→F1→F2; F2 permite F3 e lotes F4. F5 deve anteceder otimiza
 
 **Tarefas:**
 
-- [ ] Revisar as 92 chaves propostas, dependências, capacidades herdadas e entradas alternativas em OR.
-- [ ] Criar o catálogo proposto src/lib/auth/permissoes-app.ts com descrições, sensibilidade, ordem e modo de migração; nomes novos são propostas, ainda inexistentes.
-- [ ] Manter APP_MODULES/NAVIGATION_GROUPS; representar Hub gestão→visualização e a restrição fixa de custos sem ampliar concessões.
-- [ ] Preparar migrations novas e aditivas do catálogo/associações funcionais/versão; validar FK, UNIQUE e índices pelos acessos confirmados.
-- [ ] Definir contexto por requisição, DTO compacto e atualização/invalidação da sessão.
-- [ ] Gerar proposta de carga por perfil/override com base nas capacidades atuais, para revisão antes de aplicar.
+- [x] Revisar as 92 chaves propostas, dependências, capacidades herdadas e entradas alternativas em OR.
+- [x] Materializar src/lib/auth/permissoes-app.ts e catálogo tipado com descrições, sensibilidade, ordem, rastreabilidade e modo inicial legado.
+- [x] Manter APP_MODULES/NAVIGATION_GROUPS; representar Hub gestão→visualização e a restrição fixa de custos sem ampliar concessões.
+- [x] Preparar/ensaiar migrations aditivas; validar FK, UNIQUE, ACL/RLS, versões e índices; aplicar exclusivamente no DEV conforme D-016.
+- [x] Definir contexto por requisição, DTO compacto e atualização/invalidação isolados da sessão.
+- [x] Gerar proposta revisável por perfil/override, dependências/restrições e diferenças; nenhuma carga efetiva aplicada.
 
 **Arquivos envolvidos:** Novo catálogo/tipos/testes propostos; src/lib/auth/modulos-app.ts, src/types/supabase.ts e futuras migrations novas.
 
@@ -102,6 +102,8 @@ Dependências: F0→F1→F2; F2 permite F3 e lotes F4. F5 deve anteceder otimiza
 **Dependências:** Fase 1; definição da janela de API e das exceções operacionais; DEV isolado para integração.
 
 **Escopo:** Resolvedor, adapters, contexto, DTO, provider cliente, auditoria e modos de migração.
+
+**Recorte D-016 entregue:** resolvedor puro/adapters opt-in; contexto por requisição; DTO/provider isolados; RPC transacional/auditoria e versão; modos testáveis com aplicação bloqueada no banco; 81 testes novos. Os checkboxes de integração abaixo permanecem abertos onde exigem mudar consumidores atuais ou decidir política operacional. Não interpretar a preparação como migração funcional. Gate de build completo pendente; detalhes em FUNDACAO-IMPLEMENTADA.md.
 
 **Tarefas:**
 

@@ -1,0 +1,6002 @@
+{
+  "somentePrevia": true,
+  "fonte": "Supabase MCP PROD, leitura de configuração em 09/12/2026; sem usuários ou dados comerciais",
+  "criterio": "Consulta básica do módulo confirmado; ações e diferenças precisam de revisão por capacidade antes da carga.",
+  "perfis": [
+    {
+      "perfil": "consultora",
+      "ativo": true,
+      "modulos": [
+        "atendimento_presencial_clientes",
+        "atendimento_presencial_ficha",
+        "atendimento_presencial_registros",
+        "pedidos_personalizados_gestao",
+        "pedidos_personalizados_novo",
+        "procurar_datas"
+      ],
+      "excecoes": [],
+      "capacidadesPropostas": [
+        "atendimento_presencial.clientes_visualizar",
+        "atendimento_presencial_ficha.visualizar",
+        "atendimento_presencial_registros.visualizar",
+        "pedidos_personalizados_gestao.visualizar",
+        "pedidos_personalizados_novo.visualizar",
+        "procurar_datas.visualizar"
+      ],
+      "revisaoPorCapacidade": [
+        {
+          "chave": "agendamentos.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.clientes_criar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-095",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-110",
+              "modulo": "atendimento_presencial_clientes",
+              "dependencias": [
+                "atendimento_presencial.clientes_visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.clientes_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-096",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-111",
+              "modulo": "atendimento_presencial_clientes",
+              "dependencias": [
+                "atendimento_presencial.clientes_visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.clientes_visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-094",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-108",
+              "modulo": "atendimento_presencial_clientes",
+              "dependencias": []
+            },
+            {
+              "entrada": "CAP-109",
+              "modulo": "atendimento_presencial_clientes",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "atendimento_presencial.concluir",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-100",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.criancas_gerenciar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-098",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.historico_visualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-097",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-112",
+              "modulo": "atendimento_presencial_clientes",
+              "dependencias": [
+                "atendimento_presencial.clientes_visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.negociacoes_corrigir",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-102",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-107",
+              "modulo": "atendimento_presencial_registros",
+              "dependencias": [
+                "atendimento_presencial_registros.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.negociacoes_operar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-101",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.rascunhos_operar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-093",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-099",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-105",
+              "modulo": "atendimento_presencial_registros",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.registros_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-106",
+              "modulo": "atendimento_presencial_registros",
+              "dependencias": [
+                "atendimento_presencial_registros.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial_ficha.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-103",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "atendimento_presencial_fluxo_lojas.atualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial_fluxo_lojas.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial_registros.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-104",
+              "modulo": "atendimento_presencial_registros",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "chamados_finalizados.observacoes_editar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "chamados_finalizados.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "configuracoes_procurar_datas.editar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "configuracoes_procurar_datas.importar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "configuracoes_procurar_datas.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "dashboard.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.configurar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.executar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.fechar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.fechar_lote",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.sincronizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.verificar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "financeiro.custos_visualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-043",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "horarios_agendamentos.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "hub_vendas_gestao.alerta_testar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "hub_vendas_gestao.estado_alterar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "hub_vendas_gestao.fila_operar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "hub_vendas_gestao.limite_editar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "hub_vendas_recuperacao.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.conversas_visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.ia_executar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.ia_visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.observacoes_criar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.observacoes_excluir",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.sincronizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.sincronizar_lote",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.administrativo_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-046",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.anexos_gerenciar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-039",
+              "modulo": "pedidos_personalizados_novo",
+              "dependencias": [
+                "pedidos_personalizados_novo.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-052",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.anexos_visualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-040",
+              "modulo": "pedidos_personalizados_novo",
+              "dependencias": [
+                "pedidos_personalizados_novo.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-053",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.cancelar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-048",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.comercial_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-044",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.criar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-038",
+              "modulo": "pedidos_personalizados_novo",
+              "dependencias": [
+                "pedidos_personalizados_novo.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.decorisi_fechar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-049",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.observacoes_criar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-051",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.produto_sgi_solicitar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-050",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.produtos_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-045",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.status_alterar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-047",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "D-013",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados_gestao.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-042",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "pedidos_personalizados_novo.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-037",
+              "modulo": "pedidos_personalizados_novo",
+              "dependencias": []
+            },
+            {
+              "entrada": "CAP-041",
+              "modulo": "pedidos_personalizados_novo",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "pos_venda.nfe_importar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pos_venda.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pos_venda_atendimento_automatico.bloqueio_cliente",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pos_venda_atendimento_automatico.bloqueio_temporario",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pos_venda_atendimento_automatico.parar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pos_venda_atendimento_automatico.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "procurar_datas.pesquisar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-063",
+              "modulo": "procurar_datas",
+              "dependencias": [
+                "procurar_datas.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "procurar_datas.pre_agendar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-064",
+              "modulo": "procurar_datas",
+              "dependencias": [
+                "procurar_datas.visualizar",
+                "procurar_datas.pesquisar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "procurar_datas.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-062",
+              "modulo": "procurar_datas",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "procurar_datas_auditoria.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "procurar_datas_performance.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "promocoes_mes.criar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "promocoes_mes.editar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "promocoes_mes.excluir",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "promocoes_mes.vigentes_visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "leitores_ativos_inclusive_sem_perfil",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "promocoes_mes.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.agenda_sincronizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.cancelar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.categorias_editar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.conferir",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.criar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.divergencias_gerenciar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.finalizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.metricas_visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.nfe_importar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.notas_visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.sku_editar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.sku_visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.tempo_revisar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.timer_operar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "superadmin_usuarios.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "usuarios.criar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "usuarios.perfil_atribuir",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "usuarios.status_alterar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "usuarios.unidades_atribuir",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        }
+      ],
+      "restricoes": "Todas as regrasPreservadas das entradas do catálogo continuam obrigatórias; nenhuma concessão foi gravada."
+    },
+    {
+      "perfil": "gestao",
+      "ativo": true,
+      "modulos": [
+        "agendamentos",
+        "atendimento_presencial_clientes",
+        "atendimento_presencial_ficha",
+        "atendimento_presencial_fluxo_lojas",
+        "atendimento_presencial_registros",
+        "chamados_finalizados",
+        "configuracoes_procurar_datas",
+        "dashboard",
+        "digisac_finalizacoes_automaticas",
+        "horarios_agendamentos",
+        "hub_vendas_recuperacao",
+        "inteligencia_comercial",
+        "pedidos_personalizados_gestao",
+        "pedidos_personalizados_novo",
+        "pos_venda",
+        "pos_venda_atendimento_automatico",
+        "procurar_datas",
+        "procurar_datas_auditoria",
+        "procurar_datas_performance",
+        "promocoes_mes",
+        "recebimento",
+        "superadmin_usuarios"
+      ],
+      "excecoes": [],
+      "capacidadesPropostas": [
+        "agendamentos.visualizar",
+        "atendimento_presencial.clientes_visualizar",
+        "atendimento_presencial_ficha.visualizar",
+        "atendimento_presencial_fluxo_lojas.visualizar",
+        "atendimento_presencial_registros.visualizar",
+        "chamados_finalizados.visualizar",
+        "configuracoes_procurar_datas.visualizar",
+        "dashboard.visualizar",
+        "digisac_finalizacoes_automaticas.visualizar",
+        "horarios_agendamentos.visualizar",
+        "hub_vendas_recuperacao.visualizar",
+        "inteligencia_comercial.visualizar",
+        "pedidos_personalizados_gestao.visualizar",
+        "pedidos_personalizados_novo.visualizar",
+        "pos_venda.visualizar",
+        "pos_venda_atendimento_automatico.visualizar",
+        "procurar_datas.visualizar",
+        "procurar_datas_auditoria.visualizar",
+        "procurar_datas_performance.visualizar",
+        "promocoes_mes.visualizar",
+        "superadmin_usuarios.visualizar"
+      ],
+      "revisaoPorCapacidade": [
+        {
+          "chave": "agendamentos.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-012",
+              "modulo": "agendamentos",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "atendimento_presencial.clientes_criar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-095",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-110",
+              "modulo": "atendimento_presencial_clientes",
+              "dependencias": [
+                "atendimento_presencial.clientes_visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.clientes_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-096",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-111",
+              "modulo": "atendimento_presencial_clientes",
+              "dependencias": [
+                "atendimento_presencial.clientes_visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.clientes_visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-094",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-108",
+              "modulo": "atendimento_presencial_clientes",
+              "dependencias": []
+            },
+            {
+              "entrada": "CAP-109",
+              "modulo": "atendimento_presencial_clientes",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "atendimento_presencial.concluir",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-100",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.criancas_gerenciar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-098",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.historico_visualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-097",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-112",
+              "modulo": "atendimento_presencial_clientes",
+              "dependencias": [
+                "atendimento_presencial.clientes_visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.negociacoes_corrigir",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-102",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-107",
+              "modulo": "atendimento_presencial_registros",
+              "dependencias": [
+                "atendimento_presencial_registros.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.negociacoes_operar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-101",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.rascunhos_operar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-093",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-099",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-105",
+              "modulo": "atendimento_presencial_registros",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.registros_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-106",
+              "modulo": "atendimento_presencial_registros",
+              "dependencias": [
+                "atendimento_presencial_registros.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial_ficha.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-103",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "atendimento_presencial_fluxo_lojas.atualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-114",
+              "modulo": "atendimento_presencial_fluxo_lojas",
+              "dependencias": [
+                "atendimento_presencial_fluxo_lojas.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial_fluxo_lojas.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-113",
+              "modulo": "atendimento_presencial_fluxo_lojas",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "atendimento_presencial_registros.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-104",
+              "modulo": "atendimento_presencial_registros",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "chamados_finalizados.observacoes_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-016",
+              "modulo": "chamados_finalizados",
+              "dependencias": [
+                "chamados_finalizados.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "chamados_finalizados.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-015",
+              "modulo": "chamados_finalizados",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "configuracoes_procurar_datas.editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-070",
+              "modulo": "configuracoes_procurar_datas",
+              "dependencias": [
+                "configuracoes_procurar_datas.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "configuracoes_procurar_datas.importar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-071",
+              "modulo": "configuracoes_procurar_datas",
+              "dependencias": [
+                "configuracoes_procurar_datas.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "configuracoes_procurar_datas.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-069",
+              "modulo": "configuracoes_procurar_datas",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "dashboard.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-014",
+              "modulo": "dashboard",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.configurar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-023",
+              "modulo": "digisac_finalizacoes_automaticas",
+              "dependencias": [
+                "digisac_finalizacoes_automaticas.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.executar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-022",
+              "modulo": "digisac_finalizacoes_automaticas",
+              "dependencias": [
+                "digisac_finalizacoes_automaticas.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.fechar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-019",
+              "modulo": "digisac_finalizacoes_automaticas",
+              "dependencias": [
+                "digisac_finalizacoes_automaticas.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.fechar_lote",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-020",
+              "modulo": "digisac_finalizacoes_automaticas",
+              "dependencias": [
+                "digisac_finalizacoes_automaticas.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.sincronizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-021",
+              "modulo": "digisac_finalizacoes_automaticas",
+              "dependencias": [
+                "digisac_finalizacoes_automaticas.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.verificar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-018",
+              "modulo": "digisac_finalizacoes_automaticas",
+              "dependencias": [
+                "digisac_finalizacoes_automaticas.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-017",
+              "modulo": "digisac_finalizacoes_automaticas",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "financeiro.custos_visualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-043",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "horarios_agendamentos.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-013",
+              "modulo": "horarios_agendamentos",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "hub_vendas_gestao.alerta_testar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-036",
+              "modulo": "hub_vendas_recuperacao",
+              "dependencias": [
+                "hub_vendas_recuperacao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "hub_vendas_gestao.estado_alterar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-034",
+              "modulo": "hub_vendas_recuperacao",
+              "dependencias": [
+                "hub_vendas_recuperacao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "hub_vendas_gestao.fila_operar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-035",
+              "modulo": "hub_vendas_recuperacao",
+              "dependencias": [
+                "hub_vendas_recuperacao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "hub_vendas_gestao.limite_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-033",
+              "modulo": "hub_vendas_recuperacao",
+              "dependencias": [
+                "hub_vendas_recuperacao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "hub_vendas_recuperacao.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-032",
+              "modulo": "hub_vendas_recuperacao",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "inteligencia_comercial.conversas_visualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-025",
+              "modulo": "inteligencia_comercial",
+              "dependencias": [
+                "inteligencia_comercial.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.ia_executar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-027",
+              "modulo": "inteligencia_comercial",
+              "dependencias": [
+                "inteligencia_comercial.visualizar",
+                "inteligencia_comercial.ia_visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.ia_visualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-026",
+              "modulo": "inteligencia_comercial",
+              "dependencias": [
+                "inteligencia_comercial.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.observacoes_criar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-030",
+              "modulo": "inteligencia_comercial",
+              "dependencias": [
+                "inteligencia_comercial.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.observacoes_excluir",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-031",
+              "modulo": "inteligencia_comercial",
+              "dependencias": [
+                "inteligencia_comercial.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.sincronizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-028",
+              "modulo": "inteligencia_comercial",
+              "dependencias": [
+                "inteligencia_comercial.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.sincronizar_lote",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-029",
+              "modulo": "inteligencia_comercial",
+              "dependencias": [
+                "inteligencia_comercial.visualizar",
+                "inteligencia_comercial.sincronizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-024",
+              "modulo": "inteligencia_comercial",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "pedidos_personalizados.administrativo_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-046",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.anexos_gerenciar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-039",
+              "modulo": "pedidos_personalizados_novo",
+              "dependencias": [
+                "pedidos_personalizados_novo.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-052",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.anexos_visualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-040",
+              "modulo": "pedidos_personalizados_novo",
+              "dependencias": [
+                "pedidos_personalizados_novo.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-053",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.cancelar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-048",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.comercial_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-044",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.criar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-038",
+              "modulo": "pedidos_personalizados_novo",
+              "dependencias": [
+                "pedidos_personalizados_novo.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.decorisi_fechar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-049",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.observacoes_criar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-051",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.produto_sgi_solicitar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-050",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.produtos_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-045",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.status_alterar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-047",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "D-013",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados_gestao.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-042",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "pedidos_personalizados_novo.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-037",
+              "modulo": "pedidos_personalizados_novo",
+              "dependencias": []
+            },
+            {
+              "entrada": "CAP-041",
+              "modulo": "pedidos_personalizados_novo",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "pos_venda.nfe_importar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-055",
+              "modulo": "pos_venda",
+              "dependencias": [
+                "pos_venda.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-056",
+              "modulo": "pos_venda",
+              "dependencias": [
+                "pos_venda.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pos_venda.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-054",
+              "modulo": "pos_venda",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "pos_venda_atendimento_automatico.bloqueio_cliente",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-060",
+              "modulo": "pos_venda_atendimento_automatico",
+              "dependencias": [
+                "pos_venda_atendimento_automatico.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-061",
+              "modulo": "pos_venda_atendimento_automatico",
+              "dependencias": [
+                "pos_venda_atendimento_automatico.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pos_venda_atendimento_automatico.bloqueio_temporario",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-059",
+              "modulo": "pos_venda_atendimento_automatico",
+              "dependencias": [
+                "pos_venda_atendimento_automatico.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pos_venda_atendimento_automatico.parar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-058",
+              "modulo": "pos_venda_atendimento_automatico",
+              "dependencias": [
+                "pos_venda_atendimento_automatico.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pos_venda_atendimento_automatico.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-057",
+              "modulo": "pos_venda_atendimento_automatico",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "procurar_datas.pesquisar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-063",
+              "modulo": "procurar_datas",
+              "dependencias": [
+                "procurar_datas.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "procurar_datas.pre_agendar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-064",
+              "modulo": "procurar_datas",
+              "dependencias": [
+                "procurar_datas.visualizar",
+                "procurar_datas.pesquisar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "procurar_datas.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-062",
+              "modulo": "procurar_datas",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "procurar_datas_auditoria.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-065",
+              "modulo": "procurar_datas_auditoria",
+              "dependencias": []
+            },
+            {
+              "entrada": "CAP-066",
+              "modulo": "procurar_datas_auditoria",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "procurar_datas_performance.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-067",
+              "modulo": "procurar_datas_performance",
+              "dependencias": []
+            },
+            {
+              "entrada": "CAP-068",
+              "modulo": "procurar_datas_performance",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "promocoes_mes.criar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-116",
+              "modulo": "promocoes_mes",
+              "dependencias": [
+                "promocoes_mes.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "promocoes_mes.editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-117",
+              "modulo": "promocoes_mes",
+              "dependencias": [
+                "promocoes_mes.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "promocoes_mes.excluir",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-118",
+              "modulo": "promocoes_mes",
+              "dependencias": [
+                "promocoes_mes.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "promocoes_mes.vigentes_visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "leitores_ativos_inclusive_sem_perfil",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "promocoes_mes.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-115",
+              "modulo": "promocoes_mes",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "recebimento.agenda_sincronizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-090",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.cancelar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-080",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-089",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.categorias_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-079",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.conferir",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-082",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-083",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.criar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-074",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.divergencias_gerenciar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-077",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-085",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.finalizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-088",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.metricas_visualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-078",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.nfe_importar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-075",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.notas_visualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-076",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.sku_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-084",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-092",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.sku_visualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-091",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.tempo_revisar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-087",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.timer_operar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-086",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.visualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-073",
+              "modulo": "recebimento",
+              "dependencias": []
+            },
+            {
+              "entrada": "CAP-081",
+              "modulo": "recebimento",
+              "dependencias": []
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004"
+          ]
+        },
+        {
+          "chave": "superadmin_usuarios.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-119",
+              "modulo": "superadmin_usuarios",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "usuarios.criar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-120",
+              "modulo": "superadmin_usuarios",
+              "dependencias": [
+                "superadmin_usuarios.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "usuarios.perfil_atribuir",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-122",
+              "modulo": "superadmin_usuarios",
+              "dependencias": [
+                "superadmin_usuarios.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "usuarios.status_alterar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-121",
+              "modulo": "superadmin_usuarios",
+              "dependencias": [
+                "superadmin_usuarios.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "usuarios.unidades_atribuir",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-123",
+              "modulo": "superadmin_usuarios",
+              "dependencias": [
+                "superadmin_usuarios.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        }
+      ],
+      "restricoes": "Todas as regrasPreservadas das entradas do catálogo continuam obrigatórias; nenhuma concessão foi gravada."
+    },
+    {
+      "perfil": "pos_venda",
+      "ativo": true,
+      "modulos": [
+        "atendimento_presencial_clientes",
+        "atendimento_presencial_ficha",
+        "atendimento_presencial_registros",
+        "configuracoes_procurar_datas",
+        "pedidos_personalizados_gestao",
+        "pedidos_personalizados_novo",
+        "pos_venda_atendimento_automatico",
+        "procurar_datas",
+        "procurar_datas_auditoria",
+        "procurar_datas_performance",
+        "recebimento"
+      ],
+      "excecoes": [],
+      "capacidadesPropostas": [
+        "atendimento_presencial.clientes_visualizar",
+        "atendimento_presencial_ficha.visualizar",
+        "atendimento_presencial_registros.visualizar",
+        "configuracoes_procurar_datas.visualizar",
+        "pedidos_personalizados_gestao.visualizar",
+        "pedidos_personalizados_novo.visualizar",
+        "pos_venda_atendimento_automatico.visualizar",
+        "procurar_datas.visualizar",
+        "procurar_datas_auditoria.visualizar",
+        "procurar_datas_performance.visualizar"
+      ],
+      "revisaoPorCapacidade": [
+        {
+          "chave": "agendamentos.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.clientes_criar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-095",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-110",
+              "modulo": "atendimento_presencial_clientes",
+              "dependencias": [
+                "atendimento_presencial.clientes_visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.clientes_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-096",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-111",
+              "modulo": "atendimento_presencial_clientes",
+              "dependencias": [
+                "atendimento_presencial.clientes_visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.clientes_visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-094",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-108",
+              "modulo": "atendimento_presencial_clientes",
+              "dependencias": []
+            },
+            {
+              "entrada": "CAP-109",
+              "modulo": "atendimento_presencial_clientes",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "atendimento_presencial.concluir",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-100",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.criancas_gerenciar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-098",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.historico_visualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-097",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-112",
+              "modulo": "atendimento_presencial_clientes",
+              "dependencias": [
+                "atendimento_presencial.clientes_visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.negociacoes_corrigir",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-102",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-107",
+              "modulo": "atendimento_presencial_registros",
+              "dependencias": [
+                "atendimento_presencial_registros.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.negociacoes_operar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-101",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.rascunhos_operar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-093",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-099",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-105",
+              "modulo": "atendimento_presencial_registros",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.registros_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-106",
+              "modulo": "atendimento_presencial_registros",
+              "dependencias": [
+                "atendimento_presencial_registros.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial_ficha.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-103",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "atendimento_presencial_fluxo_lojas.atualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial_fluxo_lojas.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial_registros.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-104",
+              "modulo": "atendimento_presencial_registros",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "chamados_finalizados.observacoes_editar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "chamados_finalizados.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "configuracoes_procurar_datas.editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-070",
+              "modulo": "configuracoes_procurar_datas",
+              "dependencias": [
+                "configuracoes_procurar_datas.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "configuracoes_procurar_datas.importar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-071",
+              "modulo": "configuracoes_procurar_datas",
+              "dependencias": [
+                "configuracoes_procurar_datas.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "configuracoes_procurar_datas.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-069",
+              "modulo": "configuracoes_procurar_datas",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "dashboard.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.configurar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.executar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.fechar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.fechar_lote",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.sincronizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.verificar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "financeiro.custos_visualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-043",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "horarios_agendamentos.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "hub_vendas_gestao.alerta_testar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "hub_vendas_gestao.estado_alterar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "hub_vendas_gestao.fila_operar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "hub_vendas_gestao.limite_editar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "hub_vendas_recuperacao.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.conversas_visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.ia_executar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.ia_visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.observacoes_criar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.observacoes_excluir",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.sincronizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.sincronizar_lote",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.administrativo_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-046",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.anexos_gerenciar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-039",
+              "modulo": "pedidos_personalizados_novo",
+              "dependencias": [
+                "pedidos_personalizados_novo.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-052",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.anexos_visualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-040",
+              "modulo": "pedidos_personalizados_novo",
+              "dependencias": [
+                "pedidos_personalizados_novo.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-053",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.cancelar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-048",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.comercial_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-044",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.criar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-038",
+              "modulo": "pedidos_personalizados_novo",
+              "dependencias": [
+                "pedidos_personalizados_novo.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.decorisi_fechar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-049",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.observacoes_criar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-051",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.produto_sgi_solicitar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-050",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.produtos_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-045",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.status_alterar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-047",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "D-013",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados_gestao.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-042",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "pedidos_personalizados_novo.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-037",
+              "modulo": "pedidos_personalizados_novo",
+              "dependencias": []
+            },
+            {
+              "entrada": "CAP-041",
+              "modulo": "pedidos_personalizados_novo",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "pos_venda.nfe_importar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pos_venda.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pos_venda_atendimento_automatico.bloqueio_cliente",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-060",
+              "modulo": "pos_venda_atendimento_automatico",
+              "dependencias": [
+                "pos_venda_atendimento_automatico.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-061",
+              "modulo": "pos_venda_atendimento_automatico",
+              "dependencias": [
+                "pos_venda_atendimento_automatico.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pos_venda_atendimento_automatico.bloqueio_temporario",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-059",
+              "modulo": "pos_venda_atendimento_automatico",
+              "dependencias": [
+                "pos_venda_atendimento_automatico.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pos_venda_atendimento_automatico.parar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-058",
+              "modulo": "pos_venda_atendimento_automatico",
+              "dependencias": [
+                "pos_venda_atendimento_automatico.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pos_venda_atendimento_automatico.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-057",
+              "modulo": "pos_venda_atendimento_automatico",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "procurar_datas.pesquisar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-063",
+              "modulo": "procurar_datas",
+              "dependencias": [
+                "procurar_datas.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "procurar_datas.pre_agendar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-064",
+              "modulo": "procurar_datas",
+              "dependencias": [
+                "procurar_datas.visualizar",
+                "procurar_datas.pesquisar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "procurar_datas.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-062",
+              "modulo": "procurar_datas",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "procurar_datas_auditoria.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-065",
+              "modulo": "procurar_datas_auditoria",
+              "dependencias": []
+            },
+            {
+              "entrada": "CAP-066",
+              "modulo": "procurar_datas_auditoria",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "procurar_datas_performance.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-067",
+              "modulo": "procurar_datas_performance",
+              "dependencias": []
+            },
+            {
+              "entrada": "CAP-068",
+              "modulo": "procurar_datas_performance",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "promocoes_mes.criar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "promocoes_mes.editar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "promocoes_mes.excluir",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "promocoes_mes.vigentes_visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "leitores_ativos_inclusive_sem_perfil",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "promocoes_mes.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.agenda_sincronizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-090",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.cancelar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-080",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-089",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.categorias_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-079",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.conferir",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-082",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-083",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.criar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-074",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.divergencias_gerenciar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-077",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-085",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.finalizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-088",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.metricas_visualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-078",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.nfe_importar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-075",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.notas_visualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-076",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.sku_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-084",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-092",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.sku_visualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-091",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.tempo_revisar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-087",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.timer_operar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-086",
+              "modulo": "recebimento",
+              "dependencias": [
+                "recebimento.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.visualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-073",
+              "modulo": "recebimento",
+              "dependencias": []
+            },
+            {
+              "entrada": "CAP-081",
+              "modulo": "recebimento",
+              "dependencias": []
+            }
+          ],
+          "pendencias": [
+            "preservar_whitelist_e_D-004"
+          ]
+        },
+        {
+          "chave": "superadmin_usuarios.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "usuarios.criar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "usuarios.perfil_atribuir",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "usuarios.status_alterar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "usuarios.unidades_atribuir",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        }
+      ],
+      "restricoes": "Todas as regrasPreservadas das entradas do catálogo continuam obrigatórias; nenhuma concessão foi gravada."
+    },
+    {
+      "perfil": "recebimento",
+      "ativo": false,
+      "modulos": [],
+      "excecoes": [],
+      "capacidadesPropostas": [],
+      "revisaoPorCapacidade": [
+        {
+          "chave": "agendamentos.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.clientes_criar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.clientes_editar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.clientes_visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.concluir",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.criancas_gerenciar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.historico_visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.negociacoes_corrigir",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.negociacoes_operar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.rascunhos_operar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.registros_editar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial_ficha.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial_fluxo_lojas.atualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial_fluxo_lojas.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial_registros.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "chamados_finalizados.observacoes_editar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "chamados_finalizados.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "configuracoes_procurar_datas.editar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "configuracoes_procurar_datas.importar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "configuracoes_procurar_datas.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "dashboard.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.configurar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.executar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.fechar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.fechar_lote",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.sincronizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.verificar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "financeiro.custos_visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "horarios_agendamentos.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "hub_vendas_gestao.alerta_testar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "hub_vendas_gestao.estado_alterar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "hub_vendas_gestao.fila_operar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "hub_vendas_gestao.limite_editar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "hub_vendas_recuperacao.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.conversas_visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.ia_executar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.ia_visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.observacoes_criar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.observacoes_excluir",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.sincronizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.sincronizar_lote",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.administrativo_editar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.anexos_gerenciar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.anexos_visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.cancelar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.comercial_editar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.criar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.decorisi_fechar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.observacoes_criar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.produto_sgi_solicitar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.produtos_editar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.status_alterar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "D-013",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados_gestao.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados_novo.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pos_venda.nfe_importar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pos_venda.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pos_venda_atendimento_automatico.bloqueio_cliente",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pos_venda_atendimento_automatico.bloqueio_temporario",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pos_venda_atendimento_automatico.parar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pos_venda_atendimento_automatico.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "procurar_datas.pesquisar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "procurar_datas.pre_agendar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "procurar_datas.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "procurar_datas_auditoria.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "procurar_datas_performance.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "promocoes_mes.criar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "promocoes_mes.editar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "promocoes_mes.excluir",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "promocoes_mes.vigentes_visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "leitores_ativos_inclusive_sem_perfil",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "promocoes_mes.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.agenda_sincronizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.cancelar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.categorias_editar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.conferir",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.criar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.divergencias_gerenciar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.finalizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.metricas_visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.nfe_importar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.notas_visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.sku_editar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.sku_visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.tempo_revisar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.timer_operar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "superadmin_usuarios.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "usuarios.criar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "usuarios.perfil_atribuir",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "usuarios.status_alterar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "usuarios.unidades_atribuir",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        }
+      ],
+      "restricoes": "Todas as regrasPreservadas das entradas do catálogo continuam obrigatórias; nenhuma concessão foi gravada."
+    },
+    {
+      "perfil": "supervisora_loja",
+      "ativo": true,
+      "modulos": [
+        "agendamentos",
+        "atendimento_presencial_clientes",
+        "atendimento_presencial_ficha",
+        "atendimento_presencial_fluxo_lojas",
+        "atendimento_presencial_registros",
+        "chamados_finalizados",
+        "dashboard",
+        "digisac_finalizacoes_automaticas",
+        "horarios_agendamentos",
+        "hub_vendas_gestao",
+        "hub_vendas_recuperacao",
+        "inteligencia_comercial",
+        "pedidos_personalizados_gestao",
+        "pedidos_personalizados_novo",
+        "procurar_datas",
+        "superadmin_usuarios"
+      ],
+      "excecoes": [],
+      "capacidadesPropostas": [
+        "agendamentos.visualizar",
+        "atendimento_presencial.clientes_visualizar",
+        "atendimento_presencial_ficha.visualizar",
+        "atendimento_presencial_fluxo_lojas.visualizar",
+        "atendimento_presencial_registros.visualizar",
+        "chamados_finalizados.visualizar",
+        "dashboard.visualizar",
+        "digisac_finalizacoes_automaticas.visualizar",
+        "horarios_agendamentos.visualizar",
+        "hub_vendas_recuperacao.visualizar",
+        "inteligencia_comercial.visualizar",
+        "pedidos_personalizados_gestao.visualizar",
+        "pedidos_personalizados_novo.visualizar",
+        "procurar_datas.visualizar",
+        "superadmin_usuarios.visualizar"
+      ],
+      "revisaoPorCapacidade": [
+        {
+          "chave": "agendamentos.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-012",
+              "modulo": "agendamentos",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "atendimento_presencial.clientes_criar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-095",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-110",
+              "modulo": "atendimento_presencial_clientes",
+              "dependencias": [
+                "atendimento_presencial.clientes_visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.clientes_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-096",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-111",
+              "modulo": "atendimento_presencial_clientes",
+              "dependencias": [
+                "atendimento_presencial.clientes_visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.clientes_visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-094",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-108",
+              "modulo": "atendimento_presencial_clientes",
+              "dependencias": []
+            },
+            {
+              "entrada": "CAP-109",
+              "modulo": "atendimento_presencial_clientes",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "atendimento_presencial.concluir",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-100",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.criancas_gerenciar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-098",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.historico_visualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-097",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-112",
+              "modulo": "atendimento_presencial_clientes",
+              "dependencias": [
+                "atendimento_presencial.clientes_visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.negociacoes_corrigir",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-102",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-107",
+              "modulo": "atendimento_presencial_registros",
+              "dependencias": [
+                "atendimento_presencial_registros.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.negociacoes_operar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-101",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.rascunhos_operar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-093",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-099",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-105",
+              "modulo": "atendimento_presencial_registros",
+              "dependencias": [
+                "atendimento_presencial_ficha.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial.registros_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-106",
+              "modulo": "atendimento_presencial_registros",
+              "dependencias": [
+                "atendimento_presencial_registros.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial_ficha.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-103",
+              "modulo": "atendimento_presencial_ficha",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "atendimento_presencial_fluxo_lojas.atualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-114",
+              "modulo": "atendimento_presencial_fluxo_lojas",
+              "dependencias": [
+                "atendimento_presencial_fluxo_lojas.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "atendimento_presencial_fluxo_lojas.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-113",
+              "modulo": "atendimento_presencial_fluxo_lojas",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "atendimento_presencial_registros.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-104",
+              "modulo": "atendimento_presencial_registros",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "chamados_finalizados.observacoes_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-016",
+              "modulo": "chamados_finalizados",
+              "dependencias": [
+                "chamados_finalizados.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "chamados_finalizados.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-015",
+              "modulo": "chamados_finalizados",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "configuracoes_procurar_datas.editar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "configuracoes_procurar_datas.importar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "configuracoes_procurar_datas.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "dashboard.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-014",
+              "modulo": "dashboard",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.configurar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-023",
+              "modulo": "digisac_finalizacoes_automaticas",
+              "dependencias": [
+                "digisac_finalizacoes_automaticas.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.executar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-022",
+              "modulo": "digisac_finalizacoes_automaticas",
+              "dependencias": [
+                "digisac_finalizacoes_automaticas.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.fechar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-019",
+              "modulo": "digisac_finalizacoes_automaticas",
+              "dependencias": [
+                "digisac_finalizacoes_automaticas.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.fechar_lote",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-020",
+              "modulo": "digisac_finalizacoes_automaticas",
+              "dependencias": [
+                "digisac_finalizacoes_automaticas.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.sincronizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-021",
+              "modulo": "digisac_finalizacoes_automaticas",
+              "dependencias": [
+                "digisac_finalizacoes_automaticas.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.verificar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-018",
+              "modulo": "digisac_finalizacoes_automaticas",
+              "dependencias": [
+                "digisac_finalizacoes_automaticas.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "digisac_finalizacoes_automaticas.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-017",
+              "modulo": "digisac_finalizacoes_automaticas",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "financeiro.custos_visualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-043",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "horarios_agendamentos.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-013",
+              "modulo": "horarios_agendamentos",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "hub_vendas_gestao.alerta_testar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-036",
+              "modulo": "hub_vendas_recuperacao",
+              "dependencias": [
+                "hub_vendas_recuperacao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "hub_vendas_gestao.estado_alterar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-034",
+              "modulo": "hub_vendas_recuperacao",
+              "dependencias": [
+                "hub_vendas_recuperacao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "hub_vendas_gestao.fila_operar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-035",
+              "modulo": "hub_vendas_recuperacao",
+              "dependencias": [
+                "hub_vendas_recuperacao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "hub_vendas_gestao.limite_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-033",
+              "modulo": "hub_vendas_recuperacao",
+              "dependencias": [
+                "hub_vendas_recuperacao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "hub_vendas_recuperacao.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-032",
+              "modulo": "hub_vendas_recuperacao",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "inteligencia_comercial.conversas_visualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-025",
+              "modulo": "inteligencia_comercial",
+              "dependencias": [
+                "inteligencia_comercial.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.ia_executar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-027",
+              "modulo": "inteligencia_comercial",
+              "dependencias": [
+                "inteligencia_comercial.visualizar",
+                "inteligencia_comercial.ia_visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.ia_visualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-026",
+              "modulo": "inteligencia_comercial",
+              "dependencias": [
+                "inteligencia_comercial.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.observacoes_criar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-030",
+              "modulo": "inteligencia_comercial",
+              "dependencias": [
+                "inteligencia_comercial.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.observacoes_excluir",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-031",
+              "modulo": "inteligencia_comercial",
+              "dependencias": [
+                "inteligencia_comercial.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.sincronizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-028",
+              "modulo": "inteligencia_comercial",
+              "dependencias": [
+                "inteligencia_comercial.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.sincronizar_lote",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-029",
+              "modulo": "inteligencia_comercial",
+              "dependencias": [
+                "inteligencia_comercial.visualizar",
+                "inteligencia_comercial.sincronizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "inteligencia_comercial.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-024",
+              "modulo": "inteligencia_comercial",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "pedidos_personalizados.administrativo_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-046",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.anexos_gerenciar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-039",
+              "modulo": "pedidos_personalizados_novo",
+              "dependencias": [
+                "pedidos_personalizados_novo.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-052",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.anexos_visualizar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-040",
+              "modulo": "pedidos_personalizados_novo",
+              "dependencias": [
+                "pedidos_personalizados_novo.visualizar"
+              ]
+            },
+            {
+              "entrada": "CAP-053",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.cancelar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-048",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.comercial_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-044",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.criar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-038",
+              "modulo": "pedidos_personalizados_novo",
+              "dependencias": [
+                "pedidos_personalizados_novo.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.decorisi_fechar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-049",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.observacoes_criar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-051",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.produto_sgi_solicitar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-050",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.produtos_editar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-045",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados.status_alterar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-047",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": [
+                "pedidos_personalizados_gestao.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "D-013",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pedidos_personalizados_gestao.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-042",
+              "modulo": "pedidos_personalizados_gestao",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "pedidos_personalizados_novo.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-037",
+              "modulo": "pedidos_personalizados_novo",
+              "dependencias": []
+            },
+            {
+              "entrada": "CAP-041",
+              "modulo": "pedidos_personalizados_novo",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "pos_venda.nfe_importar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pos_venda.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pos_venda_atendimento_automatico.bloqueio_cliente",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pos_venda_atendimento_automatico.bloqueio_temporario",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pos_venda_atendimento_automatico.parar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "pos_venda_atendimento_automatico.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "procurar_datas.pesquisar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-063",
+              "modulo": "procurar_datas",
+              "dependencias": [
+                "procurar_datas.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "procurar_datas.pre_agendar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-064",
+              "modulo": "procurar_datas",
+              "dependencias": [
+                "procurar_datas.visualizar",
+                "procurar_datas.pesquisar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "procurar_datas.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-062",
+              "modulo": "procurar_datas",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "procurar_datas_auditoria.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "procurar_datas_performance.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "promocoes_mes.criar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "promocoes_mes.editar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "promocoes_mes.excluir",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "promocoes_mes.vigentes_visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "leitores_ativos_inclusive_sem_perfil",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "promocoes_mes.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.agenda_sincronizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.cancelar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.categorias_editar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.conferir",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.criar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.divergencias_gerenciar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.finalizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.metricas_visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.nfe_importar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.notas_visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.sku_editar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.sku_visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.tempo_revisar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.timer_operar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "recebimento.visualizar",
+          "propor": false,
+          "dependencias": [],
+          "pendencias": [
+            "preservar_whitelist_e_D-004",
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "superadmin_usuarios.visualizar",
+          "propor": true,
+          "dependencias": [
+            {
+              "entrada": "CAP-119",
+              "modulo": "superadmin_usuarios",
+              "dependencias": []
+            }
+          ],
+          "pendencias": []
+        },
+        {
+          "chave": "usuarios.criar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-120",
+              "modulo": "superadmin_usuarios",
+              "dependencias": [
+                "superadmin_usuarios.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "usuarios.perfil_atribuir",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-122",
+              "modulo": "superadmin_usuarios",
+              "dependencias": [
+                "superadmin_usuarios.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "usuarios.status_alterar",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-121",
+              "modulo": "superadmin_usuarios",
+              "dependencias": [
+                "superadmin_usuarios.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        },
+        {
+          "chave": "usuarios.unidades_atribuir",
+          "propor": false,
+          "dependencias": [
+            {
+              "entrada": "CAP-123",
+              "modulo": "superadmin_usuarios",
+              "dependencias": [
+                "superadmin_usuarios.visualizar"
+              ]
+            }
+          ],
+          "pendencias": [
+            "direito_nao_confirmado"
+          ]
+        }
+      ],
+      "restricoes": "Todas as regrasPreservadas das entradas do catálogo continuam obrigatórias; nenhuma concessão foi gravada."
+    }
+  ]
+}

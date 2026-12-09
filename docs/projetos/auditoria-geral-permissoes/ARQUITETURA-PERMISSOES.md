@@ -1,4 +1,6 @@
-# Permissões — diagnóstico e arquitetura proposta
+# Permissões — diagnóstico e arquitetura
+
+D-016 autoriza a fundação estrutural de 09/12/2026. Implementação isolada e estado atual em FUNDACAO-IMPLEMENTADA.md. O diagnóstico histórico abaixo permanece como evidência da arquitetura existente; integrações e ativações operacionais continuam pendentes.
 
 Atualização da preparação: consultar CONTRATOS-PERMISSOES.md e catalogo-proposto-v2.json para o delta reconciliado (41 páginas/131 capacidades/92 chaves), alias de Clientes e gates aprovados em D-014. O levantamento abaixo é a evidência histórica preservada.
 

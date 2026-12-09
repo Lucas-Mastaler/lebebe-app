@@ -1,6 +1,6 @@
 # Catálogo consolidado e contrato do futuro resolvedor
 
-09/12/2026. Direção D-014 aprovada; catálogo/contrato ainda em revisão. Nenhum consumidor de autorização foi substituído. `catalogo-proposto-v2.json` é proposta documental, validada por três testes puros em `scripts/dev-safety/catalog.test.mjs`.
+09/12/2026. D-016 aprovou a fundação estrutural, implementada isoladamente. Fonte oficial: `src/lib/auth/permissoes-app.ts` e seu catálogo tipado; `catalogo-proposto-v2.json` é a referência documental anterior, mantida para rastreabilidade. Nenhum consumidor operacional de autorização foi substituído. Estado, contratos executáveis, schema e evidências atuais estão em FUNDACAO-IMPLEMENTADA.md. As seções abaixo preservam a preparação que fundamentou a implementação.
 
 ## Granularidade sem duplicidade
 

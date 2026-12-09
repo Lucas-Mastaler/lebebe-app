@@ -1,6 +1,18 @@
 # Decisões — Evolução de permissões, desempenho e confiabilidade
 
-D-001 a D-013 conservam o texto histórico do diagnóstico. D-014 prevalece no recorte técnico aprovado; pendências operacionais continuam explícitas.
+D-001 a D-015 conservam o contexto anterior. D-016 é a autorização vigente para a fundação estrutural; pendências operacionais continuam explícitas.
+
+## D-016 — Implementação da fundação autorizada, sem ativação
+
+09/12/2026. **APROVADA por pedido explícito no anexo Texto colado(20261209-114742).txt.** A preparação foi aprovada como base técnica. Autorizadas Fase 1 e partes independentes da Fase 2: catálogo oficial tipado, modelo aditivo, resolvedor puro/adapters isolados, modos de migração, proposta de compatibilidade, auditoria transacional/versionamento e contratos/provider isolados; testes SQL sintéticos, typecheck, lint, suíte e build. As 92 chaves são referência, preservando a unificação de Clientes. Migrations DEV aditivas somente após confirmação do alvo, ensaio aprovado, ausência de conflito e recuperação documentada.
+
+Nenhum grant funcional para usuários existentes; nenhuma tela/hook/provider/guard operacional substituído; aplicação desativada em todos os módulos. Proibidos migration/escrita PROD, merge/deploy, atualização de dependências e mudanças em decisões pendentes (D-004, D-007, D-013 e whitelist Matic). PR #4 permanece Draft. Commits por finalidade e publicação da branch autorizados após verificar bloqueio de deploy.
+
+Limitação do executor: escrita na worktree original foi rejeitada por estar fora das raízes permitidas. Implementação continua em `C:/workspace/lebebe-permissoes`, cópia da mesma branch/histórico `e897895b1`, com ambiente DEV ignorado e dependências existentes; a worktree original não foi modificada. Nenhum mecanismo de isolamento foi relaxado. Ferramentas SQL/CLI foram recuperadas do cache local com verificação de integridade, sem alteração do package/lock do app.
+
+Decisão técnica: manter 92 chaves e mapear as 131 capacidades em 112 entradas de negócio + 19 controles técnicos próprios. Catálogo não cria permissões de laboratório ou para interações de apresentação. Os módulos de Promoções ausentes no DEV não são criados por esta rodada: catálogo registra a referência em suas entradas, com `modulo_id` nulo quando ainda ausente; novo resolvedor comum continua exigindo o módulo. Superadmin preserva o bypass de concessões/módulo do legado e continua sujeito a gates operacionais, inclusive whitelist.
+
+Escrita funcional fica restrita a RPC de serviço, com ator superadmin confirmado pelo backend e revalidado no banco; DML direto em grants/versões/auditoria não é concedido ao serviço. Definer mínimo em schema privado, wrapper público invoker sem EXECUTE para anon/authenticated. Modos de aplicação são testados somente em fixtures puras; constraint SQL bloqueia aplicação nesta fundação. Uma ativação futura exige nova aprovação e migration explícita.
 
 ## D-014 — Aprovação arquitetural e autorização da preparação/estabilização
 

@@ -1,8 +1,8 @@
 # Escopo — Auditoria geral e evolução de permissões
 
-**Estado:** APROVADO — direção arquitetural e recorte de preparação/estabilização (D-014); implementação estrutural de permissões aguarda autorização
+**Estado:** APROVADO — preparação D-014 e fundação estrutural D-016; ativação funcional não autorizada
 
-Auditoria e planejamento autorizados em 08/12/2026. Complexidade grande; risco crítico por autorização, custos e fluxos operacionais. Diagnóstico revisado. A etapa corrente prepara DEV/base e corrige falhas técnicas locais, conforme D-014; preserva os entregáveis anteriores. O novo sistema de permissões continua sem autorização de ativação.
+Auditoria e planejamento autorizados em 08/12/2026. Complexidade grande; risco crítico por autorização, custos e fluxos operacionais. A preparação foi aprovada. Em 09/12/2026, D-016 autoriza implementar Fase 1 e partes independentes da Fase 2, com testes e migrations aditivas DEV sob os critérios do pedido. O novo sistema de permissões continua sem autorização de ativação.
 
 ## Objetivos
 
@@ -14,7 +14,7 @@ Auditoria e planejamento autorizados em 08/12/2026. Complexidade grande; risco c
 
 ## Limites e invariantes
 
-Recorte vigente D-014: configuração DEV isolada e ignorada, proteção de ambiente/transporte, inspeção de metadados, reconciliação, ensaios e migration DEV comprovada/aditiva, correções técnicas localizadas, testes puros/contratos, commits e PR Draft. Sem alteração PROD, deploy, merge, reset, atualização de dependências/lock, mudança comercial ou ativação de novas permissões. A implementação estrutural futura exige revisão do catálogo/contratos e autorização própria. Consultas remotas de diagnóstico em READ ONLY, sem dados pessoais/comerciais desnecessários. D-001/D-012 são limites históricos substituídos somente nesse recorte.
+Recorte vigente D-016: catálogo oficial, resolvedor/adapters isolados, schema aditivo, auditoria atômica e versões, geração de prévia de compatibilidade, DTO/contexto/provider isolados e modos legado/comparação/aplicação com aplicação desativada. DEV somente com aditivos ensaiados, alvo confirmado, recuperação e sem conflito. Preservar guards de ambiente, estruturas e concessões antigas. Sem alteração PROD, deploy, merge, reset, atualização de dependências/lock, mudança comercial ou ativação de novas permissões. Nova interface administrativa e integração operacional das telas dependem da próxima aprovação. D-001/D-012/D-014 são limites históricos substituídos somente nesse recorte.
 
 Preservar regras de Recebimento (NF es, volumes/OS, divergências, timer/pausas, finalização/cancelamento, SKU, Sheets/Calendar), SGI como origem primária comercial, sigilo de custos de consultora/supervisora, superadmin e exceções operacionais. `/procurar-datas`: Frente 0/Controle nesta auditoria; sem avanço do motor/Frente 2, OSRM/Haversine/ranking/frete.
 
@@ -25,7 +25,7 @@ Preservar regras de Recebimento (NF es, volumes/OS, divergências, timer/pausas,
 - Registro único de achados P0–P3, distinguindo confirmação, oportunidade, hipótese e decisão.
 - Diagnóstico dos ambientes, migrations, políticas e integrações com limitações explícitas.
 - Resultados reproduzíveis de verificações e plano multifásico com arquivos, testes, critérios e reversão.
-- STATUS com recorte técnico entregue, revisão de contratos/autorização estrutural pendente; lacunas não podem ser declaradas concluídas.
+- Fundação F1 e partes independentes F2, com catálogo, resolvedor/adapters isolados, migrations aditivas, auditoria/versionamento e proposta de compatibilidade; STATUS registra verificações reais e gates pendentes, sem declarar homologação funcional.
 
 ## Fontes de estado
 

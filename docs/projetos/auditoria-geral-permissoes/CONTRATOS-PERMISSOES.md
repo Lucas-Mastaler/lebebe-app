@@ -1,0 +1,44 @@
+# Catálogo consolidado e contrato do futuro resolvedor
+
+09/12/2026. Direção D-014 aprovada; catálogo/contrato ainda em revisão. Nenhum consumidor de autorização foi substituído. `catalogo-proposto-v2.json` é proposta documental, validada por três testes puros em `scripts/dev-safety/catalog.test.mjs`.
+
+## Granularidade sem duplicidade
+
+92 chaves continuam propostas: unificação de `atendimento_presencial_clientes.visualizar` em `atendimento_presencial.clientes_visualizar` (-1) e adição da consulta de vigentes do release reconciliado (+1). A matriz histórica tem 130 capacidades/40 páginas; o delta é CAP-131/TEL-041. O catálogo consolidado cobre 131 capacidades/41 páginas. A contagem de chaves não mede quantidade de botões.
+
+CAP-108 e CAP-109 passam a usar o mesmo direito de consulta; pesquisar/paginar/abrir cadastro não exige outro checkbox equivalente. CAP-094 usa a capacidade reutilizada na Ficha. Dependências são por entrada/contexto; Clientes não passa a exigir Ficha. Retirar dependência da própria chave elimina um ciclo artificial. Gates antigos são compatibilidade interna e não um segundo controle administrativo equivalente. Selecionar acesso à página é a concessão canônica de sua consulta básica; criar/editar/excluir/dado sensível continuam separados quando representam capacidade distinta.
+
+## Delta TEL-041 / CAP-131
+
+`/promocoes-mes/view`, `src/app/promocoes-mes/view/page.tsx:6` e `PageClient.tsx:9`: lista título, vigência e quantidade de arquivos; botão Ver abre somente a promoção escolhida em Dialog. Carrossel/Visualizador permitem navegação de arquivos, zoom e download já autorizado. Sem abas, criação, edição, exclusão ou lote. Estados: loading, vazio, erro/tentar novamente, 401 para login; atualiza no foco/visibilidade e a cada 60s somente visível. Filhos são `CarrosselArquivos` e `VisualizadorArquivo`; consulta `GET /api/promocoes-mes/vigentes`, handlers/repositório, filtro de vigência em data operacional e URLs privadas do Storage. Backend exige usuário permitido ativo, não módulo/horário/perfil. Sidebar usa o cadastro view; não confundir isso com autorização da rota. Gestão conserva seu guard próprio. Chave proposta: `promocoes_mes.vigentes_visualizar`; não exige gestão. Compatibilidade deve preservar usuários ativos que já conseguem consultar, inclusive sem perfil; nenhuma concessão foi aplicada.
+
+## Tabela de verdade aprovada em princípio
+
+| Precondição (ordem) | Resultado futuro / evidência necessária |
+|---|---|
+| Sem sessão / usuário não permitido / inativo | negar antes de consultar dados comerciais |
+| Erro de leitura de autorização ou de override | negar com erro técnico rastreável; nunca cair em concessão de perfil |
+| Gate operacional atual nega (unidade/autoria/prazo/estado/whitelist/sigilo) | negar; capacidade não remove esse gate |
+| Capacidade nova sem liberação explícita | negar, sem herança automática de um módulo legado |
+| Módulo no modo legado | resultado legado permanece; comparação só registra divergência sem PII |
+| Modo aplicado + override false | negar, mesmo com perfil permitindo |
+| Modo aplicado + override true | permitir somente com dependências da entrada e gates existentes satisfeitos |
+| Sem override + perfil ativo concedendo | permitir com dependências/gates satisfeitos |
+| Sem override + perfil ausente/inativo/sem concessão | negar; exceção de compatibilidade do Início e leitores ativos existentes precisa ficar explícita |
+| Gestão Hub autorizada | inclui consulta Hub conforme contrato atual, sem segundo checkbox equivalente |
+| Consultora/supervisora + custo | omitir campo no backend, ainda que haja concessão financeira genérica |
+| Perfil alterado / revogação | backend relê versão/contexto; UI invalida após save e foco; sessão Auth permanece |
+| Janela de API/continuidade/janela individual | PENDENTE D-004: adaptar somente depois da decisão; testes de horário não assumem nova semântica |
+| Avanço Pedidos depois de RASCUNHO | PENDENTE D-013: não converter lista de UX em proibição já existente |
+
+Casos futuros devem combinar override allow/deny/ausente/erro, perfil ativo/inativo/ausente, modo legado/comparação/aplicado, dependências OR, contexto válido/inválido, falha de auditoria e versão concorrente. Os testes executados nesta entrega validam integridade do catálogo, não o futuro resolvedor ainda inexistente.
+
+## Modelo aditivo detalhado para revisão
+
+Reutilizar `app_modulos`, `app_perfis_acesso`, `app_usuarios_perfis` (um perfil), associações de módulos, janelas e unidades. Proposta: catálogo `app_permissoes` com `chave` UNIQUE estável, vínculo de módulo, descrição, tipo consulta/ação/sensível e liberação; associações funcionais de perfil/usuário com UNIQUE do par e booleano explícito. Ausência não equivale a false de override, mas ambas negam sem outra concessão. FKs preservam integridade; exclusão do catálogo deve ser restrita enquanto houver vínculos. Dependências por entrada ficam no catálogo versionado, com validação de existência e ciclos, evitando tabela que una todas as páginas em AND.
+
+Versão de configuração por alvo permite DTO compacto e conflito 409. Uma RPC administrativa futura deve validar delegação/role, expected_version, gravar alterações e auditoria na mesma transação e incrementar a versão. RLS/grants server-only e assinaturas precisam de ensaio anon/authenticated/service_role; nunca confiar em user_metadata, chave do cliente ou UI. Logs só IDs técnicos e diff de permissões, sem payload comercial. Modo por módulo começa legado; comparação não muda resultado; ativação exige carga de compatibilidade revisada e gate individual. Nenhuma tabela/migration deste novo sistema foi criada/aplicada nesta etapa.
+
+## Lotes e paralelismo
+
+Piloto Agendamentos/Horários/Dashboard/Chamados → Promoções view/gestão → Hub/DigiSac → Pedidos → Atendimento → Comercial/Datas → Matic. Clientes pode compartilhar a capacidade canônica com Ficha, sem exigir as duas telas. Catálogo/testes puros e plano de dependências são independentes do DEV; evolução SQL/RPC de Prancheta e SGI exige reserva e ensaio dedicado. Núcleo/auditoria/provider são compartilhados: não editar em paralelo sem coordenação. D-004/D-013 e whitelist/sigilo continuam gates, não decisões presumidas.

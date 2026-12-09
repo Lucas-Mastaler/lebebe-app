@@ -1,0 +1,542 @@
+{
+  "date": "2026-12-09",
+  "base": "9ea091ef7b4970efdf671c96f8a062eb03083238",
+  "worktree": "lebebe-auditoria-documentacao",
+  "historicalAudit": {
+    "typescriptErrors": 17,
+    "lintErrors": 13,
+    "lintWarnings": 56,
+    "passed": 4609,
+    "failed": 19,
+    "skipped": 33,
+    "completeBuild": false
+  },
+  "candidateBefore": {
+    "typescriptErrors": 17,
+    "lintErrors": 13,
+    "lintWarnings": 60,
+    "total": 4563,
+    "passed": 4511,
+    "failed": 19,
+    "skipped": 33
+  },
+  "candidateAfter": {
+    "typescriptExit": 0,
+    "lintErrors": 0,
+    "lintWarnings": 60,
+    "testFiles": 313,
+    "total": 4565,
+    "passed": 4532,
+    "failed": 0,
+    "skipped": 33,
+    "sqlOptionalPassed": 25,
+    "uniquePassed": 4557,
+    "notExecuted": 8,
+    "buildExit": 0,
+    "policyTests": 6,
+    "catalogTests": 3,
+    "transportAssertions": 4,
+    "migrationLocalAssertions": [
+      "RLS",
+      "ACL",
+      "category constraint",
+      "auth FK",
+      "transactional rollback",
+      "SGI sentinel preservation"
+    ]
+  },
+  "warnings": [
+    {
+      "file": "scripts/appscript-importar-nfe-matic.js",
+      "warnings": [
+        {
+          "line": 240,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'processarNFeEmail' is defined but never used."
+        },
+        {
+          "line": 839,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'obterConfigPadrao_' is defined but never used."
+        },
+        {
+          "line": 916,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'testDoPost' is defined but never used."
+        }
+      ]
+    },
+    {
+      "file": "scripts/testar-comparacao-legado-real-v2.ts",
+      "warnings": [
+        {
+          "line": 100,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'idx' is defined but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/app/(auth)/convite/[token]/page.tsx",
+      "warnings": [
+        {
+          "line": 60,
+          "rule": "@next/next/no-img-element",
+          "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element"
+        }
+      ]
+    },
+    {
+      "file": "src/app/(auth)/recuperar-senha/page.tsx",
+      "warnings": [
+        {
+          "line": 4,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'createClient' is defined but never used."
+        },
+        {
+          "line": 5,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'registrarAuditoria' is defined but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/app/api/departments/route.ts",
+      "warnings": [
+        {
+          "line": 10,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'request' is defined but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/app/api/procurar-datas/performance/route.ts",
+      "warnings": [
+        {
+          "line": 183,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'_' is defined but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/app/api/procurar-datas/v2/auditar-run/route.test.ts",
+      "warnings": [
+        {
+          "line": 2,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'NextResponse' is defined but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/app/api/recebimento/route.ts",
+      "warnings": [
+        {
+          "line": 288,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'nfeId' is assigned a value but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/app/api/users/route.ts",
+      "warnings": [
+        {
+          "line": 11,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'request' is defined but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/app/atendimento-presencial/prancheta/teste-produtos-essenciais/FichaExperimental.tsx",
+      "warnings": [
+        {
+          "line": 1167,
+          "rule": "react-hooks/exhaustive-deps",
+          "message": "React Hook useEffect has a missing dependency: 'consultarDuplicidade'. Either include it or remove the dependency array."
+        }
+      ]
+    },
+    {
+      "file": "src/app/dashboard/PageClient.tsx",
+      "warnings": [
+        {
+          "line": 31,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'Legend' is defined but never used."
+        },
+        {
+          "line": 180,
+          "rule": "react-hooks/exhaustive-deps",
+          "message": "React Hook useMemo has a missing dependency: 'CORES_FILIAIS'. Either include it or remove the dependency array."
+        },
+        {
+          "line": 747,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'LegendaAtivoReceptivo' is defined but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/app/procurar-datas/PageClient.tsx",
+      "warnings": [
+        {
+          "line": 294,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'progressSnapshot' is assigned a value but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/app/recebimento/[id]/OSItemCard.tsx",
+      "warnings": [
+        {
+          "line": 33,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'setLoading' is assigned a value but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/app/recebimento/[id]/PageClient.tsx",
+      "warnings": [
+        {
+          "line": 10,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'Minus' is defined but never used."
+        },
+        {
+          "line": 17,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'Filter' is defined but never used."
+        },
+        {
+          "line": 821,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'_newTotal' is defined but never used."
+        },
+        {
+          "line": 880,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'corredor' is defined but never used."
+        },
+        {
+          "line": 880,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'nivel' is defined but never used."
+        },
+        {
+          "line": 880,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'prateleira' is defined but never used."
+        },
+        {
+          "line": 880,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'volumesPorItem' is defined but never used."
+        },
+        {
+          "line": 1163,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'savingRefs' is assigned a value but never used."
+        },
+        {
+          "line": 2306,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'recebimentoId' is defined but never used."
+        },
+        {
+          "line": 2308,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'onReload' is defined but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/components/BarraScrollHorizontalFixa.tsx",
+      "warnings": [
+        {
+          "line": 20,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'containerWidth' is assigned a value but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/components/LayoutWrapper.tsx",
+      "warnings": [
+        {
+          "line": 29,
+          "rule": "@next/next/no-img-element",
+          "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element"
+        }
+      ]
+    },
+    {
+      "file": "src/components/pedidos-personalizados/GestaoPedidosPersonalizados.tsx",
+      "warnings": [
+        {
+          "line": 413,
+          "rule": "react-hooks/exhaustive-deps",
+          "message": "React Hook useEffect has a missing dependency: 'abrirDetalhe'. Either include it or remove the dependency array."
+        }
+      ]
+    },
+    {
+      "file": "src/lib/digisac/agendamentos.ts",
+      "warnings": [
+        {
+          "line": 3,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'buscarContatosPorIds' is defined but never used."
+        },
+        {
+          "line": 7,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'formatarTags' is defined but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/lib/digisac/contatos.ts",
+      "warnings": [
+        {
+          "line": 2,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'executarComLimite' is defined but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/lib/digisac/hub-vendas/registrar-conversao-pos-recuperacao.test.ts",
+      "warnings": [
+        {
+          "line": 82,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'_resto' is defined but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/lib/digisac/limiteConcorrencia.ts",
+      "warnings": [
+        {
+          "line": 7,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'results' is assigned a value but never used."
+        },
+        {
+          "line": 8,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'executing' is assigned a value but never used."
+        },
+        {
+          "line": 20,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'i' is assigned a value but never used."
+        },
+        {
+          "line": 21,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'allResultPromises' is assigned a value but never used."
+        },
+        {
+          "line": 23,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'runTask' is assigned a value but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/lib/digisac/utilsDatas.ts",
+      "warnings": [
+        {
+          "line": 1,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'isValid' is defined but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/lib/google/reagendamento-helper.ts",
+      "warnings": [
+        {
+          "line": 29,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'enderecoCliente' is assigned a value but never used."
+        },
+        {
+          "line": 30,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'produtos' is assigned a value but never used."
+        },
+        {
+          "line": 31,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'motivo' is assigned a value but never used."
+        },
+        {
+          "line": 96,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'eventoOriginalAtualizado' is assigned a value but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/lib/google/sheets-service.ts",
+      "warnings": [
+        {
+          "line": 83,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'formatarTempo' is defined but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/lib/procurar-datas/confianca-interna.test.ts",
+      "warnings": [
+        {
+          "line": 1,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'vi' is defined but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/lib/procurar-datas/motor/adaptar-payload-legado-real-para-comparacao.test.ts",
+      "warnings": [
+        {
+          "line": 4,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'adaptarCandidatosLegadoRealParaComparacao' is defined but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/lib/procurar-datas/motor/agenda-real-helper.test.ts",
+      "warnings": [
+        {
+          "line": 9,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'beforeEach' is defined but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/lib/procurar-datas/motor/calcular-delta-insercao-matriz.test.ts",
+      "warnings": [
+        {
+          "line": 160,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'chave' is assigned a value but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/lib/procurar-datas/motor/comparar-equivalencia-osrm-route-table.test.ts",
+      "warnings": [
+        {
+          "line": 15,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'vi' is defined but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/lib/procurar-datas/motor/comparar-km-adicional-haversine-osrm.ts",
+      "warnings": [
+        {
+          "line": 121,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'gerarIdDeterministico' is defined but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/lib/procurar-datas/motor/entrada.test.ts",
+      "warnings": [
+        {
+          "line": 23,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'EntradaPesquisaV2' is defined but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/lib/procurar-datas/motor/entrada.ts",
+      "warnings": [
+        {
+          "line": 72,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'ano' is assigned a value but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/lib/procurar-datas/motor/gerar-candidatos-disponibilidade-real.test.ts",
+      "warnings": [
+        {
+          "line": 46,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'dispEquipe2Ativa' is defined but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/lib/procurar-datas/motor/resolver-origem-operacional.ts",
+      "warnings": [
+        {
+          "line": 111,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'_' is assigned a value but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/lib/procurar-datas/v2/auditoria-pre-agendamento.ts",
+      "warnings": [
+        {
+          "line": 52,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'eventLink' is assigned a value but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/lib/procurar-datas/v2/progresso-compat-store.test.ts",
+      "warnings": [
+        {
+          "line": 18,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'_opts' is defined but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/lib/recebimento/timer-activity.test.ts",
+      "warnings": [
+        {
+          "line": 45,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'_cols' is defined but never used."
+        }
+      ]
+    },
+    {
+      "file": "src/lib/sgi/classificar-vendas.ts",
+      "warnings": [
+        {
+          "line": 54,
+          "rule": "@typescript-eslint/no-unused-vars",
+          "message": "'ClassResult' is defined but never used."
+        }
+      ]
+    }
+  ],
+  "skipMeaning": "6 tests already skipped in consulta-datas-mere; real Drive/Redis opt-in disabled; 25 SQL optional ran separately",
+  "noRealEnvironmentOrEffects": "unit tests use synthetic keys; no authenticated operational flow, browser, paid API or production write"
+}

@@ -1,5 +1,7 @@
 # Permissões — diagnóstico e arquitetura proposta
 
+Atualização da preparação: consultar CONTRATOS-PERMISSOES.md e catalogo-proposto-v2.json para o delta reconciliado (41 páginas/131 capacidades/92 chaves), alias de Clientes e gates aprovados em D-014. O levantamento abaixo é a evidência histórica preservada.
+
 Data de referência: 08/12/2026. Estado: proposta, sem implementação. Ler em conjunto com a matriz e os metadados MCP. Caminhos e linhas referem-se à worktree auditada, não a um SHA de produção.
 
 ## 1. Funcionamento atual confirmado

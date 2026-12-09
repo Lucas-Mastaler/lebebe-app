@@ -1,5 +1,7 @@
 # Matriz proposta de permissões
 
+Atualização da preparação: consultar CONTRATOS-PERMISSOES.md e catalogo-proposto-v2.json para o delta reconciliado (41 páginas/131 capacidades/92 chaves), alias de Clientes e gates aprovados em D-014. O levantamento abaixo é a evidência histórica preservada.
+
 130 capacidades e fluxos em 40 páginas;92 chaves propostas.85 linhas são operações independentes (incluem a mesma chave usada em páginas diferentes).129 linhas são fluxos de interface/técnicos e 1 é operação backend sem botão de página confirmado. Não contar cada botão/rota API como nova capacidade.
 
 **PROPOSTA — NÃO APLICADA.** Dados completos por linha em `inventario-funcional.json` → funcionalidades: módulo/página/rota/descrição/comportamento/perfis/dependências/componentes/trechos/backend/dados dispensáveis/UI/migração/regras/aceite/testes/decisões. TEL referencia o levantamento individual em INVENTARIO-TELAS.

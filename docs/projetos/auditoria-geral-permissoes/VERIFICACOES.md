@@ -1,5 +1,26 @@
 # Verificações executadas e plano de regressão
 
+## Preparação/estabilização de09/12/2026 — resultado vigente
+
+Base candidata publicada9ea091ef7; a auditoria histórica abaixo usava outra base+diffs. Evidências em verificacoes-preparacao-20261209.json, evidencias-build-preparacao.txt e PREPARACAO-BASE.
+
+| Verificação | Candidata antes | Depois / comando |
+|---|---|---|
+| TypeScript |17 erros |0; `npm run typecheck:safe -- --pretty false`, exit0 |
+| Lint |13 erros/60 avisos |0 erros/60 avisos; `npm run lint:safe`, sem fix/desativar regras |
+| Vitest geral |4511 passam/19 falham/33skip |4532 passam/0 falham/33skip,4565 casos/313 arquivos; `npm run test:safe -- --reporter=json` |
+| SQL opcional |não executado na geral |25 passam em PGlite, antes pulados:4557 aprovações únicas/8não executados |
+| Build |auditoria anterior incompleta |duas execuções completas aprovadas; `npm run build:safe`; segunda compilação53s (não duração total), exit0 |
+| Guards/catálogo |inexistentes nesta base |6 testes Node de política,3 de catálogo e4 assertions de transporte sem rede aprovados |
+| Migration DEV |tabela ausente |ensaio SQL em memória aprovado; DDL aditivo remoto com pós-validação metadados/ACL, sem fixture comercial |
+| Dependências |23 entradas |23,2 críticas/11altas/10moderadas; triadas sem atualização/lock |
+
+Dois testes novos verificam Resend lazy/payload/erro. Os19 testes antigos foram corrigidos por causa comprovada; nenhuma assertion relevante removida e nenhuma regra alterada. Avisos lint e middleware deprecated/fail-open de rate limit local sem Redis permanecem explícitos. Logs de auth/cookies durante static discovery fazem parte do build dinâmico concluído; não representam login operacional validado. Só fonts GET foram permitidas ao build; sem chaves/efeitos externos.
+
+Limites: Auth técnico/sessão real, browser/E2E/visual, Storage/integradores reais não executados.8skip permanecem:6 casos já pulados no código, Drive/Redis opt-in desligados. Reversão SQL ensaiada é transacional local; não é restauração nativa/full de DEV/PROD. Estado F0A por módulo continua parcial, sem autorizar permissões estruturais.
+
+## Evidência histórica da auditoria original
+
 Data:08/12/2026. Estado local auditado: HEAD `ae2823ba150d719eb8f2bb056758d0c29c32b5f2` + diffs preexistentes. Não houve correção de código. Falhas abaixo pertencem ao estado auditado; não foi comparado um checkout limpo do HEAD para atribuir cada uma a commit ou diff anterior específico.
 
 ## Procedimento seguro

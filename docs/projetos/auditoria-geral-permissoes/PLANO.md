@@ -1,12 +1,12 @@
 # Plano — Evolução de permissões, desempenho e confiabilidade
 
-**Estado do planejamento:** DEFINIDO — proposta aguardando revisão e aprovação.
+**Estado do planejamento:** DEFINIDO — direção aprovada; F0/F0B autorizadas em D-014; arquitetura estrutural e demais ativações aguardam autorização própria.
 
-Implementação não autorizada. Checkbox concluído significa evidência obtida, não aprovação de mudança futura. Não há estimativa de prazo. Nomes novos de arquivo/tabela são propostas, não estruturas já existentes.
+Correções técnicas/preparação do recorte D-014 autorizadas. Implementação estrutural de permissões e migração funcional não autorizadas. Checkbox concluído significa entrega verificada, não autorização de mudança futura. Não há estimativa de prazo. Nomes novos de arquivo/tabela são propostas, não estruturas já existentes.
 
 ## Ordem recomendada
 
-Resolver base de release/DEV e tabela de verdade; aprovar catálogo/arquitetura; implementar núcleo compatível e piloto; interface; migração por módulo; confiabilidade crítica; otimizações confirmadas; regressão e publicação. Pequenas correções P1 podem seguir em paralelo depois de aprovadas, com reserva de arquivos.
+Preparação/reconciliação → estabilização/triagem (F0B) → arquitetura/contratos/núcleo → interface → migração por módulo → confiabilidade → desempenho → homologação → publicação controlada. Não é necessário renumerar F1–F8. Pequenas correções P1 podem seguir em paralelo depois de aprovadas, com reserva de arquivos.
 
 AUT-004/005, CON-002/007/009 e mocks/tipagens são candidatos a entregas pequenas. Atomicidade Matic, RLS, whitelist e sigilo exigem aprovação específica e regressão crítica. DEP-001 merece triagem própria prioritária, sem upgrade indiscriminado.
 
@@ -18,7 +18,7 @@ Dependências: F0→F1→F2; F2 permite F3 e lotes F4. F5 deve anteceder otimiza
 
 **Dependências:** Revisão humana; responsável do DEV; projeto SGI e releases de Promoções/Recebimento.
 
-**Escopo:** A parte documental desta fase está entregue para revisão. A preparação do ambiente é trabalho futuro, sem autorização de escrita nesta etapa.
+**Escopo:** Diagnóstico revisado; preparação autorizada em D-014 e executada parcialmente. Disponibilidade DEV/base/configuração e um aditivo confirmados; equivalência integral e homologação por módulo continuam abertas, conforme PREPARACAO-BASE.
 
 **Tarefas:**
 
@@ -28,11 +28,15 @@ Dependências: F0→F1→F2; F2 permite F3 e lotes F4. F5 deve anteceder otimiza
 - [x] Identificar DEV e registrar a indisponibilidade SQL após três tentativas, sem intervir no ambiente.
 - [x] Executar verificações locais seguras e 25 testes SQL em memória; documentar falhas e limitações.
 - [x] Produzir matriz, arquitetura, proposta administrativa, achados, cobertura e plano para revisão.
-- [ ] Obter aprovação das propostas e decisões pendentes; implementação ainda não autorizada.
+- [x] Registrar aprovação da direção arquitetural e recorte técnico em D-014; D-004/D-007/D-013 continuam pendentes.
 - [ ] Cumprir a preparação específica de AMBIENTES: disponibilidade/reserva DEV, catálogo atual, manifesto aditivo, configuração isolada e validação de recuperação.
-- [ ] Reconciliar somente os releases conflitantes identificados e fixar um SHA candidato. Não repetir levantamentos de arquivos que permanecerem iguais.
+- [x] Confirmar SHA main/PROD 9ea091ef7, já contendo Promoções/Recebimento/Upstash; preservar branches/diffs sem integrar projetos alheios.
+- [x] Recuperar SQL/health DEV, capturar metadados comparáveis e confirmar intenção SGI.
+- [x] Configurar worktree/env DEV ignorado, guards e integrações externas bloqueadas.
+- [x] Ensaiar e aplicar exclusivamente aditivo DEV de categorias; validar RLS/ACL/SGI intacto.
+- [ ] Fechar equivalência de conteúdo restante e pacotes específicos Prancheta/Promoções/Matic antes de homologação remota de cada módulo.
 
-**Arquivos envolvidos:** Documentos deste projeto; futuramente configuração de teste ignorada, manifesto de migrations e fontes conflitantes apontadas em AMBIENTES. Não alterar essas configurações agora.
+**Arquivos envolvidos:** Documentos deste projeto; futuramente configuração de teste ignorada, manifesto de migrations e fontes conflitantes apontadas em AMBIENTES. Configurações autorizadas estão em scripts/dev-safety, instrumentation, package e environments/supabase-dev; env real nunca versionado.
 
 **Riscos:** Local aponta para PROD; DEV contém evolução SGI; replay histórico e reset do banco compartilhado são inseguros.
 
@@ -45,6 +49,20 @@ Dependências: F0→F1→F2; F2 permite F3 e lotes F4. F5 deve anteceder otimiza
 **Estratégia de reversão:** Descartar temporários próprios; reverter somente configuração de teste. Restauração DEV, se necessária, é dirigida e coordenada, nunca reset global.
 
 **Condição para avançar:** Aprovação da proposta. Fase 1 e testes puros podem começar em paralelo à preparação DEV após autorização; integração remota espera a prontidão do ambiente.
+
+## Fase 0B — Estabilização técnica antecipada
+
+**Objetivo/escopo:** fechar baseline técnico local antes do novo sistema de permissões; somente falhas comprovadas e correções localizadas, sem mudar regra operacional.
+
+- [x] Repetir TypeScript/lint/testes/build na base candidata publicada, preservando baseline separado da auditoria antiga.
+- [x] Corrigir tipos/mocks/fixtures/const/efeito de aviso local; manter validação de motivo e DTO/motor existentes.
+- [x] Construir provider de email somente ao enviar; testar payload/erros/import sem chave.
+- [x] Typecheck aprovado; lint sem erros; suíte geral e SQL em memória aprovados; build completo aprovado.
+- [x] Triar23 alertas/árvores/versões/uso; nenhuma dependência/lock atualizados.
+- [x] Consolidar alias de Clientes, delta Promoções e contrato/modelo aditivo sem ativar autorização.
+- [x] Atualizar evidências/Harness e preparar commits por finalidade na PR Draft.
+
+**Dependências:** SHA9ea091ef7 e isolamento local; não depende de promover SGI nem de executar integrações reais. **Arquivos:** fontes/testes listados em PREPARACAO-BASE e diff; scripts/dev-safety; env ignorado; documentos. **Risco:** mock encobrir falha real/alterar regra para teste; proibido remover assertions ou desabilitar checks. **Entregáveis/testes/aceite:** baseline por alvo, zero erros TS/lint/testes e build concluído; limitações de DEV/8skip explícitas. **Reversão:** reverter commits técnicos por finalidade; conservar tabela DEV aditiva sem dados e worktrees externas. **Avanço:** revisar catálogo/contratos e autorizar arquitetura estrutural; gates remotos pendentes não liberam módulos incompatíveis. Dependências podem ser planejadas em paralelo, mas nenhum upgrade sem pacote/versão aprovado.
 
 ## Fase 1 — Catálogo e arquitetura de permissões
 

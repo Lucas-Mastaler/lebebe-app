@@ -1,5 +1,7 @@
 # Diagnóstico para revisão — Le Bébé App
 
+Atualização09/12/2026: direção arquitetural aprovada (D-014); preparação/estabilização executada. DEV recuperado; worktree DEV isolada; uma migration aditiva DEV aplicada e SGI preservado; TS0/lint0/4532 testes+25SQL aprovados/build completo. Catálogo revisado41páginas/131capacidades/92chaves. Reconciliação integral e homologação por módulo têm limites explícitos. Entradas abaixo preservam a auditoria histórica; resultado vigente em [PREPARACAO-BASE](PREPARACAO-BASE.md), [VERIFICACOES](VERIFICACOES.md), [DEPENDENCIAS](DEPENDENCIAS.md), [CONTRATOS-PERMISSOES](CONTRATOS-PERMISSOES.md) e STATUS. Nenhuma implementação estrutural de permissões autorizada/ativada; PR#4 continua Draft.
+
 Referência: 08/12/2026. Projeto `auditoria-geral-permissoes`, continuado para evitar duplicidade. **Diagnóstico e propostas aguardam revisão/aprovação; nenhuma implementação autorizada foi iniciada.**
 
 1. **Resumo executivo:** há base reaproveitável de módulos, um perfil por usuário, overrides, horários e escopos. A evolução deve centralizar capacidades sem substituir Auth nem descartar essas estruturas. Diferenças entre UI, API e RLS, erros administrativos e persistência parcial precisam de prioridade.

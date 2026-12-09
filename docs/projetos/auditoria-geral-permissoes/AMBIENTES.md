@@ -1,5 +1,9 @@
 # DEV, PROD, migrations e integrações
 
+Atualização 09/12 UTC — D-014: DEV respondeu SQL e Auth health 200; health MCP completo. Main/PROD confirmados em 9ea091ef7. Worktree exclusiva configurada com DEV e integrações bloqueadas. Capturas e manifesto datados de preparação complementam a auditoria histórica abaixo.
+
+Migration incremental DEV de categorias preparada em environments/supabase-dev/supabase/migrations, fora da cadeia PROD. Necessidade: tabela ausente no DEV, presente no PROD e requerida pelo GET/PUT existente. Sem relação SGI, dados ou mudanças de regra; preserva RLS e ausência de grants anon/authenticated. Antes de aplicar: ensaio PGlite de constraints/ACL/rollback e preflight de ausência; recuperação preferida mantém tabela aditiva vazia e reverte app. Qualquer remoção posterior requer comprovação de ausência de uso e autorização dirigida. As demais lacunas não serão tratadas por replay.
+
 Referência: 08/12/2026. Inspeção via MCP Supabase, somente catálogos/configuração funcional sem dados de clientes. Todas as consultas SQL foram envolvidas em `BEGIN READ ONLY` e `ROLLBACK`. Nenhuma migration/RPC de negócio foi executada.
 
 ## Identificação confirmada

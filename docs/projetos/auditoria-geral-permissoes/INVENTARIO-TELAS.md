@@ -1,5 +1,7 @@
 # Inventário individual de telas e funcionalidades
 
+Atualização da preparação: consultar CONTRATOS-PERMISSOES.md e catalogo-proposto-v2.json para o delta reconciliado (41 páginas/131 capacidades/92 chaves), alias de Clientes e gates aprovados em D-014. O levantamento abaixo é a evidência histórica preservada.
+
 Referência: 08/12/2026. **40 páginas** do App Router, incluindo redirecionamentos, Auth e laboratórios. Não contar APIs como páginas. `inventario-estatico.json` contém grafo de imports, símbolos, consultas, controles e linhas; `inventario-funcional.json` conserva os registros estruturados completos. A análise é estática: nenhuma tela foi homologada em navegador nesta etapa.
 
 Capacidade é uma operação de negócio ou fluxo técnico, não cada campo/botão. As ações auxiliares são descritas na interface e herdam o direito da capacidade. A matriz distingue capacidades independentes de simples visualização. Nenhum perfil recebeu concessão.

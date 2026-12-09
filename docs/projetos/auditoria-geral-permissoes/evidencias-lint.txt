@@ -169,4 +169,3 @@ TEMP_AUDITORIA\check\src\lib\sgi\classificar-vendas.ts
 
 ✖ 69 problems (13 errors, 56 warnings)
   5 errors and 0 warnings potentially fixable with the `--fix` option.
-

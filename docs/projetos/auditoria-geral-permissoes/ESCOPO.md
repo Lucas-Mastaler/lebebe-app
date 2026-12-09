@@ -1,8 +1,8 @@
 # Escopo — Auditoria geral e evolução de permissões
 
-**Estado:** RASCUNHO
+**Estado:** APROVADO — direção arquitetural e recorte de preparação/estabilização (D-014); implementação estrutural de permissões aguarda autorização
 
-Auditoria e planejamento autorizados em 08/12/2026. Complexidade grande; risco crítico por autorização, custos e fluxos operacionais. Esta etapa entrega diagnóstico verificável e plano para revisão. Implementação futura depende de aprovação explícita.
+Auditoria e planejamento autorizados em 08/12/2026. Complexidade grande; risco crítico por autorização, custos e fluxos operacionais. Diagnóstico revisado. A etapa corrente prepara DEV/base e corrige falhas técnicas locais, conforme D-014; preserva os entregáveis anteriores. O novo sistema de permissões continua sem autorização de ativação.
 
 ## Objetivos
 
@@ -14,7 +14,7 @@ Auditoria e planejamento autorizados em 08/12/2026. Complexidade grande; risco c
 
 ## Limites e invariantes
 
-Somente documentos deste projeto e registro necessário no índice do Harness podem persistir. Sem código funcional, migration, configuração, dados, usuários, infraestrutura, integrações, atualização de dependências/lockfiles, commit, push ou deploy. Temporários próprios devem ser removidos. Preservar diffs preexistentes. Consultas remotas em transação READ ONLY, sem dados pessoais ou comerciais desnecessários.
+Recorte vigente D-014: configuração DEV isolada e ignorada, proteção de ambiente/transporte, inspeção de metadados, reconciliação, ensaios e migration DEV comprovada/aditiva, correções técnicas localizadas, testes puros/contratos, commits e PR Draft. Sem alteração PROD, deploy, merge, reset, atualização de dependências/lock, mudança comercial ou ativação de novas permissões. A implementação estrutural futura exige revisão do catálogo/contratos e autorização própria. Consultas remotas de diagnóstico em READ ONLY, sem dados pessoais/comerciais desnecessários. D-001/D-012 são limites históricos substituídos somente nesse recorte.
 
 Preservar regras de Recebimento (NF es, volumes/OS, divergências, timer/pausas, finalização/cancelamento, SKU, Sheets/Calendar), SGI como origem primária comercial, sigilo de custos de consultora/supervisora, superadmin e exceções operacionais. `/procurar-datas`: Frente 0/Controle nesta auditoria; sem avanço do motor/Frente 2, OSRM/Haversine/ranking/frete.
 
@@ -25,8 +25,12 @@ Preservar regras de Recebimento (NF es, volumes/OS, divergências, timer/pausas,
 - Registro único de achados P0–P3, distinguindo confirmação, oportunidade, hipótese e decisão.
 - Diagnóstico dos ambientes, migrations, políticas e integrações com limitações explícitas.
 - Resultados reproduzíveis de verificações e plano multifásico com arquivos, testes, critérios e reversão.
-- STATUS em PLANEJAMENTO, diagnóstico aguardando revisão/aprovação; lacunas não podem ser declaradas concluídas.
+- STATUS com recorte técnico entregue, revisão de contratos/autorização estrutural pendente; lacunas não podem ser declaradas concluídas.
 
 ## Fontes de estado
 
 Continuação do projeto já existente no índice; não criar segundo slug. Base local `ae2823ba150d719eb8f2bb056758d0c29c32b5f2`, branch `codex/procurar-datas-encomendas-ferias`, incluindo diffs locais de 08/12/2026. A base local não prova paridade com produção. Evidências de banco são capturas datadas; revalidar drift somente antes de implementar.
+
+## Base vigente da preparação
+
+Main/PROD 9ea091ef7 e worktree exclusiva da PR #4; o estado ae2823ba acima é a fonte histórica da auditoria. PREPARACAO-BASE e snapshots de09/12 registram o delta sem reinvestigar arquivos intactos.

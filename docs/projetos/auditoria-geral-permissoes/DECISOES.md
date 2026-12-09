@@ -1,5 +1,17 @@
 # Decisões — Evolução de permissões, desempenho e confiabilidade
 
+D-001 a D-013 conservam o texto histórico do diagnóstico. D-014 prevalece no recorte técnico aprovado; pendências operacionais continuam explícitas.
+
+## D-014 — Aprovação arquitetural e autorização da preparação/estabilização
+
+Data: 08/12/2026. **APROVADA por pedido explícito do usuário.** Supersede os limites documentais D-001/D-012 exclusivamente neste recorte. A direção D-003/D-010/D-011 foi aprovada: um perfil por usuário; exceções individuais; catálogo central de capacidades; autenticação e acessos legítimos preservados; capacidades novas bloqueadas até liberação; atualização sem novo login dentro dos limites técnicos; auditoria administrativa; migração progressiva; sigilo de custos e whitelist inicial do Recebimento preservados. A quantidade proposta é razoável, com eliminação de duplicidade entre direitos equivalentes de visualizar página/consultar.
+
+Autorizados: recuperar DEV sem custo/plano novo; configuração DEV ignorada e isolada; manifesto real de migrations; ensaios locais; correções técnicas confirmadas, localizadas e de baixo risco; triagem sem atualizar dependências/lock; contratos/testes puros de permissões, sem ativação estrutural. Migration DEV somente aditiva, necessária, sem conflito, ensaiada e com recuperação documentada. Commits por finalidade e atualização da PR #4 em Draft autorizados.
+
+Permanecem proibidos: escrita/migration/configuração PROD, deploy, merge, reset, promoção de projetos alheios, alteração de regras operacionais, atualização generalizada de dependências, ativar novas permissões ou migrar telas. D-004 (horários/continuidade), D-007 (laboratórios) e D-013 (status Pedidos) continuam pendentes; não resolver unilateralmente.
+
+Ordem aprovada: F0 preparação/reconciliação → F0B estabilização/triagem → arquitetura → interface → migração por módulo → confiabilidade → desempenho → homologação → publicação controlada. Preparação não equivale à autorização de implementar o novo sistema de permissões.
+
 ## D-001 — Somente investigação, documentação e checks seguros
 
 Data: 08/12/2026. **APROVADA pelo pedido atual.**
@@ -59,3 +71,9 @@ Definir se a janela bloqueia somente início ou também continuidade/finalizaç�
 **PENDENTE.** status-fluxo.ts:84 documenta restrição intencional somente de UX: após RASCUNHO, o botão aparece para gestao/pos_venda/superadmin, mas a API admite os outros perfis que passam módulo/escopo/estado/versão. Em RASCUNHO o avanço é mostrado a todos que já acessam.
 
 Definir se a nova capacidade pós-venda reproduz o acesso de backend ou formaliza a lista operacional da UI. Essa decisão altera a carga de compatibilidade e precisa de aprovação explícita; não converter comentário de UX em proibição já existente.
+
+## D-015 — Base, proteção e aditivo DEV executados
+
+09/12/2026. **DECISÃO TÉCNICA APLICADA dentro de D-014**, não aprovação de nova regra. Candidata usa main/PROD9ea091ef7 + entregas desta PR; sem integrar SGI/Mère/Prancheta locais. Ambiente isolado usa somente credenciais DEV existentes; runners bloqueiam efeitos externos e escritas remotas durante preparação. Uma migration nova e aditiva de categorias foi ensaiada/aplicada somente DEV, registro20261209015235; fingerprints SGI preservados. Histórico não reparado. Supressão `git.deploymentEnabled` em vercel.json é restrita a codex/auditoria-geral-permissoes para cumprir push sem deployment automático; main/outras branches/crons/variáveis Vercel não alterados.
+
+Catálogo consolidado unifica a consulta de Clientes e acrescenta a tela de vigentes já publicada:41 páginas/131 capacidades/92 chaves. É proposta/teste documental, sem novo grant. Detalhes em CONTRATOS-PERMISSOES/PREPARACAO-BASE. DEV integralmente equivalente e login/fluxo operacional não são declarados validados.

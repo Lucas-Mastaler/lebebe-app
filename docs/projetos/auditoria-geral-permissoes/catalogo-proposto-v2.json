@@ -1,0 +1,2866 @@
+{
+  "state": "PROPOSTA PARA REVISAO — não consumida pela aplicação",
+  "base": "9ea091ef7",
+  "historicalPages": 40,
+  "candidatePages": 41,
+  "capabilities": 131,
+  "keys": 92,
+  "aliases": {
+    "atendimento_presencial_clientes.visualizar": "atendimento_presencial.clientes_visualizar"
+  },
+  "permissions": [
+    {
+      "key": "agendamentos.visualizar",
+      "entries": [
+        {
+          "id": "CAP-012",
+          "key": "agendamentos.visualizar",
+          "module": "agendamentos",
+          "route": "/agendamentos",
+          "description": "Pesquisar, paginar e ler agendamentos",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/components/AgendamentosPage.tsx:10",
+            "src/components/FiltrosAgendamentos.tsx:38",
+            "src/components/TabelaAgendamentos.tsx:21",
+            "src/app/api/agendamentos/pesquisar/route.ts:6",
+            "src/app/api/departments/route.ts:10"
+          ],
+          "preservedRules": "Não inventar CRUD de agenda nesta tela.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "atendimento_presencial.clientes_criar",
+      "entries": [
+        {
+          "id": "CAP-095",
+          "key": "atendimento_presencial.clientes_criar",
+          "module": "atendimento_presencial_ficha",
+          "route": "/atendimento-presencial/prancheta",
+          "description": "Cadastrar cliente",
+          "requires": [
+            "atendimento_presencial_ficha.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/atendimento-presencial/prancheta/FichaPageClient.tsx:178",
+            "src/app/atendimento-presencial/prancheta/CriancasCadastradas.tsx:19",
+            "src/components/atendimento-presencial/ProdutosEssenciais.tsx:20",
+            "src/components/atendimento-presencial/NegociacoesPanel.tsx:23",
+            "src/components/atendimento-presencial/HistoricoClienteModal.tsx:47",
+            "src/lib/atendimento-presencial/rascunhos.ts:31",
+            "src/app/api/atendimento-presencial/clientes/route.ts:147"
+          ],
+          "preservedRules": "Expiração rascunho5d, versões, validação de conclusão e recusa telefone; dados de crianças só no contexto; essenciais atuais vs snapshot histórico; negociação e SGI não redefinidos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        },
+        {
+          "id": "CAP-110",
+          "key": "atendimento_presencial.clientes_criar",
+          "module": "atendimento_presencial_clientes",
+          "route": "/atendimento-presencial/clientes",
+          "description": "Cadastrar cliente",
+          "requires": [
+            "atendimento_presencial.clientes_visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/atendimento-presencial/clientes/PageClient.tsx:62",
+            "src/components/atendimento-presencial/EditarClienteDialog.tsx:24",
+            "src/components/atendimento-presencial/HistoricoClienteModal.tsx:47",
+            "src/app/api/atendimento-presencial/clientes/route.ts:147"
+          ],
+          "preservedRules": "Normalização de telefone/unicidade/versionamento, dados de crianças minimizados; nenhuma exclusão de cliente confirmada na UI.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "atendimento_presencial.clientes_editar",
+      "entries": [
+        {
+          "id": "CAP-096",
+          "key": "atendimento_presencial.clientes_editar",
+          "module": "atendimento_presencial_ficha",
+          "route": "/atendimento-presencial/prancheta",
+          "description": "Editar cliente e telefone",
+          "requires": [
+            "atendimento_presencial_ficha.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/atendimento-presencial/prancheta/FichaPageClient.tsx:178",
+            "src/app/atendimento-presencial/prancheta/CriancasCadastradas.tsx:19",
+            "src/components/atendimento-presencial/ProdutosEssenciais.tsx:20",
+            "src/components/atendimento-presencial/NegociacoesPanel.tsx:23",
+            "src/components/atendimento-presencial/HistoricoClienteModal.tsx:47",
+            "src/lib/atendimento-presencial/rascunhos.ts:31",
+            "src/app/api/atendimento-presencial/clientes/[id]/route.ts:31"
+          ],
+          "preservedRules": "Expiração rascunho5d, versões, validação de conclusão e recusa telefone; dados de crianças só no contexto; essenciais atuais vs snapshot histórico; negociação e SGI não redefinidos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        },
+        {
+          "id": "CAP-111",
+          "key": "atendimento_presencial.clientes_editar",
+          "module": "atendimento_presencial_clientes",
+          "route": "/atendimento-presencial/clientes",
+          "description": "Editar cliente",
+          "requires": [
+            "atendimento_presencial.clientes_visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/atendimento-presencial/clientes/PageClient.tsx:62",
+            "src/components/atendimento-presencial/EditarClienteDialog.tsx:24",
+            "src/components/atendimento-presencial/HistoricoClienteModal.tsx:47",
+            "src/app/api/atendimento-presencial/clientes/[id]/route.ts:31"
+          ],
+          "preservedRules": "Normalização de telefone/unicidade/versionamento, dados de crianças minimizados; nenhuma exclusão de cliente confirmada na UI.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "atendimento_presencial.clientes_visualizar",
+      "entries": [
+        {
+          "id": "CAP-094",
+          "key": "atendimento_presencial.clientes_visualizar",
+          "module": "atendimento_presencial_ficha",
+          "route": "/atendimento-presencial/prancheta",
+          "description": "Consultar e selecionar cliente",
+          "requires": [
+            "atendimento_presencial_ficha.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/atendimento-presencial/prancheta/FichaPageClient.tsx:178",
+            "src/app/atendimento-presencial/prancheta/CriancasCadastradas.tsx:19",
+            "src/components/atendimento-presencial/ProdutosEssenciais.tsx:20",
+            "src/components/atendimento-presencial/NegociacoesPanel.tsx:23",
+            "src/components/atendimento-presencial/HistoricoClienteModal.tsx:47",
+            "src/lib/atendimento-presencial/rascunhos.ts:31",
+            "src/app/api/atendimento-presencial/clientes/route.ts:147",
+            "src/app/api/atendimento-presencial/clientes/[id]/route.ts:31"
+          ],
+          "preservedRules": "Expiração rascunho5d, versões, validação de conclusão e recusa telefone; dados de crianças só no contexto; essenciais atuais vs snapshot histórico; negociação e SGI não redefinidos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        },
+        {
+          "id": "CAP-108",
+          "key": "atendimento_presencial.clientes_visualizar",
+          "module": "atendimento_presencial_clientes",
+          "route": "/atendimento-presencial/clientes",
+          "description": "Abrir cadastro de clientes",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/app/atendimento-presencial/clientes/PageClient.tsx:62",
+            "src/components/atendimento-presencial/EditarClienteDialog.tsx:24",
+            "src/components/atendimento-presencial/HistoricoClienteModal.tsx:47",
+            "src/app/api/atendimento-presencial/clientes/route.ts:27",
+            "src/app/api/atendimento-presencial/clientes/[id]/criancas/route.ts:5",
+            "src/app/api/atendimento-presencial/clientes/[id]/essenciais/route.ts:7",
+            "src/app/api/atendimento-presencial/clientes/[id]/historico/route.ts:18",
+            "src/app/api/atendimento-presencial/clientes/[id]/route.ts:11"
+          ],
+          "preservedRules": "Normalização de telefone/unicidade/versionamento, dados de crianças minimizados; nenhuma exclusão de cliente confirmada na UI.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        },
+        {
+          "id": "CAP-109",
+          "key": "atendimento_presencial.clientes_visualizar",
+          "module": "atendimento_presencial_clientes",
+          "route": "/atendimento-presencial/clientes",
+          "description": "Pesquisar e paginar clientes",
+          "requires": [],
+          "independent": true,
+          "sources": [
+            "src/app/atendimento-presencial/clientes/PageClient.tsx:62",
+            "src/components/atendimento-presencial/EditarClienteDialog.tsx:24",
+            "src/components/atendimento-presencial/HistoricoClienteModal.tsx:47",
+            "src/app/api/atendimento-presencial/clientes/route.ts:147",
+            "src/app/api/atendimento-presencial/clientes/[id]/route.ts:31"
+          ],
+          "preservedRules": "Normalização de telefone/unicidade/versionamento, dados de crianças minimizados; nenhuma exclusão de cliente confirmada na UI.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "atendimento_presencial.concluir",
+      "entries": [
+        {
+          "id": "CAP-100",
+          "key": "atendimento_presencial.concluir",
+          "module": "atendimento_presencial_ficha",
+          "route": "/atendimento-presencial/prancheta",
+          "description": "Concluir atendimento",
+          "requires": [
+            "atendimento_presencial_ficha.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/atendimento-presencial/prancheta/FichaPageClient.tsx:178",
+            "src/app/atendimento-presencial/prancheta/CriancasCadastradas.tsx:19",
+            "src/components/atendimento-presencial/ProdutosEssenciais.tsx:20",
+            "src/components/atendimento-presencial/NegociacoesPanel.tsx:23",
+            "src/components/atendimento-presencial/HistoricoClienteModal.tsx:47",
+            "src/lib/atendimento-presencial/rascunhos.ts:31",
+            "src/app/api/atendimento-presencial/atendimentos/[id]/concluir/route.ts:113"
+          ],
+          "preservedRules": "Expiração rascunho5d, versões, validação de conclusão e recusa telefone; dados de crianças só no contexto; essenciais atuais vs snapshot histórico; negociação e SGI não redefinidos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "atendimento_presencial.criancas_gerenciar",
+      "entries": [
+        {
+          "id": "CAP-098",
+          "key": "atendimento_presencial.criancas_gerenciar",
+          "module": "atendimento_presencial_ficha",
+          "route": "/atendimento-presencial/prancheta",
+          "description": "Cadastrar ou vincular criança",
+          "requires": [
+            "atendimento_presencial_ficha.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/atendimento-presencial/prancheta/FichaPageClient.tsx:178",
+            "src/app/atendimento-presencial/prancheta/CriancasCadastradas.tsx:19",
+            "src/components/atendimento-presencial/ProdutosEssenciais.tsx:20",
+            "src/components/atendimento-presencial/NegociacoesPanel.tsx:23",
+            "src/components/atendimento-presencial/HistoricoClienteModal.tsx:47",
+            "src/lib/atendimento-presencial/rascunhos.ts:31",
+            "src/app/api/atendimento-presencial/clientes/[id]/criancas/route.ts:48"
+          ],
+          "preservedRules": "Expiração rascunho5d, versões, validação de conclusão e recusa telefone; dados de crianças só no contexto; essenciais atuais vs snapshot histórico; negociação e SGI não redefinidos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "atendimento_presencial.historico_visualizar",
+      "entries": [
+        {
+          "id": "CAP-097",
+          "key": "atendimento_presencial.historico_visualizar",
+          "module": "atendimento_presencial_ficha",
+          "route": "/atendimento-presencial/prancheta",
+          "description": "Consultar histórico e essenciais",
+          "requires": [
+            "atendimento_presencial_ficha.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/atendimento-presencial/prancheta/FichaPageClient.tsx:178",
+            "src/app/atendimento-presencial/prancheta/CriancasCadastradas.tsx:19",
+            "src/components/atendimento-presencial/ProdutosEssenciais.tsx:20",
+            "src/components/atendimento-presencial/NegociacoesPanel.tsx:23",
+            "src/components/atendimento-presencial/HistoricoClienteModal.tsx:47",
+            "src/lib/atendimento-presencial/rascunhos.ts:31",
+            "src/app/api/atendimento-presencial/clientes/[id]/historico/route.ts:33",
+            "src/app/api/atendimento-presencial/clientes/[id]/essenciais/route.ts:8"
+          ],
+          "preservedRules": "Expiração rascunho5d, versões, validação de conclusão e recusa telefone; dados de crianças só no contexto; essenciais atuais vs snapshot histórico; negociação e SGI não redefinidos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        },
+        {
+          "id": "CAP-112",
+          "key": "atendimento_presencial.historico_visualizar",
+          "module": "atendimento_presencial_clientes",
+          "route": "/atendimento-presencial/clientes",
+          "description": "Consultar histórico completo",
+          "requires": [
+            "atendimento_presencial.clientes_visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/atendimento-presencial/clientes/PageClient.tsx:62",
+            "src/components/atendimento-presencial/EditarClienteDialog.tsx:24",
+            "src/components/atendimento-presencial/HistoricoClienteModal.tsx:47",
+            "src/app/api/atendimento-presencial/clientes/[id]/historico/route.ts:33",
+            "src/app/api/atendimento-presencial/clientes/[id]/essenciais/route.ts:8"
+          ],
+          "preservedRules": "Normalização de telefone/unicidade/versionamento, dados de crianças minimizados; nenhuma exclusão de cliente confirmada na UI.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "atendimento_presencial.negociacoes_corrigir",
+      "entries": [
+        {
+          "id": "CAP-102",
+          "key": "atendimento_presencial.negociacoes_corrigir",
+          "module": "atendimento_presencial_ficha",
+          "route": "/atendimento-presencial/prancheta",
+          "description": "Corrigir vínculo ou anular venda digital",
+          "requires": [
+            "atendimento_presencial_ficha.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/atendimento-presencial/prancheta/FichaPageClient.tsx:178",
+            "src/app/atendimento-presencial/prancheta/CriancasCadastradas.tsx:19",
+            "src/components/atendimento-presencial/ProdutosEssenciais.tsx:20",
+            "src/components/atendimento-presencial/NegociacoesPanel.tsx:23",
+            "src/components/atendimento-presencial/HistoricoClienteModal.tsx:47",
+            "src/lib/atendimento-presencial/rascunhos.ts:31",
+            "src/app/api/atendimento-presencial/negociacoes/route.ts:15"
+          ],
+          "preservedRules": "Expiração rascunho5d, versões, validação de conclusão e recusa telefone; dados de crianças só no contexto; essenciais atuais vs snapshot histórico; negociação e SGI não redefinidos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        },
+        {
+          "id": "CAP-107",
+          "key": "atendimento_presencial.negociacoes_corrigir",
+          "module": "atendimento_presencial_registros",
+          "route": "/atendimento-presencial/registros",
+          "description": "Corrigir resultado e vínculo de venda",
+          "requires": [
+            "atendimento_presencial_registros.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/atendimento-presencial/registros/RegistrosPageClient.tsx:165",
+            "src/components/atendimento-presencial/DetalhesAtendimentoDialog.tsx:33",
+            "src/app/api/atendimento-presencial/negociacoes/route.ts:15"
+          ],
+          "preservedRules": "Preservar janela temporal e autoria/unidade, snapshots essenciais/estado atual e negociação, formulário inválido não se torna válido por permissão.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "atendimento_presencial.negociacoes_operar",
+      "entries": [
+        {
+          "id": "CAP-101",
+          "key": "atendimento_presencial.negociacoes_operar",
+          "module": "atendimento_presencial_ficha",
+          "route": "/atendimento-presencial/prancheta",
+          "description": "Operar negociação e retorno",
+          "requires": [
+            "atendimento_presencial_ficha.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/atendimento-presencial/prancheta/FichaPageClient.tsx:178",
+            "src/app/atendimento-presencial/prancheta/CriancasCadastradas.tsx:19",
+            "src/components/atendimento-presencial/ProdutosEssenciais.tsx:20",
+            "src/components/atendimento-presencial/NegociacoesPanel.tsx:23",
+            "src/components/atendimento-presencial/HistoricoClienteModal.tsx:47",
+            "src/lib/atendimento-presencial/rascunhos.ts:31",
+            "src/app/api/atendimento-presencial/negociacoes/route.ts:15"
+          ],
+          "preservedRules": "Expiração rascunho5d, versões, validação de conclusão e recusa telefone; dados de crianças só no contexto; essenciais atuais vs snapshot histórico; negociação e SGI não redefinidos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "atendimento_presencial.rascunhos_operar",
+      "entries": [
+        {
+          "id": "CAP-093",
+          "key": "atendimento_presencial.rascunhos_operar",
+          "module": "atendimento_presencial_ficha",
+          "route": "/atendimento-presencial/prancheta",
+          "description": "Criar, salvar e retomar rascunho",
+          "requires": [
+            "atendimento_presencial_ficha.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/atendimento-presencial/prancheta/FichaPageClient.tsx:178",
+            "src/app/atendimento-presencial/prancheta/CriancasCadastradas.tsx:19",
+            "src/components/atendimento-presencial/ProdutosEssenciais.tsx:20",
+            "src/components/atendimento-presencial/NegociacoesPanel.tsx:23",
+            "src/components/atendimento-presencial/HistoricoClienteModal.tsx:47",
+            "src/lib/atendimento-presencial/rascunhos.ts:31",
+            "src/app/api/atendimento-presencial/atendimentos/rascunhos/route.ts:93",
+            "src/app/api/atendimento-presencial/atendimentos/[id]/rascunho/route.ts:95"
+          ],
+          "preservedRules": "Expiração rascunho5d, versões, validação de conclusão e recusa telefone; dados de crianças só no contexto; essenciais atuais vs snapshot histórico; negociação e SGI não redefinidos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        },
+        {
+          "id": "CAP-099",
+          "key": "atendimento_presencial.rascunhos_operar",
+          "module": "atendimento_presencial_ficha",
+          "route": "/atendimento-presencial/prancheta",
+          "description": "Registrar interesses e respostas essenciais",
+          "requires": [
+            "atendimento_presencial_ficha.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/atendimento-presencial/prancheta/FichaPageClient.tsx:178",
+            "src/app/atendimento-presencial/prancheta/CriancasCadastradas.tsx:19",
+            "src/components/atendimento-presencial/ProdutosEssenciais.tsx:20",
+            "src/components/atendimento-presencial/NegociacoesPanel.tsx:23",
+            "src/components/atendimento-presencial/HistoricoClienteModal.tsx:47",
+            "src/lib/atendimento-presencial/rascunhos.ts:31",
+            "src/app/api/atendimento-presencial/atendimentos/rascunhos/route.ts:93",
+            "src/app/api/atendimento-presencial/atendimentos/[id]/rascunho/route.ts:95"
+          ],
+          "preservedRules": "Expiração rascunho5d, versões, validação de conclusão e recusa telefone; dados de crianças só no contexto; essenciais atuais vs snapshot histórico; negociação e SGI não redefinidos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        },
+        {
+          "id": "CAP-105",
+          "key": "atendimento_presencial.rascunhos_operar",
+          "module": "atendimento_presencial_registros",
+          "route": "/atendimento-presencial/registros",
+          "description": "Consultar e retomar rascunhos",
+          "requires": [
+            "atendimento_presencial_ficha.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/atendimento-presencial/registros/RegistrosPageClient.tsx:165",
+            "src/components/atendimento-presencial/DetalhesAtendimentoDialog.tsx:33",
+            "src/app/api/atendimento-presencial/atendimentos/rascunhos/route.ts:93",
+            "src/app/api/atendimento-presencial/atendimentos/[id]/rascunho/route.ts:95"
+          ],
+          "preservedRules": "Preservar janela temporal e autoria/unidade, snapshots essenciais/estado atual e negociação, formulário inválido não se torna válido por permissão.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "atendimento_presencial.registros_editar",
+      "entries": [
+        {
+          "id": "CAP-106",
+          "key": "atendimento_presencial.registros_editar",
+          "module": "atendimento_presencial_registros",
+          "route": "/atendimento-presencial/registros",
+          "description": "Editar atendimento salvo",
+          "requires": [
+            "atendimento_presencial_registros.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/atendimento-presencial/registros/RegistrosPageClient.tsx:165",
+            "src/components/atendimento-presencial/DetalhesAtendimentoDialog.tsx:33",
+            "src/app/api/atendimento-presencial/atendimentos/[id]/route.ts:141"
+          ],
+          "preservedRules": "Preservar janela temporal e autoria/unidade, snapshots essenciais/estado atual e negociação, formulário inválido não se torna válido por permissão.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "atendimento_presencial_ficha.visualizar",
+      "entries": [
+        {
+          "id": "CAP-103",
+          "key": "atendimento_presencial_ficha.visualizar",
+          "module": "atendimento_presencial_ficha",
+          "route": "/atendimento-presencial/prancheta",
+          "description": "Consultar enxoval e materiais vigentes",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/app/atendimento-presencial/prancheta/FichaPageClient.tsx:178",
+            "src/app/atendimento-presencial/prancheta/CriancasCadastradas.tsx:19",
+            "src/components/atendimento-presencial/ProdutosEssenciais.tsx:20",
+            "src/components/atendimento-presencial/NegociacoesPanel.tsx:23",
+            "src/components/atendimento-presencial/HistoricoClienteModal.tsx:47",
+            "src/lib/atendimento-presencial/rascunhos.ts:31",
+            "src/app/api/atendimento-presencial/atendimentos/rascunhos/route.ts:24",
+            "src/app/api/atendimento-presencial/atendimentos/route.ts:25",
+            "src/app/api/atendimento-presencial/atendimentos/[id]/concluir/route.ts:15",
+            "src/app/api/atendimento-presencial/atendimentos/[id]/rascunho/route.ts:17",
+            "src/app/api/atendimento-presencial/atendimentos/[id]/route.ts:25",
+            "src/app/api/atendimento-presencial/clientes/route.ts:27",
+            "src/app/api/atendimento-presencial/clientes/[id]/criancas/route.ts:5",
+            "src/app/api/atendimento-presencial/clientes/[id]/essenciais/route.ts:7",
+            "src/app/api/atendimento-presencial/clientes/[id]/historico/route.ts:18",
+            "src/app/api/atendimento-presencial/clientes/[id]/route.ts:11",
+            "src/app/api/atendimento-presencial/consultoras-recentes/route.ts:6",
+            "src/app/api/atendimento-presencial/fluxo-lojas/atendimentos/route.ts:2",
+            "src/app/api/atendimento-presencial/fluxo-lojas/atendimentos/[id]/route.ts:2",
+            "src/app/api/atendimento-presencial/fluxo-lojas/atualizar/route.ts:2",
+            "src/app/api/atendimento-presencial/fluxo-lojas/route.ts:2",
+            "src/app/api/atendimento-presencial/negociacoes/route.ts:12",
+            "src/app/api/promocoes-mes/vigentes/route.ts:3"
+          ],
+          "preservedRules": "Expiração rascunho5d, versões, validação de conclusão e recusa telefone; dados de crianças só no contexto; essenciais atuais vs snapshot histórico; negociação e SGI não redefinidos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "atendimento_presencial_fluxo_lojas.atualizar",
+      "entries": [
+        {
+          "id": "CAP-114",
+          "key": "atendimento_presencial_fluxo_lojas.atualizar",
+          "module": "atendimento_presencial_fluxo_lojas",
+          "route": "/atendimento-presencial/fluxo-lojas",
+          "description": "Forçar atualização externa",
+          "requires": [
+            "atendimento_presencial_fluxo_lojas.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/atendimento-presencial/fluxo-lojas/PageClient.tsx:24",
+            "src/app/atendimento-presencial/fluxo-lojas/FlowOverview.tsx:11",
+            "src/app/atendimento-presencial/fluxo-lojas/FlowAudit.tsx:9",
+            "src/lib/altervision/service.ts:7",
+            "src/app/api/atendimento-presencial/fluxo-lojas/atualizar/route.ts:4"
+          ],
+          "preservedRules": "Contagem ajustada e metodologia AlterVision/SGI/Prancheta preservadas; não igualar visitas e atendimentos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "atendimento_presencial_fluxo_lojas.visualizar",
+      "entries": [
+        {
+          "id": "CAP-113",
+          "key": "atendimento_presencial_fluxo_lojas.visualizar",
+          "module": "atendimento_presencial_fluxo_lojas",
+          "route": "/atendimento-presencial/fluxo-lojas",
+          "description": "Consultar comparação e auditoria",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/app/atendimento-presencial/fluxo-lojas/PageClient.tsx:24",
+            "src/app/atendimento-presencial/fluxo-lojas/FlowOverview.tsx:11",
+            "src/app/atendimento-presencial/fluxo-lojas/FlowAudit.tsx:9",
+            "src/lib/altervision/service.ts:7",
+            "src/app/api/atendimento-presencial/fluxo-lojas/atendimentos/route.ts:2",
+            "src/app/api/atendimento-presencial/fluxo-lojas/atendimentos/[id]/route.ts:2",
+            "src/app/api/atendimento-presencial/fluxo-lojas/atualizar/route.ts:2",
+            "src/app/api/atendimento-presencial/fluxo-lojas/route.ts:2"
+          ],
+          "preservedRules": "Contagem ajustada e metodologia AlterVision/SGI/Prancheta preservadas; não igualar visitas e atendimentos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "atendimento_presencial_registros.visualizar",
+      "entries": [
+        {
+          "id": "CAP-104",
+          "key": "atendimento_presencial_registros.visualizar",
+          "module": "atendimento_presencial_registros",
+          "route": "/atendimento-presencial/registros",
+          "description": "Consultar salvos e detalhe",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/app/atendimento-presencial/registros/RegistrosPageClient.tsx:165",
+            "src/components/atendimento-presencial/DetalhesAtendimentoDialog.tsx:33",
+            "src/app/api/atendimento-presencial/atendimentos/rascunhos/route.ts:24",
+            "src/app/api/atendimento-presencial/atendimentos/route.ts:25",
+            "src/app/api/atendimento-presencial/atendimentos/[id]/concluir/route.ts:15",
+            "src/app/api/atendimento-presencial/atendimentos/[id]/rascunho/route.ts:17",
+            "src/app/api/atendimento-presencial/atendimentos/[id]/route.ts:25",
+            "src/app/api/atendimento-presencial/negociacoes/route.ts:12",
+            "src/app/api/atendimento-presencial/clientes/route.ts:27",
+            "src/app/api/atendimento-presencial/clientes/[id]/criancas/route.ts:5",
+            "src/app/api/atendimento-presencial/clientes/[id]/essenciais/route.ts:7",
+            "src/app/api/atendimento-presencial/clientes/[id]/historico/route.ts:18",
+            "src/app/api/atendimento-presencial/clientes/[id]/route.ts:11"
+          ],
+          "preservedRules": "Preservar janela temporal e autoria/unidade, snapshots essenciais/estado atual e negociação, formulário inválido não se torna válido por permissão.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "chamados_finalizados.observacoes_editar",
+      "entries": [
+        {
+          "id": "CAP-016",
+          "key": "chamados_finalizados.observacoes_editar",
+          "module": "chamados_finalizados",
+          "route": "/chamados-finalizados",
+          "description": "Editar observação de contato",
+          "requires": [
+            "chamados_finalizados.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/chamados-finalizados/PageClient.tsx:13",
+            "src/components/chamados/TabelaChamadosFinalizados.tsx:18",
+            "src/components/chamados/ModalAgendamentosCliente.tsx:27",
+            "src/app/api/usuarios-info/route.ts:8"
+          ],
+          "preservedRules": "Observação tem limite de 100 caracteres; não conceder operações em chamados inexistentes nesta UI.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "chamados_finalizados.visualizar",
+      "entries": [
+        {
+          "id": "CAP-015",
+          "key": "chamados_finalizados.visualizar",
+          "module": "chamados_finalizados",
+          "route": "/chamados-finalizados",
+          "description": "Pesquisar chamados e agendamentos vinculados",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/app/chamados-finalizados/PageClient.tsx:13",
+            "src/components/chamados/TabelaChamadosFinalizados.tsx:18",
+            "src/components/chamados/ModalAgendamentosCliente.tsx:27",
+            "src/app/api/chamados-finalizados/agendamentos/route.ts:16",
+            "src/app/api/chamados-finalizados/pesquisar/route.ts:6",
+            "src/app/api/usuarios-info/route.ts:5"
+          ],
+          "preservedRules": "Observação tem limite de 100 caracteres; não conceder operações em chamados inexistentes nesta UI.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "configuracoes_procurar_datas.editar",
+      "entries": [
+        {
+          "id": "CAP-070",
+          "key": "configuracoes_procurar_datas.editar",
+          "module": "configuracoes_procurar_datas",
+          "route": "/configuracoes/procurar-datas",
+          "description": "Editar parâmetro",
+          "requires": [
+            "configuracoes_procurar_datas.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/configuracoes/procurar-datas/PageClient.tsx:71",
+            "src/app/api/configuracoes/procurar-datas/[chave]/route.ts:29"
+          ],
+          "preservedRules": "Parâmetros são regras operacionais: aprovação específica para qualquer alteração; Frente 0 não autoriza ajuste.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "configuracoes_procurar_datas.importar",
+      "entries": [
+        {
+          "id": "CAP-071",
+          "key": "configuracoes_procurar_datas.importar",
+          "module": "configuracoes_procurar_datas",
+          "route": "/configuracoes/procurar-datas",
+          "description": "Importar configuração da planilha",
+          "requires": [
+            "configuracoes_procurar_datas.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/configuracoes/procurar-datas/PageClient.tsx:71",
+            "src/app/api/configuracoes/procurar-datas/importar/route.ts:22"
+          ],
+          "preservedRules": "Parâmetros são regras operacionais: aprovação específica para qualquer alteração; Frente 0 não autoriza ajuste.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "configuracoes_procurar_datas.visualizar",
+      "entries": [
+        {
+          "id": "CAP-069",
+          "key": "configuracoes_procurar_datas.visualizar",
+          "module": "configuracoes_procurar_datas",
+          "route": "/configuracoes/procurar-datas",
+          "description": "Consultar configuração e comparação",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/app/configuracoes/procurar-datas/PageClient.tsx:71",
+            "src/app/api/configuracoes/procurar-datas/auditoria/route.ts:5",
+            "src/app/api/configuracoes/procurar-datas/config-normalizada/route.ts:5",
+            "src/app/api/configuracoes/procurar-datas/importar/route.ts:5",
+            "src/app/api/configuracoes/procurar-datas/route.ts:6",
+            "src/app/api/configuracoes/procurar-datas/snapshot/route.ts:5",
+            "src/app/api/configuracoes/procurar-datas/[chave]/route.ts:9"
+          ],
+          "preservedRules": "Parâmetros são regras operacionais: aprovação específica para qualquer alteração; Frente 0 não autoriza ajuste.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "dashboard.visualizar",
+      "entries": [
+        {
+          "id": "CAP-014",
+          "key": "dashboard.visualizar",
+          "module": "dashboard",
+          "route": "/dashboard",
+          "description": "Consultar métricas e detalhamento",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/app/dashboard/PageClient.tsx:48",
+            "src/components/dashboard/FiltrosDashboard.tsx:51",
+            "src/app/api/dashboard/estatisticas/route.ts:5",
+            "src/app/api/dashboard/estatisticas/servicos/route.ts:5",
+            "src/app/api/dashboard/pesquisar/route.ts:5",
+            "src/app/api/dashboard/vacuo-ativo/route.ts:5"
+          ],
+          "preservedRules": "Não alterar definição de métricas ou períodos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "digisac_finalizacoes_automaticas.configurar",
+      "entries": [
+        {
+          "id": "CAP-023",
+          "key": "digisac_finalizacoes_automaticas.configurar",
+          "module": "digisac_finalizacoes_automaticas",
+          "route": "/digisac/finalizacoes-automaticas",
+          "description": "Habilitar ou desabilitar conexão",
+          "requires": [
+            "digisac_finalizacoes_automaticas.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/digisac/finalizacoes-automaticas/PageClient.tsx:93",
+            "src/app/api/digisac/finalizacoes-automaticas/conexoes/route.ts:18"
+          ],
+          "preservedRules": "Preservar elegibilidade/status, confirmação e resultado individual do lote; cron técnico separado.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "digisac_finalizacoes_automaticas.executar",
+      "entries": [
+        {
+          "id": "CAP-022",
+          "key": "digisac_finalizacoes_automaticas.executar",
+          "module": "digisac_finalizacoes_automaticas",
+          "route": "/digisac/finalizacoes-automaticas",
+          "description": "Executar automação manual",
+          "requires": [
+            "digisac_finalizacoes_automaticas.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/digisac/finalizacoes-automaticas/PageClient.tsx:93",
+            "src/app/api/digisac/finalizacoes-automaticas/executar/route.ts:44"
+          ],
+          "preservedRules": "Preservar elegibilidade/status, confirmação e resultado individual do lote; cron técnico separado.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "digisac_finalizacoes_automaticas.fechar",
+      "entries": [
+        {
+          "id": "CAP-019",
+          "key": "digisac_finalizacoes_automaticas.fechar",
+          "module": "digisac_finalizacoes_automaticas",
+          "route": "/digisac/finalizacoes-automaticas",
+          "description": "Fechar chamado e repetir fechamento",
+          "requires": [
+            "digisac_finalizacoes_automaticas.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/digisac/finalizacoes-automaticas/PageClient.tsx:93",
+            "src/app/api/digisac/finalizacoes-automaticas/[id]/fechar/route.ts:13"
+          ],
+          "preservedRules": "Preservar elegibilidade/status, confirmação e resultado individual do lote; cron técnico separado.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "digisac_finalizacoes_automaticas.fechar_lote",
+      "entries": [
+        {
+          "id": "CAP-020",
+          "key": "digisac_finalizacoes_automaticas.fechar_lote",
+          "module": "digisac_finalizacoes_automaticas",
+          "route": "/digisac/finalizacoes-automaticas",
+          "description": "Fechar selecionados",
+          "requires": [
+            "digisac_finalizacoes_automaticas.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/digisac/finalizacoes-automaticas/PageClient.tsx:93",
+            "src/app/api/digisac/finalizacoes-automaticas/fechar-selecionados/route.ts:37"
+          ],
+          "preservedRules": "Preservar elegibilidade/status, confirmação e resultado individual do lote; cron técnico separado.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "digisac_finalizacoes_automaticas.sincronizar",
+      "entries": [
+        {
+          "id": "CAP-021",
+          "key": "digisac_finalizacoes_automaticas.sincronizar",
+          "module": "digisac_finalizacoes_automaticas",
+          "route": "/digisac/finalizacoes-automaticas",
+          "description": "Registrar pendentes",
+          "requires": [
+            "digisac_finalizacoes_automaticas.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/digisac/finalizacoes-automaticas/PageClient.tsx:93",
+            "src/app/api/digisac/finalizacoes-automaticas/registrar-pendentes/route.ts:176"
+          ],
+          "preservedRules": "Preservar elegibilidade/status, confirmação e resultado individual do lote; cron técnico separado.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "digisac_finalizacoes_automaticas.verificar",
+      "entries": [
+        {
+          "id": "CAP-018",
+          "key": "digisac_finalizacoes_automaticas.verificar",
+          "module": "digisac_finalizacoes_automaticas",
+          "route": "/digisac/finalizacoes-automaticas",
+          "description": "Verificar situação de chamado",
+          "requires": [
+            "digisac_finalizacoes_automaticas.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/digisac/finalizacoes-automaticas/PageClient.tsx:93",
+            "src/app/api/digisac/finalizacoes-automaticas/[id]/verificar-status/route.ts:12"
+          ],
+          "preservedRules": "Preservar elegibilidade/status, confirmação e resultado individual do lote; cron técnico separado.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "digisac_finalizacoes_automaticas.visualizar",
+      "entries": [
+        {
+          "id": "CAP-017",
+          "key": "digisac_finalizacoes_automaticas.visualizar",
+          "module": "digisac_finalizacoes_automaticas",
+          "route": "/digisac/finalizacoes-automaticas",
+          "description": "Consultar histórico e execução",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/app/digisac/finalizacoes-automaticas/PageClient.tsx:93",
+            "src/app/api/digisac/finalizacoes-automaticas/conexoes/route.ts:7",
+            "src/app/api/digisac/finalizacoes-automaticas/diagnostico/route.ts:9",
+            "src/app/api/digisac/finalizacoes-automaticas/execucoes/route.ts:6",
+            "src/app/api/digisac/finalizacoes-automaticas/executar/route.ts:12",
+            "src/app/api/digisac/finalizacoes-automaticas/fechar-selecionados/route.ts:10",
+            "src/app/api/digisac/finalizacoes-automaticas/registrar-pendentes/route.ts:12",
+            "src/app/api/digisac/finalizacoes-automaticas/resumo/route.ts:5",
+            "src/app/api/digisac/finalizacoes-automaticas/route.ts:7",
+            "src/app/api/digisac/finalizacoes-automaticas/[id]/fechar/route.ts:10",
+            "src/app/api/digisac/finalizacoes-automaticas/[id]/verificar-status/route.ts:9"
+          ],
+          "preservedRules": "Preservar elegibilidade/status, confirmação e resultado individual do lote; cron técnico separado.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "financeiro.custos_visualizar",
+      "entries": [
+        {
+          "id": "CAP-043",
+          "key": "financeiro.custos_visualizar",
+          "module": "pedidos_personalizados_gestao",
+          "route": "/pedidos-personalizados",
+          "description": "Ver custo interno",
+          "requires": [
+            "pedidos_personalizados_gestao.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/components/pedidos-personalizados/GestaoPedidosPersonalizados.tsx:93",
+            "src/components/pedidos-personalizados/gestao-modelo.ts:190",
+            "src/lib/pedidos-personalizados/server/contexto.ts:52",
+            "src/lib/pedidos-personalizados/status-fluxo.ts:6",
+            "src/lib/pedidos-personalizados/server/contexto.ts:1",
+            "src/lib/pedidos-personalizados/server/handlers.ts:1",
+            "src/lib/pedidos-personalizados/server/repositorio.ts:1"
+          ],
+          "preservedRules": "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "horarios_agendamentos.visualizar",
+      "entries": [
+        {
+          "id": "CAP-013",
+          "key": "horarios_agendamentos.visualizar",
+          "module": "horarios_agendamentos",
+          "route": "/horarios-agendamentos",
+          "description": "Pesquisar e copiar horários",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/components/HorariosAgendamentosPage.tsx:17",
+            "src/components/FiltrosHorariosAgendamentos.tsx:16",
+            "src/components/ListaHorariosDisponiveis.tsx:7",
+            "src/app/api/digisac/schedule/route.ts:11"
+          ],
+          "preservedRules": "Intervalo de 7min e folga de 6min59s preservados; tela não cria agendamento.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "hub_vendas_gestao.alerta_testar",
+      "entries": [
+        {
+          "id": "CAP-036",
+          "key": "hub_vendas_gestao.alerta_testar",
+          "module": "hub_vendas_recuperacao",
+          "route": "/hub-vendas",
+          "description": "Enviar alerta de teste",
+          "requires": [
+            "hub_vendas_recuperacao.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/hub-vendas/PageClient.tsx:59",
+            "src/lib/auth/module-access.ts:69",
+            "src/app/api/hub-vendas/alertas/teste/route.ts:15"
+          ],
+          "preservedRules": "Máquina de estados, motivos, confirmado=true, limites/gradualidade e cron preservados.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "hub_vendas_gestao.estado_alterar",
+      "entries": [
+        {
+          "id": "CAP-034",
+          "key": "hub_vendas_gestao.estado_alterar",
+          "module": "hub_vendas_recuperacao",
+          "route": "/hub-vendas",
+          "description": "Pausar e reativar automação",
+          "requires": [
+            "hub_vendas_recuperacao.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/hub-vendas/PageClient.tsx:59",
+            "src/lib/auth/module-access.ts:69",
+            "src/app/api/hub-vendas/pausar/route.ts:11",
+            "src/app/api/hub-vendas/reativar/route.ts:11"
+          ],
+          "preservedRules": "Máquina de estados, motivos, confirmado=true, limites/gradualidade e cron preservados.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "hub_vendas_gestao.fila_operar",
+      "entries": [
+        {
+          "id": "CAP-035",
+          "key": "hub_vendas_gestao.fila_operar",
+          "module": "hub_vendas_recuperacao",
+          "route": "/hub-vendas",
+          "description": "Cancelar ou reprocessar fila",
+          "requires": [
+            "hub_vendas_recuperacao.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/hub-vendas/PageClient.tsx:59",
+            "src/lib/auth/module-access.ts:69",
+            "src/app/api/hub-vendas/filas/[id]/acao/route.ts:23"
+          ],
+          "preservedRules": "Máquina de estados, motivos, confirmado=true, limites/gradualidade e cron preservados.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "hub_vendas_gestao.limite_editar",
+      "entries": [
+        {
+          "id": "CAP-033",
+          "key": "hub_vendas_gestao.limite_editar",
+          "module": "hub_vendas_recuperacao",
+          "route": "/hub-vendas",
+          "description": "Alterar limite",
+          "requires": [
+            "hub_vendas_recuperacao.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/hub-vendas/PageClient.tsx:59",
+            "src/lib/auth/module-access.ts:69",
+            "src/app/api/hub-vendas/limite/route.ts:11"
+          ],
+          "preservedRules": "Máquina de estados, motivos, confirmado=true, limites/gradualidade e cron preservados.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "hub_vendas_recuperacao.visualizar",
+      "entries": [
+        {
+          "id": "CAP-032",
+          "key": "hub_vendas_recuperacao.visualizar",
+          "module": "hub_vendas_recuperacao",
+          "route": "/hub-vendas",
+          "description": "Consultar status, período, filas e detalhe",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/app/hub-vendas/PageClient.tsx:59",
+            "src/lib/auth/module-access.ts:69",
+            "src/app/api/hub-vendas/alertas/route.ts:5",
+            "src/app/api/hub-vendas/alertas/teste/route.ts:5",
+            "src/app/api/hub-vendas/filas/route.ts:7",
+            "src/app/api/hub-vendas/filas/[id]/acao/route.ts:9",
+            "src/app/api/hub-vendas/filas/[id]/route.ts:5",
+            "src/app/api/hub-vendas/limite/route.ts:5",
+            "src/app/api/hub-vendas/pausar/route.ts:5",
+            "src/app/api/hub-vendas/reativar/route.ts:5",
+            "src/app/api/hub-vendas/resumo/route.ts:5",
+            "src/app/api/hub-vendas/status/route.ts:6"
+          ],
+          "preservedRules": "Máquina de estados, motivos, confirmado=true, limites/gradualidade e cron preservados.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "inteligencia_comercial.conversas_visualizar",
+      "entries": [
+        {
+          "id": "CAP-025",
+          "key": "inteligencia_comercial.conversas_visualizar",
+          "module": "inteligencia_comercial",
+          "route": "/inteligencia-comercial",
+          "description": "Ler conversas e mensagens",
+          "requires": [
+            "inteligencia_comercial.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/inteligencia-comercial/PageClient.tsx:15",
+            "src/components/inteligencia-comercial/ModalDetalheVenda.tsx:61",
+            "src/components/inteligencia-comercial/ModalObservacoes.tsx:27",
+            "src/hooks/useSyncLote.ts:37",
+            "src/app/api/sgi/digisac/chamados-ciclo/route.ts:7",
+            "src/app/api/sgi/digisac/mensagens/route.ts:7"
+          ],
+          "preservedRules": "SGI primário; ignorar bloco sem cliente; preservar ciclo/janela90, devoluções/pagamentos/troca/frete/desconto; coordenar identidade por filial.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "inteligencia_comercial.ia_executar",
+      "entries": [
+        {
+          "id": "CAP-027",
+          "key": "inteligencia_comercial.ia_executar",
+          "module": "inteligencia_comercial",
+          "route": "/inteligencia-comercial",
+          "description": "Executar e reanalisar IA",
+          "requires": [
+            "inteligencia_comercial.visualizar",
+            "inteligencia_comercial.ia_visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/inteligencia-comercial/PageClient.tsx:15",
+            "src/components/inteligencia-comercial/ModalDetalheVenda.tsx:61",
+            "src/components/inteligencia-comercial/ModalObservacoes.tsx:27",
+            "src/hooks/useSyncLote.ts:37",
+            "src/app/api/sgi/ia/iniciar-analise/route.ts:9",
+            "src/app/api/sgi/ia/processar-proximo/route.ts:24"
+          ],
+          "preservedRules": "SGI primário; ignorar bloco sem cliente; preservar ciclo/janela90, devoluções/pagamentos/troca/frete/desconto; coordenar identidade por filial.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "inteligencia_comercial.ia_visualizar",
+      "entries": [
+        {
+          "id": "CAP-026",
+          "key": "inteligencia_comercial.ia_visualizar",
+          "module": "inteligencia_comercial",
+          "route": "/inteligencia-comercial",
+          "description": "Ler análises existentes",
+          "requires": [
+            "inteligencia_comercial.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/inteligencia-comercial/PageClient.tsx:15",
+            "src/components/inteligencia-comercial/ModalDetalheVenda.tsx:61",
+            "src/components/inteligencia-comercial/ModalObservacoes.tsx:27",
+            "src/hooks/useSyncLote.ts:37",
+            "src/app/api/sgi/ia/analise-status/route.ts:7"
+          ],
+          "preservedRules": "SGI primário; ignorar bloco sem cliente; preservar ciclo/janela90, devoluções/pagamentos/troca/frete/desconto; coordenar identidade por filial.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "inteligencia_comercial.observacoes_criar",
+      "entries": [
+        {
+          "id": "CAP-030",
+          "key": "inteligencia_comercial.observacoes_criar",
+          "module": "inteligencia_comercial",
+          "route": "/inteligencia-comercial",
+          "description": "Adicionar observação",
+          "requires": [
+            "inteligencia_comercial.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/inteligencia-comercial/PageClient.tsx:15",
+            "src/components/inteligencia-comercial/ModalDetalheVenda.tsx:61",
+            "src/components/inteligencia-comercial/ModalObservacoes.tsx:27",
+            "src/hooks/useSyncLote.ts:37",
+            "src/app/api/sgi/observacoes/route.ts:9"
+          ],
+          "preservedRules": "SGI primário; ignorar bloco sem cliente; preservar ciclo/janela90, devoluções/pagamentos/troca/frete/desconto; coordenar identidade por filial.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "inteligencia_comercial.observacoes_excluir",
+      "entries": [
+        {
+          "id": "CAP-031",
+          "key": "inteligencia_comercial.observacoes_excluir",
+          "module": "inteligencia_comercial",
+          "route": "/inteligencia-comercial",
+          "description": "Excluir observação",
+          "requires": [
+            "inteligencia_comercial.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/inteligencia-comercial/PageClient.tsx:15",
+            "src/components/inteligencia-comercial/ModalDetalheVenda.tsx:61",
+            "src/components/inteligencia-comercial/ModalObservacoes.tsx:27",
+            "src/hooks/useSyncLote.ts:37",
+            "src/app/api/sgi/observacoes/[id]/route.ts:8"
+          ],
+          "preservedRules": "SGI primário; ignorar bloco sem cliente; preservar ciclo/janela90, devoluções/pagamentos/troca/frete/desconto; coordenar identidade por filial.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "inteligencia_comercial.sincronizar",
+      "entries": [
+        {
+          "id": "CAP-028",
+          "key": "inteligencia_comercial.sincronizar",
+          "module": "inteligencia_comercial",
+          "route": "/inteligencia-comercial",
+          "description": "Sincronizar DigiSac individualmente",
+          "requires": [
+            "inteligencia_comercial.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/inteligencia-comercial/PageClient.tsx:15",
+            "src/components/inteligencia-comercial/ModalDetalheVenda.tsx:61",
+            "src/components/inteligencia-comercial/ModalObservacoes.tsx:27",
+            "src/hooks/useSyncLote.ts:37",
+            "src/app/api/sgi/digisac/sincronizar-venda/route.ts:10",
+            "src/app/api/sgi/digisac/processar-fila/route.ts:21",
+            "src/app/api/sgi/digisac/sync-status/route.ts:7"
+          ],
+          "preservedRules": "SGI primário; ignorar bloco sem cliente; preservar ciclo/janela90, devoluções/pagamentos/troca/frete/desconto; coordenar identidade por filial.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "inteligencia_comercial.sincronizar_lote",
+      "entries": [
+        {
+          "id": "CAP-029",
+          "key": "inteligencia_comercial.sincronizar_lote",
+          "module": "inteligencia_comercial",
+          "route": "/inteligencia-comercial",
+          "description": "Sincronizar vendas em lote",
+          "requires": [
+            "inteligencia_comercial.visualizar",
+            "inteligencia_comercial.sincronizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/inteligencia-comercial/PageClient.tsx:15",
+            "src/components/inteligencia-comercial/ModalDetalheVenda.tsx:61",
+            "src/components/inteligencia-comercial/ModalObservacoes.tsx:27",
+            "src/hooks/useSyncLote.ts:37",
+            "src/app/api/sgi/digisac/sincronizar-venda/route.ts:10",
+            "src/app/api/sgi/digisac/processar-fila/route.ts:21",
+            "src/app/api/sgi/digisac/sync-status/route.ts:7"
+          ],
+          "preservedRules": "SGI primário; ignorar bloco sem cliente; preservar ciclo/janela90, devoluções/pagamentos/troca/frete/desconto; coordenar identidade por filial.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "inteligencia_comercial.visualizar",
+      "entries": [
+        {
+          "id": "CAP-024",
+          "key": "inteligencia_comercial.visualizar",
+          "module": "inteligencia_comercial",
+          "route": "/inteligencia-comercial",
+          "description": "Consultar vendas, métricas e detalhe",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/app/inteligencia-comercial/PageClient.tsx:15",
+            "src/components/inteligencia-comercial/ModalDetalheVenda.tsx:61",
+            "src/components/inteligencia-comercial/ModalObservacoes.tsx:27",
+            "src/hooks/useSyncLote.ts:37",
+            "src/app/api/sgi/agendamentos-futuros/route.ts:6",
+            "src/app/api/sgi/classificacao-referencia/importar/route.ts:5",
+            "src/app/api/sgi/classificar-pendentes/route.ts:4",
+            "src/app/api/sgi/classificar-vendas/route.ts:5",
+            "src/app/api/sgi/digisac/chamados-ciclo/route.ts:5",
+            "src/app/api/sgi/digisac/mensagens/route.ts:5",
+            "src/app/api/sgi/digisac/processar-fila/route.ts:17",
+            "src/app/api/sgi/digisac/sincronizar-venda/route.ts:6",
+            "src/app/api/sgi/digisac/sync-status/route.ts:5",
+            "src/app/api/sgi/filtros/route.ts:7",
+            "src/app/api/sgi/ia/analise-status/route.ts:5",
+            "src/app/api/sgi/ia/iniciar-analise/route.ts:6",
+            "src/app/api/sgi/ia/processar-proximo/route.ts:21",
+            "src/app/api/sgi/observacoes/cliente/route.ts:5",
+            "src/app/api/sgi/observacoes/route.ts:6",
+            "src/app/api/sgi/observacoes/[id]/route.ts:5",
+            "src/app/api/sgi/vendas/route.ts:7",
+            "src/app/api/sgi/vendas/[numero_lancamento]/route.ts:9"
+          ],
+          "preservedRules": "SGI primário; ignorar bloco sem cliente; preservar ciclo/janela90, devoluções/pagamentos/troca/frete/desconto; coordenar identidade por filial.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "pedidos_personalizados.administrativo_editar",
+      "entries": [
+        {
+          "id": "CAP-046",
+          "key": "pedidos_personalizados.administrativo_editar",
+          "module": "pedidos_personalizados_gestao",
+          "route": "/pedidos-personalizados",
+          "description": "Editar dados administrativos",
+          "requires": [
+            "pedidos_personalizados_gestao.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/components/pedidos-personalizados/GestaoPedidosPersonalizados.tsx:93",
+            "src/components/pedidos-personalizados/gestao-modelo.ts:190",
+            "src/lib/pedidos-personalizados/server/contexto.ts:52",
+            "src/lib/pedidos-personalizados/status-fluxo.ts:6",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/administrativo/route.ts:5"
+          ],
+          "preservedRules": "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "pedidos_personalizados.anexos_gerenciar",
+      "entries": [
+        {
+          "id": "CAP-039",
+          "key": "pedidos_personalizados.anexos_gerenciar",
+          "module": "pedidos_personalizados_novo",
+          "route": "/pedidos-personalizados/novo",
+          "description": "Gerenciar anexos do pedido novo",
+          "requires": [
+            "pedidos_personalizados_novo.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/components/pedidos-personalizados/FormularioNovoPedido.tsx:78",
+            "src/components/pedidos-personalizados/FormularioLebebeExclusive.tsx:53",
+            "src/components/pedidos-personalizados/FormularioDecorisi.tsx:37",
+            "src/components/pedidos-personalizados/novo-pedido-modelo.ts:145",
+            "src/app/api/pedidos-personalizados/anexos/[anexoId]/route.ts:8",
+            "src/app/api/pedidos-personalizados/gestao/anexos/[anexoId]/route.ts:11",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/tapetes/[tapeteId]/anexos/route.ts:6",
+            "src/app/api/pedidos-personalizados/decorisi/pedidos/[id]/itens/[itemId]/anexos/route.ts:4"
+          ],
+          "preservedRules": "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        },
+        {
+          "id": "CAP-052",
+          "key": "pedidos_personalizados.anexos_gerenciar",
+          "module": "pedidos_personalizados_gestao",
+          "route": "/pedidos-personalizados",
+          "description": "Gerenciar anexos de gestão",
+          "requires": [
+            "pedidos_personalizados_gestao.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/components/pedidos-personalizados/GestaoPedidosPersonalizados.tsx:93",
+            "src/components/pedidos-personalizados/gestao-modelo.ts:190",
+            "src/lib/pedidos-personalizados/server/contexto.ts:52",
+            "src/lib/pedidos-personalizados/status-fluxo.ts:6",
+            "src/app/api/pedidos-personalizados/anexos/[anexoId]/route.ts:8",
+            "src/app/api/pedidos-personalizados/gestao/anexos/[anexoId]/route.ts:11",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/tapetes/[tapeteId]/anexos/route.ts:6",
+            "src/app/api/pedidos-personalizados/decorisi/pedidos/[id]/itens/[itemId]/anexos/route.ts:4"
+          ],
+          "preservedRules": "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "pedidos_personalizados.anexos_visualizar",
+      "entries": [
+        {
+          "id": "CAP-040",
+          "key": "pedidos_personalizados.anexos_visualizar",
+          "module": "pedidos_personalizados_novo",
+          "route": "/pedidos-personalizados/novo",
+          "description": "Abrir anexos autorizados",
+          "requires": [
+            "pedidos_personalizados_novo.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/components/pedidos-personalizados/FormularioNovoPedido.tsx:78",
+            "src/components/pedidos-personalizados/FormularioLebebeExclusive.tsx:53",
+            "src/components/pedidos-personalizados/FormularioDecorisi.tsx:37",
+            "src/components/pedidos-personalizados/novo-pedido-modelo.ts:145",
+            "src/app/api/pedidos-personalizados/anexos/[anexoId]/route.ts:8"
+          ],
+          "preservedRules": "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        },
+        {
+          "id": "CAP-053",
+          "key": "pedidos_personalizados.anexos_visualizar",
+          "module": "pedidos_personalizados_gestao",
+          "route": "/pedidos-personalizados",
+          "description": "Abrir anexos e copiar resumo",
+          "requires": [
+            "pedidos_personalizados_gestao.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/components/pedidos-personalizados/GestaoPedidosPersonalizados.tsx:93",
+            "src/components/pedidos-personalizados/gestao-modelo.ts:190",
+            "src/lib/pedidos-personalizados/server/contexto.ts:52",
+            "src/lib/pedidos-personalizados/status-fluxo.ts:6",
+            "src/app/api/pedidos-personalizados/anexos/[anexoId]/route.ts:8"
+          ],
+          "preservedRules": "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "pedidos_personalizados.cancelar",
+      "entries": [
+        {
+          "id": "CAP-048",
+          "key": "pedidos_personalizados.cancelar",
+          "module": "pedidos_personalizados_gestao",
+          "route": "/pedidos-personalizados",
+          "description": "Cancelar pedido",
+          "requires": [
+            "pedidos_personalizados_gestao.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/components/pedidos-personalizados/GestaoPedidosPersonalizados.tsx:93",
+            "src/components/pedidos-personalizados/gestao-modelo.ts:190",
+            "src/lib/pedidos-personalizados/server/contexto.ts:52",
+            "src/lib/pedidos-personalizados/status-fluxo.ts:6",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/status/route.ts:5"
+          ],
+          "preservedRules": "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "pedidos_personalizados.comercial_editar",
+      "entries": [
+        {
+          "id": "CAP-044",
+          "key": "pedidos_personalizados.comercial_editar",
+          "module": "pedidos_personalizados_gestao",
+          "route": "/pedidos-personalizados",
+          "description": "Editar dados comerciais",
+          "requires": [
+            "pedidos_personalizados_gestao.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/components/pedidos-personalizados/GestaoPedidosPersonalizados.tsx:93",
+            "src/components/pedidos-personalizados/gestao-modelo.ts:190",
+            "src/lib/pedidos-personalizados/server/contexto.ts:52",
+            "src/lib/pedidos-personalizados/status-fluxo.ts:6",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/comercial/route.ts:5"
+          ],
+          "preservedRules": "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "pedidos_personalizados.criar",
+      "entries": [
+        {
+          "id": "CAP-038",
+          "key": "pedidos_personalizados.criar",
+          "module": "pedidos_personalizados_novo",
+          "route": "/pedidos-personalizados/novo",
+          "description": "Criar pedido ou rascunho",
+          "requires": [
+            "pedidos_personalizados_novo.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/components/pedidos-personalizados/FormularioNovoPedido.tsx:78",
+            "src/components/pedidos-personalizados/FormularioLebebeExclusive.tsx:53",
+            "src/components/pedidos-personalizados/FormularioDecorisi.tsx:37",
+            "src/components/pedidos-personalizados/novo-pedido-modelo.ts:145",
+            "src/app/api/pedidos-personalizados/pedidos/route.ts:8",
+            "src/app/api/pedidos-personalizados/decorisi/pedidos/route.ts:3"
+          ],
+          "preservedRules": "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "pedidos_personalizados.decorisi_fechar",
+      "entries": [
+        {
+          "id": "CAP-049",
+          "key": "pedidos_personalizados.decorisi_fechar",
+          "module": "pedidos_personalizados_gestao",
+          "route": "/pedidos-personalizados",
+          "description": "Fechar cotação Decorisi",
+          "requires": [
+            "pedidos_personalizados_gestao.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/components/pedidos-personalizados/GestaoPedidosPersonalizados.tsx:93",
+            "src/components/pedidos-personalizados/gestao-modelo.ts:190",
+            "src/lib/pedidos-personalizados/server/contexto.ts:52",
+            "src/lib/pedidos-personalizados/status-fluxo.ts:6",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/cotacao/route.ts:3",
+            "src/app/api/pedidos-personalizados/decorisi/pedidos/[id]/fechar/route.ts:3"
+          ],
+          "preservedRules": "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "pedidos_personalizados.observacoes_criar",
+      "entries": [
+        {
+          "id": "CAP-051",
+          "key": "pedidos_personalizados.observacoes_criar",
+          "module": "pedidos_personalizados_gestao",
+          "route": "/pedidos-personalizados",
+          "description": "Adicionar observação",
+          "requires": [
+            "pedidos_personalizados_gestao.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/components/pedidos-personalizados/GestaoPedidosPersonalizados.tsx:93",
+            "src/components/pedidos-personalizados/gestao-modelo.ts:190",
+            "src/lib/pedidos-personalizados/server/contexto.ts:52",
+            "src/lib/pedidos-personalizados/status-fluxo.ts:6",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/observacoes/route.ts:5"
+          ],
+          "preservedRules": "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "pedidos_personalizados.produto_sgi_solicitar",
+      "entries": [
+        {
+          "id": "CAP-050",
+          "key": "pedidos_personalizados.produto_sgi_solicitar",
+          "module": "pedidos_personalizados_gestao",
+          "route": "/pedidos-personalizados",
+          "description": "Solicitar produto SGI",
+          "requires": [
+            "pedidos_personalizados_gestao.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/components/pedidos-personalizados/GestaoPedidosPersonalizados.tsx:93",
+            "src/components/pedidos-personalizados/gestao-modelo.ts:190",
+            "src/lib/pedidos-personalizados/server/contexto.ts:52",
+            "src/lib/pedidos-personalizados/status-fluxo.ts:6",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/produto-sgi/route.ts:5"
+          ],
+          "preservedRules": "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "pedidos_personalizados.produtos_editar",
+      "entries": [
+        {
+          "id": "CAP-045",
+          "key": "pedidos_personalizados.produtos_editar",
+          "module": "pedidos_personalizados_gestao",
+          "route": "/pedidos-personalizados",
+          "description": "Editar produtos",
+          "requires": [
+            "pedidos_personalizados_gestao.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/components/pedidos-personalizados/GestaoPedidosPersonalizados.tsx:93",
+            "src/components/pedidos-personalizados/gestao-modelo.ts:190",
+            "src/lib/pedidos-personalizados/server/contexto.ts:52",
+            "src/lib/pedidos-personalizados/status-fluxo.ts:6",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/produtos/route.ts:5",
+            "src/app/api/pedidos-personalizados/decorisi/pedidos/[id]/route.ts:4"
+          ],
+          "preservedRules": "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "pedidos_personalizados.status_alterar",
+      "entries": [
+        {
+          "id": "CAP-047",
+          "key": "pedidos_personalizados.status_alterar",
+          "module": "pedidos_personalizados_gestao",
+          "route": "/pedidos-personalizados",
+          "description": "Avançar status",
+          "requires": [
+            "pedidos_personalizados_gestao.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/components/pedidos-personalizados/GestaoPedidosPersonalizados.tsx:93",
+            "src/components/pedidos-personalizados/gestao-modelo.ts:190",
+            "src/lib/pedidos-personalizados/server/contexto.ts:52",
+            "src/lib/pedidos-personalizados/status-fluxo.ts:6",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/status/route.ts:5"
+          ],
+          "preservedRules": "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role. A definição da carga funcional deve resolver a diferença intencional UI/API, sem presumir que botão oculto já era proibição de backend.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "pedidos_personalizados_gestao.visualizar",
+      "entries": [
+        {
+          "id": "CAP-042",
+          "key": "pedidos_personalizados_gestao.visualizar",
+          "module": "pedidos_personalizados_gestao",
+          "route": "/pedidos-personalizados",
+          "description": "Pesquisar pedidos e detalhe",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/components/pedidos-personalizados/GestaoPedidosPersonalizados.tsx:93",
+            "src/components/pedidos-personalizados/gestao-modelo.ts:190",
+            "src/lib/pedidos-personalizados/server/contexto.ts:52",
+            "src/lib/pedidos-personalizados/status-fluxo.ts:6",
+            "src/app/api/pedidos-personalizados/anexos/[anexoId]/route.ts:3",
+            "src/app/api/pedidos-personalizados/catalogo/lebebe-exclusive/route.ts:3",
+            "src/app/api/pedidos-personalizados/decorisi/opcoes/route.ts:2",
+            "src/app/api/pedidos-personalizados/decorisi/pedidos/route.ts:2",
+            "src/app/api/pedidos-personalizados/decorisi/pedidos/[id]/fechar/route.ts:2",
+            "src/app/api/pedidos-personalizados/decorisi/pedidos/[id]/itens/[itemId]/anexos/route.ts:2",
+            "src/app/api/pedidos-personalizados/decorisi/pedidos/[id]/itens/[itemId]/anexos/[anexoId]/route.ts:2",
+            "src/app/api/pedidos-personalizados/decorisi/pedidos/[id]/route.ts:2",
+            "src/app/api/pedidos-personalizados/decorisi/referencias/route.ts:2",
+            "src/app/api/pedidos-personalizados/gestao/anexos/[anexoId]/route.ts:6",
+            "src/app/api/pedidos-personalizados/gestao/pedidos/[id]/tapetes/[tapeteId]/anexos/route.ts:3",
+            "src/app/api/pedidos-personalizados/opcoes/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/contagem-status/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/route.ts:6",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/administrativo/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/comercial/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/cotacao/route.ts:2",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/observacoes/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/produto-sgi/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/produtos/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/status/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/tapetes/[tapeteId]/anexos/route.ts:3",
+            "src/app/api/pedidos-personalizados/storage/limpar-pendencias/route.ts:3"
+          ],
+          "preservedRules": "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "pedidos_personalizados_novo.visualizar",
+      "entries": [
+        {
+          "id": "CAP-037",
+          "key": "pedidos_personalizados_novo.visualizar",
+          "module": "pedidos_personalizados_novo",
+          "route": "/pedidos-personalizados/novo",
+          "description": "Consultar opções e catálogo",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/components/pedidos-personalizados/FormularioNovoPedido.tsx:78",
+            "src/components/pedidos-personalizados/FormularioLebebeExclusive.tsx:53",
+            "src/components/pedidos-personalizados/FormularioDecorisi.tsx:37",
+            "src/components/pedidos-personalizados/novo-pedido-modelo.ts:145",
+            "src/app/api/pedidos-personalizados/opcoes/route.ts:3",
+            "src/app/api/pedidos-personalizados/catalogo/lebebe-exclusive/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/contagem-status/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/route.ts:6",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/administrativo/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/comercial/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/cotacao/route.ts:2",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/observacoes/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/produto-sgi/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/produtos/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/status/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/tapetes/[tapeteId]/anexos/route.ts:3",
+            "src/app/api/pedidos-personalizados/decorisi/opcoes/route.ts:2",
+            "src/app/api/pedidos-personalizados/decorisi/pedidos/route.ts:2",
+            "src/app/api/pedidos-personalizados/decorisi/pedidos/[id]/fechar/route.ts:2",
+            "src/app/api/pedidos-personalizados/decorisi/pedidos/[id]/itens/[itemId]/anexos/route.ts:2",
+            "src/app/api/pedidos-personalizados/decorisi/pedidos/[id]/itens/[itemId]/anexos/[anexoId]/route.ts:2",
+            "src/app/api/pedidos-personalizados/decorisi/pedidos/[id]/route.ts:2",
+            "src/app/api/pedidos-personalizados/decorisi/referencias/route.ts:2",
+            "src/app/api/pedidos-personalizados/anexos/[anexoId]/route.ts:3"
+          ],
+          "preservedRules": "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        },
+        {
+          "id": "CAP-041",
+          "key": "pedidos_personalizados_novo.visualizar",
+          "module": "pedidos_personalizados_novo",
+          "route": "/pedidos-personalizados/novo",
+          "description": "Copiar resumo comercial",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/components/pedidos-personalizados/FormularioNovoPedido.tsx:78",
+            "src/components/pedidos-personalizados/FormularioLebebeExclusive.tsx:53",
+            "src/components/pedidos-personalizados/FormularioDecorisi.tsx:37",
+            "src/components/pedidos-personalizados/novo-pedido-modelo.ts:145",
+            "src/app/api/pedidos-personalizados/opcoes/route.ts:3",
+            "src/app/api/pedidos-personalizados/catalogo/lebebe-exclusive/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/contagem-status/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/route.ts:6",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/administrativo/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/comercial/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/cotacao/route.ts:2",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/observacoes/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/produto-sgi/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/produtos/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/status/route.ts:3",
+            "src/app/api/pedidos-personalizados/pedidos/[id]/tapetes/[tapeteId]/anexos/route.ts:3",
+            "src/app/api/pedidos-personalizados/decorisi/opcoes/route.ts:2",
+            "src/app/api/pedidos-personalizados/decorisi/pedidos/route.ts:2",
+            "src/app/api/pedidos-personalizados/decorisi/pedidos/[id]/fechar/route.ts:2",
+            "src/app/api/pedidos-personalizados/decorisi/pedidos/[id]/itens/[itemId]/anexos/route.ts:2",
+            "src/app/api/pedidos-personalizados/decorisi/pedidos/[id]/itens/[itemId]/anexos/[anexoId]/route.ts:2",
+            "src/app/api/pedidos-personalizados/decorisi/pedidos/[id]/route.ts:2",
+            "src/app/api/pedidos-personalizados/decorisi/referencias/route.ts:2",
+            "src/app/api/pedidos-personalizados/anexos/[anexoId]/route.ts:3"
+          ],
+          "preservedRules": "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "pos_venda.nfe_importar",
+      "entries": [
+        {
+          "id": "CAP-055",
+          "key": "pos_venda.nfe_importar",
+          "module": "pos_venda",
+          "route": "/pos-venda/importar-nfe",
+          "description": "Importar NFes de email",
+          "requires": [
+            "pos_venda.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/pos-venda/importar-nfe/PageClient.tsx:53",
+            "src/app/api/nfe/importar/route.ts:159",
+            "src/app/api/matic/importar-via-appscript/route.ts:6"
+          ],
+          "preservedRules": "Importação grava NFes/itens, Drive/controle; não executar na auditoria; preservar deduplicação e tamanho XML.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        },
+        {
+          "id": "CAP-056",
+          "key": "pos_venda.nfe_importar",
+          "module": "pos_venda",
+          "route": "/pos-venda/importar-nfe-matic",
+          "description": "Importar via Apps Script",
+          "requires": [
+            "pos_venda.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/pos-venda/importar-nfe-matic/PageClient.tsx:22",
+            "src/app/api/nfe/importar/route.ts:159",
+            "src/app/api/matic/importar-via-appscript/route.ts:6"
+          ],
+          "preservedRules": "Preservar contrato Apps Script e deduplicação.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "pos_venda.visualizar",
+      "entries": [
+        {
+          "id": "CAP-054",
+          "key": "pos_venda.visualizar",
+          "module": "pos_venda",
+          "route": "/pos-venda",
+          "description": "Entrar no Pós-venda",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/app/pos-venda/page.tsx:4"
+          ],
+          "preservedRules": "Não inventar dashboard ou operações nessa rota.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "pos_venda_atendimento_automatico.bloqueio_cliente",
+      "entries": [
+        {
+          "id": "CAP-060",
+          "key": "pos_venda_atendimento_automatico.bloqueio_cliente",
+          "module": "pos_venda_atendimento_automatico",
+          "route": "/pos-venda/atendimento-automatico",
+          "description": "Bloquear cliente permanentemente",
+          "requires": [
+            "pos_venda_atendimento_automatico.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/pos-venda/atendimento-automatico/PageClient.tsx:11",
+            "src/app/api/pos-venda/atendimento-automatico/[id]/bloquear-cliente/route.ts:5",
+            "src/app/api/pos-venda/atendimento-automatico/[id]/desbloquear-cliente/route.ts:5"
+          ],
+          "preservedRules": "Manter máquina de estados Mère, pausas, bloqueios e gates; não habilitar respostas/POC por esta matriz.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        },
+        {
+          "id": "CAP-061",
+          "key": "pos_venda_atendimento_automatico.bloqueio_cliente",
+          "module": "pos_venda_atendimento_automatico",
+          "route": "/pos-venda/atendimento-automatico",
+          "description": "Desbloquear cliente",
+          "requires": [
+            "pos_venda_atendimento_automatico.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/pos-venda/atendimento-automatico/PageClient.tsx:11",
+            "src/app/api/pos-venda/atendimento-automatico/[id]/bloquear-cliente/route.ts:5",
+            "src/app/api/pos-venda/atendimento-automatico/[id]/desbloquear-cliente/route.ts:5"
+          ],
+          "preservedRules": "Manter máquina de estados Mère, pausas, bloqueios e gates; não habilitar respostas/POC por esta matriz.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "pos_venda_atendimento_automatico.bloqueio_temporario",
+      "entries": [
+        {
+          "id": "CAP-059",
+          "key": "pos_venda_atendimento_automatico.bloqueio_temporario",
+          "module": "pos_venda_atendimento_automatico",
+          "route": "/pos-venda/atendimento-automatico",
+          "description": "Bloquear por 24 horas",
+          "requires": [
+            "pos_venda_atendimento_automatico.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/pos-venda/atendimento-automatico/PageClient.tsx:11",
+            "src/app/api/pos-venda/atendimento-automatico/[id]/bloquear-24h/route.ts:5"
+          ],
+          "preservedRules": "Manter máquina de estados Mère, pausas, bloqueios e gates; não habilitar respostas/POC por esta matriz.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "pos_venda_atendimento_automatico.parar",
+      "entries": [
+        {
+          "id": "CAP-058",
+          "key": "pos_venda_atendimento_automatico.parar",
+          "module": "pos_venda_atendimento_automatico",
+          "route": "/pos-venda/atendimento-automatico",
+          "description": "Parar atendimento",
+          "requires": [
+            "pos_venda_atendimento_automatico.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/pos-venda/atendimento-automatico/PageClient.tsx:11",
+            "src/app/api/pos-venda/atendimento-automatico/[id]/parar/route.ts:5"
+          ],
+          "preservedRules": "Manter máquina de estados Mère, pausas, bloqueios e gates; não habilitar respostas/POC por esta matriz.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "pos_venda_atendimento_automatico.visualizar",
+      "entries": [
+        {
+          "id": "CAP-057",
+          "key": "pos_venda_atendimento_automatico.visualizar",
+          "module": "pos_venda_atendimento_automatico",
+          "route": "/pos-venda/atendimento-automatico",
+          "description": "Consultar sessões e diagnóstico",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/app/pos-venda/atendimento-automatico/PageClient.tsx:11",
+            "src/app/api/pos-venda/atendimento-automatico/listar/route.ts:5",
+            "src/app/api/pos-venda/atendimento-automatico/[id]/bloquear-24h/route.ts:5",
+            "src/app/api/pos-venda/atendimento-automatico/[id]/bloquear-cliente/route.ts:5",
+            "src/app/api/pos-venda/atendimento-automatico/[id]/desbloquear-cliente/route.ts:5",
+            "src/app/api/pos-venda/atendimento-automatico/[id]/parar/route.ts:5"
+          ],
+          "preservedRules": "Manter máquina de estados Mère, pausas, bloqueios e gates; não habilitar respostas/POC por esta matriz.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "procurar_datas.pesquisar",
+      "entries": [
+        {
+          "id": "CAP-063",
+          "key": "procurar_datas.pesquisar",
+          "module": "procurar_datas",
+          "route": "/procurar-datas",
+          "description": "Pesquisar datas e acompanhar resultados",
+          "requires": [
+            "procurar_datas.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/procurar-datas/PageClient.tsx:166",
+            "src/components/procurar-datas/LocalizacaoGoogleMaps.tsx:8",
+            "src/lib/procurar-datas/api.ts:6",
+            "src/app/api/procurar-datas/pesquisar/route.ts:2",
+            "src/app/api/procurar-datas/v2/pesquisar-compat-async/route.ts:118",
+            "src/app/api/procurar-datas/progresso/route.ts:2",
+            "src/app/api/procurar-datas/v2/progresso-compat/route.ts:27"
+          ],
+          "preservedRules": "Frente 0 nesta tarefa; preservar equivalência, OSRM/Haversine, mínimos/encomendas/férias, ranking, preços, validade do resultado e pré-agendamento.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "procurar_datas.pre_agendar",
+      "entries": [
+        {
+          "id": "CAP-064",
+          "key": "procurar_datas.pre_agendar",
+          "module": "procurar_datas",
+          "route": "/procurar-datas",
+          "description": "Pré-agendar candidato",
+          "requires": [
+            "procurar_datas.visualizar",
+            "procurar_datas.pesquisar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/procurar-datas/PageClient.tsx:166",
+            "src/components/procurar-datas/LocalizacaoGoogleMaps.tsx:8",
+            "src/lib/procurar-datas/api.ts:6",
+            "src/app/api/procurar-datas/pre-agendar/route.ts:10"
+          ],
+          "preservedRules": "Frente 0 nesta tarefa; preservar equivalência, OSRM/Haversine, mínimos/encomendas/férias, ranking, preços, validade do resultado e pré-agendamento.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "procurar_datas.visualizar",
+      "entries": [
+        {
+          "id": "CAP-062",
+          "key": "procurar_datas.visualizar",
+          "module": "procurar_datas",
+          "route": "/procurar-datas",
+          "description": "Consultar endereço e confirmar localização",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/app/procurar-datas/PageClient.tsx:166",
+            "src/components/procurar-datas/LocalizacaoGoogleMaps.tsx:8",
+            "src/lib/procurar-datas/api.ts:6",
+            "src/app/api/procurar-datas/auditoria/route.ts:6",
+            "src/app/api/procurar-datas/auditoria-legado/route.ts:6",
+            "src/app/api/procurar-datas/buscar-cep/route.ts:5",
+            "src/app/api/procurar-datas/calcular-tempo/route.ts:6",
+            "src/app/api/procurar-datas/interno/deslocamentos/calcular/v1/route.ts:20",
+            "src/app/api/procurar-datas/localizacao-maps/route.ts:10",
+            "src/app/api/procurar-datas/opcoes/route.ts:6",
+            "src/app/api/procurar-datas/performance/route.ts:8",
+            "src/app/api/procurar-datas/pesquisar/route.ts:3",
+            "src/app/api/procurar-datas/pre-agendar/route.ts:8",
+            "src/app/api/procurar-datas/progresso/route.ts:3",
+            "src/app/api/procurar-datas/v2/auditar-run/route.ts:34",
+            "src/app/api/procurar-datas/v2/comparar/route.ts:3",
+            "src/app/api/procurar-datas/v2/diagnostico/route.ts:81",
+            "src/app/api/procurar-datas/v2/disponibilidade-diagnostico/route.ts:28",
+            "src/app/api/procurar-datas/v2/pesquisar/route.ts:6",
+            "src/app/api/procurar-datas/v2/pesquisar-compat/route.ts:12",
+            "src/app/api/procurar-datas/v2/pesquisar-compat-async/route.ts:46",
+            "src/app/api/procurar-datas/v2/progresso-compat/route.ts:25",
+            "src/app/api/procurar-datas/validar-endereco/route.ts:16",
+            "src/app/api/procurar-datas/valor-inicial/route.ts:7"
+          ],
+          "preservedRules": "Frente 0 nesta tarefa; preservar equivalência, OSRM/Haversine, mínimos/encomendas/férias, ranking, preços, validade do resultado e pré-agendamento.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "procurar_datas_auditoria.visualizar",
+      "entries": [
+        {
+          "id": "CAP-065",
+          "key": "procurar_datas_auditoria.visualizar",
+          "module": "procurar_datas_auditoria",
+          "route": "/procurar-datas/auditoria",
+          "description": "Ler auditoria de pesquisas",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/app/procurar-datas/auditoria/PageClient.tsx:141",
+            "src/app/api/procurar-datas/auditoria/route.ts:6",
+            "src/app/api/procurar-datas/auditoria-legado/route.ts:6"
+          ],
+          "preservedRules": "Distinguir snapshot salvo, produção à época e recálculo atual; não executar recálculo/motor nesta auditoria.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        },
+        {
+          "id": "CAP-066",
+          "key": "procurar_datas_auditoria.visualizar",
+          "module": "procurar_datas_auditoria",
+          "route": "/procurar-datas/auditoria",
+          "description": "Consultar consumo e limites",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/app/procurar-datas/auditoria/PageClient.tsx:141",
+            "src/app/api/procurar-datas/auditoria/route.ts:6",
+            "src/app/api/procurar-datas/auditoria-legado/route.ts:6"
+          ],
+          "preservedRules": "Distinguir snapshot salvo, produção à época e recálculo atual; não executar recálculo/motor nesta auditoria.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "procurar_datas_performance.visualizar",
+      "entries": [
+        {
+          "id": "CAP-067",
+          "key": "procurar_datas_performance.visualizar",
+          "module": "procurar_datas_performance",
+          "route": "/procurar-datas/performance",
+          "description": "Consultar indicadores técnicos",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/app/procurar-datas/performance/PageClient.tsx:32",
+            "src/app/api/procurar-datas/performance/route.ts:8"
+          ],
+          "preservedRules": "Não alterar motor nem definir ganho por estimativa; economia em segundos não representa custo financeiro.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        },
+        {
+          "id": "CAP-068",
+          "key": "procurar_datas_performance.visualizar",
+          "module": "procurar_datas_performance",
+          "route": "/procurar-datas/performance",
+          "description": "Ver economia em tempo",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/app/procurar-datas/performance/PageClient.tsx:32",
+            "src/app/api/procurar-datas/performance/route.ts:8"
+          ],
+          "preservedRules": "Não alterar motor nem definir ganho por estimativa; economia em segundos não representa custo financeiro.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "promocoes_mes.criar",
+      "entries": [
+        {
+          "id": "CAP-116",
+          "key": "promocoes_mes.criar",
+          "module": "promocoes_mes",
+          "route": "/promocoes-do-mes",
+          "description": "Criar promoção",
+          "requires": [
+            "promocoes_mes.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/promocoes-do-mes/PageClient.tsx:65",
+            "src/components/promocoes-mes/CarrosselArquivos.tsx:11",
+            "src/components/promocoes-mes/VisualizadorArquivo.tsx:16",
+            "src/lib/promocoes-mes/handlers.ts:23",
+            "src/app/api/promocoes-mes/route.ts:6"
+          ],
+          "preservedRules": "Storage privado, limites10MB/formatos/quantidade, vigência BRT; confirmar drift do release de02/12 antes de migrar.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "promocoes_mes.editar",
+      "entries": [
+        {
+          "id": "CAP-117",
+          "key": "promocoes_mes.editar",
+          "module": "promocoes_mes",
+          "route": "/promocoes-do-mes",
+          "description": "Editar promoção e anexos",
+          "requires": [
+            "promocoes_mes.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/promocoes-do-mes/PageClient.tsx:65",
+            "src/components/promocoes-mes/CarrosselArquivos.tsx:11",
+            "src/components/promocoes-mes/VisualizadorArquivo.tsx:16",
+            "src/lib/promocoes-mes/handlers.ts:23",
+            "src/app/api/promocoes-mes/[id]/route.ts:8"
+          ],
+          "preservedRules": "Storage privado, limites10MB/formatos/quantidade, vigência BRT; confirmar drift do release de02/12 antes de migrar.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "promocoes_mes.excluir",
+      "entries": [
+        {
+          "id": "CAP-118",
+          "key": "promocoes_mes.excluir",
+          "module": "promocoes_mes",
+          "route": "/promocoes-do-mes",
+          "description": "Excluir promoção",
+          "requires": [
+            "promocoes_mes.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/promocoes-do-mes/PageClient.tsx:65",
+            "src/components/promocoes-mes/CarrosselArquivos.tsx:11",
+            "src/components/promocoes-mes/VisualizadorArquivo.tsx:16",
+            "src/lib/promocoes-mes/handlers.ts:23",
+            "src/app/api/promocoes-mes/[id]/route.ts:8"
+          ],
+          "preservedRules": "Storage privado, limites10MB/formatos/quantidade, vigência BRT; confirmar drift do release de02/12 antes de migrar.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "promocoes_mes.vigentes_visualizar",
+      "entries": [
+        {
+          "id": "CAP-131",
+          "key": "promocoes_mes.vigentes_visualizar",
+          "module": "promocoes_mes_view",
+          "route": "/promocoes-mes/view",
+          "description": "Consultar vigentes, abrir promoção, navegar/zoom/baixar anexos privados autorizados",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/app/promocoes-mes/view/page.tsx:6",
+            "src/app/promocoes-mes/view/PageClient.tsx:9",
+            "src/components/promocoes-mes/CarrosselArquivos.tsx:1",
+            "src/components/promocoes-mes/VisualizadorArquivo.tsx:1",
+            "src/lib/promocoes-mes/handlers.ts:44",
+            "src/app/api/promocoes-mes/vigentes/route.ts:6"
+          ],
+          "preservedRules": "A página e API admitem qualquer usuário permitido ativo, inclusive sem perfil. Sidebar não substitui esse contrato. Apenas vigentes e URLs privadas; gestão é capacidade distinta. Carga de compatibilidade deve preservar esse acesso, sem conceder nova gestão.",
+          "dependencySemantics": "Entrada autônoma; não exigir gestão nem a antiga chave redundante de página."
+        }
+      ]
+    },
+    {
+      "key": "promocoes_mes.visualizar",
+      "entries": [
+        {
+          "id": "CAP-115",
+          "key": "promocoes_mes.visualizar",
+          "module": "promocoes_mes",
+          "route": "/promocoes-do-mes",
+          "description": "Consultar promoções e arquivos",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/app/promocoes-do-mes/PageClient.tsx:65",
+            "src/components/promocoes-mes/CarrosselArquivos.tsx:11",
+            "src/components/promocoes-mes/VisualizadorArquivo.tsx:16",
+            "src/lib/promocoes-mes/handlers.ts:23",
+            "src/app/api/promocoes-mes/reconciliar/route.ts:3",
+            "src/app/api/promocoes-mes/route.ts:3",
+            "src/app/api/promocoes-mes/vigentes/route.ts:3",
+            "src/app/api/promocoes-mes/[id]/route.ts:3"
+          ],
+          "preservedRules": "Storage privado, limites10MB/formatos/quantidade, vigência BRT; confirmar drift do release de02/12 antes de migrar.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "recebimento.agenda_sincronizar",
+      "entries": [
+        {
+          "id": "CAP-090",
+          "key": "recebimento.agenda_sincronizar",
+          "module": "recebimento",
+          "route": "/recebimento/[id]",
+          "description": "Reprocessar agenda de OS",
+          "requires": [
+            "recebimento.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/recebimento/[id]/PageClient.tsx:117",
+            "src/app/recebimento/[id]/OSItemCard.tsx:18",
+            "src/lib/recebimento/conferencia-volumes.ts:16",
+            "src/lib/recebimento/timer-activity.ts:9",
+            "src/lib/recebimento/pausas-revisao.ts:10",
+            "src/app/api/recebimento/[id]/agenda/route.ts:7"
+          ],
+          "preservedRules": "Incompleto exige divergência válida; OS/avulso têm chaves próprias; pausas pendentes/manual seguem regra; Sheets não bloqueia fechamento; não alterar cálculos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "recebimento.cancelar",
+      "entries": [
+        {
+          "id": "CAP-080",
+          "key": "recebimento.cancelar",
+          "module": "recebimento",
+          "route": "/recebimento",
+          "description": "Cancelar recebimento na listagem",
+          "requires": [
+            "recebimento.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/recebimento/PageClient.tsx:70",
+            "src/components/recebimento/ResumoCategorias.tsx:25",
+            "src/lib/recebimento/novo-recebimento.ts:3",
+            "src/app/api/recebimento/[id]/cancelar/route.ts:6"
+          ],
+          "preservedRules": "Normais/OS/avulsos separados, regras de volumes e deduplicação, importação XML/DF-e, timer e finalização intactos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        },
+        {
+          "id": "CAP-089",
+          "key": "recebimento.cancelar",
+          "module": "recebimento",
+          "route": "/recebimento/[id]",
+          "description": "Cancelar recebimento",
+          "requires": [
+            "recebimento.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/recebimento/[id]/PageClient.tsx:117",
+            "src/app/recebimento/[id]/OSItemCard.tsx:18",
+            "src/lib/recebimento/conferencia-volumes.ts:16",
+            "src/lib/recebimento/timer-activity.ts:9",
+            "src/lib/recebimento/pausas-revisao.ts:10",
+            "src/app/api/recebimento/[id]/cancelar/route.ts:6"
+          ],
+          "preservedRules": "Incompleto exige divergência válida; OS/avulso têm chaves próprias; pausas pendentes/manual seguem regra; Sheets não bloqueia fechamento; não alterar cálculos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "recebimento.categorias_editar",
+      "entries": [
+        {
+          "id": "CAP-079",
+          "key": "recebimento.categorias_editar",
+          "module": "recebimento",
+          "route": "/recebimento",
+          "description": "Configurar classificação por categoria",
+          "requires": [
+            "recebimento.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/recebimento/PageClient.tsx:70",
+            "src/components/recebimento/ResumoCategorias.tsx:25",
+            "src/lib/recebimento/novo-recebimento.ts:3",
+            "src/app/api/recebimento/categorias/route.ts:6"
+          ],
+          "preservedRules": "Normais/OS/avulsos separados, regras de volumes e deduplicação, importação XML/DF-e, timer e finalização intactos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "recebimento.conferir",
+      "entries": [
+        {
+          "id": "CAP-082",
+          "key": "recebimento.conferir",
+          "module": "recebimento",
+          "route": "/recebimento/[id]",
+          "description": "Conferir volumes normais",
+          "requires": [
+            "recebimento.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/recebimento/[id]/PageClient.tsx:117",
+            "src/app/recebimento/[id]/OSItemCard.tsx:18",
+            "src/lib/recebimento/conferencia-volumes.ts:16",
+            "src/lib/recebimento/timer-activity.ts:9",
+            "src/lib/recebimento/pausas-revisao.ts:10",
+            "src/app/api/recebimento/[id]/item/[itemId]/conferir-todos/route.ts:4",
+            "src/app/api/recebimento/[id]/item/[itemId]/volume/[volumeNumero]/route.ts:4",
+            "src/app/api/recebimento/[id]/os/[osNumero]/route.ts:7",
+            "src/lib/recebimento/conferencia-volumes.ts:1"
+          ],
+          "preservedRules": "Incompleto exige divergência válida; OS/avulso têm chaves próprias; pausas pendentes/manual seguem regra; Sheets não bloqueia fechamento; não alterar cálculos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        },
+        {
+          "id": "CAP-083",
+          "key": "recebimento.conferir",
+          "module": "recebimento",
+          "route": "/recebimento/[id]",
+          "description": "Conferir volumes OS e avulsos",
+          "requires": [
+            "recebimento.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/recebimento/[id]/PageClient.tsx:117",
+            "src/app/recebimento/[id]/OSItemCard.tsx:18",
+            "src/lib/recebimento/conferencia-volumes.ts:16",
+            "src/lib/recebimento/timer-activity.ts:9",
+            "src/lib/recebimento/pausas-revisao.ts:10",
+            "src/app/api/recebimento/[id]/item/[itemId]/conferir-todos/route.ts:4",
+            "src/app/api/recebimento/[id]/item/[itemId]/volume/[volumeNumero]/route.ts:4",
+            "src/app/api/recebimento/[id]/os/[osNumero]/route.ts:7",
+            "src/lib/recebimento/conferencia-volumes.ts:1"
+          ],
+          "preservedRules": "Incompleto exige divergência válida; OS/avulso têm chaves próprias; pausas pendentes/manual seguem regra; Sheets não bloqueia fechamento; não alterar cálculos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "recebimento.criar",
+      "entries": [
+        {
+          "id": "CAP-074",
+          "key": "recebimento.criar",
+          "module": "recebimento",
+          "route": "/recebimento",
+          "description": "Criar recebimento",
+          "requires": [
+            "recebimento.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/recebimento/PageClient.tsx:70",
+            "src/components/recebimento/ResumoCategorias.tsx:25",
+            "src/lib/recebimento/novo-recebimento.ts:3",
+            "src/app/api/recebimento/route.ts:13"
+          ],
+          "preservedRules": "Normais/OS/avulsos separados, regras de volumes e deduplicação, importação XML/DF-e, timer e finalização intactos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "recebimento.divergencias_gerenciar",
+      "entries": [
+        {
+          "id": "CAP-077",
+          "key": "recebimento.divergencias_gerenciar",
+          "module": "recebimento",
+          "route": "/recebimento",
+          "description": "Registrar e resolver divergência pendente",
+          "requires": [
+            "recebimento.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/recebimento/PageClient.tsx:70",
+            "src/components/recebimento/ResumoCategorias.tsx:25",
+            "src/lib/recebimento/novo-recebimento.ts:3",
+            "src/app/api/recebimento/problemas-pendentes/route.ts:12",
+            "src/app/api/recebimento/problemas-pendentes/resolver/route.ts:6",
+            "src/app/api/recebimento/[id]/item/[itemId]/route.ts:8",
+            "src/app/api/recebimento/[id]/os/[osNumero]/route.ts:7"
+          ],
+          "preservedRules": "Normais/OS/avulsos separados, regras de volumes e deduplicação, importação XML/DF-e, timer e finalização intactos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        },
+        {
+          "id": "CAP-085",
+          "key": "recebimento.divergencias_gerenciar",
+          "module": "recebimento",
+          "route": "/recebimento/[id]",
+          "description": "Registrar ou limpar divergência",
+          "requires": [
+            "recebimento.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/recebimento/[id]/PageClient.tsx:117",
+            "src/app/recebimento/[id]/OSItemCard.tsx:18",
+            "src/lib/recebimento/conferencia-volumes.ts:16",
+            "src/lib/recebimento/timer-activity.ts:9",
+            "src/lib/recebimento/pausas-revisao.ts:10",
+            "src/app/api/recebimento/problemas-pendentes/route.ts:12",
+            "src/app/api/recebimento/problemas-pendentes/resolver/route.ts:6",
+            "src/app/api/recebimento/[id]/item/[itemId]/route.ts:8",
+            "src/app/api/recebimento/[id]/os/[osNumero]/route.ts:7"
+          ],
+          "preservedRules": "Incompleto exige divergência válida; OS/avulso têm chaves próprias; pausas pendentes/manual seguem regra; Sheets não bloqueia fechamento; não alterar cálculos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "recebimento.finalizar",
+      "entries": [
+        {
+          "id": "CAP-088",
+          "key": "recebimento.finalizar",
+          "module": "recebimento",
+          "route": "/recebimento/[id]",
+          "description": "Finalizar recebimento",
+          "requires": [
+            "recebimento.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/recebimento/[id]/PageClient.tsx:117",
+            "src/app/recebimento/[id]/OSItemCard.tsx:18",
+            "src/lib/recebimento/conferencia-volumes.ts:16",
+            "src/lib/recebimento/timer-activity.ts:9",
+            "src/lib/recebimento/pausas-revisao.ts:10",
+            "src/app/api/recebimento/[id]/finalizar/route.ts:21"
+          ],
+          "preservedRules": "Incompleto exige divergência válida; OS/avulso têm chaves próprias; pausas pendentes/manual seguem regra; Sheets não bloqueia fechamento; não alterar cálculos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "recebimento.metricas_visualizar",
+      "entries": [
+        {
+          "id": "CAP-078",
+          "key": "recebimento.metricas_visualizar",
+          "module": "recebimento",
+          "route": "/recebimento",
+          "description": "Consultar métricas/categorias",
+          "requires": [
+            "recebimento.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/recebimento/PageClient.tsx:70",
+            "src/components/recebimento/ResumoCategorias.tsx:25",
+            "src/lib/recebimento/novo-recebimento.ts:3",
+            "src/app/api/recebimento/categorias/historico/route.ts:6",
+            "src/app/api/recebimento/route.ts:13"
+          ],
+          "preservedRules": "Normais/OS/avulsos separados, regras de volumes e deduplicação, importação XML/DF-e, timer e finalização intactos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "recebimento.nfe_importar",
+      "entries": [
+        {
+          "id": "CAP-075",
+          "key": "recebimento.nfe_importar",
+          "module": "recebimento",
+          "route": "/recebimento",
+          "description": "Importar XML ou consultar chave DF-e",
+          "requires": [
+            "recebimento.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/recebimento/PageClient.tsx:70",
+            "src/components/recebimento/ResumoCategorias.tsx:25",
+            "src/lib/recebimento/novo-recebimento.ts:3",
+            "src/app/api/recebimento/importar-xml/route.ts:11",
+            "src/app/api/recebimento/consultar-chave/route.ts:21",
+            "src/app/api/nfe/importar/route.ts:159"
+          ],
+          "preservedRules": "Normais/OS/avulsos separados, regras de volumes e deduplicação, importação XML/DF-e, timer e finalização intactos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "recebimento.notas_visualizar",
+      "entries": [
+        {
+          "id": "CAP-076",
+          "key": "recebimento.notas_visualizar",
+          "module": "recebimento",
+          "route": "/recebimento",
+          "description": "Consultar notas e itens",
+          "requires": [
+            "recebimento.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/recebimento/PageClient.tsx:70",
+            "src/components/recebimento/ResumoCategorias.tsx:25",
+            "src/lib/recebimento/novo-recebimento.ts:3",
+            "src/app/api/recebimento/notas-vinculadas/route.ts:12"
+          ],
+          "preservedRules": "Normais/OS/avulsos separados, regras de volumes e deduplicação, importação XML/DF-e, timer e finalização intactos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "recebimento.sku_editar",
+      "entries": [
+        {
+          "id": "CAP-084",
+          "key": "recebimento.sku_editar",
+          "module": "recebimento",
+          "route": "/recebimento/[id]",
+          "description": "Corrigir local e referências SKU",
+          "requires": [
+            "recebimento.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/recebimento/[id]/PageClient.tsx:117",
+            "src/app/recebimento/[id]/OSItemCard.tsx:18",
+            "src/lib/recebimento/conferencia-volumes.ts:16",
+            "src/lib/recebimento/timer-activity.ts:9",
+            "src/lib/recebimento/pausas-revisao.ts:10",
+            "src/app/api/matic/sku/route.ts:7",
+            "src/app/api/matic/sku/[codigo]/route.ts:18",
+            "src/app/api/recebimento/[id]/item/[itemId]/route.ts:8"
+          ],
+          "preservedRules": "Incompleto exige divergência válida; OS/avulso têm chaves próprias; pausas pendentes/manual seguem regra; Sheets não bloqueia fechamento; não alterar cálculos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        },
+        {
+          "id": "CAP-092",
+          "key": "recebimento.sku_editar",
+          "module": "recebimento",
+          "route": "/recebimento/produtos",
+          "description": "Editar produto e referências",
+          "requires": [
+            "recebimento.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/recebimento/produtos/PageClient.tsx:35",
+            "src/app/api/matic/sku/route.ts:7",
+            "src/app/api/matic/sku/[codigo]/route.ts:18",
+            "src/app/api/recebimento/[id]/item/[itemId]/route.ts:8"
+          ],
+          "preservedRules": "Não renormalizar códigos/ref ou reinterpretar volumes; preservar confirmação de efeito no recebimento.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "recebimento.sku_visualizar",
+      "entries": [
+        {
+          "id": "CAP-091",
+          "key": "recebimento.sku_visualizar",
+          "module": "recebimento",
+          "route": "/recebimento/produtos",
+          "description": "Pesquisar produtos e localização",
+          "requires": [
+            "recebimento.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/recebimento/produtos/PageClient.tsx:35",
+            "src/app/api/matic/sku/route.ts:7"
+          ],
+          "preservedRules": "Não renormalizar códigos/ref ou reinterpretar volumes; preservar confirmação de efeito no recebimento.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "recebimento.tempo_revisar",
+      "entries": [
+        {
+          "id": "CAP-087",
+          "key": "recebimento.tempo_revisar",
+          "module": "recebimento",
+          "route": "/recebimento/[id]",
+          "description": "Revisar pausas e informar duração excepcional",
+          "requires": [
+            "recebimento.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/recebimento/[id]/PageClient.tsx:117",
+            "src/app/recebimento/[id]/OSItemCard.tsx:18",
+            "src/lib/recebimento/conferencia-volumes.ts:16",
+            "src/lib/recebimento/timer-activity.ts:9",
+            "src/lib/recebimento/pausas-revisao.ts:10",
+            "src/app/api/recebimento/[id]/pausas/[pausaId]/route.ts:10",
+            "src/app/api/recebimento/[id]/finalizar/route.ts:21"
+          ],
+          "preservedRules": "Incompleto exige divergência válida; OS/avulso têm chaves próprias; pausas pendentes/manual seguem regra; Sheets não bloqueia fechamento; não alterar cálculos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "recebimento.timer_operar",
+      "entries": [
+        {
+          "id": "CAP-086",
+          "key": "recebimento.timer_operar",
+          "module": "recebimento",
+          "route": "/recebimento/[id]",
+          "description": "Pausar e retomar timer",
+          "requires": [
+            "recebimento.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/recebimento/[id]/PageClient.tsx:117",
+            "src/app/recebimento/[id]/OSItemCard.tsx:18",
+            "src/lib/recebimento/conferencia-volumes.ts:16",
+            "src/lib/recebimento/timer-activity.ts:9",
+            "src/lib/recebimento/pausas-revisao.ts:10",
+            "src/app/api/recebimento/[id]/timer/route.ts:7",
+            "src/app/api/recebimento/[id]/check-inactivity/route.ts:8"
+          ],
+          "preservedRules": "Incompleto exige divergência válida; OS/avulso têm chaves próprias; pausas pendentes/manual seguem regra; Sheets não bloqueia fechamento; não alterar cálculos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "recebimento.visualizar",
+      "entries": [
+        {
+          "id": "CAP-073",
+          "key": "recebimento.visualizar",
+          "module": "recebimento",
+          "route": "/recebimento",
+          "description": "Consultar recebimentos e progresso",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/app/recebimento/PageClient.tsx:70",
+            "src/components/recebimento/ResumoCategorias.tsx:25",
+            "src/lib/recebimento/novo-recebimento.ts:3",
+            "src/app/api/recebimento/categorias/historico/route.ts:6",
+            "src/app/api/recebimento/categorias/route.ts:6",
+            "src/app/api/recebimento/consultar-chave/route.ts:14",
+            "src/app/api/recebimento/importar-xml/route.ts:9",
+            "src/app/api/recebimento/notas-vinculadas/route.ts:6",
+            "src/app/api/recebimento/problemas-pendentes/resolver/route.ts:6",
+            "src/app/api/recebimento/problemas-pendentes/route.ts:6",
+            "src/app/api/recebimento/route.ts:7",
+            "src/app/api/recebimento/[id]/agenda/route.ts:7",
+            "src/app/api/recebimento/[id]/cancelar/route.ts:6",
+            "src/app/api/recebimento/[id]/check-inactivity/route.ts:8",
+            "src/app/api/recebimento/[id]/finalizar/route.ts:15",
+            "src/app/api/recebimento/[id]/item/[itemId]/conferir-todos/route.ts:4",
+            "src/app/api/recebimento/[id]/item/[itemId]/route.ts:8",
+            "src/app/api/recebimento/[id]/item/[itemId]/volume/[volumeNumero]/route.ts:4",
+            "src/app/api/recebimento/[id]/os/[osNumero]/route.ts:7",
+            "src/app/api/recebimento/[id]/pausas/[pausaId]/route.ts:10",
+            "src/app/api/recebimento/[id]/recalcular/route.ts:6",
+            "src/app/api/recebimento/[id]/route.ts:8",
+            "src/app/api/recebimento/[id]/timer/route.ts:7",
+            "src/app/api/nfe/importar/route.ts:12",
+            "src/app/api/matic/sku/route.ts:7",
+            "src/app/api/matic/sku/[codigo]/route.ts:18"
+          ],
+          "preservedRules": "Normais/OS/avulsos separados, regras de volumes e deduplicação, importação XML/DF-e, timer e finalização intactos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        },
+        {
+          "id": "CAP-081",
+          "key": "recebimento.visualizar",
+          "module": "recebimento",
+          "route": "/recebimento/[id]",
+          "description": "Ler detalhe, NFes e categorias",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/app/recebimento/[id]/PageClient.tsx:117",
+            "src/app/recebimento/[id]/OSItemCard.tsx:18",
+            "src/lib/recebimento/conferencia-volumes.ts:16",
+            "src/lib/recebimento/timer-activity.ts:9",
+            "src/lib/recebimento/pausas-revisao.ts:10",
+            "src/app/api/recebimento/categorias/historico/route.ts:6",
+            "src/app/api/recebimento/categorias/route.ts:6",
+            "src/app/api/recebimento/consultar-chave/route.ts:14",
+            "src/app/api/recebimento/importar-xml/route.ts:9",
+            "src/app/api/recebimento/notas-vinculadas/route.ts:6",
+            "src/app/api/recebimento/problemas-pendentes/resolver/route.ts:6",
+            "src/app/api/recebimento/problemas-pendentes/route.ts:6",
+            "src/app/api/recebimento/route.ts:7",
+            "src/app/api/recebimento/[id]/agenda/route.ts:7",
+            "src/app/api/recebimento/[id]/cancelar/route.ts:6",
+            "src/app/api/recebimento/[id]/check-inactivity/route.ts:8",
+            "src/app/api/recebimento/[id]/finalizar/route.ts:15",
+            "src/app/api/recebimento/[id]/item/[itemId]/conferir-todos/route.ts:4",
+            "src/app/api/recebimento/[id]/item/[itemId]/route.ts:8",
+            "src/app/api/recebimento/[id]/item/[itemId]/volume/[volumeNumero]/route.ts:4",
+            "src/app/api/recebimento/[id]/os/[osNumero]/route.ts:7",
+            "src/app/api/recebimento/[id]/pausas/[pausaId]/route.ts:10",
+            "src/app/api/recebimento/[id]/recalcular/route.ts:6",
+            "src/app/api/recebimento/[id]/route.ts:8",
+            "src/app/api/recebimento/[id]/timer/route.ts:7",
+            "src/app/api/matic/sku/route.ts:7",
+            "src/app/api/matic/sku/[codigo]/route.ts:18"
+          ],
+          "preservedRules": "Incompleto exige divergência válida; OS/avulso têm chaves próprias; pausas pendentes/manual seguem regra; Sheets não bloqueia fechamento; não alterar cálculos.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "superadmin_usuarios.visualizar",
+      "entries": [
+        {
+          "id": "CAP-119",
+          "key": "superadmin_usuarios.visualizar",
+          "module": "superadmin_usuarios",
+          "route": "/superadmin",
+          "description": "Consultar usuários e seus vínculos",
+          "requires": [],
+          "independent": false,
+          "sources": [
+            "src/app/superadmin/page.tsx:11",
+            "src/app/superadmin/PageClient.tsx:61",
+            "src/app/superadmin/_components/PerfilEditor.tsx:48",
+            "src/lib/superadmin/usuarios.ts:8",
+            "src/app/api/superadmin/adicionar-usuario/route.ts:10",
+            "src/app/api/superadmin/diagnostico/access-window/route.ts:6",
+            "src/app/api/superadmin/diagnostico/module-access/route.ts:6",
+            "src/app/api/superadmin/modulos/route.ts:6",
+            "src/app/api/superadmin/perfis/route.ts:5",
+            "src/app/api/superadmin/perfis/[id]/janelas/route.ts:6",
+            "src/app/api/superadmin/perfis/[id]/permissoes/route.ts:10",
+            "src/app/api/superadmin/reenviar-convite/route.ts:8",
+            "src/app/api/superadmin/unidades/route.ts:5",
+            "src/app/api/superadmin/usuarios/perfis-disponiveis/route.ts:5",
+            "src/app/api/superadmin/usuarios/route.ts:5",
+            "src/app/api/superadmin/usuarios/[id]/perfil/route.ts:6",
+            "src/app/api/superadmin/usuarios/[id]/role/route.ts:6",
+            "src/app/api/superadmin/usuarios/[id]/status/route.ts:6",
+            "src/app/api/superadmin/usuarios/[id]/unidades/route.ts:5"
+          ],
+          "preservedRules": "Protegidos, autoalteração, superadmin-alvo, perfil atribuível e unidades válidas preservados. Não habilitar cadastro de perfil inexistente por esta proposta.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "usuarios.criar",
+      "entries": [
+        {
+          "id": "CAP-120",
+          "key": "usuarios.criar",
+          "module": "superadmin_usuarios",
+          "route": "/superadmin",
+          "description": "Adicionar usuário e convite",
+          "requires": [
+            "superadmin_usuarios.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/superadmin/page.tsx:11",
+            "src/app/superadmin/PageClient.tsx:61",
+            "src/app/superadmin/_components/PerfilEditor.tsx:48",
+            "src/lib/superadmin/usuarios.ts:8",
+            "src/app/api/superadmin/adicionar-usuario/route.ts:86"
+          ],
+          "preservedRules": "Protegidos, autoalteração, superadmin-alvo, perfil atribuível e unidades válidas preservados. Não habilitar cadastro de perfil inexistente por esta proposta.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "usuarios.perfil_atribuir",
+      "entries": [
+        {
+          "id": "CAP-122",
+          "key": "usuarios.perfil_atribuir",
+          "module": "superadmin_usuarios",
+          "route": "/superadmin",
+          "description": "Atribuir ou remover perfil",
+          "requires": [
+            "superadmin_usuarios.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/superadmin/page.tsx:11",
+            "src/app/superadmin/PageClient.tsx:61",
+            "src/app/superadmin/_components/PerfilEditor.tsx:48",
+            "src/lib/superadmin/usuarios.ts:8",
+            "src/app/api/superadmin/usuarios/[id]/perfil/route.ts:8"
+          ],
+          "preservedRules": "Protegidos, autoalteração, superadmin-alvo, perfil atribuível e unidades válidas preservados. Não habilitar cadastro de perfil inexistente por esta proposta.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "usuarios.status_alterar",
+      "entries": [
+        {
+          "id": "CAP-121",
+          "key": "usuarios.status_alterar",
+          "module": "superadmin_usuarios",
+          "route": "/superadmin",
+          "description": "Bloquear ou desbloquear usuário",
+          "requires": [
+            "superadmin_usuarios.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/superadmin/page.tsx:11",
+            "src/app/superadmin/PageClient.tsx:61",
+            "src/app/superadmin/_components/PerfilEditor.tsx:48",
+            "src/lib/superadmin/usuarios.ts:8",
+            "src/app/api/superadmin/usuarios/[id]/status/route.ts:8"
+          ],
+          "preservedRules": "Protegidos, autoalteração, superadmin-alvo, perfil atribuível e unidades válidas preservados. Não habilitar cadastro de perfil inexistente por esta proposta.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    },
+    {
+      "key": "usuarios.unidades_atribuir",
+      "entries": [
+        {
+          "id": "CAP-123",
+          "key": "usuarios.unidades_atribuir",
+          "module": "superadmin_usuarios",
+          "route": "/superadmin",
+          "description": "Definir unidades de usuário",
+          "requires": [
+            "superadmin_usuarios.visualizar"
+          ],
+          "independent": true,
+          "sources": [
+            "src/app/superadmin/page.tsx:11",
+            "src/app/superadmin/PageClient.tsx:61",
+            "src/app/superadmin/_components/PerfilEditor.tsx:48",
+            "src/lib/superadmin/usuarios.ts:8",
+            "src/app/api/superadmin/usuarios/[id]/unidades/route.ts:7"
+          ],
+          "preservedRules": "Protegidos, autoalteração, superadmin-alvo, perfil atribuível e unidades válidas preservados. Não habilitar cadastro de perfil inexistente por esta proposta.",
+          "dependencySemantics": "As dependências desta linha valem para a entrada nesta página; páginas alternativas da mesma capacidade são OR. Ações dependentes explícitas são AND. Gates atuais de módulo/objeto nunca são removidos."
+        }
+      ]
+    }
+  ],
+  "rules": [
+    "Uma concessão canônica representa acesso à página e sua consulta básica; gates de módulo são compatibilidade interna, sem segundo checkbox equivalente.",
+    "Dependências são por entrada/contexto; entradas alternativas são OR e nunca a união em AND de todas as páginas.",
+    "Filtros, paginação, abrir modal, zoom e download já autorizado herdam consulta; informação sensível e efeitos distintos conservam capacidade própria."
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-09",
+  "filesReviewed": 49,
+  "secretScan": {
+    "actualLocalEnvValuesMatched": 0,
+    "jwtOrProviderTokens": 0,
+    "privateKeys": 0,
+    "personalEmailsInChangedDocs": 0
+  },
+  "ignoredLocalEnv": true,
+  "lockfileChanged": false,
+  "productionWrites": false,
+  "remoteMutation": {
+    "target": "lwsahhiivxewvwlctppx",
+    "migration": "dev_recebimento_categorias_decisoes",
+    "registeredVersion": "20261209015235",
+    "rls": true,
+    "anonSelect": false,
+    "authenticatedInsert": false,
+    "serviceInsert": true,
+    "sgiPrivateFunctionDefinitionsUnchanged": 17,
+    "sgiPrivateTablesPreserved": 8,
+    "sgiFingerprintBeforeAndAfter": "f2d3dbebb9110dc2f41eeb0debfa81bf"
+  },
+  "devChecks": {
+    "sqlReadOnly": true,
+    "health": "complete",
+    "securityCriticalIssues": 0,
+    "authHealthHttp": 200,
+    "restServiceLimitZeroHttp": 200,
+    "restAnonAppModules": "401/42501 permission denied, expected by grants",
+    "localUnauthenticatedPermissionsHttp": 401,
+    "localAccessDeniedPageHttp": 200
+  },
+  "git": {
+    "branch": "codex/auditoria-geral-permissoes",
+    "base": "main",
+    "productionBase": "9ea091ef7b4970efdf671c96f8a062eb03083238",
+    "pr": 4,
+    "draft": true,
+    "deploySuppressionBranchOnly": true
+  },
+  "limitations": [
+    "Full migration content equivalence not proven for all historical scripts",
+    "Native full backup/restore not rehearsed",
+    "No authenticated browser/operational integration",
+    "Dependency candidates not installed or validated"
+  ],
+  "finalBranchFilesScanned": 77,
+  "finalBranchSecretFindings": 0
+}

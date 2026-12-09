@@ -9,6 +9,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { format } from 'date-fns'
 import { ptBR } from 'date-fns/locale'
 import PerfilEditor from './_components/PerfilEditor'
+import EditorCapacidades from './_components/EditorCapacidades'
+import { transporteAdministrativo } from '@/lib/auth/permissoes/editor-http'
 import {
   PageContainer, PageHeader, Card, CardHeader, CardContent, Button, IconButton,
   FormField, Input, Badge, Alert, Spinner, ResponsiveTable,
@@ -61,9 +63,11 @@ const FILTROS_AUDITORIA_VAZIOS: FiltrosAuditoria = { email: '', acao: '' }
 export default function SuperAdminPageClient({
   initialTab,
   acessoTotal,
+  editorCapacidadesDev = false,
 }: {
   initialTab: SuperAdminTab
   acessoTotal: boolean
+  editorCapacidadesDev?: boolean
 }) {
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -115,6 +119,8 @@ export default function SuperAdminPageClient({
   }
 
   function handleTabChange(tab: string) {
+    const evento = new CustomEvent('perfis-antes-de-navegar', { cancelable: true, detail: { href: `/superadmin?tab=${tab}` } })
+    if (!window.dispatchEvent(evento)) return
     if (tab !== 'usuarios' && !acessoTotal) {
       router.push('/superadmin?tab=usuarios')
       return
@@ -734,7 +740,7 @@ export default function SuperAdminPageClient({
           </Dialog>
 
           <TabsContent value="perfis">
-            {acessoTotal ? <PerfilEditor /> : null}
+            {acessoTotal ? <div className="space-y-6">{editorCapacidadesDev && <EditorCapacidades transporte={transporteAdministrativo} />}<section aria-label="Acessos por módulo e horários atuais">{editorCapacidadesDev && <h2 className="mb-4 text-lg font-semibold text-slate-900">Acessos por módulo e horários atuais</h2>}<PerfilEditor /></section></div> : null}
           </TabsContent>
 
           <TabsContent value="auditoria">

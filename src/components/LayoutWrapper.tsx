@@ -9,6 +9,11 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
     const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
     const pathname = usePathname();
 
+    // Shell próprio da demonstração sintética; o Server Component mantém o gate local.
+    if (pathname === '/demonstracao-perfis') {
+        return <main className="min-h-screen bg-slate-50 p-4 sm:p-6">{children}</main>;
+    }
+
     const publicRoutes = ['/login', '/recuperar-senha', '/resetar-senha', '/definir-senha', '/convite'];
 
     const isPublicRoute = publicRoutes.some(route => pathname?.startsWith(route));

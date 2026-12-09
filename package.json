@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test": "vitest run",
     "test:watch": "vitest",
+    "dev:perfis:safe": "node scripts/dev-safety/run.mjs dev-perfis",
     "dev:safe": "node scripts/dev-safety/run.mjs dev",
     "build:safe": "node scripts/dev-safety/run.mjs build",
     "test:safe": "node scripts/dev-safety/run.mjs test",

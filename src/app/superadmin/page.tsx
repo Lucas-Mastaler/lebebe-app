@@ -1,3 +1,4 @@
+import { editorDevHabilitado } from '@/lib/auth/permissoes/editor-ambiente'
 import { redirect } from 'next/navigation'
 import SuperAdminPageClient from './PageClient'
 import { requireAuthenticatedUser } from '@/lib/auth/api-auth'
@@ -51,5 +52,5 @@ export default async function SuperAdminPage({ searchParams }: { searchParams: S
     }
   }
 
-  return <SuperAdminPageClient initialTab={requestedTab} acessoTotal={isSuperadmin} />
+  return <SuperAdminPageClient initialTab={requestedTab} acessoTotal={isSuperadmin} editorCapacidadesDev={editorDevHabilitado()} />
 }

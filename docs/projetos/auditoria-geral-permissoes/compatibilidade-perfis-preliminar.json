@@ -5998,5 +5998,10 @@
       ],
       "restricoes": "Todas as regrasPreservadas das entradas do catálogo continuam obrigatórias; nenhuma concessão foi gravada."
     }
-  ]
+  ],
+  "revisaoOperacional": {
+    "data": "2026-12-09",
+    "matriz": "compatibilidade-operacional-revisada.json",
+    "explicacao": "Prévia inicial de consultas mantida como histórico; concessões operacionais e condicionais agora detalhadas na matriz de 92 chaves. Não usar a prévia inicial como carga."
+  }
 }

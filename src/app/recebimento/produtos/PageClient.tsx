@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { isMaticEmail } from '@/lib/auth/matic-emails'
 import { createClient } from '@/lib/supabase/client'
 import { toast } from 'sonner'
+import { usePermissoes } from '@/lib/hooks/usePermissoes'
 
 interface SkuRow {
   codigo_produto: string
@@ -166,9 +167,11 @@ function ModalConfirmacaoSensivel({
 function SkuEditRow({
   row,
   onSaved,
+  podeEditar,
 }: {
   row: SkuRow
   onSaved: (updated: SkuRow) => void
+  podeEditar: boolean
 }) {
   const [edit, setEdit] = useState<EditState>(() => rowToEditState(row))
   const [saving, setSaving] = useState(false)
@@ -199,6 +202,7 @@ function SkuEditRow({
   }
 
   async function executeSave(payload: Record<string, unknown>) {
+    if (!podeEditar) return
     setSaving(true)
     try {
       const res = await fetch(`/api/matic/sku/${encodeURIComponent(row.codigo_produto)}`, {
@@ -221,6 +225,7 @@ function SkuEditRow({
   }
 
   async function handleSave() {
+    if (!podeEditar) return
     const validationError = validateLocally()
     if (validationError) {
       toast.error(validationError)
@@ -255,7 +260,7 @@ function SkuEditRow({
   const sensitiveChanges = getSensitiveChanges(row, edit)
 
   return (
-    <>
+    <fieldset disabled={!podeEditar} className="contents">
       <div className={`bg-white border rounded-xl p-4 transition-all ${changed ? 'border-[#00A5E6]/50 shadow-sm' : 'border-slate-200'}`}>
         {/* Header da linha */}
         <div className="flex items-center justify-between mb-3">
@@ -295,7 +300,7 @@ function SkuEditRow({
             )}
             <Button
               onClick={handleSave}
-              disabled={!changed || saving}
+              disabled={!podeEditar || !changed || saving}
               className="gap-1.5 text-xs h-7 px-2.5"
             >
               {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
@@ -396,7 +401,7 @@ function SkuEditRow({
         </div>
       </div>
 
-      {showConfirm && (
+      {showConfirm && podeEditar && (
         <ModalConfirmacaoSensivel
           codigo={row.codigo_produto}
           changes={sensitiveChanges}
@@ -404,7 +409,7 @@ function SkuEditRow({
           onCancel={handleCancel}
         />
       )}
-    </>
+    </fieldset>
   )
 }
 
@@ -412,6 +417,9 @@ function SkuEditRow({
 // Página principal
 // =========================================================
 export default function ProdutosPage() {
+  const permissoes = usePermissoes({modulo:'recebimento',rota:'/recebimento/produtos'})
+  const podeVisualizar = !permissoes.loading && !permissoes.error && permissoes.capacidades['recebimento.sku_visualizar'] !== false
+  const podeEditar = permissoes.capacidades['recebimento.sku_editar'] !== false
   const router = useRouter()
   const [authorized, setAuthorized] = useState(false)
   const [query, setQuery] = useState('')
@@ -437,6 +445,7 @@ export default function ProdutosPage() {
   }, [router])
 
   const loadSkus = useCallback(async (q: string, p: number) => {
+    if (!podeVisualizar) return
     setLoading(true)
     try {
       const params = new URLSearchParams({ q, page: String(p), limit: String(limit) })
@@ -455,10 +464,10 @@ export default function ProdutosPage() {
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [podeVisualizar])
 
   useEffect(() => {
-    if (!authorized) return
+    if (!authorized || !podeVisualizar) return
     if (debounceRef.current) clearTimeout(debounceRef.current)
     debounceRef.current = setTimeout(() => {
       loadSkus(query, 1)
@@ -466,13 +475,14 @@ export default function ProdutosPage() {
     return () => {
       if (debounceRef.current) clearTimeout(debounceRef.current)
     }
-  }, [query, authorized, loadSkus])
+  }, [query, authorized, podeVisualizar, loadSkus])
 
   function handleRowSaved(updated: SkuRow) {
     setRows(prev => prev.map(r => r.codigo_produto === updated.codigo_produto ? updated : r))
   }
 
-  if (!authorized) return null
+  if (!authorized || permissoes.loading) return null
+  if (!podeVisualizar) return <p role="alert">Acesso aos produtos não confirmado.</p>
 
   return (
     <div className="max-w-6xl mx-auto">
@@ -556,7 +566,7 @@ export default function ProdutosPage() {
         <>
           <div className="space-y-3">
             {rows.map(row => (
-              <SkuEditRow key={row.codigo_produto} row={row} onSaved={handleRowSaved} />
+              <SkuEditRow key={row.codigo_produto} row={row} podeEditar={podeEditar} onSaved={handleRowSaved} />
             ))}
           </div>
 

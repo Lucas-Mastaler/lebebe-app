@@ -29,6 +29,7 @@ import { useAsyncAction } from '@/components/design-system/useAsyncAction'
 import type { ResultadoConferencia } from '@/lib/recebimento/conferencia-volumes'
 import { createClient } from '@/lib/supabase/client'
 import { isMaticEmail } from '@/lib/auth/matic-emails'
+import { usePermissoes } from '@/lib/hooks/usePermissoes'
 import { OSItemCard } from './OSItemCard'
 import { toast } from 'sonner'
 import { registroPodeFinalizar } from '@/lib/recebimento/finalizacao'
@@ -74,6 +75,7 @@ interface RecebimentoItem {
   avaria_foto_url: string | null
   is_os: boolean
   os_numero: string | null
+  os_atualizado_em?: string | null
   numero_nf: string | null
   pedido_numero?: string | null
   nf_sources?: string[]
@@ -115,6 +117,15 @@ interface RecebimentoDetail {
 // =========================================================
 
 export default function ConferenciaPage() {
+  const permissoes = usePermissoes({modulo:'recebimento',rota:'/recebimento/[id]'})
+  const podeVisualizar = !permissoes.loading && !permissoes.error && permissoes.capacidades['recebimento.visualizar'] !== false
+  const podeConferir = permissoes.capacidades['recebimento.conferir'] !== false
+  const podeFinalizar = permissoes.capacidades['recebimento.finalizar'] !== false
+  const podeCancelar = permissoes.capacidades['recebimento.cancelar'] !== false
+  const podeLocal = permissoes.capacidades['recebimento.sku_editar'] !== false
+  const podeDivergencia = permissoes.capacidades['recebimento.divergencias_gerenciar'] !== false
+  const podeTempo = permissoes.capacidades['recebimento.tempo_revisar'] !== false
+  const podeCategorias = permissoes.capacidades['recebimento.categorias_editar'] !== false
   const router = useRouter()
   const params = useParams()
   const recebimentoId = params.id as string
@@ -222,7 +233,7 @@ export default function ConferenciaPage() {
   }, [router])
 
   const loadRecebimento = useCallback(async () => {
-    if (pendentesRef.current.size > 0) return
+    if (!podeVisualizar || pendentesRef.current.size > 0) return
     const revisao = revisaoConferencia.current
     try {
       const res = await fetch(`/api/recebimento/${recebimentoId}`)
@@ -238,15 +249,15 @@ export default function ConferenciaPage() {
     } finally {
       setLoading(false)
     }
-  }, [recebimentoId])
+  }, [recebimentoId, podeVisualizar])
 
   useEffect(() => {
-    if (authorized) loadRecebimento()
-  }, [authorized, loadRecebimento])
+    if (authorized && podeVisualizar) loadRecebimento()
+  }, [authorized, podeVisualizar, loadRecebimento])
 
   // Polling for real-time updates (every 30 seconds) - only if recebimento is open and not editing
   useEffect(() => {
-    if (!recebimento || recebimento.status !== 'aberto') return
+    if (!podeVisualizar || !recebimento || recebimento.status !== 'aberto') return
     // Pause polling if user is editing (modal open)
     if (localModal || divModal) return
     
@@ -255,7 +266,7 @@ export default function ConferenciaPage() {
     }, 30000)
     
     return () => clearInterval(interval)
-  }, [recebimento, loadRecebimento, localModal, divModal])
+  }, [recebimento, loadRecebimento, localModal, divModal, podeVisualizar])
 
   // Calcula o tempo mostrado na tela. Fonte única: calcularTempoExibido em
   // pausas-revisao.ts — aberto soma automático + pausas revisadas + trecho
@@ -279,7 +290,9 @@ export default function ConferenciaPage() {
   }, [recebimento])
   
   // Toggle timer and save to database
+  const podeTimer = permissoes.capacidades['recebimento.timer_operar'] !== false
   const toggleTimer = useCallback(async () => {
+    if (!podeTimer || !podeVisualizar) return
     const newState = !timerRunning
     setTimerRunning(newState)
     
@@ -295,7 +308,7 @@ export default function ConferenciaPage() {
       console.error('Erro ao atualizar timer:', err)
       setTimerRunning(!newState) // Revert on error
     }
-  }, [timerRunning, recebimentoId, loadRecebimento])
+  }, [timerRunning, recebimentoId, loadRecebimento, podeTimer, podeVisualizar])
   
   // Check for inactivity and auto-pause timer (every minute).
   // IMPORTANTE: a dependência é `recebimento?.status` (valor estável), não o
@@ -305,7 +318,7 @@ export default function ConferenciaPage() {
   // verificação de inatividade de rodar de fato. Ver auditoria do timer.
   const recebimentoStatus = recebimento?.status
   useEffect(() => {
-    if (recebimentoStatus !== 'aberto') return
+    if (!podeVisualizar || recebimentoStatus !== 'aberto') return
 
     let cancelado = false
 
@@ -337,9 +350,10 @@ export default function ConferenciaPage() {
       cancelado = true
       clearInterval(interval)
     }
-  }, [recebimentoStatus, recebimentoId, loadRecebimento])
+  }, [recebimentoStatus, recebimentoId, loadRecebimento, podeVisualizar])
 
-  if (!authorized || loading) {
+  if (permissoes.error || (!permissoes.loading && !podeVisualizar)) return <Alert tone="danger">Acesso à conferência não confirmado.</Alert>
+  if (!authorized || loading || permissoes.loading) {
     return (
       <div className="max-w-7xl mx-auto p-4 space-y-4 animate-pulse">
         {/* Header skeleton */}
@@ -498,13 +512,16 @@ export default function ConferenciaPage() {
       const atual: RecebimentoDetail = await res.json()
       const itemAtual = atual.itens.find(it => it.id === itemId)
       if (!itemAtual) throw new Error('Produto não encontrado na reconciliação')
-      // Only replace this item: other cards may have requests in flight.
+      // Substitui somente o produto/OS consultado: outras operações podem estar em voo.
+      const relacionados = itemAtual.is_os
+        ? atual.itens.filter(it => it.is_os && it.os_numero === itemAtual.os_numero) : [itemAtual]
+      const porId = new Map(relacionados.map(it => [it.id,it]))
       setRecebimento(prev => {
         if (!prev) return prev
-        const itens = prev.itens.map(it => it.id === itemId ? itemAtual : it)
+        const itens = prev.itens.map(it => porId.get(it.id) ?? it)
         return { ...prev, status: atual.status, itens, total_recebido: itens.reduce((total, it) => total + it.volumes_recebidos_total, 0) }
       })
-      liberarItem(itemId)
+      relacionados.forEach(it => liberarItem(it.id))
     } catch (error) {
       console.error('[RECEBIMENTO] Falha ao consultar conferência', { itemId, error })
       setReconciliarItens(prev => new Set(prev).add(itemId))
@@ -516,7 +533,7 @@ export default function ConferenciaPage() {
 
   async function alterarQuantidade(itemId: string, alteracao?: { volumeNumero: number; delta: number }) {
     // Synchronous guard survives a card disappearing under active filters.
-    if (pendentesRef.current.has(itemId) || showFinalizar || localModal || recebimento?.status !== 'aberto') return
+    if (!podeConferir || !podeVisualizar || pendentesRef.current.has(itemId) || showFinalizar || localModal || recebimento?.status !== 'aberto') return
     revisaoConferencia.current++
     pendentesRef.current.add(itemId)
     if (!alteracao) setConferindoTudo(prev => new Set(prev).add(itemId))
@@ -551,6 +568,54 @@ export default function ConferenciaPage() {
     }
   }
 
+  async function alterarQuantidadeOS(item: RecebimentoItem, delta: number) {
+    const relacionados = recebimento?.itens.filter(it => it.is_os && it.os_numero === item.os_numero) || []
+    if (!podeConferir || !podeVisualizar || !item.os_numero || relacionados.some(it => pendentesRef.current.has(it.id)) || showFinalizar
+      || divModal || localModal || recebimento?.status !== 'aberto') return
+    const quantidade = item.volumes_recebidos_total + delta
+    if (quantidade < 0 || quantidade > item.volumes_previstos_total) return
+    revisaoConferencia.current++
+    relacionados.forEach(it => pendentesRef.current.add(it.id))
+    setItensPendentes(new Set(pendentesRef.current))
+    setErrosConferencia(prev => ({ ...prev, [item.id]:'' }))
+    // Otimismo pertence à página, não ao cartão que o filtro pode desmontar.
+    setRecebimento(prev => {
+      if (!prev) return prev
+      const itens = prev.itens.map(it => it.is_os && it.os_numero === item.os_numero ? {...it,volumes_recebidos_total:quantidade} : it)
+      return {...prev,itens,total_recebido:itens.reduce((s,it) => s + it.volumes_recebidos_total,0)}
+    })
+    let consultar = false
+    try {
+      const res = await fetch(`/api/recebimento/${recebimentoId}/os/${encodeURIComponent(item.os_numero)}`,{
+        method:'PATCH',headers:{'Content-Type':'application/json'},keepalive:true,
+        body:JSON.stringify({volumes_recebidos:quantidade,volumes_previstos:item.volumes_previstos_total,
+          volumes_recebidos_esperado:item.volumes_recebidos_total,atualizado_em_esperado:item.os_atualizado_em ?? null}),
+      })
+      const data = await res.json()
+      if (!res.ok) {
+        consultar = true
+        setErrosConferencia(prev => ({...prev,[item.id]:data.error || 'Não foi possível salvar a OS.'}))
+      } else if (!Number.isInteger(data.volumes_recebidos) || typeof data.updated_at !== 'string') {
+        throw new Error('Resposta de OS sem quantidade/versão confirmadas')
+      } else {
+        setRecebimento(prev => {
+          if (!prev) return prev
+          const itens = prev.itens.map(it => it.is_os && it.os_numero === item.os_numero
+            ? {...it,volumes_recebidos_total:data.volumes_recebidos,os_atualizado_em:data.updated_at} : it)
+          return {...prev,itens,total_recebido:itens.reduce((s,it) => s + it.volumes_recebidos_total,0)}
+        })
+        notificarPausaCriada(data.pausa_criada)
+      }
+    } catch (error) {
+      consultar = true
+      console.error('[RECEBIMENTO OS] Resposta não confirmada',{recebimentoId,osNumero:item.os_numero,error})
+      setErrosConferencia(prev => ({...prev,[item.id]:'A resposta da OS não foi confirmada. Consulte o estado salvo antes de continuar.'}))
+    } finally {
+      if (consultar) await reconciliarItem(item.id)
+      else relacionados.forEach(it => liberarItem(it.id))
+    }
+  }
+
   // Check if can finalize
   const canFinalize = recebimento.itens.every(item =>
     registroPodeFinalizar(item.volumes_recebidos_total, item.volumes_previstos_total, item.divergencia_tipo)
@@ -575,7 +640,7 @@ export default function ConferenciaPage() {
           </div>
           <div className="space-y-5 p-4 sm:p-6">
           <NotasDoRecebimento notas={recebimento.nfes || []} />
-          <ResumoCategorias itens={recebimento.itens.filter(item => !item.is_os).map(item => ({ descricao: item.nfe_item?.descricao || '', quantidade: quantidadeAgrupada(item.volumes_previstos_total, item.volumes_por_item), previstos: item.volumes_previstos_total, conferidos: item.volumes_recebidos_total }))} />
+          <ResumoCategorias podeEditar={podeCategorias} itens={recebimento.itens.filter(item => !item.is_os).map(item => ({ descricao: item.nfe_item?.descricao || '', quantidade: quantidadeAgrupada(item.volumes_previstos_total, item.volumes_por_item), previstos: item.volumes_previstos_total, conferidos: item.volumes_recebidos_total }))} />
           </div>
         </DialogContent>
       </Dialog>
@@ -595,6 +660,7 @@ export default function ConferenciaPage() {
               <div className="flex items-center gap-1 sm:gap-1.5 bg-slate-100 rounded-lg px-1.5 sm:px-2 py-1">
                 <button
                   onClick={toggleTimer}
+                  disabled={!podeTimer}
                   className="p-0.5 sm:p-1 hover:bg-slate-200 rounded transition-colors"
                   aria-label={timerRunning ? 'Pausar' : 'Iniciar'}
                 >
@@ -628,15 +694,16 @@ export default function ConferenciaPage() {
             <Button
               size="sm"
               variant="outline"
-              onClick={() => setShowCancelar(true)}
+              disabled={!podeCancelar}
+              onClick={() => { if (podeCancelar) setShowCancelar(true) }}
               className="text-[10px] sm:text-xs px-2 sm:px-3"
             >
               Cancelar
             </Button>
             <Button
               size="sm"
-              onClick={() => { if (pendentesRef.current.size === 0) setShowFinalizar(true) }}
-              disabled={!canFinalize || itensPendentes.size > 0}
+              onClick={() => { if (podeFinalizar && pendentesRef.current.size === 0) setShowFinalizar(true) }}
+              disabled={!podeFinalizar || !canFinalize || itensPendentes.size > 0}
               className="text-[10px] sm:text-xs px-2 sm:px-3"
             >
               Finalizar
@@ -802,9 +869,11 @@ export default function ConferenciaPage() {
                 conferindoTudo={conferindoTudo.has(item.id)}
                 erro={errosConferencia[item.id]}
                 onAlterarQuantidade={alteracao => alterarQuantidade(item.id, alteracao)}
-                onLocalClick={() => { if (pendentesRef.current.size === 0) setLocalModal(item) }}
-                localBloqueado={itensPendentes.size > 0}
-                onDivClick={() => setDivModal(item)}
+                onLocalClick={() => { if (podeLocal && pendentesRef.current.size === 0) setLocalModal(item) }}
+                localBloqueado={!podeLocal || itensPendentes.size > 0}
+                podeConferir={podeConferir}
+                divergenciaBloqueada={!podeDivergencia}
+                onDivClick={() => { if (podeDivergencia && pendentesRef.current.size === 0) setDivModal(item) }}
               />
             ))}
           </>
@@ -814,20 +883,13 @@ export default function ConferenciaPage() {
               <OSItemCard
                 key={item.id}
                 item={item}
-                recebimentoId={recebimentoId}
                 isFechado={isFechado || isCancelado}
-                onDivClick={() => setDivModal(item)}
-                onPausaCriada={notificarPausaCriada}
-                onVolumeUpdate={(itemId: string, newRecebido: number, _newTotal: number) => {
-                  setRecebimento(prev => {
-                    if (!prev) return prev
-                    const newItens = prev.itens.map(it =>
-                      it.id === itemId ? { ...it, volumes_recebidos_total: newRecebido } : it
-                    )
-                    const totalRec = newItens.reduce((s, i) => s + i.volumes_recebidos_total, 0)
-                    return { ...prev, itens: newItens, total_recebido: totalRec }
-                  })
-                }}
+                podeConferir={podeConferir}
+                podeDivergencia={podeDivergencia}
+                pendente={itensPendentes.has(item.id)}
+                erro={errosConferencia[item.id]}
+                onAlterarQuantidade={delta => alterarQuantidadeOS(item,delta)}
+                onDivClick={() => { if (podeDivergencia && pendentesRef.current.size === 0) setDivModal(item) }}
               />
             ))}
           </>
@@ -842,7 +904,7 @@ export default function ConferenciaPage() {
 
       {/* Finalizar Modal */}
       {/* Pausa revisável pendente (>15min sem interação) */}
-      {pausaEmRevisao && (
+      {pausaEmRevisao && podeTempo && (
         <PausaRevisavelModal
           pausa={pausaEmRevisao}
           onFechar={fecharPausaSemResponder}
@@ -850,8 +912,10 @@ export default function ConferenciaPage() {
         />
       )}
 
-      {showFinalizar && (
+      {showFinalizar && podeFinalizar && (
         <FinalizarModal
+          podeTempo={podeTempo}
+          podeDivergencia={podeDivergencia}
           recebimentoId={recebimentoId}
           pausasIniciais={recebimento?.pausas || []}
           onClose={() => setShowFinalizar(false)}
@@ -860,7 +924,7 @@ export default function ConferenciaPage() {
       )}
 
       {/* Cancelar Modal */}
-      {showCancelar && (
+      {showCancelar && podeCancelar && (
         <CancelarModal
           recebimentoId={recebimentoId}
           onClose={() => setShowCancelar(false)}
@@ -872,7 +936,7 @@ export default function ConferenciaPage() {
       )}
 
       {/* Local Modal */}
-      {localModal && (
+      {localModal && podeLocal && (
         <LocalModal
           item={localModal}
           recebimentoId={recebimentoId}
@@ -886,19 +950,19 @@ export default function ConferenciaPage() {
       )}
 
       {/* Divergência Modal */}
-      {divModal && (
+      {divModal && podeDivergencia && (
         <DivergenciaModal
           item={divModal}
           recebimentoId={recebimentoId}
           onClose={() => setDivModal(null)}
-          onSave={(tipo, obs, pausaCriada) => {
+          onSave={(tipo, obs, pausaCriada, osAtualizadoEm) => {
             setRecebimento(prev => {
               if (!prev) return prev
               return {
                 ...prev,
                 itens: prev.itens.map(it =>
-                  it.id === divModal.id
-                    ? { ...it, divergencia_tipo: tipo, divergencia_obs: obs }
+                  (it.id === divModal.id || (divModal.is_os && it.is_os && it.os_numero === divModal.os_numero))
+                    ? { ...it, divergencia_tipo: tipo, divergencia_obs: obs, ...(osAtualizadoEm ? {os_atualizado_em:osAtualizadoEm} : {}) }
                     : it
                 ),
               }
@@ -924,6 +988,8 @@ function ItemCard({
   conferindoTudo,
   erro,
   localBloqueado,
+  podeConferir,
+  divergenciaBloqueada,
   onLocalClick,
   onDivClick,
 }: {
@@ -934,6 +1000,8 @@ function ItemCard({
   conferindoTudo: boolean
   erro?: string
   localBloqueado: boolean
+  podeConferir: boolean
+  divergenciaBloqueada: boolean
   onLocalClick: () => void
   onDivClick: () => void
 }) {
@@ -983,7 +1051,7 @@ function ItemCard({
             {item.sku_descricao || item.nfe_item?.descricao}
           </p>
         </div>
-        {!isFechado ? (
+        {!isFechado && podeConferir ? (
           <ActionButton
             type="button"
             variant="secondary"
@@ -1082,7 +1150,7 @@ function ItemCard({
               </div>
               
               {/* +/- Buttons */}
-              {!isFechado && (
+              {!isFechado && podeConferir && (
                 <div className="flex gap-1">
                   {/* - Button (only show if volume has items) */}
                   {vol.qtd_recebida > 0 && (
@@ -1127,6 +1195,7 @@ function ItemCard({
           </button>
           <button
             onClick={onDivClick}
+            disabled={divergenciaBloqueada}
             className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 transition-colors"
           >
             <AlertTriangle className="w-3.5 h-3.5" />
@@ -1461,7 +1530,7 @@ function DivergenciaModal({
   item: RecebimentoItem
   recebimentoId: string
   onClose: () => void
-  onSave: (tipo: string | null, obs: string | null, pausaCriada?: PausaRevisavel | null) => void
+  onSave: (tipo: string | null, obs: string | null, pausaCriada?: PausaRevisavel | null, osAtualizadoEm?: string) => void
 }) {
   const [tipo, setTipo] = useState(item.divergencia_tipo || '')
   const [obs, setObs] = useState(item.divergencia_obs || '')
@@ -1483,6 +1552,8 @@ function DivergenciaModal({
         ? {
             volumes_recebidos: item.volumes_recebidos_total,
             volumes_previstos: item.volumes_previstos_total,
+            volumes_recebidos_esperado: item.volumes_recebidos_total,
+            atualizado_em_esperado: item.os_atualizado_em ?? null,
             divergencia_tipo: tipo || null,
             divergencia_obs: obs || null,
           }
@@ -1498,9 +1569,10 @@ function DivergenciaModal({
       if (res.ok) {
         const data = await res.json().catch(() => null)
         toast.success(tipo ? 'Divergência registrada' : 'Divergência removida')
-        onSave(tipo || null, obs || null, data?.pausa_criada)
+        onSave(tipo || null, obs || null, data?.pausa_criada, data?.updated_at)
       } else {
-        toast.error('Não foi possível salvar a divergência')
+        const falha = await res.json().catch(() => null)
+        toast.error(falha?.error || 'Não foi possível salvar a divergência')
       }
     } catch (err) {
       console.error('Erro ao salvar divergência:', err)
@@ -1771,17 +1843,21 @@ function FinalizarModal({
   pausasIniciais,
   onClose,
   onSuccess,
+  podeTempo,
+  podeDivergencia,
 }: {
   recebimentoId: string
   pausasIniciais: PausaRevisavel[]
   onClose: () => void
   onSuccess: () => void
+  podeTempo: boolean
+  podeDivergencia: boolean
 }) {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [horasManuais, setHorasManuais] = useState('')
   const [minutosManuais, setMinutosManuais] = useState('')
-  const temDuracaoManual = horasManuais !== '' || minutosManuais !== ''
+  const temDuracaoManual = podeTempo && (horasManuais !== '' || minutosManuais !== '')
   const [problemasPendentes, setProblemasPendentes] = useState<ProblemaPendente[]>([])
   const [problemasResolvidos, setProblemasResolvidos] = useState<Set<string>>(new Set())
   const [formData, setFormData] = useState({
@@ -1907,9 +1983,9 @@ function FinalizarModal({
           ...(temDuracaoManual ? { duracao_manual_segundos: Number(horasManuais || 0) * 3600 + Number(minutosManuais || 0) * 60 } : {}),
           quantidade_chapas: parseInt(formData.quantidadeChapas) || 0,
           motorista_ajudou: formData.motoristaAjudou,
-          problema_proximos_carregamentos: formData.problemaProximosCarregamentos,
+          problema_proximos_carregamentos: podeDivergencia ? formData.problemaProximosCarregamentos : '',
           outros_problemas: formData.outrosProblemas,
-          ...(precisaCorrecao && correcaoManual.inicio && correcaoManual.fim
+          ...(podeTempo && precisaCorrecao && correcaoManual.inicio && correcaoManual.fim
             ? {
                 correcao_manual_inicio: new Date(correcaoManual.inicio).toISOString(),
                 correcao_manual_fim: new Date(correcaoManual.fim).toISOString(),
@@ -1946,7 +2022,7 @@ function FinalizarModal({
       }
       
       // Marcar problemas como resolvidos
-      if (problemasResolvidos.size > 0) {
+      if (podeDivergencia && problemasResolvidos.size > 0) {
         await fetch('/api/recebimento/problemas-pendentes/resolver', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -1985,6 +2061,7 @@ function FinalizarModal({
 
         {error && <p className="text-sm text-red-500 mb-4 p-3 bg-red-50 rounded-lg">{error}</p>}
 
+        {podeTempo && (
         <div className="rounded-lg border border-orange-300 bg-orange-50 p-3 mb-4">
           <p className="font-semibold text-orange-900">Ajuste manual da duração</p>
           <p className="text-sm text-orange-800">Use apenas se o tempo automático estiver incorreto. O valor informado substitui o tempo calculado, incluindo as pausas.</p>
@@ -1993,6 +2070,8 @@ function FinalizarModal({
             <label className="text-sm text-orange-900">Minutos<input type="number" min="0" max="59" inputMode="numeric" value={minutosManuais} onChange={e => setMinutosManuais(e.target.value)} className="ml-2 w-16 rounded border border-orange-300 p-1" /></label>
           </div>
         </div>
+        )}
+
         {pausasOrdenadas.length > 0 && (
           <div className="mb-6 p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-2">
             <h4 className="text-sm font-semibold text-slate-800 mb-1">Períodos de pausa</h4>
@@ -2026,7 +2105,8 @@ function FinalizarModal({
                     <p className={pausa.status === 'pendente' ? 'text-amber-700' : 'text-slate-500'}>{descricao}</p>
                   </div>
                   <button
-                    onClick={() => setPausaEditando(pausa)}
+                    disabled={!podeTempo}
+                    onClick={() => { if (podeTempo) setPausaEditando(pausa) }}
                     className="shrink-0 text-xs font-medium text-primary hover:underline px-2 py-1"
                   >
                     {pausa.status === 'pendente' ? 'Revisar' : 'Editar'}
@@ -2101,6 +2181,7 @@ function FinalizarModal({
                   <label key={problema.id} className="flex items-start gap-2 text-sm text-amber-800 cursor-pointer hover:bg-amber-100 p-2 rounded">
                     <input
                       type="checkbox"
+                      disabled={!podeDivergencia || saving}
                       checked={problemasResolvidos.has(problema.id)}
                       onChange={(e) => {
                         const newSet = new Set(problemasResolvidos)
@@ -2112,7 +2193,6 @@ function FinalizarModal({
                         setProblemasResolvidos(newSet)
                       }}
                       className="mt-0.5 rounded border-amber-300"
-                      disabled={saving}
                     />
                     <span className="flex-1">{problema.descricao}</span>
                   </label>
@@ -2185,12 +2265,12 @@ function FinalizarModal({
               Faltou algum volume, não veio alguma assistência, etc... Anote o que aconteceu, colocando número da NF ou os que faltou.
             </p>
             <textarea
+              disabled={!podeDivergencia || saving}
               value={formData.problemaProximosCarregamentos}
               onChange={(e) => setFormData({ ...formData, problemaProximosCarregamentos: e.target.value })}
               className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500/20 focus:border-green-500 resize-none"
               rows={3}
               placeholder="Descreva problemas que devem ser resolvidos..."
-              disabled={saving}
             />
           </div>
 
@@ -2222,7 +2302,7 @@ function FinalizarModal({
         </div>
       </div>
 
-      {pausaEditando && (
+      {pausaEditando && podeTempo && (
         <PausaRevisavelModal
           pausa={pausaEditando}
           onFechar={() => setPausaEditando(null)}

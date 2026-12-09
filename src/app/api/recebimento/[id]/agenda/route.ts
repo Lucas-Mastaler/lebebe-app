@@ -1,3 +1,4 @@
+import { exigirPermissaoRecebimento } from '@/lib/recebimento/permissoes-servidor'
 import { NextRequest, NextResponse } from 'next/server'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
 import { createClient } from '@/lib/supabase/server'
@@ -7,6 +8,8 @@ import { ErroRecebimentoAgenda, sincronizarAgendaRecebimento } from '@/lib/receb
 export async function POST(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const auth = await validateMaticUser()
   if (!auth.authorized) return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
+  const negativa = await exigirPermissaoRecebimento('recebimento.agenda_sincronizar','/recebimento/[id]')
+  if (negativa) return negativa
   const { id } = await params
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
     return NextResponse.json({ error: 'Identificador de recebimento inválido' }, { status: 400 })

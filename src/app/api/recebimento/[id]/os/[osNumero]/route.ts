@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
 import { registrarAtividadeConferencia } from '@/lib/recebimento/timer-activity'
+import { criarVerificadorPermissoesRecebimento } from '@/lib/recebimento/permissoes-servidor'
 
 // PATCH /api/recebimento/[id]/os/[osNumero] — update OS volumes and divergência
 export async function PATCH(
@@ -13,56 +14,54 @@ export async function PATCH(
     return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
   }
 
+  const exigirRecebimento = criarVerificadorPermissoesRecebimento()
   const { id, osNumero } = await params
-  const body = await request.json()
-  const { volumes_recebidos, volumes_previstos } = body
-
-  if (typeof volumes_recebidos !== 'number') {
-    return NextResponse.json({ error: 'volumes_recebidos é obrigatório' }, { status: 400 })
+  let body: Record<string, unknown>
+  try { body = await request.json() } catch {
+    return NextResponse.json({ error:'Quantidade inválida' },{status:400})
   }
-
+  if (!body || typeof body !== 'object' || !Number.isInteger(body.volumes_recebidos)) {
+    return NextResponse.json({ error:'volumes_recebidos é obrigatório e deve ser inteiro' },{status:400})
+  }
+  const temDivergencia = 'divergencia_tipo' in body || 'divergencia_obs' in body
+  let somenteDivergencia = false
+  if (temDivergencia) {
+    const negada = await exigirRecebimento('recebimento.divergencias_gerenciar','/recebimento/[id]')
+    if (negada) return negada
+    const semConferencia = await exigirRecebimento('recebimento.conferir','/recebimento/[id]')
+    if (semConferencia) {
+      if (semConferencia.status !== 403) return semConferencia
+      somenteDivergencia = true
+    }
+  } else {
+    const negativa = await exigirRecebimento('recebimento.conferir','/recebimento/[id]')
+    if (negativa) return negativa
+  }
   const supabase = await createClient()
-
-  // Verify recebimento is open
-  const { data: rec } = await supabase
-    .from('recebimentos')
-    .select('status')
-    .eq('id', id)
-    .single()
-
-  if (!rec || rec.status !== 'aberto') {
-    return NextResponse.json({ error: 'Recebimento não está aberto' }, { status: 400 })
+  const alteracao: Record<string,unknown> = {
+    ...body, volumes_recebidos:Math.max(0,body.volumes_recebidos as number),
+    volumes_previstos:body.volumes_previstos || 0, somente_divergencia:somenteDivergencia,
   }
-
-  const divergenciaFields: Record<string, string | null> = {}
-  if (body.divergencia_tipo !== undefined) divergenciaFields.divergencia_tipo = body.divergencia_tipo || null
-  if (body.divergencia_obs !== undefined) divergenciaFields.divergencia_obs = body.divergencia_obs || null
-
-  // Upsert OS tracking
-  const { data, error } = await supabase
-    .from('recebimento_os')
-    .upsert({
-      recebimento_id: id,
-      os_numero: osNumero,
-      volumes_previstos: volumes_previstos || 0,
-      volumes_recebidos: Math.max(0, volumes_recebidos),
-      updated_at: new Date().toISOString(),
-      ...divergenciaFields,
-    }, {
-      onConflict: 'recebimento_id,os_numero'
-    })
-    .select()
-    .single()
-
+  const { data, error } = await supabase.rpc('salvar_recebimento_os',{
+    p_recebimento_id:id,p_os_numero:osNumero,p_alteracao:alteracao,
+  })
   if (error) {
-    console.error('[LOG] Erro ao atualizar OS:', error)
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    const status: Record<string,number> = { PT400:400, PT403:403, PT404:404, PT409:409, '22007':400, '22008':400, '22P02':400, '22003':400, '23514':400 }
+    const mensagens: Record<number,string> = {
+      400:'Revise a quantidade e a divergência informadas.',403:'Acesso negado',404:'Recebimento não encontrado.',
+      409:'A OS foi alterada ou o recebimento não está aberto. Consulte o estado salvo antes de continuar.',
+    }
+    const codigo = status[error.code] ?? 500
+    if (codigo === 500) console.error('[RECEBIMENTO OS] Falha ao salvar conferência',{recebimentoId:id,osNumero,code:error.code})
+    return NextResponse.json({error:mensagens[codigo] ?? 'Não foi possível confirmar o salvamento. Consulte o estado da OS antes de tentar novamente.'},{status:codigo})
   }
-
-  // Register activity and auto-resume timer if needed
-  const { pausaCriada } = await registrarAtividadeConferencia(supabase, id)
-
-  return NextResponse.json({ ...data, pausa_criada: pausaCriada })
+  // O absoluto já foi salvo. Uma falha posterior no timer não pode incentivar
+  // reenvio nem esconder o estado confirmado da conferência.
+  let pausaCriada = null
+  try { pausaCriada = (await registrarAtividadeConferencia(supabase,id)).pausaCriada } catch (error) {
+    console.error('[RECEBIMENTO OS] Conferência salva; atividade não confirmada',{recebimentoId:id,osNumero,error})
+  }
+  return NextResponse.json({...data,pausa_criada:pausaCriada})
 }
 
 export { PATCH as POST }

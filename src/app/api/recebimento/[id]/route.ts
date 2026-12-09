@@ -1,3 +1,4 @@
+import { exigirPermissaoRecebimento } from '@/lib/recebimento/permissoes-servidor'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
@@ -64,6 +65,8 @@ export async function GET(
   if (!auth.authorized) {
     return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
   }
+  const negativa = await exigirPermissaoRecebimento('recebimento.visualizar','/recebimento/[id]')
+  if (negativa) return negativa
 
   const { id } = await params
   const supabase = await createClient()
@@ -299,7 +302,7 @@ export async function GET(
   // Fetch OS tracking data
   const { data: osTracking } = await supabase
     .from('recebimento_os')
-    .select('os_numero, volumes_previstos, volumes_recebidos, divergencia_tipo, divergencia_obs')
+    .select('os_numero, volumes_previstos, volumes_recebidos, divergencia_tipo, divergencia_obs, updated_at')
     .eq('recebimento_id', id)
   
   const osTrackingMap = new Map((osTracking || []).map(ot => [ot.os_numero, ot]))
@@ -331,6 +334,7 @@ export async function GET(
         nivel_final: null,
         divergencia_tipo: tracking?.divergencia_tipo || null,
         divergencia_obs: tracking?.divergencia_obs || null,
+        os_atualizado_em: tracking?.updated_at ?? null,
         avaria_foto_url: null,
         is_os: true,
         os_numero: itemId,
@@ -362,6 +366,7 @@ export async function GET(
           nivel_final: null,
           divergencia_tipo: tracking?.divergencia_tipo || null,
           divergencia_obs: tracking?.divergencia_obs || null,
+        os_atualizado_em: tracking?.updated_at ?? null,
           avaria_foto_url: null,
           is_os: true,
           os_numero: ass.os_oc_numero,
@@ -413,6 +418,7 @@ export async function GET(
       nivel_final: null,
       divergencia_tipo: tracking?.divergencia_tipo || null,
       divergencia_obs: tracking?.divergencia_obs || null,
+        os_atualizado_em: tracking?.updated_at ?? null,
       avaria_foto_url: null,
       is_os: true,
       os_numero: osNumero,

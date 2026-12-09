@@ -1,3 +1,4 @@
+import { criarVerificadorPermissoesRecebimento } from '@/lib/recebimento/permissoes-servidor'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
@@ -26,9 +27,20 @@ export async function POST(
   if (!auth.authorized) {
     return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
   }
+  const exigirRecebimento = criarVerificadorPermissoesRecebimento()
+  const negativa = await exigirRecebimento('recebimento.finalizar','/recebimento/[id]')
+  if (negativa) return negativa
 
   const { id } = await params
   const body = await request.json().catch(() => ({}))
+  if (body.duracao_manual_segundos != null || body.correcao_manual_inicio != null || body.correcao_manual_fim != null) {
+    const negativaTempo = await exigirRecebimento('recebimento.tempo_revisar','/recebimento/[id]')
+    if (negativaTempo) return negativaTempo
+  }
+  if (typeof body.problema_proximos_carregamentos === 'string' && body.problema_proximos_carregamentos.trim()) {
+    const negativaDivergencia = await exigirRecebimento('recebimento.divergencias_gerenciar','/recebimento/[id]')
+    if (negativaDivergencia) return negativaDivergencia
+  }
   const duracaoInformada = body.duracao_manual_segundos != null
   const duracaoManual = duracaoInformada ? validarDuracaoManual(body.duracao_manual_segundos) : null
   if (duracaoManual && !duracaoManual.valido) return NextResponse.json({ error: duracaoManual.erro }, { status: 400 })

@@ -467,3 +467,40 @@ describe('POST /api/recebimento/[id]/finalizar — pausas revisáveis', () => {
     expect(updatePayloads.find(p => p.tabela === 'recebimentos')).toBeUndefined()
   })
 })
+
+
+describe('CON-006: contrato não bloqueante e limite de recuperação externa',()=>{
+  const updates:Array<{tabela:string}&Record<string,unknown>>=[]
+  beforeEach(()=>{
+    vi.clearAllMocks();updates.length=0
+    vi.mocked(validateMaticUser).mockResolvedValue({authorized:true,email:'matic@example.invalid'})
+    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(3600)
+    vi.mocked(dispararAutomacaoBaixaEncomendas).mockResolvedValue({sucesso:false,erro:'simulado'})
+    mockSupabase(queuesBase(),updates)
+  })
+  it('erro Sheets é comunicado, preserva fechamento e permite etapas externas independentes',async()=>{
+    vi.mocked(enviarRecebimentoParaPlanilha).mockResolvedValue({sucesso:false,erro:'Falha sintética'})
+    const res=await POST(requestBody(),{params:Promise.resolve({id:recebimentoId})})
+    expect(res.status).toBe(200);expect(await res.json()).toMatchObject({sheets_status:'error'})
+    expect(updates.find(p=>p.tabela==='recebimentos')).toMatchObject({status:'fechado',timer_segundos_totais:3600})
+    expect(enviarRecebimentoParaPlanilha).toHaveBeenCalledTimes(1)
+    expect(dispararAutomacaoBaixaEncomendas).toHaveBeenCalledTimes(1)
+    expect(sincronizarAgendaRecebimento).toHaveBeenCalledTimes(1)
+  })
+  it('timeout/resultado incerto Sheets não gera append repetido automaticamente',async()=>{
+    vi.mocked(enviarRecebimentoParaPlanilha).mockRejectedValue(new Error('Timeout sintético após envio'))
+    const res=await POST(requestBody(),{params:Promise.resolve({id:recebimentoId})})
+    expect(res.status).toBe(200);expect(await res.json()).toMatchObject({sheets_status:'error'})
+    expect(enviarRecebimentoParaPlanilha).toHaveBeenCalledTimes(1)
+    expect(updates.find(p=>p.tabela==='recebimentos')).toMatchObject({status:'fechado'})
+  })
+  it('falha no fechamento persistido não aciona integrações externas',async()=>{
+    const filas=queuesBase();filas.recebimentos[1]={error:{code:'XX000',message:'Falha sintética'}} as never
+    mockSupabase(filas,updates)
+    const res=await POST(requestBody(),{params:Promise.resolve({id:recebimentoId})})
+    expect(res.status).toBe(500)
+    expect(enviarRecebimentoParaPlanilha).not.toHaveBeenCalled()
+    expect(dispararAutomacaoBaixaEncomendas).not.toHaveBeenCalled()
+    expect(sincronizarAgendaRecebimento).not.toHaveBeenCalled()
+  })
+})

@@ -1,3 +1,4 @@
+import { exigirPermissaoRecebimento } from '@/lib/recebimento/permissoes-servidor'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { requireModuleAccess } from '@/lib/auth/module-access'
@@ -22,6 +23,8 @@ export async function POST(request: NextRequest) {
   const access = await requireModuleAccess('recebimento')
   if (!access.ok) return access.response
   if (!(await validateMaticUser()).authorized) return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
+  const negativa = await exigirPermissaoRecebimento('recebimento.nfe_importar','/recebimento')
+  if (negativa) return negativa
   let chave: string
   try {
     // Limita o corpo efetivamente lido, inclusive sem Content-Length.

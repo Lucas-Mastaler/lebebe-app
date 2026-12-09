@@ -32,7 +32,7 @@ function formatarPercentual(valor: number) {
   return valor.toLocaleString('pt-BR', { maximumFractionDigits: 1 })
 }
 
-export function ResumoCategorias({ itens }: { itens: ItemCategoria[] }) {
+export function ResumoCategorias({ itens, podeEditar = true }: { itens: ItemCategoria[]; podeEditar?: boolean }) {
   const [decisoes, setDecisoes] = useState<DecisoesCategoria>({})
   const [erro, setErro] = useState('')
   const [carregando, setCarregando] = useState(true)
@@ -47,6 +47,7 @@ export function ResumoCategorias({ itens }: { itens: ItemCategoria[] }) {
   }, [])
 
   async function classificar(descricao: string, categoria: Categoria) {
+    if (!podeEditar) return
     setErro('')
     setSalvando(descricao)
     try {
@@ -74,6 +75,7 @@ export function ResumoCategorias({ itens }: { itens: ItemCategoria[] }) {
   const percentual = percentualConferido(conferidos, previstos)
 
   function seletor(descricao: string) {
+    if (!podeEditar) return null
     return <label className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-600">
       <span>Categoria</span>
       <select value={classificarDescricao(descricao, decisoes)} disabled={salvando !== null} onChange={e => void classificar(descricao, e.target.value as Categoria)} className="min-h-11 min-w-0 max-w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-800 disabled:opacity-50">
@@ -117,9 +119,9 @@ export function ResumoCategorias({ itens }: { itens: ItemCategoria[] }) {
   </div>
 }
 
-export function HistoricoCategorias() {
+export function HistoricoCategorias({podeEditar = true}: {podeEditar?:boolean}) {
   const [itens, setItens] = useState<ItemCategoria[] | null>(null)
   const [erro, setErro] = useState('')
   useEffect(() => { fetch('/api/recebimento/categorias/historico').then(async r => { if (!r.ok) throw new Error('Não foi possível carregar o histórico.'); setItens(await r.json()) }).catch((e: Error) => setErro(e.message)) }, [])
-  return <section className="rounded-xl border bg-white p-4"><h3 className="mb-2 font-bold">Histórico por categoria</h3><p className="mb-3 text-sm text-slate-600">Recebimentos fechados; assistências e volumes avulsos não contam como móveis.</p>{erro ? <p role="alert">{erro}</p> : itens ? <ResumoCategorias itens={itens} /> : <p>Carregando histórico...</p>}</section>
+  return <section className="rounded-xl border bg-white p-4"><h3 className="mb-2 font-bold">Histórico por categoria</h3><p className="mb-3 text-sm text-slate-600">Recebimentos fechados; assistências e volumes avulsos não contam como móveis.</p>{erro ? <p role="alert">{erro}</p> : itens ? <ResumoCategorias itens={itens} podeEditar={podeEditar} /> : <p>Carregando histórico...</p>}</section>
 }

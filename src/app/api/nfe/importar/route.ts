@@ -1,3 +1,4 @@
+import { exigirPermissaoRecebimento } from '@/lib/recebimento/permissoes-servidor';
 import { NextRequest, NextResponse } from "next/server";
 import { google } from "googleapis";
 import { JWT } from "google-auth-library";
@@ -164,6 +165,8 @@ export async function POST(request: NextRequest) {
     if (!auth.authorized) {
       return NextResponse.json({ ok: false, erro: "Acesso negado" }, { status: 403 });
     }
+    const negativa = await exigirPermissaoRecebimento('recebimento.nfe_importar','/recebimento');
+    if (negativa) return negativa;
 
     // 1.0 – Validação
     const body = await request.json();

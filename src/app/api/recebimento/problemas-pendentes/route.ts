@@ -1,3 +1,4 @@
+import { exigirPermissaoRecebimento } from '@/lib/recebimento/permissoes-servidor'
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
@@ -14,6 +15,8 @@ export async function GET(request: Request) {
   if (!auth.authorized) {
     return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
   }
+  const negativa = await exigirPermissaoRecebimento('recebimento.visualizar','/recebimento')
+  if (negativa) return negativa
 
   const supabase = await createClient()
 
@@ -100,6 +103,8 @@ export async function POST(request: Request) {
   if (!auth.authorized) {
     return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
   }
+  const negativa = await exigirPermissaoRecebimento('recebimento.divergencias_gerenciar','/recebimento')
+  if (negativa) return negativa
 
   const body = await request.json().catch(() => ({}))
   const descricao = typeof body.descricao === 'string' ? body.descricao.trim() : ''

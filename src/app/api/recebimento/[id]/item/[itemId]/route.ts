@@ -1,3 +1,4 @@
+import { criarVerificadorPermissoesRecebimento } from '@/lib/recebimento/permissoes-servidor'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createServiceClient } from '@/lib/supabase/service'
@@ -14,9 +15,24 @@ export async function PATCH(
     return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
   }
 
+  const exigirRecebimento = criarVerificadorPermissoesRecebimento()
   const { id, itemId } = await params
   const body = await request.json()
 
+  const modificaLocal = ['corredor_final','nivel_final','prateleira_final','volumes_por_item'].some(campo => body[campo] !== undefined)
+  const modificaDivergencia = ['divergencia_tipo','divergencia_obs','avaria_foto_url'].some(campo => body[campo] !== undefined)
+  if (modificaLocal) {
+    const negativa = await exigirRecebimento('recebimento.sku_editar','/recebimento/[id]')
+    if (negativa) return negativa
+  }
+  if (modificaDivergencia) {
+    const negativa = await exigirRecebimento('recebimento.divergencias_gerenciar','/recebimento/[id]')
+    if (negativa) return negativa
+  }
+  if (!modificaLocal && !modificaDivergencia) {
+    const negativa = await exigirRecebimento('recebimento.visualizar','/recebimento/[id]')
+    if (negativa) return negativa
+  }
   const supabase = await createClient()
 
   // Verify recebimento is open

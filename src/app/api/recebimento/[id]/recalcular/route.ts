@@ -1,3 +1,4 @@
+import { exigirPermissaoRecebimento } from '@/lib/recebimento/permissoes-servidor'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
@@ -11,6 +12,8 @@ export async function POST(
   if (!auth.authorized) {
     return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
   }
+  const negativa = await exigirPermissaoRecebimento('recebimento.conferir','/recebimento/[id]')
+  if (negativa) return negativa
 
   const { id } = await params
   const supabase = await createClient()

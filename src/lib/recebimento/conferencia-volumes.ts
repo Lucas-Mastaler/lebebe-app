@@ -1,3 +1,4 @@
+import { exigirPermissaoRecebimento } from '@/lib/recebimento/permissoes-servidor'
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
@@ -20,6 +21,9 @@ export async function conferirVolumes(
 ) {
   const auth = await validateMaticUser()
   if (!auth.authorized) return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
+
+  const negativa = await exigirPermissaoRecebimento('recebimento.conferir','/recebimento/[id]')
+  if (negativa) return negativa
 
   const supabase = await createClient()
   const { data, error } = await supabase.rpc('conferir_recebimento_item', {

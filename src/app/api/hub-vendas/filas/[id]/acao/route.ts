@@ -1,3 +1,4 @@
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor'
 import { NextResponse } from 'next/server'
 import { requireHubVendasManageAccess } from '@/lib/auth/module-access'
 import {
@@ -27,6 +28,9 @@ export async function POST(
   try {
     const auth = await requireHubVendasManageAccess()
     if (!auth.ok) return auth.response
+
+    const negada = await exigirCapacidade(auth, 'hub_vendas_gestao.fila_operar')
+    if (negada) return negada
 
     const { id } = await params
     if (!id || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {

@@ -442,10 +442,17 @@ export function GestaoPedidosPersonalizados() {
       const emEdicao = editando || editandoProdutos || editandoAdministrativo || salvando || alterandoStatus
       // Concluir as leituras antes de publicar estado: setResultado reinicia o
       // efeito e abortaria um detalhe lento que ainda pertence a este ciclo.
-      const pedido = detalhePendente && detalhe && !emEdicao && (!item || item.version !== detalhe.version)
-        ? await carregarDetalheGestao(detalhe.id)
-        : null
+      let pedido: PedidoDetalhe | null = null
+      let falhaDetalhe = false
+      if (detalhePendente && detalhe && !emEdicao && (!item || item.version !== detalhe.version)) {
+        try { pedido = await carregarDetalheGestao(detalhe.id) }
+        catch (error) {
+          falhaDetalhe = true
+          if (!signal.aborted) setErro(mensagemErroGestao(error))
+        }
+      }
       if (signal.aborted) return
+      if (!falhaDetalhe) setErro(null)
       if (listaAtualizada) {
         listaAtualizada.itens.forEach(registrarEstadoRenomeacao)
         setResultado(listaAtualizada)

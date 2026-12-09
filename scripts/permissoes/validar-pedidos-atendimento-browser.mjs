@@ -84,7 +84,7 @@ try{
     }
   }
   const versoes=[];
-  for(const caso of ['versao-lenta','edicao-preservada']){
+  for(const caso of ['versao-lenta','edicao-preservada','falha-detalhe-recuperavel']){
     const context=await browser.newContext({viewport:{width:1365,height:900}});let listas=0,detalhes=0;const errors=[];
     await context.route('**/*',async route=>{
       const u=new URL(route.request().url());if(u.origin!==origin)return route.abort('blockedbyclient');
@@ -97,6 +97,7 @@ try{
       }else if(u.pathname.endsWith('/contagem-status'))body={ok:true,contagens:{'VENDA FECHADA':1}};
       else if(u.pathname===`/api/pedidos-personalizados/pedidos/${actor}`){
         detalhes++;if(detalhes>1)await new Promise(resolve=>setTimeout(resolve,500));
+        if(caso==='falha-detalhe-recuperavel'&&detalhes===2)return route.fulfill({status:500,contentType:'application/json',body:JSON.stringify({ok:false,mensagem:'Detalhe temporariamente indisponível'})});
         body={ok:true,pedido:{...detalhe,...(detalhes>1?{version:2,cliente:'SERVIDOR NOVO'}:{})}};
       }else throw Error(`Rota não mapeada na regressão: ${u.pathname}`);
       await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(body)});
@@ -115,9 +116,18 @@ try{
     if(caso==='versao-lenta'){
       assert.equal(detalhes,2);assert.ok(await dialog.getByText('SERVIDOR NOVO',{exact:true}).count()>0,'resposta lenta válida deve atualizar o detalhe');
       assert.ok(await dialog.getByText(/versão 2/).count()>0);
-    }else{
+    }else if(caso==='edicao-preservada'){
       assert.equal(detalhes,1);assert.equal(await page.locator('#gestao-cliente').inputValue(),'EDIÇÃO LOCAL');
       assert.ok(await dialog.getByText(/versão 1/).count()>0,'edição conserva revisão para conflito explícito');
+    }else{
+      assert.equal(detalhes,2);
+      assert.ok(await page.getByText('SERVIDOR NOVO',{exact:true}).count()>0,'lista válida atualiza apesar da falha de detalhe');
+      assert.ok(await dialog.getByText(/versão 1/).count()>0,'detalhe anterior é preservado na falha');
+      assert.ok(await page.getByText('Detalhe temporariamente indisponível',{exact:true}).count()>0,'falha do detalhe permanece explícita');
+      await page.clock.runFor(5000);await page.waitForTimeout(1000);
+      assert.equal(listas,3);assert.equal(detalhes,3);
+      assert.ok(await dialog.getByText(/versão 2/).count()>0,'próximo ciclo reconcilia o detalhe recuperado');
+      assert.equal(await page.getByText('Detalhe temporariamente indisponível',{exact:true}).count(),0,'sucesso elimina erro transitório do ciclo anterior');
     }
     assert.deepEqual(errors,[]);versoes.push({caso,listas,detalhes,pageErrors:errors.length});await context.close();
   }

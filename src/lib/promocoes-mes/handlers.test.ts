@@ -4,10 +4,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 const requireModuleAccess = vi.hoisted(() => vi.fn())
 const requireAuthenticatedUser = vi.hoisted(() => vi.fn())
 const createServiceClient = vi.hoisted(() => vi.fn())
+const exigirCapacidade = vi.hoisted(() => vi.fn())
 
 vi.mock('@/lib/auth/module-access', () => ({ requireModuleAccess }))
 vi.mock('@/lib/auth/api-auth', () => ({ requireAuthenticatedUser }))
 vi.mock('@/lib/supabase/service', () => ({ createServiceClient }))
+vi.mock('@/lib/auth/permissoes/migracao-servidor', () => ({ exigirCapacidade }))
 
 import { atualizar, criar, excluir, listarAdmin, obter, reconciliar, vigentes } from './handlers'
 
@@ -17,6 +19,7 @@ const ID = '11111111-1111-4111-8111-111111111111'
 describe('permissões da API de promoções', () => {
   beforeEach(() => {
     requireModuleAccess.mockReset()
+    exigirCapacidade.mockReset(); exigirCapacidade.mockResolvedValue(null)
     requireAuthenticatedUser.mockReset()
     requireAuthenticatedUser.mockResolvedValue(negado())
     createServiceClient.mockReset()
@@ -42,6 +45,17 @@ describe('permissões da API de promoções', () => {
     requireModuleAccess.mockResolvedValue({ ok: true, email: 'g@x.com' })
     expect((await obter('abc')).status).toBe(404)
     expect((await excluir('abc')).status).toBe(404)
+    expect(createServiceClient).not.toHaveBeenCalled()
+  })
+
+  it('cada operação exige sua capacidade antes do banco, formulário ou URL privada', async () => {
+    requireModuleAccess.mockResolvedValue({ok:true,email:'fixture@example.invalid'})
+    requireAuthenticatedUser.mockResolvedValue({ok:true,email:'fixture@example.invalid'})
+    exigirCapacidade.mockResolvedValue(NextResponse.json({ok:false},{status:403}))
+    const req=new Request('http://localhost',{method:'POST'})
+    const respostas=await Promise.all([listarAdmin(),criar(req),obter(ID),atualizar(req,ID),excluir(ID),vigentes()])
+    expect(respostas.map(r=>r.status)).toEqual([403,403,403,403,403,403])
+    expect(exigirCapacidade.mock.calls.map(([,chave])=>chave)).toEqual(['promocoes_mes.visualizar','promocoes_mes.criar','promocoes_mes.visualizar','promocoes_mes.editar','promocoes_mes.excluir','promocoes_mes.vigentes_visualizar'])
     expect(createServiceClient).not.toHaveBeenCalled()
   })
 })

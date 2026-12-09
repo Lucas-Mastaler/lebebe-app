@@ -418,19 +418,21 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted, 
     }
   }, [venda?.numero_lancamento, stopPolling, podeSincronizar])
 
-  // Consultas opcionais só ao abrir a seção; troca/fechamento aborta a leitura.
+  // O sinal de sincronização pertence à sessão da venda, não à expansão da seção.
   useEffect(() => {
     setDigisacStatus(null)
     setDigisacError(null)
-    if (!open || !venda?.numero_lancamento || !consultarStatusDigisac) {
-      stopPolling()
-      return
-    }
-    syncedInSession.current = false
+    stopPolling()
+    if (open && venda?.numero_lancamento) syncedInSession.current = false
+  }, [open, venda?.numero_lancamento, stopPolling])
+
+  // Consultas opcionais só ao abrir a seção; troca/fechamento aborta a leitura.
+  useEffect(() => {
+    if (!open || !venda?.numero_lancamento || !consultarStatusDigisac) return
     const controller = new AbortController()
     void fetchDigisacStatus(venda.numero_lancamento, controller.signal)
     return () => controller.abort()
-  }, [open, venda?.numero_lancamento, consultarStatusDigisac, fetchDigisacStatus, stopPolling])
+  }, [open, venda?.numero_lancamento, consultarStatusDigisac, fetchDigisacStatus])
 
   // Cleanup polling ao fechar + trigger refresh da tabela se houve sync
   useEffect(() => {

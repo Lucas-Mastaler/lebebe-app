@@ -438,13 +438,19 @@ export function GestaoPedidosPersonalizados() {
     return iniciarPollingPedidos(async signal => {
       const listaAtualizada = listaPendente ? await listarPedidosGestao(filtrosAplicados, pagina, signal) : null
       if (signal.aborted) return
+      const item = listaAtualizada?.itens.find(item => item.id === detalhe?.id)
+      const emEdicao = editando || editandoProdutos || editandoAdministrativo || salvando || alterandoStatus
+      // Concluir as leituras antes de publicar estado: setResultado reinicia o
+      // efeito e abortaria um detalhe lento que ainda pertence a este ciclo.
+      const pedido = detalhePendente && detalhe && !emEdicao && (!item || item.version !== detalhe.version)
+        ? await carregarDetalheGestao(detalhe.id)
+        : null
+      if (signal.aborted) return
       if (listaAtualizada) {
         listaAtualizada.itens.forEach(registrarEstadoRenomeacao)
         setResultado(listaAtualizada)
       }
       if (!detalhePendente || !detalhe) return
-      const item = listaAtualizada?.itens.find(item => item.id === detalhe.id)
-      const emEdicao = editando || editandoProdutos || editandoAdministrativo || salvando || alterandoStatus
       if (item && (emEdicao || item.version === detalhe.version)) {
         registrarEstadoRenomeacao(item)
         setDetalhe(atual => reconciliarProdutoSgi(atual, item))
@@ -453,9 +459,7 @@ export function GestaoPedidosPersonalizados() {
       }
       // Versão nova exige um retrato consistente antes da próxima operação.
       // Edição aberta conserva campos e versão para que o conflito seja explícito.
-      if (emEdicao) return
-      const pedido = await carregarDetalheGestao(detalhe.id)
-      if (signal.aborted) return
+      if (!pedido) return
       registrarEstadoRenomeacao(pedido)
       setDetalhe(pedido)
       setFormulario(detalheParaFormulario(pedido))

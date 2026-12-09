@@ -21,7 +21,7 @@ const server = await createServer({configFile:false,root,define:{'process.env':J
   name:'pedidos-atendimento-fixture',
   resolveId(id){if(id.startsWith('virtual:'))return '\0'+id;},
   load(id){
-    if(id==='\0virtual:permissoes-fixture')return `export function usePermissoes(){const p=new URLSearchParams(location.search),negado=p.has('negado'),capacidades=Object.fromEntries([...${JSON.stringify(viewKeys)}.map(c=>[c,!negado]),...${JSON.stringify(actionKeys)}.map(c=>[c,false])]);return{loading:false,error:false,acessoTotal:false,chavesPermitidas:[],perfilChave:'consultora',capacidades}}`;
+    if(id==='\0virtual:permissoes-fixture')return `export function usePermissoes(){const p=new URLSearchParams(location.search),negado=p.has('negado'),capacidades=Object.fromEntries([...${JSON.stringify(viewKeys)}.map(c=>[c,!negado]),...${JSON.stringify(actionKeys)}.map(c=>[c,!negado&&p.has('acoes')])]);return{loading:false,error:false,acessoTotal:false,chavesPermitidas:[],perfilChave:'consultora',capacidades}}`;
     if(id==='\0virtual:next-link-fixture')return `import React from 'react';export default function Link({children,...props}){return React.createElement('a',props,children)}`;
     if(id==='\0virtual:next-image-fixture')return `import React from 'react';export default function Image({src,alt,width,height,className,...props}){return React.createElement('img',{src,alt,width,height,className})}`;
     if(id==='\0virtual:next-navigation-fixture')return `const params=new URLSearchParams(location.search);const router={push:()=>{},replace:()=>{},back:()=>{}};export const useRouter=()=>router;export const useSearchParams=()=>params;export const usePathname=()=>'/pedidos-personalizados';`;
@@ -36,7 +36,7 @@ await server.listen();
 const browser = await chromium.launch({headless:true,channel:'msedge'});
 const resultados=[];
 try{
-  for(const viewport of [{width:1365,height:900},{width:390,height:844}]){
+  for(const viewport of (process.argv.includes('--polling-versao')?[]:[{width:1365,height:900},{width:390,height:844}])){
     for(const tela of (process.argv.includes('--novo')?['novo']:['pedidos','novo','clientes','fluxo'])){
       const context=await browser.newContext({viewport});let listas=0,detalhes=0,requests=0;const errors=[];
       await context.route('**/*',route=>{
@@ -83,5 +83,43 @@ try{
       await context.close();
     }
   }
-  console.log(JSON.stringify({metodo:'componentes reais + fixtures locais, sem Auth real',resultados,polling60s:{antesDerivadoCodigo:{lista:13,detalhe:13},depoisObservado:{lista:13,detalhe:1}},negadosSemConsultas:true}));
+  const versoes=[];
+  for(const caso of ['versao-lenta','edicao-preservada']){
+    const context=await browser.newContext({viewport:{width:1365,height:900}});let listas=0,detalhes=0;const errors=[];
+    await context.route('**/*',async route=>{
+      const u=new URL(route.request().url());if(u.origin!==origin)return route.abort('blockedbyclient');
+      if(!u.pathname.startsWith('/api/'))return route.continue();
+      assert.equal(route.request().method(),'GET','regressão de polling não permite mutações');
+      let body;
+      if(u.pathname==='/api/pedidos-personalizados/opcoes')body=opcoes;
+      else if(u.pathname==='/api/pedidos-personalizados/pedidos'){
+        listas++;body={ok:true,itens:[{...item,...(listas>1?{version:2,cliente:'SERVIDOR NOVO'}:{})}],pagina:1,totalPaginas:1,totalRegistros:1,limite:20};
+      }else if(u.pathname.endsWith('/contagem-status'))body={ok:true,contagens:{'VENDA FECHADA':1}};
+      else if(u.pathname===`/api/pedidos-personalizados/pedidos/${actor}`){
+        detalhes++;if(detalhes>1)await new Promise(resolve=>setTimeout(resolve,500));
+        body={ok:true,pedido:{...detalhe,...(detalhes>1?{version:2,cliente:'SERVIDOR NOVO'}:{})}};
+      }else throw Error(`Rota não mapeada na regressão: ${u.pathname}`);
+      await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(body)});
+    });
+    const page=await context.newPage();page.on('pageerror',error=>errors.push(error.message));
+    await page.clock.install({time:new Date(stamp)});
+    await page.goto(`${origin}/?tela=pedidos&acoes=1`,{waitUntil:'domcontentloaded'});
+    await page.getByRole('button',{name:'Ver pedido',exact:true}).first().click();
+    const dialog=page.getByRole('dialog');await dialog.getByText('PEDIDO SINTÉTICO',{exact:true}).first().waitFor();
+    if(caso==='edicao-preservada'){
+      await dialog.getByRole('button',{name:'Editar dados comerciais',exact:true}).click();
+      await page.locator('#gestao-cliente').fill('EDIÇÃO LOCAL');
+    }
+    await page.clock.runFor(5000);await page.waitForTimeout(1000);
+    assert.equal(listas,2);
+    if(caso==='versao-lenta'){
+      assert.equal(detalhes,2);assert.ok(await dialog.getByText('SERVIDOR NOVO',{exact:true}).count()>0,'resposta lenta válida deve atualizar o detalhe');
+      assert.ok(await dialog.getByText(/versão 2/).count()>0);
+    }else{
+      assert.equal(detalhes,1);assert.equal(await page.locator('#gestao-cliente').inputValue(),'EDIÇÃO LOCAL');
+      assert.ok(await dialog.getByText(/versão 1/).count()>0,'edição conserva revisão para conflito explícito');
+    }
+    assert.deepEqual(errors,[]);versoes.push({caso,listas,detalhes,pageErrors:errors.length});await context.close();
+  }
+  console.log(JSON.stringify({metodo:'componentes reais + fixtures locais, sem Auth real',resultados,versoes,polling60s:process.argv.includes('--polling-versao')?null:{antesDerivadoCodigo:{lista:13,detalhe:13},depoisObservado:{lista:13,detalhe:1}},negadosSemConsultas:process.argv.includes('--polling-versao')?null:true}));
 }finally{await browser.close();await server.close();}

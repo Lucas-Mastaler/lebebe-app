@@ -270,6 +270,16 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
   const [detalhe, setDetalhe] = useState<SgiVendaDetalhe | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [historicoAberto, setHistoricoAberto] = useState(false)
+  const [iaAberta, setIaAberta] = useState(false)
+  const [agendaAberta, setAgendaAberta] = useState(false)
+  const [secoesDaVenda, setSecoesDaVenda] = useState<string | null>(null)
+  const historicoAtivo = historicoAberto && secoesDaVenda === venda?.numero_lancamento
+  const iaAtiva = iaAberta && secoesDaVenda === venda?.numero_lancamento
+  const agendaAtiva = agendaAberta && historicoAtivo
+  // IA precisa da elegibilidade Digisac mesmo quando é a primeira seção aberta.
+  // Uma condição compartilhada evita repetir a leitura ao abrir a segunda seção.
+  const consultarStatusDigisac = historicoAtivo || iaAtiva
 
   const [digisacStatus, setDigisacStatus] = useState<DigisacSyncStatus | null>(null)
   const [digisacLoading, setDigisacLoading] = useState(false)
@@ -290,17 +300,19 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
     }
   }, [])
 
-  const fetchDigisacStatus = useCallback(async (numeroLancamento: string) => {
+  const fetchDigisacStatus = useCallback(async (numeroLancamento: string, signal?: AbortSignal) => {
     try {
-      const r = await fetch(`/api/sgi/digisac/sync-status?numeroLancamento=${encodeURIComponent(numeroLancamento)}`)
+      const r = await fetch(`/api/sgi/digisac/sync-status?numeroLancamento=${encodeURIComponent(numeroLancamento)}`, { signal })
       if (!r.ok) return
       const data: DigisacSyncStatus = await r.json()
+      if (signal?.aborted) return
       setDigisacStatus(data)
       if (data.status !== 'pendente' && data.status !== 'processando') {
         stopPolling()
         setDigisacLoading(false)
       }
     } catch {
+      if (signal?.aborted) return
       stopPolling()
       setDigisacLoading(false)
     }
@@ -402,17 +414,20 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
     }
   }, [venda?.numero_lancamento, stopPolling])
 
-  // Busca status Digisac ao abrir o modal
   useEffect(() => {
-    if (!open || !venda?.numero_lancamento) {
-      setDigisacStatus(null)
-      setDigisacError(null)
-      stopPolling()
-      return
-    }
-    syncedInSession.current = false
-    fetchDigisacStatus(venda.numero_lancamento)
-  }, [open, venda?.numero_lancamento, fetchDigisacStatus, stopPolling])
+    setDigisacStatus(null)
+    setDigisacError(null)
+    stopPolling()
+    if (open && venda?.numero_lancamento) syncedInSession.current = false
+  }, [open, venda?.numero_lancamento, stopPolling])
+
+  // Recolher uma seção aborta a leitura sem apagar o resultado de um comando ativo.
+  useEffect(() => {
+    if (!open || !venda?.numero_lancamento || !consultarStatusDigisac) return
+    const controller = new AbortController()
+    void fetchDigisacStatus(venda.numero_lancamento, controller.signal)
+    return () => controller.abort()
+  }, [open, venda?.numero_lancamento, consultarStatusDigisac, fetchDigisacStatus])
 
   // Cleanup polling ao fechar + trigger refresh da tabela se houve sync
   useEffect(() => {
@@ -604,11 +619,12 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
   const [agendamentosCarregado, setAgendamentosCarregado] = useState(false)
   const [agendamentoExpandido, setAgendamentoExpandido] = useState<string | null>(null)
 
-  const carregarStatusIA = useCallback(async (numeroLancamento: string) => {
+  const carregarStatusIA = useCallback(async (numeroLancamento: string, signal?: AbortSignal) => {
     try {
-      const r = await fetch(`/api/sgi/ia/analise-status?numeroLancamento=${encodeURIComponent(numeroLancamento)}`)
+      const r = await fetch(`/api/sgi/ia/analise-status?numeroLancamento=${encodeURIComponent(numeroLancamento)}`, { signal })
       if (!r.ok) return
       const data = await r.json()
+      if (signal?.aborted) return
       if (data.job) setIaJob(data.job)
       if (data.chamados) setIaChamados(data.chamados)
       // Sempre sobrescreve iaConsolidado, inclusive quando null,
@@ -620,37 +636,45 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
   }, [])
 
   useEffect(() => {
-    if (!open || !venda?.numero_lancamento) {
-      setIaJob(null)
-      setIaChamados([])
-      setIaConsolidado(null)
-      setIaProcessando(false)
-      setIaPausado(false)
-      setIaErro(null)
-      iaFilaIdRef.current = null
-      setDigisacChamadosCiclo([])
-      setDigisacChamadosCicloAberto(false)
-      setAgendamentosFuturos([])
-      setAgendamentosCarregado(false)
-      setAgendamentoExpandido(null)
-      return
-    }
-    carregarStatusIA(venda.numero_lancamento)
-  }, [open, venda?.numero_lancamento, carregarStatusIA])
+    setIaJob(null)
+    setIaChamados([])
+    setIaConsolidado(null)
+    setIaProcessando(false)
+    setIaPausado(false)
+    setIaErro(null)
+    iaFilaIdRef.current = null
+    setDigisacChamadosCiclo([])
+    setDigisacChamadosCicloAberto(false)
+    setAgendamentosFuturos([])
+    setAgendamentosCarregado(false)
+    setAgendamentoExpandido(null)
+    setSecoesDaVenda(venda?.numero_lancamento ?? null)
+    setHistoricoAberto(false)
+    setIaAberta(false)
+    setAgendaAberta(false)
+    return () => { iaCanceladoRef.current = true }
+  }, [open, venda?.numero_lancamento])
 
-  // Carrega agendamentos futuros ao abrir o modal
   useEffect(() => {
-    if (!open || !venda?.numero_lancamento) return
-    let cancelled = false
+    if (!open || !venda?.numero_lancamento || !iaAtiva) return
+    const controller = new AbortController()
+    void carregarStatusIA(venda.numero_lancamento, controller.signal)
+    return () => controller.abort()
+  }, [open, venda?.numero_lancamento, iaAtiva, carregarStatusIA])
+
+  // Agenda é uma consulta própria, iniciada apenas pela expansão explícita.
+  useEffect(() => {
+    if (!open || !venda?.numero_lancamento || !agendaAtiva) return
+    const controller = new AbortController()
     setAgendamentosLoading(true)
     setAgendamentosCarregado(false)
-    fetch(`/api/sgi/agendamentos-futuros?numeroLancamento=${encodeURIComponent(venda.numero_lancamento)}`)
+    fetch(`/api/sgi/agendamentos-futuros?numeroLancamento=${encodeURIComponent(venda.numero_lancamento)}`, { signal: controller.signal })
       .then(r => r.ok ? r.json() : Promise.reject(r.status))
-      .then(data => { if (!cancelled) { setAgendamentosFuturos(data.agendamentos ?? []); setAgendamentosCarregado(true) } })
-      .catch(() => { if (!cancelled) setAgendamentosCarregado(true) })
-      .finally(() => { if (!cancelled) setAgendamentosLoading(false) })
-    return () => { cancelled = true }
-  }, [open, venda?.numero_lancamento])
+      .then(data => { if (!controller.signal.aborted) { setAgendamentosFuturos(data.agendamentos ?? []); setAgendamentosCarregado(true) } })
+      .catch(() => { if (!controller.signal.aborted) setAgendamentosCarregado(true) })
+      .finally(() => { if (!controller.signal.aborted) setAgendamentosLoading(false) })
+    return () => controller.abort()
+  }, [open, venda?.numero_lancamento, agendaAtiva])
 
   const executarLoop = useCallback(async (filaId: string) => {
     iaCanceladoRef.current = false
@@ -764,10 +788,12 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
 
   let sectionIndex = 0
 
-  function Section({ icon: Icon, title, children }: {
+  function Section({ icon: Icon, title, children, aberta, onAlternar }: {
     icon: React.ElementType
     title: string
     children: React.ReactNode
+    aberta?: boolean
+    onAlternar?: () => void
   }) {
     return (
       <DsSection
@@ -775,7 +801,14 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
         title={title}
         tone={getSectionToneAt(sectionIndex++)}
       >
-        {children}
+        {onAlternar ? (
+          <>
+            <Button type="button" variant="outline" size="sm" aria-expanded={aberta} aria-label={`${aberta ? 'Recolher' : 'Consultar'} ${title}`} onClick={onAlternar}>
+              {aberta ? 'Recolher' : 'Consultar seção'}
+            </Button>
+            <div hidden={!aberta}>{children}</div>
+          </>
+        ) : children}
       </DsSection>
     )
   }
@@ -978,7 +1011,7 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
             )}
 
             {/* Digisac */}
-            <Section icon={MessageCircle} title="Digisac — Histórico de Chamados">
+            <Section icon={MessageCircle} title="Digisac — Histórico de Chamados" aberta={historicoAtivo} onAlternar={() => setHistoricoAberto(v => !v)}>
               {venda?.digisac_dias_ate_fechamento != null && (
                 <div className="flex items-center gap-2 pb-2 border-b border-violet-100">
                   <span className="text-xs text-slate-500">Dias até fechamento</span>
@@ -1041,6 +1074,7 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
 
               {/* Agendamentos futuros */}
               <div className="mt-4 pt-4 border-t border-violet-100">
+                <Button type="button" variant="outline" size="sm" aria-expanded={agendaAtiva} onClick={() => setAgendaAberta(v => !v)}>{agendaAtiva ? 'Recolher agendamentos futuros' : 'Consultar agendamentos futuros'}</Button>
                 <div className="flex items-center gap-2 mb-3">
                   <Clock className="w-3.5 h-3.5 text-violet-500" />
                   <span className="text-xs font-semibold text-violet-700">Agendamentos futuros</span>
@@ -1051,6 +1085,7 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
                   )}
                 </div>
 
+                <div hidden={!agendaAtiva}>
                 {agendamentosLoading && (
                   <div className="space-y-1.5">
                     <div className="h-6 bg-violet-100/60 rounded animate-pulse" />
@@ -1090,11 +1125,12 @@ export function ModalDetalheVenda({ venda, open, onOpenChange, onSyncCompleted }
                     })()}
                   </div>
                 )}
+                </div>
               </div>
             </Section>
 
             {/* Análise IA dos Chamados */}
-            <Section icon={Brain} title="Análise IA dos Chamados">
+            <Section icon={Brain} title="Análise IA dos Chamados" aberta={iaAtiva} onAlternar={() => setIaAberta(v => !v)}>
               <IaAnalisePanel
                 job={iaJob}
                 chamados={iaChamados}

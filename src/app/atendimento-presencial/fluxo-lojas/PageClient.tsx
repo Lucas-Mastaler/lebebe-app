@@ -1,4 +1,5 @@
 'use client'
+import { usePermissoes } from '@/lib/hooks/usePermissoes'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { ArrowRight, BarChart3, ChevronDown, ChevronUp, ClipboardCheck, Clock3, RefreshCw, Search, Store } from 'lucide-react'
 import {
@@ -68,6 +69,9 @@ const sourceLabels: Record<FlowDashboard['externo']['state'], string> = {
   ok: 'Contagem atualizada', partial: 'A contagem ainda está incompleta ou aguardando atualização. Aguarde os dados completos para comparar com as Pranchetas.', auth_error: 'Não foi possível acessar a AlterVision. Peça à equipe responsável para verificar o acesso.', rate_limited: 'A AlterVision pediu uma pausa nas consultas. Aguarde a próxima atualização.', timeout: 'A AlterVision demorou para responder. Tente novamente em instantes.', unavailable: 'AlterVision indisponível.', invalid_response: 'Não foi possível interpretar a contagem enviada pela AlterVision. Peça à equipe responsável para verificar.',
 }
 export default function PageClient() {
+  const { capacidades, loading: permissoesCarregando, error: permissoesErro } = usePermissoes({ modulo: 'atendimento_presencial_fluxo_lojas', rota: '/atendimento-presencial/fluxo-lojas' })
+  const podeConsultar = !permissoesCarregando && !permissoesErro && capacidades['atendimento_presencial_fluxo_lojas.visualizar'] !== false
+  const podeAtualizar = podeConsultar && capacidades['atendimento_presencial_fluxo_lojas.atualizar'] !== false
   const [initial] = useState(initialFilters)
   const filters = useFilterState(initial)
   const applied = filters.applied
@@ -88,6 +92,7 @@ export default function PageClient() {
   const currentPage = useRef(1)
   const lastScope = useRef('')
   const load = useCallback(async (force = false, page = 1, tableOnly = false) => {
+    if (!podeConsultar || (force && !podeAtualizar)) return
     const generationId = ++generation.current
     inflight.current?.abort()
     const controller = new AbortController(); inflight.current = controller
@@ -110,15 +115,16 @@ export default function PageClient() {
     } catch (error) {
       if (!controller.signal.aborted && generationId === generation.current) setError(error instanceof Error ? error.message : 'Falha na consulta.')
     } finally { if (generationId === generation.current) { setLoading(false); inflight.current = null } }
-  }, [applied])
+  }, [applied, podeConsultar, podeAtualizar])
   const refresh = useAsyncAction(async () => { if (!inflight.current) await load(true, currentPage.current) })
   useEffect(() => {
+    if (!podeConsultar) return
     void load()
     const auto = () => { if (!document.hidden && !inflight.current && Date.now() - lastLoaded.current >= REFRESH_MS) void load(false, currentPage.current) }
     const timer = setInterval(auto, REFRESH_MS)
     document.addEventListener('visibilitychange', auto)
     return () => { clearInterval(timer); document.removeEventListener('visibilitychange', auto); inflight.current?.abort() }
-  }, [load])
+  }, [load, podeConsultar])
   useEffect(() => () => { detailFlight.current?.abort() }, [])
   async function original(id: string) {
     detailFlight.current?.abort(); const controller = new AbortController(); detailFlight.current = controller
@@ -167,8 +173,9 @@ export default function PageClient() {
     return <div className="space-y-3 text-sm"><div className="flex flex-wrap items-start justify-between gap-2"><RecordTime row={row} /><RecordType row={row} /></div><p className="font-semibold">{row.filial} · {row.consultora}</p><RecordResult row={row} /></div>
   }
   const table = data?.tabela
+  if (permissoesErro || capacidades['atendimento_presencial_fluxo_lojas.visualizar'] === false) return <Alert tone="danger">Acesso ao comparativo não confirmado.</Alert>
   return <PageContainer className="space-y-5">
-    <PageHeader icon={<BarChart3 />} eyebrow="Atendimento presencial" title="Fluxo das lojas" description="Entradas e Pranchetas, do panorama geral até cada atendimento." action={<Button loading={refresh.loading} disabled={loading} onClick={() => void refresh.run()}><RefreshCw className="size-4" />Atualizar agora</Button>} />
+    <PageHeader icon={<BarChart3 />} eyebrow="Atendimento presencial" title="Fluxo das lojas" description="Entradas e Pranchetas, do panorama geral até cada atendimento." action={<Button loading={refresh.loading} disabled={loading || !podeAtualizar} onClick={() => void refresh.run()}><RefreshCw className="size-4" />Atualizar agora</Button>} />
     {data && <>
       <nav aria-label="Trocar filial" className="sticky top-0 z-20 md:top-16 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white/95 p-3 shadow-sm backdrop-blur-sm">
         <div className="flex min-w-0 max-w-full items-center gap-1 sm:gap-2"><span className="mr-1 hidden items-center gap-2 text-xs sm:flex font-semibold text-slate-500"><Store className="size-4" />VISUALIZAR</span>{[['','Todas as lojas'], ...data.unidades.map(unit => [unit.id,unit.nome])].map(([id,name]) => <Button key={id} variant={applied.unidadeId === id ? 'primary' : 'ghost'} className="min-h-11 px-2 text-xs sm:px-4 sm:text-sm" aria-pressed={applied.unidadeId === id} disabled={loading} onClick={() => selectUnit(id)}>{name}</Button>)}</div>

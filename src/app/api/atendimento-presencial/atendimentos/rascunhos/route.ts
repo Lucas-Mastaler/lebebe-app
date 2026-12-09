@@ -1,3 +1,4 @@
+import { exigirCapacidade, gatesConsulta } from '@/lib/auth/permissoes/migracao-servidor'
 import { ESSENCIAIS_HABILITADOS } from '@/lib/atendimento-presencial/essenciais'
 import { PRODUTOS_V2_HABILITADOS } from '@/lib/atendimento-presencial/produtos-config'
 import { correspondeNome, filtrarDadosListagem, lerFiltrosListagem, lerPaginas } from '@/lib/atendimento-presencial/filtros-listagem'
@@ -92,7 +93,7 @@ function jsonErro(message: string, status: number, extra?: Record<string, unknow
 
 export async function GET(request?: Request) {
   try {
-    const auth = await requireAtendimentoPresencialFichaAccess()
+    const auth = await requireAtendimentoPresencialFichaAccess('atendimento_presencial.rascunhos_operar')
     if (!auth.ok) return auth.response
 
     const params = new URL(request?.url ?? 'http://localhost').searchParams
@@ -150,7 +151,7 @@ export async function GET(request?: Request) {
 
 export async function POST(request: Request) {
   try {
-    const auth = await requireAtendimentoPresencialFichaAccess()
+    const auth = await requireAtendimentoPresencialFichaAccess('atendimento_presencial.rascunhos_operar')
     if (!auth.ok) return auth.response
 
     let body: unknown
@@ -231,6 +232,10 @@ export async function POST(request: Request) {
       return jsonErro('Selecione o tipo de atendimento antes de iniciar o rascunho.', 422, { field: 'tipoAtendimento' })
     }
 
+    if (validacaoDados.dados.criancas.length) {
+      const negado = await exigirCapacidade(auth, 'atendimento_presencial.criancas_gerenciar', gatesConsulta(true), { modulo: 'atendimento_presencial_ficha', rota: '/atendimento-presencial/prancheta' })
+      if (negado) return negado
+    }
     const agora = new Date()
     const expiraEm = calcularExpiracaoRascunho(agora)
     const { data: criado, error: insertError } = await supabase

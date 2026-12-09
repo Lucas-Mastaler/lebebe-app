@@ -1,3 +1,4 @@
+import { NextResponse } from 'next/server'
 import { describe, expect, it, vi } from 'vitest'
 import type { ContextoPedidosPersonalizados } from './contexto'
 import { transicionarStatus, type DependenciasApiStatus } from './status-handlers'
@@ -12,6 +13,7 @@ function contexto(): ContextoPedidosPersonalizados {
     supabase: {} as ContextoPedidosPersonalizados['supabase'],
     allowedUser: { id: USUARIO, email: 'teste@example.com', role: 'user' } as ContextoPedidosPersonalizados['allowedUser'],
     moduloAutorizado: 'pedidos_personalizados_gestao',
+    verificarCapacidade: vi.fn(async () => null),
     unidades: [{ id: UNIDADE, chave: 'bigorrilho', nome: 'BIGORRILHO', nomeExibicao: 'BIGORRILHO' }],
   }
 }
@@ -36,6 +38,33 @@ function request(body: unknown) {
 }
 
 describe('handler de transicao de status', () => {
+  it('nega cancelar antes de consultar pedido ou chamar RPC', async () => {
+    const cenario = deps()
+    const ctx = contexto()
+    const verificar = vi.fn(async () => NextResponse.json({ ok: false, message: 'Negado' }, { status: 403 }))
+    ctx.verificarCapacidade = verificar
+    vi.mocked(cenario.deps.carregarContexto).mockResolvedValue({ ok: true, contexto: ctx })
+    const response = await transicionarStatus(request({ expectedVersion: 1, statusDestino: 'CANCELADO', justificativa: 'Solicitação sintética' }), PEDIDO, cenario.deps)
+    expect(response.status).toBe(403)
+    expect(verificar).toHaveBeenCalledWith('pedidos_personalizados.cancelar', expect.anything(), { modulo: 'pedidos_personalizados_gestao', rota: '/pedidos-personalizados' })
+    expect(cenario.deps.criarRepositorio).not.toHaveBeenCalled()
+  })
+  it('ausência do verificador não concede cancelamento', async () => {
+    const cenario = deps()
+    const ctx = contexto(); delete ctx.verificarCapacidade
+    vi.mocked(cenario.deps.carregarContexto).mockResolvedValue({ ok: true, contexto: ctx })
+    expect((await transicionarStatus(request({ expectedVersion: 1, statusDestino: 'CANCELADO', justificativa: 'Solicitação sintética' }), PEDIDO, cenario.deps)).status).toBe(503)
+    expect(cenario.deps.criarRepositorio).not.toHaveBeenCalled()
+  })
+  it('não aplica a capacidade de cancelamento a avanços D-013', async () => {
+    const cenario = deps()
+    const ctx = contexto()
+    ctx.verificarCapacidade = vi.fn(async () => NextResponse.json({ ok: false, message: 'Negado' }, { status: 403 }))
+    vi.mocked(cenario.deps.carregarContexto).mockResolvedValue({ ok: true, contexto: ctx })
+    expect((await transicionarStatus(request({ expectedVersion: 1, statusDestino: 'AGUARDANDO LAYOUT' }), PEDIDO, cenario.deps)).status).toBe(200)
+    expect(ctx.verificarCapacidade).not.toHaveBeenCalled()
+  })
+
   it.each([null, { code: 'P0001', message: 'TRANSICAO_STATUS_INVALIDA' }])('delega o caminho direto Decorisi à composição validada pela RPC: %j', async (error) => {
     const transicionarStatusDecorisi = vi.fn().mockResolvedValue({ data: { evento_id: EVENTO, status: 'EM PRODUÇÃO', version: 2 }, error })
     const cenario = deps('VENDA FECHADA', {

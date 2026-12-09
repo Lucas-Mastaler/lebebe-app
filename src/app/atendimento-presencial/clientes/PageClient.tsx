@@ -1,5 +1,6 @@
 'use client'
 
+import { usePermissoes } from '@/lib/hooks/usePermissoes'
 import { EditarClienteDialog } from '@/components/atendimento-presencial/EditarClienteDialog'
 import { FormEvent, useEffect, useMemo, useState } from 'react'
 import { Baby, ChevronLeft, ChevronRight, History, PackageCheck, Phone, Search, UserPlus, Users } from 'lucide-react'
@@ -60,6 +61,11 @@ const FILTROS_CLIENTES_INICIAL = {
 }
 
 export default function PageClient() {
+  const { capacidades, loading: permissoesCarregando, error: permissoesErro } = usePermissoes({ modulo: 'atendimento_presencial_clientes', rota: '/atendimento-presencial/clientes' })
+  const podeConsultar = !permissoesCarregando && !permissoesErro && capacidades['atendimento_presencial.clientes_visualizar'] !== false
+  const podeCriar = podeConsultar && capacidades['atendimento_presencial.clientes_criar'] !== false
+  const podeEditar = podeConsultar && capacidades['atendimento_presencial.clientes_editar'] !== false
+  const podeHistorico = podeConsultar && capacidades['atendimento_presencial.historico_visualizar'] !== false
   const [clienteEdicao, setClienteEdicao] = useState<ClientePresencialDTO | null>(null)
   const filtros = useFilterState(FILTROS_CLIENTES_INICIAL)
   const [consultoras, setConsultoras] = useState<Array<{ nome: string }>>([])
@@ -86,6 +92,7 @@ export default function PageClient() {
 
   async function buscarClientes(options?: { page?: number; busca?: string; consultora?: string; produtosEssenciais?: string[]; situacaoEssencial?: string; faseEssencial?: string }) {
     const page = options?.page ?? 1
+    if (!podeConsultar) return
     const termo = options?.busca ?? filtros.applied.busca
     const consultora = options?.consultora ?? filtros.applied.consultora
     const produtosEssenciais = options?.produtosEssenciais ?? filtros.applied.produtosEssenciais
@@ -129,9 +136,9 @@ export default function PageClient() {
   }
 
   useEffect(() => {
-    void buscarClientes({ page: 1, ...FILTROS_CLIENTES_INICIAL })
+    if (podeConsultar) void buscarClientes({ page: 1, ...FILTROS_CLIENTES_INICIAL })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [podeConsultar])
 
   function aplicarFiltros(event?: FormEvent) {
     event?.preventDefault()
@@ -146,7 +153,7 @@ export default function PageClient() {
 
   async function cadastrarCliente(event: FormEvent) {
     event.preventDefault()
-    if (!podeEnviar) return
+    if (!podeEnviar || !podeCriar) return
 
     setSalvando(true)
     setErroCadastro(null)
@@ -190,6 +197,7 @@ export default function PageClient() {
   }
 
   function abrirHistoricoCliente(cliente: ClientePresencialDTO) {
+    if (!podeHistorico) return
     setHistoricoCliente({
       id: cliente.id,
       nome: cliente.nome,
@@ -202,6 +210,8 @@ export default function PageClient() {
     if (proximaPagina < 1 || proximaPagina > totalPaginas || buscando) return
     void buscarClientes({ page: proximaPagina, ...filtros.applied })
   }
+
+  if (permissoesErro || capacidades['atendimento_presencial.clientes_visualizar'] === false) return <Alert tone="danger">Acesso às clientes não confirmado.</Alert>
 
   return (
     <PageContainer>
@@ -329,8 +339,8 @@ export default function PageClient() {
                         </li>)}</ul>
                       </div>}
                       </CardContent>
-                      <CardFooter className="flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-end"><Button type="button" variant="secondary" className="w-full sm:w-auto" onClick={() => setClienteEdicao(cliente)}>Editar cliente</Button>
-                      <Button type="button" variant="secondary" onClick={() => abrirHistoricoCliente(cliente)} className="w-full sm:w-auto">
+                      <CardFooter className="flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-end"><Button type="button" variant="secondary" className="w-full sm:w-auto" disabled={!podeEditar} onClick={() => setClienteEdicao(cliente)}>Editar cliente</Button>
+                      <Button type="button" variant="secondary" disabled={!podeHistorico} onClick={() => abrirHistoricoCliente(cliente)} className="w-full sm:w-auto">
                         <History className="size-4" aria-hidden="true" />
                         Ver histórico
                       </Button>
@@ -386,7 +396,7 @@ export default function PageClient() {
                 {erroCadastro && <Alert tone="danger">{erroCadastro}</Alert>}
                 {feedbackCadastro && <Alert tone="success">{feedbackCadastro}</Alert>}
 
-                <Button type="submit" className="w-full" loading={salvando} disabled={!podeEnviar}>
+                <Button type="submit" className="w-full" loading={salvando} disabled={!podeEnviar || !podeCriar}>
                   <Users className="size-4" aria-hidden="true" />
                   {salvando ? 'Salvando...' : 'Salvar cliente'}
                 </Button>
@@ -395,8 +405,8 @@ export default function PageClient() {
           </Card>
         </div>
       </div>
-      {clienteEdicao && <EditarClienteDialog key={clienteEdicao.id} cliente={clienteEdicao} onClose={() => setClienteEdicao(null)} onSaved={(atualizada) => { setClientes(atuais => atuais.map(item => item.id === atualizada.id ? atualizada : item)); setClienteEdicao(atualizada) }} />}
-      <HistoricoClienteModal open={historicoAberto} onOpenChange={setHistoricoAberto} cliente={historicoCliente} />
+      {podeEditar && clienteEdicao && <EditarClienteDialog key={clienteEdicao.id} cliente={clienteEdicao} onClose={() => setClienteEdicao(null)} onSaved={(atualizada) => { setClientes(atuais => atuais.map(item => item.id === atualizada.id ? atualizada : item)); setClienteEdicao(atualizada) }} />}
+      <HistoricoClienteModal open={historicoAberto && podeHistorico} onOpenChange={setHistoricoAberto} cliente={historicoCliente} />
     </PageContainer>
   )
 }

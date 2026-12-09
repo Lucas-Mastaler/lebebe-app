@@ -97,7 +97,7 @@ export async function executarAnexoDecorisi(
   const acesso = await deps.contexto([
     'pedidos_personalizados_gestao',
     'pedidos_personalizados_novo',
-  ])
+  ], { capacidade: request.method === 'GET' ? 'pedidos_personalizados.anexos_visualizar' : 'pedidos_personalizados.anexos_gerenciar' })
   if (!acesso.ok) return acesso.response
   const ctx = acesso.contexto,
     repo = deps.pedido(ctx),

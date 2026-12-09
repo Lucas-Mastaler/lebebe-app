@@ -230,7 +230,7 @@ describe('criação de pedido personalizado', () => {
       const d = deps()
       vi.mocked(d.carregarContexto).mockResolvedValueOnce({ ok: false, response: new Response('{}', { status }) })
       expect((await criarPedido(requestJson(pedido()), d)).status).toBe(status)
-      expect(d.carregarContexto).toHaveBeenCalledWith(['pedidos_personalizados_novo'])
+      expect(d.carregarContexto).toHaveBeenCalledWith(['pedidos_personalizados_novo'], { capacidade: 'pedidos_personalizados.criar' })
     }
   })
 

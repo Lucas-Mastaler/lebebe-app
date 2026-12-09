@@ -1,5 +1,6 @@
 'use client'
 
+import { usePermissoes } from '@/lib/hooks/usePermissoes'
 import { ProdutosAtendimento, AvisoProdutosVendidos } from '@/components/atendimento-presencial/ProdutosAtendimento'
 import { ProdutosEssenciais } from '@/components/atendimento-presencial/ProdutosEssenciais'
 import { DetalhesAtendimentoDialog } from '@/components/atendimento-presencial/DetalhesAtendimentoDialog'
@@ -282,7 +283,12 @@ type Props = {
   podeVerRascunhos: boolean
 }
 
-export default function RegistrosPageClient({ podeVerRegistros, podeVerRascunhos }: Props) {
+export default function RegistrosPageClient({ podeVerRegistros: registrosServidor, podeVerRascunhos: rascunhosServidor }: Props) {
+  const { capacidades, loading: permissoesCarregando, error: permissoesErro } = usePermissoes({ modulo: 'atendimento_presencial_registros', rota: '/atendimento-presencial/registros' })
+  const permissaoFicha = usePermissoes({ modulo: 'atendimento_presencial_ficha', rota: '/atendimento-presencial/prancheta' })
+  const podeVerRegistros = registrosServidor && !permissoesCarregando && !permissoesErro && capacidades['atendimento_presencial_registros.visualizar'] !== false
+  const podeVerRascunhos = rascunhosServidor && !permissaoFicha.loading && !permissaoFicha.error && permissaoFicha.capacidades['atendimento_presencial.rascunhos_operar'] !== false
+  const podeEditarRegistro = podeVerRegistros && capacidades['atendimento_presencial.registros_editar'] !== false
   const router = useRouter()
   const restauracaoLida = useRef(false)
   const registrosRequest = useRef(0)
@@ -441,7 +447,7 @@ export default function RegistrosPageClient({ podeVerRegistros, podeVerRascunhos
       essenciais: data.essenciais ?? [],
       vendaSgi: data.vendaSgi ?? null,
       diagnosticosSgi: data.diagnosticosSgi ?? {},
-      podeEditar: data.podeEditar ?? false,
+      podeEditar: podeEditarRegistro && (data.podeEditar ?? false),
       motivoBloqueio: data.motivoBloqueio ?? null,
       limiteEdicaoEm: data.limiteEdicaoEm ?? null,
     }
@@ -470,6 +476,7 @@ export default function RegistrosPageClient({ podeVerRegistros, podeVerRascunhos
   }
 
   async function editarAtendimentoCard(id: string) {
+    if (!podeEditarRegistro) return
     setCarregandoEdicaoId(id)
     setErro(null)
     try {
@@ -507,6 +514,7 @@ export default function RegistrosPageClient({ podeVerRegistros, podeVerRascunhos
   const resumoSelecionado = selecionado ? registros.find((registro) => registro.id === selecionado.atendimento.id) : null
 
   function abrirEdicao(detalhe: RegistroDetalhe) {
+    if (!podeEditarRegistro) return
     setMotivoDigital('')
     const dataVenda = detalhe.atendimento.dataComercial ? new Date(detalhe.atendimento.dataComercial) : null
     setMetaDigital({canal:detalhe.atendimento.canalDigital || 'whatsapp',outro:detalhe.atendimento.canalDigitalOutro || '',data:dataVenda ? new Date(dataVenda.getTime()-dataVenda.getTimezoneOffset()*60000).toISOString().slice(0,19) : ''})
@@ -658,6 +666,7 @@ export default function RegistrosPageClient({ podeVerRegistros, podeVerRascunhos
   }
 
   async function salvarEdicao() {
+    if (!podeEditarRegistro) { setErroEdicao('Acesso à edição não confirmado.'); return }
     if (!selecionado || !fichaEdicao || salvandoEdicaoRef.current) return
     setErroEdicao(null)
     setMensagemEdicao(null)
@@ -1054,7 +1063,7 @@ export default function RegistrosPageClient({ podeVerRegistros, podeVerRascunhos
                         <Button
                           type="button"
                           onClick={() => void editarAtendimentoCard(registro.id)}
-                          disabled={carregandoEdicaoId === registro.id}
+                          disabled={!podeEditarRegistro || carregandoEdicaoId === registro.id}
                           size="lg"
                           className="w-full"
                         >
@@ -1170,7 +1179,7 @@ export default function RegistrosPageClient({ podeVerRegistros, podeVerRascunhos
         cliente={historicoCliente}
       />
 
-      <Dialog open={edicaoAberta} onOpenChange={(open) => { if (!open) setEdicaoAberta(false) }}>
+      <Dialog open={edicaoAberta && podeEditarRegistro} onOpenChange={(open) => { if (!open) setEdicaoAberta(false) }}>
         <DialogContent className="w-[96vw] max-w-[96vw] max-h-[90dvh] sm:max-w-[80rem]">
           <DialogHeader
             title={

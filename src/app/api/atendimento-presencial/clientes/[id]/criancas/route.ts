@@ -7,7 +7,7 @@ const uuid = (value: unknown): value is string => typeof value === 'string' && /
 type Context = { params: Promise<{ id: string }> }
 
 async function executar(request: Request, context: Context, confirmar: boolean) {
-  const auth = await requireAtendimentoPresencialFichaAccess()
+  const auth = await requireAtendimentoPresencialFichaAccess('atendimento_presencial.criancas_gerenciar')
   if (!auth.ok) return auth.response
   const { id } = await context.params
   let body: Record<string, unknown> = {}

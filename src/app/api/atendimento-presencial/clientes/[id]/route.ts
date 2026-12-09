@@ -85,7 +85,7 @@ export async function PATCH(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const auth = await requireAtendimentoPresencialClientesAccess()
+    const auth = await requireAtendimentoPresencialClientesAccess('atendimento_presencial.clientes_editar')
     if (!auth.ok) return auth.response
 
     const { id } = await params

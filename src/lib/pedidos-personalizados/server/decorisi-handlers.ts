@@ -32,7 +32,11 @@ export async function executarApiDecorisi(request: Request, operacao: Operacao, 
   const log = { rota: new URL(request.url).pathname, operacao: `decorisi_${operacao}`, inicio: Date.now(), pedidoId }
   // Flag desligado não expõe referências, schema, preço ou existência de pedido.
   if (!deps.habilitado(request)) return jsonErro('FORNECEDOR_INDISPONIVEL', 'Fornecedor indisponível.', 404)
-  const acesso = await deps.carregarContexto(operacao === 'criar' ? ['pedidos_personalizados_novo'] : ['pedidos_personalizados_gestao', 'pedidos_personalizados_novo'])
+  const capacidade = operacao === 'criar' ? 'pedidos_personalizados.criar'
+    : operacao === 'fechar' ? 'pedidos_personalizados.decorisi_fechar'
+      : operacao === 'atualizar' ? 'pedidos_personalizados.produtos_editar' : undefined
+  // Atualização de composição/cotação continua sujeita a autoria/status do fluxo.
+  const acesso = await deps.carregarContexto(operacao === 'criar' ? ['pedidos_personalizados_novo'] : ['pedidos_personalizados_gestao', 'pedidos_personalizados_novo'], { capacidade: operacao === 'criar' ? capacidade : undefined, capacidadePorModulo: capacidade ? { pedidos_personalizados_gestao: capacidade } : undefined })
   if (!acesso.ok) return acesso.response
   const ctx = acesso.contexto, repo = deps.criarRepositorio(ctx)
   try {

@@ -1,3 +1,4 @@
+import { gatesConsulta } from '@/lib/auth/permissoes/migracao-servidor'
 import { NextResponse } from 'next/server'
 import { podeTransicionarStatus } from '../status-fluxo'
 import { carregarContextoPedidosPersonalizados, type ContextoPedidosPersonalizados } from './contexto'
@@ -73,6 +74,14 @@ export async function transicionarStatus(
   if (!corpo.ok) return corpo.response
   const validacao = validarTransicaoStatus(corpo.valor)
   if (!validacao.ok) return jsonErro(validacao.codigo, validacao.mensagem, 422)
+  if (validacao.dados.statusDestino === 'CANCELADO') {
+    // D-013 permanece legada para avanços; cancelamento tem contrato próprio.
+    const exigir = acesso.contexto.verificarCapacidade
+    if (!exigir) return jsonErro('ERRO_INTERNO', 'Não foi possível validar o cancelamento.', 503)
+    const negado = await exigir('pedidos_personalizados.cancelar', gatesConsulta(true), { modulo: 'pedidos_personalizados_gestao', rota: '/pedidos-personalizados' })
+    if (negado) return negado
+  }
+
 
   const repo = deps.criarRepositorio(acesso.contexto)
   const atual = await repo.buscarPedidoNoEscopo(pedidoId, acesso.contexto.unidades.map((item) => item.id))

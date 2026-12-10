@@ -6,6 +6,7 @@ import { isDescricaoVolumeAvulso } from './volume-avulso'
 const runtime = process.env.PRANCHETA_PGLITE_RUNTIME
 type Banco = { exec: (sql: string) => Promise<unknown>; query: <T = Record<string, unknown>>(sql: string, args?: unknown[]) => Promise<{ rows: T[] }>; close: () => Promise<void> }
 const migration = readFileSync('supabase/migrations/20261210132852_continuidade_delta_normal_recebimento.sql', 'utf8')
+const migrationRetomada = readFileSync('supabase/migrations/20261210150938_leitura_factual_retomada_recebimento.sql', 'utf8')
 const canonical = readFileSync('supabase/migrations/20261103125021_recebimento_conferir_todos.sql', 'utf8')
 const fixture = readFileSync('scripts/permissoes/sql/continuidade-recebimento-dev/base-sintetica.sql', 'utf8')
 const fonteSnapshot = readFileSync('supabase/migrations/20261209200320_homologacao_permissoes_lote_inicial.sql', 'utf8')
@@ -25,6 +26,7 @@ describe.skipIf(!runtime || !existsSync(runtime))('Piloto SQL consumível delta 
   const agora = (time: string) => owner(`select set_config('fixture.agora','${time}',true)`)
   const params = (cmd = ids.comando, ctx = ids.contexto, delta = 1, rec = ids.rec, item = ids.item) => [ctx, cmd, rec, item, 1, delta]
   const rpc = async (args = params(), getter = false) => (await rows<{ resultado: Envelope }>(`select public.${getter ? 'consultar_comando_delta_recebimento' : 'conferir_delta_recebimento_com_continuidade'}($1,$2,$3,$4,$5,$6) resultado`, args))[0].resultado
+  const retomada = async (recebimento = ids.rec) => (await rows<{ resultado: { recebimento_id: string; permitido: boolean } }>('select public.consultar_retomada_recebimento($1) resultado', [recebimento]))[0].resultado
   async function erro(fn: () => Promise<unknown>, code: string) {
     await db.exec('savepoint esperado')
     try { await expect(fn()).rejects.toMatchObject({ code }) }
@@ -89,6 +91,11 @@ describe.skipIf(!runtime || !existsSync(runtime))('Piloto SQL consumível delta 
     const authAntes = await rows("select has_table_privilege(r,t,'SELECT') sel,has_table_privilege(r,t,'UPDATE') upd from unnest(array['anon','authenticated','service_role']) r cross join unnest(array['auth.users','auth.sessions'])t")
     await db.exec(migration)
     expect(await rows("select prosrc,proacl::text,proconfig,prosecdef from pg_proc where oid='public.conferir_recebimento_item(uuid,uuid,integer,integer)'::regprocedure")).toEqual(canonAntes)
+    expect(await rows("select has_table_privilege(r,t,'SELECT') sel,has_table_privilege(r,t,'UPDATE') upd from unnest(array['anon','authenticated','service_role']) r cross join unnest(array['auth.users','auth.sessions'])t")).toEqual(authAntes)
+    const coreMetadata = "select p.oid,p.prosrc,p.proacl::text,p.proconfig,p.prosecdef,p.proowner from pg_proc p join pg_namespace n on n.oid=p.pronamespace where(n.nspname='recebimento_continuidade_privado' and p.proname<>'ler_retomada_recebimento') or(n.nspname='public' and p.proname in('conferir_recebimento_item','conferir_delta_recebimento_com_continuidade','consultar_comando_delta_recebimento')) order by p.oid"
+    const coreAntes = await rows(coreMetadata)
+    await db.exec(migrationRetomada)
+    expect(await rows(coreMetadata)).toEqual(coreAntes)
     expect(await rows("select has_table_privilege(r,t,'SELECT') sel,has_table_privilege(r,t,'UPDATE') upd from unnest(array['anon','authenticated','service_role']) r cross join unnest(array['auth.users','auth.sessions'])t")).toEqual(authAntes)
     configInicial = await rows('select * from recebimento_continuidade_privado.configuracao')
     // Relógio controlado APENAS no banco descartável; não existe GUC fixture
@@ -400,5 +407,147 @@ describe.skipIf(!runtime || !existsSync(runtime))('Piloto SQL consumível delta 
     await erro(() => rpc(), 'PT403')
     await owner('delete from public.recebimento_nfes')
     expect((await rpc()).efeito_novo).toBe(true)
+  })
+
+  describe('leitura factual de retomada: somente recebimento_id/permitido, sem mint', () => {
+    it('sem contexto ou recebimento conhecido devolve falso uniforme, sem usar statusaberto como início', async () => {
+      const antes = await estado()
+      expect(await retomada()).toEqual({ recebimento_id: ids.rec, permitido: false })
+      expect(await retomada(uuid(90))).toEqual({ recebimento_id: uuid(90), permitido: false })
+      expect(await estado()).toEqual(antes)
+    })
+    it('contexto aceito permite depois do corte e repetição não muda domínio/história/config', async () => {
+      await rpc()
+      await agora(depoisCorte)
+      const antes = await estado()
+      await db.exec('reset role')
+      const config = await rows('select * from recebimento_continuidade_privado.configuracao')
+      await db.exec('set role authenticated')
+      for (let i = 0; i < 3; i++) expect(await retomada()).toEqual({ recebimento_id: ids.rec, permitido: true })
+      expect(await estado()).toEqual(antes)
+      await db.exec('reset role')
+      expect(await rows('select * from recebimento_continuidade_privado.configuracao')).toEqual(config)
+    })
+    it('configuração OFF retorna falso sem transformar falha de Auth em concessão', async () => {
+      await rpc()
+      await owner('update recebimento_continuidade_privado.configuracao set habilitado=false')
+      const antes = await estado()
+      expect(await retomada()).toEqual({ recebimento_id: ids.rec, permitido: false })
+      expect(await estado()).toEqual(antes)
+      await owner("select set_config('laboratorio.matic','false',true)")
+      await erro(() => retomada(), 'PT403')
+    })
+    it('epoch novo não retoma contexto antigo; novo comando aceito cria evidência própria', async () => {
+      await rpc()
+      await owner('update recebimento_continuidade_privado.configuracao set habilitado=false;update recebimento_continuidade_privado.configuracao set habilitado=true')
+      expect(await retomada()).toEqual({ recebimento_id: ids.rec, permitido: false })
+      await rpc(params(uuid(20), uuid(30)))
+      expect(await retomada()).toEqual({ recebimento_id: ids.rec, permitido: true })
+    })
+    it.each(['fechado', 'cancelado'])('pai%s e tombstone após reabrir retornam falso', async status => {
+      await rpc()
+      await db.exec(`update public.recebimentos set status='${status}'`)
+      expect(await retomada()).toEqual({ recebimento_id: ids.rec, permitido: false })
+      await db.exec("update public.recebimentos set status='aberto'")
+      const antes = await estado()
+      expect(await retomada()).toEqual({ recebimento_id: ids.rec, permitido: false })
+      expect(await estado()).toEqual(antes)
+    })
+    it('revogação explícita do contexto retorna falso sem renovar ou transferir', async () => {
+      await rpc()
+      await owner('update recebimento_continuidade_privado.operacoes set revogado_em=iniciado_em')
+      const antes = await estado()
+      expect(await retomada()).toEqual({ recebimento_id: ids.rec, permitido: false })
+      expect(await estado()).toEqual(antes)
+    })
+    it('início persistido no futuro não autoriza retomada', async () => {
+      await rpc()
+      await agora('2026-12-09T20:59:58Z')
+      expect(await retomada()).toEqual({ recebimento_id: ids.rec, permitido: false })
+    })
+    it('perfil de origem precisa continuar sendo o perfil atual, sem herança de contexto', async () => {
+      await rpc()
+      await owner(`insert into public.app_perfis_acesso values('${uuid(30)}','perfil_novo',true);update public.app_usuarios_perfis set perfil_id='${uuid(30)}';insert into public.app_permissoes_perfil(perfil_id,modulo_id,permitido) values('${uuid(30)}','${ids.modulo}',true)`)
+      expect(await retomada()).toEqual({ recebimento_id: ids.rec, permitido: false })
+    })
+    it.each(['update public.app_janelas_acesso_perfil set ativo=false', 'delete from public.app_janelas_acesso_perfil'])('origem de perfil indisponível retorna falso (%s)', async sql => {
+      await rpc()
+      await owner(sql)
+      expect(await retomada()).toEqual({ recebimento_id: ids.rec, permitido: false })
+    })
+    it('editar faixa atual não revoga o snapshot aceito', async () => {
+      await rpc()
+      await owner("update public.app_janelas_acesso_perfil set hora_inicio='10:00',hora_fim='11:00'")
+      await agora(depoisCorte)
+      expect(await retomada()).toEqual({ recebimento_id: ids.rec, permitido: true })
+    })
+    it('ampliação expirada naturalmente mantém retomada; revogação explícita nega', async () => {
+      await owner(`update public.app_janelas_acesso_perfil set ativo=false;insert into public.app_janelas_acesso_usuario values('${ids.ampliacao}','${ids.ator}',array[3]::smallint[],'18:00','19:00','America/Sao_Paulo',true,'2026-12-09','2026-12-09','${ids.ator}','2026-12-09T15:00Z',null)`)
+      await agora('2026-12-09T21:30:00Z')
+      await rpc()
+      await agora('2026-12-10T03:01:00Z')
+      const antes = await estado()
+      expect(await retomada()).toEqual({ recebimento_id: ids.rec, permitido: true })
+      expect(await estado()).toEqual(antes)
+      await owner("update public.app_janelas_acesso_usuario set ativo=false,revogado_em='2026-12-10T03:02Z'")
+      expect(await retomada()).toEqual({ recebimento_id: ids.rec, permitido: false })
+    })
+    it('outra sessão tem falso uniforme, não recebe IDs de contexto/histórico', async () => {
+      await rpc()
+      await owner(`insert into auth.sessions values('${uuid(30)}','${ids.auth}',null);select set_config('request.jwt.claims','${claims(uuid(30))}',true)`)
+      const antes = await estado()
+      expect(await retomada()).toEqual({ recebimento_id: ids.rec, permitido: false })
+      expect(await estado()).toEqual(antes)
+    })
+    it('outro ator/Auth não herda evidência de trabalho', async () => {
+      await rpc()
+      const j = { ...JSON.parse(claims(uuid(32))), sub: uuid(31), email: 'outro@example.invalid' }
+      await owner(`insert into auth.users values('${uuid(31)}','outro@example.invalid');insert into auth.sessions values('${uuid(32)}','${uuid(31)}',null);insert into public.usuarios_permitidos(id,email) values('${uuid(33)}','outro@example.invalid');insert into public.app_usuarios_perfis values('${uuid(33)}','${ids.perfil}');select set_config('request.jwt.claims','${JSON.stringify(j)}',true)`)
+      expect(await retomada()).toEqual({ recebimento_id: ids.rec, permitido: false })
+    })
+    it.each([
+      `update recebimento_continuidade_privado.operacoes set inicio_comando_id='${uuid(90)}'`,
+      `update recebimento_continuidade_privado.comandos set recebimento_id='${uuid(90)}'`,
+      "update recebimento_continuidade_privado.comandos set aceito_em=aceito_em+interval '1second'",
+      'delete from recebimento_continuidade_privado.auditoria',
+      "update recebimento_continuidade_privado.auditoria set criado_em=criado_em+interval '1second'",
+    ])('primeiro recibo/auditoria não correlacionados não constituem início (%s)', async sql => {
+      await rpc()
+      // Corrupção APENAS da fixture descartável, para provar failclosed da leitura.
+      // Nenhum trigger/tabela do core real é alterado pela migration de leitura.
+      await owner(`set constraints all immediate;alter table recebimento_continuidade_privado.operacoes disable trigger operacao_imutavel;alter table recebimento_continuidade_privado.comandos disable trigger comando_imutavel;alter table recebimento_continuidade_privado.auditoria disable trigger auditoria_imutavel;${sql}`)
+      const antes = await estado()
+      expect(await retomada()).toEqual({ recebimento_id: ids.rec, permitido: false })
+      expect(await estado()).toEqual(antes)
+    })
+    it.each([
+      ['delete from auth.sessions', 'PT403'],
+      ['update public.usuarios_permitidos set ativo=false', 'PT403'],
+      ['update public.app_perfis_acesso set ativo=false', 'PT403'],
+      ['update public.app_modulos set ativo=false', 'PT403'],
+      ['update public.app_permissoes_perfil set permitido=false', 'PT403'],
+      ["select set_config('fixture.modo','aplicacao',true)", 'PT503'],
+      ["select set_config('fixture.modo','comparacao',true)", 'PT503'],
+    ])('negação/erro atual preserva%s/%s sem virar false silencioso', async (sql, code) => {
+      await rpc()
+      await owner(sql)
+      const antes = await estado()
+      await erro(() => retomada(), code)
+      expect(await estado()).toEqual(antes)
+    })
+    it('RPC INVOKER/pathvazio e helperSECDEFown com EXEC sóauthenticated', async () => {
+      const meta = await rows("select n.nspname schema,p.prosecdef,p.proconfig,has_function_privilege('anon',p.oid,'EXECUTE') anon,has_function_privilege('authenticated',p.oid,'EXECUTE') cliente,has_function_privilege('service_role',p.oid,'EXECUTE') service from pg_proc p join pg_namespace n on n.oid=p.pronamespace where p.proname in('consultar_retomada_recebimento','ler_retomada_recebimento') order by n.nspname")
+      expect(meta).toEqual([
+        { schema: 'public', prosecdef: false, proconfig: ['search_path=""'], anon: false, cliente: true, service: false },
+        { schema: 'recebimento_continuidade_privado', prosecdef: true, proconfig: ['search_path=""', 'TimeZone=UTC'], anon: false, cliente: true, service: false },
+      ])
+      for (const role of ['anon', 'service_role']) {
+        await db.exec(`reset role;set role ${role}`)
+        await erro(() => retomada(), '42501')
+      }
+    })
+    it('recebimento NULL é erro400, nunca um DTO com UUID nulo', async () => {
+      await erro(() => rows('select public.consultar_retomada_recebimento(null)'), 'PT400')
+    })
   })
 })

@@ -212,6 +212,11 @@ export async function carregarContextoPedidosPersonalizados(
         : listarUnidadesPermitidas(supabase, acesso.auth.allowedUser),
       resolverPodeVerCustoInterno(supabase, acesso.auth.allowedUser),
     ])
+    // Capacidade adicional: nunca substitui o sigilo fixo do perfil. Negar
+    // custo omite os campos, sem bloquear a leitura autorizada do pedido.
+    const custoFuncional = modulo === 'pedidos_personalizados_gestao'
+      ? await migracao.consultar('financeiro.custos_visualizar', gatesConsulta(true), entrada, verCusto)
+      : null
     const unidadesMs = performance.now() - inicioUnidades
     return {
       ok: true,
@@ -220,7 +225,7 @@ export async function carregarContextoPedidosPersonalizados(
         allowedUser: acesso.auth.allowedUser,
         moduloAutorizado: modulo,
         unidades,
-        podeVerCustoInterno: verCusto,
+        podeVerCustoInterno: verCusto && custoFuncional?.permitido !== false,
         podeConsultarAnexos: consultaAnexos?.permitido !== false,
         verificarCapacidade: migracao.exigir,
         metricasPerformance: {

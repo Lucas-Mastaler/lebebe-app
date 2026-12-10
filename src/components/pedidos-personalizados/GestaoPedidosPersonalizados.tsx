@@ -317,7 +317,7 @@ export function GestaoPedidosPersonalizados() {
   const { acessoTotal: acessoTotalPermissoes, perfilChave, capacidades, loading: carregandoPermissoes, error: erroPermissoes } = usePermissoes({ modulo: 'pedidos_personalizados_gestao', rota: '/pedidos-personalizados' })
   const podeConsultar = !carregandoPermissoes && !erroPermissoes && capacidades['pedidos_personalizados_gestao.visualizar'] !== false
   const podeCapacidade = (chave: ChavePermissao) => podeConsultar && capacidades[chave] !== false
-  const exibirCusto = deveExibirCustoInterno({
+  const exibirCusto = podeCapacidade('financeiro.custos_visualizar') && deveExibirCustoInterno({
     loading: carregandoPermissoes,
     error: erroPermissoes,
     acessoTotal: acessoTotalPermissoes,

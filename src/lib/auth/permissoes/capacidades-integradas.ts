@@ -69,5 +69,6 @@ export const CAPACIDADES_INTEGRADAS = [...CONSULTAS_LOTE_INICIAL,'promocoes_mes.
   'pos_venda_atendimento_automatico.bloqueio_cliente',
   'pos_venda_atendimento_automatico.bloqueio_temporario',
   'pos_venda_atendimento_automatico.parar',
-  'pedidos_personalizados.status_alterar'
+  'pedidos_personalizados.status_alterar',
+  'financeiro.custos_visualizar'
 ] as const

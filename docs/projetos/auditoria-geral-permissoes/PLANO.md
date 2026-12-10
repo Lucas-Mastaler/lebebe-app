@@ -7,8 +7,8 @@
 - [x] Reproduzir/corrigir seis leituras inconclusivas de finalização em99ee3b3ce:53antigos/24falhas antes,77/0 depois e lint0; nenhum DML/provedor real.
 - [x] Integrar consulta factual de retomada e SSR302/0fe2,400focais/93SQL/peer0;NativeDEV16reader153412/OFF e4negativas,semAuth/DML. Fimexp/not_after no instante de decisão corrigido em4casosON/OFF após2repros falsopositivos históricos.
 - [x] FecharQA0fe2:6.834/0/8 em409arquivos,TypeScript0/lint0erros59avisos/build0; provas distintas e peer0.
-- [x] Preparar/revisar guard+runner fechado de logout Auth isolado: sete arquivos, peer sem achados, 414 testes Node integrados/zero falhas, sintaxe/lint aprovados e oito módulos de cache iguais byte a byte. Modos antigos preservados.
-- [ ] Concluir ensaio nativo de duas sessões: tentativa 1 parou em LINK_A, sem sessões/ban/logout; recuperação GET/DELETE própria confirmada e MCP independente zero, baselines intactas. Corrigir comparação temporal com recibo factual Root antes de nova reserva; nunca reutilizar a tentativa.
+- [x] Preparar/revisar guard+runner fechado de logout Auth isolado: sete arquivos, peer sem achados, 447 testes Node integrados/zero falhas/skips após recibo factual; sintaxe/lint aprovados e oito módulos de cache iguais byte a byte. Modos antigos preservados.
+- [x] Concluir ensaio nativo de duas sessões DEV em reserva independente: MCP A1/B1 antes e após ban/unban, A0/B1 após localA, A0/B0 após globalB; DELETE próprio e cleanup independente Auth0/sessões0, baselines intactas. Tentativa1 inconclusiva e recuperação preservadas; falsa negativa de relógio corrigida por recibo factual, sem tolerância/replay.
 - [ ] Concluir fronteiras API/DB diretas e contrato de logout seletivo antes de qualquer exceção cron/middleware; sem skip global ou APIinventada.
 
 ## Marco vigente D-021/D-022

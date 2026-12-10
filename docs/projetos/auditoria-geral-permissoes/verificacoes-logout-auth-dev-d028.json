@@ -214,7 +214,7 @@
       "providerOwnGetConfirmed": true,
       "ownDeleteApiConfirmed": true,
       "rearmed": false,
-      "proof": ".env.logout-auth-reconciliacao-proof.json"
+      "proof": ".env.logout-auth-attempt1-reconciliacao-proof.json"
     },
     "independentCleanup": {
       "query": "select (select count(*) from auth.users where id='1438f2d5-61fe-4f00-8602-99486f180d35'::uuid or email='permissoes-677f9c8e-bfa9-4fdf-859b-8f20e318cc32@example.invalid') own_auth,(select count(*) from auth.sessions where user_id='1438f2d5-61fe-4f00-8602-99486f180d35'::uuid) own_sessions;",
@@ -515,12 +515,14 @@
       "sha256": "47b008bc1906808217477c40248fdd54ebc457175405da0b9e49350a1b00fa78"
     },
     {
-      "path": ".env.logout-auth-reconciliacao-proof.json",
-      "sha256": "3dfe7d91598f33b2fade6068d4d85d7f37f78959f3b744763e90c574a48ba54b"
+      "path": ".env.logout-auth-attempt1-reconciliacao-proof.json",
+      "sha256": "3dfe7d91598f33b2fade6068d4d85d7f37f78959f3b744763e90c574a48ba54b",
+      "originalPath": ".env.logout-auth-reconciliacao-proof.json"
     },
     {
-      "path": ".env.logout-auth-escopo.json",
-      "sha256": "5f9ee6073dd60b11c3a8fb73b58a2fd0a9c078e7c8b0244f69f6446d02710cfc"
+      "path": ".env.logout-auth-attempt1-cleaned-scope.json",
+      "sha256": "5f9ee6073dd60b11c3a8fb73b58a2fd0a9c078e7c8b0244f69f6446d02710cfc",
+      "originalPath": ".env.logout-auth-escopo.json"
     },
     {
       "path": ".env.logout-clock-repro.mjs",
@@ -529,6 +531,14 @@
     {
       "path": ".env.logout-clock-repro-root.jsonl",
       "sha256": "5f22aae672831da49c560ed1dabbbbbe134bfbedcb71a5be8e84caeb9595e3f3"
+    },
+    {
+      "path": ".env.logout-clock-repro-pinned.mjs",
+      "sha256": "27185cf22febc92197b2e39122295d0b517cc196986e31ed43d2593330900bb6"
+    },
+    {
+      "path": ".env.logout-clock-repro-pinned-root.jsonl",
+      "sha256": "311e0db85306fe8c7fb729aadbb3038cc69d25fa12a05edf60b3ee570a038d34"
     }
   ],
   "nodeQaDetails": {
@@ -579,5 +589,6 @@
       "ampliacoes-auth-policy.mjs": "7154a390e2f82f239ada6e48e8886e94b33b153179fbd3f3438c56865a13cf83",
       "logout-auth-policy.mjs": "eb317c76b97d67b1bccec8ad3bced24d4372b09d0c4e7a65554fb69224e2b7d7"
     }
-  }
+  },
+  "followup": "verificacoes-logout-duas-sessoes-dev-d028.json: reserva independente,447Node e ensaio nativo concluido. Esta tentativa1 permanece historicamente inconclusiva."
 }

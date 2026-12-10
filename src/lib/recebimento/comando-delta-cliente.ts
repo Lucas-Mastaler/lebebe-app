@@ -44,6 +44,13 @@ export function criarControladorDelta(storage: StorageDelta, escopo: EscopoClien
       if (bloqueado || !estado.pendente || JSON.stringify(c) !== JSON.stringify(estado.pendente)) throw Error('comando_delta_divergente')
       salvar({ ...estado, contexto: c.operationContextId, pendente: null })
     },
+    // Somente o POST original com rollback próprio desta tentativa confirmado.
+    // Limpa referência local; não cria tombstone nem altera histórico no servidor.
+    // GET ausente/410 ou transporte incerto nunca chamam este método.
+    encerrar(c: ComandoClienteDelta) {
+      if (bloqueado || !estado.pendente || JSON.stringify(c) !== JSON.stringify(estado.pendente)) throw Error('comando_delta_divergente')
+      salvar({ ...estado, contexto: null, pendente: null })
+    },
     recusar(c: ComandoClienteDelta) {
       if (bloqueado || !estado.pendente || JSON.stringify(c) !== JSON.stringify(estado.pendente)) throw Error('comando_delta_divergente')
       salvar({ ...estado, pendente: null })
@@ -61,4 +68,11 @@ export function reciboConfirmaComando(v: unknown, c: ComandoClienteDelta): boole
   return Array.isArray(r.volumes) && Number.isSafeInteger(r.item_total_recebido) && Number.isSafeInteger(r.item_total_previsto)
     && ['concluido','parcial','pendente'].includes(r.item_status as string) && r.volumes.every(x => registro(x) && uuid(x.id)
       && Number.isSafeInteger(x.volume_numero) && Number.isSafeInteger(x.qtd_prevista) && Number.isSafeInteger(x.qtd_recebida))
+}
+
+// Usado somente no resultado não-ok do POST original, nunca na reconciliação.
+export function classificarRecusaDelta(status: number, body: unknown): 'encerrar' | 'recusar' | 'reconciliar' {
+  if (!Number.isInteger(status) || status < 400 || status > 599) return 'reconciliar'
+  if (status === 410) return registro(body) && body.status === 'contexto_encerrado' ? 'encerrar' : 'reconciliar'
+  return registro(body) && body.status === 'recusado' ? 'recusar' : 'reconciliar'
 }

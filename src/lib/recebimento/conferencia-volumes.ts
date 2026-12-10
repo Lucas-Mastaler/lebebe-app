@@ -96,6 +96,10 @@ export async function conferirDeltaPiloto(comando: ComandoDeltaContinuidade, con
     return NextResponse.json({ ...r.recibo, pausa_criada: pausaCriada })
   })
   if (retorno.ok && retorno.valor) return retorno.valor
+  if (!retorno.ok && retorno.motivo === 'contexto_encerrado') {
+    if (consulta) return NextResponse.json({ error: 'Consulte o comando antes de continuar', status: 'nao_confirmado' }, { status: 503 })
+    return NextResponse.json({ error: 'Esta alteração não foi salva. Uma nova tentativa precisa estar dentro do horário permitido.', status: 'contexto_encerrado' }, { status: 410 })
+  }
   if (!retorno.ok && 'status' in retorno) return NextResponse.json({ error: 'Não foi possível confirmar a conferência', status: 'recusado' }, { status: retorno.status })
   return NextResponse.json({ error: 'Consulte o comando antes de continuar', status: 'nao_confirmado' }, { status: 503 })
 }

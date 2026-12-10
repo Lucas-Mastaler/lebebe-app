@@ -32,3 +32,17 @@ it.each([['NODE_ENV','production'],['VERCEL','1'],['VERCEL_ENV','preview'],['LEB
 
 it.each([2147483648,Number.MAX_SAFE_INTEGER])('volume%s excede int4 e é rejeitado antes Auth/transporte',async volumeNumero=>{const r=await criarLeitorSessaoConfiavelPorRequisicao().comDeltaAutenticado({...c(),volumeNumero},cap=>cap.executar());expect(r).toEqual({ok:false,motivo:'comando_invalido'});expect(auth.create).not.toHaveBeenCalled();expect(fetchMock).not.toHaveBeenCalled()})
 it('INTMAX alcança o transporte tipado sem alegar que exista no banco',async()=>{fetchMock.mockResolvedValue(new Response(JSON.stringify({code:'PT404',message:'volume inexistente fixture'}),{status:404}));expect(await criarLeitorSessaoConfiavelPorRequisicao().comDeltaAutenticado({...c(),volumeNumero:2147483647},cap=>cap.executar())).toMatchObject({ok:false,status:404});expect(JSON.parse(fetchMock.mock.calls[0][1]!.body as string).p_volume).toBe(2147483647)})
+
+it('PT410 só na mutação é recusa terminal própria sem erro bruto ou replay',async()=>{
+ fetchMock.mockResolvedValue(new Response(JSON.stringify({code:'PT410',message:'PRIVATE_SQL',details:'SECRET_DETAILS'}),{status:410}))
+ const r=await executar();expect(r).toEqual({ok:false,status:410,motivo:'contexto_encerrado'});expect(fetchMock).toHaveBeenCalledTimes(1);expect(JSON.stringify(r)).not.toMatch(/PRIVATE_SQL|SECRET_DETAILS/)
+})
+it('PT410 inesperado no getter exige reconciliação e não declara contexto encerrado',async()=>{
+ fetchMock.mockResolvedValue(new Response(JSON.stringify({code:'PT410',message:'PRIVATE_SQL'}),{status:410}))
+ expect(await executar(true)).toEqual({ok:false,motivo:'reconciliar',comandoId:id(3),contextoOperacaoId:id(4)});expect(fetchMock).toHaveBeenCalledTimes(1)
+})
+
+it.each([503,403,400])('codePT410 comHTTP%s inesperado é incerto, nunca sinal de reset',async status=>{
+ fetchMock.mockResolvedValue(new Response(JSON.stringify({code:'PT410',message:'PRIVATE_SQL'}),{status}))
+ expect(await executar()).toEqual({ok:false,motivo:'reconciliar',comandoId:id(3),contextoOperacaoId:id(4)});expect(fetchMock).toHaveBeenCalledTimes(1)
+})

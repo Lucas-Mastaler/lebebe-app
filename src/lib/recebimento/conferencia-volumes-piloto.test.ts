@@ -55,3 +55,13 @@ it('POST/GET INTMAX possuem forma representável, sujeito às negativas reais do
  expect((await GET(new Request(`http://localhost/api/fixture?commandId=${id(3)}&operationContextId=${id(4)}&delta=1`) as never,p)).status).toBe(404)
  expect(m.read).toHaveBeenCalledWith({...command,volumeNumero:2147483647},expect.any(Function));expect(m.rpc).not.toHaveBeenCalled();expect(m.timer).not.toHaveBeenCalled()
 })
+
+it('POST PT410 confiável vira somente statuswire contexto_encerrado sem timer/SSR/reenvio',async()=>{
+ m.execute.mockResolvedValue({ok:false,status:410,motivo:'contexto_encerrado'});const r=await post(body());expect(r.status).toBe(410);expect(await r.json()).toEqual({error:'Esta alteração não foi salva. Uma nova tentativa precisa estar dentro do horário permitido.',status:'contexto_encerrado'});expect(m.execute).toHaveBeenCalledTimes(1);expect(m.timer).not.toHaveBeenCalled();expect(m.client).not.toHaveBeenCalled()
+})
+it('GET não projeta statuswire contexto_encerrado mesmo se adapter falhar esse contrato',async()=>{
+ m.execute.mockResolvedValue({ok:false,status:410,motivo:'contexto_encerrado'});const r=await get();expect(r.status).toBe(503);expect((await r.json()).status).toBe('nao_confirmado');expect(m.mutate).not.toHaveBeenCalled();expect(m.timer).not.toHaveBeenCalled()
+})
+it('403 genérico continua recusa comum sem sinal de reset',async()=>{
+ m.execute.mockResolvedValue({ok:false,status:403,motivo:'comando_recusado'});const r=await post(body());expect(r.status).toBe(403);expect(await r.json()).toMatchObject({status:'recusado'});expect(m.execute).toHaveBeenCalledTimes(1)
+})

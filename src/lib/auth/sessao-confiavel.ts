@@ -240,6 +240,7 @@ export type ReciboDeltaContinuidade = Readonly<{
   volume_numero: number; delta: -1 | 1; fingerprint: string; resultado: ConferenciaLab
 }>
 type FalhaDelta = FalhaSessao | FalhaLab
+  | Readonly<{ ok: false; status: 410; motivo: 'contexto_encerrado' }>
   | Readonly<{ ok: false; status: 400 | 403 | 404 | 409 | 422 | 503; motivo: 'comando_recusado' }>
   | Readonly<{ ok: false; motivo: 'reconciliar'; comandoId: string; contextoOperacaoId: string }>
 export type ResultadoDeltaContinuidade = Readonly<{ ok: true; recibo: ReciboDeltaContinuidade | null }> | FalhaDelta
@@ -274,9 +275,12 @@ async function enviarDeltaContinuidade(token: string, exp: number, config: Confi
     }
     const client = criarClienteRpc(config.url, config.chavePublica, { accessToken: async () => token,
       auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false }, global: { fetch: transporte } })
-    const { data, error } = await client.rpc(rpc, { p_contexto: comando.contextoOperacaoId, p_comando: comando.comandoId,
+    const { data, error, status: httpStatus } = await client.rpc(rpc, { p_contexto: comando.contextoOperacaoId, p_comando: comando.comandoId,
       p_recebimento: comando.recebimentoId, p_item: comando.itemId, p_volume: comando.volumeNumero, p_delta: comando.delta })
     if (error) {
+      // Somente a mutação confirma rollback desta tentativa no contexto próprio.
+      // No getter, um410 inesperado continua indeterminado, sem liberar IDs.
+      if (!consulta && error.code === 'PT410' && httpStatus === 410) return Object.freeze({ ok: false, status: 410, motivo: 'contexto_encerrado' })
       const codigos: Record<string, 400 | 403 | 404 | 409 | 422 | 503 | undefined> = { PT400:400, PT403:403, PT404:404, PT409:409, PT422:422, PT503:503 }
       const status = codigos[error.code]
       return status ? Object.freeze({ ok: false, status, motivo: 'comando_recusado' }) : reconciliarDelta(comando)

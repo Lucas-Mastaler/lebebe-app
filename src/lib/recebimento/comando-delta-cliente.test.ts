@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { criarControladorDelta, reciboConfirmaComando } from './comando-delta-cliente'
+import { criarControladorDelta, classificarRecusaDelta, reciboConfirmaComando } from './comando-delta-cliente'
 const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12,'0')}`
 const escopo = { recebimentoId:id(1),authUserId:id(2),sessionId:id(3) }
 function fixture() { const dados = new Map<string,string>(); const storage = { getItem:vi.fn((k:string)=>dados.get(k)??null),setItem:vi.fn((k:string,v:string)=>{dados.set(k,v)}) }; let n=10;const uuid=vi.fn(()=>id(n++)); return { dados,storage,uuid } }
@@ -29,3 +29,30 @@ it('recibo HTTP deve correlacionar tuple e validar resultado antes de retirar pe
 it.each([2147483648,Number.MAX_SAFE_INTEGER])('wire volume%s fora int4 não gera UUID nem grava pendência',volume=>{const f=fixture(),c=criarControladorDelta(f.storage,escopo,f.uuid);expect(()=>c.iniciar(id(4),volume,1)).toThrow('comando_delta_invalido');expect(f.uuid).not.toHaveBeenCalled();expect(f.storage.setItem).not.toHaveBeenCalled();expect(c.pendente).toBeNull()})
 it('INTMAX é forma válida sem afirmar existência do volume no banco',()=>{const f=fixture(),c=criarControladorDelta(f.storage,escopo,f.uuid);expect(c.iniciar(id(4),2147483647,1).volumeNumero).toBe(2147483647)})
 it('volume int4 inválido restaurado de storage bloqueia sem novos IDs',()=>{const f=fixture(),c=criarControladorDelta(f.storage,escopo,f.uuid);c.iniciar(id(4),1,1);const key=[...f.dados.keys()][0],v=JSON.parse(f.dados.get(key)!);v.pendente.volumeNumero=2147483648;f.dados.set(key,JSON.stringify(v));const restored=criarControladorDelta(f.storage,escopo,f.uuid);expect(restored.bloqueado).toBe(true);expect(()=>restored.iniciar(id(4),1,1)).toThrow();expect(f.uuid).toHaveBeenCalledTimes(2)})
+
+it('POST terminal próprio encerra ctx obsoleto sem gerar ID ou novo envio; só próximo clique inicia',()=>{
+ const f=fixture(),c=criarControladorDelta(f.storage,escopo,f.uuid),primeiro=c.iniciar(id(4),1,1);c.confirmar(primeiro)
+ const recusado=c.iniciar(id(4),1,1),count=f.uuid.mock.calls.length;c.encerrar(recusado)
+ expect(c.pendente).toBeNull();expect(f.uuid).toHaveBeenCalledTimes(count)
+ const saved=JSON.parse([...f.dados.values()][0]);expect(saved.contexto).toBeNull();expect(saved.pendente).toBeNull()
+ const restored=criarControladorDelta(f.storage,escopo,f.uuid);expect(f.uuid).toHaveBeenCalledTimes(count)
+ const novo=restored.iniciar(id(4),1,1);expect(novo.commandId).not.toBe(recusado.commandId);expect(novo.operationContextId).not.toBe(primeiro.operationContextId);expect(f.uuid).toHaveBeenCalledTimes(count+2)
+})
+it.each(['commandId','operationContextId','itemId','volumeNumero','delta'] as const)('reset terminal não aceita correlação divergente%s',campo=>{
+ const f=fixture(),c=criarControladorDelta(f.storage,escopo,f.uuid),p=c.iniciar(id(4),1,1)
+ expect(()=>c.encerrar({...p,[campo]:typeof p[campo]==='number'?99:id(99)})).toThrow('comando_delta_divergente');expect(c.pendente).toEqual(p)
+})
+it('falha storage no reset mantém contexto e pendência anteriores sem gerar novos IDs',()=>{
+ const f=fixture(),c=criarControladorDelta(f.storage,escopo,f.uuid),a=c.iniciar(id(4),1,1);c.confirmar(a);const b=c.iniciar(id(4),1,1),saved=[...f.dados.values()][0]
+ f.storage.setItem.mockImplementation(()=>{throw Error('private')});expect(()=>c.encerrar(b)).toThrow('storage_delta_indisponivel');expect(c.pendente).toEqual(b);expect(c.bloqueado).toBe(true);expect([...f.dados.values()][0]).toBe(saved);expect(()=>c.iniciar(id(4),1,1)).toThrow();expect(f.uuid).toHaveBeenCalledTimes(3)
+})
+
+it.each([null,{}, {status:'recusado'},{status:'nao_confirmado'},{status:'confirmado'}, {status:'contexto_encerrado_extra'}])('HTTP410 sem marker exato conserva pendência incerta: %j',body=>{
+ const f=fixture(),c=criarControladorDelta(f.storage,escopo,f.uuid),p=c.iniciar(id(4),1,1)
+ const decisao=classificarRecusaDelta(410,body);expect(decisao).toBe('reconciliar');expect(c.pendente).toEqual(p);expect(()=>c.iniciar(id(4),1,1)).toThrow();expect(f.uuid).toHaveBeenCalledTimes(2)
+})
+it('somente POST410+marker exato é reset;403/400 comuns preservam referência confirmada',()=>{
+ expect(classificarRecusaDelta(410,{status:'contexto_encerrado'})).toBe('encerrar')
+ for(const status of [400,403]){expect(classificarRecusaDelta(status,{status:'recusado'})).toBe('recusar');expect(classificarRecusaDelta(status,{status:'contexto_encerrado'})).toBe('reconciliar')}
+ expect(classificarRecusaDelta(200,{status:'contexto_encerrado'})).toBe('reconciliar')
+})

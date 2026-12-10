@@ -1,6 +1,6 @@
 'use client'
 
-import { criarControladorDelta, reciboConfirmaComando, type ComandoClienteDelta } from '@/lib/recebimento/comando-delta-cliente'
+import { criarControladorDelta, classificarRecusaDelta, reciboConfirmaComando, type ComandoClienteDelta } from '@/lib/recebimento/comando-delta-cliente'
 
 import { useEffect, useState, useCallback, useRef } from 'react'
 import { useRouter, useParams } from 'next/navigation'
@@ -596,9 +596,13 @@ export default function ConferenciaPage({ sessaoPiloto = null }: { sessaoPiloto?
       })
       const data = await res.json()
       if (!res.ok) {
-        if (comando && data.status === 'recusado') controladorDelta.current!.recusar(comando)
-        consultarEstado = comando ? data.status !== 'recusado' : res.status >= 500
-        setErrosConferencia(prev => ({ ...prev, [itemId]: data.error || 'Não foi possível salvar a conferência.' }))
+        if (comando) {
+          const decisao = classificarRecusaDelta(res.status, data)
+          if (decisao === 'encerrar') controladorDelta.current!.encerrar(comando)
+          else if (decisao === 'recusar') controladorDelta.current!.recusar(comando)
+          consultarEstado = decisao === 'reconciliar'
+        } else consultarEstado = res.status >= 500
+        setErrosConferencia(prev => ({ ...prev, [itemId]: typeof data?.error === 'string' ? data.error : 'Não foi possível salvar a conferência.' }))
       } else {
         if (comando) {
           if (!reciboConfirmaComando(data, comando)) throw Error('comando_nao_confirmado')

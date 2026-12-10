@@ -1,0 +1,195 @@
+{
+  "status": "INTEGRADO_OFF_NATIVE_GERAL_PENDENTES",
+  "sourceOwner": "cd787ff4d211798dd07018ac60828fff33347dfd",
+  "integratedBase": "28f167fac",
+  "ownerProof": {
+    "sourceCommit": "cd787ff4d211798dd07018ac60828fff33347dfd",
+    "base": "fcf452de0",
+    "httpCherryPick": "1b50aee63",
+    "originHttp": "8c079c3928cba01e8aaef4477d39f0031bc41390",
+    "branch": "codex/timer-delta-atomico-dev-d028",
+    "paths": [
+      {
+        "path": "src/lib/auth/sessao-confiavel.ts",
+        "rawSHA256": "de3dba153a3e70a4cd6dcecf0e0dadd9129e2a99dd8a09d77a89126d9c343b8f",
+        "lfSHA256": "de3dba153a3e70a4cd6dcecf0e0dadd9129e2a99dd8a09d77a89126d9c343b8f",
+        "gitSHA256": "de3dba153a3e70a4cd6dcecf0e0dadd9129e2a99dd8a09d77a89126d9c343b8f",
+        "blob": "0f47ad770d09061631d808b3a642f2136ed3b525"
+      },
+      {
+        "path": "src/lib/auth/sessao-delta-continuidade.test.ts",
+        "rawSHA256": "f8f28f628017450e4f34861e36e02b577e461e039c1583a5206234754a9bea37",
+        "lfSHA256": "f8f28f628017450e4f34861e36e02b577e461e039c1583a5206234754a9bea37",
+        "gitSHA256": "f8f28f628017450e4f34861e36e02b577e461e039c1583a5206234754a9bea37",
+        "blob": "c8c9c03a8152d74e718067b4e2975caf6ae220c2"
+      },
+      {
+        "path": "src/lib/recebimento/conferencia-volumes-piloto.test.ts",
+        "rawSHA256": "fbfe4330152c62f33c394572a1f6bda49f7019111e88cbe3383ddc98b31b9b9e",
+        "lfSHA256": "fbfe4330152c62f33c394572a1f6bda49f7019111e88cbe3383ddc98b31b9b9e",
+        "gitSHA256": "fbfe4330152c62f33c394572a1f6bda49f7019111e88cbe3383ddc98b31b9b9e",
+        "blob": "f872739842da1fe67f8320d111036008b797db0e"
+      },
+      {
+        "path": "src/lib/recebimento/conferencia-volumes.ts",
+        "rawSHA256": "1d2e281bc65becd176bc22efc2b1e93deb00bf36b8ea0d8437495c8f13977ba4",
+        "lfSHA256": "1d2e281bc65becd176bc22efc2b1e93deb00bf36b8ea0d8437495c8f13977ba4",
+        "gitSHA256": "1d2e281bc65becd176bc22efc2b1e93deb00bf36b8ea0d8437495c8f13977ba4",
+        "blob": "8b2241b83c67f338595f6409b0afaf707a8fdede"
+      },
+      {
+        "path": "src/lib/recebimento/timer-delta-atomico-sql.test.ts",
+        "rawSHA256": "6c490691fdf149eda0e45aef7f4b58e6a1b7375ce48007b033727dc827c74015",
+        "lfSHA256": "6c490691fdf149eda0e45aef7f4b58e6a1b7375ce48007b033727dc827c74015",
+        "gitSHA256": "6c490691fdf149eda0e45aef7f4b58e6a1b7375ce48007b033727dc827c74015",
+        "blob": "3ce46ec4ecc4b36368d52601b77c3ccc8ba321f4"
+      },
+      {
+        "path": "supabase/migrations/20261210184430_recebimento_timer_pausa_delta_atomicos.sql",
+        "rawSHA256": "15fad1b5dfccb7784e3b46575a9aa3e549cc7ceaf747d10c08b11baec6bde9af",
+        "lfSHA256": "15fad1b5dfccb7784e3b46575a9aa3e549cc7ceaf747d10c08b11baec6bde9af",
+        "gitSHA256": "15fad1b5dfccb7784e3b46575a9aa3e549cc7ceaf747d10c08b11baec6bde9af",
+        "blob": "c4d1e91de83460c8930befab1e39d2626ccbefa6"
+      }
+    ],
+    "qa": {
+      "tests": {
+        "pass": 320,
+        "fail": 0,
+        "skip": 0,
+        "files": 8,
+        "sqlCases": 40,
+        "adapterCases": 54,
+        "httpPilotCases": 42,
+        "pglite": "0.3.16/PostgreSQL17.5/170005",
+        "command": "LEBEBE_OFFLINE_TEST=1 PRANCHETA_PGLITE_RUNTIME=C:/workspace/permissoes-pg17-d026/runtime/package/dist/index.js node scripts/dev-safety/run.mjs test <8 caminhos focalizados> --maxWorkers=1",
+        "log": ".env.timer-delta-qa-final.log"
+      },
+      "typecheck": {
+        "exit": 0,
+        "scope": ".env.timer-delta-tsconfig.json",
+        "log": ".env.timer-delta-ts-final.log",
+        "general": false
+      },
+      "lint": {
+        "exit": 0,
+        "errors": 0,
+        "warnings": 0,
+        "files": 5,
+        "logs": [
+          ".env.timer-delta-lint-final.log",
+          ".env.timer-delta-lint-sql-final.log"
+        ]
+      },
+      "diffCheck": 0,
+      "historical": [
+        {
+          "phase": "first launch",
+          "result": "guard recusou antes de testes por falta de configuração offline; sem I/O real"
+        },
+        {
+          "phase": "first focal",
+          "pass": 132,
+          "fail": 1,
+          "reason": "fixture denyall RLS impedia SELECT FOR UPDATE e retornava404 antes de atingir UPDATE; refinada para negar após recibo"
+        },
+        {
+          "phase": "first lint",
+          "errors": 0,
+          "warnings": 1,
+          "reason": "constante fixture não utilizada, removida; final0/0"
+        }
+      ]
+    },
+    "metadata": {
+      "project": "lwsahhiivxewvwlctppx",
+      "readOnly": true,
+      "artifact": ".env.timer-delta-metadata.json",
+      "hash": "240d2bc384ffbbbbe5aba631abcd24bceca7a1b3c278fb25ebe47ea881c2dcf5",
+      "realEngine": "170012",
+      "tables": [
+        "public.recebimentos",
+        "public.recebimento_pausas"
+      ],
+      "canonical4BodyMD5": "8f1deb18dcc24b6876a6eee2f3a3df4b",
+      "oldWrapper6BodyMD5": "7dd908dbc283279e22226fddc7430018",
+      "getterBodyMD5": "4cb699c6faef4089a03d4344167ee903"
+    },
+    "contract": {
+      "mutation": "{recibo:<10 campos>,pausa_criada:<DTO12|null>}",
+      "getter": "10 campos preservados/nao_confirmado",
+      "replay": "pausa null; sem atividade",
+      "timer": ">=5 minutos; revisão>15 minutos; floors JS ms; instante builtin capturado1x sob lock pai",
+      "writes": "INVOKER/RLS; pai→item→volumes→pausa; falha/zero row desfaz volume+cache+timer+pausa+contexto+recibo+auditoria",
+      "compatibility": "Migration-before-app, ENV/DB flags OFF; app antigo wire flat não é aceito silenciosamente; canônica4/getter/agora ACL intactos; LAB precisa adaptação futura antes de aplicar sobre este wrapper"
+    },
+    "limits": [
+      "Auth/Matic/clock das fixtures não são identidade real nem prova Supabase; sem DB/HTTP remoto, ON, provedor ou publicação",
+      "PG17.5 PGlite é isolado, sem multiconexão/native17.12; Root fará ensaio nativo",
+      "B/pause decisions/poll/recalcular/legado4/bulk/OS/item/outbox permanecem fora; CON005 não globalmente resolvido",
+      "Testes diferenciais substituem SOMENTE clock_timestamp na cópia descartável; caso adicional executa o corpo original com builtin real e prova instante compartilhado",
+      "Build/suite integral não executados neste lote; apenas8files focais/TSescopado/lint5"
+    ],
+    "proofs": {
+      ".env.timer-delta-qa-final.log": {
+        "sha256": "5d532466c2ed7b55c790c46161ca8462a72f354b0927734e12089c70b51ea16d"
+      },
+      ".env.timer-delta-ts-final.log": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      ".env.timer-delta-lint-final.log": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      ".env.timer-delta-lint-sql-final.log": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "ownerProofSha256": "06a727548f4a02905de6d5069bef1caed32142b31f5f010bbb2b3375ac5521fd",
+  "rootFocal": {
+    "files": [
+      "src/lib/auth/sessao-confiavel-transporte.test.ts",
+      "src/lib/auth/sessao-confiavel.test.ts",
+      "src/lib/auth/sessao-delta-continuidade.test.ts",
+      "src/lib/auth/sessao-janela-recebimento.test.ts",
+      "src/lib/auth/sessao-retomada-recebimento.test.ts",
+      "src/lib/recebimento/acesso-temporal.test.ts",
+      "src/lib/recebimento/conferencia-volumes-piloto.test.ts",
+      "src/lib/recebimento/conferencia-volumes.test.ts",
+      "src/lib/recebimento/permissoes-servidor.test.ts",
+      "src/app/api/recebimento/[id]/route.test.ts",
+      "src/app/api/recebimento/[id]/finalizar/route.test.ts"
+    ],
+    "passed": 412,
+    "failed": 0,
+    "skipped": 0,
+    "log": "JSON report written to C:/Users/lebeb/.codex/worktrees/lebebe-auditoria-documentacao/.env.d028-http-root-focal.json\n",
+    "runner": "import pathlib,json,os,subprocess\nr=pathlib.Path.cwd();files=[str(p).replace('\\\\','/') for p in (r/'src/lib/auth').glob('sessao*.test.ts')]\nfiles += [str(r/'src/lib/recebimento'/n) for n in ['acesso-temporal.test.ts','conferencia-volumes-piloto.test.ts','conferencia-volumes.test.ts','permissoes-servidor.test.ts']]\nfiles += [str(r/p) for p in ['src/app/api/recebimento/[id]/route.test.ts','src/app/api/recebimento/[id]/finalizar/route.test.ts']]\nfiles=[str(pathlib.Path(f).relative_to(r)).replace('\\\\','/') for f in files];assert len(files)==11 and all((r/f).exists() for f in files)\nenv=os.environ.copy();env.update({'PRANCHETA_PGLITE_RUNTIME':'C:/workspace/permissoes-pg17-d026/runtime/package/dist/index.js','NEXT_PUBLIC_SUPABASE_URL':'https://lwsahhiivxewvwlctppx.supabase.co','LEBEBE_EXPECTED_SUPABASE_REF':'lwsahhiivxewvwlctppx','LEBEBE_ENV':'development','LEBEBE_EXTERNAL_MODE':'blocked'})\nwith open('.env.d028-http-root-focal.log','w',encoding='utf8') as f:p=subprocess.run(['node','scripts/dev-safety/run.mjs','test',*files,'--reporter=json','--outputFile=.env.d028-http-root-focal.json'],env=env,stdout=f,stderr=subprocess.STDOUT)\nassert p.returncode==0\nv=json.loads((r/'.env.d028-http-root-focal.json').read_text(encoding='utf8'));assert v['success'] and v['numFailedTests']==0 and v['numPendingTests']==0\npath=r/'docs/projetos/auditoria-geral-permissoes/verificacoes-fronteira-http-d028.json';j=json.loads(path.read_text(encoding='utf8'));j['status']='INTEGRADO_OFF_FOCAL_ROOT_APROVADO';j['rootFocal']={'source':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'files':files,'passed':v['numPassedTests'],'failed':0,'skipped':0,'log':(r/'.env.d028-http-root-focal.log').read_text(encoding='utf8'),'runner':pathlib.Path(__file__).read_text(encoding='utf8')};path.write_text(json.dumps(j,ensure_ascii=False,indent=2)+'\\n',encoding='utf8');print('ROOT_HTTP_PASS',v['numPassedTests'],flush=True)\n",
+    "sourceBaseBeforeTestFollowupCommit": "28f167fac4937956e5054406b01922ef238ae7e4",
+    "uncommittedChangesDuringRun": {
+      "src/lib/auth/sessao-delta-continuidade.test.ts": "41c37e45d3a7637c93f6e0e506e173b03277147e32ccb509d93a515a2bf74acf",
+      "src/lib/recebimento/conferencia-volumes-piloto.test.ts": "7d9c2e3e1009d63a8224bdecf42840204aa52bff7e1e39c645d05e6cbdfc6160"
+    },
+    "scope": "11files SDK/HTTP integrados; runtime da28f igual, somente2testes mudaram: labels e positivoHTTPpausa. QA completa posterior apontara commit imutavel."
+  },
+  "peers": [
+    {
+      "reviewer": "comercial_datas",
+      "scope": "SQL/6paths",
+      "runtimeFindings": 0
+    },
+    {
+      "reviewer": "pedidos_atendimento",
+      "scope": "ABI/SAMEJWT/recuperacao4paths",
+      "runtimeFindings": 0,
+      "notesResolved": "Labelsmojibakecorrigidos; testeobsoletoSSRpóscommit substituido porpositivoHTTPpausanonnula12campos/0SSR/0timer."
+    }
+  ],
+  "contract": "Mutator6 envelope{recibo10,pausa_criada12|null}; getter10/resultado4 intactos; replay/gettersematividade; canônica4 eclockACLinalterados. FlagsOFFdurantecompatDB/app.",
+  "gates": [
+    "NativePGreal/QAcompletaatuaispendentes.",
+    "Migration184430aindanaoaplicadaDEV/PROD.",
+    "LABc28fepropositadamenterecusaessewrapper6ateintegracaopropria;naoaplicarLABporcimadoA.",
+    "Outroswriters/cron/middleware/SELECT/operadorMaticreal/outboxcontinuamgates."
+  ]
+}

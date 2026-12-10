@@ -56,6 +56,17 @@ export function maticRequestAllowed(u, o, s) {
       && keys(b,['corredor_final','nivel_final','prateleira_final','divergencia_tipo','divergencia_obs','avaria_foto_url']);
   }
   if (method !== 'POST' || !b || typeof b !== 'object' || Array.isArray(b)) return false;
+  if (u.pathname === '/rest/v1/auditoria_acessos' && u.search === '?select=id') {
+    const m=b.metadata;
+    return Object.keys(b).length===5 && keys(b,['acao','email','ip','user_agent','metadata'])
+      && b.acao==='AUTO_LOGOUT_19H_DEV_OBSERVADO' && b.email===s.email && b.ip===null && b.user_agent==='D030_CRON_DEV'
+      && m && typeof m==='object' && !Array.isArray(m) && Object.keys(m).length===10
+      && keys(m,['projeto','ensaio','usuario_operacional_id','auth_user_id','perfil_id','evento','horario_utc','revocationConfirmed','authMutationAttempted','enforcement'])
+      && m.projeto===s.project && m.ensaio===s.nonce && m.usuario_operacional_id===s.operationalId
+      && m.auth_user_id===s.authId && m.perfil_id===s.profile && m.evento==='19h'
+      && typeof m.horario_utc==='string' && Number.isFinite(Date.parse(m.horario_utc)) && Math.abs(Date.now()-Date.parse(m.horario_utc))<60_000
+      && m.revocationConfirmed===false && m.authMutationAttempted===false && m.enforcement==='http_entidade_rpc_rls';
+  }
   if (u.pathname === '/auth/v1/token' && u.search === '?grant_type=refresh_token'
     && typeof b.refresh_token === 'string' && Object.keys(b).join(',') === 'refresh_token') {
     const key=hash(b.refresh_token), valid=refreshes.get(key) === tag(s);

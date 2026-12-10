@@ -57,3 +57,14 @@ test('refresh e logout local exigem credenciais da sessao propria reservadas so 
   assert.equal(maticRequestAllowed(url('/auth/v1/token?grant_type=refresh_token'),post({refresh_token:refresh}),s),true);
   assert.equal(maticRequestAllowed(url('/auth/v1/token?grant_type=refresh_token'),post({refresh_token:refresh}),s),false);
 }));
+test('cron DEV só registra auditoria exata da identidade e ensaio reservados',()=>run(()=>{
+  const s=scope(), target=url('/rest/v1/auditoria_acessos?select=id');
+  const b={acao:'AUTO_LOGOUT_19H_DEV_OBSERVADO',email:s.email,ip:null,user_agent:'D030_CRON_DEV',metadata:{
+    projeto:s.project,ensaio:s.nonce,usuario_operacional_id:s.operationalId,auth_user_id:s.authId,perfil_id:s.profile,
+    evento:'19h',horario_utc:new Date().toISOString(),revocationConfirmed:false,authMutationAttempted:false,enforcement:'http_entidade_rpc_rls',
+  }};
+  assert.equal(maticRequestAllowed(target,post(b),s),true);
+  for(const patch of [{email:'outro@example.invalid'},{acao:'AUTO_LOGOUT_19H'},{metadata:{...b.metadata,auth_user_id:id(9)}},
+    {metadata:{...b.metadata,revocationConfirmed:true}},{metadata:{...b.metadata,horario_utc:'2020-01-01T00:00:00Z'}},
+    {metadata:{...b.metadata,extra:'x'}},{extra:'x'}]) assert.equal(maticRequestAllowed(target,post({...b,...patch}),s),false);
+}));

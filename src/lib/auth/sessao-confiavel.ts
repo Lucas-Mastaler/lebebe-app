@@ -65,12 +65,14 @@ export function criarLeitorSessaoConfiavelPorRequisicao() {
   let vigente: (() => boolean) | undefined
   let enviar: ((config: ConfigLab, comando: ComandoConferenciaLab) => Promise<ResultadoConferenciaLab>) | undefined
   let enviarDelta: ((config: ConfigLab, comando: ComandoDeltaContinuidade, consulta: boolean) => Promise<ResultadoDeltaContinuidade>) | undefined
+  let enviarRetomada: ((config: ConfigLab, recebimentoId: string) => Promise<ResultadoRetomadaRecebimento>) | undefined
   const obter = () => leitura ??= carregarSessaoConfiavel((token, exp, role) => {
     // Fora do laboratório, obter() continua sem reter JWT para transporte.
     if (!configurarLab()) return
     vigente = () => role === 'authenticated' && expValida(exp)
     enviar = (config, comando) => enviarConferenciaLab(token, exp, config, comando)
     enviarDelta = (config, comando, consulta) => enviarDeltaContinuidade(token, exp, config, comando, consulta)
+    enviarRetomada = (config, recebimentoId) => consultarRetomadaRecebimento(token, exp, config, recebimentoId)
   })
   async function usarDelta<T>(comando: ComandoDeltaContinuidade, consulta: boolean, callback: (capacidade: CapacidadeDeltaContinuidade) => Promise<T>): Promise<ResultadoCallbackDelta<T>> {
     const config = configurarLab(), copia = copiarDeltaContinuidade(comando)
@@ -94,6 +96,26 @@ export function criarLeitorSessaoConfiavelPorRequisicao() {
   }
   return Object.freeze({
     obter,
+    async comRetomadaAutenticada<T>(recebimentoId: string, callback: (capacidade: CapacidadeRetomadaRecebimento) => Promise<T>): Promise<ResultadoCallbackRetomada<T>> {
+      const config = configurarLab()
+      if (!config || !uuidValido(recebimentoId) || typeof callback !== 'function') return falhaRetomada()
+      const id = recebimentoId.toLowerCase()
+      const identidade = await obter()
+      if (!identidade.ok) return identidade
+      if (!enviarRetomada || !vigente?.()) return negar(401) as FalhaSessao
+      const enviarVinculado = enviarRetomada
+      let ativa = true, envio: Promise<ResultadoRetomadaRecebimento> | undefined
+      const capacidade = Object.freeze({ identidade, executar: () => {
+        if (!ativa) return Promise.resolve(falhaRetomada())
+        return envio ??= enviarVinculado(config, id)
+      } })
+      let valor: T | undefined, falhou = false
+      try { valor = await callback(capacidade) } catch { falhou = true } finally { ativa = false }
+      const resultado = envio ? await envio : undefined
+      if (falhou) return falhaRetomada()
+      if (resultado && !resultado.ok) return resultado
+      return Object.freeze({ ok: true, valor: valor as T })
+    },
     comDeltaAutenticado: <T>(comando: ComandoDeltaContinuidade, callback: (capacidade: CapacidadeDeltaContinuidade) => Promise<T>) => usarDelta(comando, false, callback),
     comConsultaDeltaAutenticada: <T>(comando: ComandoDeltaContinuidade, callback: (capacidade: CapacidadeDeltaContinuidade) => Promise<T>) => usarDelta(comando, true, callback),
     // Preparatório e sem consumidor. O wrapper LAB não está publicado. O
@@ -289,4 +311,39 @@ async function enviarDeltaContinuidade(token: string, exp: number, config: Confi
     const recibo = projetarReciboDelta(data, comando)
     return recibo && (!consulta || recibo.efeito_novo === false) ? Object.freeze({ ok: true, recibo }) : reconciliarDelta(comando)
   } catch { return reconciliarDelta(comando) }
+}
+
+
+// Consulta factual por entidade própria. Não cria contexto/recibo/atividade e
+// não substitui a revalidação dos comandos nem torna logout+leitura atômicos.
+type FalhaRetomadaRecebimento = Readonly<{ ok: false; status: 403 | 503; motivo: 'retomada_negada' | 'retomada_indisponivel' }>
+export type ResultadoRetomadaRecebimento = Readonly<{ ok: true; recebimentoId: string; permitido: boolean }> | FalhaSessao | FalhaRetomadaRecebimento
+export type CapacidadeRetomadaRecebimento = Readonly<{
+  identidade: Extract<ResultadoSessaoConfiavel, { ok: true }>; executar: () => Promise<ResultadoRetomadaRecebimento>
+}>
+type ResultadoCallbackRetomada<T> = Readonly<{ ok: true; valor: T }> | FalhaSessao | FalhaRetomadaRecebimento
+const falhaRetomada = (): FalhaRetomadaRecebimento => Object.freeze({ ok: false, status: 503, motivo: 'retomada_indisponivel' })
+async function consultarRetomadaRecebimento(token: string, exp: number, config: ConfigLab, recebimentoId: string): Promise<ResultadoRetomadaRecebimento> {
+  if (!configurarLab()) return falhaRetomada()
+  if (!expValida(exp)) return negar(401) as FalhaSessao
+  const rpc = 'consultar_retomada_recebimento'
+  try {
+    const transporte: typeof fetch = (input, init) => {
+      const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url), h = new Headers(init?.headers)
+      if (!configurarLab() || !expValida(exp) || url.origin !== config.url || url.pathname !== '/rest/v1/rpc/' + rpc || url.search || url.username || url.password || url.hash
+        || init?.method !== 'POST' || h.get('Authorization') !== 'Bearer ' + token || h.get('apikey') !== config.chavePublica) throw Error('transporte_lab_nao_confirmado')
+      return fetch(input, { ...init, redirect: 'error' })
+    }
+    const client = criarClienteRpc(config.url, config.chavePublica, { accessToken: async () => token,
+      auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false }, global: { fetch: transporte } })
+    const { data, error, status } = await client.rpc(rpc, { p_recebimento: recebimentoId })
+    if (!configurarLab()) return falhaRetomada()
+    if (!expValida(exp)) return negar(401) as FalhaSessao
+    if (error) {
+      if (status === 403 && error.code === 'PT403') return Object.freeze({ ok: false, status: 403, motivo: 'retomada_negada' })
+      return falhaRetomada()
+    }
+    if (!registro(data) || !chaves(data, ['recebimento_id','permitido']) || data.recebimento_id !== recebimentoId || typeof data.permitido !== 'boolean') return falhaRetomada()
+    return Object.freeze({ ok: true, recebimentoId, permitido: data.permitido })
+  } catch { return falhaRetomada() }
 }

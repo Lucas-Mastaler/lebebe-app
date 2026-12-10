@@ -12,7 +12,7 @@ import {
 } from '../dev-safety/role-status-auth-policy.mjs';
 
 const sourceRoot = fileURLToPath(new URL('../../', import.meta.url));
-export const guardFiles = ['register.mjs', 'policy.mjs', 'synthetic-policy.mjs', 'promocoes-policy.mjs', 'con001-concorrencia-policy.mjs', 'role-status-auth-policy.mjs', 'ampliacoes-auth-policy.mjs'];
+export const guardFiles = ['register.mjs', 'policy.mjs', 'synthetic-policy.mjs', 'promocoes-policy.mjs', 'con001-concorrencia-policy.mjs', 'role-status-auth-policy.mjs', 'ampliacoes-auth-policy.mjs', 'logout-auth-policy.mjs'];
 export function prepararManifesto(now = Date.now(), uuid = randomUUID) {
   return { version: 1, purpose: 'a7-role-status-auth-http', project: A7_PROJECT, createdAt: now, expires: now + 3_600_000,
     candidateCommit: A7_COMMIT, candidateTree: A7_TREE, profile: uuid(), profileKey: 'teste_permissoes_' + uuid().replaceAll('-', '_'), moduleId: A7_MODULE,

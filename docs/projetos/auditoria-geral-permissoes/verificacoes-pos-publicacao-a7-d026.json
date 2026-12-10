@@ -235,5 +235,16 @@
     "Auth positivo de alteracao foi homologado em DEV; PROD somente leitura e negativas em UUID previamente confirmado inexistente",
     "Primeiro transporte local falhou e foi arquivado/limpo; causa nao afirmada",
     "Prototipos DEV/fixtures/Auth/guards nao incluidos nos seis arquivos publicados"
-  ]
+  ],
+  "extendedRuntimeMonitor": {
+    "observedUTC": "2026-12-10 11:43:36 UTC",
+    "since": "15m",
+    "levels": [
+      "error",
+      "fatal"
+    ],
+    "result": "zero grupos retornados",
+    "deploymentOlderThanTwoHours": true,
+    "continuousObservation": false
+  }
 }

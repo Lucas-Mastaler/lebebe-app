@@ -296,7 +296,7 @@
     "secretsIncluded": false
   },
   "releaseAfterA7": {
-    "state": "MAIN_MERGED_DEPLOYMENT_BUILDING",
+    "state": "PUBLICADO_E_POS_CHECADO",
     "productionBase": "52039856e980b9c802c59336bd0802935cf8a7ff",
     "noProductionEmailSent": true,
     "candidate": "22354eed2e46b3153b15c90a78aa5ec5dfb6d524",
@@ -306,6 +306,8 @@
     "deployment": "dpl_3Y8zitYQiJPRXGJGgEgjTfUjRZBv",
     "qaProof": "verificacoes-release-a3-d026.json",
     "testsPassed": 4835,
-    "published": false
+    "published": true,
+    "postProof": "verificacoes-pos-publicacao-a3-d026.json",
+    "noNewMigration": true
   }
 }

@@ -111,14 +111,15 @@
     "executed": false
   },
   "release": {
-    "state": "MAIN_MERGED_DEPLOYMENT_BUILDING",
-    "published": false,
+    "state": "PUBLICADO_E_POS_CHECADO",
+    "published": true,
     "pr": 13,
     "merge": "51b41f142fcc04633a2c56b076c202784bffe96a",
     "mergedAt": "2026-12-10T11:54:39Z",
     "treeMatches": true,
     "deployment": "dpl_3Y8zitYQiJPRXGJGgEgjTfUjRZBv",
-    "migrations": 0
+    "migrations": 0,
+    "postProof": "verificacoes-pos-publicacao-a3-d026.json"
   },
   "limits": [
     "Sem email/reset real ou prova de entrega de provedor",

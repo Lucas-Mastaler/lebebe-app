@@ -1,6 +1,14 @@
 # Releases controladas — D-022/D-023
 
-10/12/2026. Estado: **oito pacotes A/B1/A2/B2–B5/A4/A5/C/A7 publicados e pós-checados nas amostras registradas**. Produção atual52039856e/A7 READY; cinco migrations PROD (quatroC e umaA7) aplicadas/conferidas, dozeDEV. Zero grants/modo aplicado/rollback executado. A PR#4 permanece Draft com deployment automático bloqueado.
+10/12/2026. Estado: **nove pacotes A/B1/A2/B2–B5/A4/A5/C/A7/A3 publicados e pós-checados nas amostras registradas**. Produção atual51b41f142/A3 READY; cinco migrations PROD (quatroC e umaA7) aplicadas/conferidas, dozeDEV. Zero grants/modo aplicado/rollback executado. A PR#4 permanece Draft com deployment automático bloqueado.
+
+## Publicação A3 — recuperação de senha
+
+[PR #13](https://github.com/Lucas-Mastaler/lebebe-app/pull/13), candidato22354eed2e46b3153b15c90a78aa5ec5dfb6d524, merge51b41f142fcc04633a2c56b076c202784bffe96a. Árvore idêntica178b8c8c97460b70d659783481fcc2b7e9e5bc8f e somente três arquivos de recuperação/testes, preservando A7. QA própria4.835/0/8 em329arquivos,122dirigidos incluídos, TS0/lint0erros60avisos/build0. URLProduction https://lebebe.cloud confirmada pelo usuário; SiteURL e callbacks HTTPS conferidos no Auth sem mudanças. Preview READY/checksSUCCESS.
+
+Deployment dpl_3Y8zitYQiJPRXGJGgEgjTfUjRZBv READY/production/lebebe.cloud. Rotas públicas200, me anônimo401 e quatro laboratórios404. POST inválido400; email previamente confirmado inexistente pelo MCP recebeu200 uniforme/no-store, sem link/token. Sessão legítima Início/me200 e console0. A recuperação autenticada redireciona a Início por middleware já existente; formulário público teve GET200 separado, sem submissão positiva, email ou alteração de credencial. MCP confirmou saúde, legado e zero grants funcionais; amostra error/fatal15m sem grupos às12:01:56UTC, sem alegar monitoramento contínuo.
+
+Sem migration A3. Rollback identificável para A7/dpl_3Rai1JMgpD8b37eKUPimi5VQHE7o, READY e opção InstantRollback habilitada na conta autorizada, sem executar. Sem novas credenciais ou restauração de dados. [QA](verificacoes-release-a3-d026.json), [pós-check](verificacoes-pos-publicacao-a3-d026.json), [manifesto](manifesto-release-a3-d026.json).
 
 ## Publicação A7 — 10/12/2026
 

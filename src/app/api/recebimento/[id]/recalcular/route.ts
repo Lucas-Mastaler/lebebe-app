@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
 import { escritasAtomicasDevAtivas, falhaEscritaAtomica } from '@/lib/recebimento/escritas-atomicas'
+import { fronteiraTemporalRecebimentoHabilitada } from '@/lib/recebimento/acesso-temporal'
 
 // POST /api/recebimento/[id]/recalcular — recalculate volumes_recebidos_total for all items
 export async function POST(
@@ -13,10 +14,20 @@ export async function POST(
   if (!auth.authorized) {
     return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
   }
+  const { id } = await params
+  if (fronteiraTemporalRecebimentoHabilitada()) {
+    const auxiliar = (await import('@/lib/recebimento/auxiliar-continuado')).criarAuxiliarContinuado('recalculo', id)
+    const negativa = await auxiliar.exigir('recebimento.conferir','/recebimento/[id]')
+    if (negativa) return negativa
+    const resultado = await auxiliar.executar({tipo:'recalculo',recebimentoId:id})
+    if ('response' in resultado && resultado.response) return resultado.response
+    const {data,error} = resultado
+    if (error || !data || typeof data!=='object' || Array.isArray(data) || typeof data.itens_atualizados!=='number' || !Number.isInteger(data.itens_atualizados) || data.itens_atualizados<0 || data.erros!==0) return falhaEscritaAtomica(error?.code)
+    return NextResponse.json(data)
+  }
   const negativa = await exigirPermissaoRecebimento('recebimento.conferir','/recebimento/[id]')
   if (negativa) return negativa
 
-  const { id } = await params
   const supabase = await createClient()
   if (escritasAtomicasDevAtivas()) {
     try {

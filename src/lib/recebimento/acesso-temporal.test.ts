@@ -40,6 +40,9 @@ it('finalizeentity sem início próprio fora da janela nega antes de leituras co
  m.janela.mockResolvedValue({ok:true,valor:{ok:true,permitido:false}});m.retomada.mockResolvedValue({ok:true,valor:{ok:true,permitido:false}})
  const r=await run({tipo:'finalizeentity',recebimentoId:id(5)});expect(r.ok).toBe(false);if(!r.ok)expect(r.response.status).toBe(403)
 })
+it.each(['item_sql','os_sql','bulk_sql','recalculo_sql','inatividade_sql'] as const)('%s nunca fabrica janela ordinária ou herda globalmente algum contexto',async tipo=>{
+ expect(await run({tipo,recebimentoId:id(5)})).toEqual({ok:true,modo:'auxiliar_sql',horarioValidado:false});expect(m.obter).toHaveBeenCalledTimes(1);expect(m.module).toHaveBeenCalledTimes(1);expect(m.janela).not.toHaveBeenCalled();expect(m.retomada).not.toHaveBeenCalled()
+})
 it.each(['ordinary','detailentity'] as const)('%s dentrojanela não consulta qualquercontexto',async tipo=>{const r=await run(tipo==='ordinary'?{tipo}:scope(tipo));expect(r).toEqual({ok:true,modo:'janela',horarioValidado:true});expect(m.janela).toHaveBeenCalledTimes(1);expect(m.retomada).not.toHaveBeenCalled()})
 it('ordinary fora dajanela nega mesmohavendocontextopossível paraoutrorecebimento',async()=>{m.janela.mockResolvedValue({ok:true,valor:{ok:true,permitido:false}});const r=await run();expect(r.ok).toBe(false);if(!r.ok)expect(r.response.status).toBe(403);expect(m.retomada).not.toHaveBeenCalled()})
 it.each(['detailentity'] as const)('%s fora corte buscaSÓentidadeexata eautorizaapósTRUE',async tipo=>{m.janela.mockResolvedValue({ok:true,valor:{ok:true,permitido:false}});expect(await run(scope(tipo))).toEqual({ok:true,modo:'continuidade',horarioValidado:true});expect(m.retomada).toHaveBeenCalledExactlyOnceWith(id(5),expect.any(Function))})

@@ -6,6 +6,7 @@ import { validateMaticUser } from '@/lib/auth/matic-auth'
 import { registrarAtividadeConferencia } from '@/lib/recebimento/timer-activity'
 import type { PausaRevisavel } from '@/lib/recebimento/pausas-revisao'
 import { escritasAtomicasDevAtivas, falhaEscritaAtomica } from './escritas-atomicas'
+import { fronteiraTemporalRecebimentoHabilitada } from './acesso-temporal'
 
 export interface ResultadoConferencia {
   volumes: Array<{ id: string; volume_numero: number; qtd_prevista: number; qtd_recebida: number }>
@@ -23,6 +24,17 @@ export async function conferirVolumes(
 ) {
   const auth = await validateMaticUser()
   if (!auth.authorized) return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
+
+  if (!alteracao && fronteiraTemporalRecebimentoHabilitada()) {
+    const auxiliar = (await import('./auxiliar-continuado')).criarAuxiliarContinuado('bulk', recebimentoId)
+    const negativa = await auxiliar.exigir('recebimento.conferir','/recebimento/[id]')
+    if (negativa) return negativa
+    const resultado = await auxiliar.executar({tipo:'bulk',recebimentoId,itemId})
+    if ('response' in resultado && resultado.response) return resultado.response
+    const {data,error} = resultado
+    if (error || !data || typeof data!=='object' || Array.isArray(data) || !Array.isArray(data.volumes) || !('pausa_criada' in data)) return falhaEscritaAtomica(error?.code)
+    return NextResponse.json(data)
+  }
 
   const negativa = await exigirPermissaoRecebimento('recebimento.conferir','/recebimento/[id]')
   if (negativa) return negativa

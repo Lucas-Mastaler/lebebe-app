@@ -71,6 +71,7 @@ export function criarLeitorSessaoConfiavelPorRequisicao() {
   let enviarJanela: ((config: ConfigLab) => Promise<ResultadoJanelaRecebimento>) | undefined
   let enviarControle: ((config: ConfigLab, comando: ComandoControleRecebimento) => Promise<ResultadoControleRecebimento>) | undefined
   let enviarFinalizacao: ((config: ConfigLab, comando: ComandoFinalizacaoRecebimento) => Promise<ResultadoFinalizacaoRecebimento>) | undefined
+  let enviarAuxiliar: ((config: ConfigLab, comando: ComandoAuxiliarRecebimento) => Promise<ResultadoAuxiliarRecebimento>) | undefined
   const obter = () => leitura ??= carregarSessaoConfiavel((token, exp, role) => {
     // Fora do laboratório, obter() continua sem reter JWT para transporte.
     if (!configurarLab()) return
@@ -81,6 +82,7 @@ export function criarLeitorSessaoConfiavelPorRequisicao() {
     enviarJanela = config => consultarJanelaRecebimento(token, exp, config)
     enviarControle = (config, comando) => enviarControleRecebimento(token, exp, config, comando)
     enviarFinalizacao = (config, comando) => enviarFinalizacaoRecebimento(token, exp, config, comando)
+    enviarAuxiliar = (config, comando) => enviarAuxiliarRecebimento(token, exp, config, comando)
   })
   async function usarDelta<T>(comando: ComandoDeltaContinuidade, consulta: boolean, callback: (capacidade: CapacidadeDeltaContinuidade) => Promise<T>): Promise<ResultadoCallbackDelta<T>> {
     const config = configurarLab(), copia = copiarDeltaContinuidade(comando)
@@ -104,6 +106,25 @@ export function criarLeitorSessaoConfiavelPorRequisicao() {
   }
   return Object.freeze({
     obter,
+    async comAuxiliarAutenticado<T>(comando: ComandoAuxiliarRecebimento, callback: (capacidade: CapacidadeAuxiliarRecebimento) => Promise<T>): Promise<ResultadoCallbackAuxiliar<T>> {
+      const config = configurarLab(), copia = copiarAuxiliarRecebimento(comando)
+      if (!config || !copia || typeof callback !== 'function') return falhaAuxiliar()
+      const identidade = await obter()
+      if (!identidade.ok) return identidade
+      if (!enviarAuxiliar || !vigente?.()) return negar(401) as FalhaSessao
+      const enviarVinculado = enviarAuxiliar
+      let ativa = true, envio: Promise<ResultadoAuxiliarRecebimento> | undefined
+      const capacidade = Object.freeze({ identidade, executar: () => {
+        if (!ativa) return Promise.resolve(falhaAuxiliar())
+        return envio ??= enviarVinculado(config, copia)
+      } })
+      let valor: T | undefined, falhou = false
+      try { valor = await callback(capacidade) } catch { falhou = true } finally { ativa = false }
+      const resultado = envio ? await envio : undefined
+      if (falhou) return falhaAuxiliar()
+      if (resultado && !resultado.ok) return resultado
+      return Object.freeze({ ok: true, valor: valor as T })
+    },
     async comFinalizacaoAutenticada<T>(comando: ComandoFinalizacaoRecebimento, callback: (capacidade: CapacidadeFinalizacaoRecebimento) => Promise<T>): Promise<ResultadoCallbackFinalizacao<T>> {
       const config = configurarLab(), copia = copiarFinalizacaoRecebimento(comando)
       if (!config || !copia || typeof callback !== 'function') return falhaFinalizacao()
@@ -588,4 +609,63 @@ async function enviarFinalizacaoRecebimento(token: string, exp: number, config: 
     console.error('[RECEBIMENTO][FINALIZACAO]', { etapa: consulta ? 'consulta_transporte' : 'fechamento_transporte', code: 'TRANSPORTE_NAO_CONFIRMADO', recebimentoId: comando.recebimentoId })
     return falhaFinalizacao()
   }
+}
+
+export type TipoAuxiliarRecebimento = 'item' | 'os' | 'bulk' | 'recalculo' | 'inatividade'
+export type ComandoAuxiliarRecebimento = Readonly<{ tipo: 'item'; recebimentoId: string; itemId: string; campos: Record<string, unknown> }>
+  | Readonly<{ tipo: 'os'; recebimentoId: string; osNumero: string; alteracao: Record<string, unknown> }>
+  | Readonly<{ tipo: 'bulk'; recebimentoId: string; itemId: string }>
+  | Readonly<{ tipo: 'recalculo' | 'inatividade'; recebimentoId: string }>
+type FalhaAuxiliarRecebimento = Readonly<{ ok: false; status: 400 | 403 | 404 | 409 | 422 | 503; codigo: string }>
+export type ResultadoAuxiliarRecebimento = Readonly<{ ok: true; dados: Record<string, unknown> | boolean }> | FalhaSessao | FalhaAuxiliarRecebimento
+export type CapacidadeAuxiliarRecebimento = Readonly<{
+  identidade: Extract<ResultadoSessaoConfiavel, { ok: true }>; executar: () => Promise<ResultadoAuxiliarRecebimento>
+}>
+type ResultadoCallbackAuxiliar<T> = Readonly<{ ok: true; valor: T }> | FalhaSessao | FalhaAuxiliarRecebimento
+const falhaAuxiliar = (): FalhaAuxiliarRecebimento => Object.freeze({ ok: false, status: 503, codigo: 'PT503' })
+function copiarAuxiliarRecebimento(c: ComandoAuxiliarRecebimento): ComandoAuxiliarRecebimento | null {
+ try {
+  if (!registro(c) || !uuidValido(c.recebimentoId)) return null
+  if (c.tipo === 'item' && chaves(c, ['tipo','recebimentoId','itemId','campos']) && uuidValido(c.itemId) && registro(c.campos)) {
+    return Object.freeze({ tipo: 'item', recebimentoId: c.recebimentoId.toLowerCase(), itemId: c.itemId.toLowerCase(), campos: structuredClone(c.campos) })
+  }
+  if (c.tipo === 'os' && chaves(c, ['tipo','recebimentoId','osNumero','alteracao']) && typeof c.osNumero === 'string' && c.osNumero.length > 0 && registro(c.alteracao)) {
+    return Object.freeze({ tipo: 'os', recebimentoId: c.recebimentoId.toLowerCase(), osNumero: c.osNumero, alteracao: structuredClone(c.alteracao) })
+  }
+  if (c.tipo === 'bulk' && chaves(c, ['tipo','recebimentoId','itemId']) && uuidValido(c.itemId)) return Object.freeze({ tipo: 'bulk', recebimentoId: c.recebimentoId.toLowerCase(), itemId: c.itemId.toLowerCase() })
+  if ((c.tipo === 'recalculo' || c.tipo === 'inatividade') && chaves(c, ['tipo','recebimentoId'])) return Object.freeze({ tipo: c.tipo, recebimentoId: c.recebimentoId.toLowerCase() })
+  return null
+ } catch { return null }
+}
+async function enviarAuxiliarRecebimento(token: string, exp: number, config: ConfigLab, comando: ComandoAuxiliarRecebimento): Promise<ResultadoAuxiliarRecebimento> {
+  if (!configurarLab()) return falhaAuxiliar()
+  if (!expValida(exp)) return negar(401) as FalhaSessao
+  const rpc = { item: 'editar_recebimento_item_com_continuidade', os: 'salvar_recebimento_os_com_continuidade', bulk: 'conferir_todos_recebimento_com_continuidade',
+    recalculo: 'recalcular_recebimento_com_continuidade', inatividade: 'verificar_inatividade_recebimento_com_continuidade' }[comando.tipo]
+  const args = comando.tipo === 'item' ? { p_recebimento: comando.recebimentoId, p_item: comando.itemId, p_campos: comando.campos }
+    : comando.tipo === 'os' ? { p_recebimento_id: comando.recebimentoId, p_os_numero: comando.osNumero, p_alteracao: comando.alteracao }
+      : comando.tipo === 'bulk' ? { p_recebimento: comando.recebimentoId, p_item: comando.itemId } : { p_recebimento: comando.recebimentoId }
+  try {
+    const corpo = JSON.stringify(args)
+    const transporte: typeof fetch = (input, init) => {
+      const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url), h = new Headers(init?.headers)
+      if (!configurarLab() || !expValida(exp) || url.origin !== config.url || url.pathname !== '/rest/v1/rpc/' + rpc || url.search || url.username || url.password || url.hash
+        || init?.method !== 'POST' || init.body !== corpo || h.get('Authorization') !== 'Bearer ' + token || h.get('apikey') !== config.chavePublica) throw Error('auxiliar_nao_confirmado')
+      return fetch(input, { ...init, redirect: 'error' })
+    }
+    const client = criarClienteRpc(config.url, config.chavePublica, { accessToken: async () => token,
+      auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false }, global: { fetch: transporte } })
+    const { data, error, status } = await client.rpc(rpc, args)
+    if (!configurarLab()) return falhaAuxiliar()
+    if (!expValida(exp)) return negar(401) as FalhaSessao
+    if (error) {
+      console.error('[RECEBIMENTO][AUXILIAR]', { etapa: comando.tipo, code: /^(?:[A-Z0-9]{5}|PGRST[0-9]{3})$/.test(error.code ?? '') ? error.code : 'RPC_ERRO', recebimentoId: comando.recebimentoId })
+      const esperado = { PT400: 400, PT403: 403, PT404: 404, PT409: 409, PT422: 422 } as const
+      const codigo = error.code as keyof typeof esperado
+      if (esperado[codigo] === status) return Object.freeze({ ok: false, status: esperado[codigo], codigo })
+      return falhaAuxiliar()
+    }
+    if (comando.tipo === 'inatividade' ? typeof data !== 'boolean' : !registro(data)) return falhaAuxiliar()
+    return Object.freeze({ ok: true, dados: data as Record<string, unknown> | boolean })
+  } catch { return falhaAuxiliar() }
 }

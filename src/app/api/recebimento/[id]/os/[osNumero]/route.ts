@@ -4,6 +4,7 @@ import { validateMaticUser } from '@/lib/auth/matic-auth'
 import { registrarAtividadeConferencia } from '@/lib/recebimento/timer-activity'
 import { criarVerificadorPermissoesRecebimento } from '@/lib/recebimento/permissoes-servidor'
 import { escritasAtomicasDevAtivas, falhaEscritaAtomica } from '@/lib/recebimento/escritas-atomicas'
+import { fronteiraTemporalRecebimentoHabilitada } from '@/lib/recebimento/acesso-temporal'
 
 // PATCH /api/recebimento/[id]/os/[osNumero] — update OS volumes and divergência
 export async function PATCH(
@@ -15,8 +16,9 @@ export async function PATCH(
     return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
   }
 
-  const exigirRecebimento = criarVerificadorPermissoesRecebimento()
   const { id, osNumero } = await params
+  const auxiliar = fronteiraTemporalRecebimentoHabilitada() ? (await import('@/lib/recebimento/auxiliar-continuado')).criarAuxiliarContinuado('os', id) : null
+  const exigirRecebimento = auxiliar?.exigir ?? criarVerificadorPermissoesRecebimento()
   let body: Record<string, unknown>
   try { body = await request.json() } catch {
     return NextResponse.json({ error:'Quantidade inválida' },{status:400})
@@ -38,11 +40,18 @@ export async function PATCH(
     const negativa = await exigirRecebimento('recebimento.conferir','/recebimento/[id]')
     if (negativa) return negativa
   }
-  const supabase = await createClient()
   const alteracao: Record<string,unknown> = {
     ...body, volumes_recebidos:Math.max(0,body.volumes_recebidos as number),
     volumes_previstos:body.volumes_previstos || 0, somente_divergencia:somenteDivergencia,
   }
+  if (auxiliar) {
+    const resultado = await auxiliar.executar({ tipo:'os',recebimentoId:id,osNumero,alteracao })
+    if ('response' in resultado && resultado.response) return resultado.response
+    const {data,error} = resultado
+    if (error || !data || typeof data!=='object' || Array.isArray(data) || typeof data.id!=='string' || !('pausa_criada' in data)) return falhaEscritaAtomica(error?.code)
+    return NextResponse.json(data)
+  }
+  const supabase = await createClient()
   const atomico = escritasAtomicasDevAtivas()
   let data: Record<string,unknown> | null, error: {code:string} | null
   try { ({data,error} = await supabase.rpc(atomico ? 'salvar_recebimento_os_com_atividade' : 'salvar_recebimento_os',{

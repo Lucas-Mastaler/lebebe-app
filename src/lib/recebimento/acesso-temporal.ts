@@ -5,9 +5,10 @@ import { isMaticEmail } from '@/lib/auth/matic-emails'
 
 export type LeitorTemporalRecebimento = ReturnType<typeof criarLeitorSessaoConfiavelPorRequisicao>
 export type EscopoTemporalRecebimento = Readonly<{ tipo: 'ordinary' }>
-  | Readonly<{ tipo: 'delta6' | 'receipt6' | 'detailentity' | 'timer_sql' | 'pausa_sql' | 'finalreceipt' | 'finalizeentity'; recebimentoId: string }>
+  | Readonly<{ tipo: 'delta6' | 'receipt6' | 'detailentity' | 'timer_sql' | 'pausa_sql' | 'finalreceipt' | 'finalizeentity'
+    | 'item_sql' | 'os_sql' | 'bulk_sql' | 'recalculo_sql' | 'inatividade_sql'; recebimentoId: string }>
 export type ResultadoTemporalRecebimento =
-  | Readonly<{ ok: true; modo: 'legado' | 'janela' | 'continuidade' | 'recibo' | 'delta_sql' | 'controle_sql' | 'recibo_final' | 'finalizacao_sql'; horarioValidado: boolean }>
+  | Readonly<{ ok: true; modo: 'legado' | 'janela' | 'continuidade' | 'recibo' | 'delta_sql' | 'controle_sql' | 'recibo_final' | 'finalizacao_sql' | 'auxiliar_sql'; horarioValidado: boolean }>
   | Readonly<{ ok: false; response: NextResponse }>
 
 // Guard leve antes do import server-only. OFF não acrescenta Auth/queries ao legado.
@@ -20,11 +21,11 @@ export function fronteiraTemporalRecebimentoHabilitada(env = process.env) {
 }
 const negar = (status: 400 | 401 | 403 | 503): ResultadoTemporalRecebimento => ({ ok: false,
   response: NextResponse.json({ error: status === 503 ? 'Não foi possível confirmar o acesso temporal' : 'Acesso negado' }, { status, headers: { 'Cache-Control': 'no-store' } }) })
-const permitir = (modo: 'legado' | 'janela' | 'continuidade' | 'recibo' | 'delta_sql' | 'controle_sql' | 'recibo_final' | 'finalizacao_sql', horarioValidado: boolean): ResultadoTemporalRecebimento => Object.freeze({ ok: true, modo, horarioValidado })
+const permitir = (modo: 'legado' | 'janela' | 'continuidade' | 'recibo' | 'delta_sql' | 'controle_sql' | 'recibo_final' | 'finalizacao_sql' | 'auxiliar_sql', horarioValidado: boolean): ResultadoTemporalRecebimento => Object.freeze({ ok: true, modo, horarioValidado })
 function escopoValido(e: EscopoTemporalRecebimento) {
   if (!e || typeof e !== 'object' || Array.isArray(e)) return false
   if (e.tipo === 'ordinary') return Object.keys(e).join(',') === 'tipo'
-  return ['delta6','receipt6','detailentity','timer_sql','pausa_sql','finalreceipt','finalizeentity'].includes(e.tipo) && Object.keys(e).sort().join(',') === 'recebimentoId,tipo'
+  return ['delta6','receipt6','detailentity','timer_sql','pausa_sql','finalreceipt','finalizeentity','item_sql','os_sql','bulk_sql','recalculo_sql','inatividade_sql'].includes(e.tipo) && Object.keys(e).sort().join(',') === 'recebimentoId,tipo'
     && /^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(e.recebimentoId)
 }
 
@@ -61,6 +62,7 @@ export async function autorizarAcessoTemporalRecebimento(
     // O wrapper SQL de cada controle deriva o contexto e confirma os efeitos
     // na mesma TX. Este précheck não autoriza a RPC legada nem gravação direta.
     if (pedido.tipo === 'timer_sql' || pedido.tipo === 'pausa_sql') return permitir('controle_sql', false)
+    if (['item_sql','os_sql','bulk_sql','recalculo_sql','inatividade_sql'].includes(pedido.tipo)) return permitir('auxiliar_sql', false)
     const janela = await leitor.comJanelaRecebimentoAutenticada(cap => cap.executar())
     if (!janela.ok) return negar(janela.status)
     if (!janela.valor?.ok) return negar(janela.valor?.status ?? 503)

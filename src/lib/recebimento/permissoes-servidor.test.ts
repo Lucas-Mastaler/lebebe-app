@@ -66,3 +66,14 @@ it.each(['recibo_final','finalizacao_sql'] as const)('%s não serve a outra capa
  if(modo==='recibo_final')expect((await criarVerificadorPermissoesRecebimento(escopo,leitor)('recebimento.tempo_revisar','/recebimento/[id]'))?.status).toBe(503)
  expect(exigir).not.toHaveBeenCalled()
 })
+it.each([
+ ['item_sql','recebimento.sku_editar'],['os_sql','recebimento.conferir'],['bulk_sql','recebimento.conferir'],['recalculo_sql','recebimento.conferir'],['inatividade_sql','recebimento.visualizar'],
+] as const)('auxiliar%s exige chave/rota/leitor exatos',async(tipo,chave)=>{
+ temporal.enabled.mockReturnValue(true);temporal.autorizar.mockResolvedValue({ok:true,modo:'auxiliar_sql',horarioValidado:false})
+ const leitor={} as never,escopo={tipo,recebimentoId:'00000000-0000-4000-8000-000000000005'}
+ expect(await criarVerificadorPermissoesRecebimento(escopo,leitor)(chave,'/recebimento/[id]')).toBe(null)
+ expect(exigir).toHaveBeenCalledWith(chave,{whitelist:{aplica:true,permitido:true}},{modulo:'recebimento',rota:'/recebimento/[id]'})
+ exigir.mockClear();expect((await criarVerificadorPermissoesRecebimento(escopo,leitor)('recebimento.finalizar','/recebimento/[id]'))?.status).toBe(503)
+ expect((await criarVerificadorPermissoesRecebimento(escopo,leitor)(chave,'/recebimento'))?.status).toBe(503)
+ expect((await criarVerificadorPermissoesRecebimento(escopo)(chave,'/recebimento/[id]'))?.status).toBe(503);expect(exigir).not.toHaveBeenCalled()
+})

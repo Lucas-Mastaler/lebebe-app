@@ -5,6 +5,7 @@ import { createServiceClient } from '@/lib/supabase/service'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
 import { registrarAtividadeConferencia } from '@/lib/recebimento/timer-activity'
 import { escritasAtomicasDevAtivas, falhaEscritaAtomica } from '@/lib/recebimento/escritas-atomicas'
+import { fronteiraTemporalRecebimentoHabilitada } from '@/lib/recebimento/acesso-temporal'
 
 // PATCH /api/recebimento/[id]/item/[itemId] — update local or divergência
 export async function PATCH(
@@ -16,8 +17,9 @@ export async function PATCH(
     return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
   }
 
-  const exigirRecebimento = criarVerificadorPermissoesRecebimento()
   const { id, itemId } = await params
+  const auxiliar = fronteiraTemporalRecebimentoHabilitada() ? (await import('@/lib/recebimento/auxiliar-continuado')).criarAuxiliarContinuado('item', id) : null
+  const exigirRecebimento = auxiliar?.exigir ?? criarVerificadorPermissoesRecebimento()
   const body = await request.json()
 
   const modificaLocal = ['corredor_final','nivel_final','prateleira_final','volumes_por_item'].some(campo => body[campo] !== undefined)
@@ -34,22 +36,6 @@ export async function PATCH(
     const negativa = await exigirRecebimento('recebimento.visualizar','/recebimento/[id]')
     if (negativa) return negativa
   }
-  const supabase = await createClient()
-
-  if (!escritasAtomicasDevAtivas()) {
-    // Verify recebimento is open
-    const { data: rec } = await supabase
-      .from('recebimentos')
-      .select('status')
-      .eq('id', id)
-      .single()
-
-    if (!rec || rec.status !== 'aberto') {
-      return NextResponse.json({ error: 'Recebimento não está aberto' }, { status: 400 })
-    }
-
-  }
-
   // Build update object with only allowed fields
   const updateFields: Record<string, unknown> = {}
   if (body.corredor_final !== undefined) updateFields.corredor_final = body.corredor_final
@@ -62,6 +48,20 @@ export async function PATCH(
   const newVolumesPorItem = body.volumes_por_item !== undefined 
     ? Math.max(1, parseInt(body.volumes_por_item) || 1)
     : null
+
+  if (auxiliar) {
+    const resultado = await auxiliar.executar({ tipo:'item', recebimentoId:id, itemId, campos:{ ...updateFields,...(newVolumesPorItem===null?{}:{volumes_por_item:newVolumesPorItem}) } })
+    if ('response' in resultado && resultado.response) return resultado.response
+    const {data,error} = resultado
+    if (error || !data || typeof data!=='object' || Array.isArray(data) || typeof data.id!=='string' || !('pausa_criada' in data)) return falhaEscritaAtomica(error?.code)
+    return NextResponse.json(data)
+  }
+
+  const supabase = await createClient()
+  if (!escritasAtomicasDevAtivas()) {
+    const { data: rec } = await supabase.from('recebimentos').select('status').eq('id', id).single()
+    if (!rec || rec.status !== 'aberto') return NextResponse.json({ error: 'Recebimento não está aberto' }, { status: 400 })
+  }
 
   if (escritasAtomicasDevAtivas()) {
     try {

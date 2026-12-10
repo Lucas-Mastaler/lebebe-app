@@ -42,17 +42,16 @@ export async function dispararAutomacaoBaixaEncomendas(
     })
 
     if (!response.ok) {
-      const texto = await response.text().catch(() => '')
-      console.error(`[LOG][VPS] ❌ Resposta com erro: status=${response.status} body=${texto}`)
+      // Corpo/erro bruto do provedor pode conter credenciais ou payload.
+      console.error('[LOG][VPS] Resposta não confirmada', { recebimentoId, status: response.status })
       return { sucesso: false, erro: `HTTP ${response.status}` }
     }
 
     console.log(`[LOG][VPS] ✅ Gatilho enviado com sucesso para recebimento ${recebimentoId}`)
     return { sucesso: true }
-  } catch (err) {
-    const mensagem = err instanceof Error ? err.message : String(err)
-    console.error(`[LOG][VPS] ❌ Erro ao enviar gatilho: ${mensagem}`)
-    return { sucesso: false, erro: mensagem }
+  } catch {
+    console.error('[LOG][VPS] Comunicação não confirmada; reconciliar antes de reenviar', { recebimentoId })
+    return { sucesso: false, erro: 'Comunicação não confirmada; reconciliação necessária' }
   } finally {
     clearTimeout(timeoutId)
   }

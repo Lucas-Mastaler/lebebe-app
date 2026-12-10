@@ -41,8 +41,7 @@ Fundação C publicada sem ativação:92metadados/112entradas,26modos legados e 
 
 92 capacidades integradas no candidato DEV, mesmo resolvedor UI/API. Proposta local:88 valores definidos e quatro pendências técnicas por perfil, zero dependências inválidas,460células revisadas preservadas. Não há transporte de aplicação da matriz a funcionários. Pedidos, custos e seis controles D-026 continuam sujeitos à homologação/publicação funcional própria. [Consolidação](verificacoes-implementacoes-d026.json).
 
-Última QA completa: **dd50523965f3ab7693e211aca0cb926e33777874: 6.960 aprovados, zero falhas e oito skips conhecidos em 411 arquivos, PGlite17.5; TypeScript0, lint0erros/59avisos e build0.** [Prova](verificacoes-integrado-snapshot-d028.json). Inclui snapshot/locks, mas precede a fronteira HTTP894a e o timer atômico ainda em preparação. Bateria Node separada da mesma fonte:502/0/0, incluindo LAB; não somar com447 histórica. [Node](verificacoes-node-fronteira-d028.json). QA0fe2/6.834 e anteriores permanecem históricas. Simulações não substituem AuthMatic/HTTPNext nem fluxo comercial real.
-
+Última QA completa: **5ffd9b9c09a76115b673a76e55f63b57cd0fd731: 7.096 aprovados, zero falhas, oito skips conhecidos em414arquivos, PGlite17.5; TypeScript0, lint0erros/59avisos da base e build0.** Inclui snapshot/HTTP/timer6. [Prova](verificacoes-integrado-timer-d028.json). Node503/0/0 emc28fe é bateria separada (LAB42 incluída). QA snapshotdd505/6.960,0fe2/6.834 e anteriores são históricas, sem somar baterias. AuthMatic/fluxo comercial real/cron/middleware e integração LAB+A continuam pendentes; Bmanual ainda isolado.
 
 ## Horários e piloto de continuidade
 
@@ -72,7 +71,7 @@ CON-005 permanece PARCIAL: snapshot7be1/78a já reúne cache/SKU/timer oficial/f
 
 ## DEV: estado confirmado e D-027
 
-Destino **lwsahhiivxewvwlctppx**, PG17.12. Dezoito migrations controladas: OS20261209210532; admin211907; criação212121; conferência212815; perfillegado220536; vínculo20261210001428; unidades005105; role/status024906; ampliações044739; AUT002045111; metadataD013051230; pathrole/status071635; fechamento130223; whitelistD027135955; núcleoOFF144441; leituraRetomada153412; locksCompartilhados171546; snapshot184811. Dezesseis aditivas, um alinhamento expressamente autorizado e uma revisão compatível de dois locks da função de contexto. Não realizar reset/repair/replay/sincronização automática. Estruturas individuais DEV14colunas e PROD9legadas ainda divergem; não presumir compatibilidade.
+Destino **lwsahhiivxewvwlctppx**, PG17.12. Dezenove migrations controladas: OS20261209210532; admin211907; criação212121; conferência212815; perfillegado220536; vínculo20261210001428; unidades005105; role/status024906; ampliações044739; AUT002045111; metadataD013051230; pathrole/status071635; fechamento130223; whitelistD027135955; núcleoOFF144441; leituraRetomada153412; locksCompartilhados171546; snapshot184811; timerAtômico192923. Dezesseis aditivas, um alinhamento autorizado, uma revisão de locks e uma revisão da ABI6 aplicada sobOFF. Não realizar reset/repair/replay/sincronização automática. Estruturas individuais DEV14colunas e PROD9legadas ainda divergem; não presumir compatibilidade.
 
 D-027: fonte `20261210135422_alinhar_whitelist_matic_dev.sql` aplicada como `20261210135955`. Corpo operacional igual CODE=PROD; owner/config/ACL e metadata preservados. Primeira aplicação recusada e revertida integralmente, sem history: transporte Python duplicou CRLF (18CR contra9). Transporte JSON exato corrigiu, asserções inalteradas e segunda aplicação aprovada. SHAraw/GitLF e query exata preservados; não editar migration já aplicada. [Prova/reversão](proposta-alinhamento-whitelist-dev-d026.json).
 
@@ -112,7 +111,7 @@ Lote A integrado28f/4af: delta6+atividade+pausa na mesmaTX, sem atividade SSR po
 
 NativeA PG17.12:15cenários validados/nove amostras retidas; Auth/Matic/origem são fixtures. Parentstatus simulado não é fluxo Snapshot completo. Quatro checks adicionais: restaurar só função6 antiga sobOFF, caller4 emTXrollback, antiga6OFF negaPT503, reaplicarA com funções/dados/config idênticos. Não restaurar dados nem tratar revisãoABI6 como aditivo PROD genérico. [Native/recuperação](verificacoes-timer-delta-nativo-d028.json).
 
-Migration184430 NÃO aplicada DEV/PROD; coreOFFepoch1. Geral4af:7.095pass/uma falha/oito skips, expectativa antiga2args no teste do detalhe. Fix5ffd exige3args/escopo exato;26focais aprovados sem desativar checks. QA completa5ffd em execução. LABc28fe aborta sob nova6, impedindo sobrescreverA; integração LAB+A pendente.
+Migration184430 aplicada somenteDEVcomo20261210192923 após QA completa5ffd e Native/rollback aprovados. Pós-MCP: novoMD5403feb6e..., mesmoOID26301/owner/ACL/path/INVOKER;136outrasfunções e tabelas/metadados/dados/histórico anteriores preservados. Três negativas reais42501/42501/PT403 e pós-negativas idêntico. CoreOFFepoch1/flagsOFF; nenhumPROD. [DEV](verificacoes-timer-delta-dev-d028.json). Falha histórica4af de expectativa2args foi corrigida por3args/entidade exata e26focais, seguida da geral5ffd aprovada; nenhum check desabilitado. LABc28fe continua abortando sob nova6, sem integração automática.
 
 CON005 PARCIAL: controles manuais timer/pausa em implementação isolada B. Atividade posterior4args/bulk/OS/item, polling, recálculo e efeitos externos seguem gates; sem outbox/idempotência global. Preservar manutenção fresca pós-fecho. Horário DB+HTTP/SELECT/cron/middleware/operadorMatic real ainda exigem aceite antesativação.
 
@@ -120,10 +119,10 @@ Prova nativa local do transporte: PostgREST16.6+PG17.12, maxRows5/tabela12; GET 
 
 ## Retomada segura
 
-1. QA snapshotdd505 preservada:6.960/0/8,TS/lint/build aprovados;502Node separados. HTTP894a tem394Rootfocais/0/0 e ainda exige QA final integrada. Ensaio real de duas sessões DEV concluído e cleanup independente0/baseline intacta; tentativa1 histórica preservada. Usar a evidência para compatibilizar horário/logout por request/sessão/entidade; nunca pular cron globalmente por haver contexto ou tratar getClaims como sessão viva.
+1. QA5ffd preservada:7.096/0/8,TS/lint/build aprovados;503Node separados. Snapshot/HTTP/timer6 integrados, Native15/rollback4 e DEV19/OFF conferidos. Ensaio real de duas sessões DEV concluído e cleanup independente0/baseline intacta; tentativa1 histórica preservada. Usar a evidência para compatibilizar horário/logout por request/sessão/entidade; nunca pular cron globalmente por haver contexto ou tratar getClaims como sessão viva.
 2. Manter core DEV OFF e flags desabilitadas. SQL aplicado não deve ser editado; correção futura exige migration própria, sem replay. Não ativar piloto ou funcionários por associação.
 3. Completar Auth/cadastro operacional Matic legítimo e ensaios nativos de concorrência/recuperação, sem efeitos comerciais fictícios em PROD.
 4. Completar compatibilidade de cron/middleware/página/ações auxiliares antes de considerar continuidade operacional pronta; outros writers/finalização continuam gates reais.
 5. Salvar commits/evidências, atualizar esta PR Draft e relatório; preparar release independente somente quando todos os gates forem atendidos. Nenhuma decisão técnica rotineira exige nova aprovação humana.
 
-Snapshot/HTTP e provas preservados em commits distintos na branch da PR#4. DEV18controladas/OFFepoch1; nenhum novo PROD. Draft/deployment bloqueado mantidos. Atualizar corpo da PR junto ao checkpoint. [Relatório consolidado](RELATORIO-EXECUTIVO.md) / [plano](PLANO.md) / [decisões](DECISOES.md). Log legado congelado preservado.
+Snapshot/HTTP e provas preservados em commits distintos na branch da PR#4. DEV19controladas/OFFepoch1; nenhum novo PROD. Draft/deployment bloqueado mantidos. Atualizar corpo da PR junto ao checkpoint. [Relatório consolidado](RELATORIO-EXECUTIVO.md) / [plano](PLANO.md) / [decisões](DECISOES.md). Log legado congelado preservado.

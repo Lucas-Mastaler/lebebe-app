@@ -1,5 +1,5 @@
 {
-  "status": "INTEGRADO_OFF_NATIVE15_APROVADO_QA_FINAL_PENDENTE",
+  "status": "APLICADO_DEV19_OFF_QA_NATIVE_ROLLBACK_APROVADOS",
   "sourceOwner": "cd787ff4d211798dd07018ac60828fff33347dfd",
   "integratedBase": "28f167fac",
   "ownerProof": {
@@ -187,8 +187,8 @@
   ],
   "contract": "Mutator6 envelope{recibo10,pausa_criada12|null}; getter10/resultado4 intactos; replay/gettersematividade; canônica4 eclockACLinalterados. FlagsOFFdurantecompatDB/app.",
   "gates": [
-    "NativePGreal/QAcompletaatuaispendentes.",
-    "Migration184430aindanaoaplicadaDEV/PROD.",
+    "QAcompleta5ffd7096/0/8TS/lint/build0;Native15+rollback4comprovados.",
+    "AplicadoSOMENTEDEV20261210192923,coreOFFepoch1;PRODnaoalterado.",
     "LABc28fepropositadamenterecusaessewrapper6ateintegracaopropria;naoaplicarLABporcimadoA.",
     "Outroswriters/cron/middleware/SELECT/operadorMaticreal/outboxcontinuamgates."
   ],
@@ -218,5 +218,18 @@
     "failed": 0,
     "strategy": "OFFobrigatorio,restaurarfuncao6originalpontual,caller4funcionalemTXrollback,reaplicarAequivdados/ACL/config. Naoe leave-additive generico deABInova.",
     "proof": "verificacoes-timer-delta-nativo-d028.json"
-  }
+  },
+  "finalGeneral": {
+    "source": "5ffd9b9c09a76115b673a76e55f63b57cd0fd731",
+    "pass": 7096,
+    "fail": 0,
+    "skip": 8,
+    "files": 414,
+    "typecheck": 0,
+    "lintErrors": 0,
+    "lintWarnings": 59,
+    "build": 0,
+    "proof": "verificacoes-integrado-timer-d028.json"
+  },
+  "devProof": "verificacoes-timer-delta-dev-d028.json"
 }

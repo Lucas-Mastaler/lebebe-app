@@ -14,9 +14,10 @@
 - [x] Ensaiar fronteira SQL LAB4b174:41SQL17.5/0, oito dirigidos e cinco concorrentes PG17.12/0, sem remoto. LAB não é migration, flagsOFF.
 - [x] QA snapshotdd505:6.960/0/8,TS/lint/build0; aditivo aplicado sóDEV184811,135anteriores/dados/metadados preservados,6negativas42501 e coreOFFepoch1.
 - [x] Integrar HTTP894a:10paths/peer0/394Rootfocais; decisão delta6 autoritativaSQL/PT410 preservada.
-- [ ] QA final integrada após timer/pausa atômicos; fronteira DB ainda LAB, sem ativação.
+- [x] QA conjunta5ffd:7.096/0/8 em414arquivos,TS/lint/build0;59avisos da base.
+- [ ] Integrar fronteira DB LAB ao timerA e validar conjunto horário, sem ativação.
 - [x] Integrar A28f/4af delta6+timer/pausa na mesmaTX:320owner/412Rootfocais/peer0;15cenários PG17.12 e quatro checksrollback/compat. LAB agora aborta em6diferente, sem adaptação automática.
-- [ ] Concluir QA5ffd e revisar/aplicar revisãoABI6 sóDEV sobOFF, não aditivoPRODgenérico. Falha4af era expectativa antiga, fix validado26focais.
+- [x] QA5ffd e revisãoABI6 aplicada sóDEV192923/OFFepoch1:136outrasfunções/dados/metadados/histórico preservados,3negativas e pósidêntico. Não é aditivoPRODgenérico. Falha4af de teste preservada/corrigida.
 - [ ] Concluir B isolado controles manuais timer/pausa e demais writers tardios sem proibir manutenção fresca por inferência; outbox/idempotência externa continuam lote próprio.
 - [ ] Concluir fronteiras API/DB diretas e contrato de logout seletivo antes de qualquer exceção cron/middleware; sem skip global ou APIinventada.
 

@@ -57,6 +57,7 @@ export function CelulaObservacao({ contactId, valor, onSalvar }: Props) {
   if (!podeEditar || !editando) {
     return (
       <div
+        data-no-drag={podeEditar ? '' : undefined}
         className={`flex items-center gap-1 group min-w-[160px] max-w-[220px]${podeEditar ? ' cursor-pointer' : ''}`}
         onClick={podeEditar ? () => setEditando(true) : undefined}
         title={podeEditar ? 'Clique para editar' : undefined}

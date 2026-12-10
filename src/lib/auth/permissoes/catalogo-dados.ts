@@ -1195,12 +1195,10 @@ export const DADOS_PERMISSOES = [
         "dependencias": [
           "pedidos_personalizados_gestao.visualizar"
         ],
-        "regrasPreservadas": "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role. A definição da carga funcional deve resolver a diferença intencional UI/API, sem presumir que botão oculto já era proibição de backend."
+        "regrasPreservadas": "D-026: vendedores autorizados preservam RASCUNHO para Venda fechada; avanços posteriores exigem Gestão, Pós-venda ou Superadmin. Manter módulo/capacidade, perfil ativo, unidade, estado, versão, idempotência, fornecedor, custos e demais regras. Cancelamento e fechamento Decorisi têm capacidades próprias."
       }
     ],
-    "pendencias": [
-      "D-013"
-    ]
+    "pendencias": []
   },
   {
     "chave": "pedidos_personalizados_gestao.visualizar",
@@ -2145,9 +2143,10 @@ export const CONTROLES_ESPECIFICOS = [
   {
     "id": "CAP-072",
     "rota": "/procurar-datas/dev-v2",
-    "descricao": "Manter laboratório administrativo separado das capacidades operacionais; exposição futura depende de decisão.",
+    "descricao": "Laboratório exclusivo DEV/Preview controlado, separado das capacidades operacionais (D-026).",
     "controle": "Não conceder por perfil; não promover equivalência por testes sintéticos; testes não foram disparados por UI.",
-    "pendencia": "D-007"
+    "pendencia": "",
+    "decisao": "D-026"
   },
   {
     "id": "CAP-124",
@@ -2182,20 +2181,23 @@ export const CONTROLES_ESPECIFICOS = [
     "rota": "/design-system",
     "descricao": "Preservar laboratório administrativo e dados demonstrativos.",
     "controle": "Manter superadmin e decisões DS; não criar permissão por demonstração.",
-    "pendencia": "D-007"
+    "pendencia": "",
+    "decisao": "D-026"
   },
   {
     "id": "CAP-129",
     "rota": "/preview-pv-batido",
     "descricao": "Executar demonstração local sem gravar atendimento.",
-    "controle": "Não confundir demo com venda validada; decidir exposição em release separadamente.",
-    "pendencia": "D-007"
+    "controle": "Exclusivo DEV/Preview controlado (D-026); não confundir demonstração com venda validada.",
+    "pendencia": "",
+    "decisao": "D-026"
   },
   {
     "id": "CAP-130",
     "rota": "/atendimento-presencial/prancheta/teste-produtos-essenciais",
     "descricao": "Simular estado local com exemplos controlados.",
     "controle": "Não usar demonstração para provar integração/SQL real.",
-    "pendencia": "D-007"
+    "pendencia": "",
+    "decisao": "D-026"
   }
 ] as const

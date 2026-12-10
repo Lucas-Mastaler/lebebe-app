@@ -8,13 +8,13 @@ const pedido:PedidoPermissao={chave:'dashboard.visualizar',modulo:'dashboard',ro
 const plano=():PlanoAtivacaoIsolada=>({ambiente:'isolado',id:'ensaio-1',codigoSha:sha,versaoEsperada:'b'.repeat(32),revisaoHumana:'revisao-sintetica',expiraEm:agora+60000,canarios:['canario'],pendentesPorCanario:{canario:[]},lotes:[{modulo:'dashboard',modo:'aplicacao',chaves:['dashboard.visualizar'],camadasHomologadas:true}]})
 const ensaiar=(novo:Partial<Parameters<typeof ensaiarAtivacaoControlada>[0]>={})=>ensaiarAtivacaoControlada({contexto:contexto(),pedido,legado:{permitido:true,motivo:'legado',status:200},usuarioId:'canario',codigoSha:sha,agora,...novo})
 describe('preparação de carga revisável e ativação somente em ensaio isolado',()=>{
-  it('não transforma P em grant nem deny, inclusive pendência do catálogo',()=>{
+  it('não transforma P em grant nem deny e aceita contrato D-026 resolvido',()=>{
     const proposta=prepararPropostaCarga([
       {chave:'dashboard.visualizar',estado:'C',fontes:['guard'],restricoes:[]},
       {chave:'agendamentos.visualizar',estado:'P',fontes:[],restricoes:[]},
       {chave:'pedidos_personalizados.status_alterar',estado:'C',fontes:['matriz'],restricoes:[]},
     ])
-    expect(proposta.concessoes).toEqual({'dashboard.visualizar':true});expect(proposta.pendentes).toEqual(['agendamentos.visualizar','pedidos_personalizados.status_alterar']);expect(proposta.somenteProposta).toBe(true)
+    expect(proposta.concessoes).toEqual({'dashboard.visualizar':true,'pedidos_personalizados.status_alterar':true});expect(proposta.pendentes).toEqual(['agendamentos.visualizar']);expect(proposta.somenteProposta).toBe(true)
   })
   it('restrição exige evidência e é mantida na proposta',()=>{
     expect(()=>prepararPropostaCarga([{chave:'dashboard.visualizar',estado:'R',fontes:['guard'],restricoes:[]}])).toThrow('restricao_nao_confirmada')

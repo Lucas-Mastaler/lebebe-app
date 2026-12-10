@@ -35,9 +35,9 @@ describe('1. Integridade e rastreabilidade do catálogo', () => {
     const p = CATALOGO_PERMISSOES[0]
     expect(validarCatalogo([{ ...p, entradas: [{ ...p.entradas[0], dependencias: [p.chave] }] }])).toContain(`ciclo:${p.chave}`)
   })
-  it('mantém pendências operacionais sem inventar direitos de laboratório', () => {
-    expect(CATALOGO_PERMISSOES.find(p => p.chave === CH['pedidos_personalizados.status_alterar'])?.pendencias).toContain('D-013')
-    expect(CONTROLES_ESPECIFICOS.filter(e => e.pendencia === 'D-007')).toHaveLength(4)
+  it('registra D-026 sem inventar direitos de laboratório', () => {
+    expect(CATALOGO_PERMISSOES.find(p => p.chave === CH['pedidos_personalizados.status_alterar'])?.pendencias).toEqual([])
+    expect(CONTROLES_ESPECIFICOS.filter(e => 'decisao' in e && e.decisao === 'D-026')).toHaveLength(4)
   })
 })
 

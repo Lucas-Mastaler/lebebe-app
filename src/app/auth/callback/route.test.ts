@@ -23,7 +23,7 @@ vi.mock('@/lib/supabase/server', () => ({
   })),
 }))
 
-vi.mock('@/lib/auth/helpers', () => ({
+vi.mock('@/lib/auth/auditoria-servidor', () => ({
   registrarAuditoria: mocks.registrarAuditoria,
 }))
 

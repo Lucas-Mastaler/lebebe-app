@@ -69,6 +69,22 @@ describe('D-026: controles de ações usam projeção editável, sem lista de pe
     mocks.permissoes.mockReturnValue(estado(capacidades))
     expect(renderToStaticMarkup(createElement(ConfiguracoesPage))).toContain('Importar configuração da planilha')
   })
+  it('negação de consulta oculta página e edição mesmo com ações true', () => {
+    mocks.permissoes.mockReturnValue(estado({ 'configuracoes_procurar_datas.visualizar': false,
+      'configuracoes_procurar_datas.editar': true, 'configuracoes_procurar_datas.importar': true }))
+    const html = renderToStaticMarkup(createElement(ConfiguracoesPage))
+    expect(html).toContain('Acesso às configurações não confirmado.')
+    expect(html).not.toContain('Importar configuração da planilha')
+    expect(linha()).not.toContain('title="Editar"')
+  })
+  it('falha de leitura de permissões não mostra página de configuração', () => {
+    mocks.permissoes.mockReturnValue(estado({}, false, true))
+    expect(renderToStaticMarkup(createElement(ConfiguracoesPage))).toContain('Acesso às configurações não confirmado.')
+  })
+  it('loading de permissões não monta a página de configuração', () => {
+    mocks.permissoes.mockReturnValue(estado({}, true))
+    expect(renderToStaticMarkup(createElement(ConfiguracoesPage))).toBe('')
+  })
   it('bloqueio_cliente nega tanto bloquear quanto desbloquear, mantendo24h e parar', () => {
     mocks.permissoes.mockReturnValue(estado({ 'pos_venda_atendimento_automatico.bloqueio_cliente': false }))
     const html = renderToStaticMarkup(createElement(AutomaticoPage))

@@ -342,7 +342,9 @@ export function LinhaConfig({
   onSalvo: (chaveUpper: string, valorNovo: string) => void
 }) {
   const permissoes = usePermissoes({ modulo: 'configuracoes_procurar_datas', rota: '/configuracoes/procurar-datas' })
-  const podeEditar = !permissoes.loading && !permissoes.error && permissoes.capacidades['configuracoes_procurar_datas.editar'] !== false
+  const podeEditar = !permissoes.loading && !permissoes.error
+    && permissoes.capacidades['configuracoes_procurar_datas.visualizar'] !== false
+    && permissoes.capacidades['configuracoes_procurar_datas.editar'] !== false
   const chaveUpper = item.chave.toUpperCase()
   const editavel =
     podeEditar &&
@@ -546,7 +548,8 @@ function SecaoCard({
 // ─────────────────────────────────────────────────────────
 export default function ConfiguracoesProcurarDatasPage() {
   const permissoes = usePermissoes({ modulo: 'configuracoes_procurar_datas', rota: '/configuracoes/procurar-datas' })
-  const podeImportar = !permissoes.loading && !permissoes.error && permissoes.capacidades['configuracoes_procurar_datas.importar'] !== false
+  const podeVisualizar = !permissoes.loading && !permissoes.error && permissoes.capacidades['configuracoes_procurar_datas.visualizar'] !== false
+  const podeImportar = podeVisualizar && permissoes.capacidades['configuracoes_procurar_datas.importar'] !== false
   const [loading, setLoading] = useState(true)
   const [dados, setDados] = useState<ConfigResponse | null>(null)
   const [erro, setErro] = useState<string | null>(null)
@@ -558,12 +561,8 @@ export default function ConfiguracoesProcurarDatasPage() {
   const [importacaoResultado, setImportacaoResultado] = useState<ImportarResponse | null>(null)
   const [importacaoErro, setImportacaoErro] = useState<string | null>(null)
 
-  useEffect(() => {
-    carregarConfiguracoes()
-    carregarSnapshot()
-  }, [])
-
-  async function carregarConfiguracoes() {
+  const carregarConfiguracoes = useCallback(async () => {
+    if (!podeVisualizar) return
     setLoading(true)
     setErro(null)
     try {
@@ -582,9 +581,10 @@ export default function ConfiguracoesProcurarDatasPage() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [podeVisualizar])
 
-  async function carregarSnapshot() {
+  const carregarSnapshot = useCallback(async () => {
+    if (!podeVisualizar) return
     try {
       const res = await fetch('/api/configuracoes/procurar-datas/snapshot')
       if (!res.ok) return
@@ -596,7 +596,13 @@ export default function ConfiguracoesProcurarDatasPage() {
     } catch {
       // silencioso — snapshot é informativo, não bloqueia a tela
     }
-  }
+  }, [podeVisualizar])
+
+  useEffect(() => {
+    if (!podeVisualizar) return
+    void carregarConfiguracoes()
+    void carregarSnapshot()
+  }, [podeVisualizar, carregarConfiguracoes, carregarSnapshot])
 
   async function executarImportacao() {
     if (!podeImportar || importando) return
@@ -664,6 +670,9 @@ export default function ConfiguracoesProcurarDatasPage() {
       return { ...prev, secoes: novasSecoes, comparacao: novoComparacao }
     })
   }, [])
+
+  if (permissoes.loading) return null
+  if (!podeVisualizar) return <Alert tone="danger">Acesso às configurações não confirmado.</Alert>
 
   return (
     <PageContainer>

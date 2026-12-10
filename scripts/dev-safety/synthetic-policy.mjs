@@ -1,7 +1,17 @@
 // Exceção fechada: D-020 Auth/RPC e D-021 recursos sintéticos reservados.
 import { promotionRequestAllowed } from './promocoes-policy.mjs';
+import { createHash } from 'node:crypto';
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const authHashes = new Set();
+const sessionHashes = new Map();
+const sessionKey = (scope, actor) => JSON.stringify([scope.project, scope.profile, scope.expires, actor.operationalId, actor.authId, actor.email]);
+// Somente a sessão recém-confirmada de uma identidade sintética reservada.
+// Token e hash não são persistidos; logout global/outras sessões não é permitido.
+export function reserveSyntheticAuthSession(scope, email, userId, accessToken) {
+  const actor = scope?.actors?.find(a => a.email === email && a.authId === userId);
+  if (!syntheticScopeValid(scope) || !actor || typeof accessToken !== 'string' || accessToken.length < 40) throw Error('DEV: sessao sintetica recusada');
+  sessionHashes.set(createHash('sha256').update(accessToken).digest('hex'), sessionKey(scope, actor));
+}
 // Hash de uso único recebido pelo runner do admin.generateLink, somente em RAM.
 export function reserveSyntheticAuthHash(scope, email, hash) {
   if (!syntheticScopeValid(scope) || !scope.actors.some(a => a.email === email) || !/^[a-f0-9]{40,64}$/.test(hash)) throw Error('DEV: hash sintetico recusado');
@@ -20,6 +30,14 @@ export function syntheticRequestAllowed(url, options) {
   if (!syntheticScopeValid(scope) || url.protocol !== 'https:' || url.hostname !== scope.project + '.supabase.co'
     || url.username || url.password || url.hash || (url.port && url.port !== '443')) return false;
   if (promotionRequestAllowed(url, options, scope)) return true;
+  if (url.pathname === '/auth/v1/logout' && url.search === '?scope=local'
+    && String(options.method ?? 'GET').toUpperCase() === 'POST'
+    && (options.body === undefined || options.body === null || options.body === '')) {
+    const authorization = new Headers(options.headers ?? {}).get('authorization');
+    if (!authorization?.startsWith('Bearer ')) return false;
+    const reserved = sessionHashes.get(createHash('sha256').update(authorization.slice(7)).digest('hex'));
+    return reserved !== undefined && scope.actors.some(actor => sessionKey(scope, actor) === reserved);
+  }
   if (url.search) return false;
   const method = String(options.method ?? 'GET').toUpperCase();
   if (method === 'DELETE' && scope.actors.some(a => url.pathname === '/auth/v1/admin/users/' + a.authId)) return true;

@@ -31,6 +31,23 @@ function lerAtores(v: unknown): AtorSintetico[] {
   return atores
 }
 
+async function carregarAtores() {
+  if (process.env.LEBEBE_PERMISSOES_ESCOPO !== arquivoEscopo) throw Error('escopo_invalido')
+  return lerAtores(JSON.parse(await readFile(arquivoEscopo, 'utf8')))
+}
+
+// Projeção de apresentação, chamada pela página somente após Auth SA ativo.
+// Não concede acesso: a API revalida manifesto e identidade no DB por comando.
+export async function listarAlvosAmpliacoesParaUI(): Promise<string[]> {
+  if (!ambienteAmpliacoesHabilitado()) return []
+  try {
+    return (await carregarAtores()).map(a => a.operationalId)
+  } catch {
+    console.error('[SUPERADMIN AMPLIACOES] Escopo não confirmado', { codigo: 'manifesto_ou_leitura_invalida' })
+    return []
+  }
+}
+
 // Usar depois de Auth SA ativo. Identidades vêm do manifesto reservado pelo
 // procedimento existente; nenhum campo do request escolhe arquivo ou identidade.
 export async function exigirAlvoSinteticoAmpliacoes(usuario: string) {
@@ -38,8 +55,7 @@ export async function exigirAlvoSinteticoAmpliacoes(usuario: string) {
   if (!uuidAmpliacaoValido(usuario)) return negar('ID do usuário inválido', 400)
   usuario = usuario.toLowerCase()
   try {
-    if (process.env.LEBEBE_PERMISSOES_ESCOPO !== arquivoEscopo) return negar('Escopo de homologação não confirmado', 503)
-    const atores = lerAtores(JSON.parse(await readFile(arquivoEscopo, 'utf8')))
+    const atores = await carregarAtores()
     const alvo = atores.find(a => a.operationalId === usuario)
     if (!alvo) return negar('Alvo fora do escopo de homologação', 403)
     const resultado = await createServiceClient().from('usuarios_permitidos').select('id,email').eq('id', usuario).maybeSingle()

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { readFile } from 'node:fs/promises'
 import { createServiceClient } from '@/lib/supabase/service'
-import { ambienteAmpliacoesHabilitado, exigirAlvoSinteticoAmpliacoes } from './ampliacoes-horario-escopo'
+import { ambienteAmpliacoesHabilitado, exigirAlvoSinteticoAmpliacoes, listarAlvosAmpliacoesParaUI } from './ampliacoes-horario-escopo'
 vi.mock('server-only', () => ({}))
 vi.mock('node:fs/promises', () => ({ readFile: vi.fn() }))
 vi.mock('@/lib/supabase/service', () => ({ createServiceClient: vi.fn() }))
@@ -117,5 +117,29 @@ describe('D026 alvo reservado: ambiente real + manifesto servidor, mocks explíc
     const relogio = vi.spyOn(Date, 'now').mockReturnValueOnce(agora).mockReturnValue(agora + 3_600_001)
     expect((await exigirAlvoSinteticoAmpliacoes(id)).ok).toBe(true)
     expect(relogio).toHaveBeenCalledTimes(1)
+  })
+  it('UI projeta só IDs públicos, sem Auth IDs/email/DB, pelo mesmo manifesto', async () => {
+    expect(await listarAlvosAmpliacoesParaUI()).toEqual([id])
+    expect(readFile).toHaveBeenCalledExactlyOnceWith('.env.permissoes-escopo.json', 'utf8')
+    expect(createServiceClient).not.toHaveBeenCalled()
+  })
+  it.each([{ NODE_ENV: 'production' }, { VERCEL_ENV: 'production' }, { VERCEL: '1', VERCEL_ENV: 'preview' }, { LEBEBE_PERFIS_EDITOR: 'false' }])('UI fora de DEV local %j não lê manifesto', async patch => {
+    for (const [k, v] of Object.entries(patch)) vi.stubEnv(k, v)
+    expect(await listarAlvosAmpliacoesParaUI()).toEqual([])
+    expect(readFile).not.toHaveBeenCalled(); expect(createServiceClient).not.toHaveBeenCalled()
+  })
+  it.each(['fracao', 'ttl', 'atores', 'chave', 'duplicado', 'arquivo', 'json', 'leitura'])('UI falha fechada usando o contrato canônico: %s', async caso => {
+    const manifesto = scope()
+    if (caso === 'fracao') manifesto.expires = Date.now() + 60_000.5
+    if (caso === 'ttl') manifesto.expires = Date.now() + 3_700_000
+    if (caso === 'atores') manifesto.actors.push(...atoresExtras(4))
+    if (caso === 'chave') manifesto.profileKey = 'teste_permissoes_invalido'
+    if (caso === 'duplicado') manifesto.actors.push(manifesto.actors[0])
+    vi.mocked(readFile).mockResolvedValue(caso === 'json' ? '{segredo-fixture' : JSON.stringify(manifesto))
+    if (caso === 'arquivo') vi.stubEnv('LEBEBE_PERMISSOES_ESCOPO', '../outro')
+    if (caso === 'leitura') vi.mocked(readFile).mockRejectedValue(Error('segredo-fixture'))
+    expect(await listarAlvosAmpliacoesParaUI()).toEqual([])
+    expect(createServiceClient).not.toHaveBeenCalled()
+    expect(JSON.stringify(vi.mocked(console.error).mock.calls)).not.toContain('segredo-fixture')
   })
 })

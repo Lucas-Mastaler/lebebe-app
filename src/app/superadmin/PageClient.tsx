@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { ShieldCheck, Ban, Search, X } from 'lucide-react'
+import { ShieldCheck, Ban, Search, X, Clock } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import { AuditoriaAcesso } from '@/types/supabase'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -10,6 +10,7 @@ import { format } from 'date-fns'
 import { ptBR } from 'date-fns/locale'
 import PerfilEditor from './_components/PerfilEditor'
 import EditorCapacidades from './_components/EditorCapacidades'
+import AmpliacoesHorarioUsuario from './_components/AmpliacoesHorarioUsuario'
 import { carregarListaAdministrativa } from '@/lib/superadmin/carregar-lista'
 import { transporteAdministrativo } from '@/lib/auth/permissoes/editor-http'
 import { usePermissoes } from '@/lib/hooks/usePermissoes'
@@ -67,10 +68,12 @@ export default function SuperAdminPageClient({
   initialTab,
   acessoTotal,
   editorCapacidadesDev = false,
+  alvosAmpliacoes = [],
 }: {
   initialTab: SuperAdminTab
   acessoTotal: boolean
   editorCapacidadesDev?: boolean
+  alvosAmpliacoes?: string[]
 }) {
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -100,6 +103,10 @@ export default function SuperAdminPageClient({
   const [unidadesDialogUsuario, setUnidadesDialogUsuario] = useState<UsuarioComPerfil | null>(null)
   const [unidadesSelecionadas, setUnidadesSelecionadas] = useState<string[]>([])
   const [savingUnidades, setSavingUnidades] = useState(false)
+  const [usuarioAmpliacoes, setUsuarioAmpliacoes] = useState<string | null>(null)
+  const podeConsultarAmpliacoes = acessoTotal && podeConsultarUsuarios && !loading && !errosLeitura.usuarios && alvosAmpliacoes.length > 0
+  const alvoAmpliacoes = podeConsultarAmpliacoes && alvosAmpliacoes.includes(usuarioAmpliacoes ?? '')
+    ? usuarios.find(u => u.id === usuarioAmpliacoes) : undefined
 
   const filtrosAuditoria = useFilterState<FiltrosAuditoria>(FILTROS_AUDITORIA_VAZIOS)
 
@@ -713,7 +720,9 @@ export default function SuperAdminPageClient({
                   emptyTitle="Nenhum usuário encontrado"
                   rowActions={(u) => {
                     const isProtegido = EMAILS_PROTEGIDOS.includes(u.email)
-                    return u.ativo ? (
+                    return <div className="flex flex-wrap items-center gap-2">
+                    {podeConsultarAmpliacoes && alvosAmpliacoes.includes(u.id) && <IconButton variant="ghost" aria-label={`Horários de ${u.email}`} title="Horários" onClick={() => setUsuarioAmpliacoes(u.id)}><Clock className="size-4" /></IconButton>}
+                    {u.ativo ? (
                       <IconButton
                         variant="ghost"
                         aria-label="Bloquear usuário"
@@ -728,7 +737,7 @@ export default function SuperAdminPageClient({
                       <Button variant="secondary" size="sm" disabled={!podeAlterarStatus} onClick={() => handleDesbloquearUsuario(u)}>
                         Desbloquear
                       </Button>
-                    )
+                    )}</div>
                   }}
                   renderMobileCard={(u) => (
                     <div className="space-y-1.5 text-sm">
@@ -753,6 +762,8 @@ export default function SuperAdminPageClient({
             </Card>
             </>}
           </TabsContent>
+
+          {alvoAmpliacoes && <AmpliacoesHorarioUsuario key={alvoAmpliacoes.id} usuario={alvoAmpliacoes} usuarios={usuarios} onClose={() => setUsuarioAmpliacoes(null)} />}
 
           <Dialog
             open={unidadesDialogUsuario !== null && podeAtribuirUnidades}

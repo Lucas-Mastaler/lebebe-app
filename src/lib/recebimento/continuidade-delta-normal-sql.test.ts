@@ -7,6 +7,7 @@ const runtime = process.env.PRANCHETA_PGLITE_RUNTIME
 type Banco = { exec: (sql: string) => Promise<unknown>; query: <T = Record<string, unknown>>(sql: string, args?: unknown[]) => Promise<{ rows: T[] }>; close: () => Promise<void> }
 const migration = readFileSync('supabase/migrations/20261210132852_continuidade_delta_normal_recebimento.sql', 'utf8')
 const migrationRetomada = readFileSync('supabase/migrations/20261210150938_leitura_factual_retomada_recebimento.sql', 'utf8')
+const migrationLocks = readFileSync('supabase/migrations/20261210170641_continuidade_locks_compartilhados_contexto.sql', 'utf8')
 const canonical = readFileSync('supabase/migrations/20261103125021_recebimento_conferir_todos.sql', 'utf8')
 const fixture = readFileSync('scripts/permissoes/sql/continuidade-recebimento-dev/base-sintetica.sql', 'utf8')
 const fonteSnapshot = readFileSync('supabase/migrations/20261209200320_homologacao_permissoes_lote_inicial.sql', 'utf8')
@@ -96,6 +97,9 @@ describe.skipIf(!runtime || !existsSync(runtime))('Piloto SQL consumível delta 
     const coreAntes = await rows(coreMetadata)
     await db.exec(migrationRetomada)
     expect(await rows(coreMetadata)).toEqual(coreAntes)
+    expect(await rows("select has_table_privilege(r,t,'SELECT') sel,has_table_privilege(r,t,'UPDATE') upd from unnest(array['anon','authenticated','service_role']) r cross join unnest(array['auth.users','auth.sessions'])t")).toEqual(authAntes)
+    // Mesmos cenarios de autorizacao/recuperacao com os locks compartilhados.
+    await db.exec(migrationLocks)
     expect(await rows("select has_table_privilege(r,t,'SELECT') sel,has_table_privilege(r,t,'UPDATE') upd from unnest(array['anon','authenticated','service_role']) r cross join unnest(array['auth.users','auth.sessions'])t")).toEqual(authAntes)
     configInicial = await rows('select * from recebimento_continuidade_privado.configuracao')
     // Relógio controlado APENAS no banco descartável; não existe GUC fixture

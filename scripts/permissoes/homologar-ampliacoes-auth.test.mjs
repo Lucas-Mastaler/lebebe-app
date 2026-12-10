@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {prepararManifestoAmpliacoes,executarPassosAmpliacoes,renderizarSQLAmpliacoes,diagnosticoAmpliacoes,main} from './homologar-ampliacoes-auth.mjs';
+import {prepararManifestoAmpliacoes,executarPassosAmpliacoes,renderizarSQLAmpliacoes,diagnosticoAmpliacoes,persistirEstadoHttpAmpliacoes,main} from './homologar-ampliacoes-auth.mjs';
 import {AMPLIACOES_FILE,AMPLIACOES_FLAG,AMPLIACOES_PROJECT,ampliacoesScopeHash,ampliacoesRequestAllowed,ampliacoesScopeValid,passosAmpliacoes,dadosPlanejados} from '../dev-safety/ampliacoes-auth-policy.mjs';
 const env={NODE_ENV:'development',LEBEBE_ENV:'development',LEBEBE_EXTERNAL_MODE:'blocked',LEBEBE_EXPECTED_SUPABASE_REF:AMPLIACOES_PROJECT,LEBEBE_PERFIS_EDITOR:'true',
  [AMPLIACOES_FLAG]:AMPLIACOES_FILE,LEBEBE_PERMISSOES_ESCOPO:AMPLIACOES_FILE,NEXT_PUBLIC_SUPABASE_URL:`https://${AMPLIACOES_PROJECT}.supabase.co`};
@@ -87,4 +87,48 @@ test('binding do recibo permite ID Auth confirmado e fixa perfil/janela/atores p
  s.actors[0].authId='00000000-0000-4000-8000-000000000099';assert.equal(ampliacoesScopeHash(s),before);
  assert.equal(ampliacoesScopeValid(s),true);
  s.windowId='00000000-0000-4000-8000-000000000098';assert.notEqual(ampliacoesScopeHash(s),before);
+});
+
+const privateFailure='TOKEN_PRIVADO cookie=COOKIE_PRIVADO C:/private/scope.json STACK_PRIVADA';
+const fsFailure=code=>Object.assign(new Error(privateFailure),{code,path:'C:/private/scope.json'});
+const diagnosticoSemPrivados=s=>assert.equal(/TOKEN_PRIVADO|COOKIE_PRIVADO|C:\/private|STACK_PRIVADA/.test(JSON.stringify(s)),false);
+for(const code of ['EACCES','EPERM','EBUSY','ENOENT','ENOSPC','EEXIST','EXDEV','EMFILE','ENFILE','EINVAL'])test(`filesystem ${code}: início HTTP preserva código fixo sem expor erro`,()=>{
+ const s=setup(),error=fsFailure(code);let calls=0;
+ assert.throws(()=>persistirEstadoHttpAmpliacoes(s,()=>{calls++;throw error;},'http_persist_inicio'),value=>value===error);
+ assert.equal(calls,1);assert.deepEqual(s.failureDiagnostic,{fase:'http_persist_inicio',nome:'Error',codigo:code});diagnosticoSemPrivados(s);
+});
+test('filesystem desconhecido e fase arbitrária não escapam para diagnóstico',()=>{
+ const d=diagnosticoAmpliacoes(fsFailure('TOKEN_PRIVADO'),'http_persist_pending');
+ assert.deepEqual(d,{fase:'http_persist_pending',nome:'Error',codigo:'UNKNOWN'});diagnosticoSemPrivados(d);
+ assert.equal(diagnosticoAmpliacoes(fsFailure('EPERM'),'TOKEN_PRIVADO').fase,'unknown');
+ assert.throws(()=>persistirEstadoHttpAmpliacoes({},()=>assert.fail('não deve persistir'),'TOKEN_PRIVADO'),/fase_persistencia_invalida/);
+});
+for(const [fase,expectedCalls,fail] of [
+ ['http_persist_pending',0,s=>s.pendingHttpStep==='anon_get'],
+ ['http_persist_result',1,s=>s.httpResults.length===1&&!s.pendingHttpStep],
+ ['http_persist_snapshot',5,s=>s.revisions.R0!==undefined],
+ ['http_persist_final',14,s=>s.stage==='HTTP_CONFIRMADO'],
+])test(`falha ${fase} aborta sem request seguinte nem retry`,async()=>{
+ const s=setup();let calls=0,failures=0;
+ await assert.rejects(()=>executarPassosAmpliacoes(s,value=>{if(fail(value)){failures++;throw fsFailure('EACCES');}},sessions,async()=>{
+  const p=passosAmpliacoes(s)[calls++];return new Response(JSON.stringify(resposta(s,p)),{status:p.expected});
+ }),error=>error.code==='EACCES');
+ assert.equal(calls,expectedCalls);assert.equal(failures,1);
+ assert.deepEqual(s.failureDiagnostic,{fase,nome:'Error',codigo:'EACCES'});diagnosticoSemPrivados(s);
+});
+test('falha injetada ao persistir pendência revogar preserva11 resultados sem12º request',async()=>{
+ const s=setup();let calls=0;
+ await assert.rejects(()=>executarPassosAmpliacoes(s,value=>{if(value.pendingHttpStep==='sa_revogar')throw fsFailure('EPERM');},sessions,async()=>{
+  const p=passosAmpliacoes(s)[calls++];return new Response(JSON.stringify(resposta(s,p)),{status:p.expected});
+ }),error=>error.code==='EPERM');
+ assert.equal(calls,11);assert.equal(s.httpResults.length,11);assert.equal(s.pendingHttpStep,'sa_revogar');assert.equal(s.revisions.R3,'3'.repeat(64));
+ assert.deepEqual(s.failureDiagnostic,{fase:'http_persist_pending',nome:'Error',codigo:'EPERM'});diagnosticoSemPrivados(s);
+});
+test('sessão RAM ausente aborta antes do transporte autenticado com código fixo',async()=>{
+ const s=setup(),ownSessions=new Map();let calls=0;
+ await assert.rejects(()=>executarPassosAmpliacoes(s,()=>{},ownSessions,async()=>{
+  const p=passosAmpliacoes(s)[calls++];return new Response(JSON.stringify(resposta(s,p)),{status:p.expected});
+ }),/sessao_ram_nao_confirmada/);
+ assert.equal(calls,2);assert.equal(s.pendingHttpStep,'alvo_get');assert.equal(s.httpResults.length,2);
+ assert.deepEqual(s.failureDiagnostic,{fase:'http_cookie',nome:'Error',codigo:'AMPLIACOES_SESSION_RAM_MISSING'});diagnosticoSemPrivados(s);
 });

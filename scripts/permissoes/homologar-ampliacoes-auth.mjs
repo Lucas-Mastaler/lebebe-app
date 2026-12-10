@@ -8,15 +8,26 @@ import {guardFiles,confirmarAuthGerado,diagnosticoFalhaControlado} from './homol
 import {AMPLIACOES_FILE,AMPLIACOES_FLAG,AMPLIACOES_PURPOSE,AMPLIACOES_PROJECT,AMPLIACOES_COMMIT,AMPLIACOES_TREE,
  AMPLIACOES_ORIGIN,AMPLIACOES_IP,AMPLIACOES_UA,ampliacoesScopeHash,ampliacoesScopeValid,ampliacoesPreflightValid,dadosPlanejados,passosAmpliacoes} from '../dev-safety/ampliacoes-auth-policy.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url));
+const fasesPersistenciaHttp=['http_persist_inicio','http_persist_pending','http_persist_result','http_persist_snapshot','http_persist_final'];
+const codigosFilesystem=['EACCES','EPERM','EBUSY','ENOENT','ENOSPC','EEXIST','EXDEV','EMFILE','ENFILE','EINVAL'];
 export function diagnosticoAmpliacoes(error,fase){
  const d=diagnosticoFalhaControlado(error,fase);
+ if(fasesPersistenciaHttp.includes(fase)){
+  d.fase=fase;d.codigo=codigosFilesystem.includes(error?.code)?error.code:'UNKNOWN';return d;
+ }
+ if(fase==='http_cookie')d.fase=fase;
  const known={
   'DEV: requisicao fora do escopo Ampliacoes Auth HTTP':'AMPLIACOES_GUARD_DENIED',
   'DEV: escopo Ampliacoes invalido':'AMPLIACOES_SCOPE_INVALID',
   'DEV: arquivo Ampliacoes recusado':'AMPLIACOES_SCOPE_FILE_DENIED',
+  'sessao_ram_nao_confirmada':'AMPLIACOES_SESSION_RAM_MISSING',
  };
  if(typeof error?.message==='string'&&Object.hasOwn(known,error.message))d.codigo=known[error.message];
  return d;
+}
+export function persistirEstadoHttpAmpliacoes(s,persistir,fase){
+ if(!fasesPersistenciaHttp.includes(fase))throw Error('fase_persistencia_invalida');
+ try{persistir(s);}catch(error){s.failureDiagnostic=diagnosticoAmpliacoes(error,fase);throw error;}
 }
 export function prepararManifestoAmpliacoes(now=Date.now(),uuid=randomUUID){
  return {version:1,purpose:AMPLIACOES_PURPOSE,project:AMPLIACOES_PROJECT,createdAt:now,expires:now+3600000,
@@ -90,9 +101,9 @@ export async function executarPassosAmpliacoes(s,persistir,sessions,request=glob
   ||!s.actors.every(a=>a.authCreated&&!a.authDeleted&&a.generation==='confirmado')||typeof persistir!=='function')throw Error('estado_http_nao_confirmado');
  for(let index=0;index<14;index++){
   if(interrompido())throw Error('interrompido');
-  const p=passosAmpliacoes(s)[index];s.pendingHttpStep=p.step;persistir(s);
+  const p=passosAmpliacoes(s)[index];s.pendingHttpStep=p.step;persistirEstadoHttpAmpliacoes(s,persistir,'http_persist_pending');
   const headers={'user-agent':AMPLIACOES_UA,'x-forwarded-for':AMPLIACOES_IP};
-  if(p.actor){const cookie=sessions.get(p.actor);if(typeof cookie!=='string'||!cookie)throw Error('sessao_ram_nao_confirmada');headers.cookie=cookie;}
+  if(p.actor){const cookie=sessions.get(p.actor);if(typeof cookie!=='string'||!cookie){const error=Error('sessao_ram_nao_confirmada');s.failureDiagnostic=diagnosticoAmpliacoes(error,'http_cookie');throw error;}headers.cookie=cookie;}
   if(p.method==='PUT')headers['Content-Type']='application/json';
   let response,body;
   try{response=await request(`${AMPLIACOES_ORIGIN}/api/superadmin/usuarios/${s.actors.find(a=>a.kind==='alvo').operationalId}/ampliacoes-horario`,{
@@ -100,11 +111,11 @@ export async function executarPassosAmpliacoes(s,persistir,sessions,request=glob
   catch(error){s.failureDiagnostic=diagnosticoAmpliacoes(error,'http_fetch');throw Error('http_transporte_nao_confirmado');}
   try{body=await response.json();}catch(error){s.failureDiagnostic=diagnosticoAmpliacoes(error,'http_json');throw Error('http_json_nao_confirmado');}
   const accepted=response.status===p.expected&&(p.expected===200?body?.ok===true:body?.ok===false)&&(p.expected!==409||body.conflito===true);
-  s.httpResults.push({step:p.step,status:response.status,expected:p.expected,accepted});delete s.pendingHttpStep;persistir(s);
+  s.httpResults.push({step:p.step,status:response.status,expected:p.expected,accepted});delete s.pendingHttpStep;persistirEstadoHttpAmpliacoes(s,persistir,'http_persist_result');
   if(!accepted)throw Error('http_resultado_divergente');
-  if(p.expected===200){aceitarSnapshot(p.step,snapshot(body,s),s);persistir(s);}
+  if(p.expected===200){aceitarSnapshot(p.step,snapshot(body,s),s);persistirEstadoHttpAmpliacoes(s,persistir,'http_persist_snapshot');}
  }
- s.stage='HTTP_CONFIRMADO';s.httpOutcome='confirmado';persistir(s);
+ s.stage='HTTP_CONFIRMADO';s.httpOutcome='confirmado';persistirEstadoHttpAmpliacoes(s,persistir,'http_persist_final');
 }
 async function executar(candidate,s,file,cleanupOnly){
  if(process.env[AMPLIACOES_FLAG]!==AMPLIACOES_FILE)throw Error('flag_exclusiva_ausente');
@@ -130,7 +141,7 @@ async function executar(candidate,s,file,cleanupOnly){
    fase='auth_session';reservations.reserveSyntheticAuthSession(s,actor.email,actor.authId,verified.data.session.access_token);
    clients.push(client);sessions.set(actor.kind,[...jar].map(([k,v])=>`${k}=${v}`).join('; '));
   }
-  s.stage='HTTP_EM_CURSO';salvar(file,s);fase='http_result';await executarPassosAmpliacoes(s,value=>salvar(file,value),sessions,globalThis.fetch,()=>interrupted);
+  s.stage='HTTP_EM_CURSO';persistirEstadoHttpAmpliacoes(s,value=>salvar(file,value),'http_persist_inicio');fase='http_result';await executarPassosAmpliacoes(s,value=>salvar(file,value),sessions,globalThis.fetch,()=>interrupted);
  }catch(error){
   failed=true;s.failureCode='ampliacoes_execucao_nao_confirmada';s.failureDiagnostic??=diagnosticoAmpliacoes(error,fase);
   s.stage='RECONCILIAR';s.httpOutcome='reconciliar';salvar(file,s);

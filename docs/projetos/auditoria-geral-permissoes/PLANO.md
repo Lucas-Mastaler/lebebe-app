@@ -17,9 +17,15 @@ As restrições históricas abaixo são lidas à luz da autorização mais recen
 - [x] Concluir regressão geral/build do candidato integrado, evidência sanitizada e commits por finalidade; publicação documental na PR #4 em fechamento.
 - [ ] Encerrar avaliação independente dos candidatos A/B/C e publicar somente se todos os gates D-022 forem atendidos.
 - [x] Publicar A e B por PRs5/6 e deployments separados, sem migration PROD; pós-check A aprovado.
-- [ ] Concluir consulta autenticada pós-B após login normal/devolução do navegador pelo usuário; novas publicações bloqueadas até estabilidade verificável. C segue sem publicação por gates próprios.
+- [x] Concluir consulta autenticada pós-B após login normal/devolução do navegador pelo usuário: Filtrar e paginação200,142 resultados/20 linhas, console0 e MCPerror/fatal15min sem linhas; C e próximos pacotes seguem com gates próprios.
 - [x] Extrair candidatos locais B2 e B3 sobre a produçãoad7ea5442, sem gates4F ou estruturas DEV, com testes de paridade/contagem e QA completo próprios; sem publicação.
-- [ ] Encerrar checks dos candidatos B4/B5 e do integrado após as regressões de resposta lenta/erro isolado/sinal de sincronização; preparar manifestos separados sem publicar antes do gate de B.
+- [x] Encerrar checks dos candidatos B4/B5 após as regressões de resposta lenta/erro isolado/sinal de sincronização; manifestos separados, nenhuma publicação desses candidatos até este marco.
+- [x] Integrar oito complementos confirmados para83 capacidades, preservando sete P/duas fora dos lotes e rollout conjunto NFe sem AND de concessões.
+- [x] Ensaiar e aplicar somente DEV vínculo de perfil e unidades transacionais; conferir ACL, rollback integral e limpeza sem Auth/promover contas.
+- [x] Demonstrar concorrência real do perfil CAS via SQL MCP/PostgREST HTTP com PIDs distintos e sete amostras de espera; segunda escrita40001, uma auditoria, limpeza dirigida zero.
+- [x] Corrigir destino HTTP não confiável da auditoria no candidato; writer server-only,19 calls preservadas,113 testes dirigidos e revisão independente.
+- [x] Aprovar TypeScript/lint/geral/build do integrado83/RPCs/writer:5.456/0/8,27Node,TS0/lint0erros59avisos/build completo; proposta83 regenerada. Atualização documental/PR em fechamento.
+- [ ] Extrair A2 auditoria sobre main sem CON-009/gates DEV; completar regressões e gates próprios antes de eventual publicação.
 - [ ] CON-001 legado, CON-005/006, DES-002, homologação Matic representativa, provedores reais e versões de dependências continuam com gates próprios.
 
 Fundação estrutural autorizada em D-016. Interface administrativa isolada autorizada em D-017; D-020 autoriza integração funcional e aplicação somente em alvos sintéticos isolados. Checkbox concluído significa entrega verificada, não autorização de mudança futura. Não há estimativa de prazo. A fundação anterior está em FUNDACAO-IMPLEMENTADA.md; a entrega vigente D-020 está em CONTINUIDADE-D020.md. Propostas operacionais não aprovadas continuam propostas.

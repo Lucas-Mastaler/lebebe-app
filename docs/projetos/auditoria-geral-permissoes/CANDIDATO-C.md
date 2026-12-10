@@ -80,15 +80,61 @@ Isso **não prova compatibilidade total**: as novas FKs de `app_permissoes` e
 `app_permissoes_migracao` para `app_modulos` são `ON DELETE RESTRICT`. A população
 dos modos passa a impedir a remoção dos 26 módulos, mesmo sem concessões novas.
 Hoje as duas referências legadas a módulos são `ON DELETE CASCADE` (MCP PROD).
-A rota atual `api/superadmin/modulos` é GET; o ciclo de manutenção SQL/administrativo
-fora dela não foi homologado. O efeito precisa revisão explícita e ensaio antes
-de considerar C compatível; nenhuma mudança de FK foi proposta ou aplicada.
+A revisão dirigida dos callers legados em `origin/main`, commit
+`ad7ea5442574cb9f450aa64b9a6202e059e4637e`, distingue esse efeito de uma
+regressão de interface: **não foi demonstrada exclusão dos pais por esses callers**.
+
+| Fonte legada e linhas nesse commit | Operação real |
+| --- | --- |
+| `src/app/api/superadmin/modulos/route.ts:8,23` | Somente GET de `app_modulos`; não oferece DELETE de módulo. |
+| `src/app/api/superadmin/usuarios/[id]/perfil/route.ts:202–204` | DELETE de `app_usuarios_perfis`, removendo vínculo; não exclui perfil nem usuário. |
+| `src/app/api/superadmin/usuarios/[id]/unidades/route.ts:106–108` | DELETE de `app_usuarios_unidades`, substituindo vínculos; não exclui usuário. |
+| `src/app/api/superadmin/usuarios/[id]/status/route.ts:104–106` | UPDATE de `usuarios_permitidos.ativo`; não exclui usuário. |
+
+Essas operações não são os DELETEs de pais afetados pelas novas FKs. O ciclo de
+manutenção SQL/administrativo fora dessas rotas não foi homologado. O bloqueio
+de DELETE de módulo é concreto nas fontes; uma quebra de operação de UI legada
+não foi demonstrada. A compatibilidade ainda exige ensaio da aplicação antiga
+com banco novo e revisão explícita do lifecycle/recuperação, sem mudança de FK
+ou regra nesta preparação.
+
+Há também um limite futuro de retenção: a fundação referencia perfil/usuário nas
+concessões e versões (`20261209120740_fundacao_permissoes_funcionais.sql:21,28,37–38`),
+e configuração/ator na auditoria (`:47–48`), todos com RESTRICT. O writer final
+cria versão e auditoria mesmo ao salvar `{}`
+(`20261209142619_validar_dependencias_permissoes_funcionais.sql:71–100`). Assim,
+uma escrita futura pode impedir DELETE físico do alvo ou do ator mesmo depois
+de remover suas concessões. Isso não ocorre por dados funcionais iniciais, que
+devem estar vazios, nem demonstra uma exclusão de pai oferecida pela UI antiga.
+Os snapshots JSON da auditoria preservam chaves/valores, mas não substituem por
+si só um contrato de retenção e identidade histórica dos alvos. Não foi
+demonstrada recuperação por exclusão de catálogo, versões, ator ou alvo; não
+presumir que trocar RESTRICT por CASCADE/SET NULL preserve a auditoria durável.
 
 Rollback preferencial de aplicação: voltar ao deployment anterior e deixar
 estruturas aditivas inertes, modos legados e concessões funcionais vazias. Sem
 drop, restore, reset ou replay automático. **Leave-additive não restaura a
 semântica anterior de DELETE de módulo**; essa recuperação também não está
 demonstrada enquanto o gate de lifecycle permanecer aberto.
+
+### Limites de um bootstrap estrutural vazio
+
+Retirar somente o seed dos modos não elimina o efeito: a fundação os popula em
+`20261209120740_fundacao_permissoes_funcionais.sql:147`, mas a carga do catálogo
+também preenche `app_permissoes.modulo_id` (`20261209120741_catalogo_permissoes_funcionais.sql:3`
+em diante), cuja FK é RESTRICT (`fundacao:10`). Retirar ambas as cargas deixaria
+essas relações inicialmente vazias; o snapshot já usa `coalesce(mig.modo,'legado')`
+(`fundacao:166`). Porém não haveria capacidades registradas nem benefício ativo
+demonstrado para o aplicativo antigo.
+
+Manter o writer executável nesse bootstrap ainda permitiria criar os vínculos
+futuros de versão/auditoria descritos acima. Um bootstrap estritamente inerte,
+sem cargas e sem writer executável, exigiria **outro artefato SQL, manifesto,
+hashes e ensaios próprios**; não é um subconjunto pronto dos três arquivos
+manifestados. Nenhum SQL vazio foi criado para publicação. O código puro sem
+consumidores abaixo também tem valor preparatório, sem benefício operacional
+imediato demonstrado. Nenhuma dessas possibilidades libera C ou decide o
+lifecycle das entidades.
 
 ## Allowlist potencial de código, sem ativação
 
@@ -115,11 +161,14 @@ uma próxima fase; não justifica publicar arquivos inertes ou DDL sem seus gate
 
 ## Validação existente e mínimo ainda necessário
 
-Nesta revisão, **88 testes passaram** (`fundacao.test.ts`, `persistencia.test.ts`
+Na preparação anterior documentada, **88 testes passaram** (`fundacao.test.ts`, `persistencia.test.ts`
 com PGlite explícito e `servidor.test.ts`, `--maxWorkers=1`). Cobrem catálogo,
 resolvedor/adapters, três migrations, ACL, auditoria, versão/dependências e
 rollback em base sintética isolada. Nenhuma fonte produtiva/SQL foi alterada.
 Isso não substitui ensaio representativo de PROD nem validação de release.
+A revisão dirigida de lifecycle acima foi estática: conferência dos três hashes
+e leitura das fontes/callers; sem repetir os testes, consultar novamente PROD,
+alterar SQL ou executar DDL.
 
 Antes de liberar C:
 

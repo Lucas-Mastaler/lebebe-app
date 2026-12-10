@@ -2,10 +2,10 @@
   "somenteProposta": true,
   "aplicarAoBanco": false,
   "revalidacaoOperacional": "pendente; matriz histórica não prova comportamento por usuário",
-  "codigoBase": "eb5dcdf8e5f5dcd2992359f2938d061bc878f538",
+  "codigoBase": "80e3b455602efa2cb50a8154118d4f5c2df3cf9c",
   "fonte": "docs/projetos/auditoria-geral-permissoes/compatibilidade-operacional-revisada.json",
   "fonteSha256": "97b0223c2a70217acee1324e62e8ae7216386bda4661f268e35045119fc4847a",
-  "capacidadesIntegradas": 75,
+  "capacidadesIntegradas": 83,
   "perfis": [
     {
       "perfil": "consultora",
@@ -60,6 +60,9 @@
         "pedidos_personalizados.produtos_editar": true,
         "pedidos_personalizados_gestao.visualizar": true,
         "pedidos_personalizados_novo.visualizar": true,
+        "pos_venda.nfe_importar": false,
+        "pos_venda.visualizar": false,
+        "pos_venda_atendimento_automatico.visualizar": false,
         "procurar_datas.visualizar": true,
         "procurar_datas_auditoria.visualizar": false,
         "procurar_datas_performance.visualizar": false,
@@ -82,7 +85,12 @@
         "recebimento.sku_visualizar": false,
         "recebimento.tempo_revisar": false,
         "recebimento.timer_operar": false,
-        "recebimento.visualizar": false
+        "recebimento.visualizar": false,
+        "superadmin_usuarios.visualizar": false,
+        "usuarios.criar": false,
+        "usuarios.perfil_atribuir": false,
+        "usuarios.status_alterar": false,
+        "usuarios.unidades_atribuir": false
       },
       "pendentes": [
         "atendimento_presencial.negociacoes_corrigir",
@@ -332,6 +340,18 @@
           "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi.",
           "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi."
         ],
+        "pos_venda.nfe_importar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "pos_venda.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "pos_venda_atendimento_automatico.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
         "procurar_datas.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
           "Frente 0 nesta tarefa; preservar equivalência, OSRM/Haversine, mínimos/encomendas/férias, ranking, preços, validade do resultado e pré-agendamento."
@@ -423,6 +443,26 @@
         "recebimento.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
           "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "superadmin_usuarios.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "usuarios.criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "usuarios.perfil_atribuir": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "usuarios.status_alterar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "usuarios.unidades_atribuir": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
         ]
       }
     },
@@ -479,6 +519,9 @@
         "pedidos_personalizados.produtos_editar": true,
         "pedidos_personalizados_gestao.visualizar": true,
         "pedidos_personalizados_novo.visualizar": true,
+        "pos_venda.nfe_importar": true,
+        "pos_venda.visualizar": true,
+        "pos_venda_atendimento_automatico.visualizar": true,
         "procurar_datas.visualizar": true,
         "procurar_datas_auditoria.visualizar": true,
         "procurar_datas_performance.visualizar": true,
@@ -501,7 +544,12 @@
         "recebimento.sku_visualizar": true,
         "recebimento.tempo_revisar": true,
         "recebimento.timer_operar": true,
-        "recebimento.visualizar": true
+        "recebimento.visualizar": true,
+        "superadmin_usuarios.visualizar": true,
+        "usuarios.criar": true,
+        "usuarios.perfil_atribuir": true,
+        "usuarios.status_alterar": true,
+        "usuarios.unidades_atribuir": true
       },
       "pendentes": [
         "atendimento_presencial.negociacoes_corrigir",
@@ -753,6 +801,20 @@
           "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi.",
           "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi."
         ],
+        "pos_venda.nfe_importar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
+          "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
+          "Esta classificação não é autorização de novas integrações."
+        ],
+        "pos_venda.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não inventar dashboard ou operações nessa rota."
+        ],
+        "pos_venda_atendimento_automatico.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Manter máquina de estados Mère, pausas, bloqueios e gates; não habilitar respostas/POC por esta matriz."
+        ],
         "procurar_datas.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
           "Frente 0 nesta tarefa; preservar equivalência, OSRM/Haversine, mínimos/encomendas/férias, ranking, preços, validade do resultado e pré-agendamento."
@@ -876,6 +938,31 @@
           "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
           "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
           "Esta classificação não é autorização de novas integrações."
+        ],
+        "superadmin_usuarios.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não alterar a si, superadmin ou usuários protegidos; atribuição somente de perfis admitidos pelo helper atual.",
+          "Nenhuma nova delegação administrativa."
+        ],
+        "usuarios.criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não alterar a si, superadmin ou usuários protegidos; atribuição somente de perfis admitidos pelo helper atual.",
+          "Nenhuma nova delegação administrativa."
+        ],
+        "usuarios.perfil_atribuir": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não alterar a si, superadmin ou usuários protegidos; atribuição somente de perfis admitidos pelo helper atual.",
+          "Nenhuma nova delegação administrativa."
+        ],
+        "usuarios.status_alterar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não alterar a si, superadmin ou usuários protegidos; atribuição somente de perfis admitidos pelo helper atual.",
+          "Nenhuma nova delegação administrativa."
+        ],
+        "usuarios.unidades_atribuir": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não alterar a si, superadmin ou usuários protegidos; atribuição somente de perfis admitidos pelo helper atual.",
+          "Nenhuma nova delegação administrativa."
         ]
       }
     },
@@ -932,6 +1019,9 @@
         "pedidos_personalizados.produtos_editar": true,
         "pedidos_personalizados_gestao.visualizar": true,
         "pedidos_personalizados_novo.visualizar": true,
+        "pos_venda.nfe_importar": false,
+        "pos_venda.visualizar": false,
+        "pos_venda_atendimento_automatico.visualizar": true,
         "procurar_datas.visualizar": true,
         "procurar_datas_auditoria.visualizar": true,
         "procurar_datas_performance.visualizar": true,
@@ -954,7 +1044,12 @@
         "recebimento.sku_visualizar": true,
         "recebimento.tempo_revisar": true,
         "recebimento.timer_operar": true,
-        "recebimento.visualizar": true
+        "recebimento.visualizar": true,
+        "superadmin_usuarios.visualizar": false,
+        "usuarios.criar": false,
+        "usuarios.perfil_atribuir": false,
+        "usuarios.status_alterar": false,
+        "usuarios.unidades_atribuir": false
       },
       "pendentes": [
         "atendimento_presencial.negociacoes_corrigir",
@@ -1202,6 +1297,18 @@
           "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi.",
           "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi."
         ],
+        "pos_venda.nfe_importar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "pos_venda.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "pos_venda_atendimento_automatico.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Manter máquina de estados Mère, pausas, bloqueios e gates; não habilitar respostas/POC por esta matriz."
+        ],
         "procurar_datas.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
           "Frente 0 nesta tarefa; preservar equivalência, OSRM/Haversine, mínimos/encomendas/férias, ranking, preços, validade do resultado e pré-agendamento."
@@ -1325,6 +1432,26 @@
           "Não inferir whitelist pelo perfil; nenhum email foi exportado.",
           "Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.",
           "Esta classificação não é autorização de novas integrações."
+        ],
+        "superadmin_usuarios.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "usuarios.criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "usuarios.perfil_atribuir": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "usuarios.status_alterar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "usuarios.unidades_atribuir": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
         ]
       }
     },
@@ -1381,6 +1508,9 @@
         "pedidos_personalizados.produtos_editar": true,
         "pedidos_personalizados_gestao.visualizar": true,
         "pedidos_personalizados_novo.visualizar": true,
+        "pos_venda.nfe_importar": false,
+        "pos_venda.visualizar": false,
+        "pos_venda_atendimento_automatico.visualizar": false,
         "procurar_datas.visualizar": true,
         "procurar_datas_auditoria.visualizar": false,
         "procurar_datas_performance.visualizar": false,
@@ -1403,7 +1533,12 @@
         "recebimento.sku_visualizar": false,
         "recebimento.tempo_revisar": false,
         "recebimento.timer_operar": false,
-        "recebimento.visualizar": false
+        "recebimento.visualizar": false,
+        "superadmin_usuarios.visualizar": true,
+        "usuarios.criar": true,
+        "usuarios.perfil_atribuir": true,
+        "usuarios.status_alterar": true,
+        "usuarios.unidades_atribuir": true
       },
       "pendentes": [
         "atendimento_presencial.negociacoes_corrigir",
@@ -1661,6 +1796,18 @@
           "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi.",
           "Manter cálculos/preços/catálogos, limites de item/anexo, idempotência, credenciais e gates comerciais Decorisi."
         ],
+        "pos_venda.nfe_importar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "pos_venda.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "pos_venda_atendimento_automatico.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
         "procurar_datas.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
           "Frente 0 nesta tarefa; preservar equivalência, OSRM/Haversine, mínimos/encomendas/férias, ranking, preços, validade do resultado e pré-agendamento."
@@ -1752,6 +1899,31 @@
         "recebimento.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
           "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "superadmin_usuarios.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não alterar a si, superadmin ou usuários protegidos; atribuição somente de perfis admitidos pelo helper atual.",
+          "Nenhuma nova delegação administrativa."
+        ],
+        "usuarios.criar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não alterar a si, superadmin ou usuários protegidos; atribuição somente de perfis admitidos pelo helper atual.",
+          "Nenhuma nova delegação administrativa."
+        ],
+        "usuarios.perfil_atribuir": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não alterar a si, superadmin ou usuários protegidos; atribuição somente de perfis admitidos pelo helper atual.",
+          "Nenhuma nova delegação administrativa."
+        ],
+        "usuarios.status_alterar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não alterar a si, superadmin ou usuários protegidos; atribuição somente de perfis admitidos pelo helper atual.",
+          "Nenhuma nova delegação administrativa."
+        ],
+        "usuarios.unidades_atribuir": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não alterar a si, superadmin ou usuários protegidos; atribuição somente de perfis admitidos pelo helper atual.",
+          "Nenhuma nova delegação administrativa."
         ]
       }
     }

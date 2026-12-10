@@ -1,30 +1,64 @@
 # Verificações executadas e plano de regressão
 
-## Checkpoint vigente D-021/D-022/D-023 — 09/12/2026
+## Checkpoint vigente D-024 — 09/12/2026
 
-Resultados do candidato integrado, distintos dos recortes publicados A/B. Legado permanece como padrão; **75 capacidades** integradas sem carga de matriz ou ativação funcional em perfis reais. Evidência primária: [verificacoes-continuidade-d021.json](verificacoes-continuidade-d021.json).
+**83 capacidades no candidato integrado**, com oito complementos confirmados de Pós-venda/NFe/Usuários; sete chaves P e duas fora desses lotes continuam legadas. Guards, escopos, sigilo, whitelist e decisões D-004/D-007/D-013 permanecem preservados. Não houve carga de matriz ou ativação funcional em usuários reais.
 
-| Verificação | Comando / evidência | Resultado |
+**QA local do integrado aprovada com limites em24519f7b5.** TypeScript0, lint0erros/59avisos, build completo16.5.1, **5.456 aprovações únicas/zero falhas/oito não executados** e27 testes Node. Geral inicial5.261/0/203, seguida dos195 casos SQL antes omitidos (195/0/0); não há duplicação na soma. Oito restantes: seis skips preexistentes de geocache e dois opt-in reais Drive/Redis, sem supressão de checks. [Prova sanitizada atual](verificacoes-complementos-d024.json). Isso não encerra homologação operacional ou fases inteiras.
+
+| Recorte / evidência | Resultado confirmado | Limite |
 | --- | --- | --- |
-| Suíte final com PGlite configurado | `node scripts/dev-safety/run.mjs test --maxWorkers=1 --reporter=json` | **5.103 aprovados / 0 falhas / 8 não executados**; 5.111 casos, 357 arquivos. |
-| Lint integrado | `node scripts/dev-safety/run.mjs lint --format json` | **0 erros / 59 avisos**, sem desativar checks. |
+| Banco D-021–D-024 — [STATUS](STATUS.md) / [DECISOES](DECISOES.md) | **7 aditivos DEV / 0 migrations PROD**, com pós-checks | Não é paridade integral DEV/PROD nem allowlist automática de C. |
+| Perfil CAS — [prova real D-024](verificacoes-con001-concorrencia-real-d024.json) | SQL MCP + PostgREST HTTP reais; sete amostras de bloqueio, uma alteração/uma auditoria e revisão obsoleta recusada | HTTP 500/código 40001; o mapeamento do aplicativo para 409 não foi exercido com Auth real. |
+| Vínculo de perfil e unidades — [D-024](DECISOES.md) / [unidades DEV](verificacoes-unidades-dev-d024.json) | Mutação/auditoria transacionais nesses dois recortes; operações, negações e rollback integral conferidos | Last-write-wins sem CAS obrigatório; sem concorrência/Auth de operador nesses recortes; role/status/cadastro/convite separados. |
+| Controles NFe — [browser D-024](verificacoes-importacao-nfe-browser-d024.json) | **28 cenários** em dois clientes e duas larguras; 20 sem POST, 16 POSTs interceptados e 24 validações de período sem POST; zero pageErrors | Auth/whitelist/permissões/HTTP fixtures. Nenhuma API Next, DB, provedor ou importação operacional executada. |
+| Writer de auditoria — [STATUS](STATUS.md) / [D-024](DECISOES.md) | Transporte direto server-only corrigido,113 testes dirigidos/revisão independente e checks gerais aprovados | Sem alegar vazamento ocorrido, atomicidade geral ou saneamento dos logs antigos dos providers. |
+| QA geral atual de 83 capacidades/RPCs/writer | **Aprovada localmente com limites**:5.456/0/8,27 Node,TS/lint/build | Prova atual em verificacoes-complementos-d024.json; não é validação operacional completa. |
+
+Os sete aditivos são OS CAS, controle administrativo automático, criação atômica de Recebimento, conferência canônica exclusivamente DEV, perfil legado transacional, vínculo de perfil e unidades. Os dois últimos têm registros remotos UTC `20261210001428` e `20261210005105`; a data operacional é 09/12. Os demais registros constam no STATUS. Sem reset/replay/repair; modos globais legados e constraint contra aplicação preservados.
+
+### CON-001 — concorrência real demonstrada no recorte de perfil
+
+A [prova real D-024](verificacoes-con001-concorrencia-real-d024.json) registra PIDs distintos e sete observações `pg_blocking_pids` de B aguardando A. A gravou uma alteração/uma auditoria; B retornou **HTTP 500 com código 40001** por revisão obsoleta. A sobreposição foi demonstrada pelo banco, não pelo alinhamento de timestamps de hosts diferentes. O adapter do aplicativo mapeia 40001 para 409, mas esse caminho não foi um teste HTTP com sessão Auth real de operador.
+
+Alvos/auditoria descartáveis foram removidos, o escopo foi consumido/expirado e outro administrador ativo foi preservado; nenhum Auth foi criado. Isso não demonstra ausência global de deadlocks, adesão dos demais writers ou resolução integral de CON-001. Nos recortes de vínculo de perfil/unidades, falhas de escrita/auditoria foram injetadas somente em PGlite; a prova [unidades DEV](verificacoes-unidades-dev-d024.json) separa isso das operações reais revertidas.
+
+### Publicações e candidatos independentes
+
+- **A / [PR #5](https://github.com/Lucas-Mastaler/lebebe-app/pull/5):** merge `b1a8dafc9e522513639d644bf4550bfab8079a2e`, READY, pós-check autenticado/HTTP/logs limitado à amostra descrita em [verificações A](verificacoes-release-a-d023.json).
+- **B / [PR #6](https://github.com/Lucas-Mastaler/lebebe-app/pull/6):** merge `ad7ea5442574cb9f450aa64b9a6202e059e4637e`, READY. Negação anônima/logs e **consulta positiva autenticada amostral concluídos**, conforme informado pelo coordenador. Na sessão legítima de Inteligência Comercial, filtro 01–09/12 retornou 142 resultados/20 linhas, com paginação 2/8, `/api/sgi/vendas` 200, console sem erros e monitor error/fatal de 15 minutos sem linhas; sem escrita/sincronização/IA. O login manual antes pendente foi satisfeito, sem extrapolar para todos os usuários ou para TTFB/desempenho real. Deployment canônico dpl_A61C7KRPYj23b9m2tYq5rSNUpDKF/READY/mainad7 reconfirmado via MCP. [Pós-check B D-024](verificacoes-pos-publicacao-b-d024.json) e [verificações da release](verificacoes-release-b-d023.json). Nenhum outro pacote publicado; novas releases dependem de gates próprios.
+- **C:** não publicado/liberado; compatibilidade, ensaio e recuperação em [CANDIDATO-C](CANDIDATO-C.md), incluindo lifecycle das FKs `RESTRICT`. Zero migrations PROD.
+
+B2–B5 estão completos **somente no recorte de QA local** dos respectivos manifestos, sem push/deployment:
+
+| Candidato | Commit local | Geral: aprovados / falhas / não executados | Demais checks e fonte |
+| --- | --- | --- | --- |
+| B2 DES-005 | `ed87d9ad4` | 4.601 / 0 / 8 | TS/lint/build aprovados; 12 paridades de handlers. [Manifesto B2](manifesto-release-b2-d023.json). |
+| B3 DES-004 | `d5046f0b2` | 4.586 / 0 / 8 | TS/lint/build e browser com transporte fixture aprovados. [Manifesto B3](manifesto-release-b3-d023.json). |
+| B4 DES-007 | `8705f4f99` | 4.590 / 0 / 8 | TS/lint/build e browser após correção da falha isolada do detalhe. [Manifesto B4](manifesto-release-b4-d023.json). |
+| B5 DES-001 | `48d6a09e2` | 4.603 / 0 / 8 | TS/lint/build e 17 paridades; browser 20→0 GETs de detalhe no mount, um ao abrir. [Manifesto B5](manifesto-release-b5-d023.json). |
+
+Os quatro candidatos mantiveram lint zero erros/60 avisos e usaram runtime PGlite existente na geral, com um worker. Não são validação Auth/comercial/PROD nem aprovação do integrado D-024. Artefatos `.next` de QA DEV não serão promovidos prebuilt.
+
+## Checkpoints históricos D-021/D-022/D-023 — anteriores aos complementos D-024
+
+O checkpoint `bd59aeab7`, registrado no [STATUS](STATUS.md), teve **5.114 aprovados / 0 falhas / 8 não executados**, TypeScript/build aprovados e lint zero erros/59 avisos. Antecede os complementos de 83 capacidades, as novas RPCs e o writer de auditoria; não é QA vigente.
+
+O [JSON D-021](verificacoes-continuidade-d021.json) conserva um checkpoint ainda anterior de **75 capacidades**, cinco aditivos DEV/zero PROD e os resultados abaixo. As duas baterias históricas não devem ser confundidas nem somadas:
+
+| Verificação daquele checkpoint | Comando / evidência | Resultado histórico |
+| --- | --- | --- |
+| Suíte com PGlite configurado | `node scripts/dev-safety/run.mjs test --maxWorkers=1 --reporter=json` | 5.103 aprovados / 0 falhas / 8 não executados; 5.111 casos, 357 arquivos. |
+| Lint integrado | `node scripts/dev-safety/run.mjs lint --format json` | 0 erros / 59 avisos, sem desativar checks. |
 | Build e TypeScript | `node scripts/dev-safety/run.mjs build` | Exit 0; build completo com TypeScript incluído. |
 | Isolamento/catálogo | Testes Node registrados no JSON | 14 aprovados / 0 falhas. |
-| Banco nesta continuidade | Cinco migrations aditivas DEV pós-checadas | **5 DEV / 0 PROD**; modos globais legados e constraint contra aplicação preservados. |
+| Banco naquela etapa | Cinco migrations aditivas DEV pós-checadas | 5 DEV / 0 PROD. |
 
-As cinco migrations são os recortes de OS CAS, controle administrativo automático, criação atômica de Recebimento, preparação exclusivamente DEV da conferência canônica e perfis legados transacionais. Datas/registros e limites estão no [STATUS](STATUS.md) e na [continuidade atual](CONTINUIDADE-D021.md). Não representam paridade integral DEV/PROD nem autorização de ativação.
+### CON-001 — ensaio anterior sem overlap, histórico
 
-Publicações independentes:
+Ensaio SQL transacional com serviço passou GET/PUT de permissões e janelas, revisão obsoleta e cliente antigo auditado, com rollback integral. O ensaio posterior por dois requests MCP usou PIDs **110010 / 110012**, mas os timestamps SQL mostraram **ausência de sobreposição**: equivalentes SQL 200/409, uma concessão e uma auditoria, CAS coerente e `lock_concorrente_demonstrado=false`. Não houve resultado HTTP real nem prova de disputa simultânea de row lock **naquele ensaio**. A limitação foi sucedida pela prova real D-024 acima, sem reclassificar esta tentativa. Evidência histórica: [verificacoes-con001-concorrencia-d023.json](verificacoes-con001-concorrencia-d023.json).
 
-- **A / [PR #5](https://github.com/Lucas-Mastaler/lebebe-app/pull/5):** merge `b1a8dafc9e522513639d644bf4550bfab8079a2e`, READY, pós-check autenticado/HTTP/logs realizado no recorte descrito em [RELEASES-CONTROLADAS](RELEASES-CONTROLADAS.md).
-- **B / [PR #6](https://github.com/Lucas-Mastaler/lebebe-app/pull/6):** merge `ad7ea5442574cb9f450aa64b9a6202e059e4637e`, READY. Negação anônima/logs verificados; **consulta positiva autenticada pendente de login manual do usuário**. Isso impede afirmar pós-validação completa de B ou avançar outra publicação.
-- **C:** não liberado; gates de compatibilidade, ensaio representativo e recuperação em [CANDIDATO-C](CANDIDATO-C.md), incluindo FKs `RESTRICT`. Nenhuma migration PROD executada.
-
-### CON-001 — evidência real DEV e limite da concorrência
-
-Ensaio SQL transacional com serviço passou GET/PUT de permissões e janelas, revisão obsoleta e cliente antigo auditado, com rollback integral. O ensaio posterior por dois requests MCP usou PIDs **110010 / 110012**, mas os timestamps SQL mostraram **ausência de sobreposição**: equivalentes SQL 200/409, uma concessão e uma auditoria, CAS coerente e `lock_concorrente_demonstrado=false`. Não houve resultado HTTP real nem prova de disputa simultânea de row lock. Evidência: [verificacoes-con001-concorrencia-d023.json](verificacoes-con001-concorrencia-d023.json).
-
-Cleanup dirigido do ensaio deixou atores/perfil/permissões/auditoria em **0**, preservando **1 outro superadmin ativo**. Identidades reais e a quarentena herdada não foram alteradas. A validação não fecha CON-001 globalmente: demais escritas administrativas e clientes sem revisão mantêm os limites documentados.
+Cleanup dirigido daquele ensaio deixou atores/perfil/permissões/auditoria em 0, preservando outro superadmin ativo. Identidades reais e a quarentena herdada não foram alteradas. CON-001 continua parcial, mesmo após a prova delimitada de concorrência D-024.
 
 ## Histórico D-020 — candidato daquela etapa
 
@@ -32,7 +66,7 @@ Código `767557a15001febb6060bcfef4108258ab109224`. `npm run test:safe -- --maxW
 
 Auth DEV real: sessão SSR em RAM, 401/403/422, concorrência 200/409, persistência/versionamento/auditoria e revogação. Aplicação sintética na mesma sessão: API/menu e RLS 0→1→0; 22 handlers Hub/DigiSac negaram antes dos efeitos. Promoções desktop/mobile com Auth real: leitor sem CRUD e sem erros de página; upload/CRUD completo ainda não homologado. Observações: browser com componente real/fixture, 403 mantém item e 200 remove; não é E2E operacional SGI.
 
-Build final sequencial após regeneração oficial de tipos Next; tentativa de remoção do gerado foi recusada pela revisão automática e não executada. Execução inicial de testes irrestrita teve falhas de recursos; repetição com dois workers passou, sem relaxar verificações. Ver CONTINUIDADE-D020.md, PUBLICACAO-CONTROLADA.md e verificacoes-continuidade-d020.json. Esta seção e os resultados abaixo são históricos; não substituem o checkpoint D-021/D-022/D-023 acima.
+Build final sequencial após regeneração oficial de tipos Next; tentativa de remoção do gerado foi recusada pela revisão automática e não executada. Execução inicial de testes irrestrita teve falhas de recursos; repetição com dois workers passou, sem relaxar verificações. Ver CONTINUIDADE-D020.md, PUBLICACAO-CONTROLADA.md e verificacoes-continuidade-d020.json. Esta seção e os resultados abaixo são históricos; não substituem o checkpoint D-024 vigente acima.
 
 ## Preparação/estabilização de09/12/2026 — histórico
 
@@ -105,14 +139,14 @@ Detalhes individuais e mensagens sem stacks/identidades reais: `evidencias-teste
 
 `evidencias-build.txt` separa montagem por link, compilação física sem env e tentativa sintética com falha de fonte. Compilar não equivale a build completo, e nenhuma dessas tentativas valida PROD. RESEND_API_KEY é lida no import em `src/lib/email/resend.ts:3`; a dependência de fonte vem de next/font no layout/Início. Valores sintéticos não produziram chamadas funcionais de email/Auth.
 
-## Cobertura existente e lacunas
+## Cobertura e lacunas da auditoria original — histórico
 
 - Vitest usa ambiente node e inclui `.test.ts`, com muitos testes de helpers, contratos/migrations e handlers mockados; existem renderizações estáticas de componentes, mas isso não valida interação/DOM real ou aparência.
 - A suíte SQL executada testa operações de negociação, concorrência, idempotência, ACL e histórico em Postgre SQL/WASM efêmero. Não valida Auth/Storage/Google/Redis do DEV.
 - Não há testes dedicados module-access.test.ts/access-window.test.ts, runner E2E ou ferramenta de cobertura de linhas configurada no package. Não foi instalado provider de coverage. Não afirmar cobertura 0% nem inventar porcentagem de linha.
 - Não executados: login/sessão técnica, browser/E2E/visual, fluxos reais de gravação, importação NF e/Gmail/SEFAZ/Drive, finalização Sheets/VPS/Calendar, mensagens DigiSac, modelo IA pago ou homologação operacional. Isso evita efeitos externos e não substitui a futura validação em DEV preparado.
 
-## Regressão necessária para implementar
+## Plano de regressão da auditoria original — histórico
 
 | Pacote | Casos obrigatórios |
 |---|---|

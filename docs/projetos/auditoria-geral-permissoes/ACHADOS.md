@@ -1,6 +1,18 @@
 # Registro de achados
 
-## Situação D-021/D-022/D-023 — 09/12/2026
+## Situação D-024 — 09/12/2026
+
+83 capacidades integradas nos recortes confirmados, sem concessão/ativação real. Sete aditivos DEV conferidos, zero migrations PROD; vínculo de perfil e unidades agora incluem mutação/auditoria transacionais. Perfil CAS demonstrou concorrência real MCP + PostgREST HTTP: sete amostras de bloqueio, segunda escrita40001 recusada e limpeza dirigida zero. Role/status/cadastro/convites e demais writers continuam pendentes; não é prova global contra deadlocks. Provas por recorte no STATUS e JSONs D-024.
+
+AUT-008 novo, confirmado por leitura: helper servidor usava Origin como destino HTTP e anexava token interno de auditoria. Sem extrair valor ou executar exploração/vazamento. Correção80e3b4556 usa writer server-only direto no sink existente, preservando19 calls/ordem/validação/best-effort;113 testes dirigidos e revisão independente aprovados. IP/UA passam a refletir requisição original. Geral/build atual em fechamento, candidato A2 separado ainda não publicado. Logs novos são sanitizados; logs antigos dos providers e atomicidade geral não estão resolvidos.
+
+A/B já publicados nas PRs5/6; pós-check autenticado de B aprovado após login normal do usuário (consulta/paginação200, console0, logs15min sem linhas error/fatal). Nenhum rollback ou outro pacote publicado neste marco. Next16.5.1/sharp0.35.6/cross-spawn7.1.2 publicados em A com lint baseline; migração do linter e17 alertas altos/moderados permanecem pendentes. O texto abaixo descreve marcos anteriores.
+
+## Situação D-021/D-022/D-023 — histórico de 09/12/2026
+
+### AUT-008
+
+O transporte anterior à correção80e3b4556 combinava destino escolhido por Origin com X-Internal-Token. O valor do secret não foi lido; cadastro criptografado Preview/PROD foi confirmado por metadata, sem exploração. O writer servidor agora persiste no sink existente sem HTTP interno; helper de browser mantém endpoint relativo e receiver mantém a autenticação/identidade de sessão. A correção trata destino e observabilidade, sem afirmar atomicidade entre todos os eventos/mutações ou saneamento de logs antigos dos providers. Extração A2 local sobre main tem gates próprios; ainda não publicada neste marco.
 
 4D–4G integrados nos recortes confirmados. CON-002/003/008/010/012 e PRIV-001 implementados no candidato; CON-001/004/011 têm recortes transacionais com limites explícitos e não são considerados globalmente resolvidos. Cinco aditivos DEV aplicados/checados, sem alterar SGI ou conceder direitos reais. CON-005/006 e DES-002 permanecem com contrato/recuperação pendentes. DES-001/003/004/005/007 têm evidências locais de redução de trabalho/paridade, sem ganho de latência PROD alegado. Nova bateria encontrou e corrigiu IA antes de Histórico e o indicador do avulso legado. Detalhes em [CONTINUIDADE-D021.md](CONTINUIDADE-D021.md) e campos statusD021/evidenciasD021 no JSON.
 
@@ -22,6 +34,7 @@ Referência:08/12/2026. Nenhuma correção aplicada. Prioridade é proposta para
 | AUT-005 | P1 | Problema confirmado | Administração delegada | [Validação de perfil atribuível ignora erro ao conferir permissão administrativa](#aut-005) |
 | AUT-006 | P2 | Oportunidade confirmada | Sessão / Frontend | [Permissões são consultadas por instância e ficam congeladas durante o mount](#aut-006) |
 | AUT-007 | P1 | Divergência confirmada | Promoções / Release | [PROD tem módulo/migration de visualização ausentes no checkout](#aut-007) |
+| AUT-008 | P1 | Destino não confiável confirmado no código; exploração não executada | Auditoria / Auth / Usuários | [Token interno enviado a destino derivado de Origin](#aut-008) |
 | CON-001 | P1 | Problema confirmado | Administração de permissões | [Mudança administrativa e auditoria não são atômicas](#con-001) |
 | CON-002 | P1 | Problema confirmado de fluxo assíncrono | Editor de Perfis | [Troca de perfil não invalida respostas antigas](#con-002) |
 | CON-003 | P1 | Problema confirmado de persistência | Recebimento OS | [Desmontar o cartão cancela o save adiado de OS](#con-003) |

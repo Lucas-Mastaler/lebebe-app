@@ -1,0 +1,66 @@
+{
+  "data": "2026-12-09",
+  "destino": "DEV lwsahhiivxewvwlctppx",
+  "migration": {
+    "arquivo": "supabase/migrations/20261209235741_vinculos_perfis_legados_transacionais.sql",
+    "registro_remoto": "20261210001428",
+    "sha256": "c9944130cc7f174e9c8bc62d6c24ee43115dac8646425006d7bdf191874feae3",
+    "aplicada_via_mcp": true,
+    "aditiva": true
+  },
+  "revisao": {
+    "independente": true,
+    "regressao_concreta_encontrada": false,
+    "limite_locks": "Ordem coerente no conjunto revisado; não comprova ausência global de deadlocks ou sobreposição entre sessões."
+  },
+  "ensaio": {
+    "papel": "service_role",
+    "auth_real": false,
+    "operacoes": [
+      "atribuir",
+      "repetir atribuição legada",
+      "remover"
+    ],
+    "negacoes": 4,
+    "auditorias_conferidas": 3,
+    "rollback_integral": true,
+    "contagens_pos_rollback": {
+      "usuarios": 0,
+      "perfis": 0,
+      "concessoes": 0,
+      "vinculos": 0,
+      "auditorias": 0
+    },
+    "segunda_leitura_usuarios": 0,
+    "fixture_roles": "user; sem Auth e sem promoção de administrador"
+  },
+  "acl": {
+    "publica_e_privada": {
+      "security": "INVOKER",
+      "search_path_vazio": true,
+      "execute_service_role": true,
+      "execute_anon": false,
+      "execute_authenticated": false
+    }
+  },
+  "pos_check": {
+    "modos_legados": 26,
+    "reservas": 0,
+    "grants_funcionais_perfil": 0,
+    "grants_funcionais_usuario": 0,
+    "hash_sgi": "bd49b7f44208a1081b71109702e276ba"
+  },
+  "testes": {
+    "agente_conjunto": 118,
+    "root_sql_http_gate": 70,
+    "falhas": 0,
+    "falha_auditoria_rollback": "PGlite, sem trigger temporário em tabela compartilhada DEV"
+  },
+  "recuperacao": "Código HTTP anterior continua compatível com as tabelas legadas; função aditiva pode permanecer sem uso. Falha de qualquer escrita/auditoria reverte a transação. Nenhum reset/repair/replay.",
+  "limites": [
+    "Sem CAS/revisão obrigatória: permanece last-write-wins.",
+    "Não é sessão Auth real de operador nem teste de duas conexões concorrentes.",
+    "Unidades, role/status e cadastro/convite continuam recortes separados.",
+    "Nenhuma migration PROD ou ativação/grant operacional."
+  ]
+}

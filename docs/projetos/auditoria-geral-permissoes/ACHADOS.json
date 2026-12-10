@@ -137,6 +137,7 @@
     "testesNecessarios": "Falha do audit insert, duas versões concorrentes, rollback e conteúdo antes/depois.",
     "medicao": "Não aplicável a latência; medir conformidade do comportamento.",
     "statusD021": "Parcial: perfil/permissões/janelas transacionais em DEV; demais rotas administrativas legadas pendentes. Cliente antigo sem revisão continua last-writer-wins.",
+    "statusD024": "Parcial: vínculo de perfil e substituição de unidades também transacionais em DEV, incluindo auditoria e rollback. Perfil CAS demonstrou duas conexões realmente sobrepostas via MCP+PostgREST, sete amostras de bloqueio, uma escrita/auditoria e segunda recusada por revisão obsoleta. Role/status/cadastro/convites e demais writers permanecem pendentes; sem claim de ausência global de deadlocks.",
     "evidenciasD021": "20261209215513_perfis_legados_transacionais.sql; perfil-legado-sql.test.ts; perfil-legado-http.test.ts; browser conflito desktop/mobile"
   },
   {
@@ -625,7 +626,8 @@
     "testesNecessarios": "Build/testes/fluxos críticos e comparação de lock emPR próprio, avaliação especializada se necessário.",
     "medicao": "Não aplicável a latência; medir conformidade do comportamento.",
     "statusD021": "Parcial: D-023 aprovou ensaio seletivo. Next/eslint16.5.1 eliminou críticos do audit, mas gerou137 diagnósticos lint adicionais; recorte runtime com lint baseline em ensaio. Não publicado.",
-    "evidenciasD021": "RELEASES-CONTROLADAS.md; DECISOES.md D-023"
+    "evidenciasD021": "RELEASES-CONTROLADAS.md; DECISOES.md D-023",
+    "statusD024": "Runtime Next16.5.1/sharp0.35.6/cross-spawn7.1.2 publicado em A; lint baseline preservado com regras efetivas equivalentes e checks aprovados. Upgrade conjunto do linter segue pendente por137 diagnósticos;17 alertas altos/moderados restantes, zero críticos no audit omit=dev do recorte."
   },
   {
     "id": "DB-001",
@@ -660,5 +662,23 @@
     "medicao": "Não aplicável a latência; medir conformidade do comportamento.",
     "statusD021": "Corrigido no candidato/DEV por operação: pai/NFs/itens/volumes/recibo atômicos e idempotentes; reabertura de modal gera outra operação.",
     "evidenciasD021": "criar_recebimento_atomico_idempotente.sql; criacao-atomica.test.ts; recebimento/route.test.ts"
+  },
+  {
+    "id": "AUT-008",
+    "prioridade": "P1",
+    "classe": "Destino de transporte não confiável confirmado no código; exploração não executada",
+    "modulo": "Auditoria de acesso / Auth / Usuários",
+    "descricao": "Helper servidor enviava token interno para URL derivada do Origin da requisição",
+    "evidencias": "HEAD anterior80e3b4556: src/lib/auth/helpers.ts e callers auth/logout/superadmin. Origem entrava em options.baseUrl e fetch incluía X-Internal-Token; redirects padrão. Metadata MCP confirmou AUDITORIA_INTERNAL_SECRET cadastrado em Preview/Production, sem ler seu valor.",
+    "comportamentoAtual": "Diagnóstico anterior à correção: destino arbitrário era selecionável pelo header Origin em callers autenticados; ausência de response.ok também ocultava falha HTTP. Não foi confirmado valor runtime do secret nem vazamento ocorrido.",
+    "consequencia": "Risco condicional de divulgar credencial interna/metadados a destino externo e de perder auditoria silenciosamente. Nenhuma chamada de exploração foi executada.",
+    "solucaoRecomendada": "Persistir eventos de servidor diretamente no sink server-only existente; browser usa rota relativa com identidade da sessão, sem token em bundle ou destino derivado de cliente.",
+    "complexidade": "Média/crítica por autenticação",
+    "dependencias": "Paridade de ações/metadata/ordem, contrato de best-effort, sink real e boundary Next servidor/browser.",
+    "efeitosColaterais": "IP/user-agent passam a vir da requisição original, com mesma precedência de headers; não mudar falha de auditoria após mutação legada para HTTP500 novo.",
+    "testesNecessarios": "Origin/APP_URL maliciosos ignorados, ausência de fetch/token servidor, validação de payload e logs seguros, receiver401/email sessão e contratos dos callers, TypeScript/lint/build.",
+    "medicao": "Sem benchmark ou exploração; confirmar destino e persistência em testes controlados.",
+    "statusD024": "Corrigido no candidato80e3b4556:19 calls preservadas,113 testes dirigidos/revisão independente. Integrado24519f7b5 aprovado TS0/lint0erros59avisos/build completo/5456pass0fail8skip/27Node. A2 separado sobre main050f1f514 em QA próprio, ainda não publicado.",
+    "limitesD024": "DB/Auth/provedores em memória nos testes; metadados DEV/PROD somente leitura. Atomicidade role/status/cadastro e logs antigos de provedor permanecem pendentes. Não alegar saneamento global ou vazamento efetivamente ocorrido."
   }
 ]

@@ -1,0 +1,205 @@
+{
+  "data_operacional": "2026-12-09",
+  "codigo_verificado": "24519f7b5e30a7de7293f59d137fa6d6b0ff74af",
+  "estado": "APROVADO_NO_ESCOPO_LOCAL_COM_LIMITES",
+  "capacidades_integradas": 83,
+  "commits": {
+    "vinculo_perfil": "45f04cb65",
+    "unidades": "bf68c5fe7",
+    "complementos": "e07e79b1f",
+    "auditoria": "80e3b4556",
+    "ensaios": "24519f7b5"
+  },
+  "checks": {
+    "typescript": {
+      "exit_code": 0,
+      "tentativa_anterior": "Mocks de testes sem message/objetos readonly corrigidos; nenhuma supressao de checker."
+    },
+    "lint": {
+      "exit_code": 0,
+      "erros": 0,
+      "avisos": 59
+    },
+    "vitest": {
+      "primeira_execucao": {
+        "aprovados": 5261,
+        "falhas": 0,
+        "nao_executados": 203,
+        "duracao_s": 420.16
+      },
+      "complemento_sql": {
+        "aprovados": 195,
+        "falhas": 0,
+        "nao_executados": 0,
+        "arquivos": 11,
+        "runtime": "C:/workspace/pglite-runtime/package/dist/index.js"
+      },
+      "cobertura_unica_consolidada": {
+        "aprovados": 5456,
+        "falhas": 0,
+        "nao_executados": 8,
+        "total": 5464
+      },
+      "metodo": "Os195 casos SQL eram os mesmos casos omitidos na primeira execucao; nenhuma soma duplicada de testes aprovados. Restam seis skips preexistentes de geocache e dois testes opt-in de integracoes reais.",
+      "nao_executados": [
+        {
+          "arquivo": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "quantidade": 6,
+          "motivo": "it.skip preexistente; fora do recorte implementado, sem desativar novos checks."
+        },
+        {
+          "arquivo": "src/lib/google/drive-xml.integration.test.ts",
+          "quantidade": 1,
+          "motivo": "Opt-in de escrita real em subpasta Drive; nao executado sem sandbox operacional delimitado."
+        },
+        {
+          "arquivo": "src/lib/recebimento/dfe-limites.integration.test.ts",
+          "quantidade": 1,
+          "motivo": "Opt-in Redis real isolado nao configurado nesta bateria; testes puros/fixtures nao equivalem a esta integracao."
+        }
+      ]
+    },
+    "node": {
+      "aprovados": 27,
+      "falhas": 0,
+      "nao_executados": 0
+    },
+    "build": {
+      "exit_code": 0,
+      "next": "16.5.1",
+      "compilacao_s": 16.4,
+      "typescript_build_s": 66,
+      "completo": true,
+      "avisos": [
+        "Convencao middleware depreciada",
+        "Upstash ausente no ambiente DEV isolado; integracao externa bloqueada por guard"
+      ]
+    },
+    "logs_ignorados": {
+      "typescript": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0
+      },
+      "lint": {
+        "sha256": "e97f01322ccf2b364c0aa638a6e33e073a656695870a89d63ff92b461d8d4e92",
+        "exit_code": 0
+      },
+      "geral": {
+        "sha256": "4df3ae14635067d4584856b80b73092ae69fae7354cf0be49614050ca9047c88",
+        "exit_code": 0
+      },
+      "sql": {
+        "sha256": "0c43090b38783993a1917d38a99e17596f065f617bbcb29ad6fd1974a4418361",
+        "exit_code": 0
+      },
+      "build": {
+        "sha256": "ae4e4d3eb7752fb1c47039d311156fbd081b928bc13b2dfadbed22f5cc839dea",
+        "exit_code": 0
+      },
+      "node": {
+        "sha256": "efbde0364d4da410ff4752d8fe730a037862dbe9d0ec27d910df7625fac7ec22",
+        "exit_code": 0
+      }
+    }
+  },
+  "sql_por_arquivo": [
+    {
+      "arquivo": "lib/atendimento-automatico/controle-administrativo-sql.test.ts",
+      "aprovados": 10
+    },
+    {
+      "arquivo": "lib/recebimento/criacao-atomica.test.ts",
+      "aprovados": 22
+    },
+    {
+      "arquivo": "lib/recebimento/os-concorrencia.test.ts",
+      "aprovados": 13
+    },
+    {
+      "arquivo": "lib/recebimento/preparacao-conferencia-dev.test.ts",
+      "aprovados": 4
+    },
+    {
+      "arquivo": "lib/promocoes-mes/preparacao-dev.test.ts",
+      "aprovados": 4
+    },
+    {
+      "arquivo": "lib/superadmin/perfil-legado-sql.test.ts",
+      "aprovados": 16
+    },
+    {
+      "arquivo": "lib/superadmin/unidades-usuario-legado-sql.test.ts",
+      "aprovados": 28
+    },
+    {
+      "arquivo": "lib/superadmin/vinculo-perfil-legado-sql.test.ts",
+      "aprovados": 35
+    },
+    {
+      "arquivo": "lib/auth/permissoes/homologacao-sql.test.ts",
+      "aprovados": 15
+    },
+    {
+      "arquivo": "lib/auth/permissoes/persistencia.test.ts",
+      "aprovados": 23
+    },
+    {
+      "arquivo": "app/api/atendimento-presencial/negociacoes/route.test.ts",
+      "aprovados": 25
+    }
+  ],
+  "browser": {
+    "nfe": "verificacoes-importacao-nfe-browser-d024.json",
+    "admin": "Componentes/Provider/loader reais sobre transporte fixture; desktop/mobile403/500/stale e409 legado; nenhum provider comercial real.",
+    "promo_auth_storage": "verificacoes-promocoes-http-d023.json"
+  },
+  "banco": {
+    "destino_escritas": "DEV lwsahhiivxewvwlctppx",
+    "migrations_recorte_d021_d024": 7,
+    "migrations_prod": 0,
+    "provas": [
+      "verificacoes-vinculo-perfil-dev-d023.json",
+      "verificacoes-unidades-dev-d024.json",
+      "verificacoes-con001-concorrencia-real-d024.json"
+    ],
+    "modos_globais_legado": 26,
+    "grants_funcionais_perfil": 0,
+    "grants_funcionais_usuario": 0,
+    "reservas": 0,
+    "hash_sgi": "bd49b7f44208a1081b71109702e276ba"
+  },
+  "auditoria": {
+    "calls_preservadas": 19,
+    "callers_servidor": 7,
+    "opcoes_origin_removidas_no_primario": 12,
+    "testes_dirigidos": 113,
+    "peer_review": "Nenhuma regressao concreta identificada; argumentos/ordem/guards preservados.",
+    "persistencia_remota_testada_pelo_writer": false,
+    "metadados_sink_dev_prod": "Confirmados via MCP somente leitura; sem DDL ou insert real.",
+    "limites": [
+      "IP/UA agora da requisicao original",
+      "Falhas best-effort observaveis, nao atomicidade geral",
+      "Logs antigos dos providers nao saneados por arrasto"
+    ]
+  },
+  "producao": {
+    "pacotes_publicados": [
+      "A",
+      "B1"
+    ],
+    "pos_b": "verificacoes-pos-publicacao-b-d024.json",
+    "rollback_executado": false,
+    "outros_candidatos": "A2 e B2-B5 ainda locais; gates independentes."
+  },
+  "nao_ativado": [
+    "Matriz e capacidades de usuarios reais",
+    "Comparacao/canario/aplicacao operacional",
+    "Sete chaves P e duas fora dos lotes; celulas P nao convertidas em concessao ou bloqueio"
+  ],
+  "limites": [
+    "QA local nao equivale a homologacao operacional Matic/provedor real ou liberacao integral da PR4.",
+    "Finalizacao/outbox e role/status/cadastro/convite ainda tem recortes pendentes.",
+    "Uma linha sintetica herdada D020 em quarentena semAuth/perfil/grants/reserva permanece protegida por trigger de ultimo superadmin.",
+    "C permanece pendente de lifecycle SQL/administrativo e recuperacao; nao foi demonstrada regressao UI de exclusao de pais."
+  ]
+}

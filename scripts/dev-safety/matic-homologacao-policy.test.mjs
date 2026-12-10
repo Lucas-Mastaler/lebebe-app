@@ -68,3 +68,12 @@ test('cron DEV só registra auditoria exata da identidade e ensaio reservados',(
     {metadata:{...b.metadata,revocationConfirmed:true}},{metadata:{...b.metadata,horario_utc:'2020-01-01T00:00:00Z'}},
     {metadata:{...b.metadata,extra:'x'}},{extra:'x'}]) assert.equal(maticRequestAllowed(target,post({...b,...patch}),s),false);
 }));
+test('leitores de contexto e catalogo recebem somente a entidade propria reservada',()=>run(()=>{
+  const s=scope();s.recebimentos=[id(8)];
+  for(const rpc of ['consultar_contexto_continuidade_recebimento','consultar_catalogo_detalhe_recebimento']){
+    const target=url(`/rest/v1/rpc/${rpc}`);
+    assert.equal(maticRequestAllowed(target,post({p_recebimento:id(8)}),s),true);
+    assert.equal(maticRequestAllowed(target,post({p_recebimento:id(9)}),s),false);
+    assert.equal(maticRequestAllowed(target,post({p_recebimento:id(8),extra:'x'}),s),false);
+  }
+}));

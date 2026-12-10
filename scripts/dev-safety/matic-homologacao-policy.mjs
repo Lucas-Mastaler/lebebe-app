@@ -89,7 +89,7 @@ export function maticRequestAllowed(u, o, s) {
   const rpc = u.pathname.replace('/rest/v1/rpc/', '');
   if (rpc === 'is_matic_user') return Object.keys(b).length === 0;
   if (rpc === 'consultar_janela_recebimento') return Object.keys(b).length === 0;
-  if (rpc === 'consultar_retomada_recebimento') return ownRec(b.p_recebimento) && Object.keys(b).join(',') === 'p_recebimento';
+  if (['consultar_retomada_recebimento','consultar_contexto_continuidade_recebimento','consultar_catalogo_detalhe_recebimento'].includes(rpc)) return ownRec(b.p_recebimento) && Object.keys(b).join(',') === 'p_recebimento';
   if (['consultar_finalizacao_recebimento','consultar_cancelamento_recebimento','cancelar_recebimento_com_continuidade'].includes(rpc)) return ownRec(b.p_recebimento) && Object.keys(b).join(',') === 'p_recebimento';
   if (['finalizar_recebimento_local_validado','finalizar_recebimento_com_integracoes','finalizar_recebimento_com_continuidade'].includes(rpc))
     return ownRec(b.p_recebimento) && b.p_snapshot && typeof b.p_snapshot === 'object' && !Array.isArray(b.p_snapshot)

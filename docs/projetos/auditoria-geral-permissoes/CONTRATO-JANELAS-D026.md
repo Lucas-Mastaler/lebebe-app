@@ -542,3 +542,29 @@ cron/middleware/guards permanecem como estão. Nenhuma migration nova foi gerada
 O avaliador puro atual não recebe/verifica sessão; o futuro adapter deve provar
 esse vínculo antes de entregar um contexto à função. Esta seção não altera os
 tipos congelados nem afirma que a verificação já está implementada.
+
+### Checkpoint posterior: sessão e API preparadas, sem consumidor
+
+A investigação acima retrata o SHA indicado. Posteriormente, um ensaio Auth
+contido em DEV confirmou, com o mesmo JWT sintético ES256, getUser e getClaims
+válidos antes do logout local; depois, getUser recusou a sessão enquanto
+getClaims ainda aceitou o token. A sessão foi removida e o usuário Auth próprio
+do ensaio foi eliminado, com ausência conferida por MCP independente. Nenhum
+cadastro público, perfil ou grant foi criado para esse ator. Ver
+[prova de sessão](verificacoes-sessao-dev-d026.json). Isso demonstra a diferença
+nessa sessão, sem prometer atomicidade entre logout e todo comando de domínio.
+
+O leitor isolado src/lib/auth/sessao-confiavel.ts foi integrado em2c233c064,
+com53testes: uma promessa por request, getClaims e getUser ligados ao mesmo
+token, checagem de identidade/expiração e DTO sem credenciais. Não tem consumer
+operacional e não concede SELECT sobre auth.sessions. Uma promessa não equivale
+a uma única requisição HTTP: refresh/fallbacks do SDK têm comportamento próprio.
+Falhas de transporte são negadas, sem converter getClaims isolado em sessão
+ativa. A ponte de validade SQL e os recibos transacionais continuam pendentes.
+
+A API de ampliações foi integrada em4c67b2606/602907e4b, com114casos dirigidos,
+exclusivamente DEV local, superadmin ativo e alvos sintéticos do manifesto
+validado. Usa as RPCs auditadas/CAS já ensaiadas em DEV; não altera guards,
+middleware, cron ou usuários reais. A tela administrativa está em preparação
+separada. Estes avanços não tornam implementado o protocolo de continuidade
+operacional especificado acima.

@@ -5,8 +5,8 @@
 ## Lote técnico D-028 em execução
 
 - [x] Reproduzir/corrigir seis leituras inconclusivas de finalização em99ee3b3ce:53antigos/24falhas antes,77/0 depois e lint0; nenhum DML/provedor real.
-- [ ] Integrar consulta factual de retomada e SSR específico, preservando guards e ausência de mint/atividade noGET.
-- [ ] Validar núcleo/readAdapter/SSR integrado com testes/TypeScript/lint/build e peer; não atribuir QA851 a novo código.
+- [x] Integrar consulta factual de retomada e SSR302/0fe2,400focais/93SQL/peer0;NativeDEV16reader153412/OFF e4negativas,semAuth/DML. Fimexp/not_after no instante de decisão corrigido em4casosON/OFF após2repros falsopositivos históricos.
+- [ ] FecharTS/build da fonte0fe2; geral6.834/0/8 em409arquivos e lint0erros59avisos jáaprovados. NãoatribuirQA851 ao novocódigo.
 - [ ] Concluir fronteiras API/DB diretas e contrato de logout seletivo antes de qualquer exceção cron/middleware; sem skip global ou APIinventada.
 
 ## Marco vigente D-021/D-022
@@ -22,7 +22,7 @@ As restrições históricas abaixo são lidas à luz da autorização mais recen
 - [x] Integrar seiscontroles, consulta ConfigDatas e custos no mesmo resolvedor UI/API,92registros candidatos. Geral histórica3fb:6.395/0/8 em399arquivosPG17.5,TS0/lint0erros59avisos/build0;6029=6.254 e062=5.869 são históricos separados, sem ativação real.
 - [x] Implementar bloqueios dos quatro laboratórios no servidor, inclusive middleware exato Datas:44dirigidos/peerRO/lint semerros, componentes operacionais intactos. A4 publicado emPR9/mainf564/deploymentREADY, pós-check4labs404/Auth200/logs0; semDDL/rollback.
 - [x] Revalidar lifecycle/compatibilidade/ACL/recuperação de C:60SQLPG17.5,208decisõesporfase/112deps,4blobsGitLF e QA4.731/0/8+TS/lint/build. Publicado PR11/maina0c904edc/READY,4PRODmigrations conferidas e pós-check amostral aprovado; zero grants/modoaplicado.
-- [x] Regredir/preparar/publicar nove pacotes A/B1/A2/B2–B5/A4/A5/C/A7/A3 sob gates próprios, sem ativação automática da matriz. Quinze migrations DEV (14aditivas+1alinhamentoautorizadoD027) e cinco PROD (quatroC e umaA7), sem rollback de publicação executado.
+- [x] Regredir/preparar/publicar nove pacotes A/B1/A2/B2–B5/A4/A5/C/A7/A3 sob gates próprios, sem ativação automática da matriz. Dezesseis migrations DEV (15aditivas+1alinhamentoautorizadoD027) e cinco PROD (quatroC e umaA7), sem rollback de publicação executado.
 - [x] Preparar UI individual de ampliações em DEV local/SA/alvos sintéticos, mesmo parser, sem consumidores:7arquivos/6fce5d146 integrados941c340f5;152focais/58browser mocks desktop/mobile, duas capturas inspecionadas, zero chamadas reais.
 - [x] Canonizar A3 em3bf e integrar3fc:66focais/4.779isolados/TS/lint/build aprovados; não publicar nem enviar email até confirmar URL pública e gates próprios.
 - [x] Preparar/revisar SQL role/status609c2f671:37SQLPG17.5/TSescopado/lint0/peer; aplicar exclusivamenteDEV20261210071635 com pós-DDL, sem alterar trigger/corpos do app. Ensaio nativo rollback aprovado/limpo, A7/PROD ainda sujeitos a QA/preflight de release.

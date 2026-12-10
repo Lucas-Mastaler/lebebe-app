@@ -71,7 +71,7 @@ CON-005 permanece PARCIAL: cache/SKU/timer anteriores, outros writers e efeitos 
 
 ## DEV: estado confirmado e D-027
 
-Destino **lwsahhiivxewvwlctppx**, PG17.12. Quinze migrations controladas: OS20261209210532; admin211907; criação212121; conferência212815; perfillegado220536; vínculo20261210001428; unidades005105; role/status024906; ampliações044739; AUT002045111; metadataD013051230; pathrole/status071635; fechamento130223; whitelistD027135955; núcleoOFF144441. Quatorze aditivas e um alinhamento expressamente autorizado. Não realizar reset/repair/replay/sincronização automática. Estruturas individuais DEV14colunas e PROD9legadas ainda divergem; não presumir compatibilidade.
+Destino **lwsahhiivxewvwlctppx**, PG17.12. Dezesseis migrations controladas: OS20261209210532; admin211907; criação212121; conferência212815; perfillegado220536; vínculo20261210001428; unidades005105; role/status024906; ampliações044739; AUT002045111; metadataD013051230; pathrole/status071635; fechamento130223; whitelistD027135955; núcleoOFF144441; leituraRetomada153412. Quinze aditivas e um alinhamento expressamente autorizado. Não realizar reset/repair/replay/sincronização automática. Estruturas individuais DEV14colunas e PROD9legadas ainda divergem; não presumir compatibilidade.
 
 D-027: fonte `20261210135422_alinhar_whitelist_matic_dev.sql` aplicada como `20261210135955`. Corpo operacional igual CODE=PROD; owner/config/ACL e metadata preservados. Primeira aplicação recusada e revertida integralmente, sem history: transporte Python duplicou CRLF (18CR contra9). Transporte JSON exato corrigiu, asserções inalteradas e segunda aplicação aprovada. SHAraw/GitLF e query exata preservados; não editar migration já aplicada. [Prova/reversão](proposta-alinhamento-whitelist-dev-d026.json).
 
@@ -81,16 +81,16 @@ Uma linha SA sintética herdada, semAuth/perfil/grants/reserva, permanece em qua
 
 ## D-028 — continuação técnica em curso
 
-99ee3b3ce corrige leituras inconclusivas antes do primeiroDML:24repros falharam antes (18HTTP200 indevidos/6shapeexceptions),77casos passaram após a correção, lint0. Metadados8tabelas confirmados somenteleituraMCP emDEV/PROD. Não é atomicidade global ou QA completa nova. Consulta own de retomada e consumidor SSR em implementação isolada; nenhuma migration adicional aplicada/flag ativa neste marco. [Prova](verificacoes-finalizacao-leituras-d028.json).
+99ee3b3ce corrige leituras inconclusivas antes do primeiroDML:24repros falharam antes (18HTTP200 indevidos/6shapeexceptions),77casos passaram após a correção, lint0. Metadados8tabelas confirmados somenteleituraMCP emDEV/PROD. Não é atomicidade global ou QA completa nova. Retomada own/SSR integrada3020622c7/0fd202d31/0fe2d8f10;400focaisadapter/página e93SQL17.5,peer0. Reader fonte20261210150938 aplicado sóDEVcomo20261210153412: duasfunções/hash/ACL corretos,baseline15 intacta,4negativas(pública+privada×anon/authsemclaims),OFFepoch1/semAuth/DML. Geral0fe2 aprovada6.834/0/8 em409arquivos;lint0erros59avisos,TS/build emexecução. Nenhuma flag ativa. [Native16](verificacoes-retomada-dev-d028.json). [Prova](verificacoes-finalizacao-leituras-d028.json).
 
-Cron permanece inalterado. Não assumir que ban/unban1s revoga sessões: docs atuais/SDK/upstream contradizem o comentário legado; versão Auth nativa não foi demonstrada. Sem API oficial porsession_id identificada, admin.signOut exigeJWT. Antes de qualquer exceção, cobrir request/session/entidade e RPC/RLSdiretos; outro login/rota não deve herdar liberação por existir contexto. Evidência SDK offline será consolidada, separada de Auth real.
+Cron permanece inalterado. Não assumir que ban/unban1s revoga sessões: docs atuais/SDK/upstream contradizem o comentário legado; versão Auth nativa não foi demonstrada. Sem API oficial porsession_id identificada, admin.signOut exigeJWT. Antes de qualquer exceção, cobrir request/session/entidade e RPC/RLSdiretos; outro login/rota não deve herdar liberação por existir contexto. Evidência SDK offline consolidada, separada de Auth real. [Contrato](verificacoes-contrato-logout-d028.json). Guard/runner dedicado de ensaioAuth descartável em preparação; nenhuma criação ou ação Auth nativa desse ensaio foi executada.
 
 ## Retomada segura
 
-1. QA85130 concluída e prova final salva:6.723/0/8,TS/lint/build aprovados,browser30. Preservar distinção entre fixtures, Auth nativo anterior e coreOFF/negativas.
+1. ConcluirTS/build e prova final da nova fonte0fe2 apósgeral6.834/0/8/lint0. QA85130/6.723 e browser30 são históricos próprios; novaentregaSSRtem400focais eSQL93 separados.
 2. Manter core DEV OFF e flags desabilitadas. SQL aplicado não deve ser editado; correção futura exige migration própria, sem replay. Não ativar piloto ou funcionários por associação.
 3. Completar Auth/cadastro operacional Matic legítimo e ensaios nativos de concorrência/recuperação, sem efeitos comerciais fictícios em PROD.
 4. Completar compatibilidade de cron/middleware/página/ações auxiliares antes de considerar continuidade operacional pronta; outros writers/finalização continuam gates reais.
 5. Salvar commits/evidências, atualizar esta PR Draft e relatório; preparar release independente somente quando todos os gates forem atendidos. Nenhuma decisão técnica rotineira exige nova aprovação humana.
 
-App85130, scriptfac7f9f85 e provas nativas preservados em commits distintos na branch da PR#4. Corpo da PR acompanha QA6723, quinzeDEV e gates remanescentes; Draft/deployment bloqueado mantidos. [Relatório consolidado](RELATORIO-EXECUTIVO.md) / [plano](PLANO.md) / [decisões](DECISOES.md). Log legado congelado preservado.
+App85130, scriptfac7f9f85 e provas nativas preservados em commits distintos na branch da PR#4. Corpo da PR acompanha QA6723, dezesseisDEV e gates remanescentes; Draft/deployment bloqueado mantidos. [Relatório consolidado](RELATORIO-EXECUTIVO.md) / [plano](PLANO.md) / [decisões](DECISOES.md). Log legado congelado preservado.

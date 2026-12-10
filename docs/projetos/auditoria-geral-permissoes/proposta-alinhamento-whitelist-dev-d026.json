@@ -1,5 +1,5 @@
 {
-  "status": "PROPOSTA_NAO_APLICADA_SEM_AUTORIZACAO_EXECUCAO",
+  "status": "APROVADA_APLICACAO_SOMENTE_DEV",
   "scope": "DEVonly exact2CODE=PROD,zeroAuthcreated,zerochangesCODEorPROD",
   "sourceCode": "src/lib/auth/matic-emails.ts",
   "sourceCodeSha256": "ece62c4ffa3734770ece5f21439e75e1a93c29e4326590d2f5d94ecf020f80ff",
@@ -43,7 +43,9 @@
     "userAttachment": "648f8d2e-faf2-4b49-babb-774c0cdb41a3/Texto colado.txt",
     "lines": "315-322",
     "quote": "Continuam sem autorização de mudança: [...] Substituição da whitelist Matic. [...] Preserve o comportamento existente.",
-    "reason": "Alinhamento altera efetivamente quem passa pelo RLS DEV; permissao aditiva generica nao supersede reserva explicita."
+    "reason": "Alinhamento altera efetivamente quem passa pelo RLS DEV; permissao aditiva generica nao supersede reserva explicita.",
+    "userAnswer": "Autorizar somente alinhamento DEV",
+    "decision": "D-027"
   },
   "pending": [
     "RootfreshMCPconfirmaowner/config/ACL/bodyactualantesqualquerexecucao",
@@ -91,5 +93,24 @@
     "noProductionOrAccountChanges": true,
     "executionRequiresExplicitUserDecision": true,
     "freshMcpBeforeExecution": true
-  }
+  },
+  "rootRehearsal": {
+    "source": "supabase/migrations/20261210135422_alinhar_whitelist_matic_dev.sql",
+    "sourceSHA256": "ed41ab803369027e7fd1f6361480b55924be8116261540e0509e30c1f075512f",
+    "engine": "170005",
+    "checks": [
+      "actualMigrationParser",
+      "oldDEVBody",
+      "alignedBody",
+      "metadataPreserved",
+      "exactRestoration"
+    ],
+    "passed": 5,
+    "failed": 0,
+    "engineGateOnlyInMemory": "170012->170005",
+    "nativeAuth": false,
+    "remote": false,
+    "sourceRollbackHash": "da2cd8ac45a8004793609cae4852d9cec85e53206decb97715af71db844ac33a"
+  },
+  "execution": "PENDENTE_MCP"
 }

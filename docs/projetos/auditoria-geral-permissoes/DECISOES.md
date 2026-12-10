@@ -1,5 +1,11 @@
 # Decisões — Evolução de permissões, desempenho e confiabilidade
 
+## D-027 — Equivalência da whitelist somente DEV
+
+**APROVADO expressamente pelo usuário:** “Autorizar somente alinhamento DEV”, em resposta à proposta concreta registrada na PR#4. A exceção autoriza alinhar somente os dois literais da whitelistSQLDEV à mesma lista operacional CODE=PROD, preservando owner/config/ACL/RLS e sem alterar produção. Não autoriza criar/promover contas técnicas/sintéticas, impersonar funcionário ou ativar matriz/permissões reais. Autenticação legítima é etapa separada.
+
+A proposta/reversão foram ensaiadas localmente emPG17.5; Rootreensaiou migrationfonte20261210135422 exata (gateengine17.12substituído apenas emRAM) e restauração do corpo anterior exata. Aplicação viaMCPsomenteDEVlwsahhiivxewvwlctppx, com preflightcorpo/owner/path/ACL e pós-check imediato; nenhumreset/repair/replay. ScriptDEVEXCLUSIVO deve ser excluído de qualquer pacotePROD. Esta exceção não substitui a whitelist operacional nem amplia usuários autorizados no código/PROD.
+
 ## D-026 — Decisões operacionais aprovadas pelo usuário
 
 09/12/2026. **APROVADAS expressamente pelo usuário na continuidade da meta.** Resolvem as decisões humanas D-004/D-007/D-013 e as concessões iniciais enumeradas abaixo. A implementação e os ensaios continuam sujeitos aos gates D-022; nenhuma ativação de permissões em usuários reais foi autorizada.

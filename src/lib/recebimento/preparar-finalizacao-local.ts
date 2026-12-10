@@ -1,8 +1,21 @@
 import { planejarFinalizacao, type EntradaPlanoFinalizacao } from './plano-finalizacao'
+import type { SupabaseClient } from '@supabase/supabase-js'
 
 /** Leituras fechadas do consumidor; não são autorização nem um recibo de commit. */
 export const LEITURAS_FINALIZACAO = ['recebimento', 'links', 'itens', 'mapeamento_os', 'volumes', 'os', 'classificacao_itens', 'classificacao_sku', 'pausas', 'aprendizado', 'divergencias', 'codigos_divergencias', 'nfes', 'totais'] as const
 export type LeituraFinalizacao = typeof LEITURAS_FINALIZACAO[number]
+
+/** A RPC retorna UM jsonb, não um SETOF sujeito ao limite REST de linhas. */
+export async function lerDadosFinalizacao<K extends LeituraFinalizacao>(client: Pick<SupabaseClient, 'rpc'>, recebimentoId: string, leitura: K, itemId: string | null = null): Promise<{ data: SnapshotFinalizacao[K] | null; error: { code?: string } | null }> {
+  try {
+    const { data, error } = await client.rpc('ler_dados_finalizacao_recebimento', { p_recebimento: recebimentoId, p_leitura: leitura, p_item: itemId })
+    if (error || !Array.isArray(data)) return { data: null, error: { code: typeof error?.code === 'string' ? error.code : undefined } }
+    return { data: data as SnapshotFinalizacao[K], error: null }
+  } catch {
+    // Não registrar transporte/headers/body. A leitura permanece indeterminada.
+    return { data: null, error: null }
+  }
+}
 type ItemValidacao = EntradaPlanoFinalizacao['itensNormais'][number] & { nfe_item_id: string }
 type OsValidacao = EntradaPlanoFinalizacao['registrosOS'][number] & { divergencia_obs: string | null }
 type NfeLink = { nfe_id: string; nfe: { is_os: boolean | null; numero_nf: string | null; volumes_total: number | null; nfe_assistencias: Array<{ id: string; os_oc_numero: string }> } | null }

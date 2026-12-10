@@ -10,7 +10,7 @@ import { isDescricaoVolumeAvulso } from '@/lib/recebimento/volume-avulso'
 import { registroPodeFinalizar } from '@/lib/recebimento/finalizacao'
 import { validarDuracaoManual } from '@/lib/recebimento/correcao-manual-tempo'
 import { existePausaPendente, type PausaRevisavel } from '@/lib/recebimento/pausas-revisao'
-import { criarSnapshotFinalizacao, capturarLeituraFinalizacao, prepararFinalizacaoLocal } from '@/lib/recebimento/preparar-finalizacao-local'
+import { criarSnapshotFinalizacao, capturarLeituraFinalizacao, prepararFinalizacaoLocal, lerDadosFinalizacao } from '@/lib/recebimento/preparar-finalizacao-local'
 
 // Helper: remove leading zeros and trim spaces for matching (02685 -> 2685)
 function normalizeCode(code: string): string {
@@ -73,10 +73,7 @@ export async function POST(
   }])
 
   // Identify which NFs are OS type (to exclude their items from validation)
-  const { data: nfeLinks, error: erroNfeLinks } = await supabase
-    .from('recebimento_nfes')
-    .select('nfe_id, nfe:nfe_id(is_os, numero_nf, volumes_total, nfe_assistencias(id, os_oc_numero))')
-    .eq('recebimento_id', id)
+  const { data: nfeLinks, error: erroNfeLinks } = await lerDadosFinalizacao(supabase, id, 'links')
 
   if (erroNfeLinks || !Array.isArray(nfeLinks)) return falhaLeituraPreValidacao(id, 'nfe_links', erroNfeLinks)
   capturarLeituraFinalizacao(snapshot, 'links', nfeLinks)
@@ -88,10 +85,7 @@ export async function POST(
   )
 
   // Fetch all items with their nfe_item link
-  const { data: itens, error: erroItens } = await supabase
-    .from('recebimento_itens')
-    .select('id, nfe_item_id, volumes_previstos_total, volumes_recebidos_total, divergencia_tipo')
-    .eq('recebimento_id', id)
+  const { data: itens, error: erroItens } = await lerDadosFinalizacao(supabase, id, 'itens')
 
   if (erroItens || !Array.isArray(itens)) return falhaLeituraPreValidacao(id, 'itens', erroItens)
   capturarLeituraFinalizacao(snapshot, 'itens', itens)
@@ -101,10 +95,7 @@ export async function POST(
   const osItemIds = new Set<string>()
   
   if (nfeItemIds.length > 0 && nfeOSIds.size > 0) {
-    const { data: nfeItemsData, error: erroMapeamentoOS } = await supabase
-      .from('nfe_itens')
-      .select('id, nfe_id')
-      .in('id', nfeItemIds)
+    const { data: nfeItemsData, error: erroMapeamentoOS } = await lerDadosFinalizacao(supabase, id, 'mapeamento_os')
 
     if (erroMapeamentoOS || !Array.isArray(nfeItemsData)) return falhaLeituraPreValidacao(id, 'mapeamento_os', erroMapeamentoOS)
     capturarLeituraFinalizacao(snapshot, 'mapeamento_os', nfeItemsData)
@@ -125,10 +116,7 @@ export async function POST(
 
   // Validar com os volumes reais em RAM; só corrigir o cache após itens/OS/pausas aprovados.
   for (const item of itensNormais) {
-    const { data: volumes, error: erroVolumes } = await supabase
-      .from('recebimento_item_volumes')
-      .select('id, recebimento_item_id, volume_numero, qtd_prevista, qtd_recebida')
-      .eq('recebimento_item_id', item.id)
+    const { data: volumes, error: erroVolumes } = await lerDadosFinalizacao(supabase, id, 'volumes', item.id)
 
     if (erroVolumes || !Array.isArray(volumes)) {
       console.error('[LOG][FINALIZAR] Falha na leitura de volumes para pré-validação', {
@@ -165,10 +153,7 @@ export async function POST(
 
   // OS are virtual records in the conference UI. Rebuild their current keys
   // from linked NFes and validate their persisted tracking explicitly here.
-  const { data: osTracking, error: erroOS } = await supabase
-    .from('recebimento_os')
-    .select('os_numero, volumes_previstos, volumes_recebidos, divergencia_tipo, divergencia_obs')
-    .eq('recebimento_id', id)
+  const { data: osTracking, error: erroOS } = await lerDadosFinalizacao(supabase, id, 'os')
   if (erroOS || !Array.isArray(osTracking)) return falhaLeituraPreValidacao(id, 'os_tracking', erroOS)
   capturarLeituraFinalizacao(snapshot, 'os', osTracking)
   const osTrackingMap = new Map((osTracking || []).map(os => [os.os_numero, os]))
@@ -216,15 +201,8 @@ export async function POST(
     .map(link => link.nfe_id)
   if (nfeNormaisIds.length > 0) {
     const [{ data: nfeItensNormais, error: erroClassificacaoItens }, { data: skus, error: erroClassificacaoSku }] = await Promise.all([
-      supabase
-        .from('nfe_itens')
-        .select('id, nfe_id, codigo_produto, descricao, quantidade')
-        .in('nfe_id', nfeNormaisIds)
-        .limit(10000),
-      supabase
-        .from('matic_sku')
-        .select('ref_meia, ref_inteira')
-        .or('ref_meia.not.is.null,ref_inteira.not.is.null'),
+      lerDadosFinalizacao(supabase, id, 'classificacao_itens'),
+      lerDadosFinalizacao(supabase, id, 'classificacao_sku'),
     ])
     if (erroClassificacaoItens || !Array.isArray(nfeItensNormais)) return falhaLeituraPreValidacao(id, 'classificacao_itens', erroClassificacaoItens)
     if (erroClassificacaoSku || !Array.isArray(skus)) return falhaLeituraPreValidacao(id, 'classificacao_sku', erroClassificacaoSku)
@@ -250,11 +228,7 @@ export async function POST(
 
   // Preservar a prioridade dos erros: itens normais, OS e então pausas.
   // Falha de leitura não equivale a nenhuma pausa: rejeitar antes de qualquer DML.
-  const { data: pausasLidas, error: erroPausas } = await supabase
-    .from('recebimento_pausas')
-    .select('*')
-    .eq('recebimento_id', id)
-    .order('inicio_pausa', { ascending: true })
+  const { data: pausasLidas, error: erroPausas } = await lerDadosFinalizacao(supabase, id, 'pausas')
   if (erroPausas || !Array.isArray(pausasLidas)) {
     console.error('[LOG][FINALIZAR] Falha na leitura de pausas para pré-validação', {
       recebimentoId: id,
@@ -272,19 +246,12 @@ export async function POST(
   }
 
   // Aprendizado é aplicado sequencialmente SOMENTE dentro da transação.
-  const { data: itensCompletos, error: erroAprendizado } = await supabase
-    .from('recebimento_itens')
-    .select('nfe_item_id, volumes_por_item, corredor_final, nivel_final, prateleira_final, nfe_itens!inner (codigo_produto)')
-    .eq('recebimento_id', id)
+  const { data: itensCompletos, error: erroAprendizado } = await lerDadosFinalizacao(supabase, id, 'aprendizado')
   if (erroAprendizado || !Array.isArray(itensCompletos)) return falhaLeituraPreValidacao(id, 'aprendizado', erroAprendizado)
   capturarLeituraFinalizacao(snapshot, 'aprendizado', itensCompletos)
 
   // Consolidar divergências para "Problemas do recebimento"
-  const { data: itensDivergencias, error: erroDivergencias } = await supabase
-    .from('recebimento_itens')
-    .select('divergencia_tipo, divergencia_obs, nfe_item_id')
-    .eq('recebimento_id', id)
-    .not('divergencia_tipo', 'is', null)
+  const { data: itensDivergencias, error: erroDivergencias } = await lerDadosFinalizacao(supabase, id, 'divergencias')
 
   if (erroDivergencias || !Array.isArray(itensDivergencias)) return falhaLeituraPreValidacao(id, 'divergencias', erroDivergencias)
   capturarLeituraFinalizacao(snapshot, 'divergencias', itensDivergencias)
@@ -294,10 +261,7 @@ export async function POST(
   const codigosMap = new Map<string, string>()
   
   if (divergenciaItemIds.length > 0) {
-    const { data: nfeItems, error: erroCodigos } = await supabase
-      .from('nfe_itens')
-      .select('id, codigo_produto')
-      .in('id', divergenciaItemIds)
+    const { data: nfeItems, error: erroCodigos } = await lerDadosFinalizacao(supabase, id, 'codigos_divergencias')
     
     if (erroCodigos || !Array.isArray(nfeItems)) return falhaLeituraPreValidacao(id, 'codigos_divergencias', erroCodigos)
     capturarLeituraFinalizacao(snapshot, 'codigos_divergencias', nfeItems)
@@ -342,10 +306,7 @@ export async function POST(
   }
 
   // Get NFe numbers and total weight
-  const { data: nfesData, error: erroNfes } = await supabase
-    .from('recebimento_nfes')
-    .select('nfe:nfe_id(numero_nf, peso_total, volumes_total)')
-    .eq('recebimento_id', id)
+  const { data: nfesData, error: erroNfes } = await lerDadosFinalizacao(supabase, id, 'nfes')
 
   if (erroNfes || !Array.isArray(nfesData)) return falhaLeituraPreValidacao(id, 'nfes', erroNfes)
   capturarLeituraFinalizacao(snapshot, 'nfes', nfesData)
@@ -363,10 +324,7 @@ export async function POST(
   }, 0)
 
   // Calcular volumes totais a partir dos itens recebidos
-  const { data: itensRecebidos, error: erroTotais } = await supabase
-    .from('recebimento_itens')
-    .select('volumes_recebidos_total')
-    .eq('recebimento_id', id)
+  const { data: itensRecebidos, error: erroTotais } = await lerDadosFinalizacao(supabase, id, 'totais')
   
   if (erroTotais || !Array.isArray(itensRecebidos)) return falhaLeituraPreValidacao(id, 'totais', erroTotais)
   capturarLeituraFinalizacao(snapshot, 'totais', itensRecebidos)

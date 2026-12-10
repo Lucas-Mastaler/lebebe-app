@@ -4,6 +4,8 @@ import { createClient } from '@/lib/supabase/server'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
 import { isDescricaoVolumeAvulso } from '@/lib/recebimento/volume-avulso'
 import { listarPausas } from '@/lib/recebimento/pausas-revisao'
+import { fronteiraTemporalRecebimentoHabilitada } from '@/lib/recebimento/acesso-temporal'
+import type { SkuDetalheRecebimento } from '@/lib/auth/sessao-confiavel'
 
 // Helper: remove leading zeros and trim spaces for matching (02685 -> 2685)
 function normalizeCode(code: string): string {
@@ -66,7 +68,8 @@ export async function GET(
     return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
   }
   const { id } = await params
-  const negativa = await exigirPermissaoRecebimento('recebimento.visualizar','/recebimento/[id]', { tipo: 'detailentity', recebimentoId: id })
+  const leitor = fronteiraTemporalRecebimentoHabilitada() ? (await import('@/lib/auth/sessao-confiavel')).criarLeitorSessaoConfiavelPorRequisicao() : undefined
+  const negativa = await exigirPermissaoRecebimento('recebimento.visualizar','/recebimento/[id]', { tipo: 'detailentity', recebimentoId: id }, leitor)
   if (negativa) return negativa
 
   const supabase = await createClient()
@@ -144,9 +147,17 @@ export async function GET(
 
   // Fetch all matic_sku info (match ref_meia or ref_inteira with NF codigo_produto)
   // Normalize codes: remove leading zeros (02685 -> 2685)
-  const { data: allSkus } = await supabase
-    .from('matic_sku')
-    .select('codigo_produto, ref_meia, ref_inteira, descricao, corredor_sugerido, nivel_sugerido, prateleira_sugerida, volumes_por_item')
+  let allSkus: readonly SkuDetalheRecebimento[] | null
+  if (leitor) {
+    const chamada = await leitor.comCatalogoAutenticado(id, cap => cap.executar())
+    const resultado = chamada.ok ? chamada.valor : chamada
+    if (!resultado.ok) return NextResponse.json({ error: 'Não foi possível confirmar o catálogo deste recebimento' }, { status: resultado.status, headers: { 'Cache-Control': 'no-store' } })
+    allSkus = resultado.dados
+  } else {
+    const { data } = await supabase.from('matic_sku')
+      .select('codigo_produto, ref_meia, ref_inteira, descricao, corredor_sugerido, nivel_sugerido, prateleira_sugerida, volumes_por_item')
+    allSkus = data
+  }
 
   // Build map: normalized code -> SKU data
   // For each SKU, add entries for both ref_meia and ref_inteira (if present)

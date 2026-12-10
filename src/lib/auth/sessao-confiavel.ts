@@ -67,6 +67,7 @@ export function criarLeitorSessaoConfiavelPorRequisicao() {
   let vigente: (() => boolean) | undefined
   let enviar: ((config: ConfigLab, comando: ComandoConferenciaLab) => Promise<ResultadoConferenciaLab>) | undefined
   let enviarDelta: ((config: ConfigLab, comando: ComandoDeltaContinuidade, consulta: boolean) => Promise<ResultadoDeltaContinuidade>) | undefined
+  let enviarCatalogo: ((config: ConfigLab, recebimentoId: string) => Promise<ResultadoCatalogoRecebimento>) | undefined
   let enviarContexto: ((config: ConfigLab, recebimentoId: string) => Promise<ResultadoContextoRecebimento>) | undefined
   let enviarRetomada: ((config: ConfigLab, recebimentoId: string) => Promise<ResultadoRetomadaRecebimento>) | undefined
   let enviarJanela: ((config: ConfigLab) => Promise<ResultadoJanelaRecebimento>) | undefined
@@ -80,6 +81,7 @@ export function criarLeitorSessaoConfiavelPorRequisicao() {
     vigente = () => role === 'authenticated' && expValida(exp)
     enviar = (config, comando) => enviarConferenciaLab(token, exp, config, comando)
     enviarDelta = (config, comando, consulta) => enviarDeltaContinuidade(token, exp, config, comando, consulta)
+    enviarCatalogo = (config, recebimentoId) => consultarCatalogoRecebimento(token, exp, config, recebimentoId)
     enviarContexto = (config, recebimentoId) => consultarContextoRecebimento(token, exp, config, recebimentoId)
     enviarRetomada = (config, recebimentoId) => consultarRetomadaRecebimento(token, exp, config, recebimentoId)
     enviarJanela = config => consultarJanelaRecebimento(token, exp, config)
@@ -203,6 +205,26 @@ export function criarLeitorSessaoConfiavelPorRequisicao() {
       try { valor = await callback(capacidade) } catch { falhou = true } finally { ativa = false }
       const resultado = envio ? await envio : undefined
       if (falhou) return falhaJanela()
+      if (resultado && !resultado.ok) return resultado
+      return Object.freeze({ ok: true, valor: valor as T })
+    },
+    async comCatalogoAutenticado<T>(recebimentoId: string, callback: (capacidade: CapacidadeCatalogoRecebimento) => Promise<T>): Promise<ResultadoCallbackCatalogo<T>> {
+      const config = configurarLab()
+      if (!config || !uuidValido(recebimentoId) || typeof callback !== 'function') return falhaCatalogo()
+      const id = recebimentoId.toLowerCase()
+      const identidade = await obter()
+      if (!identidade.ok) return identidade
+      if (!enviarCatalogo || !vigente?.()) return negar(401) as FalhaSessao
+      const enviarVinculado = enviarCatalogo
+      let ativa = true, envio: Promise<ResultadoCatalogoRecebimento> | undefined
+      const capacidade = Object.freeze({ identidade, executar: () => {
+        if (!ativa) return Promise.resolve(falhaCatalogo())
+        return envio ??= enviarVinculado(config, id)
+      } })
+      let valor: T | undefined, falhou = false
+      try { valor = await callback(capacidade) } catch { falhou = true } finally { ativa = false }
+      const resultado = envio ? await envio : undefined
+      if (falhou) return falhaCatalogo()
       if (resultado && !resultado.ok) return resultado
       return Object.freeze({ ok: true, valor: valor as T })
     },
@@ -797,4 +819,41 @@ async function consultarContextoRecebimento(token: string, exp: number, config: 
     if (!registro(data) || !chaves(data, ['recebimento_id','contexto_id','permitido']) || data.recebimento_id !== recebimentoId || typeof data.permitido !== 'boolean' || !(data.contexto_id === null || uuidValido(data.contexto_id)) || data.permitido !== (data.contexto_id !== null)) return falhaContexto()
     return Object.freeze({ ok: true, recebimentoId, contextoId: data.contexto_id, permitido: data.permitido })
   } catch { return falhaContexto() }
+}
+
+export type SkuDetalheRecebimento = Readonly<{codigo_produto:string;ref_meia:string|null;ref_inteira:string|null;descricao:string;corredor_sugerido:string|null;nivel_sugerido:string|null;prateleira_sugerida:string|null;volumes_por_item:number}>
+type FalhaCatalogoRecebimento = Readonly<{ ok: false; status: 403 | 503; motivo: 'catalogo_negada' | 'catalogo_indisponivel' }>
+export type ResultadoCatalogoRecebimento = Readonly<{ ok: true; recebimentoId: string; dados: readonly SkuDetalheRecebimento[] }> | FalhaSessao | FalhaCatalogoRecebimento
+export type CapacidadeCatalogoRecebimento = Readonly<{
+  identidade: Extract<ResultadoSessaoConfiavel, { ok: true }>; executar: () => Promise<ResultadoCatalogoRecebimento>
+}>
+type ResultadoCallbackCatalogo<T> = Readonly<{ ok: true; valor: T }> | FalhaSessao | FalhaCatalogoRecebimento
+const falhaCatalogo = (): FalhaCatalogoRecebimento => Object.freeze({ ok: false, status: 503, motivo: 'catalogo_indisponivel' })
+async function consultarCatalogoRecebimento(token: string, exp: number, config: ConfigLab, recebimentoId: string): Promise<ResultadoCatalogoRecebimento> {
+  if (!configurarLab()) return falhaCatalogo()
+  if (!expValida(exp)) return negar(401) as FalhaSessao
+  const rpc = 'consultar_catalogo_detalhe_recebimento'
+  try {
+    const corpo = JSON.stringify({ p_recebimento: recebimentoId })
+    const transporte: typeof fetch = (input, init) => {
+      const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url), h = new Headers(init?.headers)
+      if (!configurarLab() || !expValida(exp) || url.origin !== config.url || url.pathname !== '/rest/v1/rpc/' + rpc || url.search || url.username || url.password || url.hash
+        || init?.method !== 'POST' || init.body !== corpo || h.get('Authorization') !== 'Bearer ' + token || h.get('apikey') !== config.chavePublica) throw Error('transporte_lab_nao_confirmado')
+      return fetch(input, { ...init, redirect: 'error' })
+    }
+    const client = criarClienteRpc(config.url, config.chavePublica, { accessToken: async () => token,
+      auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false }, global: { fetch: transporte } })
+    const { data, error, status } = await client.rpc(rpc, { p_recebimento: recebimentoId })
+    if (!configurarLab()) return falhaCatalogo()
+    if (!expValida(exp)) return negar(401) as FalhaSessao
+    if (error) {
+      if (status === 403 && error.code === 'PT403') return Object.freeze({ ok: false, status: 403, motivo: 'catalogo_negada' })
+      return falhaCatalogo()
+    }
+    if (!Array.isArray(data) || !data.every(v => registro(v)
+      && chaves(v,['codigo_produto','ref_meia','ref_inteira','descricao','corredor_sugerido','nivel_sugerido','prateleira_sugerida','volumes_por_item'])
+      && typeof v.codigo_produto === 'string' && typeof v.descricao === 'string' && Number.isSafeInteger(v.volumes_por_item)
+      && [v.ref_meia,v.ref_inteira,v.corredor_sugerido,v.nivel_sugerido,v.prateleira_sugerida].every(c => c === null || typeof c === 'string'))) return falhaCatalogo()
+    return Object.freeze({ ok: true, recebimentoId, dados: Object.freeze(data.map(v => Object.freeze({ ...v }))) })
+  } catch { return falhaCatalogo() }
 }

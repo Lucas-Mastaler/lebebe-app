@@ -91,6 +91,7 @@ describe('D026: horário puro, sem Auth/DB, grants ou consumidores operacionais'
     null, undefined, {}, { ...entrada(), agora: new Date('invalid') }, { ...entrada(), agora: new Date('+012000-12-09T15:00:00.000Z') }, { ...entrada(), leitura: 'desconhecida' },
     { ...entrada(), requisitos: {} }, { ...entrada(), atorId: '' }, { ...entrada(), pedido: { tipo: 'qualquer', escopo } },
     { ...entrada(), janelasPerfil: [janela(), janela()] }, { ...entrada(), ampliacoes: [ampliacao(), ampliacao()] },
+    { ...entrada(), janelasPerfil: [janela(), janela({ tipo: 'sabado' })] },
     { ...entrada(), janelasPerfil: [janela({ horaFim: '08:00:00' })] }, { ...entrada(), janelasPerfil: [janela({ horaInicio: null })] },
     { ...entrada(), ampliacoes: [{ ...ampliacao(), dataInicio: undefined }] },
     { ...entrada(), ampliacoes: [ampliacao({ dataFim: '2026-02-30' })] },
@@ -126,6 +127,20 @@ describe('D026: horário puro, sem Auth/DB, grants ou consumidores operacionais'
     expect(avaliarAcessoTemporal(continuar({ contexto: contexto({ fluxoAindaValido: false }) }))).toEqual(negado('fluxo_invalido'))
   })
   it.each([
+    { janelasPerfil: [] }, { janelasPerfil: [janela({ id: 'outra-janela' })] },
+    { janelasPerfil: [janela({ ativo: false, horaInicio: null, horaFim: null })] },
+    { janelasPerfil: [janela({ tipo: 'sabado' })] },
+  ])('perfil ativo não basta sem origem existente/ativa e compatível com o aceite: %#', ({ janelasPerfil }) => {
+    expect(avaliarAcessoTemporal(continuar({ janelasPerfil }))).toEqual(negado('origem_revogada'))
+  })
+  it('origem de perfil permanece válida após o cutoff e em outro dia; verifica o instante do aceite', () => {
+    expect(avaliarAcessoTemporal(continuar())).toMatchObject({ permitido: true, podeIniciar: false, modo: 'continuidade' })
+    expect(avaliarAcessoTemporal(continuar({ agora: new Date('2026-12-12T23:00:00.000Z') }))).toMatchObject({ permitido: true, podeIniciar: false, modo: 'continuidade' })
+  })
+  it('editar horários da faixa ativa não revoga retroativamente a janela comprovada no recibo', () => {
+    expect(avaliarAcessoTemporal(continuar({ janelasPerfil: [janela({ horaInicio: '19:30:00', horaFim: '20:30:00' })] }))).toMatchObject({ permitido: true, podeIniciar: false, modo: 'continuidade' })
+  })
+  it.each([
     { ...contexto(), prova: { ...contexto().prova, tipo: 'pagina_aberta' } },
     { ...contexto(), prova: { ...contexto().prova, tipo: 'estado_aberto' } },
     { ...contexto(), prova: { ...contexto().prova, metodo: 'GET' } },
@@ -159,6 +174,12 @@ describe('D026: horário puro, sem Auth/DB, grants ou consumidores operacionais'
       expect(avaliarAcessoTemporal({ ...e, ampliacoes: [origem] })).toEqual(negado('origem_revogada'))
     }
     expect(avaliarAcessoTemporal({ ...e, ampliacoes: [] })).toEqual(negado('origem_revogada'))
+    expect(avaliarAcessoTemporal({ ...e, ampliacoes: [{ ...a, usuarioId: 'outro-ator' }] })).toEqual(negado('origem_revogada'))
+    // A vigência e as horas aceitas são fatos do recibo confiável, não da versão
+    // atual editada pelo administrador. O acesso novo segue a faixa atual.
+    const editada = { ...a, dataInicio: '2026-12-10', dataFim: '2026-12-20', horaInicio: '08:00:00', horaFim: '09:00:00' }
+    expect(avaliarAcessoTemporal({ ...e, ampliacoes: [editada] })).toMatchObject({ permitido: true, podeIniciar: false, modo: 'continuidade' })
+    expect(avaliarAcessoTemporal({ ...e, ampliacoes: [editada], pedido: { tipo: 'iniciar', escopo } })).toEqual(negado('fora_da_janela'))
   })
   it('não inventa TTL: recibo existente e fluxo ainda comprovadamente válido não expiram só pela idade', () => {
     expect(avaliarAcessoTemporal(continuar({ agora: new Date('2027-01-01T23:00:00.000Z') }))).toMatchObject({ permitido: true, modo: 'continuidade', podeIniciar: false })

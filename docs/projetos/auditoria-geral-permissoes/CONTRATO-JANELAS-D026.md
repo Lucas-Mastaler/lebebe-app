@@ -283,10 +283,20 @@ Persistência/adapters ainda necessários:
   em comprovação. Autenticação e vínculo entre UUID Auth e usuário do aplicativo
   são responsabilidades do adapter confiável.
 - Persistir origem e histórico suficientes para comprovar a janela na aceitação.
+  Em origem de perfil, carregar a faixa por ID mesmo se for de outro dia; perfil
+  ativo não substitui origem existente/ativa. O tipo corresponde ao dia do aceite;
+  data/horas aceitas vêm do snapshot confiável, sem negar por cutoff ou edição
+  normal da faixa corrente. Alterar datas/horas sem revogação explícita também
+  não reescreve retroativamente o aceite de uma ampliação. A faixa atual continua
+  sendo autoridade para novos inícios, e o recibo precisa de prova de servidor.
   Alteração/revogação da origem não pode ser disfarçada de expiração natural.
   Contexto baseado em ampliação precisa da origem preservada e não revogada;
   faltar a origem nega. Expiração por data/hora barra novos inícios, preservando
   somente a conclusão legitimamente comprovada e ainda válida.
+  O writer canônico `20261209215513_perfis_legados_transacionais.sql:90–96`
+  usa upsert por perfil/tipo, preservando o ID; não troca a identidade da faixa
+  em um save comum. A persistência futura precisa garantir o recibo histórico
+  confiável antes de qualquer consumo; o avaliador puro não o autentica sozinho.
 - Em horário normal, acesso regular continua sendo decidido por perfil/união:
   contexto antigo não é a fonte desse acesso nem remove direitos regulares.
   Fora do horário, nenhum contexto revogado/encerrado ou escopo/ator divergente

@@ -96,6 +96,7 @@ function entradaValida(v: unknown): v is EntradaAcessoTemporal {
     && umDe(v.leitura, ['ok', 'falha']) && REQUISITOS.every(k => typeof requisitos[k] === 'boolean')
     && Array.isArray(v.janelasPerfil) && Array.from(v.janelasPerfil).every(janelaValida)
     && new Set(v.janelasPerfil.map(j => j.tipo)).size === v.janelasPerfil.length
+    && new Set(v.janelasPerfil.map(j => j.id)).size === v.janelasPerfil.length
     && Array.isArray(v.ampliacoes) && Array.from(v.ampliacoes).every(ampliacaoValida)
     && new Set(v.ampliacoes.map(a => a.id)).size === v.ampliacoes.length
     && objeto(v.pedido) && umDe(v.pedido.tipo, ['iniciar', 'continuar']) && escopoValido(v.pedido.escopo)
@@ -158,12 +159,19 @@ export function avaliarAcessoTemporal(entrada: unknown): DecisaoAcessoTemporal {
   if (c.revogadoEm !== null) return negar('contexto_revogado')
   if (c.encerradoEm !== null) return negar('contexto_encerrado')
   if (!c.fluxoAindaValido) return negar('fluxo_invalido')
-  if (c.origem.tipo === 'ampliacao') {
+  if (c.origem.tipo === 'perfil') {
+    const id = c.origem.janelaId
+    const origem = entrada.janelasPerfil.find(j => j.id === id)
+    const inicio = momentoBrt(new Date(c.prova.aceitoEm))
+    // A identidade e o tipo da faixa continuam válidos. As horas autorizadas
+    // são do recibo: editar a faixa corrente não revoga trabalho retroativamente.
+    if (!origem?.ativo || origem.tipo !== inicio.tipo) return negar('origem_revogada')
+  } else {
     const id = c.origem.ampliacaoId
     const origem = entrada.ampliacoes.find(a => a.id === id && a.usuarioId === entrada.atorId)
-    // Expiração natural não revoga trabalho aceito. Revogação/ausência da
-    // autorização ou prova de início fora de sua vigência não permitem continuar.
-    if (!origem || !ampliacaoCobreInstante(origem, new Date(c.prova.aceitoEm))) return negar('origem_revogada')
+    // O recibo comprova a vigência no aceite. Expirar/editar horários e datas
+    // não é revogação; ausência, retirada ou revogação explícita da origem negam.
+    if (!origem || !origem.ativo || origem.revogadaEm !== null) return negar('origem_revogada')
   }
   return { permitido: true, podeIniciar: false, modo: 'continuidade', contextoId: c.id }
 }

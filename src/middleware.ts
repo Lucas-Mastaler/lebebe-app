@@ -95,6 +95,11 @@ export async function middleware(request: NextRequest) {
           response.cookies.getAll().forEach(cookie => indisponivel.cookies.set(cookie))
           return indisponivel
         }
+        if (continuidade === 'fora_do_escopo') {
+          const negada = new NextResponse('Fora do horário permitido para iniciar esta operação', { status: 403, headers: { 'Cache-Control': 'no-store' } })
+          response.cookies.getAll().forEach(cookie => negada.cookies.set(cookie))
+          return negada
+        }
         if (continuidade !== 'permitido') {
           const hojeBRT = getDataHojeBRT()
           console.log(`[MIDDLEWARE-AUTO-LOGOUT] Desconectando ${user.email} - passou das 19h BRT (${hojeBRT}) e não foi desconectado hoje`)

@@ -46,17 +46,20 @@ it('503 conserva cookies que o SDK renovou neste mesmo contexto', async () => {
   const result = await run()
   expect(result.status).toBe(503); expect(result.cookies.get('sb-fixture-auth-token')?.value).toBe('refreshed-fixture'); expect(m.signOut).not.toHaveBeenCalled()
 })
-it('contexto negado mantém o logout legado e seu marcador', async () => {
+it('contexto negado recusa requisição e preserva sessão sem marcador autorizador', async () => {
   fetchMock.mockResolvedValue(new Response('{"permitido":false}', { status: 200 }))
   fetchMock.mockResolvedValueOnce(new Response('{"permitido":false}', { status: 200 })).mockResolvedValueOnce(new Response(JSON.stringify({ recebimento_id: rec, permitido: false }), { status: 200 }))
   const result = await run()
-  expect(result.status).toBe(307); expect(result.headers.get('location')).toContain('/login?auto_logout=true'); expect(m.signOut).toHaveBeenCalledTimes(1); expect(result.cookies.get('auto_logout_date')?.value).toBe('2033-05-18')
+  expect(result.status).toBe(403); expect(result.headers.get('Cache-Control')).toBe('no-store'); expect(m.signOut).not.toHaveBeenCalled(); expect(result.cookies.has('auto_logout_date')).toBe(false)
 })
 it.each(['/recebimento', '/inicio', `/recebimento/${rec}/other`])('outra rota %s não herda o contexto', async path => {
-  expect((await run(path)).status).toBe(307); expect(m.signOut).toHaveBeenCalledTimes(1); expect(fetchMock).not.toHaveBeenCalled()
+  expect((await run(path)).status).toBe(403); expect(m.signOut).not.toHaveBeenCalled(); expect(fetchMock).toHaveBeenCalledTimes(1)
 })
 it('POST/Server Action do detalhe não herda autorização de navegação', async () => {
-  expect((await run(undefined, 'POST')).status).toBe(307); expect(m.signOut).toHaveBeenCalledTimes(1); expect(fetchMock).not.toHaveBeenCalled()
+  expect((await run(undefined, 'POST')).status).toBe(403); expect(m.signOut).not.toHaveBeenCalled(); expect(fetchMock).toHaveBeenCalledTimes(1)
+})
+it('listagem depois19h mas dentro da janela atual é avaliada sem contexto global',async()=>{
+ fetchMock.mockResolvedValue(Response.json({permitido:true}));expect((await run('/recebimento')).status).toBe(200);expect(m.signOut).not.toHaveBeenCalled();expect(fetchMock).toHaveBeenCalledTimes(1)
 })
 it('usuário explicitamente inativo é desconectado antes de qualquer consulta de continuidade', async () => {
   m.single.mockResolvedValue({ data: { ativo: false, role: 'consultora' }, error: null })

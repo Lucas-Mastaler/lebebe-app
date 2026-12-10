@@ -17,11 +17,11 @@ function chavePublicaValida(chave: string | undefined): chave is string {
   } catch { return false }
 }
 
-export type DecisaoMiddlewareRecebimento = 'legado' | 'permitido' | 'negado' | 'indisponivel'
+export type DecisaoMiddlewareRecebimento = 'legado' | 'permitido' | 'negado' | 'fora_do_escopo' | 'indisponivel'
 
-// Somente a página exata de uma entidade. Não abre listagens, APIs, prefixos,
-// Server Actions (POST), outra entidade ou outro módulo. A página e cada
-// comando ainda aplicam seus próprios guards; este resultado só evita logout.
+// Janela atual legítima evita o corte fixo das19h; fora dela somente GET da
+// entidade comprovada pode avançar. Outra rota/comando recebe403 sem destruir
+// uma sessão que ainda pode servir à conclusão. Nenhuma busca global de contexto.
 export async function consultarContinuidadeMiddleware(
   method: string,
   pathname: string,
@@ -33,8 +33,6 @@ export async function consultarContinuidadeMiddleware(
     || env.LEBEBE_ENV !== 'development' || env.LEBEBE_EXPECTED_SUPABASE_REF !== 'lwsahhiivxewvwlctppx'
     || env.NEXT_PUBLIC_SUPABASE_URL !== DEV_URL || env.LEBEBE_CONTINUIDADE_RECEBIMENTO_LAB !== 'true') return 'legado'
   const match = detalhe.exec(pathname)
-  if (method !== 'GET' || !match) return 'legado'
-  const recebimento = match[1].toLowerCase()
   const chave = env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   if (!chavePublicaValida(chave) || !usuario.email || !uuid.test(usuario.id)) return 'indisponivel'
   try {
@@ -67,10 +65,12 @@ export async function consultarContinuidadeMiddleware(
     const janela = await consultar('consultar_janela_recebimento', {})
     if (!janela || Object.keys(janela).join(',') !== 'permitido' || typeof janela.permitido !== 'boolean') return 'indisponivel'
     if (janela.permitido) return 'permitido'
+    if (method !== 'GET' || !match) return 'fora_do_escopo'
+    const recebimento = match[1].toLowerCase()
     const retomada = await consultar('consultar_retomada_recebimento', { p_recebimento: recebimento })
     if (!retomada || Object.keys(retomada).sort().join(',') !== 'permitido,recebimento_id'
       || retomada.recebimento_id !== recebimento || typeof retomada.permitido !== 'boolean') return 'indisponivel'
-    return retomada.permitido ? 'permitido' : 'negado'
+    return retomada.permitido ? 'permitido' : 'fora_do_escopo'
   } catch {
     // Nenhum token, SQL ou resposta bruta em logs. Falha fecha a requisição,
     // preservando a sessão para reconciliar sem perder trabalho em andamento.

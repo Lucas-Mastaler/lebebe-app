@@ -28,14 +28,19 @@ it('janela ordinária preserva só a navegação pedida, SAMEJWT e sem buscar co
 })
 it.each([true, false])('fora da janela consulta somente a entidade exata e retorna contexto=%j', async permitido => {
   request.mockResolvedValueOnce(json({ permitido: false })).mockResolvedValueOnce(json({ recebimento_id: id(5), permitido }))
-  expect(await run()).toBe(permitido ? 'permitido' : 'negado')
+  expect(await run()).toBe(permitido ? 'permitido' : 'fora_do_escopo')
   expect(request).toHaveBeenLastCalledWith(expect.stringContaining('/consultar_retomada_recebimento'), expect.objectContaining({ body: JSON.stringify({ p_recebimento: id(5) }), headers: expect.objectContaining({ Authorization: 'Bearer fixture-token' }) }))
 })
-it.each(['/recebimento', '/recebimento/novo', '/recebimento/garbage', `/recebimento/${id(5)}/editar`, `/api/recebimento/${id(5)}`, '/inicio', '/pedidos'])('rota %s não ganha preservação nem consulta Auth/SQL', async path => {
-  expect(await run(path)).toBe('legado'); expect(auth.getSession).not.toHaveBeenCalled(); expect(request).not.toHaveBeenCalled()
+it.each(['/recebimento', '/recebimento/novo', '/recebimento/garbage', `/recebimento/${id(5)}/editar`, `/api/recebimento/${id(5)}`, '/inicio', '/pedidos'])('rota %s fora da janela é negada sem procurar contexto global', async path => {
+  request.mockResolvedValue(json({ permitido: false }))
+  expect(await run(path)).toBe('fora_do_escopo'); expect(auth.getSession).toHaveBeenCalledTimes(1); expect(request).toHaveBeenCalledTimes(1)
 })
 it.each(['POST', 'PATCH', 'DELETE', 'HEAD'])('%s nunca herda a autorização da página', async method => {
-  expect(await run(undefined, method)).toBe('legado'); expect(auth.getSession).not.toHaveBeenCalled()
+  request.mockResolvedValue(json({ permitido: false }))
+  expect(await run(undefined, method)).toBe('fora_do_escopo'); expect(request).toHaveBeenCalledTimes(1)
+})
+it('listagem dentro da janela verdadeira evita corte fixo sem consultar contexto',async()=>{
+ expect(await run('/recebimento')).toBe('permitido');expect(request).toHaveBeenCalledTimes(1);expect(String(request.mock.calls[0][0])).toContain('/consultar_janela_recebimento')
 })
 it.each([['NODE_ENV', 'production'], ['VERCEL', '1'], ['VERCEL_ENV', 'preview'], ['LEBEBE_ENV', 'production'], ['LEBEBE_EXPECTED_SUPABASE_REF', 'foreign'], ['NEXT_PUBLIC_SUPABASE_URL', 'https://foreign.supabase.co'], ['LEBEBE_CONTINUIDADE_RECEBIMENTO_LAB', 'false']])('gate %s impede transporte inclusive produção', async (key, value) => {
   vi.stubEnv(key, value); expect(await run()).toBe('legado'); expect(auth.getSession).not.toHaveBeenCalled(); expect(request).not.toHaveBeenCalled()

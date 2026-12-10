@@ -7,7 +7,7 @@ detalhado de cada um vive em `<slug>/STATUS.md`; não duplique aqui.
 
 | Projeto | Status | Fase atual | Entrada |
 |---|---|---|---|
-| auditoria-geral-permissoes | EM_EXECUCAO | D-026: 92 capacidades candidatas/legado; 12 migrations DEV/4 PROD C e 7 pacotes; QA941 = 6.316/0/8 PG17.5 + TS/lint/build; UI de horários preparatória/QAs fixtures; A3/A6/A7 com gates próprios | [STATUS.md](auditoria-geral-permissoes/STATUS.md) |
+| auditoria-geral-permissoes | EM_EXECUCAO | D-028 em execução; 92 capacidades candidatas/legado; 15 migrations DEV/5 PROD e9pacotes; QA851=6.723/0/8+TS/lint/build; continuidadeDEV/OFF, retomada SSR e CON005 em avanço; ativação real reservada | [STATUS.md](auditoria-geral-permissoes/STATUS.md) |
 | confidencialidade-custos | EM_EXECUCAO | Fase 2 validada e publicada | [STATUS.md](confidencialidade-custos/STATUS.md) |
 | prancheta-virtual | EM_EXECUCAO | D-031/D-032 publicados; ajustes visuais D-033 no commit 6b9877d, READY em lebebe.cloud; homologação humana pendente | [STATUS.md](prancheta-virtual/STATUS.md) |
 | mere-ia | EM_EXECUCAO | D-020: cinco reais analisados; 2 sintéticos válidos; 8 tentativas; revisão humana pendente, Fase 1C não aprovada | [STATUS.md](mere-ia/STATUS.md) |

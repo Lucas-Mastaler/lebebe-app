@@ -2,6 +2,13 @@
 
 **Estado do planejamento:** DEFINIDO — D-021/D-022 em execução; publicação condicionada por pacote, permissões reais em legado.
 
+## Lote técnico D-028 em execução
+
+- [x] Reproduzir/corrigir seis leituras inconclusivas de finalização em99ee3b3ce:53antigos/24falhas antes,77/0 depois e lint0; nenhum DML/provedor real.
+- [ ] Integrar consulta factual de retomada e SSR específico, preservando guards e ausência de mint/atividade noGET.
+- [ ] Validar núcleo/readAdapter/SSR integrado com testes/TypeScript/lint/build e peer; não atribuir QA851 a novo código.
+- [ ] Concluir fronteiras API/DB diretas e contrato de logout seletivo antes de qualquer exceção cron/middleware; sem skip global ou APIinventada.
+
 ## Marco vigente D-021/D-022
 
 As restrições históricas abaixo são lidas à luz da autorização mais recente D-022. Checkboxes das fases inteiras não são encerrados por homologação parcial.

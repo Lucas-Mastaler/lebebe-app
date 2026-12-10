@@ -1,5 +1,13 @@
 # Decisões — Evolução de permissões, desempenho e confiabilidade
 
+## D-028 — Retomada factual e falha fechada na pré-validação
+
+10/12/2026. **Decisão técnica dentro de D-022/D-026; não é nova aprovação humana nem ativação.** Preparar consulta somente leitura vinculada ao recebimento e à sessão atual, que só permite retomada com contexto efetivamente aceito, primeiro recibo/auditoria e estado/origem/epoch atuais. Não criar contexto por página, GET, timer ou statusaberto. O wrapper SSR conserva módulo/whitelist/capacidade e só considera continuidade após prova SQL específica. Flags/configuração permanecemOFF; middleware/cron e todos os writers ainda exigem compatibilidade antes de ativação.
+
+Verificação dirigida do contrato de logout: SDK instalado usa admin.signOut(jwt,scope), sem API porSID identificada; a documentação atual e o upstream não sustentam a afirmação do comentário legado de que ban/unban1s revoga todas as sessões. Isso não é prova do comportamento nativo da versão Auth em DEV/PROD. Não guardar JWTs, não inventar API nem excluir Authsessions como substituição; não pular cron globalmente por existir contexto. Uma exceção futura exige gates por request/sessão/entidade e nos caminhos diretos RPC/RLS, além de validação nativa e sem interferir em crons/integrações existentes. Esta etapa não altera o cron de produção.
+
+CON005: erro/null/formato não-array em leituras de NFe/itens/OS/classificação não equivale a ausência de registros. O repro99ee registra24falhas anteriores (18sucessos indevidos/6exceções de formato) e77casos aprovados após negar503 antes do primeiroDML, com diagnóstico opaco por etapa. Resultados/regras de sucesso e ordem cache/SKU/timer/fechamento/Sheets/VPS/Calendar preservados; atomicidade global, concorrência e recuperação externa continuam pendentes. [Prova](verificacoes-finalizacao-leituras-d028.json).
+
 ## D-027 — Equivalência da whitelist somente DEV
 
 **APROVADO expressamente pelo usuário:** “Autorizar somente alinhamento DEV”, em resposta à proposta concreta registrada na PR#4. A exceção autoriza alinhar somente os dois literais da whitelistSQLDEV à mesma lista operacional CODE=PROD, preservando owner/config/ACL/RLS e sem alterar produção. Não autoriza criar/promover contas técnicas/sintéticas, impersonar funcionário ou ativar matriz/permissões reais. Autenticação legítima é etapa separada.

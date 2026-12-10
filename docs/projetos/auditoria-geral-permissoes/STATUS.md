@@ -55,7 +55,7 @@ Baseline consumidor324/núcleo54/browser18 preservada. Correção de recuperaç�
 
 **Núcleo instalado somente DEV como `20261210144441`, fonte `20261210132852`, configuração OFF/epoch1; flags continuam desabilitadas.** Pré/pós MCP confirmaram12funções/body/ACL,4tabelas privadas/RLS,2triggers novos e baseline anterior integralmente preservada. Quatro negativas reais: anon42501x2 e authenticated semclaimsPT403x2; privado vazio e pós-negativas idêntico. Não houve Auth, fixture comercial ou ON; PT503OFF viaRPC não foi ensaiado sem operador legítimo. [Prova nativa](verificacoes-core-continuidade-dev-d027.json).
 
-Cron19h e middleware ainda encerram sessões pelo comportamento legado; página e ações auxiliares exigem compatibilidade antes de ativar continuidade. Não pular globalmente o logout por existir qualquer contexto. Origem expirada naturalmente difere de revogação explícita. [Contrato completo](CONTRATO-JANELAS-D026.md).
+Cron19h e middleware mantêm o comportamento legado; o efeito revogatório do ban/unban do cron não foi demonstrado; página e ações auxiliares exigem compatibilidade antes de ativar continuidade. Não pular globalmente o logout por existir qualquer contexto. Origem expirada naturalmente difere de revogação explícita. [Contrato completo](CONTRATO-JANELAS-D026.md).
 
 O reset local exige POST original com PT410+HTTP410 e marcador exato, depois de binding próprio confirmado e rollback daquela tentativa. GET410, ausência, resposta contraditória ou transporte incerto mantêm IDs/bloqueio. Recusa de quantidade mantém contexto válido; nova tentativa deliberada após410 cria contexto novo e reavalia horário/gates. Não há tombstone novo numa transação abortada nem reenvio automático. QA completa85130:6.723/0/8 em408arquivos,TypeScript0/lint0erros59avisos/build0 aprovada; revisões sem pendências. Não somar ou atribuir a bateriaea324 à nova fonte.
 
@@ -78,6 +78,12 @@ D-027: fonte `20261210135422_alinhar_whitelist_matic_dev.sql` aplicada como `202
 Pós-check: interseção whitelist CODE×DB=2; Auth correspondente=0 e cadastro público ativo correspondente=0; AuthRows3/PublicRows4 inalterados. Portanto **positivo Matic ainda depende de identidade/cadastro DEV legítimos**, não de nova substituição de whitelist. Não criar/promover/impersonar operador por inferência. PROD confirmado sem essa migration e sem alteração de sua função.
 
 Uma linha SA sintética herdada, semAuth/perfil/grants/reserva, permanece em quarentena protegida pelo último superadmin; não promover conta para limpar. Ensaios de role/status e perfil CAS anteriores têm provas próprias e cleanup dirigido zero; não equivalem à concorrência do Recebimento. Dependências residuais e integrações reais permanecem registradas nos relatórios, sem abrir nova auditoria.
+
+## D-028 — continuação técnica em curso
+
+99ee3b3ce corrige leituras inconclusivas antes do primeiroDML:24repros falharam antes (18HTTP200 indevidos/6shapeexceptions),77casos passaram após a correção, lint0. Metadados8tabelas confirmados somenteleituraMCP emDEV/PROD. Não é atomicidade global ou QA completa nova. Consulta own de retomada e consumidor SSR em implementação isolada; nenhuma migration adicional aplicada/flag ativa neste marco. [Prova](verificacoes-finalizacao-leituras-d028.json).
+
+Cron permanece inalterado. Não assumir que ban/unban1s revoga sessões: docs atuais/SDK/upstream contradizem o comentário legado; versão Auth nativa não foi demonstrada. Sem API oficial porsession_id identificada, admin.signOut exigeJWT. Antes de qualquer exceção, cobrir request/session/entidade e RPC/RLSdiretos; outro login/rota não deve herdar liberação por existir contexto. Evidência SDK offline será consolidada, separada de Auth real.
 
 ## Retomada segura
 

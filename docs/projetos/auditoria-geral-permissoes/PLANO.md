@@ -9,11 +9,11 @@ As restrições históricas abaixo são lidas à luz da autorização mais recen
 ### Complemento operacional D-026
 
 - [x] Registrar as decisões humanas sobre continuidade, exceções de horário, Pedidos, laboratórios, desativação e concessões iniciais editáveis; ativação real permanece posterior.
-- [ ] Atualizar contratos, matriz/proposta e aceite conforme D-026, distinguindo pendência humana resolvida de integração técnica ainda necessária.
+- [x] Atualizar contratos/matriz/proposta/aceite D-026;460células preservadas, proposta92/88valores+4Ptécnicos porperfil/zerodependênciasinválidas, gerador seminferência de direitos. Nenhuma carga real.
 - [ ] Implementar evidência de operação iniciada/continuidade delimitada e ampliação individual com vigência, autorizador, auditoria e expiração; nenhuma liberação geral por página aberta.
-- [ ] Formalizar o avanço de Pedidos por etapa, preservando rascunho/fechamento pelos vendedores autorizados e todos os gates anteriores.
-- [ ] Integrar observações de Chamados, configuração de Datas e comandos do atendimento automático ao resolvedor; concessões iniciais como configuração editável.
-- [ ] Restringir entradas de laboratórios a DEV/Preview controlados, preservando componentes operacionais.
+- [x] Implementar localmente avanço por etapa D-013/cba6cfce4,282dirigidos/TS/lint aprovados, rascunho/Decorisi/cancelamento/custos/polling preservados; geral/build/publicação próprios ainda necessários.
+- [x] Integrar seiscontroles aprovados, consulta ConfigDatas e capacidade de custos ao mesmo resolvedor UI/API, fechando92registros no candidato; grants iniciais em configuração editável, sigilo/whitelist/gates preservados. QA composto em andamento.
+- [x] Implementar bloqueios dos quatro laboratórios no servidor, inclusive middleware exato Datas:44dirigidos/peerRO/lint semerros, componentes operacionais intactos. A4 isolado em QA, ainda não publicado.
 - [ ] Revalidar desativação/reativação e elegibilidade do candidato C no contrato aprovado, com compatibilidade/recuperação próprias.
 - [ ] Regredir e preparar pacotes independentes sem ativar automaticamente a matriz em usuários reais.
 
@@ -37,8 +37,8 @@ As restrições históricas abaixo são lidas à luz da autorização mais recen
 - [x] Corrigir destino HTTP não confiável da auditoria no candidato; writer server-only,19 calls preservadas,113 testes dirigidos e revisão independente.
 - [x] Aprovar TypeScript/lint/geral/build do integrado83/RPCs/writer:5.456/0/8,27Node,TS0/lint0erros59avisos/build completo; proposta83 regenerada. Atualização documental/PR em fechamento.
 - [x] Extrair/publicar A2 pela PR7/mainc746 sem CON-009/gates DEV/DDL;4.658/0/8,TS/lint/build/Preview/smoke e pós-check Auth/adminAPIs200/console0/logs0.
-- [ ] Completar build e gates da composição B2–B5 na basec746; eventual release terá só12 arquivos de desempenho e pós-check próprio.
-- [ ] Encerrar/revisar/ensaiar recorte CON-001 role/status em checkout local separado, com diferença500rollback explícita e sem claim global.
+- [x] Compor/publicar B2–B5 emPR8/mainc5acb6e9b:12arquivos,4.694/0/8,163dirigidos/TS/lint/build/Preview; pós-check autenticado de quatro rotas/logs amostrais, semDDL/rollback.
+- [x] Integrar/revisar/ensaiar CON-001 role/status emDEV:5554casosúnicos/0/8+TS/lint/build no recorte, migration20261210024906, ensaio service_role e rollback completo/resíduoszero. PROD bloqueado pela configuração do trigger antigo; não é claim global.
 - [ ] CON-001 legado, CON-005/006, DES-002, homologação Matic representativa, provedores reais e versões de dependências continuam com gates próprios.
 
 Fundação estrutural autorizada em D-016. Interface administrativa isolada autorizada em D-017; D-020 autoriza integração funcional e aplicação somente em alvos sintéticos isolados. Checkbox concluído significa entrega verificada, não autorização de mudança futura. Não há estimativa de prazo. A fundação anterior está em FUNDACAO-IMPLEMENTADA.md; a entrega vigente D-020 está em CONTINUIDADE-D020.md. Propostas operacionais não aprovadas continuam propostas.

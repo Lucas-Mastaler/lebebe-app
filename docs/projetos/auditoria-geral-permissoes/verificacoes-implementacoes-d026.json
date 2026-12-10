@@ -1,0 +1,423 @@
+{
+  "dataOperacional": "2026-12-10",
+  "decisao": "D-026",
+  "estado": "INTEGRADO_COM_QA_DIRIGIDO_GERAL_BUILD_COMPOSTOS_PENDENTES",
+  "ativacaoReal": false,
+  "migrationsProd": 0,
+  "pedidos": {
+    "commit": "2e42c783d32824ec0e7357ac2475a606bc514bc8",
+    "allowlist": [
+      {
+        "file": "src/components/pedidos-personalizados/GestaoPedidosPersonalizados.tsx",
+        "sha256": "a26dcc384090168bcfd722d594750294af22dc7fc1685457d6757135ad9b7a2b",
+        "gitBlob": "a0b82c7f462563261800777008f1e7ed8a06ee64"
+      },
+      {
+        "file": "src/lib/pedidos-personalizados/server/avanco-status.test.ts",
+        "sha256": "6a3fa2ce2985084eb0e36740c2c72aa704a1e0766577534ca05859e61485be9e",
+        "gitBlob": "e416d94474efc69d6a44783b93ca3aa3d29a87b1"
+      },
+      {
+        "file": "src/lib/pedidos-personalizados/server/avanco-status.ts",
+        "sha256": "4c652ba0a18840e955aa4717921b1f0806ff25ef8e8210ece5f30004448c05e4",
+        "gitBlob": "952c91892c26caf8e14f92f1ba69b3910836a0f4"
+      },
+      {
+        "file": "src/lib/pedidos-personalizados/server/decorisi-handlers.test.ts",
+        "sha256": "dbe6608bce1cab9574bcbc0f476a3864e868ac8299d2fdda928ba88148014c02",
+        "gitBlob": "e652ce1aabecffc6b0ead57f12008c9c49cece87"
+      },
+      {
+        "file": "src/lib/pedidos-personalizados/server/status-handlers.test.ts",
+        "sha256": "c8de4ca179a911f1e2187e23009d158dd85e38ef2f1235bafe00564ccd2a4458",
+        "gitBlob": "51182bce11287f85204d158f0c47c48c8ad2ca39"
+      },
+      {
+        "file": "src/lib/pedidos-personalizados/server/status-handlers.ts",
+        "sha256": "65b1fd76e495ca7e24831e00790c09c248b7aee6584c3fd455085132e4775769",
+        "gitBlob": "1f86c0714725ae50a074f442ad1142e001397711"
+      },
+      {
+        "file": "src/lib/pedidos-personalizados/status-fluxo.ts",
+        "sha256": "55ae95f0d59fae258f7a42a5b1d1cb55798bbd1db034b375bbc8a85abc72e86b",
+        "gitBlob": "b9fe813684f6c3a2531860c518efa0b0920a78d6"
+      }
+    ],
+    "contrato": {
+      "draft": "vendedores autorizados conservam fechamento RASCUNHO→VENDA FECHADA",
+      "postSale": "somente perfil ativo gestao/pos_venda ou role superadmin, com demais gates preservados",
+      "profileSource": "app_usuarios_perfis→app_perfis_acesso!inner(chave,ativo), ator vindo do Auth/contexto; não do body",
+      "profileReadFailure": 503,
+      "cancel": "capacidade própria cancelar, fora do filtro de perfil do avanço",
+      "decorisiDraft": "mantém decorisi_fechar/cotação no endpoint próprio, sem AND com status_alterar",
+      "functionalEntry": {
+        "chave": "pedidos_personalizados.status_alterar",
+        "modulo": "pedidos_personalizados_gestao",
+        "rota": "/pedidos-personalizados",
+        "gates": "gatesConsulta(true)"
+      },
+      "initialSixGrantListsHardcoded": false,
+      "registryCoreChanges": false,
+      "DDL": false,
+      "serviceRPCsUnchanged": true,
+      "scopeStateVersionSupplierWhitelistCostsPreserved": true
+    },
+    "checks": {
+      "dirigidos": {
+        "passed": 282,
+        "failed": 0,
+        "skipped": 0,
+        "files": 10,
+        "workers": 1
+      },
+      "typecheckFinal": {
+        "exitCode": 0
+      },
+      "lint": {
+        "errors": 0,
+        "warnings": 1,
+        "baselineWarningMatch": true
+      },
+      "diffCheck": true,
+      "polling": {
+        "effects": 5,
+        "byteEquivalent": true
+      },
+      "peer": {
+        "agent": "comercial_datas",
+        "findingCount": 0,
+        "method": "RO fonte congelada, sem QA pesado ou escrita"
+      },
+      "geral": "NAO_EXECUTADA_POR_COORDENACAO",
+      "build": "NAO_EXECUTADO_POR_COORDENACAO"
+    },
+    "limits": [
+      "Revogação do perfil entre este preflight e commit não é serializada; sem enforcement DB global alegado",
+      "RPCs serviço-only/comandos de serviço existentes permanecem no contrato anterior",
+      "Testes HTTP/DB de transporte são mocks representativos; sem pessoa real/provedor/fluxo comercial executado",
+      "Nenhum browser novo nesta rodada; layout/polling preservados por diff e testes de regressão"
+    ]
+  },
+  "seisCapacidades": {
+    "commitGit": "3e718cad33fae5c14d65384152c3a65f153fe3b1",
+    "allowlist": [
+      {
+        "arquivo": "src/app/api/configuracoes/procurar-datas/[chave]/route.ts",
+        "tipo": "fonte",
+        "blobGit": "aabf2f1ecf906bf4f2547d82c3049fee6f7d12e2",
+        "sha256Arquivo": "9bd03a45e522cfe4a8eec4554938e7b6b69cce9cb2bb930fe72ee71402102fc5"
+      },
+      {
+        "arquivo": "src/app/api/configuracoes/procurar-datas/importar/route.ts",
+        "tipo": "fonte",
+        "blobGit": "c8867ce4c706406e675c7b08568323add265278b",
+        "sha256Arquivo": "6afdbd33679e114ad00dd2032242b55f107208262e5cc4b042e81846eafec257"
+      },
+      {
+        "arquivo": "src/app/api/usuarios-info/route.ts",
+        "tipo": "fonte",
+        "blobGit": "57109878a41fd58487046cf207494730eb87c738",
+        "sha256Arquivo": "f43431a73cf20e52e8c2328c95d3beae09da4392f9e1262f53b490902ed2a02f"
+      },
+      {
+        "arquivo": "src/app/configuracoes/procurar-datas/PageClient.tsx",
+        "tipo": "fonte",
+        "blobGit": "ee569a56d4454127ef92a9ffa00181003d38c356",
+        "sha256Arquivo": "675e71436f8fd9c4019a9a7cc5fa147b145678f3a4fbaf605667c644d26827c5"
+      },
+      {
+        "arquivo": "src/app/pos-venda/atendimento-automatico/PageClient.tsx",
+        "tipo": "fonte",
+        "blobGit": "ca30dc4d2671ec77377de835173f8f0895805d47",
+        "sha256Arquivo": "1c71cd9d0005791511ea807da54772d9286c7f5a98c9a8eae837e13230f1630b"
+      },
+      {
+        "arquivo": "src/components/chamados/CelulaObservacao.tsx",
+        "tipo": "fonte",
+        "blobGit": "c0b849234f505e9f8ce2d15bf0d61a1d28b2f931",
+        "sha256Arquivo": "5c21a52faf838b0134238b07f9004906d18432e7b129ec14c22ac05b334c9dc1"
+      },
+      {
+        "arquivo": "src/lib/atendimento-automatico/controle-administrativo.ts",
+        "tipo": "fonte",
+        "blobGit": "0e2db85b9730ef4eacd623e064ca0b3d1ee99469",
+        "sha256Arquivo": "e1ed23adc66332162d23bcc96c419e0967a65820d96582c3e077c7f919bee85f"
+      },
+      {
+        "arquivo": "src/lib/atendimento-automatico/permissoes-controle.ts",
+        "tipo": "fonte",
+        "blobGit": "3d7108c58a75c67fb8ee464bf13a5e358d6fd4f3",
+        "sha256Arquivo": "5f8220c27a19f2e60faaadf432dac935c9b2804b41bce33441bfab803f81c1f7"
+      },
+      {
+        "arquivo": "src/lib/atendimento-automatico/permissoes-d026-cliente.test.ts",
+        "tipo": "teste",
+        "blobGit": "a16544f18507b119facaab186ba64f01e8db3158",
+        "sha256Arquivo": "9ad8f4beecfec0456008a6577198291190d37be0ff5762273ca0ebf7772730cc"
+      },
+      {
+        "arquivo": "src/lib/atendimento-automatico/permissoes-d026-http.test.ts",
+        "tipo": "teste",
+        "blobGit": "f088b1761eddee8e97e447d2ca22e62dc6ab0f4d",
+        "sha256Arquivo": "92f53f6b605beac9fa6e029cabf97567c686f0e8f079b926c74315692a12eb8b"
+      }
+    ],
+    "chavesEEntradas": [
+      {
+        "chave": "chamados_finalizados.observacoes_editar",
+        "modulo": "chamados_finalizados",
+        "rota": "/chamados-finalizados"
+      },
+      {
+        "chave": "configuracoes_procurar_datas.editar",
+        "modulo": "configuracoes_procurar_datas",
+        "rota": "/configuracoes/procurar-datas"
+      },
+      {
+        "chave": "configuracoes_procurar_datas.importar",
+        "modulo": "configuracoes_procurar_datas",
+        "rota": "/configuracoes/procurar-datas"
+      },
+      {
+        "chave": "pos_venda_atendimento_automatico.bloqueio_cliente",
+        "modulo": "pos_venda_atendimento_automatico",
+        "rota": "/pos-venda/atendimento-automatico"
+      },
+      {
+        "chave": "pos_venda_atendimento_automatico.bloqueio_temporario",
+        "modulo": "pos_venda_atendimento_automatico",
+        "rota": "/pos-venda/atendimento-automatico"
+      },
+      {
+        "chave": "pos_venda_atendimento_automatico.parar",
+        "modulo": "pos_venda_atendimento_automatico",
+        "rota": "/pos-venda/atendimento-automatico"
+      }
+    ],
+    "checks": {
+      "regressao": {
+        "exitCode": 0,
+        "logIgnorado": ".env.d026-regressao.log",
+        "sha256": "87194cbca2ddbd81f4d48402a6a164fb32dae7a14c92bc60e7f41f1104c5fb1b",
+        "aprovados": 161,
+        "falhos": 0,
+        "skips": 0,
+        "arquivos": 9,
+        "workers": 1,
+        "runtimePglite": "C:/workspace/pglite-runtime/package/dist/index.js",
+        "jsonIgnorado": ".env.d026-regressao.json",
+        "sha256Json": "eaf6f79cc919661b29d53ef6674b8f82257ef147f81e820b0653ed55c0daf975"
+      },
+      "typecheck": {
+        "exitCode": 0,
+        "logIgnorado": ".env.d026-typecheck.log",
+        "sha256": "c1e97067c5f479a44a6f57297a0a8f87a59d181c3c529910f8bf059094bc3abb",
+        "tentativaInicial": {
+          "exitCode": 2,
+          "logIgnorado": ".env.d026-typecheck-inicial.log",
+          "sha256": "ded2b285918a4aa56d8c94dfc7adde4d0420bbaee9a333590a946e4e9e9a3ce0",
+          "diagnostico": "Três TS2345 na tipagem de fixture; corrigido Record para Partial<Record>, sem mudança JavaScript."
+        }
+      },
+      "lint": {
+        "exitCode": 0,
+        "logIgnorado": ".env.d026-lint.log",
+        "sha256": "c1e97067c5f479a44a6f57297a0a8f87a59d181c3c529910f8bf059094bc3abb"
+      },
+      "clienteReteste": {
+        "exitCode": 0,
+        "logIgnorado": ".env.d026-cliente-final.log",
+        "sha256": "9a4bbfea0d7dbdf093eff226efa24c45bfa28c878a6772dc9d6db6db282f839a",
+        "aprovados": 21
+      },
+      "lintFixtureReteste": {
+        "exitCode": 0,
+        "logIgnorado": ".env.d026-lint-fixture-final.log",
+        "sha256": "c1e97067c5f479a44a6f57297a0a8f87a59d181c3c529910f8bf059094bc3abb"
+      }
+    },
+    "invariantes": {
+      "observacoesGetIntacto": true,
+      "configHelpersValidacaoWhitelistIntactos": true,
+      "fluxosConfigAposGateByteIdenticos": true,
+      "rpcCON011AposGateByteIdentica": true,
+      "idempotenciaClienteIntacta": true,
+      "semHardcodeDeConcessoesPorPerfil": true,
+      "modoProdLegadoPreservado": true,
+      "frontDatas": "0/Controle"
+    },
+    "limites": [
+      "Registro/projeção central das6chaves fica sob reserva do coordenador e ainda não integra este commit.",
+      "Sem grants, modos de aplicação reais, DDL, escrita remota, Auth real, provedores ou efeitos comerciais.",
+      "Testes HTTP em memória usam handlers/resolvedor reais, Auth/snapshot/persistência simulados; UI usa renderização SSR com hook simulado, não browser autenticado.",
+      "RLS/DML direto legado e outros writers não foram alterados ou homologados por este recorte.",
+      "Geral/build não executados nesta frente; dependem de coordenação posterior.",
+      "Config-db conserva comportamento legado de importação parcial e auditoria separada, sem atomicização adicional."
+    ]
+  },
+  "laboratorios": {
+    "commits": [
+      "fdd558a74",
+      "12aa3e23d"
+    ],
+    "rotas": [
+      "/design-system",
+      "/preview-pv-batido",
+      "/atendimento-presencial/prancheta/teste-produtos-essenciais",
+      "/procurar-datas/dev-v2"
+    ],
+    "casos": 44,
+    "falhas": 0,
+    "skips": 0,
+    "lintErros": 0,
+    "lintAvisos": 0,
+    "peer": "pedidos_atendimento: revisao somente leitura, sem outra regressao concreta; achado middleware corrigido",
+    "componentePvBlobPreservado": "545898c4c4d6dc5b59c287f2619deaedc8b839bc",
+    "limite": "Testes de wrapper/middleware com Auth simulada. Ainda sem browser/HTTP da nova release."
+  },
+  "catalogo": {
+    "commit": "6aaa58ea9",
+    "casos": 70,
+    "falhas": 0,
+    "skips": 0,
+    "decisoesResolvidas": [
+      "D-013",
+      "D-007"
+    ]
+  },
+  "scriptsNode": {
+    "passaram": 41,
+    "falhas": 0,
+    "comando": "node --test scripts/permissoes/gerar-matriz-operacional.test.mjs scripts/permissoes/con001-concorrencia-http.test.mjs scripts/dev-safety/policy.test.mjs scripts/dev-safety/synthetic-policy.test.mjs scripts/dev-safety/promocoes-policy.test.mjs scripts/dev-safety/con001-concorrencia-policy.test.mjs scripts/dev-safety/catalog.test.mjs",
+    "matrizCheck": {
+      "semDrift": true,
+      "celulas": 460,
+      "somenteLeitura": true
+    }
+  },
+  "limites": [
+    "Totais dirigidos se sobrepoem; nao somar como suite geral.",
+    "Horarios: contrato integrado, avaliador puro em implementacao; cron/guards ativos preservados.",
+    "C exige ensaio/compatibilidade/recuperacao; ativacao real reservada a revisao posterior.",
+    "Nova regra temporal apenas pura, sem conexao ao runtime/cron/APIs; revisao da origem de perfil em correcao."
+  ],
+  "consultaConfiguracoes": {
+    "commitGit": "98a67e73846bd7ffd0f6cd81c918d1977e4e2b06",
+    "allowlist": [
+      {
+        "arquivo": "src/app/api/configuracoes/procurar-datas/auditoria/route.ts",
+        "tipo": "fonte",
+        "blobGit": "78125f10179a1df79588a4619c0b2359a1bfe0e3",
+        "sha256Arquivo": "d964a3ed5ccbfea96ee2fe1c60e9b4b8629fac22d319912fa7bca052f309b64a"
+      },
+      {
+        "arquivo": "src/app/api/configuracoes/procurar-datas/config-normalizada/route.ts",
+        "tipo": "fonte",
+        "blobGit": "05f06f77686c23b64d0c92ec3e530678b61f3331",
+        "sha256Arquivo": "8454d5e00c6d84230e38c7d3f7fc490d8097dfc25de927b3b0970854c4c0aebb"
+      },
+      {
+        "arquivo": "src/app/api/configuracoes/procurar-datas/route.ts",
+        "tipo": "fonte",
+        "blobGit": "20a55d54b14d350cfed37be9417b456d044d3880",
+        "sha256Arquivo": "4ff8cd7fff078bd89c70415c3d6073245d8ad9255400702945e3ddc1f4c73d00"
+      },
+      {
+        "arquivo": "src/app/api/configuracoes/procurar-datas/snapshot/route.ts",
+        "tipo": "fonte",
+        "blobGit": "676a4cc19455a0680711ed4f2d08523debbf63b8",
+        "sha256Arquivo": "1f19b635321e30929e23d6b5c2b9be90398c3b71c9eb7fd22c7d0046a4c4db44"
+      },
+      {
+        "arquivo": "src/app/configuracoes/procurar-datas/PageClient.tsx",
+        "tipo": "fonte",
+        "blobGit": "9a0ca18f08e12b60d1019f0ac34877a8e8d8a6b9",
+        "sha256Arquivo": "9a755f7cdbe61e417872aa6da104a8bfa4b997ff1448b35b8b46e66dc91411cc"
+      },
+      {
+        "arquivo": "src/app/configuracoes/procurar-datas/page.tsx",
+        "tipo": "fonte",
+        "blobGit": "1ca4f60b7531797e7630c5a58a2ba49d37d3768d",
+        "sha256Arquivo": "68e957f017c21c0bd64e3be7b6f83c174e206f72a3fe044f9caefef176bf2554"
+      },
+      {
+        "arquivo": "src/app/configuracoes/procurar-datas/permissoes-leitura.test.ts",
+        "tipo": "teste",
+        "blobGit": "75655b781b9abac6fdad8c9c5ad542693251e1cc",
+        "sha256Arquivo": "6a4feb7cd09dfcf6f5ac23eb4c55c2598bd31a3df8158a7fdd28a807fda0c09f"
+      },
+      {
+        "arquivo": "src/lib/atendimento-automatico/permissoes-d026-cliente.test.ts",
+        "tipo": "teste",
+        "blobGit": "97e56e7f46c06f53252be46b11fcf14915ef33d3",
+        "sha256Arquivo": "2425df7c04a597dcc0c25c22ae83ec83249ad1afea0d347f1b56569f1542c6e1"
+      }
+    ],
+    "checks": {
+      "testes": {
+        "exitCode": 0,
+        "logIgnorado": ".env.d026-config-leitura-testes.log",
+        "sha256": "4335c99183fcafede3301efe4088dbe564aaeabddda78926511ccdbdf50133db",
+        "aprovados": 205,
+        "falhos": 0,
+        "skips": 0,
+        "arquivos": 10,
+        "workers": 1,
+        "runtimePglite": "C:/workspace/pglite-runtime/package/dist/index.js",
+        "jsonIgnorado": ".env.d026-config-leitura-testes.json",
+        "sha256Json": "7c1a99724f33de8625a1de3ca3ada20484e5fcacbdd36db317b22013c6626569"
+      },
+      "typecheck": {
+        "exitCode": 0,
+        "logIgnorado": ".env.d026-config-leitura-typecheck.log",
+        "sha256": "c1e97067c5f479a44a6f57297a0a8f87a59d181c3c529910f8bf059094bc3abb"
+      },
+      "lint": {
+        "exitCode": 0,
+        "logIgnorado": ".env.d026-config-leitura-lint.log",
+        "sha256": "c1e97067c5f479a44a6f57297a0a8f87a59d181c3c529910f8bf059094bc3abb"
+      }
+    },
+    "invariantes": {
+      "frontDatas": "0/Controle",
+      "guardsLegadosPreservados": true,
+      "quatroGetsSemDiferencaAlemDeImportEGate": true,
+      "helpersConfigDbConfigServiceSheetsValidarWhitelistIntactos": true,
+      "sessaoProviderCompartilhada": true,
+      "modosProdLegadosSemMudanca": true,
+      "semPerfilHardcodedParaConcessao": true,
+      "nenhumCampoOuQueryAlterado": true
+    },
+    "limites": [
+      "Registro e projeção central para91 capacidades ficam sob reserva do coordenador, fora deste commit.",
+      "A matriz/concessões/modos em usuários reais não foram aplicados; nenhum DDL, banco remoto, Auth ou provedor real exercitado.",
+      "UI validada por SSR com hook simulado (24 casos); não houve browser nem Provider real nesta frente.",
+      "41 novos casos de leitura usam handlers/wrapper/resolvedor reais, com Auth/snapshot/dados simulados.205 é total dirigido com regressões, não somar à rodada anterior161.",
+      "Geral/build e QA visual/autenticada integradas ficam com o coordenador.",
+      "RLS/DML direto e outros writers não são cobertos pela autorização funcional dos handlers."
+    ]
+  },
+  "custos": {
+    "commit": "59c4f5b0a",
+    "casosDirigidos": 91,
+    "falhas": 0,
+    "skips": 0,
+    "lintErros": 0,
+    "lintAvisos": 1,
+    "contrato": "GestaoPedido: flag DTO = sigilo fixo AND capacidade; deny/falha omitem custo sem bloquear leitura. Novo preservado; preco/totalVenda intocados. Comparacao recebe baseline sigilo fixo.",
+    "peer": "pedidos_atendimento RO sem regressao concreta; sem HTTP/browser desse recorte ainda."
+  },
+  "registro": {
+    "commit": "5403754e2",
+    "capacidadesIntegradas": 92,
+    "catalogo": 92,
+    "aplicarAoBanco": false,
+    "proposta": {
+      "perfisAtivos": 4,
+      "valoresDefinidosPorPerfil": 88,
+      "pendentesTecnicosPorPerfil": 4,
+      "dependenciasInvalidasPorPerfil": 0,
+      "falseNaoEGrantPositivo": true
+    }
+  }
+}

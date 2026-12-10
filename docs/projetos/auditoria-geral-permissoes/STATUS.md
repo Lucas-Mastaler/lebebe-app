@@ -2,7 +2,7 @@
 
 Projeto: auditoria-geral-permissoes
 Estado: EM_EXECUCAO — decisões operacionais D-026 aprovadas; novas frentes técnicas
-Atualizado: 09/12/2026 (São Paulo)
+Atualizado: 10/12/2026 (São Paulo)
 PR: https://github.com/Lucas-Mastaler/lebebe-app/pull/4 — Draft
 Branch: codex/auditoria-geral-permissoes
 Worktree: C:/Users/lebeb/.codex/worktrees/lebebe-auditoria-documentacao
@@ -30,11 +30,13 @@ Pós-checks amostrais: A sessão/rotas/HTTP/imagens/logs; B consulta/paginação
 
 ## Integrado da PR #4
 
-83 capacidades integradas dos92 registros atuais: lotes4A–4G e complementos de Pós-venda/NFe/Usuários. Sete chaves antes dependentes de decisão humana agora têm contrato D-026 e aguardam integração; outras lacunas de homologação não viram decisões humanas ou grants presumidos. RLS direto legado não foi promovido por arrasto.
+92 capacidades integradas dos92 registros atuais, ainda somente candidatas DEV: lotes4A–4G, complementos, sete chavesD-026, consulta ConfigDatas e custos. D-013/cba6cfce4 formaliza avanço por etapa; seiscontroles/fda0e5d87 e consulta910377662 usam mesmo adapter UI/API. Custos59c4f5b0a: sigilo fixo AND capacidade, omissão no servidor sem bloquear o pedido; preços/totalVenda preservados. Registro/projeção5403754e2. Integração não equivale a homologação de todos fluxos/fornecedores ou ativação real.
 
-Proposta local83 regenerada em80e3b4556, sem transporte/escrita no banco: quatro perfis históricos ativos,79 valores definidos e quatro células pendentes por perfil; false não é concessão positiva. Atualizar a proposta conforme D-026 e os contratos comprovados, sem aplicá-la a funcionários.
+Proposta local92, sem transporte/escrita no banco: quatro perfis históricos ativos,88 valores definidos e quatro células técnicas pendentes por perfil; false não é concessão positiva. Verificador45c1cc49c: zero dependências inválidas após consulta ConfigDatas. Nenhuma aplicação a funcionários. Geradorf2983b165 preserva matriz revisada inteira e decisões/textos aprovados:460células e metadata, sem recalcular captura histórica/hashes;41testesNode e --check semdrift.
 
 QA local do código24519f7b5: **5.456 aprovações únicas/zero falhas/oito não executados**,27 Node, TypeScript0, lint0erros/59avisos e build completo Next16.5.1. Geral inicial5.261/0/203 seguida dos195 casos SQL antes omitidos, todos aprovados. Oito restantes: seis skips preexistentes de geocache e dois opt-in reais Drive/Redis. Reconciliadas mainA2 em40ccd5e94 e mainB2–B5 em f22d40b2a; conflitos restritos aos recortes já integrados foram resolvidos preservando CON-009/gates DEV/testes. Árvore funcional permaneceu byteidêntica à verificada; sem repetição inútil de QA por metadados Git.
+
+D-026 novo:44 testes de laboratórios/servidor/middleware,70 catálogo/ativação,282 Pedidos,205 capacidades/ConfigDatas e91 custos passaram nos próprios recortes; esses totais se sobrepõem e não substituem geral/build conjunto, ainda pendentes. Labsfdd558a74/12aa3e23d limitam quatro entradasDEV/Preview, preservando componentes e rotas operacionais. Pacote A4 isolado em preparação, não publicado.
 
 A2 isolado:4.658/0/8,73dirigidos,TS/build/lint0/60,24smokes locais e Preview aprovado. B2–B5 composto:4.694/0/8,163dirigidos,TS/lint0/60/build; delta exato12arquivos sobreA2. Componentes reais em browser desktop/mobile com transporte simulado cobriram lazy load, resposta lenta, detalhe500/lista válida, edição, recuperação, callback e conflitos409. Promoções teve Auth/HTTP Next/Storage DEV real concluído/limpo. NFe28cenários são mocks, não importação operacional real.
 
@@ -54,7 +56,7 @@ DEV continua parcial. Constraint de início/fim diverge da duração manual cons
 
 ## Próximos passos
 
-1. Atualizar contratos, matriz e aceite conforme D-026; reservar fontes por frente. Implementar horários/continuidade, Pedidos, permissões restantes e laboratórios com gates preservados, sem ativação real.
+1. Regressão geral/TypeScript/lint/build do conjunto92+D-026 e avaliador puro, seguida de browser isolado dos controles. Pedidos/permissões/laboratórios implementados, ainda sem publicação desses complementos. Horários requerem persistência/adapters e integração coordenada de cron/guards, sem ativação real.
 2. Integrar/revisar D-025 e ensaiar/aplicar suas duas RPCs somente DEV se os gates individuais forem atendidos; conferir ACL/recuperação/limpeza/SGI imediatamente. Root coordena todo DDL.
 3. Consolidar manifestos/pós-checks A2/B2–B5 e decisões D-026 na PR #4 Draft. Bloqueio automático da branch permanece ativo, trabalho alheio preservado e log legado congelado intacto.
 4. Continuar pacotes independentes viáveis. Regressão relevante interrompe novas publicações e usa rollback previamente identificado do app; nunca restore/replay indiscriminado do banco.

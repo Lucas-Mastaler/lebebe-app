@@ -2,10 +2,10 @@
   "somenteProposta": true,
   "aplicarAoBanco": false,
   "revalidacaoOperacional": "pendente; matriz histórica não prova comportamento por usuário",
-  "codigoBase": "f60f3eba53e2c77f8ca3c7a87a26f06d1b4e63e8",
+  "codigoBase": "9103776622cc4d9a71fc105bf0528c9750c68c22",
   "fonte": "docs/projetos/auditoria-geral-permissoes/compatibilidade-operacional-revisada.json",
   "fonteSha256": "dd12571824f80669da4fca11334a0e6d22abeaaf542389d170f3c68383ccdb78",
-  "capacidadesIntegradas": 83,
+  "capacidadesIntegradas": 92,
   "perfis": [
     {
       "perfil": "consultora",
@@ -25,7 +25,11 @@
         "atendimento_presencial_fluxo_lojas.atualizar": false,
         "atendimento_presencial_fluxo_lojas.visualizar": false,
         "atendimento_presencial_registros.visualizar": true,
+        "chamados_finalizados.observacoes_editar": false,
         "chamados_finalizados.visualizar": false,
+        "configuracoes_procurar_datas.editar": false,
+        "configuracoes_procurar_datas.importar": false,
+        "configuracoes_procurar_datas.visualizar": false,
         "dashboard.visualizar": false,
         "digisac_finalizacoes_automaticas.configurar": false,
         "digisac_finalizacoes_automaticas.executar": false,
@@ -34,6 +38,7 @@
         "digisac_finalizacoes_automaticas.sincronizar": false,
         "digisac_finalizacoes_automaticas.verificar": false,
         "digisac_finalizacoes_automaticas.visualizar": false,
+        "financeiro.custos_visualizar": false,
         "horarios_agendamentos.visualizar": false,
         "hub_vendas_gestao.alerta_testar": false,
         "hub_vendas_gestao.estado_alterar": false,
@@ -58,10 +63,14 @@
         "pedidos_personalizados.observacoes_criar": true,
         "pedidos_personalizados.produto_sgi_solicitar": true,
         "pedidos_personalizados.produtos_editar": true,
+        "pedidos_personalizados.status_alterar": true,
         "pedidos_personalizados_gestao.visualizar": true,
         "pedidos_personalizados_novo.visualizar": true,
         "pos_venda.nfe_importar": false,
         "pos_venda.visualizar": false,
+        "pos_venda_atendimento_automatico.bloqueio_cliente": false,
+        "pos_venda_atendimento_automatico.bloqueio_temporario": false,
+        "pos_venda_atendimento_automatico.parar": false,
         "pos_venda_atendimento_automatico.visualizar": false,
         "procurar_datas.visualizar": true,
         "procurar_datas_auditoria.visualizar": false,
@@ -161,7 +170,23 @@
           "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
           "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
         ],
+        "chamados_finalizados.observacoes_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
         "chamados_finalizados.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "configuracoes_procurar_datas.editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "configuracoes_procurar_datas.importar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "configuracoes_procurar_datas.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
           "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
         ],
@@ -196,6 +221,10 @@
         "digisac_finalizacoes_automaticas.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
           "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "financeiro.custos_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Preço de venda, desconto, frete cobrado e total continuam visíveis."
         ],
         "horarios_agendamentos.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
@@ -325,6 +354,13 @@
           "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
           "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
         ],
+        "pedidos_personalizados.status_alterar": [
+          "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+          "Preservar criação e fechamento inicial do rascunho para vendedores autorizados.",
+          "Após Venda fechada, não avançar etapas posteriores por este perfil; somente Gestão/Pós-venda/Superadmin.",
+          "Transições, unidade, autoria, estado e versão permanecem; capacidade não remove esses gates.",
+          "D-026 resolve a decisão humana D-013; implementação/homologação do gate por etapa ainda necessária, sem ativação de matriz em usuários reais."
+        ],
         "pedidos_personalizados_gestao.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
           "Unidades ativas vinculadas ao executor; janela atual.",
@@ -345,6 +381,18 @@
           "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
         ],
         "pos_venda.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "pos_venda_atendimento_automatico.bloqueio_cliente": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "pos_venda_atendimento_automatico.bloqueio_temporario": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "pos_venda_atendimento_automatico.parar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
           "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
         ],
@@ -464,7 +512,8 @@
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
           "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
         ]
-      }
+      },
+      "dependenciasInvalidas": []
     },
     {
       "perfil": "gestao",
@@ -484,7 +533,11 @@
         "atendimento_presencial_fluxo_lojas.atualizar": true,
         "atendimento_presencial_fluxo_lojas.visualizar": true,
         "atendimento_presencial_registros.visualizar": true,
+        "chamados_finalizados.observacoes_editar": true,
         "chamados_finalizados.visualizar": true,
+        "configuracoes_procurar_datas.editar": true,
+        "configuracoes_procurar_datas.importar": true,
+        "configuracoes_procurar_datas.visualizar": true,
         "dashboard.visualizar": true,
         "digisac_finalizacoes_automaticas.configurar": true,
         "digisac_finalizacoes_automaticas.executar": true,
@@ -493,6 +546,7 @@
         "digisac_finalizacoes_automaticas.sincronizar": true,
         "digisac_finalizacoes_automaticas.verificar": true,
         "digisac_finalizacoes_automaticas.visualizar": true,
+        "financeiro.custos_visualizar": true,
         "horarios_agendamentos.visualizar": true,
         "hub_vendas_gestao.alerta_testar": false,
         "hub_vendas_gestao.estado_alterar": false,
@@ -517,10 +571,14 @@
         "pedidos_personalizados.observacoes_criar": true,
         "pedidos_personalizados.produto_sgi_solicitar": true,
         "pedidos_personalizados.produtos_editar": true,
+        "pedidos_personalizados.status_alterar": true,
         "pedidos_personalizados_gestao.visualizar": true,
         "pedidos_personalizados_novo.visualizar": true,
         "pos_venda.nfe_importar": true,
         "pos_venda.visualizar": true,
+        "pos_venda_atendimento_automatico.bloqueio_cliente": true,
+        "pos_venda_atendimento_automatico.bloqueio_temporario": true,
+        "pos_venda_atendimento_automatico.parar": true,
         "pos_venda_atendimento_automatico.visualizar": true,
         "procurar_datas.visualizar": true,
         "procurar_datas_auditoria.visualizar": true,
@@ -618,9 +676,28 @@
           "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
           "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
         ],
+        "chamados_finalizados.observacoes_editar": [
+          "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+          "Observação tem limite de 100 caracteres; não conceder operações em chamados inexistentes nesta UI.",
+          "Configuração inicial editável; revisão/aplicação em usuários reais ainda posterior. Nenhuma concessão foi gravada por esta matriz."
+        ],
         "chamados_finalizados.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
           "Observação tem limite de 100 caracteres; não conceder operações em chamados inexistentes nesta UI."
+        ],
+        "configuracoes_procurar_datas.editar": [
+          "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+          "Direito de editar/importar configurações aprovado em D-026, com validações e efeitos existentes. Esta revisão não altera valores, motor, OSRM/Haversine/ranking/frete nem autoriza ajuste por inferência.",
+          "Configuração inicial editável; revisão/aplicação em usuários reais ainda posterior. Nenhuma concessão foi gravada por esta matriz."
+        ],
+        "configuracoes_procurar_datas.importar": [
+          "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+          "Direito de editar/importar configurações aprovado em D-026, com validações e efeitos existentes. Esta revisão não altera valores, motor, OSRM/Haversine/ranking/frete nem autoriza ajuste por inferência.",
+          "Configuração inicial editável; revisão/aplicação em usuários reais ainda posterior. Nenhuma concessão foi gravada por esta matriz."
+        ],
+        "configuracoes_procurar_datas.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Parâmetros são regras operacionais: aprovação específica para qualquer alteração; Frente 0 não autoriza ajuste."
         ],
         "dashboard.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
@@ -653,6 +730,10 @@
         "digisac_finalizacoes_automaticas.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
           "Conexão habilitada, estado do chamado, confirmação e limites atuais de lote/execução."
+        ],
+        "financeiro.custos_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Conferir unidade, acesso ao pedido e omissão em erro/sem perfil."
         ],
         "horarios_agendamentos.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
@@ -786,6 +867,13 @@
           "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
           "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
         ],
+        "pedidos_personalizados.status_alterar": [
+          "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+          "Preservar criação e fechamento inicial do rascunho para vendedores autorizados.",
+          "Após Venda fechada, avanço somente Gestão/Pós-venda/Superadmin, com autorização e gates válidos.",
+          "Transições, unidade, autoria, estado e versão permanecem; capacidade não remove esses gates.",
+          "D-026 resolve a decisão humana D-013; implementação/homologação do gate por etapa ainda necessária, sem ativação de matriz em usuários reais."
+        ],
         "pedidos_personalizados_gestao.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
           "Unidades ativas vinculadas ao executor; janela atual.",
@@ -810,6 +898,22 @@
         "pos_venda.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
           "Não inventar dashboard ou operações nessa rota."
+        ],
+        "pos_venda_atendimento_automatico.bloqueio_cliente": [
+          "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+          "Manter máquina de estados Mère, pausas, bloqueios e gates; não habilitar respostas/POC por esta matriz.",
+          "Configuração inicial editável; revisão/aplicação em usuários reais ainda posterior. Nenhuma concessão foi gravada por esta matriz.",
+          "A chave existente cobre bloquear e desbloquear cliente (CAP-060/CAP-061); preservar ambas as entradas, sem criar capacidade nova ou estreitar o legado por inferência."
+        ],
+        "pos_venda_atendimento_automatico.bloqueio_temporario": [
+          "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+          "Manter máquina de estados Mère, pausas, bloqueios e gates; não habilitar respostas/POC por esta matriz.",
+          "Configuração inicial editável; revisão/aplicação em usuários reais ainda posterior. Nenhuma concessão foi gravada por esta matriz."
+        ],
+        "pos_venda_atendimento_automatico.parar": [
+          "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+          "Manter máquina de estados Mère, pausas, bloqueios e gates; não habilitar respostas/POC por esta matriz.",
+          "Configuração inicial editável; revisão/aplicação em usuários reais ainda posterior. Nenhuma concessão foi gravada por esta matriz."
         ],
         "pos_venda_atendimento_automatico.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
@@ -964,7 +1068,8 @@
           "Não alterar a si, superadmin ou usuários protegidos; atribuição somente de perfis admitidos pelo helper atual.",
           "Nenhuma nova delegação administrativa."
         ]
-      }
+      },
+      "dependenciasInvalidas": []
     },
     {
       "perfil": "pos_venda",
@@ -984,7 +1089,11 @@
         "atendimento_presencial_fluxo_lojas.atualizar": false,
         "atendimento_presencial_fluxo_lojas.visualizar": false,
         "atendimento_presencial_registros.visualizar": true,
+        "chamados_finalizados.observacoes_editar": false,
         "chamados_finalizados.visualizar": false,
+        "configuracoes_procurar_datas.editar": true,
+        "configuracoes_procurar_datas.importar": true,
+        "configuracoes_procurar_datas.visualizar": true,
         "dashboard.visualizar": false,
         "digisac_finalizacoes_automaticas.configurar": false,
         "digisac_finalizacoes_automaticas.executar": false,
@@ -993,6 +1102,7 @@
         "digisac_finalizacoes_automaticas.sincronizar": false,
         "digisac_finalizacoes_automaticas.verificar": false,
         "digisac_finalizacoes_automaticas.visualizar": false,
+        "financeiro.custos_visualizar": true,
         "horarios_agendamentos.visualizar": false,
         "hub_vendas_gestao.alerta_testar": false,
         "hub_vendas_gestao.estado_alterar": false,
@@ -1017,10 +1127,14 @@
         "pedidos_personalizados.observacoes_criar": true,
         "pedidos_personalizados.produto_sgi_solicitar": true,
         "pedidos_personalizados.produtos_editar": true,
+        "pedidos_personalizados.status_alterar": true,
         "pedidos_personalizados_gestao.visualizar": true,
         "pedidos_personalizados_novo.visualizar": true,
         "pos_venda.nfe_importar": false,
         "pos_venda.visualizar": false,
+        "pos_venda_atendimento_automatico.bloqueio_cliente": true,
+        "pos_venda_atendimento_automatico.bloqueio_temporario": true,
+        "pos_venda_atendimento_automatico.parar": true,
         "pos_venda_atendimento_automatico.visualizar": true,
         "procurar_datas.visualizar": true,
         "procurar_datas_auditoria.visualizar": true,
@@ -1118,9 +1232,27 @@
           "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
           "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
         ],
+        "chamados_finalizados.observacoes_editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
         "chamados_finalizados.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
           "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "configuracoes_procurar_datas.editar": [
+          "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+          "Direito de editar/importar configurações aprovado em D-026, com validações e efeitos existentes. Esta revisão não altera valores, motor, OSRM/Haversine/ranking/frete nem autoriza ajuste por inferência.",
+          "Configuração inicial editável; revisão/aplicação em usuários reais ainda posterior. Nenhuma concessão foi gravada por esta matriz."
+        ],
+        "configuracoes_procurar_datas.importar": [
+          "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+          "Direito de editar/importar configurações aprovado em D-026, com validações e efeitos existentes. Esta revisão não altera valores, motor, OSRM/Haversine/ranking/frete nem autoriza ajuste por inferência.",
+          "Configuração inicial editável; revisão/aplicação em usuários reais ainda posterior. Nenhuma concessão foi gravada por esta matriz."
+        ],
+        "configuracoes_procurar_datas.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Parâmetros são regras operacionais: aprovação específica para qualquer alteração; Frente 0 não autoriza ajuste."
         ],
         "dashboard.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
@@ -1153,6 +1285,10 @@
         "digisac_finalizacoes_automaticas.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
           "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "financeiro.custos_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Conferir unidade, acesso ao pedido e omissão em erro/sem perfil."
         ],
         "horarios_agendamentos.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
@@ -1282,6 +1418,13 @@
           "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
           "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
         ],
+        "pedidos_personalizados.status_alterar": [
+          "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+          "Preservar criação e fechamento inicial do rascunho para vendedores autorizados.",
+          "Após Venda fechada, avanço somente Gestão/Pós-venda/Superadmin, com autorização e gates válidos.",
+          "Transições, unidade, autoria, estado e versão permanecem; capacidade não remove esses gates.",
+          "D-026 resolve a decisão humana D-013; implementação/homologação do gate por etapa ainda necessária, sem ativação de matriz em usuários reais."
+        ],
         "pedidos_personalizados_gestao.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
           "Unidades ativas vinculadas ao executor; janela atual.",
@@ -1304,6 +1447,22 @@
         "pos_venda.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
           "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "pos_venda_atendimento_automatico.bloqueio_cliente": [
+          "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+          "Manter máquina de estados Mère, pausas, bloqueios e gates; não habilitar respostas/POC por esta matriz.",
+          "Configuração inicial editável; revisão/aplicação em usuários reais ainda posterior. Nenhuma concessão foi gravada por esta matriz.",
+          "A chave existente cobre bloquear e desbloquear cliente (CAP-060/CAP-061); preservar ambas as entradas, sem criar capacidade nova ou estreitar o legado por inferência."
+        ],
+        "pos_venda_atendimento_automatico.bloqueio_temporario": [
+          "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+          "Manter máquina de estados Mère, pausas, bloqueios e gates; não habilitar respostas/POC por esta matriz.",
+          "Configuração inicial editável; revisão/aplicação em usuários reais ainda posterior. Nenhuma concessão foi gravada por esta matriz."
+        ],
+        "pos_venda_atendimento_automatico.parar": [
+          "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+          "Manter máquina de estados Mère, pausas, bloqueios e gates; não habilitar respostas/POC por esta matriz.",
+          "Configuração inicial editável; revisão/aplicação em usuários reais ainda posterior. Nenhuma concessão foi gravada por esta matriz."
         ],
         "pos_venda_atendimento_automatico.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
@@ -1453,7 +1612,8 @@
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
           "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
         ]
-      }
+      },
+      "dependenciasInvalidas": []
     },
     {
       "perfil": "supervisora_loja",
@@ -1473,7 +1633,11 @@
         "atendimento_presencial_fluxo_lojas.atualizar": true,
         "atendimento_presencial_fluxo_lojas.visualizar": true,
         "atendimento_presencial_registros.visualizar": true,
+        "chamados_finalizados.observacoes_editar": true,
         "chamados_finalizados.visualizar": true,
+        "configuracoes_procurar_datas.editar": false,
+        "configuracoes_procurar_datas.importar": false,
+        "configuracoes_procurar_datas.visualizar": false,
         "dashboard.visualizar": true,
         "digisac_finalizacoes_automaticas.configurar": true,
         "digisac_finalizacoes_automaticas.executar": true,
@@ -1482,6 +1646,7 @@
         "digisac_finalizacoes_automaticas.sincronizar": true,
         "digisac_finalizacoes_automaticas.verificar": true,
         "digisac_finalizacoes_automaticas.visualizar": true,
+        "financeiro.custos_visualizar": false,
         "horarios_agendamentos.visualizar": true,
         "hub_vendas_gestao.alerta_testar": true,
         "hub_vendas_gestao.estado_alterar": true,
@@ -1506,10 +1671,14 @@
         "pedidos_personalizados.observacoes_criar": true,
         "pedidos_personalizados.produto_sgi_solicitar": true,
         "pedidos_personalizados.produtos_editar": true,
+        "pedidos_personalizados.status_alterar": true,
         "pedidos_personalizados_gestao.visualizar": true,
         "pedidos_personalizados_novo.visualizar": true,
         "pos_venda.nfe_importar": false,
         "pos_venda.visualizar": false,
+        "pos_venda_atendimento_automatico.bloqueio_cliente": false,
+        "pos_venda_atendimento_automatico.bloqueio_temporario": false,
+        "pos_venda_atendimento_automatico.parar": false,
         "pos_venda_atendimento_automatico.visualizar": false,
         "procurar_datas.visualizar": true,
         "procurar_datas_auditoria.visualizar": false,
@@ -1609,9 +1778,26 @@
           "Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.",
           "Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas."
         ],
+        "chamados_finalizados.observacoes_editar": [
+          "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+          "Observação tem limite de 100 caracteres; não conceder operações em chamados inexistentes nesta UI.",
+          "Configuração inicial editável; revisão/aplicação em usuários reais ainda posterior. Nenhuma concessão foi gravada por esta matriz."
+        ],
         "chamados_finalizados.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
           "Observação tem limite de 100 caracteres; não conceder operações em chamados inexistentes nesta UI."
+        ],
+        "configuracoes_procurar_datas.editar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "configuracoes_procurar_datas.importar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "configuracoes_procurar_datas.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
         ],
         "dashboard.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
@@ -1644,6 +1830,10 @@
         "digisac_finalizacoes_automaticas.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
           "Conexão habilitada, estado do chamado, confirmação e limites atuais de lote/execução."
+        ],
+        "financeiro.custos_visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Preço de venda, desconto, frete cobrado e total continuam visíveis."
         ],
         "horarios_agendamentos.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
@@ -1781,6 +1971,13 @@
           "Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.",
           "Preservar workflow, idempotência, estados, unidade, tokens de worker, confidencialidade e gates de fornecedor; não ampliar direitos de edição por role."
         ],
+        "pedidos_personalizados.status_alterar": [
+          "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+          "Preservar criação e fechamento inicial do rascunho para vendedores autorizados.",
+          "Após Venda fechada, não avançar etapas posteriores por este perfil; somente Gestão/Pós-venda/Superadmin.",
+          "Transições, unidade, autoria, estado e versão permanecem; capacidade não remove esses gates.",
+          "D-026 resolve a decisão humana D-013; implementação/homologação do gate por etapa ainda necessária, sem ativação de matriz em usuários reais."
+        ],
         "pedidos_personalizados_gestao.visualizar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
           "Unidades ativas vinculadas ao executor; janela atual.",
@@ -1801,6 +1998,18 @@
           "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
         ],
         "pos_venda.visualizar": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "pos_venda_atendimento_automatico.bloqueio_cliente": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "pos_venda_atendimento_automatico.bloqueio_temporario": [
+          "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
+          "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
+        ],
+        "pos_venda_atendimento_automatico.parar": [
           "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
           "Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração."
         ],
@@ -1925,7 +2134,8 @@
           "Não alterar a si, superadmin ou usuários protegidos; atribuição somente de perfis admitidos pelo helper atual.",
           "Nenhuma nova delegação administrativa."
         ]
-      }
+      },
+      "dependenciasInvalidas": []
     }
   ]
 }

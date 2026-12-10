@@ -138,7 +138,8 @@
     "medicao": "Não aplicável a latência; medir conformidade do comportamento.",
     "statusD021": "Parcial: perfil/permissões/janelas transacionais em DEV; demais rotas administrativas legadas pendentes. Cliente antigo sem revisão continua last-writer-wins.",
     "statusD024": "Parcial: vínculo de perfil e substituição de unidades também transacionais em DEV, incluindo auditoria e rollback. Perfil CAS demonstrou duas conexões realmente sobrepostas via MCP+PostgREST, sete amostras de bloqueio, uma escrita/auditoria e segunda recusada por revisão obsoleta. Role/status/cadastro/convites e demais writers permanecem pendentes; sem claim de ausência global de deadlocks.",
-    "evidenciasD021": "20261209215513_perfis_legados_transacionais.sql; perfil-legado-sql.test.ts; perfil-legado-http.test.ts; browser conflito desktop/mobile"
+    "evidenciasD021": "20261209215513_perfis_legados_transacionais.sql; perfil-legado-sql.test.ts; perfil-legado-http.test.ts; browser conflito desktop/mobile",
+    "statusD026": "Role/status integrados f60f3eba5 e migrationDEV20261210024906, service_role ensaiado com rollback total/residuoszero. PROD permanece bloqueado por trigger sem search_path proprio e tabela nao qualificada; cadastro/convite e demais writers pendentes. Nao e serializacao global."
   },
   {
     "id": "CON-002",
@@ -336,7 +337,8 @@
     "testesNecessarios": "Página com0/1/20 fechados, divergências normais/OS e erro parcial.",
     "medicao": "HAR: requests/bytes, TTFB e tempo até cartões úteis; comparar mesmas fixtures e20 registros.",
     "statusD021": "Implementado no candidato: 20 cards fechados com zero GET detalhe; resumo paritário normal/OS/avulso, inclusive legado33.",
-    "evidenciasD021": "route-lista.test.ts; validar-recebimento-browser.mjs"
+    "evidenciasD021": "route-lista.test.ts; validar-recebimento-browser.mjs",
+    "statusD026": "Publicado em composicao B2–B5 PR8/mainc5acb6e9b/deploymentdpl_3gUm5ESi6V2v5D31oeXfmGsGARXp, READY; pos-check autenticado amostral de leitura e logs15min semlinhas. Sem benchmark de latencia real ou escrita comercial de teste."
   },
   {
     "id": "DES-002",
@@ -390,7 +392,8 @@
     "testesNecessarios": "Abrir/fechar/trocar venda rápido, seção nunca aberta, permissão negada e reabertura.",
     "medicao": "Chamadas/bytes e tempo até resumo útil; medir abertura e primeira expansão separadamente.",
     "statusD021": "Implementado: resumo zero leituras opcionais, IA primeiro carrega elegibilidade compartilhada; oito cenários browser.",
-    "evidenciasD021": "ModalDetalheVenda.tsx; validar-comercial-browser.mjs"
+    "evidenciasD021": "ModalDetalheVenda.tsx; validar-comercial-browser.mjs",
+    "statusD026": "Publicado em composicao B2–B5 PR8/mainc5acb6e9b/deploymentdpl_3gUm5ESi6V2v5D31oeXfmGsGARXp, READY; pos-check autenticado amostral de leitura e logs15min semlinhas. Sem benchmark de latencia real ou escrita comercial de teste."
   },
   {
     "id": "DES-005",
@@ -408,7 +411,8 @@
     "testesNecessarios": "Períodos amplos, limite REST, filtros combinados e resultados vazios/erro.",
     "medicao": "Requests/bytes/linhas por bloco e paridade de resumo/evolução/CEPs; EXPLAIN sem ANALYZE não mede duração real.",
     "statusD021": "Implementado: seis leituras-base para três globais/quatro filtradas, paginação completa e economia global preservada.",
-    "evidenciasD021": "api/procurar-datas/performance/route.test.ts; ler-consulta-completa.test.ts"
+    "evidenciasD021": "api/procurar-datas/performance/route.test.ts; ler-consulta-completa.test.ts",
+    "statusD026": "Publicado em composicao B2–B5 PR8/mainc5acb6e9b/deploymentdpl_3gUm5ESi6V2v5D31oeXfmGsGARXp, READY; pos-check autenticado amostral de leitura e logs15min semlinhas. Sem benchmark de latencia real ou escrita comercial de teste."
   },
   {
     "id": "DES-006",
@@ -444,7 +448,8 @@
     "testesNecessarios": "Pendente com/sem modal, resposta>5s, erro, edição em andamento e conclusão.",
     "medicao": "GETs/bytes por60s e tempo para refletir conclusão, preservando UX.",
     "statusD021": "Implementado: polling único/single-flight; fixture 60s observou 13 lista + 1 detalhe contra 13+13 derivados do fluxo anterior; versão/edição preservadas.",
-    "evidenciasD021": "polling-pedidos.test.ts; validar-pedidos-atendimento-browser.mjs"
+    "evidenciasD021": "polling-pedidos.test.ts; validar-pedidos-atendimento-browser.mjs",
+    "statusD026": "Publicado em composicao B2–B5 PR8/mainc5acb6e9b/deploymentdpl_3gUm5ESi6V2v5D31oeXfmGsGARXp, READY; pos-check autenticado amostral de leitura e logs15min semlinhas. Sem benchmark de latencia real ou escrita comercial de teste."
   },
   {
     "id": "DES-008",

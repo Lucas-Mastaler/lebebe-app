@@ -2,13 +2,15 @@
 
 ## Checkpoint vigente D-026 — 09/12/2026
 
+**Complemento10/12:92capacidades integradas no candidato DEV**, registro5403754e2, incluindo consulta ConfigDatas e custos. Proposta local92/88valoresdefinidos+4Ptécnicos porperfil, zero dependências inválidas; nenhum grant/modo funcional em usuários reais. Novos testes dirigidos:205capacidades/ConfigDatas,282Pedidos,91custos,44laboratórios e70catálogo/ativação; há sobreposição, não somar.41Node passaram e renderer confirma matriz460células semdrift. Avaliador temporal somente puro/semconsumidores; persistência e cron/guards ainda pendentes. **Geral/TypeScript/lint/build do conjunto novo ainda pendentes**; resultados abaixo correspondem aos SHAs históricos explicitados. [Prova D-026](verificacoes-implementacoes-d026.json).
+
 **83 capacidades no candidato integrado**, com oito complementos confirmados de Pós-venda/NFe/Usuários; sete chaves com contrato D-026 em implementação e duas fora desses lotes continuam legadas. Guards, escopos, sigilo e whitelist preservados; decisões humanas D-004/D-007/D-013 resolvidas porD-026, implementação em andamento. Não houve carga de matriz ou ativação funcional em usuários reais.
 
 **QA local do integrado aprovada com limites em24519f7b5.** TypeScript0, lint0erros/59avisos, build completo16.5.1, **5.456 aprovações únicas/zero falhas/oito não executados** e27 testes Node. Geral inicial5.261/0/203, seguida dos195 casos SQL antes omitidos (195/0/0); não há duplicação na soma. Oito restantes: seis skips preexistentes de geocache e dois opt-in reais Drive/Redis, sem supressão de checks. [Prova sanitizada atual](verificacoes-complementos-d024.json). Isso não encerra homologação operacional ou fases inteiras.
 
 | Recorte / evidência | Resultado confirmado | Limite |
 | --- | --- | --- |
-| Banco D-021–D-024 — [STATUS](STATUS.md) / [DECISOES](DECISOES.md) | **8 aditivos DEV / 0 migrations PROD**, com pós-checks | Não é paridade integral DEV/PROD nem allowlist automática de C. |
+| Banco D-021–D-025 — [STATUS](STATUS.md) / [DECISOES](DECISOES.md) | **8 aditivos DEV / 0 migrations PROD**, com pós-checks | Não é paridade integral DEV/PROD nem allowlist automática de C. |
 | Perfil CAS — [prova real D-024](verificacoes-con001-concorrencia-real-d024.json) | SQL MCP + PostgREST HTTP reais; sete amostras de bloqueio, uma alteração/uma auditoria e revisão obsoleta recusada | HTTP 500/código 40001; o mapeamento do aplicativo para 409 não foi exercido com Auth real. |
 | Vínculo de perfil e unidades — [D-024](DECISOES.md) / [unidades DEV](verificacoes-unidades-dev-d024.json) | Mutação/auditoria transacionais nesses dois recortes; operações, negações e rollback integral conferidos | Last-write-wins sem CAS obrigatório; sem concorrência/Auth de operador nesses recortes; role/status/cadastro/convite separados. |
 | Controles NFe — [browser D-024](verificacoes-importacao-nfe-browser-d024.json) | **28 cenários** em dois clientes e duas larguras; 20 sem POST, 16 POSTs interceptados e 24 validações de período sem POST; zero pageErrors | Auth/whitelist/permissões/HTTP fixtures. Nenhuma API Next, DB, provedor ou importação operacional executada. |

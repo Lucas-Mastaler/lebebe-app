@@ -54,3 +54,15 @@ it.each(['timer_sql','pausa_sql'] as const)('précheck %s exige capacidade exata
  expect((await criarVerificadorPermissoesRecebimento(escopo)(chave,'/recebimento/[id]'))?.status).toBe(503)
  expect(exigir).not.toHaveBeenCalled()
 })
+it.each(['recibo_final','finalizacao_sql'] as const)('%s não serve a outra capacidade, rota ou leitor ausente',async modo=>{
+ temporal.enabled.mockReturnValue(true);temporal.autorizar.mockResolvedValue({ok:true,modo,horarioValidado:false})
+ const leitor={} as never,escopo={tipo:modo==='recibo_final'?'finalreceipt' as const:'finalizeentity' as const,recebimentoId:'00000000-0000-4000-8000-000000000005'}
+ expect(await criarVerificadorPermissoesRecebimento(escopo,leitor)('recebimento.finalizar','/recebimento/[id]')).toBe(null)
+ if(modo==='finalizacao_sql')for(const chave of ['recebimento.tempo_revisar','recebimento.divergencias_gerenciar'] as const)expect(await criarVerificadorPermissoesRecebimento(escopo,leitor)(chave,'/recebimento/[id]')).toBe(null)
+ exigir.mockClear()
+ expect((await criarVerificadorPermissoesRecebimento(escopo,leitor)('recebimento.conferir','/recebimento/[id]'))?.status).toBe(503)
+ expect((await criarVerificadorPermissoesRecebimento(escopo,leitor)('recebimento.finalizar','/recebimento'))?.status).toBe(503)
+ expect((await criarVerificadorPermissoesRecebimento(escopo)('recebimento.finalizar','/recebimento/[id]'))?.status).toBe(503)
+ if(modo==='recibo_final')expect((await criarVerificadorPermissoesRecebimento(escopo,leitor)('recebimento.tempo_revisar','/recebimento/[id]'))?.status).toBe(503)
+ expect(exigir).not.toHaveBeenCalled()
+})

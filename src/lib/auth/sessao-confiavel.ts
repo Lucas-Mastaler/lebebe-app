@@ -1,4 +1,5 @@
 import type { PausaRevisavel } from '@/lib/recebimento/pausas-revisao'
+import type { SnapshotFinalizacao } from '@/lib/recebimento/preparar-finalizacao-local'
 import 'server-only'
 import { createClient as criarClienteRpc, isAuthError } from '@supabase/supabase-js'
 import { createClient } from '@/lib/supabase/server'
@@ -69,6 +70,7 @@ export function criarLeitorSessaoConfiavelPorRequisicao() {
   let enviarRetomada: ((config: ConfigLab, recebimentoId: string) => Promise<ResultadoRetomadaRecebimento>) | undefined
   let enviarJanela: ((config: ConfigLab) => Promise<ResultadoJanelaRecebimento>) | undefined
   let enviarControle: ((config: ConfigLab, comando: ComandoControleRecebimento) => Promise<ResultadoControleRecebimento>) | undefined
+  let enviarFinalizacao: ((config: ConfigLab, comando: ComandoFinalizacaoRecebimento) => Promise<ResultadoFinalizacaoRecebimento>) | undefined
   const obter = () => leitura ??= carregarSessaoConfiavel((token, exp, role) => {
     // Fora do laboratório, obter() continua sem reter JWT para transporte.
     if (!configurarLab()) return
@@ -78,6 +80,7 @@ export function criarLeitorSessaoConfiavelPorRequisicao() {
     enviarRetomada = (config, recebimentoId) => consultarRetomadaRecebimento(token, exp, config, recebimentoId)
     enviarJanela = config => consultarJanelaRecebimento(token, exp, config)
     enviarControle = (config, comando) => enviarControleRecebimento(token, exp, config, comando)
+    enviarFinalizacao = (config, comando) => enviarFinalizacaoRecebimento(token, exp, config, comando)
   })
   async function usarDelta<T>(comando: ComandoDeltaContinuidade, consulta: boolean, callback: (capacidade: CapacidadeDeltaContinuidade) => Promise<T>): Promise<ResultadoCallbackDelta<T>> {
     const config = configurarLab(), copia = copiarDeltaContinuidade(comando)
@@ -101,6 +104,25 @@ export function criarLeitorSessaoConfiavelPorRequisicao() {
   }
   return Object.freeze({
     obter,
+    async comFinalizacaoAutenticada<T>(comando: ComandoFinalizacaoRecebimento, callback: (capacidade: CapacidadeFinalizacaoRecebimento) => Promise<T>): Promise<ResultadoCallbackFinalizacao<T>> {
+      const config = configurarLab(), copia = copiarFinalizacaoRecebimento(comando)
+      if (!config || !copia || typeof callback !== 'function') return falhaFinalizacao()
+      const identidade = await obter()
+      if (!identidade.ok) return identidade
+      if (!enviarFinalizacao || !vigente?.()) return negar(401) as FalhaSessao
+      const enviarVinculado = enviarFinalizacao
+      let ativa = true, envio: Promise<ResultadoFinalizacaoRecebimento> | undefined
+      const capacidade = Object.freeze({ identidade, executar: () => {
+        if (!ativa) return Promise.resolve(falhaFinalizacao())
+        return envio ??= enviarVinculado(config, copia)
+      } })
+      let valor: T | undefined, falhou = false
+      try { valor = await callback(capacidade) } catch { falhou = true } finally { ativa = false }
+      const resultado = envio ? await envio : undefined
+      if (falhou) return falhaFinalizacao()
+      if (resultado && !resultado.ok) return resultado
+      return Object.freeze({ ok: true, valor: valor as T })
+    },
     async comControleRecebimentoAutenticado<T>(comando: ComandoControleRecebimento, callback: (capacidade: CapacidadeControleRecebimento) => Promise<T>): Promise<ResultadoCallbackControle<T>> {
       const config = configurarLab(), copia = copiarControleRecebimento(comando)
       if (!config || !copia || typeof callback !== 'function') return falhaControle()
@@ -500,4 +522,65 @@ async function enviarControleRecebimento(token: string, exp: number, config: Con
     if (!registro(data)) return falhaControle()
     return Object.freeze({ ok: true, dados: data })
   } catch { return falhaControle() }
+}
+
+export type ArgumentosFinalizacaoRecebimento = Readonly<{
+  p_snapshot: SnapshotFinalizacao; p_recebimento: string; p_data_fim: string; p_duracao_segundos: number;
+  p_correcao_manual: boolean; p_manual_inicio: string | null; p_manual_fim: string | null; p_problema: string | null;
+  p_integracoes: Record<string, unknown> | null;
+}>
+export type ComandoFinalizacaoRecebimento = Readonly<{ tipo: 'consultar'; recebimentoId: string }>
+  | Readonly<{ tipo: 'finalizar'; recebimentoId: string; argumentos: ArgumentosFinalizacaoRecebimento }>
+type FalhaFinalizacaoRecebimento = Readonly<{ ok: false; status: 400 | 403 | 404 | 409 | 503; codigo: string }>
+export type ResultadoFinalizacaoRecebimento = Readonly<{ ok: true; recebimentoId: string; confirmado: boolean; efeitoNovo: boolean }> | FalhaSessao | FalhaFinalizacaoRecebimento
+export type CapacidadeFinalizacaoRecebimento = Readonly<{
+  identidade: Extract<ResultadoSessaoConfiavel, { ok: true }>; executar: () => Promise<ResultadoFinalizacaoRecebimento>
+}>
+type ResultadoCallbackFinalizacao<T> = Readonly<{ ok: true; valor: T }> | FalhaSessao | FalhaFinalizacaoRecebimento
+const falhaFinalizacao = (): FalhaFinalizacaoRecebimento => Object.freeze({ ok: false, status: 503, codigo: 'PT503' })
+function copiarFinalizacaoRecebimento(comando: ComandoFinalizacaoRecebimento): ComandoFinalizacaoRecebimento | null {
+  if (!registro(comando) || !uuidValido(comando.recebimentoId)) return null
+  if (comando.tipo === 'consultar' && chaves(comando, ['tipo','recebimentoId'])) return Object.freeze({ tipo: 'consultar', recebimentoId: comando.recebimentoId.toLowerCase() })
+  if (comando.tipo !== 'finalizar' || !chaves(comando, ['tipo','recebimentoId','argumentos'])) return null
+  const a = comando.argumentos
+  if (!registro(a) || !chaves(a, ['p_snapshot','p_recebimento','p_data_fim','p_duracao_segundos','p_correcao_manual','p_manual_inicio','p_manual_fim','p_problema','p_integracoes'])
+    || a.p_recebimento !== comando.recebimentoId || !registro(a.p_snapshot)
+    || typeof a.p_data_fim !== 'string' || !Number.isInteger(a.p_duracao_segundos) || typeof a.p_correcao_manual !== 'boolean'
+    || ![a.p_manual_inicio,a.p_manual_fim,a.p_problema].every(v => v === null || typeof v === 'string')
+    || !(a.p_integracoes === null || registro(a.p_integracoes))) return null
+  try { return Object.freeze({ tipo: 'finalizar', recebimentoId: comando.recebimentoId.toLowerCase(), argumentos: structuredClone(a) }) } catch { return null }
+}
+async function enviarFinalizacaoRecebimento(token: string, exp: number, config: ConfigLab, comando: ComandoFinalizacaoRecebimento): Promise<ResultadoFinalizacaoRecebimento> {
+  if (!configurarLab()) return falhaFinalizacao()
+  if (!expValida(exp)) return negar(401) as FalhaSessao
+  const consulta = comando.tipo === 'consultar'
+  const rpc = consulta ? 'consultar_finalizacao_recebimento' : 'finalizar_recebimento_com_continuidade'
+  const args = comando.tipo === 'consultar' ? { p_recebimento: comando.recebimentoId } : comando.argumentos
+  try {
+    const corpo = JSON.stringify(args)
+    const transporte: typeof fetch = (input, init) => {
+      const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url), h = new Headers(init?.headers)
+      if (!configurarLab() || !expValida(exp) || url.origin !== config.url || url.pathname !== '/rest/v1/rpc/' + rpc || url.search || url.username || url.password || url.hash
+        || init?.method !== 'POST' || init.body !== corpo || h.get('Authorization') !== 'Bearer ' + token || h.get('apikey') !== config.chavePublica) throw Error('finalizacao_nao_confirmada')
+      return fetch(input, { ...init, redirect: 'error' })
+    }
+    const client = criarClienteRpc(config.url, config.chavePublica, { accessToken: async () => token,
+      auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false }, global: { fetch: transporte } })
+    const { data, error, status } = await client.rpc(rpc, args)
+    if (!configurarLab()) return falhaFinalizacao()
+    if (!expValida(exp)) return negar(401) as FalhaSessao
+    if (error) {
+      if (status === 403 && error.code === 'PT403') return Object.freeze({ ok: false, status: 403, codigo: 'PT403' })
+      if (status === 404 && error.code === 'PT404') return Object.freeze({ ok: false, status: 404, codigo: 'PT404' })
+      if (status === 409 && error.code === 'PT409' || error.code === '40001') return Object.freeze({ ok: false, status: 409, codigo: error.code })
+      return falhaFinalizacao()
+    }
+    if (!registro(data)) return falhaFinalizacao()
+    if (consulta) {
+      if (!chaves(data, ['recebimento_id','confirmado']) || data.recebimento_id !== comando.recebimentoId || typeof data.confirmado !== 'boolean') return falhaFinalizacao()
+      return Object.freeze({ ok: true, recebimentoId: comando.recebimentoId, confirmado: data.confirmado, efeitoNovo: false })
+    }
+    if (!chaves(data, ['status','efeito_novo']) || data.status !== 'fechado' || typeof data.efeito_novo !== 'boolean') return falhaFinalizacao()
+    return Object.freeze({ ok: true, recebimentoId: comando.recebimentoId, confirmado: true, efeitoNovo: data.efeito_novo })
+  } catch { return falhaFinalizacao() }
 }

@@ -28,6 +28,18 @@ it.each(['timer_sql','pausa_sql'] as const)('%s exige identidade/módulo, deixan
  expect(await run({tipo,recebimentoId:id(5)})).toEqual({ok:true,modo:'controle_sql',horarioValidado:false})
  expect(m.obter).toHaveBeenCalledTimes(1);expect(m.module).toHaveBeenCalledTimes(1);expect(m.janela).not.toHaveBeenCalled();expect(m.retomada).not.toHaveBeenCalled()
 })
+it('finalreceipt só delega consulta factual própria, sem exigir contexto já encerrado',async()=>{
+ expect(await run({tipo:'finalreceipt',recebimentoId:id(5)})).toEqual({ok:true,modo:'recibo_final',horarioValidado:false});expect(m.obter).toHaveBeenCalledTimes(1);expect(m.module).toHaveBeenCalledTimes(1);expect(m.janela).not.toHaveBeenCalled();expect(m.retomada).not.toHaveBeenCalled()
+})
+it.each([true,false])('finalizeentity valida pré-leituras pela janela=%j ou retomada exata, SQL revalida efeito',async dentro=>{
+ m.janela.mockResolvedValue({ok:true,valor:{ok:true,permitido:dentro}})
+ expect(await run({tipo:'finalizeentity',recebimentoId:id(5)})).toEqual({ok:true,modo:'finalizacao_sql',horarioValidado:false})
+ if(dentro)expect(m.retomada).not.toHaveBeenCalled();else expect(m.retomada).toHaveBeenCalledExactlyOnceWith(id(5),expect.any(Function))
+})
+it('finalizeentity sem início próprio fora da janela nega antes de leituras comerciais',async()=>{
+ m.janela.mockResolvedValue({ok:true,valor:{ok:true,permitido:false}});m.retomada.mockResolvedValue({ok:true,valor:{ok:true,permitido:false}})
+ const r=await run({tipo:'finalizeentity',recebimentoId:id(5)});expect(r.ok).toBe(false);if(!r.ok)expect(r.response.status).toBe(403)
+})
 it.each(['ordinary','detailentity'] as const)('%s dentrojanela não consulta qualquercontexto',async tipo=>{const r=await run(tipo==='ordinary'?{tipo}:scope(tipo));expect(r).toEqual({ok:true,modo:'janela',horarioValidado:true});expect(m.janela).toHaveBeenCalledTimes(1);expect(m.retomada).not.toHaveBeenCalled()})
 it('ordinary fora dajanela nega mesmohavendocontextopossível paraoutrorecebimento',async()=>{m.janela.mockResolvedValue({ok:true,valor:{ok:true,permitido:false}});const r=await run();expect(r.ok).toBe(false);if(!r.ok)expect(r.response.status).toBe(403);expect(m.retomada).not.toHaveBeenCalled()})
 it.each(['detailentity'] as const)('%s fora corte buscaSÓentidadeexata eautorizaapósTRUE',async tipo=>{m.janela.mockResolvedValue({ok:true,valor:{ok:true,permitido:false}});expect(await run(scope(tipo))).toEqual({ok:true,modo:'continuidade',horarioValidado:true});expect(m.retomada).toHaveBeenCalledExactlyOnceWith(id(5),expect.any(Function))})

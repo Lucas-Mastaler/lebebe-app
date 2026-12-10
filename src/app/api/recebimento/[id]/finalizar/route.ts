@@ -13,6 +13,8 @@ import { registroPodeFinalizar } from '@/lib/recebimento/finalizacao'
 import { validarDuracaoManual } from '@/lib/recebimento/correcao-manual-tempo'
 import { existePausaPendente, type PausaRevisavel } from '@/lib/recebimento/pausas-revisao'
 import { criarSnapshotFinalizacao, capturarLeituraFinalizacao, prepararFinalizacaoLocal, lerDadosFinalizacao } from '@/lib/recebimento/preparar-finalizacao-local'
+import { fronteiraTemporalRecebimentoHabilitada } from '@/lib/recebimento/acesso-temporal'
+import { consultarFinalizacaoContinuada, executarFinalizacaoContinuada, respostaFinalizacaoReconciliada } from '@/lib/recebimento/finalizacao-continuada'
 
 // Helper: remove leading zeros and trim spaces for matching (02685 -> 2685)
 function normalizeCode(code: string): string {
@@ -26,6 +28,21 @@ function falhaLeituraPreValidacao(recebimentoId: string, etapa: string, error: {
   return NextResponse.json({ error: 'Não foi possível validar os dados do recebimento. Tente novamente.' }, { status: 503 })
 }
 
+// Consulta factual de homologação. Não cria recibo/contexto, não conclui nova
+// operação e não repete a cauda externa. Flags OFF/Production: rota ausente.
+export async function GET(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  if (!fronteiraTemporalRecebimentoHabilitada()) return new NextResponse(null, { status: 404 })
+  const auth = await validateMaticUser()
+  if (!auth.authorized) return NextResponse.json({ error: 'Acesso não confirmado' }, { status: auth.status ?? 403 })
+  const { id } = await params
+  const leitor = (await import('@/lib/auth/sessao-confiavel')).criarLeitorSessaoConfiavelPorRequisicao()
+  const negativa = await criarVerificadorPermissoesRecebimento({ tipo: 'finalreceipt', recebimentoId: id }, leitor)('recebimento.finalizar', '/recebimento/[id]')
+  if (negativa) return negativa
+  const consulta = await consultarFinalizacaoContinuada(id, leitor)
+  if (!consulta.ok) return consulta.response
+  return NextResponse.json({ recebimento_id: id.toLowerCase(), confirmado: consulta.confirmado }, { headers: { 'Cache-Control': 'no-store' } })
+}
+
 // POST /api/recebimento/[id]/finalizar
 export async function POST(
   request: NextRequest,
@@ -35,11 +52,21 @@ export async function POST(
   if (!auth.authorized) {
     return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
   }
-  const exigirRecebimento = criarVerificadorPermissoesRecebimento()
+  const { id } = await params
+  const piloto = fronteiraTemporalRecebimentoHabilitada()
+  const leitor = piloto ? (await import('@/lib/auth/sessao-confiavel')).criarLeitorSessaoConfiavelPorRequisicao() : undefined
+  if (leitor) {
+    const exigirRecibo = criarVerificadorPermissoesRecebimento({ tipo: 'finalreceipt', recebimentoId: id }, leitor)
+    const negativaRecibo = await exigirRecibo('recebimento.finalizar', '/recebimento/[id]')
+    if (negativaRecibo) return negativaRecibo
+    const recibo = await consultarFinalizacaoContinuada(id, leitor)
+    if (!recibo.ok) return recibo.response
+    if (recibo.confirmado) return respostaFinalizacaoReconciliada()
+  }
+  const exigirRecebimento = leitor ? criarVerificadorPermissoesRecebimento({ tipo: 'finalizeentity', recebimentoId: id }, leitor) : criarVerificadorPermissoesRecebimento()
   const negativa = await exigirRecebimento('recebimento.finalizar','/recebimento/[id]')
   if (negativa) return negativa
 
-  const { id } = await params
   const body = await request.json().catch(() => ({}))
   if (body.duracao_manual_segundos != null || body.correcao_manual_inicio != null || body.correcao_manual_fim != null) {
     const negativaTempo = await exigirRecebimento('recebimento.tempo_revisar','/recebimento/[id]')
@@ -366,7 +393,10 @@ export async function POST(
   }
   let resultadoFechamento: { data: unknown; error: { code?: string } | null }
   try {
-    resultadoFechamento = await supabase.rpc(outbox ? 'finalizar_recebimento_com_integracoes' : 'finalizar_recebimento_local_validado', {
+    resultadoFechamento = leitor ? await executarFinalizacaoContinuada(id, {
+      ...argumentosFechamento,
+      p_integracoes: outbox ? { sheets: sheetData, vps: { recebimentoId: id, finalizadoEm: dataFim.toISOString(), usuarioEmail: auth.email ?? '' }, calendar: { recebimentoId: id } } : null,
+    }, leitor) : await supabase.rpc(outbox ? 'finalizar_recebimento_com_integracoes' : 'finalizar_recebimento_local_validado', {
       ...argumentosFechamento,
       ...(outbox ? { p_integracoes: { sheets: sheetData, vps: { recebimentoId: id, finalizadoEm: dataFim.toISOString(), usuarioEmail: auth.email ?? '' }, calendar: { recebimentoId: id } } } : {}),
     })
@@ -376,7 +406,13 @@ export async function POST(
   }
   const { data: fechamento, error } = resultadoFechamento
   const statusFechamento = fechamento && typeof fechamento === 'object' && !Array.isArray(fechamento)
-    && Object.keys(fechamento).length === 1 && 'status' in fechamento ? fechamento.status : null
+    && (piloto ? Object.keys(fechamento).sort().join(',') === 'efeito_novo,status' && 'efeito_novo' in fechamento && typeof fechamento.efeito_novo === 'boolean'
+      : Object.keys(fechamento).length === 1) && 'status' in fechamento ? fechamento.status : null
+  if (piloto && error && ['PT403','PT401','PT503','PT409'].includes(error.code ?? '')) {
+    const status = error.code === 'PT403' ? 403 : error.code === 'PT401' ? 401 : error.code === 'PT409' ? 409 : 503
+    return NextResponse.json({ error: status === 503 ? 'Não foi possível confirmar a finalização. Consulte o estado salvo antes de tentar novamente.'
+      : status === 409 ? 'A finalização já pode estar confirmada. Consulte o estado salvo.' : 'Acesso negado' }, { status, headers: { 'Cache-Control': 'no-store' } })
+  }
   if (error?.code === '40001' && fechamento === null) {
     console.warn('[LOG][FINALIZAR] Snapshot alterado; finalização recusada sem integrações', { recebimentoId: id, code: '40001' })
     return NextResponse.json({ error: 'O recebimento foi alterado durante a finalização. Confira os dados antes de tentar novamente.' }, { status: 409 })
@@ -394,6 +430,7 @@ export async function POST(
   if (statusFechamento === 'ja_fechado') {
     return NextResponse.json({ error: 'Recebimento já está fechado' }, { status: 400 })
   }
+  if (piloto && fechamento && typeof fechamento === 'object' && 'efeito_novo' in fechamento && fechamento.efeito_novo === false) return respostaFinalizacaoReconciliada()
 
   // Send to Google Sheets via OAuth (usando mesma auth do app)
   let sheetsStatus = 'not_configured'

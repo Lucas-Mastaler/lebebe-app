@@ -1,6 +1,7 @@
 'use client'
 
 import { criarControladorDelta, classificarRecusaDelta, reciboConfirmaComando, type ComandoClienteDelta } from '@/lib/recebimento/comando-delta-cliente'
+import { consultarFatoFinalizacao } from '@/lib/recebimento/finalizacao-cliente'
 
 import { useEffect, useState, useCallback, useRef } from 'react'
 import { useRouter, useParams } from 'next/navigation'
@@ -967,6 +968,7 @@ export default function ConferenciaPage({ sessaoPiloto = null }: { sessaoPiloto?
 
       {showFinalizar && podeFinalizar && (
         <FinalizarModal
+          pilotoContinuado={Boolean(sessaoPiloto)}
           podeTempo={podeTempo}
           podeDivergencia={podeDivergencia}
           recebimentoId={recebimentoId}
@@ -1892,6 +1894,7 @@ function PausaRevisavelModal({
 }
 
 function FinalizarModal({
+  pilotoContinuado = false,
   recebimentoId,
   pausasIniciais,
   onClose,
@@ -1899,6 +1902,7 @@ function FinalizarModal({
   podeTempo,
   podeDivergencia,
 }: {
+  pilotoContinuado?: boolean
   recebimentoId: string
   pausasIniciais: PausaRevisavel[]
   onClose: () => void
@@ -1907,6 +1911,8 @@ function FinalizarModal({
   podeDivergencia: boolean
 }) {
   const [saving, setSaving] = useState(false)
+  const [finalizacaoIncerta, setFinalizacaoIncerta] = useState(false)
+  const [fatoConfirmado, setFatoConfirmado] = useState(false)
   const [error, setError] = useState('')
   const [horasManuais, setHorasManuais] = useState('')
   const [minutosManuais, setMinutosManuais] = useState('')
@@ -1987,6 +1993,17 @@ function FinalizarModal({
   }, [])
 
   async function handleFinalizar() {
+    if (fatoConfirmado) { onSuccess(); return }
+    if (finalizacaoIncerta) {
+      setSaving(true)
+      if (await consultarFatoFinalizacao(recebimentoId)) {
+        setFatoConfirmado(true)
+        setFinalizacaoIncerta(false)
+        setError('')
+      } else setError('Finalização não confirmada. Recarregue os dados antes de uma nova tentativa.')
+      setSaving(false)
+      return
+    }
     // Validação básica
     if (!formData.quemFinalizou.trim()) {
       setError('Por favor, preencha quem está finalizando o recebimento')
@@ -2048,6 +2065,16 @@ function FinalizarModal({
       })
       const data = await res.json()
       if (!res.ok) {
+        if (pilotoContinuado && [409,500,503].includes(res.status)) {
+          setFinalizacaoIncerta(true)
+          if (await consultarFatoFinalizacao(recebimentoId)) {
+            setFatoConfirmado(true)
+            setFinalizacaoIncerta(false)
+            setError('')
+            setSaving(false)
+            return
+          }
+        }
         if (data.requer_correcao_manual) {
           // Primeira tentativa (ou correção ainda inválida): mostra o aviso
           // e os campos de início/fim reais em vez de só um erro genérico.
@@ -2058,6 +2085,13 @@ function FinalizarModal({
           }))
         }
         setError(data.error || 'Erro ao finalizar')
+        setSaving(false)
+        return
+      }
+      if (data.reconciliado === true && data.efeito_novo === false) {
+        setFatoConfirmado(true)
+        setFinalizacaoIncerta(false)
+        setError('')
         setSaving(false)
         return
       }
@@ -2093,11 +2127,23 @@ function FinalizarModal({
         onSuccess()
       }, 1500)
     } catch {
+      if (pilotoContinuado) {
+        setFinalizacaoIncerta(true)
+        if (await consultarFatoFinalizacao(recebimentoId)) {
+          setFatoConfirmado(true)
+          setFinalizacaoIncerta(false)
+          setError('')
+          setSaving(false)
+          return
+        }
+      }
       setError('Erro de conexão')
       toast.error('Erro de conexão ao finalizar recebimento')
       setSaving(false)
     }
   }
+
+  const acaoFinalizar = useAsyncAction(handleFinalizar)
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/40 p-4" onClick={onClose}>
@@ -2112,6 +2158,9 @@ function FinalizarModal({
           </div>
         </div>
 
+        {fatoConfirmado && <Alert tone="info" title="Finalização anterior confirmada" className="mb-4">
+          O pedido atual não foi executado. Consulte as integrações pendentes; nenhuma entrega foi repetida nesta consulta.
+        </Alert>}
         {error && <p className="text-sm text-red-500 mb-4 p-3 bg-red-50 rounded-lg">{error}</p>}
 
         {podeTempo && (
@@ -2345,13 +2394,20 @@ function FinalizarModal({
 
         <div className="flex gap-3">
           <Button variant="outline" onClick={onClose} className="flex-1" disabled={saving}>Cancelar</Button>
-          <Button
+          {pilotoContinuado ? <ActionButton
+            onClick={() => { void acaoFinalizar.run() }}
+            loading={acaoFinalizar.loading}
+            className="flex-1"
+            disabled={saving || (!fatoConfirmado && !finalizacaoIncerta && ((existePendente && !temDuracaoManual) || (precisaCorrecao && !temDuracaoManual && (!correcaoManual.inicio || !correcaoManual.fim))))}
+          >
+            {fatoConfirmado ? 'Sair da conferência' : finalizacaoIncerta ? 'Consultar finalização' : 'Finalizar'}
+          </ActionButton> : <Button
             onClick={handleFinalizar}
             className="flex-1 bg-green-600 hover:bg-green-700"
             disabled={saving || (existePendente && !temDuracaoManual) || (precisaCorrecao && !temDuracaoManual && (!correcaoManual.inicio || !correcaoManual.fim))}
           >
             {saving ? 'Finalizando...' : 'Finalizar'}
-          </Button>
+          </Button>}
         </div>
       </div>
 

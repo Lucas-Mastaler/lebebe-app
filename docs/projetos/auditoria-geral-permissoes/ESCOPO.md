@@ -2,6 +2,12 @@
 
 **Estado:** APROVADO — meta D-022 e decisões operacionais D-026; publicação condicionada aos gates, permissões reais ainda em legado
 
+## Limite desta rodada — D-029
+
+A maximização aberta de D-022 fica limitada nesta rodada aos recortes já em implementação: controles manuais de timer/pausas; proteção das gravações concorrentes do Recebimento; integração HTTP/banco de horários e continuidade. Concluir o viável, integrar, executar testes dirigidos e regressão geral final da versão consolidada, atualizar Harness/commits/PR #4 e consolidar os nove pacotes publicados. Pendências devem indicar exatamente o que falta e o que depende do responsável.
+
+Não iniciar novas auditorias ou melhorias. Corrigir somente achados que impeçam o funcionamento/aceite do recorte atual; demais achados viram tarefas posteriores. Bloqueios por identidade legítima, integração indisponível ou homologação humana devem ser registrados sem investigação indefinida. Encerrar a rodada não exige encerrar todo o projeto. Publicação crítica depende dos gates existentes; permissões reais permanecem sem ativação. Decisão integral: [D-029](DECISOES.md).
+
 ## Contrato operacional vigente D-026
 
 O usuário resolveu horários/continuidade, ampliação individual com vigência e auditoria, avanço de Pedidos conforme a interface, laboratórios somente DEV/Preview, desativação/reativação com histórico e concessões iniciais editáveis. Contrato completo e critérios de aceite em [D-026](DECISOES.md). As referências históricas a D-004/D-007/D-013 pendentes abaixo ficam superadas por essa decisão; implementação/testes não são declarados concluídos pela aprovação.

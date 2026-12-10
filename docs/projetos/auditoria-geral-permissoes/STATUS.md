@@ -9,6 +9,8 @@ Worktree: C:/Users/lebeb/.codex/worktrees/lebebe-auditoria-documentacao
 
 ## Contrato vigente e prioridade
 
+**Fronteira de encerramento D-029:** concluir somente os três recortes já em implementação (timer/pausas manuais, concorrência de gravações do Recebimento e horários/continuidade HTTP+banco), integrar o viável, executar validação dirigida e regressão geral final, salvar commits/PR #4 e consolidar os nove pacotes publicados. Nenhuma nova frente. Achados independentes viram tarefas posteriores; identidade operacional, integração indisponível e homologação humana são bloqueios documentados, sem busca indefinida. A rodada pode encerrar com o projeto aberto e pendências retomáveis. Sem publicação crítica forçada ou ativação dos funcionários.
+
 D-022 autoriza avanço autônomo e releases independentes somente sob todos os gates. D-026 resolveu as decisões humanas: conclusão controlada de trabalho efetivamente iniciado, ampliação individual temporária/auditada, avanço de Pedidos após Venda fechada, laboratórios DEV/Preview, desativação/reativação e concessões iniciais editáveis. Página aberta ou GET não inicia operação. Custos internos, unidade, autoria, prazo, estado, último superadmin e demais regras aprovadas permanecem protegidos.
 
 Prioridade desta rodada: horários/exceções/continuidade, atomicidade/concorrência/recuperação do Recebimento, validação e consolidação. Não iniciar auditorias adicionais. **Ativação de permissões em funcionários permanece reservada à revisão do responsável.** Não reabrir decisões D-026 como aprovação técnica.

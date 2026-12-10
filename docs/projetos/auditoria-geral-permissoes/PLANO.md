@@ -2,6 +2,15 @@
 
 **Estado do planejamento:** DEFINIDO — D-021/D-022 em execução; publicação condicionada por pacote, permissões reais em legado.
 
+## Encerramento desta rodada — D-029
+
+- [x] Registrar a fronteira aprovada: somente timer/pausas manuais, concorrência do Recebimento e horários/continuidade HTTP+banco já em implementação.
+- [ ] Concluir e integrar os recortes viáveis; corrigir somente bloqueadores do funcionamento/aceite atual. Demais achados serão tarefas posteriores.
+- [ ] Executar testes dirigidos necessários e regressão geral final sobre a versão consolidada, com evidências e limites explícitos.
+- [ ] Atualizar Harness, publicar commits e atualizar PR #4, preservando bloqueio de deployment automático.
+- [ ] Consolidar os nove pacotes publicados e as pendências específicas, distinguindo dependências do usuário, identidade operacional, integração externa e homologação humana.
+- [ ] Encerrar esta rodada em estado seguro e retomável, sem exigir conclusão integral do projeto, publicação crítica ou ativação das permissões reais.
+
 ## Lote técnico D-028 em execução
 
 - [x] Reproduzir/corrigir seis leituras inconclusivas de finalização em99ee3b3ce:53antigos/24falhas antes,77/0 depois e lint0; nenhum DML/provedor real.

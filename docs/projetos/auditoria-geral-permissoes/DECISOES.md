@@ -1,5 +1,15 @@
 # Decisões — Evolução de permissões, desempenho e confiabilidade
 
+## D-029 — Fronteira objetiva de encerramento desta rodada
+
+10/12/2026. **APROVADA pelo pedido expresso do usuário.** Esta decisão limita a execução aberta de D-022 nesta rodada. Objetivo: concluir os recortes viáveis já em implementação de controles manuais de timer e pausas, proteção das gravações concorrentes do Recebimento e integração HTTP/banco dos horários e da continuidade; entregar versão consolidada, validada, documentada e retomável.
+
+Não abrir novas frentes de investigação ou melhoria. Corrigir novos achados somente quando impedirem o funcionamento correto ou o aceite da implementação atual. Problemas independentes, melhorias futuras e casos que não impeçam esse aceite serão organizados em tarefas posteriores. Identidade operacional legítima, integração externa indisponível e homologação humana são bloqueios a registrar, sem prolongar a investigação ou tentar substituí-los por identidades inventadas.
+
+Encerramento: integrar entregas concluídas; executar testes dirigidos necessários e regressão geral final na versão consolidada; atualizar Harness; publicar commits e atualizar PR #4; consolidar os nove pacotes já publicados com suas evidências; listar pendências específicas e responsáveis, distinguindo dependências do usuário. Não é necessário concluir todo o projeto nem eliminar todos os problemas do aplicativo. Mudança funcional posterior à regressão exige revalidar a versão final.
+
+Sem publicação crítica forçada, sem ativação das permissões dos funcionários, sem equiparar protótipo LAB a migration ou teste simulado a homologação operacional. Preservar gates de publicação, operação legada e bloqueio de deployment automático da branch. O projeto multifásico pode permanecer aberto após o encerramento desta rodada, com pendências seguras e retomáveis.
+
 ## D-028 — Retomada factual e falha fechada na pré-validação
 
 10/12/2026. **Decisão técnica dentro de D-022/D-026; não é nova aprovação humana nem ativação.** Preparar consulta somente leitura vinculada ao recebimento e à sessão atual, que só permite retomada com contexto efetivamente aceito, primeiro recibo/auditoria e estado/origem/epoch atuais. Não criar contexto por página, GET, timer ou statusaberto. O wrapper SSR conserva módulo/whitelist/capacidade e só considera continuidade após prova SQL específica. Flags/configuração permanecemOFF; middleware/cron e todos os writers ainda exigem compatibilidade antes de ativação.

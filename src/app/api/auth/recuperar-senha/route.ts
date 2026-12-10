@@ -9,6 +9,24 @@ const respostaPublica = () => NextResponse.json({
   message: 'Se o email estiver cadastrado, você receberá um link para redefinir sua senha.',
 }, { headers: { 'Cache-Control': 'no-store' } })
 
+function obterOrigemRecuperacao(): string | null {
+  const devLocal = process.env.NODE_ENV === 'development' && !process.env.VERCEL_ENV && !process.env.VERCEL
+  const configurada = process.env.LEBEBE_APP_URL
+  const valor = configurada !== undefined ? configurada : devLocal ? process.env.NEXT_PUBLIC_APP_URL : undefined
+  // Valida também a forma original: o parser normaliza /pasta/.. e barras
+  // invertidas, que não são uma configuração explícita de origem.
+  if (!valor || !/^https?:\/\/[^/?#\\@\s]+\/?$/i.test(valor)) return null
+  try {
+    const url = new URL(valor)
+    if (url.username || url.password || url.search || url.hash || url.pathname !== '/') return null
+    const httpLocal = devLocal && url.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)
+    if (url.protocol !== 'https:' && !httpLocal) return null
+    return url.origin
+  } catch {
+    return null
+  }
+}
+
 export async function POST(request: NextRequest) {
   let payload: unknown
   try { payload = await request.json() } catch {
@@ -32,7 +50,12 @@ export async function POST(request: NextRequest) {
       return respostaPublica()
     }
     if (!usuario?.ativo) return respostaPublica()
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '') || 'http://localhost:3000'
+    const appUrl = obterOrigemRecuperacao()
+    if (!appUrl) {
+      console.error('[RESET] Origem de recuperação não configurada', { etapa: 'config' })
+      await registrarAuditoria('RESET_EMAIL_FAILED', emailNormalizado, { etapa: 'config' })
+      return respostaPublica()
+    }
     const { data, error: linkError } = await admin.auth.admin.generateLink({
       type: 'recovery', email: emailNormalizado, options: { redirectTo: `${appUrl}/resetar-senha` },
     })

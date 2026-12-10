@@ -10,7 +10,7 @@ import { isDescricaoVolumeAvulso } from '@/lib/recebimento/volume-avulso'
 import { registroPodeFinalizar } from '@/lib/recebimento/finalizacao'
 import { encerrarTimerParaFinalizacao } from '@/lib/recebimento/timer-activity'
 import { precisaCorrecaoManual, validarCorrecaoManual, validarDuracaoManual } from '@/lib/recebimento/correcao-manual-tempo'
-import { existePausaPendente, listarPausas, somarSegundosReintegrados } from '@/lib/recebimento/pausas-revisao'
+import { existePausaPendente, somarSegundosReintegrados, type PausaRevisavel } from '@/lib/recebimento/pausas-revisao'
 
 // Helper: remove leading zeros and trim spaces for matching (02685 -> 2685)
 function normalizeCode(code: string): string {
@@ -103,21 +103,22 @@ export async function POST(
 
   console.log(`[LOG] Validação: ${(itens || []).length} itens total, ${osItemIds.size} OS excluídos, ${itensNormais.length} normais para validar`)
 
-  // Recalculate volumes_recebidos_total from actual volume records (fix any desync)
+  // Validar com os volumes reais em RAM; só corrigir o cache após itens/OS/pausas aprovados.
+  const correcoesVolumes: Array<{ itemId: string; anterior: number; total: number }> = []
   for (const item of itensNormais) {
-    const { data: volumes } = await supabase
+    const { data: volumes, error: erroVolumes } = await supabase
       .from('recebimento_item_volumes')
       .select('qtd_recebida')
       .eq('recebimento_item_id', item.id)
 
-    const realTotal = (volumes || []).reduce((sum, v) => sum + (v.qtd_recebida || 0), 0)
+    if (erroVolumes || !Array.isArray(volumes)) {
+      console.error('[LOG][FINALIZAR] Falha na leitura de volumes para pré-validação')
+      return NextResponse.json({ error: 'Não foi possível validar os volumes do recebimento. Tente novamente.' }, { status: 503 })
+    }
+    const realTotal = volumes.reduce((sum, v) => sum + (v.qtd_recebida || 0), 0)
 
     if (realTotal !== item.volumes_recebidos_total) {
-      console.log(`[LOG] Corrigindo dessincronia item ${item.id}: banco=${item.volumes_recebidos_total}, real=${realTotal}`)
-      await supabase
-        .from('recebimento_itens')
-        .update({ volumes_recebidos_total: realTotal })
-        .eq('id', item.id)
+      correcoesVolumes.push({ itemId: item.id, anterior: item.volumes_recebidos_total, total: realTotal })
       item.volumes_recebidos_total = realTotal
     }
   }
@@ -217,6 +218,33 @@ export async function POST(
       error: `Existem ${pendentesOS.length} OS incompleta(s) sem divergência registrada`,
       os_pendentes: pendentesOS.map(os => os.os_numero),
     }, { status: 400 })
+  }
+
+  // Preservar a prioridade dos erros: itens normais, OS e então pausas.
+  // Falha de leitura não equivale a nenhuma pausa: rejeitar antes de qualquer DML.
+  const { data: pausasLidas, error: erroPausas } = await supabase
+    .from('recebimento_pausas')
+    .select('*')
+    .eq('recebimento_id', id)
+    .order('inicio_pausa', { ascending: true })
+  if (erroPausas || !Array.isArray(pausasLidas)) {
+    console.error('[LOG][FINALIZAR] Falha na leitura de pausas para pré-validação')
+    return NextResponse.json({ error: 'Não foi possível validar os períodos de pausa do recebimento. Tente novamente.' }, { status: 503 })
+  }
+  const pausas = pausasLidas as PausaRevisavel[]
+  if (!duracaoManual && existePausaPendente(pausas)) {
+    return NextResponse.json({
+      error: 'Existem períodos de pausa que precisam ser revisados antes de finalizar o recebimento.',
+      requer_revisao_pausas: true,
+    }, { status: 400 })
+  }
+
+  for (const correcao of correcoesVolumes) {
+    console.log(`[LOG] Corrigindo dessincronia item ${correcao.itemId}: banco=${correcao.anterior}, real=${correcao.total}`)
+    await supabase
+      .from('recebimento_itens')
+      .update({ volumes_recebidos_total: correcao.total })
+      .eq('id', correcao.itemId)
   }
 
   // Update matic_sku with learned data (volumes_por_item, corredor, nivel, prateleira)
@@ -359,17 +387,6 @@ export async function POST(
     .eq('recebimento_id', id)
   
   const totalVolumes = (itensRecebidos || []).reduce((sum, item) => sum + (item.volumes_recebidos_total || 0), 0)
-
-  // Pausas revisáveis (>15min sem interação, ver pausas-revisao.ts) precisam
-  // estar todas decididas ANTES de qualquer cálculo de tempo — nunca confiar
-  // só no frontend para bloquear isso.
-  const pausas = await listarPausas(supabase, id)
-  if (!duracaoManual && existePausaPendente(pausas)) {
-    return NextResponse.json({
-      error: 'Existem períodos de pausa que precisam ser revisados antes de finalizar o recebimento.',
-      requer_revisao_pausas: true,
-    }, { status: 400 })
-  }
 
   // Encerra o timer usando a mesma regra central de inatividade (ver
   // src/lib/recebimento/timer-activity.ts): se ainda estava legitimamente

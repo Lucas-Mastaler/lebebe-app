@@ -504,3 +504,177 @@ describe('CON-006: contrato não bloqueante e limite de recuperação externa',(
     expect(sincronizarAgendaRecebimento).not.toHaveBeenCalled()
   })
 })
+
+describe('CON-005-A: pré-validação com itens reais antes de qualquer escrita', () => {
+  type Efeito = { tabela: string; operacao: string; payload: unknown; filtros: Array<{ campo: string; valor: unknown }> }
+  const efeitos: Efeito[] = []
+  const ordem: string[] = []
+  const rpc = vi.fn()
+
+  function filasComItens(): Record<string, unknown[]> {
+    return {
+      ...queuesBase(),
+      recebimento_itens: [
+        { data: ['item-1', 'item-2'].map((id, i) => ({ id, nfe_item_id: `nf-item-${i}`, volumes_previstos_total: 2, volumes_recebidos_total: 0, divergencia_tipo: null })), error: null },
+        { error: null }, { error: null }, // correções diferidas, antes do aprendizado
+        { data: [1, 2].map(i => ({ nfe_item_id: `nf-item-${i}`, volumes_por_item: i, corredor_final: `C${i}`, nivel_final: `N${i}`, prateleira_final: `P${i}`, nfe_itens: { codigo_produto: '00042' } })), error: null },
+        { data: [], error: null }, // divergências
+        { data: [{ volumes_recebidos_total: 2 }, { volumes_recebidos_total: 2 }], error: null },
+      ],
+      recebimento_item_volumes: [
+        { data: [{ qtd_recebida: 1 }, { qtd_recebida: 1 }], error: null },
+        { data: [{ qtd_recebida: 2 }], error: null },
+      ],
+      matic_sku: [
+        { data: [{ codigo_produto: 'interno-42', ref_meia: '00042' }], error: null }, { error: null },
+        { data: [{ codigo_produto: 'interno-42', ref_meia: '42' }], error: null }, { error: null },
+      ],
+    }
+  }
+
+  function usarFilas(filas: Record<string, unknown[]>) {
+    vi.mocked(createClient).mockResolvedValue({
+      from: vi.fn((tabela: string) => {
+        const fila = filas[tabela]
+        if (!fila?.length) throw new Error(`Sem mock para tabela ${tabela}`)
+        const chain = builder(fila.shift())
+        let ultimoEfeito: Efeito | undefined
+        chain.select = vi.fn(() => { ordem.push(`ler:${tabela}`); return chain })
+        chain.eq = vi.fn((campo: string, valor: unknown) => {
+          ultimoEfeito?.filtros.push({ campo, valor })
+          return chain
+        })
+        for (const operacao of ['update', 'insert', 'upsert', 'delete']) {
+          chain[operacao] = vi.fn((payload: unknown) => {
+            ultimoEfeito = { tabela, operacao, payload, filtros: [] }
+            efeitos.push(ultimoEfeito)
+            ordem.push(`${operacao}:${tabela}`)
+            return chain
+          })
+        }
+        return chain
+      }),
+      rpc,
+    } as never)
+  }
+
+  function semEfeitos() {
+    expect(efeitos).toEqual([])
+    expect(rpc).not.toHaveBeenCalled()
+    expect(encerrarTimerParaFinalizacao).not.toHaveBeenCalled()
+    expect(enviarRecebimentoParaPlanilha).not.toHaveBeenCalled()
+    expect(dispararAutomacaoBaixaEncomendas).not.toHaveBeenCalled()
+    expect(sincronizarAgendaRecebimento).not.toHaveBeenCalled()
+  }
+
+  beforeEach(() => {
+    vi.clearAllMocks()
+    efeitos.length = 0
+    ordem.length = 0
+    vi.mocked(validateMaticUser).mockResolvedValue({ authorized: true, email: 'matic@example.invalid' })
+    vi.mocked(encerrarTimerParaFinalizacao).mockImplementation(async () => { ordem.push('timer'); return 3600 })
+    vi.mocked(enviarRecebimentoParaPlanilha).mockImplementation(async () => { ordem.push('Sheets'); return { sucesso: true } })
+    vi.mocked(dispararAutomacaoBaixaEncomendas).mockImplementation(async () => { ordem.push('VPS'); return { sucesso: true } })
+    vi.mocked(sincronizarAgendaRecebimento).mockImplementation(async () => { ordem.push('Calendar'); return { status: 'empty', simulacao: false, resultados: [] } })
+  })
+
+  it('pausa pendente mantém JSON 400 e não corrige caches nem aprende SKU', async () => {
+    const filas = filasComItens()
+    filas.recebimento_pausas = [{ data: [{ status: 'pendente' }], error: null }]
+    usarFilas(filas)
+    const res = await POST(requestBody(), { params: Promise.resolve({ id: recebimentoId }) })
+    expect(res.status).toBe(400)
+    expect(await res.json()).toEqual({ error: 'Existem períodos de pausa que precisam ser revisados antes de finalizar o recebimento.', requer_revisao_pausas: true })
+    semEfeitos()
+  })
+
+  it('normal incompleto precede OS e pausa, sem gravar correção já calculada de outro item', async () => {
+    const filas = filasComItens()
+    filas.recebimento_item_volumes[1] = { data: [{ qtd_recebida: 1 }], error: null }
+    filas.recebimento_nfes[0] = { data: [{ nfe_id: 'nf-os', nfe: { is_os: true, numero_nf: '123', volumes_total: 2 } }], error: null }
+    filas.nfe_itens = [{ data: [], error: null }]
+    filas.recebimento_pausas = [{ data: [{ status: 'pendente' }], error: null }]
+    usarFilas(filas)
+    const res = await POST(requestBody(), { params: Promise.resolve({ id: recebimentoId }) })
+    expect(res.status).toBe(400)
+    expect(await res.json()).toEqual({ error: 'Existem 1 item(ns) incompleto(s) sem divergência registrada', itens_pendentes: ['item-2'] })
+    semEfeitos()
+  })
+
+  it('OS incompleta precede pausa, sem gravar caches normais aprovados', async () => {
+    const filas = filasComItens()
+    filas.recebimento_nfes[0] = { data: [{ nfe_id: 'nf-os', nfe: { is_os: true, numero_nf: '123', volumes_total: 2 } }], error: null }
+    filas.nfe_itens = [{ data: [], error: null }]
+    filas.recebimento_pausas = [{ data: [{ status: 'pendente' }], error: null }]
+    usarFilas(filas)
+    const res = await POST(requestBody(), { params: Promise.resolve({ id: recebimentoId }) })
+    expect(res.status).toBe(400)
+    expect(await res.json()).toEqual({ error: 'Existem 1 OS incompleta(s) sem divergência registrada', os_pendentes: ['os-nf-123'] })
+    semEfeitos()
+  })
+
+  it.each([
+    ['primeiro item', 0, { data: null, error: { code: 'XX000', message: 'detalhe interno sintético' } }],
+    ['segundo item após recálculo em RAM', 1, { data: null, error: { code: '42501', message: 'detalhe interno sintético' } }],
+    ['dados desconhecidos sem error', 1, { data: null, error: null }],
+  ])('leitura de volumes falha (%s): 503 estável e nenhuma escrita', async (_nome, indice, resultado) => {
+    const filas = filasComItens()
+    filas.recebimento_item_volumes[indice] = resultado
+    usarFilas(filas)
+    const res = await POST(requestBody(), { params: Promise.resolve({ id: recebimentoId }) })
+    expect(res.status).toBe(503)
+    expect(await res.json()).toEqual({ error: 'Não foi possível validar os volumes do recebimento. Tente novamente.' })
+    semEfeitos()
+  })
+
+  it.each([
+    { data: [], error: { code: '42501', message: 'detalhe interno sintético' } },
+    { data: null, error: null },
+  ])('leitura de pausas desconhecida/negada: 503 sem converter para lista vazia', async resultado => {
+    const filas = filasComItens()
+    filas.recebimento_pausas = [resultado]
+    usarFilas(filas)
+    const res = await POST(requestBody(), { params: Promise.resolve({ id: recebimentoId }) })
+    expect(res.status).toBe(503)
+    expect(await res.json()).toEqual({ error: 'Não foi possível validar os períodos de pausa do recebimento. Tente novamente.' })
+    semEfeitos()
+  })
+
+  it('duração manual inválida continua rejeitada antes de consultar banco', async () => {
+    usarFilas(filasComItens())
+    const res = await POST(requestBody({ duracao_manual_segundos: 43201 }), { params: Promise.resolve({ id: recebimentoId }) })
+    expect(res.status).toBe(400)
+    expect(createClient).not.toHaveBeenCalled()
+    semEfeitos()
+  })
+
+  it.each([false, true])('sucesso mantém correções, aprendizado sequencial, timer e provedores (manual=%s)', async manual => {
+    const filas = filasComItens()
+    if (manual) filas.recebimento_pausas = [{ data: [{ status: 'pendente' }], error: null }]
+    usarFilas(filas)
+    const res = await POST(requestBody(manual ? { duracao_manual_segundos: 5400 } : {}), { params: Promise.resolve({ id: recebimentoId }) })
+    expect(res.status).toBe(200)
+    expect(efeitos.slice(0, 2)).toEqual([
+      { tabela: 'recebimento_itens', operacao: 'update', payload: { volumes_recebidos_total: 2 }, filtros: [{ campo: 'id', valor: 'item-1' }] },
+      { tabela: 'recebimento_itens', operacao: 'update', payload: { volumes_recebidos_total: 2 }, filtros: [{ campo: 'id', valor: 'item-2' }] },
+    ])
+    const sku = efeitos.filter(e => e.tabela === 'matic_sku')
+    expect(sku).toHaveLength(2)
+    for (const [index, efeito] of sku.entries()) expect(efeito).toMatchObject({ operacao: 'upsert', payload: {
+      codigo_produto: 'interno-42', ref_meia: '42', ativo: true, volumes_por_item: index + 1,
+      corredor_sugerido: `C${index + 1}`, nivel_sugerido: `N${index + 1}`, prateleira_sugerida: `P${index + 1}`,
+    } })
+    expect(ordem.filter(e => !e.startsWith('ler:'))).toEqual([
+      'update:recebimento_itens', 'update:recebimento_itens', 'upsert:matic_sku', 'upsert:matic_sku', 'timer', 'update:recebimentos', 'Sheets', 'VPS', 'Calendar',
+    ])
+    expect(ordem.indexOf('ler:recebimento_pausas')).toBeLessThan(ordem.indexOf('update:recebimento_itens'))
+    const primeiroSku = ordem.indexOf('upsert:matic_sku')
+    expect(ordem.slice(primeiroSku + 1, ordem.lastIndexOf('upsert:matic_sku'))).toContain('ler:matic_sku')
+    expect(efeitos.find(e => e.tabela === 'recebimentos')).toMatchObject({ payload: {
+      status: 'fechado', timer_segundos_totais: manual ? 5400 : 3600, tempo_correcao_manual: manual,
+      tempo_manual_inicio: null, tempo_manual_fim: null,
+    } })
+    expect(enviarRecebimentoParaPlanilha).toHaveBeenCalledWith(expect.objectContaining({ quantos_volumes: 4, tempo_total_formatado: manual ? '01:30:00' : '01:00:00' }))
+    expect(rpc).not.toHaveBeenCalled()
+  })
+})

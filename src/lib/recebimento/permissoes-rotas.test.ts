@@ -71,7 +71,7 @@ describe('4G: gates antes de dados/efeitos e whitelist preservada',()=>{
       {params:Promise.resolve({id:'00000000-0000-4000-8000-000000000001',itemId:'item',volumeNumero:'1',pausaId:'pausa',codigo:'sku'})})
     expect(response.status).toBe(403)
     if (_nome === 'detalhe') {
-      expect(negar).toHaveBeenCalledWith(chave,rota, { tipo: 'detailentity', recebimentoId: '00000000-0000-4000-8000-000000000001' })
+      expect(negar).toHaveBeenCalledWith(chave,rota, { tipo: 'detailentity', recebimentoId: '00000000-0000-4000-8000-000000000001' }, undefined)
     } else {
       expect(negar).toHaveBeenCalledWith(chave,rota)
     }

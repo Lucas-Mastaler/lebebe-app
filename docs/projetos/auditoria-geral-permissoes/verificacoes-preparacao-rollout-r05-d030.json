@@ -1,0 +1,87 @@
+{
+  "tarefa": "R-05",
+  "decisao": "D-030",
+  "escopo": "Preparacao local revisavel; nenhuma concessao ou modo aplicado",
+  "codigoFonte": "af56051b307bbda34c11f949af05749693142a60",
+  "somenteProposta": true,
+  "aplicarAoBanco": false,
+  "redeOuBancoExecutados": false,
+  "homologacaoHumana": false,
+  "capturaOperacionalAtual": false,
+  "fonteMatriz": {
+    "arquivo": "docs/projetos/auditoria-geral-permissoes/compatibilidade-operacional-revisada.json",
+    "sha256": "d1547ff278a3e6bacb15eba4483e91b354556c76b49427633fb563cf992e8802",
+    "chaves": 92,
+    "perfis": 5,
+    "celulas": 460
+  },
+  "fonteProposta": {
+    "arquivo": "docs/projetos/auditoria-geral-permissoes/carga-inicial-proposta-d021.json",
+    "sha256": "5d96bbae79d28e35517d6e6b522c15358195da0a717cd58f58d7450436c6a8fb",
+    "preservada": true
+  },
+  "capacidadesIntegradas": 92,
+  "perfis": [
+    {
+      "perfil": "consultora",
+      "valoresDefinidos": 88,
+      "pendentes": [
+        "atendimento_presencial.negociacoes_corrigir",
+        "atendimento_presencial.negociacoes_operar",
+        "procurar_datas.pesquisar",
+        "procurar_datas.pre_agendar"
+      ],
+      "dependenciasInvalidas": []
+    },
+    {
+      "perfil": "gestao",
+      "valoresDefinidos": 88,
+      "pendentes": [
+        "atendimento_presencial.negociacoes_corrigir",
+        "atendimento_presencial.negociacoes_operar",
+        "procurar_datas.pesquisar",
+        "procurar_datas.pre_agendar"
+      ],
+      "dependenciasInvalidas": []
+    },
+    {
+      "perfil": "pos_venda",
+      "valoresDefinidos": 88,
+      "pendentes": [
+        "atendimento_presencial.negociacoes_corrigir",
+        "atendimento_presencial.negociacoes_operar",
+        "procurar_datas.pesquisar",
+        "procurar_datas.pre_agendar"
+      ],
+      "dependenciasInvalidas": []
+    },
+    {
+      "perfil": "supervisora_loja",
+      "valoresDefinidos": 88,
+      "pendentes": [
+        "atendimento_presencial.negociacoes_corrigir",
+        "atendimento_presencial.negociacoes_operar",
+        "procurar_datas.pesquisar",
+        "procurar_datas.pre_agendar"
+      ],
+      "dependenciasInvalidas": []
+    }
+  ],
+  "validacoes": [
+    {
+      "comando": "node scripts/permissoes/gerar-matriz-operacional.mjs --check",
+      "resultado": "exit0;92chaves,5perfis,460celulas,semDrift:true"
+    },
+    {
+      "comando": "node node_modules/vitest/vitest.mjs run src/lib/auth/permissoes/planejar-ativacao.test.ts",
+      "resultado": "22aprovados;0falhas;1suite"
+    }
+  ],
+  "limites": [
+    "Matriz historica nao prova acessos atuais por funcionario",
+    "Quatro pendencias tecnicas por perfil ativo continuam em legado",
+    "Preparador de ativacao e laboratorio puro; nao transporta configuracao ao banco",
+    "Ativacao efetiva e revisao das novas permissoes reservadas ao responsavel",
+    "Nenhuma nova publicacao ou migration desta preparacao"
+  ]
+}

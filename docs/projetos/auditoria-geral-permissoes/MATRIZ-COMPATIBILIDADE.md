@@ -6,6 +6,59 @@
 
 As células detalhadas, fontes, dependências por entrada, restrições e hashes de código estão em `compatibilidade-operacional-revisada.json`. O relatório anterior de consultas básicas permanece histórico e passa a apontar esta revisão.
 
+## Preparação de ativação R-05 / D-030
+
+As 92 chaves estão integradas no candidato técnico. A configuração revisável
+continua em `carga-inicial-proposta-d021.json`: 88 valores definidos e quatro
+pendências por perfil ativo, sem dependências inválidas. As 460 células e a
+captura histórica permanecem preservadas; esta preparação não é recaptura dos
+acessos atuais nem concessão a funcionários. A evidência local desta revisão
+está em `verificacoes-preparacao-rollout-r05-d030.json`.
+
+As quatro chaves pendentes são `atendimento_presencial.negociacoes_operar`,
+`atendimento_presencial.negociacoes_corrigir`, `procurar_datas.pesquisar` e
+`procurar_datas.pre_agendar`. Permanecem em legado, inclusive se outro recorte do
+mesmo módulo avançar. Não converter pendência em bloqueio nem em concessão.
+
+Checklist para cada módulo, sem executar ativação nesta meta:
+
+- [x] Catálogo e matriz de revisão com 92 chaves; proposta sem transporte e sem
+  acesso a credenciais, preservando os gates operacionais e as entradas OR.
+- [x] Preparador puro existente distingue `legado`, `comparacao` e `aplicacao`;
+  ensaio exige SHA, versão, canários delimitados, expiração e referência de
+  revisão. Isso é mecanismo de laboratório, não ferramenta de ativação PROD.
+- [ ] Revalidar o recorte dos acessos vigentes por perfil/override no destino
+  imediatamente antes de propor a carga, registrando apenas diferenças
+  necessárias à revisão. A fotografia histórica não autoriza sobrescrevê-los.
+- [ ] Apresentar ao responsável o diff das concessões e a configuração inicial
+  editável; registrar sua revisão explícita antes de qualquer concessão real.
+- [ ] Homologar UI, HTTP, RPC/RLS e integrações do módulo em identidades DEV
+  próprias, cobrindo permitido, negado, revogação, erro de leitura, dependências,
+  custo omitido, unidade, autoria, prazo, estado e continuidade aplicáveis.
+- [ ] Preparar pacote independente com base PROD/SHA/allowlist, compatibilidade
+  SQL antiga/nova, build, TypeScript, lint, testes e reversão. Recurso de
+  homologação, identidade DEV e whitelist temporária ficam fora do pacote.
+- [ ] Após a revisão do responsável, começar em comparação no módulo escolhido:
+  a decisão efetiva continua legada. Registrar capacidade, módulo, modo, versão,
+  resultado legado/proposto e divergência, sem payload comercial ou credenciais.
+- [ ] Resolver divergências antes de aplicação. O grupo de importação Gmail
+  requer os recortes de Recebimento e Pós-venda preparados em conjunto; as
+  concessões alternativas continuam OR, sem exigir as duas ao usuário.
+- [ ] Aplicar somente o módulo/canários aprovados, mantendo pendências em legado;
+  reler versão e permissões em cada operação, sem tratar cache como revogação.
+- [ ] Monitorar 401/403/5xx, divergências, falha de auditoria/versão e efeitos
+  externos incertos por release. Interromper avanço em caso de acesso indevido,
+  perda de direito previamente permitido ou regressão operacional relevante.
+- [ ] Ensaiar retorno ao modo legado e ao deployment anterior identificado,
+  preservando schema aditivo, auditorias e histórico. Reversão de concessões
+  precisa do diff aprovado; nunca restaurar uma matriz histórica sobre acessos
+  modificados depois dela nem repetir integração de estado incerto.
+
+Ordem de recortes permanece a dos lotes 4A–4G em `PLANO.md`. Não há requisito de
+ativar todos juntos, nem autorização implícita para habilitar flags a partir
+destes checks. A ativação efetiva dos funcionários permanece reservada ao
+responsável; a publicação da PR #4 integral continua proibida.
+
 ## Decisão vigente D-026
 
 Foram alteradas somente16 das460 células:12 concessões iniciais editáveis nas seis chaves abaixo e quatro células ativas de status por etapa. A fonte de cada célula é D-026; hashes e demais444 células históricas foram preservados.14 células mudam de P para R; duas de status já eram R e receberam o contrato aprovado. Permanecem16 P técnicos, quatro por perfil ativo, sem conversão presumida em deny/grant.

@@ -1,6 +1,6 @@
 import { exigirCapacidadeUsuarios } from '@/lib/superadmin/permissoes-usuarios'
 import { createServiceClient } from '@/lib/supabase/service'
-import { registrarAuditoria } from '@/lib/auth/auditoria-servidor'
+import { alterarRoleStatusUsuarioLegado } from '@/lib/superadmin/role-status-usuario-legado'
 import { requireSuperadminUsersAccess } from '@/lib/auth/superadmin-users-access'
 import { NextResponse } from 'next/server'
 
@@ -103,26 +103,8 @@ export async function PATCH(
       }
     }
 
-    const { error: updateError } = await supabaseAdmin
-      .from('usuarios_permitidos')
-      .update({ ativo })
-      .eq('id', id)
-
-    if (updateError) {
-      console.error('[SUPERADMIN STATUS] Erro ao atualizar status:', updateError)
-      return NextResponse.json(
-        { ok: false, message: 'Erro ao processar requisição' },
-        { status: 500 }
-      )
-    }
-
-    const acao = ativo ? 'USUARIO_DESBLOQUEADO' : 'USUARIO_BLOQUEADO'
-
-    await registrarAuditoria(acao, auth.email, {
-      usuario_alvo: alvo.email,
-      usuario_alvo_id: alvo.id,
-      role_anterior: alvo.role,
-    })
+    const resultado = await alterarRoleStatusUsuarioLegado(auth.allowedUser.id, auth.email, id, { tipo: 'status', ativo })
+    if (!resultado.ok) return resultado.response
 
     return NextResponse.json({
       ok: true,

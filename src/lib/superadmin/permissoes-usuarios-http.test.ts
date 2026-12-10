@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { NextResponse } from 'next/server'
+import { headers } from 'next/headers'
 import { requireSuperadminUsersAccess } from '@/lib/auth/superadmin-users-access'
 import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor'
 import { createServiceClient } from '@/lib/supabase/service'
@@ -12,6 +13,8 @@ import { PATCH as status } from '@/app/api/superadmin/usuarios/[id]/status/route
 import { PUT as atribuirUnidades } from '@/app/api/superadmin/usuarios/[id]/unidades/route'
 import { validarPerfilAtribuivel } from './usuarios'
 
+vi.mock('server-only', () => ({}))
+vi.mock('next/headers', () => ({ headers: vi.fn() }))
 vi.mock('@/lib/auth/superadmin-users-access', () => ({ requireSuperadminUsersAccess: vi.fn(), SUPERADMIN_USUARIOS_MODULE_KEY: 'superadmin_usuarios' }))
 vi.mock('@/lib/auth/permissoes/migracao-servidor', () => ({ exigirCapacidade: vi.fn(), gatesConsulta: () => ({ adicional: { aplica: false } }) }))
 vi.mock('@/lib/supabase/service', () => ({ createServiceClient: vi.fn() }))
@@ -44,6 +47,7 @@ beforeEach(() => {
   vi.clearAllMocks(); resultados.length = 0; mutacoes.length = 0
   vi.mocked(requireSuperadminUsersAccess).mockResolvedValue(auth() as never)
   vi.mocked(exigirCapacidade).mockResolvedValue(null)
+  vi.mocked(headers).mockResolvedValue(new Headers() as never)
   vi.mocked(createServiceClient).mockReturnValue({ from, rpc } as never)
   rpc.mockResolvedValue({ data: { ok: true }, error: null })
   vi.mocked(enviarEmail).mockResolvedValue({} as never)
@@ -59,7 +63,7 @@ describe.each(casos)('endpoint de Usuários $chave', ({ chave, executar }) => {
     vi.mocked(exigirCapacidade).mockResolvedValue(NextResponse.json({ ok: false, message:'Acesso negado' }, { status: codigo }))
     expect((await executar()).status).toBe(codigo)
     expect(exigirCapacidade).toHaveBeenCalledWith(expect.objectContaining({ allowedUser: { id: 'executor', role: 'user' } }), chave, expect.any(Object), { modulo: 'superadmin_usuarios', rota: '/superadmin' })
-    expect(createServiceClient).not.toHaveBeenCalled(); expect(enviarEmail).not.toHaveBeenCalled(); expect(mutacoes).toEqual([])
+    expect(createServiceClient).not.toHaveBeenCalled(); expect(enviarEmail).not.toHaveBeenCalled(); expect(mutacoes).toEqual([]); expect(rpc).not.toHaveBeenCalled()
   })
 })
 describe('positivos e restrições legadas de Usuários', () => {
@@ -67,10 +71,11 @@ describe('positivos e restrições legadas de Usuários', () => {
     expect((await consultar()).status).toBe(200)
     expect(mutacoes).toEqual([]); expect(enviarEmail).not.toHaveBeenCalled()
   })
-  it('status autorizado mantém alvo, método e valor legados', async () => {
-    resultados.push({ data: alvo, error: null }, { error: null })
+  it('status autorizado mantém alvo/valor e usa RPC atômica sem DML separado', async () => {
+    resultados.push({ data: alvo, error: null })
     expect((await status(req({ ativo: false }), params)).status).toBe(200)
-    expect(mutacoes).toEqual([{ tabela: 'usuarios_permitidos', metodo: 'update', valor: { ativo: false } }])
+    expect(mutacoes).toEqual([])
+    expect(rpc).toHaveBeenCalledExactlyOnceWith('alterar_status_usuario_legado', { p_ator: 'executor', p_email_ator: 'executor@example.invalid', p_usuario: 'alvo', p_ativo: false, p_ip: 'unknown', p_user_agent: 'unknown' })
   })
   it.each([{ ...alvo, id: 'executor' }, { ...alvo, role: 'superadmin' }])('grant funcional não permite autoalteração ou alvo administrador (%j)', async usuario => {
     resultados.push({ data: usuario, error: null })

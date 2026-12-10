@@ -6,7 +6,7 @@ const runtime=process.env.PRANCHETA_PGLITE_RUNTIME
 type Banco={exec:(sql:string)=>Promise<unknown>;query:(sql:string,args?:unknown[])=>Promise<{rows:Record<string,unknown>[]} >;close:()=>Promise<void>}
 let db:Banco
 const canonico=readFileSync('supabase/migrations/20261103125021_recebimento_conferir_todos.sql','utf8').replace(/\r\n/g,'\n')
-const pacote=readFileSync('environments/supabase-dev/supabase/migrations/20261209212342_dev_preparar_conferencia_recebimento.sql','utf8')
+const pacote=readFileSync('environments/supabase-dev/supabase/migrations/20261209212342_dev_preparar_conferencia_recebimento.sql','utf8').replace(/\r\n/g,'\n')
 
 describe.skipIf(!runtime||!existsSync(runtime))('Preparação DEV aditiva de conferência canônica',()=>{
   beforeAll(async()=>{

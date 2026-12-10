@@ -66,6 +66,7 @@ export function criarLeitorSessaoConfiavelPorRequisicao() {
   let enviar: ((config: ConfigLab, comando: ComandoConferenciaLab) => Promise<ResultadoConferenciaLab>) | undefined
   let enviarDelta: ((config: ConfigLab, comando: ComandoDeltaContinuidade, consulta: boolean) => Promise<ResultadoDeltaContinuidade>) | undefined
   let enviarRetomada: ((config: ConfigLab, recebimentoId: string) => Promise<ResultadoRetomadaRecebimento>) | undefined
+  let enviarJanela: ((config: ConfigLab) => Promise<ResultadoJanelaRecebimento>) | undefined
   const obter = () => leitura ??= carregarSessaoConfiavel((token, exp, role) => {
     // Fora do laboratório, obter() continua sem reter JWT para transporte.
     if (!configurarLab()) return
@@ -73,6 +74,7 @@ export function criarLeitorSessaoConfiavelPorRequisicao() {
     enviar = (config, comando) => enviarConferenciaLab(token, exp, config, comando)
     enviarDelta = (config, comando, consulta) => enviarDeltaContinuidade(token, exp, config, comando, consulta)
     enviarRetomada = (config, recebimentoId) => consultarRetomadaRecebimento(token, exp, config, recebimentoId)
+    enviarJanela = config => consultarJanelaRecebimento(token, exp, config)
   })
   async function usarDelta<T>(comando: ComandoDeltaContinuidade, consulta: boolean, callback: (capacidade: CapacidadeDeltaContinuidade) => Promise<T>): Promise<ResultadoCallbackDelta<T>> {
     const config = configurarLab(), copia = copiarDeltaContinuidade(comando)
@@ -96,6 +98,25 @@ export function criarLeitorSessaoConfiavelPorRequisicao() {
   }
   return Object.freeze({
     obter,
+    async comJanelaRecebimentoAutenticada<T>(callback: (capacidade: CapacidadeJanelaRecebimento) => Promise<T>): Promise<ResultadoCallbackJanela<T>> {
+      const config = configurarLab()
+      if (!config || typeof callback !== 'function') return falhaJanela()
+      const identidade = await obter()
+      if (!identidade.ok) return identidade
+      if (!enviarJanela || !vigente?.()) return negar(401) as FalhaSessao
+      const enviarVinculado = enviarJanela
+      let ativa = true, envio: Promise<ResultadoJanelaRecebimento> | undefined
+      const capacidade = Object.freeze({ identidade, executar: () => {
+        if (!ativa) return Promise.resolve(falhaJanela())
+        return envio ??= enviarVinculado(config)
+      } })
+      let valor: T | undefined, falhou = false
+      try { valor = await callback(capacidade) } catch { falhou = true } finally { ativa = false }
+      const resultado = envio ? await envio : undefined
+      if (falhou) return falhaJanela()
+      if (resultado && !resultado.ok) return resultado
+      return Object.freeze({ ok: true, valor: valor as T })
+    },
     async comRetomadaAutenticada<T>(recebimentoId: string, callback: (capacidade: CapacidadeRetomadaRecebimento) => Promise<T>): Promise<ResultadoCallbackRetomada<T>> {
       const config = configurarLab()
       if (!config || !uuidValido(recebimentoId) || typeof callback !== 'function') return falhaRetomada()
@@ -346,4 +367,36 @@ async function consultarRetomadaRecebimento(token: string, exp: number, config: 
     if (!registro(data) || !chaves(data, ['recebimento_id','permitido']) || data.recebimento_id !== recebimentoId || typeof data.permitido !== 'boolean') return falhaRetomada()
     return Object.freeze({ ok: true, recebimentoId, permitido: data.permitido })
   } catch { return falhaRetomada() }
+}
+
+type FalhaJanelaRecebimento = Readonly<{ ok: false; status: 403 | 503; motivo: 'janela_negada' | 'janela_indisponivel' }>
+export type ResultadoJanelaRecebimento = Readonly<{ ok: true; permitido: boolean }> | FalhaSessao | FalhaJanelaRecebimento
+export type CapacidadeJanelaRecebimento = Readonly<{
+  identidade: Extract<ResultadoSessaoConfiavel, { ok: true }>; executar: () => Promise<ResultadoJanelaRecebimento>
+}>
+type ResultadoCallbackJanela<T> = Readonly<{ ok: true; valor: T }> | FalhaSessao | FalhaJanelaRecebimento
+const falhaJanela = (): FalhaJanelaRecebimento => Object.freeze({ ok: false, status: 503, motivo: 'janela_indisponivel' })
+async function consultarJanelaRecebimento(token: string, exp: number, config: ConfigLab): Promise<ResultadoJanelaRecebimento> {
+  if (!configurarLab()) return falhaJanela()
+  if (!expValida(exp)) return negar(401) as FalhaSessao
+  const rpc = 'consultar_janela_recebimento'
+  try {
+    const transporte: typeof fetch = (input, init) => {
+      const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url), h = new Headers(init?.headers)
+      if (!configurarLab() || !expValida(exp) || url.origin !== config.url || url.pathname !== '/rest/v1/rpc/' + rpc || url.search || url.username || url.password || url.hash
+        || init?.method !== 'POST' || init.body !== '{}' || h.get('Authorization') !== 'Bearer ' + token || h.get('apikey') !== config.chavePublica) throw Error('transporte_lab_nao_confirmado')
+      return fetch(input, { ...init, redirect: 'error' })
+    }
+    const client = criarClienteRpc(config.url, config.chavePublica, { accessToken: async () => token,
+      auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false }, global: { fetch: transporte } })
+    const { data, error, status } = await client.rpc(rpc, {})
+    if (!configurarLab()) return falhaJanela()
+    if (!expValida(exp)) return negar(401) as FalhaSessao
+    if (error) {
+      if (status === 403 && error.code === 'PT403') return Object.freeze({ ok: false, status: 403, motivo: 'janela_negada' })
+      return falhaJanela()
+    }
+    if (!registro(data) || !chaves(data, ['permitido']) || typeof data.permitido !== 'boolean') return falhaJanela()
+    return Object.freeze({ ok: true, permitido: data.permitido })
+  } catch { return falhaJanela() }
 }

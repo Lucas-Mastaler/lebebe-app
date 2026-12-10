@@ -65,10 +65,10 @@ export async function GET(
   if (!auth.authorized) {
     return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
   }
-  const negativa = await exigirPermissaoRecebimento('recebimento.visualizar','/recebimento/[id]')
+  const { id } = await params
+  const negativa = await exigirPermissaoRecebimento('recebimento.visualizar','/recebimento/[id]', { tipo: 'detailentity', recebimentoId: id })
   if (negativa) return negativa
 
-  const { id } = await params
   const supabase = await createClient()
 
   // Fetch recebimento

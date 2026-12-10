@@ -1,7 +1,10 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { GET } from './route'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
+import { exigirPermissaoRecebimento } from '@/lib/recebimento/permissoes-servidor'
 import { createClient } from '@/lib/supabase/server'
+
+vi.mock('@/lib/recebimento/permissoes-servidor',()=>({exigirPermissaoRecebimento:vi.fn().mockResolvedValue(null)}))
 
 vi.mock('@/lib/auth/matic-auth', () => ({
   validateMaticUser: vi.fn(),
@@ -75,6 +78,7 @@ const recebimentoId = '123e4567-e89b-12d3-a456-426614174000'
 describe('GET /api/recebimento/[id]', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    vi.mocked(exigirPermissaoRecebimento).mockResolvedValue(null)
     vi.mocked(validateMaticUser).mockResolvedValue({ authorized: true } as never)
   })
 
@@ -436,4 +440,12 @@ describe('GET /api/recebimento/[id]', () => {
     expect(body.total_previsto).toBe(2)
     expect(body.total_recebido).toBe(0)
   })
+})
+
+it('GETdetalhe passa entidadeEXATAàfronteira e negaantesqualquerquery',async()=>{
+ vi.mocked(validateMaticUser).mockResolvedValue({authorized:true});vi.mocked(exigirPermissaoRecebimento).mockResolvedValue(Response.json({error:'fora'},{status:403}) as never);vi.mocked(createClient).mockClear()
+ const r=await GET(new Request('https://example.invalid/api/recebimento/'+recebimentoId) as never,{params:Promise.resolve({id:recebimentoId})});expect(r.status).toBe(403);expect(exigirPermissaoRecebimento).toHaveBeenCalledWith('recebimento.visualizar','/recebimento/[id]',{tipo:'detailentity',recebimentoId});expect(createClient).not.toHaveBeenCalled()
+})
+it('GETdetalhe Authnegada impedeconsulta temporal/domínio',async()=>{
+ vi.mocked(validateMaticUser).mockResolvedValue({authorized:false,status:403});vi.mocked(exigirPermissaoRecebimento).mockClear();vi.mocked(createClient).mockClear();const r=await GET(new Request('https://example.invalid') as never,{params:Promise.resolve({id:recebimentoId})});expect(r.status).toBe(403);expect(exigirPermissaoRecebimento).not.toHaveBeenCalled();expect(createClient).not.toHaveBeenCalled()
 })

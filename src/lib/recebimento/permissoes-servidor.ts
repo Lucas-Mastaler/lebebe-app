@@ -1,25 +1,38 @@
+import { autorizarAcessoTemporalRecebimento, fronteiraTemporalRecebimentoHabilitada, type EscopoTemporalRecebimento, type LeitorTemporalRecebimento } from './acesso-temporal'
 import type { ChavePermissao } from '@/lib/auth/permissoes-app'
 import { requireAuthenticatedUser } from '@/lib/auth/api-auth'
 import { isMaticEmail } from '@/lib/auth/matic-emails'
 import { criarMigracaoServidor, gatesConsulta, integracaoDevHabilitada } from '@/lib/auth/permissoes/migracao-servidor'
+import { NextResponse } from 'next/server'
 
 // Usar somente depois do guard legado Matic. A whitelist/RLS não é substituída
-// por uma capacidade. Fora da integração isolada não acrescenta Auth/queries.
-export function criarVerificadorPermissoesRecebimento() {
+// por uma capacidade. Com ambos opt-ins OFF não acrescenta Auth/queries.
+export function criarVerificadorPermissoesRecebimento(escopo: EscopoTemporalRecebimento = { tipo: 'ordinary' }, leitor?: LeitorTemporalRecebimento) {
+  const escopoFixado = Object.freeze({ ...escopo })
   async function carregar() {
     const auth = await requireAuthenticatedUser({ requireAllowedUser:true, requireActive:true })
-    return auth.ok ? {ok:true as const,email:auth.email,migracao:criarMigracaoServidor(auth)} : auth
+    if (!auth.ok) return auth
+    const temporal = await autorizarAcessoTemporalRecebimento(auth, escopoFixado, leitor)
+    return temporal.ok ? {ok:true as const,email:auth.email,temporal,migracao:integracaoDevHabilitada() ? criarMigracaoServidor(auth) : null} : temporal
   }
   let contexto: ReturnType<typeof carregar> | undefined
   return async (chave: ChavePermissao, rota = '/recebimento') => {
-    if (!integracaoDevHabilitada()) return null
+    if (!integracaoDevHabilitada() && !fronteiraTemporalRecebimentoHabilitada()) return null
     const acesso = await (contexto ??= carregar())
     if (!acesso.ok) return acesso.response
-    const gates = { ...gatesConsulta(), whitelist:{aplica:true as const,permitido:isMaticEmail(acesso.email)} }
+    // O horário ainda NÃO foi autorizado neste précheck. A única saída com
+    // modo delta_sql é o callback conferirDeltaPiloto, que obrigatoriamente
+    // usa o mutator6 SAMEJWT sem fallback4; SQL decide antes do efeito real.
+    if ((acesso.temporal.modo === 'delta_sql' || acesso.temporal.modo === 'recibo')
+      && (!leitor || chave !== 'recebimento.conferir' || rota !== '/recebimento/[id]')) {
+      return NextResponse.json({ error: 'Acesso temporal não confirmado' }, { status: 503 })
+    }
+    if (!acesso.migracao) return null
+    const gates = { ...gatesConsulta(acesso.temporal.horarioValidado), whitelist:{aplica:true as const,permitido:isMaticEmail(acesso.email)} }
     return acesso.migracao.exigir(chave,gates,{modulo:'recebimento',rota})
   }
 }
 
-export function exigirPermissaoRecebimento(chave: ChavePermissao, rota = '/recebimento') {
-  return criarVerificadorPermissoesRecebimento()(chave,rota)
+export function exigirPermissaoRecebimento(chave: ChavePermissao, rota = '/recebimento', escopo?: EscopoTemporalRecebimento, leitor?: LeitorTemporalRecebimento) {
+  return criarVerificadorPermissoesRecebimento(escopo, leitor)(chave,rota)
 }

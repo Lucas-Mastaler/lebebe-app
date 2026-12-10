@@ -73,9 +73,10 @@ export async function conferirDeltaPiloto(comando: ComandoDeltaContinuidade, con
   if (!pilotoDeltaRecebimentoHabilitado()) return NextResponse.json({ error: 'Piloto de conferência indisponível' }, { status: 503 })
   const auth = await validateMaticUser()
   if (!auth.authorized) return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
-  const negativa = await exigirPermissaoRecebimento('recebimento.conferir', '/recebimento/[id]')
-  if (negativa) return negativa
   const leitor = criarLeitorSessaoConfiavelPorRequisicao()
+  const negativa = await exigirPermissaoRecebimento('recebimento.conferir', '/recebimento/[id]',
+    { tipo: consulta ? 'receipt6' : 'delta6', recebimentoId: comando.recebimentoId }, leitor)
+  if (negativa) return negativa
   const executar = consulta ? leitor.comConsultaDeltaAutenticada : leitor.comDeltaAutenticado
   const retorno = await executar(comando, async capacidade => {
     // O guard legado e a capacidade precisam representar o mesmo sujeito.

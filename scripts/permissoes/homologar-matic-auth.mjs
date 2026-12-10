@@ -52,6 +52,7 @@ if (process.argv.includes('--preparar')) {
     const fresh = await client.auth.getUser();
     if (fresh.error || fresh.data.user?.id !== s.authId) throw Error('MATIC_SESSAO_NAO_CONFIRMADA');
     console.log('MATIC_LOGIN_AUTH_REAL_OK');
+    let sessionActive=true;
     const callHttp = async command => {
       if (typeof command.path !== 'string' || !/^\/(api\/recebimento(?:\/|\?|$)|recebimento(?:\/|$)|api\/me\/permissoes$|inicio$|login$|acesso-negado$)/.test(command.path)) throw Error('MATIC_ROTA_RECUSADA');
       const res = await fetchSafe(`http://127.0.0.1:3104${command.path}`,{
@@ -83,10 +84,12 @@ if (process.argv.includes('--preparar')) {
           const result=await client.auth.refreshSession();
           if (result.error || result.data.user?.id!==s.authId || !result.data.session) throw Error('MATIC_REFRESH_NAO_CONFIRMADO');
           reservarSessaoMatic(s,result.data.session.access_token,result.data.session.refresh_token);
+          sessionActive=true;
           console.log('MATIC_REFRESH_AUTH_REAL_OK');continue;
         }
         if (command.action === 'logout-local') {
           const result=await client.auth.signOut({scope:'local'});
+          if (!result.error) sessionActive=false;
           console.log(JSON.stringify({action:'logout-local',confirmed:!result.error}));continue;
         }
         if (command.concurrent) {
@@ -102,6 +105,17 @@ if (process.argv.includes('--preparar')) {
         // Somente dados sintéticos das rotas de homologação, nunca Auth/cookies.
         console.log(JSON.stringify(await callHttp(command)));
       }
-    } finally { rl.close(); }
+    } finally {
+      try {
+        if (sessionActive) {
+          const result=await client.auth.signOut({scope:'local'});
+          console.log(JSON.stringify({action:'logout-local-on-exit',confirmed:!result.error}));
+          if (result.error) process.exitCode=1;
+        }
+      } catch {
+        console.error('MATIC_LOGOUT_DE_SAIDA_NAO_CONFIRMADO');
+        process.exitCode=1;
+      } finally { rl.close(); }
+    }
   }
 }

@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 const ref = 'lwsahhiivxewvwlctppx';
 const uuid = /^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
-const hashes = new Set();
+const hashes = new Map();
 const sessions = new Map();
 const refreshes = new Map();
 const tag = s => `${s.project}:${s.nonce}:${s.authId}:${s.expires}`;
@@ -27,7 +27,7 @@ export function reservarSessaoMatic(s, accessToken, refreshToken) {
 }
 export function reservarOtpMatic(s, hash) {
   if (!maticScopeValid(s) || !s.authId || !/^[a-f0-9]{40,64}$/.test(hash)) throw Error('MATIC_OTP_RECUSADO');
-  hashes.add(createHash('sha256').update(hash).digest('hex'));
+  hashes.set(createHash('sha256').update(hash).digest('hex'),tag(s));
 }
 export function maticRequestAllowed(u, o, s) {
   if (!maticScopeValid(s) || process.env.NODE_ENV !== 'development' || process.env.VERCEL || process.env.VERCEL_ENV
@@ -67,9 +67,13 @@ export function maticRequestAllowed(u, o, s) {
     && keys(b,['recebimento_id','ultima_atividade','inicio_pausa','fim_pausa','duracao_pausa_segundos','status']);
   if (u.pathname === '/auth/v1/admin/generate_link' && !u.search)
     return b.type === 'magiclink' && b.email === s.email && Object.keys(b).sort().join(',') === 'email,type';
-  if (u.pathname === '/auth/v1/verify' && !u.search)
-    return b.type === 'email' && typeof b.token_hash === 'string' && hashes.delete(createHash('sha256').update(b.token_hash).digest('hex'))
-      && Object.keys(b).every(k => ['type','token_hash','gotrue_meta_security'].includes(k));
+  if (u.pathname === '/auth/v1/verify' && !u.search) {
+    if (b.type !== 'email' || typeof b.token_hash !== 'string'
+      || !Object.keys(b).every(k => ['type','token_hash','gotrue_meta_security'].includes(k))) return false;
+    const key=hash(b.token_hash), valid=hashes.get(key) === tag(s);
+    if (valid) hashes.delete(key);
+    return valid;
+  }
   if (u.search) return false;
   const rpc = u.pathname.replace('/rest/v1/rpc/', '');
   if (rpc === 'is_matic_user') return Object.keys(b).length === 0;

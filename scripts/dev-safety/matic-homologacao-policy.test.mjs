@@ -25,6 +25,8 @@ test('criação/Auth exige email próprio, OTP registrado de uso único e DELETE
   assert.equal(maticRequestAllowed(url('/auth/v1/admin/generate_link'),post({type:'magiclink',email:'outro@example.invalid'}),s),false);
   assert.equal(maticRequestAllowed(url('/auth/v1/verify'),post({type:'email',token_hash:hash}),s),false);
   reservarOtpMatic(s,hash);
+  const other={...s,nonce:id(8),email:`matic-homologacao-${id(8)}@example.invalid`};
+  assert.equal(maticRequestAllowed(url('/auth/v1/verify'),post({type:'email',token_hash:hash}),other),false);
   assert.equal(maticRequestAllowed(url('/auth/v1/verify'),post({type:'email',token_hash:hash}),s),true);
   assert.equal(maticRequestAllowed(url('/auth/v1/verify'),post({type:'email',token_hash:hash}),s),false);
   assert.equal(maticRequestAllowed(url(`/auth/v1/admin/users/${s.authId}`),{method:'DELETE'},s),true);

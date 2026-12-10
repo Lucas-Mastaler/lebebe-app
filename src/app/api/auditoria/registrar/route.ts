@@ -3,27 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { AcaoAuditoria } from '@/types/supabase'
 import { headers } from 'next/headers'
 import { NextResponse } from 'next/server'
-
-const ACOES_PERMITIDAS: readonly AcaoAuditoria[] = [
-  'LOGIN_SUCESSO',
-  'LOGIN_FALHA',
-  'LOGOUT',
-  'AUTO_LOGOUT_19H',
-  'RESET_SOLICITADO',
-  'RESET_CONCLUIDO',
-  'SENHA_DEFINIDA',
-  'USUARIO_PERMITIDO_CRIADO',
-  'USUARIO_BLOQUEADO',
-  'USUARIO_DESBLOQUEADO',
-  'ROLE_ALTERADA',
-  'INVITE_EMAIL_SENT',
-  'INVITE_EMAIL_FAILED',
-  'RESET_EMAIL_SENT',
-  'RESET_EMAIL_FAILED',
-]
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-const METADATA_MAX_BYTES = 2048
+import { ACOES_PERMITIDAS, EMAIL_REGEX, METADATA_MAX_BYTES } from '@/lib/auth/auditoria-contrato'
 
 export async function POST(request: Request) {
   try {
@@ -135,7 +115,7 @@ export async function POST(request: Request) {
       })
 
     if (error) {
-      console.error('Erro ao registrar auditoria:', error)
+      console.error('Erro ao registrar auditoria:', { etapa: 'persistencia', codigo: /^(?:[A-Z0-9]{5}|PGRST[0-9]{3})$/.test(error.code ?? '') ? error.code : 'ERRO_BANCO' })
       return NextResponse.json(
         { error: 'Erro ao registrar auditoria' },
         { status: 500 }
@@ -143,8 +123,8 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({ success: true })
-  } catch (error) {
-    console.error('Erro ao processar requisição de auditoria:', error)
+  } catch {
+    console.error('Erro ao processar requisição de auditoria:', { etapa: 'processamento', codigo: 'ERRO_NAO_CONFIRMADO' })
     return NextResponse.json(
       { error: 'Erro ao processar requisição' },
       { status: 500 }

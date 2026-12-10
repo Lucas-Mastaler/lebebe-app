@@ -1,37 +1,24 @@
-import { AcaoAuditoria } from '@/types/supabase'
+import type { AcaoAuditoria } from '@/types/supabase'
 
 export async function registrarAuditoria(
   acao: AcaoAuditoria,
   email?: string,
-  metadata?: Record<string, unknown>,
-  options?: { baseUrl?: string }
-) {
+  metadata?: Record<string, unknown>
+): Promise<void> {
+  // Callers de servidor usam auditoria-servidor; nunca envia credenciais ou
+  // metadados para um destino HTTP a partir deste helper compartilhado.
+  if (typeof window === 'undefined') {
+    console.error('[AUDITORIA CLIENTE] Registro não confirmado', { etapa: 'contexto', codigo: 'USAR_WRITER_SERVIDOR' })
+    return
+  }
   try {
-    const isServer = typeof window === 'undefined'
-
-    const url = isServer
-      ? new URL(
-          '/api/auditoria/registrar',
-          options?.baseUrl || process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
-        ).toString()
-      : '/api/auditoria/registrar'
-
-    const requestHeaders: Record<string, string> = {
-      'Content-Type': 'application/json',
-    }
-
-    if (isServer && process.env.AUDITORIA_INTERNAL_SECRET) {
-      requestHeaders['X-Internal-Token'] = process.env.AUDITORIA_INTERNAL_SECRET
-    }
-
-    await fetch(url, {
+    const response = await fetch('/api/auditoria/registrar', {
       method: 'POST',
-      headers: requestHeaders,
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ acao, email, metadata }),
     })
-  } catch (error) {
-    console.error('Erro ao registrar auditoria:', error)
-  }
+    if (!response.ok) console.error('[AUDITORIA CLIENTE] Registro não confirmado', { etapa: 'http', status: response.status })
+  } catch { console.error('[AUDITORIA CLIENTE] Registro não confirmado', { etapa: 'transporte', codigo: 'ERRO_NAO_CONFIRMADO' }) }
 }
 
 export function getErrorMessage(error: unknown): string {

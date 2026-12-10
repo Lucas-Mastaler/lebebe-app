@@ -1,5 +1,5 @@
 import { createServiceClient } from '@/lib/supabase/service'
-import { registrarAuditoria } from '@/lib/auth/helpers'
+import { registrarAuditoria } from '@/lib/auth/auditoria-servidor'
 import { requireAuthenticatedUser } from '@/lib/auth/api-auth'
 import { enviarEmail, gerarHtmlConvite } from '@/lib/email/resend'
 import { gerarTokenConvite } from '@/lib/crypto/tokens'
@@ -135,8 +135,6 @@ export async function POST(request: Request) {
 
       await registrarAuditoria('INVITE_EMAIL_SENT', emailNormalizado, {
         action: 'resend',
-      }, {
-        baseUrl: request.headers.get('origin') || undefined,
       })
     } catch (emailError: unknown) {
       console.error('[RESEND ERROR]', emailError)
@@ -150,8 +148,6 @@ export async function POST(request: Request) {
       await registrarAuditoria('INVITE_EMAIL_FAILED', emailNormalizado, {
         action: 'resend',
         error: errorMessage,
-      }, {
-        baseUrl: request.headers.get('origin') || undefined,
       })
 
       return NextResponse.json(
@@ -162,8 +158,6 @@ export async function POST(request: Request) {
 
     await registrarAuditoria('USUARIO_PERMITIDO_CRIADO', emailNormalizado, {
       action: 'resend_invite',
-    }, {
-      baseUrl: request.headers.get('origin') || undefined,
     })
 
     return NextResponse.json({

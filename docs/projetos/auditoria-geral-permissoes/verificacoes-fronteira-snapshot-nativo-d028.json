@@ -1132,6 +1132,9 @@
     ".env.d028-snapshot-native.py": {
       "sha256": "3f6471b1c6dc32b7f93d227920f40dffd076e8d0e891752cc98e39c8b0d575b0",
       "text": "import subprocess,json,pathlib,hashlib,datetime,time\nroot=pathlib.Path(__file__).parent\nsrc=pathlib.Path(r'C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\.env.finalizacao-snapshot-native')\ns=json.loads((root/'.env.d028-native-pg-state.json').read_text(encoding='utf8'));cid=s['containerId']\nc=json.loads(subprocess.check_output(['docker','inspect',cid]))[0]\nassert c['Id']==cid and c['Config']['Labels']==s['labels'] and c['HostConfig']['NetworkMode']=='none' and c['State']['Running']\nmanifest=json.loads((src/'manifest.json').read_text(encoding='utf-8-sig'))\nfor name,h in manifest['generated'].items():assert hashlib.sha256((src/name).read_bytes()).hexdigest()==h,name\ndef base(db):return ['docker','exec','-i',cid,'psql','-X','-q','-h','/tmp','-U','postgres','-d',db,'-At','-v','ON_ERROR_STOP=1','-v','VERBOSITY=sqlstate']\ndef query(db,sql,ok=True):\n p=subprocess.run(base(db),input=sql.encode('utf8'),capture_output=True,timeout=25)\n r={'exit':p.returncode,'stdout':p.stdout.decode('utf8'),'stderr':p.stderr.decode('utf8')}\n if ok:assert p.returncode==0,r\n return r\nproof={'source':'78a7640e8','engine':'17.12','claims':'Auth/Matic simulados, sem remoto','manifest':manifest,'cases':[]}\ndef save():(root/'.env.d028-snapshot-native-proof.json').write_text(json.dumps(proof,ensure_ascii=False,indent=2),encoding='utf8')\ndef state(db):return json.loads(query(db,\"select jsonb_build_object('recebimentos',(select jsonb_agg(to_jsonb(r)) from public.recebimentos r),'itens',(select jsonb_agg(to_jsonb(r)) from public.recebimento_itens r),'sku',(select jsonb_agg(to_jsonb(r)) from public.matic_sku r),'pendencias',(select count(*) from public.recebimento_problemas_pendentes),'sgi',(select count(*) from sgi_privado.sentinela));\")['stdout'])\ndef activity(db):return json.loads(query(db,\"select coalesce(jsonb_agg(jsonb_build_object('pid',pid,'app',application_name,'state',state,'wait',wait_event_type,'blockers',pg_blocking_pids(pid))),'[]'::jsonb) from pg_stat_activity where datname='\"+db+\"' and application_name like 'finalizacao_snapshot_%';\")['stdout'])\ndef newdb(db,init):\n query('postgres','create database '+db+';')\n query(db,(src/init).read_text(encoding='utf-8-sig'))\ndef finish(p,commit=False):\n if commit:p.stdin.write(b'COMMIT;\\n\\\\q\\n');p.stdin.flush();p.stdin.close();p.stdin=None\n out,err=p.communicate(timeout=25);return {'exit':p.returncode,'stdout':out.decode('utf8'),'stderr':err.decode('utf8')}\nfor flavor in ['dev','prod']:\n db='lebebe_d028_snap_baseline_'+flavor;newdb(db,'01-init-'+flavor+'.sql');before=state(db)\n res=query(db,(src/'02-baseline-rollback.sql').read_text(encoding='utf-8-sig'))\n assert 'fechado' in res['stdout'] and state(db)==before\n proof['cases'].append({'case':'baseline_rollback_'+flavor,'passed':True,'database':db,'result':res,'allStateRestored':True});save()\nfor i,file in enumerate(['03-finalizador-a.sql','05-timer-pausa-a.sql','06-sku-fantasma-a.sql']):\n db='lebebe_d028_snap_race_'+str(i);newdb(db,'01-init-dev.sql');before=state(db);workers=[]\n try:\n  txt=(src/file).read_text(encoding='utf-8-sig');assert txt.count('SELECT pg_sleep(3);COMMIT;')==1\n  # Same A statements; keep TX open via pipe, synchronize by pg_stat_activity instead of a sleep.\n  txt=txt.replace('SELECT pg_sleep(3);COMMIT;','')\n  a=subprocess.Popen(base(db),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE);workers.append(a);a.stdin.write((txt+'\\n').encode('utf8'));a.stdin.flush()\n  for _ in range(30):\n   rows=activity(db)\n   if rows and rows[0]['state']=='idle in transaction':break\n   assert a.poll() is None;time.sleep(.1)\n  else:raise RuntimeError('A_NOT_READY')\n  b=subprocess.Popen(base(db),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE);workers.append(b);b.stdin.write((src/'04-finalizador-b.sql').read_bytes());b.stdin.close();b.stdin=None\n  observations=[]\n  for _ in range(30):\n   rows=activity(db);ar=next((r for r in rows if r['app']!='finalizacao_snapshot_B'),None);br=next((r for r in rows if r['app']=='finalizacao_snapshot_B'),None)\n   if ar and br and br['wait']=='Lock' and ar['pid'] in br['blockers']:\n    observations.append(rows)\n    if len(observations)==3:break\n   assert b.poll() is None;time.sleep(.1)\n  assert len(observations)==3\n  ao=finish(a,True);bo=finish(b);assert ao['exit']==0,ao\n  after=state(db)\n  if i==0:\n   assert bo['exit']==0 and 'ja_fechado' in bo['stdout'],bo\n   assert after['recebimentos'][0]['status']=='fechado' and after['itens'][0]['volumes_recebidos_total']==2 and after['pendencias']==1 and len(after['sku'])==1\n  else:\n   assert bo['exit']!=0 and '40001' in bo['stderr'],bo\n   assert after['recebimentos'][0]['status']=='aberto' and after['itens']==before['itens'] and after['pendencias']==0\n   if i==1:assert after['recebimentos'][0]['timer_segundos_totais']==3601 and after['sku']==before['sku']\n   else:assert len(after['sku'])==2 and after['recebimentos']==before['recebimentos']\n  assert after['sgi']==before['sgi']\n  proof['cases'].append({'case':file,'passed':True,'database':db,'actualBlockingSamples':observations,'workers':[ao,bo],'after':after});save()\n finally:\n  for p in workers:\n   if p.poll() is None:p.terminate();p.wait(timeout=10)\nproof['summary']={'passed':len(proof['cases']),'failed':0,'realBlockingSamples':9,'workersClosed':True};save();print(proof['summary'])\n"
+    },
+    ".env.d028-native-pg-cleanup.py": {
+      "text": "import pathlib,json,subprocess,datetime\nr=pathlib.Path(__file__).parent;s=json.loads((r/'.env.d028-native-pg-state.json').read_text(encoding='utf8'));cid=s['containerId']\nc=json.loads(subprocess.check_output(['docker','inspect',cid]))[0]\nassert c['Id']==cid and c['Config']['Labels']==s['labels'] and c['HostConfig']['NetworkMode']=='none' and not c['HostConfig']['PortBindings'] and not c['HostConfig']['Binds']\ncmd=['docker','exec','-i',cid,'psql','-X','-q','-h','/tmp','-U','postgres','-d','postgres','-At','-v','ON_ERROR_STOP=1']\np=subprocess.run(cmd,input=b\"select count(*) from pg_stat_activity where backend_type='client backend' and pid<>pg_backend_pid();\",capture_output=True,timeout=15)\nassert p.returncode==0 and p.stdout.strip()==b'0',(p.returncode,p.stdout,p.stderr)\nsteps=[]\nfor args in [['docker','stop','--time','10',cid],['docker','rm',cid]]:\n p=subprocess.run(args,capture_output=True,timeout=30);assert p.returncode==0,p.stderr;steps.append({'command':args,'exit':p.returncode})\np=subprocess.run(['docker','ps','-a','--no-trunc','--filter','id='+cid,'--format','{{.ID}}'],capture_output=True,timeout=15)\nassert p.returncode==0 and not p.stdout.strip()\nproof={'containerId':cid,'labels':s['labels'],'noOtherClientsBeforeStop':True,'steps':steps,'removedConfirmed':True,'noOtherContainerMutation':True,'finishedUTC':datetime.datetime.now(datetime.timezone.utc).isoformat()}\nout=r/'docs/projetos/auditoria-geral-permissoes/verificacoes-fronteira-snapshot-nativo-d028.json';d=json.loads(out.read_text(encoding='utf8'));d['nativeContainerCleanup']=proof;d['reproducers']['.env.d028-native-pg-cleanup.py']={'text':pathlib.Path(__file__).read_text(encoding='utf8')};out.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\\n',encoding='utf8')\nprint('OWN_NATIVE_CONTAINER_REMOVED',cid[:12])\n"
     }
   },
   "files": {
@@ -1275,5 +1278,37 @@
     "Timer/pausa SSR aposdelta e outroswriters tardios foraTX; sem outbox/idempotencia externa e sem AuthMatic operacional real.",
     "SELECT legado nao alterado pelo LAB; cron/middleware e escopo dos auxiliares permanecem gates.",
     "CoreDEV OFF/epoch1, 17migrations controladas; nenhuma nova publicacao PROD."
-  ]
+  ],
+  "nativeContainerCleanup": {
+    "containerId": "853c800e801c673c0a4e4391edd6332fab5c72aeb464bd43195338985eb6b2d2",
+    "labels": {
+      "com.lebebe.project": "auditoria-geral-permissoes",
+      "com.lebebe.chat": "01a25c5a-93b5-73b2-90b6-63079331eb29",
+      "com.lebebe.purpose": "d028-concorrencia-isolada"
+    },
+    "noOtherClientsBeforeStop": true,
+    "steps": [
+      {
+        "command": [
+          "docker",
+          "stop",
+          "--time",
+          "10",
+          "853c800e801c673c0a4e4391edd6332fab5c72aeb464bd43195338985eb6b2d2"
+        ],
+        "exit": 0
+      },
+      {
+        "command": [
+          "docker",
+          "rm",
+          "853c800e801c673c0a4e4391edd6332fab5c72aeb464bd43195338985eb6b2d2"
+        ],
+        "exit": 0
+      }
+    ],
+    "removedConfirmed": true,
+    "noOtherContainerMutation": true,
+    "finishedUTC": "2026-12-10T18:34:34.793356+00:00"
+  }
 }

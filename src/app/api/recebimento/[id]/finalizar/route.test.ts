@@ -107,6 +107,73 @@ function requestBody(body: Record<string, unknown> = {}) {
   }) as never
 }
 
+describe('CON-005: leituras de validação inconclusivas não autorizam fechamento', () => {
+  const efeitos: Array<{ tabela: string } & Record<string, unknown>> = []
+  const falhas = [
+    { data: null, error: { code: '42501', message: 'PRIVATE_READ', details: 'PRIVATE_DETAIL' } },
+    { data: [], error: { code: 'PGRST999', message: 'PRIVATE_READ' } },
+    { data: null, error: null },
+    { data: { inesperado: true }, error: null },
+  ]
+  beforeEach(() => {
+    vi.clearAllMocks()
+    efeitos.length = 0
+    vi.mocked(validateMaticUser).mockResolvedValue({ authorized: true, email: 'fixture@example.invalid' })
+    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(3600)
+    vi.mocked(enviarRecebimentoParaPlanilha).mockResolvedValue({ sucesso: true })
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+  })
+  afterEach(() => vi.restoreAllMocks())
+
+  async function conferirRecusa(queues: Record<string, unknown[]>) {
+    mockSupabase(queues, efeitos)
+    const client = await createClient()
+    const response = await POST(requestBody(), { params: Promise.resolve({ id: recebimentoId }) })
+    expect(response.status).toBe(503)
+    expect(await response.json()).toEqual({ error: 'Não foi possível validar os dados do recebimento. Tente novamente.' })
+    expect(efeitos).toEqual([])
+    expect(client.rpc).not.toHaveBeenCalled()
+    for (const chamada of vi.mocked(client.from).mock.results) {
+      if (chamada.type !== 'return') continue
+      const chain = chamada.value as unknown as Record<'update' | 'insert' | 'upsert', unknown>
+      for (const tipo of ['update', 'insert', 'upsert'] as const) expect(chain[tipo]).not.toHaveBeenCalled()
+    }
+    expect(encerrarTimerParaFinalizacao).not.toHaveBeenCalled()
+    expect(enviarRecebimentoParaPlanilha).not.toHaveBeenCalled()
+    expect(dispararAutomacaoBaixaEncomendas).not.toHaveBeenCalled()
+    expect(sincronizarAgendaRecebimento).not.toHaveBeenCalled()
+    expect(JSON.stringify(vi.mocked(console.error).mock.calls)).not.toMatch(/PRIVATE_READ|PRIVATE_DETAIL/)
+  }
+
+  for (const tabela of ['recebimento_nfes', 'recebimento_itens', 'recebimento_os']) {
+    it.each(falhas)(`${tabela}: erro, null ou formato inesperado falha antes de qualquer DML (%j)`, async falha => {
+      const queues: Record<string, unknown[]> = queuesBase()
+      queues[tabela][0] = falha
+      await conferirRecusa(queues)
+    })
+  }
+
+  it.each(falhas)('mapeamento de itens OS inconclusivo não vira item normal (%j)', async falha => {
+    const queues: Record<string, unknown[]> = queuesBase()
+    queues.recebimento_nfes[0] = { data: [{ nfe_id: 'nfe-os', nfe: { is_os: true, numero_nf: '1', volumes_total: 0, nfe_assistencias: [] } }], error: null }
+    queues.recebimento_itens[0] = { data: [{ id: 'item-os', nfe_item_id: 'ni-os', volumes_previstos_total: 1, volumes_recebidos_total: 1, divergencia_tipo: null }], error: null }
+    queues.nfe_itens = [falha]
+    queues.recebimento_item_volumes = [{ data: [{ qtd_recebida: 1 }], error: null }]
+    await conferirRecusa(queues)
+  })
+
+  for (const tabela of ['nfe_itens', 'matic_sku']) {
+    it.each(falhas)(`classificação VOLUME/${tabela} inconclusiva não elimina OS (%j)`, async falha => {
+      const queues: Record<string, unknown[]> = queuesBase()
+      queues.recebimento_nfes[0] = { data: [{ nfe_id: 'nfe-normal', nfe: { is_os: false } }], error: null }
+      queues.nfe_itens = [{ data: [], error: null }]
+      queues.matic_sku = [{ data: [], error: null }]
+      queues[tabela][0] = falha
+      await conferirRecusa(queues)
+    })
+  }
+})
+
 describe('POST /api/recebimento/[id]/finalizar — fallback manual de tempo (>12h)', () => {
   const updatePayloads: Array<{ tabela: string } & Record<string, unknown>> = []
 

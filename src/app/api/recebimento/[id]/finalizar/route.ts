@@ -18,6 +18,12 @@ function normalizeCode(code: string): string {
   return code.trim().replace(/^0+/, '') || '0'
 }
 
+function falhaLeituraPreValidacao(recebimentoId: string, etapa: string, error: { code?: string } | null) {
+  const code = /^(?:[A-Z0-9]{5}|PGRST[0-9]{3})$/.test(error?.code ?? '') ? error!.code : 'DADOS_LEITURA_INVALIDOS'
+  console.error('[LOG][FINALIZAR] Leitura de pré-validação não confirmada', { recebimentoId, etapa, code })
+  return NextResponse.json({ error: 'Não foi possível validar os dados do recebimento. Tente novamente.' }, { status: 503 })
+}
+
 // POST /api/recebimento/[id]/finalizar
 export async function POST(
   request: NextRequest,
@@ -62,10 +68,12 @@ export async function POST(
   }
 
   // Identify which NFs are OS type (to exclude their items from validation)
-  const { data: nfeLinks } = await supabase
+  const { data: nfeLinks, error: erroNfeLinks } = await supabase
     .from('recebimento_nfes')
     .select('nfe_id, nfe:nfe_id(is_os, numero_nf, volumes_total, nfe_assistencias(id, os_oc_numero))')
     .eq('recebimento_id', id)
+
+  if (erroNfeLinks || !Array.isArray(nfeLinks)) return falhaLeituraPreValidacao(id, 'nfe_links', erroNfeLinks)
 
   const nfeOSIds = new Set(
     (nfeLinks || [])
@@ -74,20 +82,24 @@ export async function POST(
   )
 
   // Fetch all items with their nfe_item link
-  const { data: itens } = await supabase
+  const { data: itens, error: erroItens } = await supabase
     .from('recebimento_itens')
     .select('id, nfe_item_id, volumes_previstos_total, volumes_recebidos_total, divergencia_tipo')
     .eq('recebimento_id', id)
+
+  if (erroItens || !Array.isArray(itens)) return falhaLeituraPreValidacao(id, 'itens', erroItens)
 
   // Get nfe_item -> nfe mapping to identify OS items
   const nfeItemIds = (itens || []).map(i => i.nfe_item_id).filter(Boolean)
   const osItemIds = new Set<string>()
   
   if (nfeItemIds.length > 0 && nfeOSIds.size > 0) {
-    const { data: nfeItemsData } = await supabase
+    const { data: nfeItemsData, error: erroMapeamentoOS } = await supabase
       .from('nfe_itens')
       .select('id, nfe_id')
       .in('id', nfeItemIds)
+
+    if (erroMapeamentoOS || !Array.isArray(nfeItemsData)) return falhaLeituraPreValidacao(id, 'mapeamento_os', erroMapeamentoOS)
 
     for (const ni of (nfeItemsData || [])) {
       if (nfeOSIds.has(ni.nfe_id)) {
@@ -146,10 +158,11 @@ export async function POST(
 
   // OS are virtual records in the conference UI. Rebuild their current keys
   // from linked NFes and validate their persisted tracking explicitly here.
-  const { data: osTracking } = await supabase
+  const { data: osTracking, error: erroOS } = await supabase
     .from('recebimento_os')
     .select('os_numero, volumes_previstos, volumes_recebidos, divergencia_tipo, divergencia_obs')
     .eq('recebimento_id', id)
+  if (erroOS || !Array.isArray(osTracking)) return falhaLeituraPreValidacao(id, 'os_tracking', erroOS)
   const osTrackingMap = new Map((osTracking || []).map(os => [os.os_numero, os]))
   const osRegistros = new Map<string, {
     os_numero: string
@@ -194,7 +207,7 @@ export async function POST(
     .filter(link => !(link.nfe as { is_os?: boolean } | null)?.is_os)
     .map(link => link.nfe_id)
   if (nfeNormaisIds.length > 0) {
-    const [{ data: nfeItensNormais }, { data: skus }] = await Promise.all([
+    const [{ data: nfeItensNormais, error: erroClassificacaoItens }, { data: skus, error: erroClassificacaoSku }] = await Promise.all([
       supabase
         .from('nfe_itens')
         .select('id, nfe_id, codigo_produto, descricao, quantidade')
@@ -205,6 +218,8 @@ export async function POST(
         .select('ref_meia, ref_inteira')
         .or('ref_meia.not.is.null,ref_inteira.not.is.null'),
     ])
+    if (erroClassificacaoItens || !Array.isArray(nfeItensNormais)) return falhaLeituraPreValidacao(id, 'classificacao_itens', erroClassificacaoItens)
+    if (erroClassificacaoSku || !Array.isArray(skus)) return falhaLeituraPreValidacao(id, 'classificacao_sku', erroClassificacaoSku)
     const refsSku = new Set((skus || []).flatMap(sku => [sku.ref_meia, sku.ref_inteira]).filter(Boolean).map(ref => normalizeCode(ref as string)))
     for (const item of (nfeItensNormais || [])) {
       if (refsSku.has(normalizeCode(item.codigo_produto)) && isDescricaoVolumeAvulso(item.descricao)) {

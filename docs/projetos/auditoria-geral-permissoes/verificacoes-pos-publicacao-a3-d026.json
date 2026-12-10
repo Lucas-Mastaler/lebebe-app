@@ -185,5 +185,42 @@
     "limit": 25,
     "result": "zero grupos retornados",
     "continuousObservation": false
-  }
+  },
+  "readOnlyFollowups": [
+    {
+      "checkedAtUTC": "2026-12-10T16:33:57.412Z",
+      "kind": "read_only_followup_sem_nova_publicacao",
+      "deployment": {
+        "id": "dpl_3Y8zitYQiJPRXGJGgEgjTfUjRZBv",
+        "url": "lebebe-pekehp7ia-lebebes-projects.vercel.app",
+        "state": "READY",
+        "target": "production",
+        "alias": [
+          "lebebe.cloud",
+          "lebebe-app.vercel.app",
+          "lebebe-app-lebebes-projects.vercel.app",
+          "lebebe-app-git-main-lebebes-projects.vercel.app"
+        ],
+        "meta": {
+          "githubCommitSha": "51b41f142fcc04633a2c56b076c202784bffe96a",
+          "githubCommitRef": "main"
+        }
+      },
+      "githubMain": "51b41f142fcc04633a2c56b076c202784bffe96a",
+      "runtime": {
+        "environment": "production",
+        "deploymentId": "dpl_3Y8zitYQiJPRXGJGgEgjTfUjRZBv",
+        "level": [
+          "error",
+          "fatal"
+        ],
+        "since": "15m",
+        "group_by": "level",
+        "response": "## Runtime Log Counts\n\n**Project:** prj_2FG9ZqbGLBU4ffzFZIWPIfdefEIJ\n**Grouped by:** level\n**Showing:** Top 25 groups by log count; this may omit other groups.\n\n| level | count |\n|---|---|",
+        "returnedGroups": 0,
+        "limit": "Amostra agrupada; nao prova ausencia global/continua de falhas."
+      },
+      "branchDeploymentBlockConfirmed": true
+    }
+  ]
 }

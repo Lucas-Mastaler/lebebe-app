@@ -360,25 +360,118 @@
       "mcpServer": 1796920112824,
       "nodeAfter": 1796920110704,
       "serverAheadMinimumMs": 2120,
-      "cause": "Desvio de relÃ³gio confirmado na mediÃ§Ã£o; confirmarIdentidadeLogout rejeita created_at futuro. Causalidade da falha inicial pendente de repro dirigido."
+      "cause": "Repro dirigido Root com runner/policy reais confirma rejeicao por created_at > Date.now(). Mesmo ID/email e somente timestamp alterado para igual ou anterior ao local aceitam. Nao prova que Auth e PostgreSQL compartilham relogio.",
+      "offlineRootRepro": [
+        {
+          "kind": "source",
+          "commit": "9e262d4d920a6ca35dd459ee945866b6149bc14a",
+          "sources": {
+            "scripts/dev-safety/logout-auth-policy.mjs": {
+              "raw": "eb317c76b97d67b1bccec8ad3bced24d4372b09d0c4e7a65554fb69224e2b7d7",
+              "lf": "e15a28d54f3b19467be54c2725fa432672c97f199a826393581945cffdde0baa"
+            },
+            "scripts/permissoes/homologar-logout-auth.mjs": {
+              "raw": "89572ceb668b35ed471f50c3b154a8915c886ff5a3c7d3e6851d0e14e251f937",
+              "lf": "594b5853051f5a20a69d6ab3f520985304afdbfa70af39d49eb252442bb8d139"
+            }
+          }
+        },
+        {
+          "kind": "nativeHistoricalTimesOnly",
+          "executionStartedAt": 1796920022725,
+          "executionStartedIso": "2026-12-10T16:27:02.725Z",
+          "providerCreatedAt": "2026-12-10T16:27:07.367981Z",
+          "providerMinusExecutionStartMs": 4642,
+          "originalProofMtimeHistoricalIso": "2026-12-10T16:27:04.586Z",
+          "providerMinusProofMtimeHistoricalMs": 2781,
+          "mcpBracketHistorical": {
+            "nodeBefore": 1796920109390,
+            "serverMs": 1796920112824,
+            "nodeAfter": 1796920110704,
+            "serverAboveBracketMinimumMs": 2120
+          },
+          "limits": [
+            "mtime arredondado a milissegundo neste repro; valor observado original tinha fração",
+            "metadados históricos, sem nova medição nativa",
+            "não prova fonte de relógio Auth igual ao relógio PostgreSQL"
+          ]
+        },
+        {
+          "kind": "runnerRepro",
+          "fixture": "providerFuture4642ms",
+          "outcome": "FALHA_REQUER_RECONCILIACAO",
+          "failurePhase": "LINK_A",
+          "failureCode": "FALHA_NAO_CLASSIFICADA",
+          "phase": "RECONCILIAR",
+          "authPromoted": false,
+          "calls": {
+            "generate": 1,
+            "verify": 0,
+            "delete": 0
+          }
+        },
+        {
+          "kind": "isolatedPredicate",
+          "fixture": "sameFieldsOnlyCreatedAtChanges",
+          "offsetMs": 4642,
+          "accepted": false,
+          "fixedError": "DEV: identidade logout nao confirmada"
+        },
+        {
+          "kind": "isolatedPredicate",
+          "fixture": "sameFieldsOnlyCreatedAtChanges",
+          "offsetMs": 0,
+          "accepted": true,
+          "fixedError": null
+        },
+        {
+          "kind": "isolatedPredicate",
+          "fixture": "sameFieldsOnlyCreatedAtChanges",
+          "offsetMs": -1,
+          "accepted": true,
+          "fixedError": null
+        },
+        {
+          "kind": "result",
+          "checks": 4,
+          "pass": 4,
+          "fail": 0,
+          "networkCalls": 0,
+          "realAuth": 0,
+          "filesChangedByRepro": 0
+        }
+      ]
     },
     "sdk": {
       "@supabase/supabase-js": "2.93.3",
       "@supabase/auth-js": "2.93.3"
+    },
+    "metadataCoverage": {
+      "authTables": [
+        "auth.users",
+        "auth.sessions"
+      ],
+      "columns": "Somente colunas selecionadas na query schemaQuery: id/email/user_id/created_at/banned_until/not_after, quando existentes.",
+      "metadata": [
+        "ACL",
+        "RLS",
+        "contagem de triggers nao internos"
+      ],
+      "functions": "Hash de definicao+ACL de funcoes public e recebimento_continuidade_privado; nao inclui todas funcoes Auth."
     }
   },
   "limits": [
-    "NÃ£o comprova seletividade local/global ou efeito ban/unban; nenhuma sessÃ£o aberta nesta tentativa.",
-    "NÃ£o Ã© Auth Matic, SSR Next, fluxo comercial ou produÃ§Ã£o.",
-    "Nenhuma reserva reutilizada, nenhum retry de criaÃ§Ã£o, nenhum dado Auth alterado por SQL.",
-    "RecuperaÃ§Ã£o GET/DELETE foi ensaiada nativamente com identidade prÃ³pria; MCP0 Ã© independente do proof da API.",
+    "Não comprova seletividade local/global ou efeito ban/unban; nenhuma sessão aberta nesta tentativa.",
+    "Não é Auth Matic, SSR Next, fluxo comercial ou produção.",
+    "Nenhuma reserva reutilizada, nenhum retry de criação, nenhum dado Auth alterado por SQL.",
+    "Recuperação GET/DELETE foi ensaiada nativamente com identidade própria; MCP0 é independente do proof da API.",
     "Primeiro wrapper falhou por encoding utf8-sig antes do Node/rede; corrigido para utf-8-sig sem mudar guard.",
-    "ProduÃ§Ã£o, cron, middleware, core OFF/epoch1 e permissÃµes de funcionÃ¡rios preservados."
+    "Produção, cron, middleware, core OFF/epoch1 e permissões de funcionários preservados."
   ],
   "next": [
-    "Confirmar repro de relÃ³gio e preparar soluÃ§Ã£o com autoridade temporal verificÃ¡vel sem tolerÃ¢ncia arbitrÃ¡ria.",
-    "Somente apÃ³s revisÃ£o/QA, nova reserva independente e novo preflight podem ensaiar duas sessÃµes.",
-    "Continuar fronteiras de horÃ¡rio e atomicidade/concorrÃªncia/recuperaÃ§Ã£o dentro do escopo vigente."
+    "Confirmar repro de relógio e preparar solução com autoridade temporal verificável sem tolerância arbitrária.",
+    "Somente após revisão/QA, nova reserva independente e novo preflight podem ensaiar duas sessões.",
+    "Continuar fronteiras de horário e atomicidade/concorrência/recuperação dentro do escopo vigente."
   ],
   "ignoredArtifacts": [
     {
@@ -428,6 +521,14 @@
     {
       "path": ".env.logout-auth-escopo.json",
       "sha256": "5f9ee6073dd60b11c3a8fb73b58a2fd0a9c078e7c8b0244f69f6446d02710cfc"
+    },
+    {
+      "path": ".env.logout-clock-repro.mjs",
+      "sha256": "5cddcc71a69f702132f60f3c3c44e02b6ff20682a7cb77097591095fd2e38635"
+    },
+    {
+      "path": ".env.logout-clock-repro-root.jsonl",
+      "sha256": "5f22aae672831da49c560ed1dabbbbbe134bfbedcb71a5be8e84caeb9595e3f3"
     }
   ],
   "nodeQaDetails": {

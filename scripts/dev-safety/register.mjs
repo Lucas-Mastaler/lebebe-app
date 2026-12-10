@@ -4,9 +4,16 @@ import path from 'node:path';
 import http from 'node:http';
 import https from 'node:https';
 import {syncBuiltinESMExports} from 'node:module';
+import {execFileSync} from 'node:child_process';
 import nextEnv from '@next/env';
 import {DEV_REF,OPERATIONAL_ENV,assertDevUrl,assertDevKey,assertAllowedRequest} from './policy.mjs';
-const root=fileURLToPath(new URL('../../',import.meta.url));
+import {A7_COMMIT,A7_TREE,ROLE_STATUS_AUTH_FILE,ROLE_STATUS_AUTH_FLAG,roleStatusAuthModePresent,roleStatusAuthEnvironmentValid} from './role-status-auth-policy.mjs';
+const a7=roleStatusAuthModePresent();
+const root=a7?process.cwd():fileURLToPath(new URL('../../',import.meta.url));
+if(a7){
+ const git=arg=>execFileSync('git',['rev-parse',arg],{cwd:root,encoding:'utf8',windowsHide:true}).trim();
+ if(git('HEAD')!==A7_COMMIT||git('HEAD^{tree}')!==A7_TREE||execFileSync('git',['status','--porcelain'],{cwd:root,encoding:'utf8',windowsHide:true}).trim())throw Error('DEV: candidato A7 divergente');
+}
 if(realpathSync(process.cwd()).toLowerCase()!==realpathSync(root).toLowerCase()||readFileSync(path.join(root,'.env.lebebe-dev-worktree'),'utf8').trim()!==DEV_REF)throw Error('DEV: executar na raiz do worktree autorizado');
 for(const n of Object.keys(process.env))if(OPERATIONAL_ENV.test(n))delete process.env[n];
 if(process.env.NEXT_PUBLIC_SUPABASE_URL)assertDevUrl(process.env.NEXT_PUBLIC_SUPABASE_URL);
@@ -22,6 +29,7 @@ assertDevKey(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,'anon');
 assertDevKey(process.env.SUPABASE_SERVICE_ROLE_KEY,'service_role');
 }
 if(process.env.LEBEBE_EXPECTED_SUPABASE_REF!==DEV_REF||process.env.LEBEBE_ENV!=='development'||process.env.LEBEBE_EXTERNAL_MODE!=='blocked')throw Error('DEV: politica obrigatoria ausente');
+if(a7&&!roleStatusAuthEnvironmentValid())throw Error('DEV: ambiente A7 exclusivo recusado');
 for(const n of Object.keys(process.env))if(OPERATIONAL_ENV.test(n))delete process.env[n];
 if(process.env.LEBEBE_OFFLINE_TEST==='1'){
  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY='offline-anon-fixture';
@@ -34,6 +42,12 @@ function lerEscopoCon001(){
   try{return JSON.parse(readFileSync(process.env.LEBEBE_CON001_CONCORRENCIA_ESCOPO,'utf8'))}catch{throw Error('DEV: escopo CON001 invalido')}
  }
 }
+function lerEscopoA7(){
+ if(!a7)return undefined;
+ if(process.env[ROLE_STATUS_AUTH_FLAG]!==ROLE_STATUS_AUTH_FILE)throw Error('DEV: arquivo A7 recusado');
+ try{return JSON.parse(readFileSync(path.join(root,ROLE_STATUS_AUTH_FILE),'utf8'))}catch{throw Error('DEV: escopo A7 invalido')}
+}
+if(a7&&globalThis.__lebebeDevTransportGuard&&globalThis.__lebebeA7GuardModule!==import.meta.url)throw Error('DEV: guard A7 preexistente de outro modulo');
 if(!globalThis.__lebebeDevTransportGuard){
  const originalFetch=globalThis.fetch;
  globalThis.fetch=function(input,init){
@@ -41,12 +55,13 @@ if(!globalThis.__lebebeDevTransportGuard){
   if(process.env.NODE_ENV==='development'&&!process.env.VERCEL&&process.env.LEBEBE_PERMISSOES_ESCOPO){
    try{syntheticScope=JSON.parse(readFileSync(process.env.LEBEBE_PERMISSOES_ESCOPO,'utf8'))}catch{throw Error('DEV: escopo sintetico invalido')}
   }
-  assertAllowedRequest(typeof input==='string'||input instanceof URL?input:input.url,{method:init?.method??input?.method??'GET',headers:init?.headers??input?.headers,body:init?.body,syntheticScope,con001Scope:lerEscopoCon001(),allowFontAssets:process.env.LEBEBE_FONT_ASSETS==='read-only'});
+  assertAllowedRequest(typeof input==='string'||input instanceof URL?input:input.url,{method:init?.method??input?.method??'GET',headers:init?.headers??input?.headers,body:init?.body,syntheticScope,roleStatusAuthScope:lerEscopoA7(),con001Scope:lerEscopoCon001(),allowFontAssets:process.env.LEBEBE_FONT_ASSETS==='read-only'});
   return originalFetch(input,{...init,redirect:'error'})
  };
  for(const client of [http,https])for(const name of ['request','get']){
   const original=client[name],protocol=client===https?'https:':'http:';
-  client[name]=function(input,...args){const address=typeof input==='string'||input instanceof URL?input:(input.protocol||protocol)+'//'+(input.hostname||input.host)+(input.port?':'+input.port:'')+(input.path||'/');const objectOptions=typeof input==='object'&&!(input instanceof URL)?input:{};const requestOptions=typeof args[0]==='object'&&args[0]!==null?args[0]:{};assertAllowedRequest(address,{method:requestOptions.method??objectOptions.method??'GET',headers:requestOptions.headers??objectOptions.headers,con001Scope:lerEscopoCon001(),allowFontAssets:process.env.LEBEBE_FONT_ASSETS==='read-only'});return Reflect.apply(original,this,[input,...args])};
+  client[name]=function(input,...args){const address=typeof input==='string'||input instanceof URL?input:(input.protocol||protocol)+'//'+(input.hostname||input.host)+(input.port?':'+input.port:'')+(input.path||'/');const objectOptions=typeof input==='object'&&!(input instanceof URL)?input:{};const requestOptions=typeof args[0]==='object'&&args[0]!==null?args[0]:{};assertAllowedRequest(address,{method:requestOptions.method??objectOptions.method??'GET',headers:requestOptions.headers??objectOptions.headers,roleStatusAuthScope:lerEscopoA7(),con001Scope:lerEscopoCon001(),allowFontAssets:process.env.LEBEBE_FONT_ASSETS==='read-only'});return Reflect.apply(original,this,[input,...args])};
  }
  syncBuiltinESMExports();globalThis.__lebebeDevTransportGuard=true;
+ if(a7)globalThis.__lebebeA7GuardModule=import.meta.url;
 }

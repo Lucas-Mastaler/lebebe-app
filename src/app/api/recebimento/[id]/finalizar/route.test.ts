@@ -6,6 +6,7 @@ import { encerrarTimerParaFinalizacao } from '@/lib/recebimento/timer-activity'
 import { enviarRecebimentoParaPlanilha } from '@/lib/google/sheets-service'
 import { dispararAutomacaoBaixaEncomendas } from '@/lib/integracoes/automacao-vps'
 import { sincronizarAgendaRecebimento } from '@/lib/recebimento/sincronizar-agenda'
+import { createServiceClient } from '@/lib/supabase/service'
 
 vi.mock('@/lib/auth/matic-auth', () => ({ validateMaticUser: vi.fn() }))
 vi.mock('@/lib/supabase/server', () => ({ createClient: vi.fn() }))
@@ -14,6 +15,7 @@ let tempoFixture = 3600
 vi.mock('@/lib/google/sheets-service', () => ({ enviarRecebimentoParaPlanilha: vi.fn() }))
 vi.mock('@/lib/integracoes/automacao-vps', () => ({ dispararAutomacaoBaixaEncomendas: vi.fn() }))
 vi.mock('@/lib/recebimento/sincronizar-agenda', () => ({ sincronizarAgendaRecebimento: vi.fn() }))
+vi.mock('@/lib/supabase/service', () => ({ createServiceClient: vi.fn() }))
 
 beforeEach(() => {
   tempoFixture = 3600
@@ -67,7 +69,7 @@ function mockSupabase(queues: Record<string, unknown[]>, updatePayloads: Array<{
     rpc: vi.fn(async (nome: string, args: Record<string, unknown>) => {
       const leitura = responderLeitura(nome, args, queues)
       if (leitura) return leitura
-      expect(nome).toBe('finalizar_recebimento_local_validado')
+      expect(['finalizar_recebimento_local_validado','finalizar_recebimento_com_integracoes']).toContain(nome)
       updatePayloads.push({ tabela: 'recebimentos', ...estadoFinalRPC(args) })
       const resultado = queues.recebimentos.shift() as { error?: unknown } | undefined
       return { data: resultado?.error ? null : { status: 'fechado' }, error: resultado?.error ?? null }
@@ -871,4 +873,63 @@ describe('Finalização snapshot: nenhuma leitura posterior desconhecida ou conf
  afterEach(()=>vi.restoreAllMocks())
  for(const[tabela,indice]of [['recebimento_itens',1],['recebimento_itens',2],['recebimento_itens',3],['recebimento_nfes',1]] as const)it.each([{data:null,error:null},{data:[],error:{code:'42501',message:'PRIVATE',details:'SECRET'}}])(`leitura ${tabela}/${indice} falha sem DML (%j)`,async result=>{const filas:Record<string,unknown[]>=queuesBase(),efeitos:Array<{tabela:string}&Record<string,unknown>>=[];filas[tabela][indice]=result;mockSupabase(filas,efeitos);const client=await createClient();const response=await POST(requestBody(),{params:Promise.resolve({id:recebimentoId})});expect(response.status).toBe(503);expect(efeitos).toEqual([]);expect(chamadasEscrita(vi.mocked(client.rpc))).toHaveLength(0);expect(encerrarTimerParaFinalizacao).not.toHaveBeenCalled();expect(enviarRecebimentoParaPlanilha).not.toHaveBeenCalled();expect(dispararAutomacaoBaixaEncomendas).not.toHaveBeenCalled();expect(sincronizarAgendaRecebimento).not.toHaveBeenCalled();expect(JSON.stringify(vi.mocked(console.error).mock.calls)).not.toMatch(/PRIVATE|SECRET/)})
  it('conflitoCAS responde409 sem retry nem integrações',async()=>{const efeitos:Array<{tabela:string}&Record<string,unknown>>=[];mockSupabase(queuesBase(),efeitos);const client=await createClient();const originalRpc=vi.mocked(client.rpc).getMockImplementation()!;vi.mocked(client.rpc).mockImplementation(((nome:string,args:Record<string,unknown>)=>nome==='ler_dados_finalizacao_recebimento'?originalRpc(nome,args):Promise.resolve({data:null,error:{code:'40001',message:'PRIVATE'}})) as never);const response=await POST(requestBody(),{params:Promise.resolve({id:recebimentoId})});expect(response.status).toBe(409);expect(chamadasEscrita(vi.mocked(client.rpc))).toHaveLength(1);expect(encerrarTimerParaFinalizacao).not.toHaveBeenCalled();expect(enviarRecebimentoParaPlanilha).not.toHaveBeenCalled();expect(dispararAutomacaoBaixaEncomendas).not.toHaveBeenCalled();expect(sincronizarAgendaRecebimento).not.toHaveBeenCalled()})
+})
+
+describe('Finalização com outbox DEV: fechamento autenticado e entrega service-only',()=>{
+ let rpc: ReturnType<typeof vi.fn>
+ const efeitos: Array<{tabela:string}&Record<string,unknown>>=[]
+ const persistido = {
+  sheets:{carimbo:'persistido',quem_finalizou:'fixture@example.invalid'},
+  vps:{recebimentoId:'rec-1',finalizadoEm:'2026-12-10T21:00Z',usuarioEmail:'fixture@example.invalid'},
+  calendar:{recebimentoId:'rec-1'},
+ }
+ beforeEach(()=>{
+  vi.clearAllMocks();efeitos.length=0
+  vi.stubEnv('NODE_ENV','development');vi.stubEnv('VERCEL','');vi.stubEnv('LEBEBE_RECEBIMENTO_OUTBOX_DEV','true')
+  vi.stubEnv('LEBEBE_ENV','development');vi.stubEnv('LEBEBE_EXTERNAL_MODE','blocked')
+  vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL','https://lwsahhiivxewvwlctppx.supabase.co')
+  vi.mocked(validateMaticUser).mockResolvedValue({authorized:true,email:'fixture@example.invalid'})
+  vi.mocked(enviarRecebimentoParaPlanilha).mockResolvedValue({sucesso:true})
+  vi.mocked(dispararAutomacaoBaixaEncomendas).mockResolvedValue({sucesso:true})
+  rpc=vi.fn(async(nome:string,args:Record<string,unknown>)=>nome==='iniciar_entrega_recebimento'
+   ? {data:{status:'iniciada',tentativa:'00000000-0000-4000-8000-000000000001',payload:persistido[args.p_destino as keyof typeof persistido]},error:null}
+   : {data:true,error:null})
+  vi.mocked(createServiceClient).mockReturnValue({rpc} as never)
+  mockSupabase(queuesBase(),efeitos)
+ })
+ afterEach(()=>vi.unstubAllEnvs())
+ it('captura payload na RPC transacional e envia somente o payload persistido em ordem',async()=>{
+  const response=await POST(requestBody(),{params:Promise.resolve({id:recebimentoId})})
+  expect(response.status).toBe(200);expect(await response.json()).toMatchObject({sheets_status:'success',agenda:{status:'empty'}})
+  const client=await createClient();expect(client.rpc).toHaveBeenCalledWith('finalizar_recebimento_com_integracoes',expect.objectContaining({p_integracoes:{
+   sheets:expect.objectContaining({tempo_total_formatado:'01:00:00'}),vps:expect.objectContaining({recebimentoId}),calendar:{recebimentoId},
+  }}))
+  expect(enviarRecebimentoParaPlanilha).toHaveBeenCalledWith(persistido.sheets)
+  expect(dispararAutomacaoBaixaEncomendas).toHaveBeenCalledWith('rec-1','2026-12-10T21:00Z','fixture@example.invalid')
+  expect(rpc.mock.calls.map(c=>[c[0],c[1].p_destino])).toEqual([
+   ['iniciar_entrega_recebimento','sheets'],['concluir_entrega_recebimento','sheets'],
+   ['iniciar_entrega_recebimento','vps'],['concluir_entrega_recebimento','vps'],
+   ['iniciar_entrega_recebimento','calendar'],['concluir_entrega_recebimento','calendar'],
+  ])
+  expect(vi.mocked(sincronizarAgendaRecebimento).mock.invocationCallOrder[0]).toBeGreaterThan(vi.mocked(dispararAutomacaoBaixaEncomendas).mock.invocationCallOrder[0])
+ })
+ it('resposta perdida do fechamento não executa integrações; intenção permanece para recuperação',async()=>{
+  const client=await createClient();const original=vi.mocked(client.rpc).getMockImplementation()!
+  vi.mocked(client.rpc).mockImplementation(((nome:string,args:Record<string,unknown>)=>nome==='ler_dados_finalizacao_recebimento'?original(nome,args):Promise.reject(Error('transporte'))) as never)
+  expect((await POST(requestBody(),{params:Promise.resolve({id:recebimentoId})})).status).toBe(500)
+  expect(rpc).not.toHaveBeenCalled();expect(enviarRecebimentoParaPlanilha).not.toHaveBeenCalled();expect(dispararAutomacaoBaixaEncomendas).not.toHaveBeenCalled();expect(sincronizarAgendaRecebimento).not.toHaveBeenCalled()
+ })
+ it('claim incerto não repete o envio',async()=>{
+  rpc.mockImplementation(async()=>({data:{status:'processando'},error:null}))
+  const response=await POST(requestBody(),{params:Promise.resolve({id:recebimentoId})})
+  expect(response.status).toBe(200);expect(await response.json()).toMatchObject({sheets_status:'error',agenda:{status:'error'}})
+  expect(enviarRecebimentoParaPlanilha).not.toHaveBeenCalled();expect(dispararAutomacaoBaixaEncomendas).not.toHaveBeenCalled();expect(sincronizarAgendaRecebimento).not.toHaveBeenCalled()
+ })
+ it('erro Sheets mantém fechamento e registra incerteza antes de VPS e Calendar',async()=>{
+  vi.mocked(enviarRecebimentoParaPlanilha).mockResolvedValue({sucesso:false,erro:'timeout'})
+  const response=await POST(requestBody(),{params:Promise.resolve({id:recebimentoId})})
+  expect(response.status).toBe(200);expect(efeitos[0]).toMatchObject({status:'fechado'})
+  expect(rpc.mock.calls[1][1]).toMatchObject({p_destino:'sheets',p_confirmada:false})
+  expect(dispararAutomacaoBaixaEncomendas).toHaveBeenCalledTimes(1);expect(sincronizarAgendaRecebimento).toHaveBeenCalledTimes(1)
+ })
 })

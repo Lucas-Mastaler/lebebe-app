@@ -132,4 +132,21 @@ for(const destino of ['DEV','PROD'] as const) describe.skipIf(!runtime||!existsS
 
  it('reader interno NULL não se confunde com conjunto vazio no CAS',async()=>{await db.exec(`reset role;create or replace function public.ler_dados_finalizacao_recebimento(p_recebimento uuid,p_leitura text,p_item uuid default null)returns jsonb language sql security invoker set search_path='' as $$select null::jsonb$$;set role authenticated;`);const before=await estado();await falha('22023');expect(await estado()).toEqual(before)})
 
+ for(const invalido of [false,true])it(`outbox na transação Snapshot real: payload inválido=${invalido}`,async()=>{
+  await db.exec(`reset role;create function auth.uid()returns uuid language sql as $$select '${authId}'::uuid$$;`)
+  await db.exec(readFileSync('supabase/migrations/20261210214022_recebimento_integracoes_duraveis.sql','utf8'))
+  await db.exec('set role authenticated')
+  const before=await estado()
+  const call=()=>rows<{r:{status:string}}>('select public.finalizar_recebimento_com_integracoes($1,$2,$3,$4,$5,$6,$7,$8,$9) r',
+   [recId,'2026-12-10T15:00:00Z',3600,false,null,null,'pendencia',s,invalido?{sheets:{}}:{sheets:{valor:1},vps:{valor:2,recebimentoId:recId,finalizadoEm:'2026-12-10T15:00:00Z'},calendar:{valor:3,recebimentoId:recId}}])
+  if(invalido){await falha('22023',call);expect(await estado()).toEqual(before)}else{
+   expect((await call())[0].r).toEqual({status:'fechado'})
+   const after=await estado() as Record<string,Array<Record<string,unknown>>>
+   expect(after.recebimentos[0].status).toBe('fechado');expect(after.matic_sku[0].corredor_sugerido).toBe('C')
+   expect(after.recebimento_itens[0].volumes_recebidos_total).toBe(2);expect(after.recebimento_problemas_pendentes).toHaveLength(1)
+  }
+  await db.exec('reset role')
+  expect(await rows('select payload from recebimento_integracoes_privado.entregas order by ordem')).toEqual(invalido?[]:[{payload:{valor:1}},{payload:{valor:2,recebimentoId:recId,finalizadoEm:'2026-12-10T15:00:00Z'}},{payload:{valor:3,recebimentoId:recId}}])
+ })
+
 })

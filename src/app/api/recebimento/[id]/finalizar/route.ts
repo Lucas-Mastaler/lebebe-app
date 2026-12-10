@@ -1,3 +1,5 @@
+import { createServiceClient } from '@/lib/supabase/service'
+import { executarEntregaDuravel, integracoesDuraveisDevAtivas } from '@/lib/recebimento/integracoes-duraveis'
 import { criarVerificadorPermissoesRecebimento } from '@/lib/recebimento/permissoes-servidor'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
@@ -339,6 +341,23 @@ export async function POST(
   if (!plano.ok) return NextResponse.json(plano.resposta, { status: plano.status })
   const { duracaoOficialSegundos, correcaoManualAplicada, manualInicioIso, manualFimIso } = plano
 
+  const sheetData = {
+    carimbo: dataFim.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
+    quem_finalizou: body.quem_finalizou || auth.email,
+    horario_inicio: formatTime(dataInicio),
+    horario_fim: formatTime(dataFim),
+    tempo_total_formatado: formatarTempo(duracaoOficialSegundos),
+    quantidade_chapas: body.quantidade_chapas || 0,
+    motorista_ajudou: body.motorista_ajudou || 'Não informado',
+    quantos_kilos: Math.round(totalKilos),
+    quantos_volumes: totalVolumes,
+    problemas_recebimento: problemasRecebimento,
+    numero_nfs: nfeNumeros,
+    problema_proximos_carregamentos: body.problema_proximos_carregamentos || '',
+    outros_problemas: body.outros_problemas || '',
+  }
+  const outbox = integracoesDuraveisDevAtivas()
+
   // Migration-before-app. Cache/SKU/timer/fechamento/pendência na mesma TX.
   const argumentosFechamento = {
     p_snapshot: snapshot, p_recebimento: id, p_data_fim: dataFim.toISOString(), p_duracao_segundos: duracaoOficialSegundos,
@@ -347,7 +366,10 @@ export async function POST(
   }
   let resultadoFechamento: { data: unknown; error: { code?: string } | null }
   try {
-    resultadoFechamento = await supabase.rpc('finalizar_recebimento_local_validado', argumentosFechamento)
+    resultadoFechamento = await supabase.rpc(outbox ? 'finalizar_recebimento_com_integracoes' : 'finalizar_recebimento_local_validado', {
+      ...argumentosFechamento,
+      ...(outbox ? { p_integracoes: { sheets: sheetData, vps: { recebimentoId: id, finalizadoEm: dataFim.toISOString(), usuarioEmail: auth.email ?? '' }, calendar: { recebimentoId: id } } } : {}),
+    })
   } catch {
     // O envio pode ter sido aceito antes da falha de transporte. Sem replay.
     resultadoFechamento = { data: null, error: null }
@@ -378,23 +400,16 @@ export async function POST(
   let sheetsError: string | null = null
   
   try {
-    const sheetData = {
-      carimbo: dataFim.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
-      quem_finalizou: body.quem_finalizou || auth.email,
-      horario_inicio: formatTime(dataInicio),
-      horario_fim: formatTime(dataFim),
-      tempo_total_formatado: formatarTempo(duracaoOficialSegundos),
-      quantidade_chapas: body.quantidade_chapas || 0,
-      motorista_ajudou: body.motorista_ajudou || 'Não informado',
-      quantos_kilos: Math.round(totalKilos),
-      quantos_volumes: totalVolumes,
-      problemas_recebimento: problemasRecebimento,
-      numero_nfs: nfeNumeros,
-      problema_proximos_carregamentos: body.problema_proximos_carregamentos || '',
-      outros_problemas: body.outros_problemas || '',
-    }
 
-    const result = await enviarRecebimentoParaPlanilha(sheetData)
+
+    const entrega = outbox ? await executarEntregaDuravel(createServiceClient(), id, 'sheets',
+      async payload => enviarRecebimentoParaPlanilha(payload as unknown as typeof sheetData), r => r.sucesso) : null
+    const result = outbox ? entrega?.resultado ?? { sucesso: false, erro: 'Entrega não confirmada; reconciliar estado persistido.' }
+      : await enviarRecebimentoParaPlanilha(sheetData)
+    if (outbox && entrega?.estado !== 'confirmado') {
+      result.sucesso = false
+      result.erro = 'Entrega não confirmada; reconciliar estado persistido.'
+    }
     
     if (result.sucesso) {
       sheetsStatus = 'success'
@@ -411,11 +426,32 @@ export async function POST(
   }
 
   // Disparar gatilho VPS (não bloqueia a finalização em caso de falha)
-  await dispararAutomacaoBaixaEncomendas(id, dataFim.toISOString(), auth.email ?? '')
+  if (outbox) {
+    await executarEntregaDuravel(createServiceClient(), id, 'vps',
+      async payload => {
+        if (payload.recebimentoId !== id || typeof payload.finalizadoEm !== 'string' || typeof payload.usuarioEmail !== 'string') {
+          throw new Error('Entidade de integração divergente')
+        }
+        return dispararAutomacaoBaixaEncomendas(id, payload.finalizadoEm, payload.usuarioEmail)
+      }, r => r.sucesso)
+  } else {
+    await dispararAutomacaoBaixaEncomendas(id, dataFim.toISOString(), auth.email ?? '')
+  }
 
   let agenda: ResumoAgenda
   try {
-    agenda = await sincronizarAgendaRecebimento(supabase, id)
+    if (outbox) {
+      const entrega = await executarEntregaDuravel(createServiceClient(), id, 'calendar',
+        async payload => {
+          if (payload.recebimentoId !== id) throw new Error('Entidade de integração divergente')
+          return sincronizarAgendaRecebimento(supabase, id)
+        }, r => ['success', 'empty'].includes(r.status))
+      agenda = entrega.estado === 'confirmado' && entrega.resultado ? entrega.resultado : {
+        status: 'error', simulacao: false, resultados: [], erro: 'Entrega não confirmada; reconciliar estado persistido.',
+      }
+    } else {
+      agenda = await sincronizarAgendaRecebimento(supabase, id)
+    }
   } catch {
     console.error('[LOG][AGENDA-OS]', { recebimentoId: id, etapa: 'selecao', status: 'erro' })
     agenda = { status: 'error', simulacao: false, resultados: [], erro: 'Falha ao consultar assistências para a agenda; reprocessar' }

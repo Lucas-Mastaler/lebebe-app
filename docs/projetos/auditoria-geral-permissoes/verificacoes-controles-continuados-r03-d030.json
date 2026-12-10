@@ -1,0 +1,952 @@
+{
+  "task": "R03 controles transacionais por entidade",
+  "baseCommit": "b54f145a0",
+  "migration": "supabase/migrations/20261210214848_recebimento_controles_continuidade_entidade.sql",
+  "migrationSHA256": "e9e3a2fd3aa56c765be292242c4e7d92b12ff6485283200511393addad0b0fe0",
+  "dateUTC": "2026-12-10T21:58:02.807488+00:00",
+  "remoteApplied": false,
+  "prodChanged": false,
+  "flagsChanged": false,
+  "ABIs": [
+    "public.controlar_timer_recebimento_com_continuidade(p_recebimento uuid,p_rodando boolean)",
+    "public.revisar_pausa_recebimento_com_continuidade(p_recebimento uuid,p_pausa uuid,p_decisao text,p_inicio text,p_fim text)"
+  ],
+  "contract": {
+    "off": "New wrappers deny PT503 even if HTTP flag ON; old canonical RPCs unchanged",
+    "ordinary": "ON current window (or legitimate SA) delegates canonical function. Does not mint context.",
+    "continued": "Only own original factual context same Auth/actor/session/entity/profile/epoch and current unrevoked gates. Private TX ticket expected fullOLD/fullNEW, actual AFTER and deferred entire row/current-session/context revalidation.",
+    "noGenericGate": "No context is a global exemption. Other entities/other sessions/metadata/status/direct timer/pause DML remain denied after cutoff.",
+    "clock": "Same private raw capture validates session expiry, floor ms only for legacy Date calculations. No client clock or token in stored rows.",
+    "rls": "Public wrappers INVOKER; domain RLS applies. SECDEF writes only private cap/proof; no SELECTauth grant/return.",
+    "recovery": "Existing GETtimer/pausas reconcile actual state after uncertain response. No automatic replay/idempotency promise for legacy timer resets.",
+    "rollback": "Core OFF and consumers OFF; retain new schema/history/data; old RPC callers remain functional. No DROP/reset/reopen."
+  },
+  "tests": {
+    "pglite": {
+      "engine": "17.5",
+      "pass": 26,
+      "fail": 0,
+      "skip": 0,
+      "command": "PRANCHETA_PGLITE_RUNTIME=<PG17.5> node --test scripts/permissoes/ensaiar-fronteira-controles-continuados.test.mjs",
+      "logSHA256": "bee83406379344277fbd0c960d947838b10fbe518edd024120c2859b21eabe6b",
+      "coverage": [
+        "timer true/false and pause3 decisions after cutoff",
+        "no initial effect / other entity / other legitimate session",
+        "revocations context/origin/user/module/session and expiry before deferred",
+        "no forged GUC or arbitrary fields via timer cap",
+        "RETURNNULL and missing effect actual commit rollback",
+        "OFF503/SAwithoutprofile/noop/RLSdeny",
+        "leave-additive rollback old RPCs and canonical bodies exact comparison"
+      ]
+    },
+    "native": {
+      "engine": "PostgreSQL17.12",
+      "startedUTC": "2026-12-10T21:54:56.150000+00:00",
+      "cases": [
+        {
+          "name": "commit_timer_lost_response_reconcile",
+          "passed": true,
+          "before": {
+            "ops": [
+              {
+                "id": "00000000-0000-4000-8000-000000000008",
+                "epoch": 2,
+                "etapa": "conferencia_delta_normal",
+                "ator_id": "00000000-0000-4000-8000-000000000001",
+                "data_brt": "2026-12-09",
+                "hora_fim": "18:00:00",
+                "timezone": "America/Sao_Paulo",
+                "origem_id": "00000000-0000-4000-8000-000000000005",
+                "perfil_id": "00000000-0000-4000-8000-000000000004",
+                "sessao_id": "00000000-0000-4000-8000-000000000003",
+                "hora_inicio": "08:00:00",
+                "iniciado_em": "2026-12-09T20:59:59+00:00",
+                "origem_tipo": "perfil",
+                "revogado_em": null,
+                "auth_user_id": "00000000-0000-4000-8000-000000000002",
+                "encerrado_em": null,
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "inicio_comando_id": "00000000-0000-4000-8000-000000000009"
+              }
+            ],
+            "pai": {
+              "id": "00000000-0000-4000-8000-000000000006",
+              "obs": null,
+              "status": "aberto",
+              "data_fim": null,
+              "motorista": null,
+              "created_at": "2026-12-10T21:54:58.563029+00:00",
+              "criado_por": "00000000-0000-4000-8000-000000000090",
+              "data_inicio": "2026-12-10T21:54:58.563029+00:00",
+              "periodo_fim": "2026-12-09",
+              "timer_rodando": true,
+              "periodo_inicio": "2026-12-09",
+              "quantos_chapas": null,
+              "tempo_manual_fim": null,
+              "timer_ultima_acao": "2026-12-09T20:59:59+00:00",
+              "numero_recebimento": 1,
+              "tempo_manual_inicio": null,
+              "tempo_correcao_manual": false,
+              "timer_segundos_totais": 0,
+              "ultima_atividade_conferencia": "2026-12-09T20:59:59+00:00"
+            },
+            "caps": 0,
+            "pausas": [
+              {
+                "id": "00000000-0000-4000-8000-000000000060",
+                "status": "pendente",
+                "decisao": null,
+                "fim_pausa": "2026-12-09T18:20:00+00:00",
+                "created_at": "2026-12-10T21:54:58.877607+00:00",
+                "updated_at": "2026-12-10T21:54:58.877607+00:00",
+                "inicio_pausa": "2026-12-09T18:05:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "ultima_atividade": "2026-12-09T18:00:00+00:00",
+                "duracao_pausa_segundos": 900,
+                "periodo_trabalhado_fim": null,
+                "periodo_trabalhado_inicio": null
+              }
+            ],
+            "receipts": 1
+          },
+          "after": {
+            "ops": [
+              {
+                "id": "00000000-0000-4000-8000-000000000008",
+                "epoch": 2,
+                "etapa": "conferencia_delta_normal",
+                "ator_id": "00000000-0000-4000-8000-000000000001",
+                "data_brt": "2026-12-09",
+                "hora_fim": "18:00:00",
+                "timezone": "America/Sao_Paulo",
+                "origem_id": "00000000-0000-4000-8000-000000000005",
+                "perfil_id": "00000000-0000-4000-8000-000000000004",
+                "sessao_id": "00000000-0000-4000-8000-000000000003",
+                "hora_inicio": "08:00:00",
+                "iniciado_em": "2026-12-09T20:59:59+00:00",
+                "origem_tipo": "perfil",
+                "revogado_em": null,
+                "auth_user_id": "00000000-0000-4000-8000-000000000002",
+                "encerrado_em": null,
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "inicio_comando_id": "00000000-0000-4000-8000-000000000009"
+              }
+            ],
+            "pai": {
+              "id": "00000000-0000-4000-8000-000000000006",
+              "obs": null,
+              "status": "aberto",
+              "data_fim": null,
+              "motorista": null,
+              "created_at": "2026-12-10T21:54:58.563029+00:00",
+              "criado_por": "00000000-0000-4000-8000-000000000090",
+              "data_inicio": "2026-12-10T21:54:58.563029+00:00",
+              "periodo_fim": "2026-12-09",
+              "timer_rodando": false,
+              "periodo_inicio": "2026-12-09",
+              "quantos_chapas": null,
+              "tempo_manual_fim": null,
+              "timer_ultima_acao": "2026-12-09T21:00:00+00:00",
+              "numero_recebimento": 1,
+              "tempo_manual_inicio": null,
+              "tempo_correcao_manual": false,
+              "timer_segundos_totais": 1,
+              "ultima_atividade_conferencia": "2026-12-09T20:59:59+00:00"
+            },
+            "caps": 0,
+            "pausas": [
+              {
+                "id": "00000000-0000-4000-8000-000000000060",
+                "status": "pendente",
+                "decisao": null,
+                "fim_pausa": "2026-12-09T18:20:00+00:00",
+                "created_at": "2026-12-10T21:54:58.877607+00:00",
+                "updated_at": "2026-12-10T21:54:58.877607+00:00",
+                "inicio_pausa": "2026-12-09T18:05:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "ultima_atividade": "2026-12-09T18:00:00+00:00",
+                "duracao_pausa_segundos": 900,
+                "periodo_trabalhado_fim": null,
+                "periodo_trabalhado_inicio": null
+              }
+            ],
+            "receipts": 1
+          }
+        },
+        {
+          "name": "missing_effect_real_commit_rollback",
+          "passed": true,
+          "stderr": "ERROR:  controle_sem_efeito_real\nCONTEXT:  PL/pgSQL function recebimento_fronteira_privado.controle_commit() line 6 at RAISE\n"
+        },
+        {
+          "name": "timer_then_close",
+          "passed": true,
+          "blockingSamples": [
+            [
+              {
+                "app": "r03_A",
+                "pid": 3471,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "app": "r03_B",
+                "pid": 3484,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  3471
+                ]
+              }
+            ],
+            [
+              {
+                "app": "r03_A",
+                "pid": 3471,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "app": "r03_B",
+                "pid": 3484,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  3471
+                ]
+              }
+            ],
+            [
+              {
+                "app": "r03_A",
+                "pid": 3471,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "app": "r03_B",
+                "pid": 3484,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  3471
+                ]
+              }
+            ]
+          ],
+          "A": {
+            "exit": 0,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n{\"timer_rodando\": false, \"timer_ultima_acao\": \"2026-12-09T21:00:00.000Z\", \"timer_segundos_totais\": 1}\n",
+            "stderr": ""
+          },
+          "B": {
+            "exit": 0,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n",
+            "stderr": ""
+          },
+          "final": {
+            "ops": [
+              {
+                "id": "00000000-0000-4000-8000-000000000008",
+                "epoch": 2,
+                "etapa": "conferencia_delta_normal",
+                "ator_id": "00000000-0000-4000-8000-000000000001",
+                "data_brt": "2026-12-09",
+                "hora_fim": "18:00:00",
+                "timezone": "America/Sao_Paulo",
+                "origem_id": "00000000-0000-4000-8000-000000000005",
+                "perfil_id": "00000000-0000-4000-8000-000000000004",
+                "sessao_id": "00000000-0000-4000-8000-000000000003",
+                "hora_inicio": "08:00:00",
+                "iniciado_em": "2026-12-09T20:59:59+00:00",
+                "origem_tipo": "perfil",
+                "revogado_em": null,
+                "auth_user_id": "00000000-0000-4000-8000-000000000002",
+                "encerrado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "inicio_comando_id": "00000000-0000-4000-8000-000000000009"
+              }
+            ],
+            "pai": {
+              "id": "00000000-0000-4000-8000-000000000006",
+              "obs": null,
+              "status": "fechado",
+              "data_fim": null,
+              "motorista": null,
+              "created_at": "2026-12-10T21:55:05.863018+00:00",
+              "criado_por": "00000000-0000-4000-8000-000000000090",
+              "data_inicio": "2026-12-10T21:55:05.863018+00:00",
+              "periodo_fim": "2026-12-09",
+              "timer_rodando": false,
+              "periodo_inicio": "2026-12-09",
+              "quantos_chapas": null,
+              "tempo_manual_fim": null,
+              "timer_ultima_acao": "2026-12-09T21:00:00+00:00",
+              "numero_recebimento": 1,
+              "tempo_manual_inicio": null,
+              "tempo_correcao_manual": false,
+              "timer_segundos_totais": 1,
+              "ultima_atividade_conferencia": "2026-12-09T20:59:59+00:00"
+            },
+            "caps": 0,
+            "pausas": [
+              {
+                "id": "00000000-0000-4000-8000-000000000060",
+                "status": "pendente",
+                "decisao": null,
+                "fim_pausa": "2026-12-09T18:20:00+00:00",
+                "created_at": "2026-12-10T21:55:06.246825+00:00",
+                "updated_at": "2026-12-10T21:55:06.246825+00:00",
+                "inicio_pausa": "2026-12-09T18:05:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "ultima_atividade": "2026-12-09T18:00:00+00:00",
+                "duracao_pausa_segundos": 900,
+                "periodo_trabalhado_fim": null,
+                "periodo_trabalhado_inicio": null
+              }
+            ],
+            "receipts": 1
+          }
+        },
+        {
+          "name": "close_then_timer",
+          "passed": true,
+          "blockingSamples": [
+            [
+              {
+                "app": "r03_A",
+                "pid": 3557,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "app": "r03_B",
+                "pid": 3579,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  3557
+                ]
+              }
+            ],
+            [
+              {
+                "app": "r03_A",
+                "pid": 3557,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "app": "r03_B",
+                "pid": 3579,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  3557
+                ]
+              }
+            ],
+            [
+              {
+                "app": "r03_A",
+                "pid": 3557,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "app": "r03_B",
+                "pid": 3579,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  3557
+                ]
+              }
+            ]
+          ],
+          "A": {
+            "exit": 0,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n",
+            "stderr": ""
+          },
+          "B": {
+            "exit": 3,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n",
+            "stderr": "ERROR:  recebimento_fechado\nCONTEXT:  PL/pgSQL function recebimento_fronteira_privado.preparar_controle(uuid,text,boolean,uuid,text,text,text) line 10 at RAISE\nPL/pgSQL function public.controlar_timer_recebimento_com_continuidade(uuid,boolean) line 5 at assignment\n"
+          },
+          "final": {
+            "ops": [
+              {
+                "id": "00000000-0000-4000-8000-000000000008",
+                "epoch": 2,
+                "etapa": "conferencia_delta_normal",
+                "ator_id": "00000000-0000-4000-8000-000000000001",
+                "data_brt": "2026-12-09",
+                "hora_fim": "18:00:00",
+                "timezone": "America/Sao_Paulo",
+                "origem_id": "00000000-0000-4000-8000-000000000005",
+                "perfil_id": "00000000-0000-4000-8000-000000000004",
+                "sessao_id": "00000000-0000-4000-8000-000000000003",
+                "hora_inicio": "08:00:00",
+                "iniciado_em": "2026-12-09T20:59:59+00:00",
+                "origem_tipo": "perfil",
+                "revogado_em": null,
+                "auth_user_id": "00000000-0000-4000-8000-000000000002",
+                "encerrado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "inicio_comando_id": "00000000-0000-4000-8000-000000000009"
+              }
+            ],
+            "pai": {
+              "id": "00000000-0000-4000-8000-000000000006",
+              "obs": null,
+              "status": "fechado",
+              "data_fim": null,
+              "motorista": null,
+              "created_at": "2026-12-10T21:55:10.914439+00:00",
+              "criado_por": "00000000-0000-4000-8000-000000000090",
+              "data_inicio": "2026-12-10T21:55:10.914439+00:00",
+              "periodo_fim": "2026-12-09",
+              "timer_rodando": true,
+              "periodo_inicio": "2026-12-09",
+              "quantos_chapas": null,
+              "tempo_manual_fim": null,
+              "timer_ultima_acao": "2026-12-09T20:59:59+00:00",
+              "numero_recebimento": 1,
+              "tempo_manual_inicio": null,
+              "tempo_correcao_manual": false,
+              "timer_segundos_totais": 0,
+              "ultima_atividade_conferencia": "2026-12-09T20:59:59+00:00"
+            },
+            "caps": 0,
+            "pausas": [
+              {
+                "id": "00000000-0000-4000-8000-000000000060",
+                "status": "pendente",
+                "decisao": null,
+                "fim_pausa": "2026-12-09T18:20:00+00:00",
+                "created_at": "2026-12-10T21:55:11.229949+00:00",
+                "updated_at": "2026-12-10T21:55:11.229949+00:00",
+                "inicio_pausa": "2026-12-09T18:05:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "ultima_atividade": "2026-12-09T18:00:00+00:00",
+                "duracao_pausa_segundos": 900,
+                "periodo_trabalhado_fim": null,
+                "periodo_trabalhado_inicio": null
+              }
+            ],
+            "receipts": 1
+          }
+        },
+        {
+          "name": "pause_then_close",
+          "passed": true,
+          "blockingSamples": [
+            [
+              {
+                "app": "r03_A",
+                "pid": 3668,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "app": "r03_B",
+                "pid": 3689,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  3668
+                ]
+              }
+            ],
+            [
+              {
+                "app": "r03_A",
+                "pid": 3668,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "app": "r03_B",
+                "pid": 3689,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  3668
+                ]
+              }
+            ],
+            [
+              {
+                "app": "r03_A",
+                "pid": 3668,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "app": "r03_B",
+                "pid": 3689,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  3668
+                ]
+              }
+            ]
+          ],
+          "A": {
+            "exit": 0,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n{\"id\": \"00000000-0000-4000-8000-000000000060\", \"status\": \"revisado\", \"decisao\": \"trabalhando\", \"fim_pausa\": \"2026-12-09T18:20:00+00:00\", \"created_at\": \"2026-12-10T21:55:16.838222+00:00\", \"updated_at\": \"2026-12-09T21:00:00+00:00\", \"inicio_pausa\": \"2026-12-09T18:05:00+00:00\", \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"ultima_atividade\": \"2026-12-09T18:00:00+00:00\", \"duracao_pausa_segundos\": 900, \"periodo_trabalhado_fim\": null, \"periodo_trabalhado_inicio\": null}\n",
+            "stderr": ""
+          },
+          "B": {
+            "exit": 0,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n",
+            "stderr": ""
+          },
+          "final": {
+            "ops": [
+              {
+                "id": "00000000-0000-4000-8000-000000000008",
+                "epoch": 2,
+                "etapa": "conferencia_delta_normal",
+                "ator_id": "00000000-0000-4000-8000-000000000001",
+                "data_brt": "2026-12-09",
+                "hora_fim": "18:00:00",
+                "timezone": "America/Sao_Paulo",
+                "origem_id": "00000000-0000-4000-8000-000000000005",
+                "perfil_id": "00000000-0000-4000-8000-000000000004",
+                "sessao_id": "00000000-0000-4000-8000-000000000003",
+                "hora_inicio": "08:00:00",
+                "iniciado_em": "2026-12-09T20:59:59+00:00",
+                "origem_tipo": "perfil",
+                "revogado_em": null,
+                "auth_user_id": "00000000-0000-4000-8000-000000000002",
+                "encerrado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "inicio_comando_id": "00000000-0000-4000-8000-000000000009"
+              }
+            ],
+            "pai": {
+              "id": "00000000-0000-4000-8000-000000000006",
+              "obs": null,
+              "status": "fechado",
+              "data_fim": null,
+              "motorista": null,
+              "created_at": "2026-12-10T21:55:16.548929+00:00",
+              "criado_por": "00000000-0000-4000-8000-000000000090",
+              "data_inicio": "2026-12-10T21:55:16.548929+00:00",
+              "periodo_fim": "2026-12-09",
+              "timer_rodando": true,
+              "periodo_inicio": "2026-12-09",
+              "quantos_chapas": null,
+              "tempo_manual_fim": null,
+              "timer_ultima_acao": "2026-12-09T20:59:59+00:00",
+              "numero_recebimento": 1,
+              "tempo_manual_inicio": null,
+              "tempo_correcao_manual": false,
+              "timer_segundos_totais": 0,
+              "ultima_atividade_conferencia": "2026-12-09T20:59:59+00:00"
+            },
+            "caps": 0,
+            "pausas": [
+              {
+                "id": "00000000-0000-4000-8000-000000000060",
+                "status": "revisado",
+                "decisao": "trabalhando",
+                "fim_pausa": "2026-12-09T18:20:00+00:00",
+                "created_at": "2026-12-10T21:55:16.838222+00:00",
+                "updated_at": "2026-12-09T21:00:00+00:00",
+                "inicio_pausa": "2026-12-09T18:05:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "ultima_atividade": "2026-12-09T18:00:00+00:00",
+                "duracao_pausa_segundos": 900,
+                "periodo_trabalhado_fim": null,
+                "periodo_trabalhado_inicio": null
+              }
+            ],
+            "receipts": 1
+          }
+        },
+        {
+          "name": "close_then_pause",
+          "passed": true,
+          "blockingSamples": [
+            [
+              {
+                "app": "r03_B",
+                "pid": 3793,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  3770
+                ]
+              },
+              {
+                "app": "r03_A",
+                "pid": 3770,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              }
+            ],
+            [
+              {
+                "app": "r03_B",
+                "pid": 3793,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  3770
+                ]
+              },
+              {
+                "app": "r03_A",
+                "pid": 3770,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              }
+            ],
+            [
+              {
+                "app": "r03_B",
+                "pid": 3793,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  3770
+                ]
+              },
+              {
+                "app": "r03_A",
+                "pid": 3770,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              }
+            ]
+          ],
+          "A": {
+            "exit": 0,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n",
+            "stderr": ""
+          },
+          "B": {
+            "exit": 3,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n",
+            "stderr": "ERROR:  recebimento_fechado\nCONTEXT:  PL/pgSQL function recebimento_fronteira_privado.preparar_controle(uuid,text,boolean,uuid,text,text,text) line 10 at RAISE\nPL/pgSQL function public.revisar_pausa_recebimento_com_continuidade(uuid,uuid,text,text,text) line 4 at assignment\n"
+          },
+          "final": {
+            "ops": [
+              {
+                "id": "00000000-0000-4000-8000-000000000008",
+                "epoch": 2,
+                "etapa": "conferencia_delta_normal",
+                "ator_id": "00000000-0000-4000-8000-000000000001",
+                "data_brt": "2026-12-09",
+                "hora_fim": "18:00:00",
+                "timezone": "America/Sao_Paulo",
+                "origem_id": "00000000-0000-4000-8000-000000000005",
+                "perfil_id": "00000000-0000-4000-8000-000000000004",
+                "sessao_id": "00000000-0000-4000-8000-000000000003",
+                "hora_inicio": "08:00:00",
+                "iniciado_em": "2026-12-09T20:59:59+00:00",
+                "origem_tipo": "perfil",
+                "revogado_em": null,
+                "auth_user_id": "00000000-0000-4000-8000-000000000002",
+                "encerrado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "inicio_comando_id": "00000000-0000-4000-8000-000000000009"
+              }
+            ],
+            "pai": {
+              "id": "00000000-0000-4000-8000-000000000006",
+              "obs": null,
+              "status": "fechado",
+              "data_fim": null,
+              "motorista": null,
+              "created_at": "2026-12-10T21:55:21.287931+00:00",
+              "criado_por": "00000000-0000-4000-8000-000000000090",
+              "data_inicio": "2026-12-10T21:55:21.287931+00:00",
+              "periodo_fim": "2026-12-09",
+              "timer_rodando": true,
+              "periodo_inicio": "2026-12-09",
+              "quantos_chapas": null,
+              "tempo_manual_fim": null,
+              "timer_ultima_acao": "2026-12-09T20:59:59+00:00",
+              "numero_recebimento": 1,
+              "tempo_manual_inicio": null,
+              "tempo_correcao_manual": false,
+              "timer_segundos_totais": 0,
+              "ultima_atividade_conferencia": "2026-12-09T20:59:59+00:00"
+            },
+            "caps": 0,
+            "pausas": [
+              {
+                "id": "00000000-0000-4000-8000-000000000060",
+                "status": "pendente",
+                "decisao": null,
+                "fim_pausa": "2026-12-09T18:20:00+00:00",
+                "created_at": "2026-12-10T21:55:21.616951+00:00",
+                "updated_at": "2026-12-10T21:55:21.616951+00:00",
+                "inicio_pausa": "2026-12-09T18:05:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "ultima_atividade": "2026-12-09T18:00:00+00:00",
+                "duracao_pausa_segundos": 900,
+                "periodo_trabalhado_fim": null,
+                "periodo_trabalhado_inicio": null
+              }
+            ],
+            "receipts": 1
+          }
+        }
+      ],
+      "limits": [
+        "Auth/whitelist/clock fixtures; no remote Supabase/HTTP",
+        "Closures in concurrency cases model UPDATEstatus, not Snapshot workflow"
+      ],
+      "containerId": "2819d67fc23d9b608dc13dd7fdc2261660079e5590520afb66eef45b89227696",
+      "fixtureSHA256": "2634d13dbd1252ecb1b89899595d9cd4771fab93c683563ff4ed7d740eb9aa49",
+      "summary": {
+        "passed": 6,
+        "failed": 0,
+        "blockingSamples": 12
+      }
+    },
+    "finalCandidateNative": {
+      "passed": true,
+      "engine": "170012",
+      "finalFixtureSHA256": "3f55226561041bd95f7315fe05c2512c5303dc0f80f815fdd88474fb1df8bad9",
+      "finalMigrationSHA256": "e9e3a2fd3aa56c765be292242c4e7d92b12ff6485283200511393addad0b0fe0",
+      "sameRuntimeAndACLAsSixNativeCases": true,
+      "functions": [
+        {
+          "acl": [
+            "postgres=X/postgres",
+            "authenticated=X/postgres"
+          ],
+          "config": [
+            "search_path=\"\"",
+            "TimeZone=UTC"
+          ],
+          "bodyMD5": "e979c5c888be638b7e56f0bfde9a5765",
+          "definer": false,
+          "signature": "controlar_timer_recebimento_com_continuidade(uuid,boolean)"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres"
+          ],
+          "config": [
+            "search_path=\"\"",
+            "TimeZone=UTC"
+          ],
+          "bodyMD5": "23aa43bf38a6aff1448023e9bb26f9eb",
+          "definer": false,
+          "signature": "recebimento_fronteira_privado.calcular_atividade(jsonb,timestamp with time zone)"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres",
+            "authenticated=X/postgres"
+          ],
+          "config": [
+            "search_path=\"\"",
+            "TimeZone=UTC"
+          ],
+          "bodyMD5": "398c34082a318c410c318ce43cda8b52",
+          "definer": true,
+          "signature": "recebimento_fronteira_privado.capturar_referencia(uuid,uuid,uuid,uuid,integer,integer)"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres"
+          ],
+          "config": [
+            "search_path=\"\""
+          ],
+          "bodyMD5": "5966b29b7574d1094351718a22fdcfdf",
+          "definer": true,
+          "signature": "recebimento_fronteira_privado.controle_commit()"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres"
+          ],
+          "config": [
+            "search_path=\"\""
+          ],
+          "bodyMD5": "2abb662799066849a8e9f9b789bb1ff6",
+          "definer": true,
+          "signature": "recebimento_fronteira_privado.controle_dml(text,text,jsonb,jsonb)"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres"
+          ],
+          "config": [
+            "search_path=\"\""
+          ],
+          "bodyMD5": "c1bd469ab900d8f887bc4f970445e854",
+          "definer": true,
+          "signature": "recebimento_fronteira_privado.controle_efeito()"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres",
+            "authenticated=X/postgres"
+          ],
+          "config": [
+            "search_path=\"\"",
+            "TimeZone=UTC"
+          ],
+          "bodyMD5": "2cde18a11bacc48160dc569609441734",
+          "definer": true,
+          "signature": "recebimento_fronteira_privado.inicio_permitido()"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres",
+            "authenticated=X/postgres"
+          ],
+          "config": [
+            "search_path=\"\"",
+            "TimeZone=UTC"
+          ],
+          "bodyMD5": "349cdb39703ff5b951b54342261aba0e",
+          "definer": true,
+          "signature": "recebimento_fronteira_privado.preparar_controle(uuid,text,boolean,uuid,text,text,text)"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres",
+            "authenticated=X/postgres"
+          ],
+          "config": [
+            "search_path=\"\"",
+            "TimeZone=UTC"
+          ],
+          "bodyMD5": "41232b2e63b30820d1f2485a6b3be3aa",
+          "definer": true,
+          "signature": "recebimento_fronteira_privado.preparar_delta(uuid,uuid,uuid,uuid,integer,integer)"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres"
+          ],
+          "config": [
+            "search_path=\"\"",
+            "TimeZone=UTC"
+          ],
+          "bodyMD5": "f42c0cfce4884578c62e705546f118fa",
+          "definer": true,
+          "signature": "recebimento_fronteira_privado.proteger_dml()"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres"
+          ],
+          "config": [
+            "search_path=\"\"",
+            "TimeZone=UTC"
+          ],
+          "bodyMD5": "c20e91360f1fa78b7aa13fe0937506c1",
+          "definer": true,
+          "signature": "recebimento_fronteira_privado.receber_comando()"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres"
+          ],
+          "config": [
+            "search_path=\"\"",
+            "TimeZone=UTC"
+          ],
+          "bodyMD5": "89927754c6f6b225bb6eee49f609996c",
+          "definer": true,
+          "signature": "recebimento_fronteira_privado.receber_pausa()"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres"
+          ],
+          "config": [
+            "search_path=\"\"",
+            "TimeZone=UTC"
+          ],
+          "bodyMD5": "bbb4a800f426871187ea69eb7cd8c788",
+          "definer": true,
+          "signature": "recebimento_fronteira_privado.registrar_atualizacao()"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres"
+          ],
+          "config": [
+            "search_path=\"\"",
+            "TimeZone=UTC"
+          ],
+          "bodyMD5": "cdb919e4e4d2afe261fc60e43f43ca22",
+          "definer": true,
+          "signature": "recebimento_fronteira_privado.validar_cadeia()"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres",
+            "authenticated=X/postgres"
+          ],
+          "config": [
+            "search_path=\"\"",
+            "TimeZone=UTC"
+          ],
+          "bodyMD5": "15dcf81ede860de31a770d003ca194f6",
+          "definer": false,
+          "signature": "revisar_pausa_recebimento_com_continuidade(uuid,uuid,text,text,text)"
+        }
+      ],
+      "timerCommit": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n{\"timer_rodando\": false, \"timer_ultima_acao\": \"2026-12-09T21:00:00.000Z\", \"timer_segundos_totais\": 1}\n",
+      "pauseCommit": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n{\"id\": \"00000000-0000-4000-8000-000000000060\", \"status\": \"revisado\", \"decisao\": \"trabalhando\", \"fim_pausa\": \"2026-12-09T18:20:00+00:00\", \"created_at\": \"2026-12-10T21:57:21.380718+00:00\", \"updated_at\": \"2026-12-09T21:00:00+00:00\", \"inicio_pausa\": \"2026-12-09T18:05:00+00:00\", \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"ultima_atividade\": \"2026-12-09T18:00:00+00:00\", \"duracao_pausa_segundos\": 900, \"periodo_trabalhado_fim\": null, \"periodo_trabalhado_inicio\": null}\n",
+      "capsAfter": 0,
+      "finalizedUTC": "2026-12-10T21:57:24.253504+00:00"
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "syntax": 0,
+    "diffCheck": 0
+  },
+  "peer": {
+    "reviewer": "r03_continuidade",
+    "materialFindingsFinal": 0,
+    "fixedFinding": "OFF originally delegated canonical; corrected new wrappers to PT503 before commit, explicit regression test.",
+    "scope": "source SQL/ACL/capability/SAMEJWT/fullOLDNEW/NOOP/deferred reading; no native test by peer"
+  },
+  "historicalAttempts": [
+    "initial SQL CASE needed expression parentheses; fixed before runtime tests",
+    "20of21 passed; two-entity fixture state scalar assumed one row; changed to include full parents aggregate and exact primary parent, then21passed",
+    "26final adds SA/OFFreversal/NOOP/RLS/exactcanonicalcopy; no asserts/skips/guards weakened"
+  ],
+  "nativeReproducers": {
+    "runnerText": "import json,subprocess,pathlib,time,datetime,hashlib\nr=pathlib.Path.cwd();cid=json.loads((r/'.env.r02-native/container.json').read_text())['containerId'];c=json.loads(subprocess.check_output(['docker','inspect',cid]))[0]\nassert c['Id']==cid and c['State']['Running'] and c['HostConfig']['NetworkMode']=='none'and c['Config']['Labels']['lebebe.task']=='R02-D030'\nproof={'engine':'PostgreSQL17.12','startedUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'cases':[],'limits':['Auth/whitelist/clock fixtures; no remote Supabase/HTTP','Closures in concurrency cases model UPDATEstatus, not Snapshot workflow'],'containerId':cid}\nout=r/'.env.r03-controls-native.json'\ndef save():out.write_text(json.dumps(proof,indent=2)+'\\n',encoding='utf8')\ndef base(db):return['docker','exec','-i',cid,'psql','-X','-q','-U','postgres','-h','/run/postgresql','-d',db,'-At','-v','ON_ERROR_STOP=1']\ndef sql(db,t):\n p=subprocess.run(base(db),input=t.encode(),capture_output=True,timeout=45);v={'exit':p.returncode,'stdout':p.stdout.decode(),'stderr':p.stderr.decode()};assert p.returncode==0,v;return v\nfixture=subprocess.check_output(['node','scripts/permissoes/ensaiar-fronteira-controles-continuados.test.mjs','--emit-fixture']).decode().replace('create role anon;','').replace('create role authenticated;','').replace('create role service_role bypassrls;','')\nproof['fixtureSHA256']=hashlib.sha256(fixture.encode()).hexdigest();save()\nids=lambda n:f'00000000-0000-4000-8000-{n:012}'\nrec=ids(6);pause=ids(60)\nclaims=json.dumps({'role':'authenticated','sub':ids(2),'session_id':ids(3),'email':'ator@example.invalid','exp':2208988800})\nsettings=f\"select set_config('laboratorio.matic','true',true);select set_config('request.jwt.claims','{claims}',true);select set_config('fixture.agora','2026-12-09T21:00:00Z',true);set role authenticated;\"\ntimer=f\"select public.controlar_timer_recebimento_com_continuidade('{rec}',false);\"\nreview=f\"select public.revisar_pausa_recebimento_com_continuidade('{rec}','{pause}','trabalhando',null,null);\"\nclose=f\"reset role;update public.recebimentos set status='fechado'where id='{rec}';\"\ndef init(n):\n db='lebebe_r03_ctrl_'+str(n);sql('postgres','create database '+db);sql(db,fixture)\n sql(db,f\"begin;select set_config('laboratorio.matic','true',true);select set_config('request.jwt.claims','{claims}',true);select set_config('fixture.agora','2026-12-09T20:59:59Z',true);update recebimento_continuidade_privado.configuracao set habilitado=true;set role authenticated;select public.conferir_delta_recebimento_com_continuidade('{ids(8)}','{ids(9)}','{rec}','{ids(7)}',1,1);commit;\")\n return db\ndef state(db):return json.loads(sql(db,\"select jsonb_build_object('pai',(select to_jsonb(r)from public.recebimentos r),'pausas',(select jsonb_agg(to_jsonb(p))from public.recebimento_pausas p),'ops',(select jsonb_agg(to_jsonb(o))from recebimento_continuidade_privado.operacoes o),'receipts',(select count(*)from recebimento_continuidade_privado.comandos),'caps',(select count(*)from recebimento_fronteira_privado.controles));\")['stdout'])\nassert sql('postgres','show server_version_num')['stdout'].strip()=='170012'\n# Real commit, response discarded/reconciled by state; no blind resubmission.\ndb=init(1);before=state(db);sql(db,'begin;'+settings+timer+'commit;');after=state(db);assert after['caps']==0 and after['receipts']==before['receipts']==1 and after['pai']['timer_rodando']==False\nproof['cases'].append({'name':'commit_timer_lost_response_reconcile','passed':True,'before':before,'after':after});save()\n# Prepare without effect must fail real commit; complete state unchanged.\ndb=init(2);before=state(db);p=subprocess.run(base(db),input=('begin;'+settings+f\"select recebimento_fronteira_privado.preparar_controle('{rec}','timer',false,null,null,null,null);commit;\").encode(),capture_output=True);assert p.returncode!=0 and b'controle_sem_efeito_real'in p.stderr;assert state(db)==before\nproof['cases'].append({'name':'missing_effect_real_commit_rollback','passed':True,'stderr':p.stderr.decode()});save()\n# Four serializations: controls protect open parent until own commit and closing first rejects late controls.\nfor n,(name,act,rev)in enumerate([('timer_then_close',timer,False),('close_then_timer',timer,True),('pause_then_close',review,False),('close_then_pause',review,True)],3):\n db=init(n);workers=[]\n try:\n  def start(txt):\n   p=subprocess.Popen(base(db),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE);p.stdin.write(txt.encode());p.stdin.flush();workers.append(p);return p\n  a=start(\"set application_name='r03_A';begin;\"+settings+(close if rev else act)+'\\n')\n  def activity():return json.loads(sql(db,\"select coalesce(jsonb_agg(jsonb_build_object('pid',pid,'app',application_name,'state',state,'wait',wait_event_type,'blockers',pg_blocking_pids(pid))),'[]')from pg_stat_activity where datname='\"+db+\"'and application_name in('r03_A','r03_B')\")['stdout'])\n  for _ in range(60):\n   if any(x['app']=='r03_A'and x['state']=='idle in transaction'for x in activity()):break\n   assert a.poll()is None;time.sleep(.05)\n  else:raise RuntimeError('A not ready')\n  b=start(\"set application_name='r03_B';begin;\"+settings+(act if rev else close)+'commit;\\n');b.stdin.close();b.stdin=None;obs=[]\n  for _ in range(60):\n   st=activity();aa=next((x for x in st if x['app']=='r03_A'),None);bb=next((x for x in st if x['app']=='r03_B'),None)\n   if aa and bb and bb['wait']=='Lock'and aa['pid']in bb['blockers']:\n    obs.append(st)\n    if len(obs)==3:break\n   assert a.poll()is None and b.poll()is None;time.sleep(.05)\n  assert len(obs)==3\n  a.stdin.write(b'commit;\\n');a.stdin.close();a.stdin=None;ao,ae=a.communicate(timeout=30);bo,be=b.communicate(timeout=30)\n  assert a.returncode==0,(ao,ae)\n  if rev:assert b.returncode!=0 and b'recebimento_fechado'in be,(bo,be)\n  else:assert b.returncode==0,(bo,be)\n  end=state(db);assert end['pai']['status']=='fechado'and end['caps']==0 and end['receipts']==1\n  proof['cases'].append({'name':name,'passed':True,'blockingSamples':obs,'A':{'exit':a.returncode,'stdout':ao.decode(),'stderr':ae.decode()},'B':{'exit':b.returncode,'stdout':bo.decode(),'stderr':be.decode()},'final':end});save()\n finally:\n  for p in workers:\n   if p.poll()is None:p.terminate();p.wait(timeout=10)\nproof['summary']={'passed':len(proof['cases']),'failed':0,'blockingSamples':12};save();print(proof['summary'])\n",
+    "finalSmokeText": "import json,subprocess,pathlib,hashlib,datetime\nr=pathlib.Path.cwd();cid=json.loads((r/'.env.r02-native/container.json').read_text())['containerId']\ndef sql(db,t):\n p=subprocess.run(['docker','exec','-i',cid,'psql','-X','-q','-U','postgres','-h','/run/postgresql','-d',db,'-At','-v','ON_ERROR_STOP=1'],input=t.encode(),capture_output=True,timeout=40);assert p.returncode==0,p.stderr.decode();return p.stdout.decode()\nfixture=subprocess.check_output(['node','scripts/permissoes/ensaiar-fronteira-controles-continuados.test.mjs','--emit-fixture']).decode().replace('create role anon;','').replace('create role authenticated;','').replace('create role service_role bypassrls;','')\ndb='lebebe_r03_ctrl_final';sql('postgres','create database '+db);sql(db,fixture)\nmeta=\"select jsonb_agg(jsonb_build_object('signature',p.oid::regprocedure::text,'bodyMD5',md5(replace(p.prosrc,chr(13),'')),'definer',p.prosecdef,'config',p.proconfig,'acl',p.proacl)order by p.oid::regprocedure::text)from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='recebimento_fronteira_privado'or p.proname in('controlar_timer_recebimento_com_continuidade','revisar_pausa_recebimento_com_continuidade')\"\na=json.loads(sql('lebebe_r03_ctrl_1',meta));b=json.loads(sql(db,meta));assert a==b\nclaims=json.dumps({'role':'authenticated','sub':'00000000-0000-4000-8000-000000000002','session_id':'00000000-0000-4000-8000-000000000003','email':'ator@example.invalid','exp':2208988800});rec='00000000-0000-4000-8000-000000000006'\nsettings=f\"select set_config('laboratorio.matic','true',true);select set_config('request.jwt.claims','{claims}',true);select set_config('fixture.agora','2026-12-09T21:00:00Z',true);set role authenticated;\"\nsql(db,f\"begin;select set_config('laboratorio.matic','true',true);select set_config('request.jwt.claims','{claims}',true);select set_config('fixture.agora','2026-12-09T20:59:59Z',true);update recebimento_continuidade_privado.configuracao set habilitado=true;set role authenticated;select public.conferir_delta_recebimento_com_continuidade('00000000-0000-4000-8000-000000000008','00000000-0000-4000-8000-000000000009','{rec}','00000000-0000-4000-8000-000000000007',1,1);commit;\")\ntimer=sql(db,'begin;'+settings+f\"select public.controlar_timer_recebimento_com_continuidade('{rec}',false);commit;\")\npause=sql(db,'begin;'+settings+f\"select public.revisar_pausa_recebimento_com_continuidade('{rec}','00000000-0000-4000-8000-000000000060','trabalhando',null,null);commit;\")\nassert sql(db,'select count(*)from recebimento_fronteira_privado.controles').strip()=='0'\nproof={'passed':True,'engine':'170012','finalFixtureSHA256':hashlib.sha256(fixture.encode()).hexdigest(),'finalMigrationSHA256':hashlib.sha256((r/'supabase/migrations/20261210214848_recebimento_controles_continuidade_entidade.sql').read_bytes()).hexdigest(),'sameRuntimeAndACLAsSixNativeCases':True,'functions':b,'timerCommit':timer,'pauseCommit':pause,'capsAfter':0,'finalizedUTC':datetime.datetime.now(datetime.timezone.utc).isoformat()}\n(r/'.env.r03-controls-final-native.json').write_text(json.dumps(proof,indent=2)+'\\n',encoding='utf8');print('final native install/runtimeACL/2commits PASS')\n"
+  },
+  "limits": [
+    "Auth/Matic/clock are synthetic; no Supabase Auth real/HTTP operational acceptance from this evidence.",
+    "Native parent close is status model rather than Snapshot/outbox full workflow.",
+    "Snapshot/finalization/polling/item/OS/bulk/recalc require own transactional bindings; this migration only timer/manual pause.",
+    "Private TX allows one control per transaction; mixing delta and manual control in one SQL transaction remains fail-closed, each HTTP call is its own transaction.",
+    "No remote DDL by subagent; Root is the single migration executor."
+  ]
+}

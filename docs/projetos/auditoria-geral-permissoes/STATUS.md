@@ -109,6 +109,10 @@ Ordem de retomada autorizada:
 3. Somente então preparar pacote independente com basePRODfresh, SQLrevisado/ensaio, compatibilidade, rollback e pós-monitoramento próprios. Nenhum pacote crítico deste checkpoint aprovado para PROD.
 4. Conservar revisão da ativação funcional dos funcionários com o responsável. As decisõesD026járesolvidas não devem ser reabertas como aprovação técnica.
 
+## Consumidor de ampliações no guard — DEV fechado
+
+access-window agora soma ampliações completas ao horário do perfil somente com flagDEVlocal LEBEBE_JANELAS_INDIVIDUAIS_DEV=true/URL-refDEV/semVercel. Padrãolegado continua bytecomportamento e semconsultaindividual; perfilativo obrigatório, faixa original vigente não depende da exceção. UsaavaliadorcanônicoBRT/fimexclusivo/uniãosempreencherlacunas; legadoNULLnãoganhaautor/datas, falhasidentificadasnegamsemrawpayload. Root127focais/0/0 em3arquivos,TSfinal0/lint0/peerRO0; buildgeralpendentedointegradocontinuidade. Flag não ativada/nenhumaexceção ou usuário real criado. Não implementa início/continuidade nem modifica cron/middleware. [Prova](verificacoes-ampliacoes-guard-d026.json).
+
 ## Próximos passos
 
 1. Horários D-026: persistência61SQL, API114 e sessão53 passaram em recortes próprios. UI preparatória6fce5d146 integrada em941c340f5:152focais,58browser fixtures desktop/mobile, Root inspecionou duas imagens;0Auth/DB/provedor/comando real. Mesmo parser de manifesto, somente DEV local/SA/alvos sintéticos;24:00 e segundos preservados,409 mantém edição e503 exige reconciliação. Sem consumidor operacional de continuidade, cron/guards ou ativação real. [Prova UI](verificacoes-horarios-ui-d026.json). Próximo passo é ligar comando aceito/ator/entidade/etapa/revisão/sessão aos consumidores, sem converter página aberta ou GET em início.

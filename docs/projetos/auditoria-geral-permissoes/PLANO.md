@@ -29,6 +29,8 @@ As restrições históricas abaixo são lidas à luz da autorização mais recen
 - [x] ConcluirQAgerala78:6.498/0/8PG17.5,TS0/lint0erros59avisos/build0; provas registradas.
 - [ ] FecharpositivoMaticlegítimo/concorrêncianativa/recuperação; sem publicaçãoPRODaté gates próprios.
 - [x] Concluir AuthHTTPDEV de ampliações14/14,4auditorias,expiração/revogação/409/422 e cleanupindependente0/baseline-schema inalterados. Tentativa1 incompleta e causa indeterminada preservadas; não homologa consumidor operacional.
+- [x] Integrar consumidor deampliações noaccess-window sobflagDEVfechada;127focais/TS0/lint0/peer0,sempadrãoPRODnovo/cron/continuidade.
+- [ ] IntegrarpilotoSQL+HTTP/SAMEJWT6args+cliente para comando persistido/mesmocontexto, DBconfigOFFpadrão; validarconjuntoantesqualquerDDLouativação.
 - [x] Fechar QA integrada da fontece3:6.435/0/8 em400arquivos,249Node separados, TS0/lint0erros59avisos/build0; evidência versionada.
 
 - [x] Integrar os recortes confirmados 4D/4E/4F/4G ao mesmo resolvedor, com entrada explícita, whitelists e regras operacionais preservadas.

@@ -1,6 +1,14 @@
 # Releases controladas — D-022/D-023
 
-09/12/2026. Estado: **A/B1/A2/B2–B5 publicados e pós-checados nas amostras registradas**. Produção atualc5acb6e9b/B2–B5, READY. C pendente de compatibilidade técnica; contrato humano de desativação aprovado emD-026. Nenhuma migration PROD executada. Autorização do usuário é condicional a todos os gates. O bloqueio de deploy da branch da PR #4 continua obrigatório.
+09/12/2026. Estado: **A/B1/A2/B2–B5/A4 publicados e pós-checados nas amostras registradas**. Produção atualf564724aa/A4, READY. C pendente de compatibilidade técnica; contrato humano de desativação aprovado emD-026. Nenhuma migration PROD executada. Autorização do usuário é condicional a todos os gates. O bloqueio de deploy da branch da PR #4 continua obrigatório.
+
+## Publicação A4 — 10/12/2026
+
+[PR #9](https://github.com/Lucas-Mastaler/lebebe-app/pull/9), candidato `b7ab9933d5b93f3489e2b8ac7bc7b81965163294`, merge `f564724aabefa90606b7fedc06c8a280e2d889ca` às03:35:28UTC/00:35:28SãoPaulo. Delta11arquivos/7fontes4testes sobrec5ac; árvorecandidato/merge idêntica `e5aa4f04c855c3be194be261558752e7c557171e`. Quatroentradaslaboratório404emProduction e somenteDEV/Previewcontrolados, semcopiarProvider/matriz/gatesfuncionaisDEV. APIs/crons/webhooks/Authcentral/DSoperacional/dependências/banco intactos; componentePVmovido byteidêntico.
+
+Gates:4.731/0/8,44dirigidos,TS0,lint0erros60avisos iguaisbaseline,build0,28requisiçõeslocais epeerROsemachados. Audit0críticos/8altos9moderados remanescentes. Preview `dpl_77Wp9Rw6ifbatird1YDhN2AEj1qM` READY/checksSUCCESS, login200/permissõesanon401/4labs404 viaMCP. Nenhumartefato .nextDEVpromovido.
+
+Produção `dpl_FmWPsa6zyUY9p7ra8Q89PKEFjFkj`, `lebebe-5gnd1c1we-lebebes-projects.vercel.app`, READY/mainf564/aliasescanônicos. Pós-check03:41:08UTC: canonical login200/anon401/4labs404; sessãolegítima Inicio/menu/mepermissoes200, console0/imagens0 e laboratórioDS404visívelautenticado. Primeirogoto retornoutimeoutdaferramenta, AXposterior/reload/redeconfirmaramcarga; seminferirregressãode timeoutisolado. Monitorerror/fatal15mfiltradosem linhas; deploymentaindamenor15minnaprimeiracoleta, não15mincontínuos. Semtestecomercialfictício oubootstrapPROD. Rollbackidentificado c5ac/deployment`dpl_3gUm5ESi6V2v5D31oeXfmGsGARXp`, isRollbackCandidateverdadeiro/semDDL. Nãoexecutado. [Manifesto](manifesto-release-a4-d026.json) / [pós-check](verificacoes-pos-publicacao-a4-d026.json).
 
 ## Publicação B2–B5 — 09/12/2026
 
@@ -94,3 +102,12 @@ Alertas específicos de [Windows](https://github.com/advisories/GHSA-p293-qw3h-j
 5. Não prosseguir ao próximo pacote sem estabilidade verificável. Qualquer acesso indevido, regressão relevante, erro novo persistente ou efeito externo incerto exige interromper e reverter.
 
 Rollback A: voltar tráfego ao deployment anterior a A (`dpl_9FJTnnTuYiVQTiQve6J7hJNpZtzC`), cuja existência/estado/aliases foram conferidos, sem alterar banco ou dados. MCP `request_rollback` e `request_promote` estão disponíveis. Essa disponibilidade e a compatibilidade sem DDL tornam a estratégia identificável, mas **reversão de tráfego ainda não foi executada/ensaiada nesta rodada**. Rollback B: voltar ao deployment A `dpl_2zfQG8rVszd3bNZGza8TGawmcbMr`. Nenhuma alteração foi revertida em produção.
+
+
+## A5 — clique de observações publicado
+
+PR #10; candidato bf6eb163ed81b5770798eb7cc14c13a00769aca7 sobre A4; merge bfeb7b1f4023280f9b87aece2e10e43bd50cfb64, árvores idênticas89e2d7c9f703353167e74df121e24c25d85615aa. Deployment dpl_CqCiPt4UDuaDdyapxwaHautf5yRi READY/production, alias lebebe.cloud. Uma linha data-no-drag na Cell legada; sem permissões novas/DDL/infra DEV.
+
+4.731/0/8, TS0, lint0erros/60avisos idênticos à baseline, build completo0, 29 smokes; browser fixture reproduz causa e correção desktop, preserva toque, teclado, cancelamento e arraste fora da célula. Preview READY/checks SUCCESS. Pós-check de sessão legítima confirmou consulta200/GET200/clique físico/editor/Escape, sem salvar nem digitar dados; console0 e logs amostrais15m sem linhas. Não houve overflow na amostra PROD. Rollback previsto: deployment A4 dpl_FmWPsa6zyUY9p7ra8Q89PKEFjFkj, sem reversão de dados. Sem rollback executado.
+
+[Manifesto](manifesto-release-a5-d026.json) · [Pós-check](verificacoes-pos-publicacao-a5-d026.json).

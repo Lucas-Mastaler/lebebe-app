@@ -13,7 +13,7 @@ As restrições históricas abaixo são lidas à luz da autorização mais recen
 - [ ] Implementar evidência de operação iniciada/continuidade delimitada e ampliação individual com vigência, autorizador, auditoria e expiração; nenhuma liberação geral por página aberta.
 - [x] Implementar localmente avanço por etapa D-013/cba6cfce4,282dirigidos/TS/lint aprovados, rascunho/Decorisi/cancelamento/custos/polling preservados; geral/build/publicação próprios ainda necessários.
 - [x] Integrar seiscontroles aprovados, consulta ConfigDatas e capacidade de custos ao mesmo resolvedor UI/API, fechando92registros no candidato; grants iniciais em configuração editável, sigilo/whitelist/gates preservados. QA composto em andamento.
-- [x] Implementar bloqueios dos quatro laboratórios no servidor, inclusive middleware exato Datas:44dirigidos/peerRO/lint semerros, componentes operacionais intactos. A4 isolado em QA, ainda não publicado.
+- [x] Implementar bloqueios dos quatro laboratórios no servidor, inclusive middleware exato Datas:44dirigidos/peerRO/lint semerros, componentes operacionais intactos. A4 publicado emPR9/mainf564/deploymentREADY, pós-check4labs404/Auth200/logs0; semDDL/rollback.
 - [ ] Revalidar desativação/reativação e elegibilidade do candidato C no contrato aprovado, com compatibilidade/recuperação próprias.
 - [ ] Regredir e preparar pacotes independentes sem ativar automaticamente a matriz em usuários reais.
 

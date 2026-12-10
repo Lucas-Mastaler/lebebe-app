@@ -1,7 +1,7 @@
 {
   "dataOperacional": "2026-12-10",
   "decisao": "D-026",
-  "estado": "INTEGRADO_COM_QA_DIRIGIDO_GERAL_BUILD_COMPOSTOS_PENDENTES",
+  "estado": "QA_CONJUNTO_E_FIX_BROWSER_APROVADOS_SEM_ATIVACAO_REAL",
   "ativacaoReal": false,
   "migrationsProd": 0,
   "pedidos": {
@@ -298,8 +298,7 @@
   "limites": [
     "Totais dirigidos se sobrepoem; nao somar como suite geral.",
     "Horarios: contrato integrado, avaliador puro em implementacao; cron/guards ativos preservados.",
-    "C exige ensaio/compatibilidade/recuperacao; ativacao real reservada a revisao posterior.",
-    "Nova regra temporal apenas pura, sem conexao ao runtime/cron/APIs; revisao da origem de perfil em correcao."
+    "C exige ensaio/compatibilidade/recuperacao; ativacao real reservada a revisao posterior."
   ],
   "consultaConfiguracoes": {
     "commitGit": "98a67e73846bd7ffd0f6cd81c918d1977e4e2b06",
@@ -418,6 +417,106 @@
       "pendentesTecnicosPorPerfil": 4,
       "dependenciasInvalidasPorPerfil": 0,
       "falseNaoEGrantPositivo": true
+    }
+  },
+  "checksConjunto": {
+    "codigoBase": "062d2bbf4",
+    "geral": {
+      "success": true,
+      "aprovados": 5869,
+      "falhas": 0,
+      "skips": 8,
+      "arquivos": 388,
+      "inicioEpochMs": 1796873234184,
+      "PGliteRuntime": "C:/workspace/pglite-runtime/package/dist/index.js",
+      "workers": 1,
+      "skipsDetalhados": [
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere resolve coordenadas por CEP + numero e nao tenta outras estrategias"
+        },
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere usa endereco completo quando CEP + numero nao encontra"
+        },
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere usa logradouro + numero + cidade + UF quando endereco completo nao encontra"
+        },
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere nao escolhe aleatoriamente quando CEP retorna multiplos candidatos"
+        },
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere rejeita lat/lng invalidos do geo_cache"
+        },
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere retorna geo_cache_nao_resolvido quando nenhuma estrategia encontra"
+        },
+        {
+          "arquivo": "drive-xml.integration.test.ts",
+          "caso": "Drive real: grava, verifica bytes, repete e reconhece FEITO sem duplicar"
+        },
+        {
+          "arquivo": "dfe-limites.integration.test.ts",
+          "caso": "Lua em Redis real isolado bloqueia concorrência, repetições, 21ª consulta e CNPJ bloqueado"
+        }
+      ],
+      "postgresSimuladoVersion": "18.3",
+      "limiteVersao": "PGliteatual0.5.8 e PostgreSQL18.3; nao equivale a ensaio17.6PROD. DEVreal17.12 ensaiado separadamente nas migrations aplicadas."
+    },
+    "TypeScriptExitCode": 0,
+    "lint": {
+      "erros": 0,
+      "avisos": 59
+    },
+    "build": {
+      "exitCode": 0,
+      "next": "16.5.1",
+      "compilacaoSegundos": 26.1
+    },
+    "hashes": {
+      ".env.d026-geral.json": "efe622231c4dc256da1dc585f9f7fd0cf3e0dd73cd803164c345bfb601d16896",
+      ".env.d026-geral.log": "8f5ad0103981b41100946e5f1988eb3f693bec02287746299be653fc03667782",
+      ".env.d026-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      ".env.d026-lint.json": "509b713cdd58d1eafed3e3c6acbaedd94874a658b8d350b61d092376b5773a8d",
+      ".env.d026-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      ".env.d026-build.log": "caac65ff65b0c788bf72654b53da34c9ded117356c3a5594ab743e398985263d"
+    }
+  },
+  "temporalPuro": {
+    "commits": [
+      "052b22a28",
+      "062d2bbf4"
+    ],
+    "dirigidos": 87,
+    "falhas": 0,
+    "skips": 0,
+    "consumidoresOperacionais": 0,
+    "limites": "Recibo confiavel futuro de inicio deve ser persistido/autenticado. Contexto nao nasce por pagina aberta/GET; origem ativa/identificada revalidada, snapshot preserva aceite sem revogacao retroativa por edicao normal."
+  },
+  "integracaoMainA4": {
+    "commit": "3a61e25198e5c2bbfec9e6f57ae9a10387ff79d7",
+    "arvoresSrcSupabaseScriptsIdenticas": true
+  },
+  "fixCelula": {
+    "origem": "4bd57b429b9e66c8fb50b168c47cadfae5936c4a",
+    "integrado": "4bc438041",
+    "escopo": "Uma linha data-no-drag apenas em celula editavel. DS/guards/teclado/readonly preservados.",
+    "browser": "Seis pares de tela/viewport reais em fixture; Auth/transporte em RAM;14 comandos interceptados, nenhum negativo/pageError/externo.",
+    "buildFinal": {
+      "codigoBase": "3a61e25198e5c2bbfec9e6f57ae9a10387ff79d7",
+      "exitCode": 0,
+      "TypeScriptIncluido": true,
+      "logSha256": "bfa4eed14421f5c525892e0ce6932bdc633bf1261d63926c07bf35989cedb918"
+    },
+    "retesteSSR": {
+      "aprovados": 24,
+      "falhas": 0,
+      "skips": 0,
+      "jsonSha256": "4a9f0ae78c415dcf6f621641e76a43adae91b62ac80ce9a7f9b2af520c6ef374"
     }
   }
 }

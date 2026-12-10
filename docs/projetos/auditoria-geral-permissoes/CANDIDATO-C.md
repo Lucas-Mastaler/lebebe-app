@@ -5,6 +5,10 @@ Recorte de D-022: somente fundação, catálogo e validação de dependências; 
 interface/rota/consumidor operacional migrado. Este manifesto não autoriza DDL.
 Contrato humano de ciclo de vida resolvido emD-026: usuários/perfis/módulos usam desativação e reativação controlada, preservando histórico/vínculos/auditoria e último superadmin; desativados não concedem acesso. Exclusão definitiva excepcional exige procedimento próprio. Permanecem gates técnicos de compatibilidade/ensaio/recuperação com as FKs `ON DELETE RESTRICT`. Não alterar essas FKs para liberar a publicação.
 
+## Gate técnico de versão — 10/12/2026
+
+O runtime local atual C:/workspace/pglite-runtime/package/dist/index.js foi confirmado por SELECT current_setting como PostgreSQL18.3 (PGlite0.5.8). Os casos isolados executados nele são evidência nessa versão, não prova de equivalência17.6PROD. A frenteC prepara runtime17isolado, sem alterar dependências do aplicativo. DEVreal17.12 teve ensaios MCP próprios nas migrations aplicadas; isso não substitui o ensaioC de appantiga/banco novo. Nenhum DDL C emPROD.
+
 ## Evidência do destino — MCP somente leitura
 
 PROD Le Bébé `phsoawbdvhurroryfnok`, PostgreSQL **17.6**. Consulta dirigida aos

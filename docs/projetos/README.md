@@ -7,7 +7,7 @@ detalhado de cada um vive em `<slug>/STATUS.md`; não duplique aqui.
 
 | Projeto | Status | Fase atual | Entrada |
 |---|---|---|---|
-| auditoria-geral-permissoes | EM_EXECUCAO | D-026: decisões humanas resolvidas;92 capacidades integradasDEV/legado padrão;8 DEV/0 PROD;4pacotes pós-checados;QA conjunto eA4laboratórios emcurso;horários puro semruntime | [STATUS.md](auditoria-geral-permissoes/STATUS.md) |
+| auditoria-geral-permissoes | EM_EXECUCAO | D-026 resolvido;92 capacidades candidatas/legado padrão;10 DEV/0 PROD;6pacotes pós-checados;QA92=5.869/0/8+TS/lint/build;AUT-002 emQA;horários semconsumidor | [STATUS.md](auditoria-geral-permissoes/STATUS.md) |
 | confidencialidade-custos | EM_EXECUCAO | Fase 2 validada e publicada | [STATUS.md](confidencialidade-custos/STATUS.md) |
 | prancheta-virtual | EM_EXECUCAO | D-031/D-032 publicados; ajustes visuais D-033 no commit 6b9877d, READY em lebebe.cloud; homologação humana pendente | [STATUS.md](prancheta-virtual/STATUS.md) |
 | mere-ia | EM_EXECUCAO | D-020: cinco reais analisados; 2 sintéticos válidos; 8 tentativas; revisão humana pendente, Fase 1C não aprovada | [STATUS.md](mere-ia/STATUS.md) |

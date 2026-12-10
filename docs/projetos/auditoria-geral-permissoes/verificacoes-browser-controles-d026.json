@@ -1,0 +1,97 @@
+{
+  "coletadoEmUTC": "2026-12-10T03:38:59.683Z",
+  "commitFix": "4bd57b429b9e66c8fb50b168c47cadfae5936c4a",
+  "baseFix": "98a67e73846bd7ffd0f6cd81c918d1977e4e2b06",
+  "allowlist": [
+    "src/components/chamados/CelulaObservacao.tsx"
+  ],
+  "mudanca": "Somente data-no-drag condicional no wrapper editável; DS compartilhado/gates/handleSalvar/readonly/semântica de teclado intactos.",
+  "antes": {
+    "fonte": "git show f22d40b2acb7a3421a464e6a1c18e83f0cf7495f",
+    "prova": "node_modules/.cache/d026-browser/prova-baseline-pointer.json",
+    "sha256": "abfec1a26ebbf7df04afacac3d9d5b50786f2441029912baac300b2043dcbc77",
+    "mouseDesktopAbre": false,
+    "cliqueDOMDiagnosticoAbre": true,
+    "tapEmuladoMobileAbre": true,
+    "comandos": 0,
+    "fontesDSIdenticasBase": [
+      {
+        "arquivo": "src/components/design-system/ResponsiveTable.tsx",
+        "gitBase": "f22d40b2acb7a3421a464e6a1c18e83f0cf7495f",
+        "sha256LF": "a5a6b7a2ea3da4ed1f75882f5c74600e17961f368e021468a9a6837787831fe0",
+        "identicoABase": true
+      },
+      {
+        "arquivo": "src/components/design-system/useHorizontalDragScroll.ts",
+        "gitBase": "f22d40b2acb7a3421a464e6a1c18e83f0cf7495f",
+        "sha256LF": "5e750988288da4684e5187e926466fe203b3c9912a0aacbfca2531e6c3e8757a",
+        "identicoABase": true
+      },
+      {
+        "arquivo": "src/lib/design-system/horizontal-drag-scroll.ts",
+        "gitBase": "f22d40b2acb7a3421a464e6a1c18e83f0cf7495f",
+        "sha256LF": "97b5c9f9f633ceb795094bcb4ff69bb576e9bf34eb8f0f411206f94850e788f1",
+        "identicoABase": true
+      }
+    ]
+  },
+  "depois": {
+    "prova": "node_modules/.cache/d026-browser/prova-browser-d026.json",
+    "sha256": "c181866624c53d6efa8f9492640538fa526469975a5a05fbcbec9672154d17a4",
+    "harness": "node_modules/.cache/d026-browser/validar-controles.mjs",
+    "harnessSha256": "1675a6385a8a35bfeb6b8340889b93bb00226363b83c295d314aedc05b760582",
+    "paresTelaViewport": 6,
+    "mouseDesktopAbre": true,
+    "tapEmuladoMobileAbre": true,
+    "negadoLoadingErroRevogacaoSemComandos": true,
+    "legadoPreservado": true,
+    "comandosSomenteRam": 14,
+    "pageErrors": 0,
+    "consoleInesperado": 0,
+    "http500Induzidos": 6,
+    "externas": 0
+  },
+  "checks": {
+    "uiSSR": {
+      "aprovados": 24,
+      "falhos": 0,
+      "log": ".env.d026-cell-fix-testes.log",
+      "sha256": "7d7efd4db6a7fb1beb02bf901dd02e4e3010d9cebb021e1307873e580941b96e"
+    },
+    "lintCell": {
+      "exitCode": 0,
+      "log": ".env.d026-cell-fix-lint.log",
+      "sha256": "c1e97067c5f479a44a6f57297a0a8f87a59d181c3c529910f8bf059094bc3abb"
+    },
+    "diffCheck": true,
+    "typecheckGeralBuildAposMarcador": "não executados; reteste integrado sob coordenação"
+  },
+  "inspecaoCapturas": [
+    "d026-390-config-legado.png",
+    "d026-1365-chamados-revogado.png"
+  ],
+  "intercorrenciasFixture": {
+    "comparacaoLF": "carregar-cliente diferia só em CRLF/LF; comparação Git confirmou conteúdo igual, prova registra hashes brutos e normalizados.",
+    "htmlProxyVite": "Primeira fixture usava mesmo caminhoHTML e reutilizava Chamados em Config/Auto. Esses quatro timeouts não são findings de produto. Corrigidos só caminhos dafixture; rodada final válida usa /chamados,/config,/automatico.",
+    "logsPreservados": [
+      ".env.d026-browser-primeira-falha.log",
+      ".env.d026-browser-fixture-caminhos-antiga.log"
+    ],
+    "fontesDeProdutoAlteradasPorIntercorrencias": false
+  },
+  "limites": [
+    "Subscription Supabase Auth inerte: não há login, cookies nem Auth real.",
+    "Next SSR/wrappers e handlers de API não executados por este harness Vite; esta prova cobre componentes React, Provider, loader, DOM, eventos e HTTP interceptado.",
+    "Não testa grants reais, backend, RLS, RPC, banco, providers, IA, mensagens ou ambiente de produção.",
+    "Respostas e mutações somente de dados sintéticos em RAM; não há nova regra ou hook no runtime publicado.",
+    "Shell LayoutWrapper/Next SSR não montado; não homologa layout global ou autorização no servidor.",
+    "Mobile é emulação de viewport/touch no Edge Playwright, não aparelho físico.",
+    "Fixtures Auto cobrem sessões ativa/bloqueada permanente; respostas de comando não executam a máquina de estados real.",
+    "No baselineA5 sem hooks/podeEditar, marcador deve ser literal; não copiar variável ou Provider D026 por arrasto."
+  ],
+  "processosPropriosPendentes": false,
+  "porta3238SemListener": true,
+  "worktreeLimpa": true,
+  "origemManifestoSha256": "3097aa585da2359ef9f99fd0eec61db37a2a9599726a7ca5d95140ae2e0b69fb",
+  "integradoPrimario": "4bc438041"
+}

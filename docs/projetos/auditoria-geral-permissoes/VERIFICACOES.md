@@ -1,8 +1,11 @@
 # Verificações executadas e plano de regressão
 
+
+Complemento: A5 publicado pela PR10/bfeb7b1f4, deployment dpl_CqCiPt4UDuaDdyapxwaHautf5yRi READY; 4.731/0/8, TS/lint0/build/smoke29 e pós-check autenticado sem gravação. Horários aplicados somenteDEV20261210044739; novas ACLs/service-only, cinco campos nullable, zero janelas e hashSGI preservados. AUT-002 integrado em554be9cdc/4d6547255; 218 casos dirigidos PG17.5 passaram, sem somar aos totais históricos ou substituir a geral conjunta.
+
 ## Checkpoint vigente D-026 — 09/12/2026
 
-**Complemento10/12:92capacidades integradas no candidato DEV**, registro5403754e2, incluindo consulta ConfigDatas e custos. Proposta local92/88valoresdefinidos+4Ptécnicos porperfil, zero dependências inválidas; nenhum grant/modo funcional em usuários reais. Novos testes dirigidos:205capacidades/ConfigDatas,282Pedidos,91custos,44laboratórios e70catálogo/ativação; há sobreposição, não somar.41Node passaram e renderer confirma matriz460células semdrift. Avaliador temporal somente puro/semconsumidores; persistência e cron/guards ainda pendentes. **Geral/TypeScript/lint/build do conjunto novo ainda pendentes**; resultados abaixo correspondem aos SHAs históricos explicitados. [Prova D-026](verificacoes-implementacoes-d026.json).
+**Complemento10/12:92capacidades integradas no candidato DEV**, registro5403754e2, incluindo consulta ConfigDatas e custos. Proposta local92/88valoresdefinidos+4Ptécnicos porperfil, zero dependências inválidas; nenhum grant/modo funcional em usuários reais. Novos testes dirigidos:205capacidades/ConfigDatas,282Pedidos,91custos,44laboratórios e70catálogo/ativação; há sobreposição, não somar.41Node passaram e renderer confirma matriz460células semdrift. Avaliador temporal somente puro/semconsumidores; persistência e cron/guards ainda pendentes. **Geral062d2bbf4:5.869/0/8,388arquivos,TS0/lint0erros59avisos/build0; apósatributocélula, reteste24 ebuild/TSfinal3a61 aprovados**; resultados abaixo correspondem aos SHAs históricos explicitados. [Prova D-026](verificacoes-implementacoes-d026.json).
 
 **83 capacidades no candidato integrado**, com oito complementos confirmados de Pós-venda/NFe/Usuários; sete chaves com contrato D-026 em implementação e duas fora desses lotes continuam legadas. Guards, escopos, sigilo e whitelist preservados; decisões humanas D-004/D-007/D-013 resolvidas porD-026, implementação em andamento. Não houve carga de matriz ou ativação funcional em usuários reais.
 
@@ -30,6 +33,8 @@ Role/status emf60f3eba5:177dirigidos,TypeScript/build/lint aprovados. Geral5553/
 A [prova real D-024](verificacoes-con001-concorrencia-real-d024.json) registra PIDs distintos e sete observações `pg_blocking_pids` de B aguardando A. A gravou uma alteração/uma auditoria; B retornou **HTTP 500 com código 40001** por revisão obsoleta. A sobreposição foi demonstrada pelo banco, não pelo alinhamento de timestamps de hosts diferentes. O adapter do aplicativo mapeia 40001 para 409, mas esse caminho não foi um teste HTTP com sessão Auth real de operador.
 
 Alvos/auditoria descartáveis foram removidos, o escopo foi consumido/expirado e outro administrador ativo foi preservado; nenhum Auth foi criado. Isso não demonstra ausência global de deadlocks, adesão dos demais writers ou resolução integral de CON-001. Nos recortes de vínculo de perfil/unidades, falhas de escrita/auditoria foram injetadas somente em PGlite; a prova [unidades DEV](verificacoes-unidades-dev-d024.json) separa isso das operações reais revertidas.
+
+A4laboratórios publicado independentemente em [PR9](https://github.com/Lucas-Mastaler/lebebe-app/pull/9)/mainf564724aa/deploymentdpl_FmWPsa6zyUY9p7ra8Q89PKEFjFkj READY, semDDL. 4.731/0/8,TS/lint/build/Preview e28smokes locais; pós-checkautenticadoInicio/me200/console0/4labs404/logsamostrais0. [Manifesto](manifesto-release-a4-d026.json) / [pós-check](verificacoes-pos-publicacao-a4-d026.json). Custo epermissões92 permanecemDEV, semativação. A5 é candidato local do clique, sempublicação ainda.
 
 ### Publicações e candidatos independentes
 

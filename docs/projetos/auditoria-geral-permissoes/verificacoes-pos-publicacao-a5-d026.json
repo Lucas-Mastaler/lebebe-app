@@ -1,0 +1,61 @@
+{
+  "pacote": "A5 clique de observacao",
+  "pr": "https://github.com/Lucas-Mastaler/lebebe-app/pull/10",
+  "shaCandidato": "bf6eb163ed81b5770798eb7cc14c13a00769aca7",
+  "shaMerge": "bfeb7b1f4023280f9b87aece2e10e43bd50cfb64",
+  "mergeUtc": "2026-12-10T04:22:23Z",
+  "deployment": {
+    "id": "dpl_CqCiPt4UDuaDdyapxwaHautf5yRi",
+    "url": "lebebe-6yy8d6jnx-lebebes-projects.vercel.app",
+    "state": "READY",
+    "target": "production"
+  },
+  "aliasCanonico": "lebebe.cloud",
+  "arvoreCandidatoEMerge": "89e2d7c9f703353167e74df121e24c25d85615aa",
+  "amostraAutenticada": {
+    "sessao": "Chrome4 legitima existente, sem bootstrap/cookies extraidos",
+    "rota": "/chamados-finalizados",
+    "filtroData": "2026-12-09",
+    "consulta": {
+      "method": "POST",
+      "path": "/api/chamados-finalizados/pesquisar",
+      "status": 200,
+      "tipo": "leitura"
+    },
+    "observacoes": {
+      "method": "GET",
+      "path": "/api/usuarios-info",
+      "status": 200
+    },
+    "celulasEditaveis": 40,
+    "celulasComDataNoDrag": 40,
+    "cliqueFisicoAbriuEditor": true,
+    "escapeFechou": true,
+    "digitacao": false,
+    "postUsuariosInfoNaJanelaCliqueCancelamento": 0,
+    "janelaCliqueSemTruncamento": true,
+    "consoleErros": 0,
+    "abaTemporariaEncerrada": true,
+    "viewportRestaurado": true
+  },
+  "monitor": {
+    "filtro": "deployment/production/error+fatal/group_by requestPath/since15m/limit25",
+    "linhasRetornadas": 0,
+    "limite": "Amostra do deployment; nao prova todos os usuarios ou estabilidade continua. Coleta posterior ao browser."
+  },
+  "limites": [
+    "Overflow reproduzido na fixture real com transporte RAM; viewport PROD permaneceu2047px e sem overflow, portanto nao foi reproduzido em PROD.",
+    "Buffer inicial da rede truncado; endpoints de leitura200 observados, janela de clique/cancelamento completa.",
+    "Nao houve gravacao real de observacao nem teste comercial ficticio."
+  ],
+  "migrationsProd": 0,
+  "grantsFuncionaisAplicados": 0,
+  "operacoesComerciaisDeTeste": 0,
+  "rollback": {
+    "deployment": "dpl_FmWPsa6zyUY9p7ra8Q89PKEFjFkj",
+    "sha": "f564724aabefa90606b7fedc06c8a280e2d889ca",
+    "necessitaReverterDados": false,
+    "executado": false
+  },
+  "estado": "PUBLICADO_READY_POS_CHECK_AMOSTRAL_APROVADO"
+}

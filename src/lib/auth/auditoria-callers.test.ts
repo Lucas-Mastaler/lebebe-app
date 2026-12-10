@@ -25,7 +25,7 @@ const auth = () => ({ ok: true, allowedUser: { id: ator, role: 'superadmin' }, u
 const params = { params: Promise.resolve({ id: alvo.id }) }
 const req = (body: unknown) => new Request('http://localhost/api/fixture', { method: 'POST', body: JSON.stringify(body), headers: { origin: 'https://nao-confiavel.invalid', 'Content-Type': 'application/json' } })
 const resultados: unknown[] = [], eventos: string[] = [], auditorias: Record<string, unknown>[] = []
-const getUser = vi.fn(), signOut = vi.fn(), fetchLocal = vi.fn(), generateLink = vi.fn()
+const getUser = vi.fn(), signOut = vi.fn(), fetchLocal = vi.fn(), generateLink = vi.fn(), rpc = vi.fn()
 let erroAuditoria: { code: string; message: string } | null
 const from = vi.fn((tabela: string) => {
   if (tabela === 'auditoria_acessos') return { insert: vi.fn(async (linha: Record<string, unknown>) => { eventos.push('audit:' + linha.acao); auditorias.push(linha); return { error: erroAuditoria } }) }
@@ -42,7 +42,8 @@ beforeEach(() => {
   vi.stubEnv('AUDITORIA_INTERNAL_SECRET', 'fixture-sem-valor-real'); vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://redirect-sintetico.invalid')
   vi.mocked(headers).mockResolvedValue(new Headers({ origin: 'https://nao-confiavel.invalid', 'x-forwarded-for': '192.0.2.10', 'user-agent': 'fixture-UA' }) as never)
   generateLink.mockImplementation(async () => { eventos.push('generateLink'); return { data: { properties: { action_link: 'https://auth.invalid/fixture' } }, error: null } })
-  vi.mocked(createServiceClient).mockReturnValue({ from, auth: { admin: { generateLink } } } as never)
+  rpc.mockImplementation(async (nome: string) => { eventos.push('rpc:' + nome); return { data: erroAuditoria ? null : { ok: true }, error: erroAuditoria } })
+  vi.mocked(createServiceClient).mockReturnValue({ from, rpc, auth: { admin: { generateLink } } } as never)
   getUser.mockResolvedValue({ data: { user: { email: 'sessao@example.invalid' } } })
   signOut.mockImplementation(async () => { eventos.push('signOut'); return { error: null } })
   vi.mocked(createClient).mockResolvedValue({ from, auth: { getUser, signOut } } as never)
@@ -106,31 +107,34 @@ describe('callers reais + writer real, persistência/Auth/provedor só em memór
     expect((await recuperar(req({ email: alvo.email }))).status).toBe(200)
     expect(console.error).toHaveBeenCalledWith('[AUDITORIA SERVIDOR] Registro não confirmado', { etapa: 'persistencia', codigo: '23514' })
   })
-  it('role mantém guard superadmin, mutação antes da auditoria e metadata legada', async () => {
-    resultados.push({ data: alvo, error: null }, { error: null })
+  it('role mantém guard superadmin e envia identidade/contexto à operação atômica', async () => {
+    resultados.push({ data: alvo, error: null })
     const response = await role(req({ role: 'superadmin' }), params)
     expect(response.status).toBe(200); expect(await response.json()).toEqual({ ok: true, message: 'Role alterada com sucesso' })
     expect(requireAuthenticatedUser).toHaveBeenCalledWith({ requireAllowedUser: true, requireActive: true, requiredRole: 'superadmin' })
-    expect(eventos).toEqual(['update:usuarios_permitidos', 'audit:ROLE_ALTERADA'])
-    expect(auditorias[0]).toMatchObject({ email: 'ator@example.invalid', metadata: { usuario_alvo: alvo.email, usuario_alvo_id: alvo.id, role_anterior: 'user', role_nova: 'superadmin' } })
+    expect(eventos).toEqual(['rpc:alterar_role_usuario_legado'])
+    expect(rpc).toHaveBeenCalledWith('alterar_role_usuario_legado', { p_ator: ator, p_email_ator: 'ator@example.invalid', p_usuario: alvo.id, p_role: 'superadmin', p_ip: '192.0.2.10', p_user_agent: 'fixture-UA' })
+    expect(auditorias).toEqual([])
   })
-  it('status preserva delegado, ordem e metadata sem ampliar alvo', async () => {
+  it('status preserva delegado e usa operação atômica sem ampliar alvo', async () => {
     vi.mocked(requireSuperadminUsersAccess).mockResolvedValue({ ...auth(), acessoLimitadoUsuarios: true, allowedUser: { id: ator, role: 'user' } } as never)
-    resultados.push({ data: alvo, error: null }, { error: null })
+    resultados.push({ data: alvo, error: null })
     expect((await status(req({ ativo: false }), params)).status).toBe(200)
-    expect(eventos).toEqual(['update:usuarios_permitidos', 'audit:USUARIO_BLOQUEADO'])
-    expect(auditorias[0]).toMatchObject({ email: 'ator@example.invalid', metadata: { usuario_alvo: alvo.email, usuario_alvo_id: alvo.id, role_anterior: 'user' } })
+    expect(eventos).toEqual(['rpc:alterar_status_usuario_legado'])
+    expect(rpc).toHaveBeenCalledWith('alterar_status_usuario_legado', { p_ator: ator, p_email_ator: 'ator@example.invalid', p_usuario: alvo.id, p_ativo: false, p_ip: '192.0.2.10', p_user_agent: 'fixture-UA' })
+    expect(auditorias).toEqual([])
   })
   it('proteção do último superadmin continua antes da escrita/auditoria', async () => {
     resultados.push({ data: { ...alvo, role: 'superadmin' }, error: null }, { data: [{ id: alvo.id }], error: null })
     expect((await role(req({ role: 'user' }), params)).status).toBe(409)
     expect(eventos).toEqual([])
   })
-  it('falha de auditoria fica observável, sem mudar contrato best-effort após mutação existente', async () => {
+  it('falha transacional de auditoria retorna 500 sem DML separado; rollback é ensaiado no SQL', async () => {
     erroAuditoria = { code: '23514', message: 'fixture-sem-valor-real' }
-    resultados.push({ data: alvo, error: null }, { error: null })
-    expect((await role(req({ role: 'superadmin' }), params)).status).toBe(200)
-    expect(console.error).toHaveBeenCalledWith('[AUDITORIA SERVIDOR] Registro não confirmado', { etapa: 'persistencia', codigo: '23514' })
+    resultados.push({ data: alvo, error: null })
+    expect((await role(req({ role: 'superadmin' }), params)).status).toBe(500)
+    expect(eventos).toEqual(['rpc:alterar_role_usuario_legado'])
+    expect(console.error).toHaveBeenCalledWith('[SUPERADMIN ROLE/STATUS TRANSACAO] Operação não confirmada:', { tipo: 'role', codigo: '23514' })
   })
   it('reenvio conserva email alvo/ações/ordem e resposta existente', async () => {
     resultados.push({ data: { ...alvo, invite_status: 'sent', last_invite_sent_at: null }, error: null }, { error: null })

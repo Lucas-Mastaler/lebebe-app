@@ -1,5 +1,5 @@
 import { createServiceClient } from '@/lib/supabase/service'
-import { registrarAuditoria } from '@/lib/auth/auditoria-servidor'
+import { alterarRoleStatusUsuarioLegado } from '@/lib/superadmin/role-status-usuario-legado'
 import { requireAuthenticatedUser } from '@/lib/auth/api-auth'
 import { NextResponse } from 'next/server'
 
@@ -95,25 +95,8 @@ export async function PATCH(
       }
     }
 
-    const { error: updateError } = await supabaseAdmin
-      .from('usuarios_permitidos')
-      .update({ role })
-      .eq('id', id)
-
-    if (updateError) {
-      console.error('[SUPERADMIN ROLE] Erro ao atualizar role:', updateError)
-      return NextResponse.json(
-        { ok: false, message: 'Erro ao processar requisição' },
-        { status: 500 }
-      )
-    }
-
-    await registrarAuditoria('ROLE_ALTERADA', auth.email, {
-      usuario_alvo: alvo.email,
-      usuario_alvo_id: alvo.id,
-      role_anterior: alvo.role,
-      role_nova: role,
-    })
+    const resultado = await alterarRoleStatusUsuarioLegado(auth.allowedUser!.id, auth.email, id, { tipo: 'role', role })
+    if (!resultado.ok) return resultado.response
 
     return NextResponse.json({
       ok: true,

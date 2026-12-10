@@ -58,11 +58,24 @@ export function iniciarExecucaoLogout(s,now=Date.now()){
  if(!logoutAuthScopeValid(s,now)||!logoutAuthPreflightValid(s,now)||s.phase!=='PREPARADO'||s.executionStartedAt!==null||s.identity.authCreated||registros.has(logoutAuthScopeHash(s)))throw Error('DEV: execucao logout recusada');
  s.executionStartedAt=now;registros.set(logoutAuthScopeHash(s),{started:now,id:null,used:new Set(),hashes:{},sessions:{},confirmedLinks:new Set(),preflightHash:hash(JSON.stringify(s.preflight)),rank:-1,cleanup:false});
 }
-export function confirmarIdentidadeLogout(s,user){
+function creationReceiptValid(s,p,r,user,now){
+ return keys(p,['scopeHash','sourceCommit','sourceTree','preflightHash','checkedAt','authId','email','createdAt','baselineHash','schemaHash','authCollisions','publicCollisions','profileCollisions','grantsCollisions','sessionsCollisions'])
+  &&p.scopeHash===logoutAuthScopeHash(s)&&p.sourceCommit===s.sourceCommit&&p.sourceTree===s.sourceTree
+  &&p.preflightHash===r.preflightHash&&hash(JSON.stringify(s.preflight))===r.preflightHash
+  &&p.baselineHash===s.preflight.baselineHash&&p.schemaHash===s.preflight.schemaHash
+  &&Number.isSafeInteger(p.checkedAt)&&p.checkedAt<=now&&p.checkedAt>now-300000&&p.checkedAt>=r.started
+  &&p.authId===user.id&&p.email===user.email&&p.createdAt===user.created_at&&p.authCollisions===1
+  &&['publicCollisions','profileCollisions','grantsCollisions','sessionsCollisions'].every(k=>p[k]===0);
+}
+export function confirmarIdentidadeLogout(s,user,creationReceipt){
  const r=registro(s),slot=s.phase==='LINK_A'?'A':s.phase==='LINK_B'?'B':null;
  if(!logoutAuthScopeValid(s)||!r||!slot||!r.used.has('LINK_'+slot)||!obj(user)||!uuid(user.id)||user.email!==s.identity.email
-  ||[s.identity.nonce,s.identity.operationalId].includes(user.id)||!Number.isFinite(Date.parse(user.created_at))||Date.parse(user.created_at)<s.createdAt||Date.parse(user.created_at)>Date.now()
-  ||(slot==='A'&&(r.id!==null||s.identity.authCreated))||(slot==='B'&&r.id!==user.id))throw Error('DEV: identidade logout nao confirmada');
+  ||[s.identity.nonce,s.identity.operationalId].includes(user.id)||typeof user.created_at!=='string'||!Number.isFinite(Date.parse(user.created_at))
+  ||(slot==='A'&&(r.id!==null||s.identity.authCreated||!creationReceiptValid(s,creationReceipt,r,user,Date.now())))
+  ||(slot==='B'&&(r.id!==user.id||r.createdAt!==user.created_at||creationReceipt!==undefined)))throw Error('DEV: identidade logout nao confirmada');
+ // A transição própria 0→1 é atestada pelo Root e vinculada ao preflight.
+ // created_at do Auth não compartilha comprovadamente o relógio local Node.
+ if(slot==='A')r.createdAt=user.created_at;
  r.id=user.id;r.confirmedLinks.add(slot);s.identity.authId=user.id;s.identity.authCreated=true;
 }
 export function reservarHashLogout(s,slot,value){

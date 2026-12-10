@@ -1,0 +1,83 @@
+{
+  "candidate": "6c03686e7b8ff858fd560bd87573d8608519e37d",
+  "tree": "4445f418d4be6e5837430e26c7826e15e2f5ecb8",
+  "destination": {
+    "project": "lwsahhiivxewvwlctppx",
+    "environment": "DEV",
+    "mcpLink": "link_6ada31ee7fac81918cbc45c330deda6c"
+  },
+  "scopeHash": "53b86405a61d1f4fec9c28de922c334dfad688a9b09b464c70c39f45e342599a",
+  "source": "0703847b6",
+  "guardTestsRoot": {
+    "passed": 101,
+    "failed": 0
+  },
+  "guardAndPackageTestsRoot": {
+    "passed": 122,
+    "failed": 0,
+    "source": "f4c110e85",
+    "log": ".env.a7-auth-integrado-node-pacotes.log"
+  },
+  "packageGuardFix": {
+    "commit": "e15523c53f85b25c8b46db1fa8ed45eb7c6325a9",
+    "integrated": "0703847b6",
+    "passedAgent": 99,
+    "newTests": 21,
+    "fullPackageComparisonExceptSixExactLocalScripts": true
+  },
+  "firstAttempt": {
+    "setup": {
+      "moduleId": "ae8697dc-3732-41ac-8c52-88236078de1a",
+      "authUsers": 0,
+      "checkedAt": 1796893558410,
+      "scopeHash": "53b86405a61d1f4fec9c28de922c334dfad688a9b09b464c70c39f45e342599a",
+      "schemaHash": "78e82d5ed7303109c2b1d900e8ef72ca",
+      "baselineUsersHash": "15cfca277f85c70a2c18bc5c9e9e2a8d",
+      "publicUsersCreated": 3,
+      "otherActiveSuperadmins": 1
+    },
+    "preflightCollisions": 0,
+    "authCreated": 2,
+    "authDeleted": 2,
+    "httpConfirmed": 0,
+    "pendingStep": "anon_role",
+    "failureCode": "transporte_nao_confirmado",
+    "globalRollback": false,
+    "authReconciliationPending": 0,
+    "reconcile": {
+      "verificar_http_e_auditoria": {
+        "auditSummary": null,
+        "targetRestored": true,
+        "schemaUnchanged": true,
+        "commonAuditCount": 0,
+        "ownedPositiveAudits": 0,
+        "allOwnAuditReferences": 0,
+        "outsideUsersUnchanged": true
+      }
+    },
+    "cleanup": {
+      "cleanup_commit": {
+        "cleanupCommitted": true,
+        "independentVerificationRequired": true
+      }
+    },
+    "independentCleanup": {
+      "limpeza_independente": {
+        "audits": 0,
+        "reservas": 0,
+        "authUsers": 0,
+        "fkResidual": 0,
+        "publicUsers": 0,
+        "authSessions": 0,
+        "profileResidual": 0,
+        "schemaUnchanged": true,
+        "outsideUsersUnchanged": true
+      }
+    },
+    "archive": ".env.a7-auth-tentativa1",
+    "originalManifestPreserved": true
+  },
+  "nativeSqlProof": "verificacoes-role-status-path-dev-d026.json",
+  "releaseGate": "BLOQUEADO: causa transporte HTTP e execucao completa ainda nao confirmadas",
+  "productionChanges": 0
+}

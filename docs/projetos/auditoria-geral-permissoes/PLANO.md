@@ -24,6 +24,7 @@ As restrições históricas abaixo são lidas à luz da autorização mais recen
 - [x] Checkpoint3fb: geral6.395/0/8 em399arquivosPG17.5,176Node separados, TS0/lint0erros59avisos/build0. Plano puro de finalização3fb sem consumidor,31novos/66focais e peerRO0; não encerra atomicidade ou homologa Auth/provedor de Recebimento.
 - [x] Integrar SAMEJWT preparatório e9a885778 e ensaioAuthce3b00f66;249NodeRoot/0 e peerRO, sem consumidor/ativação.
 - [x] Integrar fechamento+pendênciaa78c144d9,195focais49SQL17.5incluídos/peer0/TSescopado-lint0;CON005parcial,SQLantesapp obrigatório.
+- [x] IntegrarCAScancelar974739d96:predicadoestadoaberto/retornolinha/0row400;106focaisexecutor/peer0,Rootfinalemcurso.
 - [x] Aplicar sóDEV20261210130223/fechamento+pendência; pré/pós/ACL/3negativas42501/rollbacksemDML aprovados, baseline/schema/helperiguais.
 - [x] ConcluirQAgerala78:6.498/0/8PG17.5,TS0/lint0erros59avisos/build0; provas registradas.
 - [ ] FecharpositivoMaticlegítimo/concorrêncianativa/recuperação; sem publicaçãoPRODaté gates próprios.

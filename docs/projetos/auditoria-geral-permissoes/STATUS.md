@@ -89,6 +89,10 @@ Recorte integrado a78c144d9/origem0e6639070: quatroarquivos, INVOKER/ACLauthenti
 
 CON005continuaPARCIAL: timer/cache/SKU prévios e writerslegados fora da transação, sem outbox/idempotência global. Concorrência nativa/recuperação de resposta perdida e positivo Matic legítimo seguem gates; não ampliarwhitelist nem alterarconta real. Reversãoapp mantém função aditiva semuso, semreabrir recebimentos/restaurar dados.
 
+## Disputa cancelar/finalizar
+
+CAScancelar974739d96/origem920d173a6 integrado, doisarquivos. UPDATE exige estadoaberto e retornoid; se finalização vencer,0row retorna400legado sem sobrescrever status/datafim ou declarar sucesso. Auth/cap/client/preflight/500escrita intactos. Executor106/0incluindo13novos,TSescopado/lint0 e peerRO0; Rootvalidafocais/TS/lint/build nafontefinal. SemSQLouPRODnovo. Concorrência demonstrada por fixturePostgREST, não duas sessões nativas; demaiswriterspermanecemfora. [Prova](verificacoes-cancelar-cas-d026.json).
+
 ## Próximos passos
 
 1. Horários D-026: persistência61SQL, API114 e sessão53 passaram em recortes próprios. UI preparatória6fce5d146 integrada em941c340f5:152focais,58browser fixtures desktop/mobile, Root inspecionou duas imagens;0Auth/DB/provedor/comando real. Mesmo parser de manifesto, somente DEV local/SA/alvos sintéticos;24:00 e segundos preservados,409 mantém edição e503 exige reconciliação. Sem consumidor operacional de continuidade, cron/guards ou ativação real. [Prova UI](verificacoes-horarios-ui-d026.json). Próximo passo é ligar comando aceito/ator/entidade/etapa/revisão/sessão aos consumidores, sem converter página aberta ou GET em início.

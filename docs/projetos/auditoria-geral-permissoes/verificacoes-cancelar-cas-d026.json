@@ -1,0 +1,67 @@
+{
+  "base": "0e66390702a05bc3e79b23c22f3fedaa052002b5",
+  "objetivo": "Cancelamento CAS aberto não sobrescreve fechamento concorrente",
+  "paths": {
+    "src/app/api/recebimento/[id]/cancelar/route.ts": "0c7bf8dc6387b28e94ee6b29eeed7ccc8a8d64ad4ed721dca60b1b34f2bf6357",
+    "src/app/api/recebimento/[id]/cancelar/route.test.ts": "a96fed8b2a117453ca73ebcf34fc63faced2c8410cf9f548a567643de6f8e9c7"
+  },
+  "testes": {
+    "passed": 106,
+    "failed": 0,
+    "skips": 0,
+    "files": [
+      {
+        "path": "src/lib/auth/matic-auth-callers.test.ts",
+        "cases": 93
+      },
+      {
+        "path": "src/app/api/recebimento/[id]/cancelar/route.test.ts",
+        "cases": 13
+      }
+    ],
+    "report": ".env.cancelar-cas-vitest.json",
+    "sha256": "0c549e5ab87ef0e138db71e140fae905e51498ac8d7fca992a76429f2047b8f4"
+  },
+  "typecheck": {
+    "exit": 0,
+    "config": ".env.cancelar-cas-tsconfig.json",
+    "log": ".env.cancelar-cas-tsc.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "lint": {
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "files": 2,
+    "log": ".env.cancelar-cas-lint.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "diffCheck": 0,
+  "peer": {
+    "agent": "pedidos_atendimento",
+    "findings": 0,
+    "finalDelta": "Handler intacto; teste retirou401 artificial fora do tipo403|503 e fixou literais asconst."
+  },
+  "contrato": "MesmoAuth/cap/client/preflight404/400 e2camposUPDATE. UPDATEid+statusaberto, selectid/maybeSingle;0row400existente, erro500anterior, sucesso200 sócomlinha.",
+  "limites": [
+    "FixturePostgREST aplica filtros em estado avançado apósSELECT; não prova concorrência PostgreSQL nativa/Auth/RLSreal.",
+    "Conjunto de writers restantes e atomicidade global CON005 não resolvidos.",
+    "Nenhuma alteração em finalizar/migration/timer/recalcular."
+  ],
+  "DBreal": 0,
+  "Authreal": 0,
+  "HTTPreal": 0,
+  "remoteWrites": 0,
+  "publicacao": 0,
+  "geralBuild": "Nãoexecutados",
+  "historico": "Typecheck inicial identificou somente fixtureAuth401 fora contrato; corrigido teste, handler inalterado; finais106/0 substituem bateria inicial107 contendo essa fixture removida.",
+  "commit": "920d173a6ee1bd8be10e18a3a3fad68b6d36bef1",
+  "gitBlobs": {
+    "src/app/api/recebimento/[id]/cancelar/route.ts": "617678d25bf86dc08cce3ceca31c5b56940e3035",
+    "src/app/api/recebimento/[id]/cancelar/route.test.ts": "fc017107d7bd803dee1e7df461eda141eb37cdfb"
+  },
+  "primaryIntegration": "974739d96",
+  "originProofSHA256": "2074b362c875168fdbb1c1c6d028e6b45f2d0ef5fd25d4e71810a0e43b8edcdf",
+  "rootChecks": "focais/typecheck/lint/build em execucao",
+  "productionPublished": false
+}

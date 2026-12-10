@@ -171,14 +171,18 @@ begin
  ) then raise sqlstate 'PT403' using message='sessao_nao_confirmada';end if;
  select * into o from recebimento_continuidade_privado.operacoes where id=ctx::uuid for update;
  if found then
-  if (o.ator_id,o.auth_user_id,o.sessao_id,o.perfil_id,o.recebimento_id,o.etapa,o.epoch) is distinct from ((a->>'ator')::uuid,(a->>'auth')::uuid,(a->>'sessao')::uuid,(a->>'perfil')::uuid,r.recebimento_id,'conferencia_delta_normal'::text,(a->>'epoch')::bigint)
-   or o.encerrado_em is not null or o.revogado_em is not null then raise sqlstate 'PT403' using message='contexto_nao_autorizado';end if;
+  if (o.ator_id,o.auth_user_id,o.sessao_id,o.recebimento_id,o.etapa) is distinct from ((a->>'ator')::uuid,(a->>'auth')::uuid,(a->>'sessao')::uuid,r.recebimento_id,'conferencia_delta_normal'::text)
+   then raise sqlstate 'PT403' using message='contexto_nao_autorizado';end if;
+  -- Só o contexto próprio pode produzir410. A tentativa é recusada com
+  -- rollback, sem gravar tombstone adicional nesta transação abortada.
+  if (o.perfil_id,o.epoch) is distinct from ((a->>'perfil')::uuid,(a->>'epoch')::bigint)
+   or o.encerrado_em is not null or o.revogado_em is not null then raise sqlstate 'PT410' using message='contexto_obsoleto';end if;
   if o.origem_tipo='perfil' then
    if not exists(select 1 from public.app_janelas_acesso_perfil w where w.id=o.origem_id and w.perfil_id=o.perfil_id and w.ativo and w.timezone='America/Sao_Paulo' and w.tipo=case extract(isodow from o.iniciado_em at time zone 'America/Sao_Paulo')::integer when 6 then 'sabado' when 7 then 'domingo' else 'seg_sex' end)
-    then raise sqlstate 'PT403' using message='origem_revogada';end if;
+    then raise sqlstate 'PT410' using message='origem_revogada';end if;
   else
    if not exists(select 1 from public.app_janelas_acesso_usuario w where w.id=o.origem_id and w.usuario_id=o.ator_id and w.ativo and w.revogado_em is null and w.timezone='America/Sao_Paulo')
-    then raise sqlstate 'PT403' using message='origem_revogada';end if;
+    then raise sqlstate 'PT410' using message='origem_revogada';end if;
   end if;
  else
   select w.id,w.hora_inicio,w.hora_fim into janela from public.app_janelas_acesso_perfil w

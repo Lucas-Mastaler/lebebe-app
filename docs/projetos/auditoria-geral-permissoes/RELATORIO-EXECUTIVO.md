@@ -32,6 +32,10 @@ Doze migrations dos recortes D-021–D-026 foram ensaiadas/aplicadas em DEV. A c
 
 O avaliador de horário é puro:87casos; persistência61SQL únicos em17.5 e API114/sessão53 em recortes próprios. UI6fce5d146 integrada em941:152focais e58browser desktop/mobile com mocks explícitos,0chamadas reais e duas capturas inspecionadas pelo Root. Somente DEV local/SA/alvos sintéticos;24:00/segundos,409 preservando edição e503/reconciliação cobertos. Nenhum consumidor operacional, concessão/backfill/ativação ou alteração automática de cron/guards. [Contrato](CONTRATO-JANELAS-D026.md) e [prova UI](verificacoes-horarios-ui-d026.json).
 
+## Avanço de sessão e horários
+
+SAMEJWT preparatório e ensaio Auth integrado/pushce3b00f66;249NodeRoot aprovados. Geral integrada6.435/0/8 já passou, demais checks em execução. AuthHTTPDEV confirmou11/14passos, incluindo expiração e conflito409; interrompido antes da revogação sem causa atribuída. DoisAuthremovidos e cleanupindependenteMCP0resíduos, dados externos/schema preservados; servidor próprio encerrado. Revogação e continuidade operacional continuam pendentes. [Evidência e limites](verificacoes-ampliacoes-auth-dev-d026.json).
+
 ## Pendências reais e próximos passos
 
 - Integrar e homologar consumidores de horário/sessão e seu início persistido por comando real. A UI preparatória já passou QA local, mas fixtures não homologam sessão/ator/RPC reais nem continuidade fora do horário. Preservar conclusões legítimas e impedir novos inícios fora da janela.

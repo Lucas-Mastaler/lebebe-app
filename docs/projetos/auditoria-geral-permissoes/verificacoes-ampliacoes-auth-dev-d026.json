@@ -1,0 +1,117 @@
+{
+  "candidate": "87f53b9e20bfe5b69875fe962d11306b58c44238",
+  "harnessSource": "ce3b00f6654222344a34d70fd0fcd2e9e3431b38",
+  "scopeHash": "b9fd257e3e9ec06a618c8e321ee6d7df4ca662c7e231cd71df0f385a29ddd163",
+  "environment": "DEV lwsahhiivxewvwlctppx",
+  "engine": "PostgreSQL17.12 native",
+  "state": "TENTATIVA_INCOMPLETA_LIMPEZA_CONFIRMADA",
+  "preflight": {
+    "preflight_ro": {
+      "checkedAt": 1796906692743,
+      "scopeHash": "b9fd257e3e9ec06a618c8e321ee6d7df4ca662c7e231cd71df0f385a29ddd163",
+      "schemaHash": "074fb7423ae7db29d6048c438b98fa8d",
+      "baselineHash": "da9dffa92b663b60f852317a212fe068",
+      "authCollisions": 0,
+      "linkCollisions": 0,
+      "auditCollisions": 0,
+      "publicCollisions": 0,
+      "windowCollisions": 0,
+      "profileCollisions": 0,
+      "reservasCollisions": 0,
+      "otherActiveSuperadmins": 1
+    }
+  },
+  "setup": {
+    "recibo_setup": {
+      "authUsers": 0,
+      "checkedAt": 1796906769530,
+      "scopeHash": "b9fd257e3e9ec06a618c8e321ee6d7df4ca662c7e231cd71df0f385a29ddd163",
+      "schemaHash": "074fb7423ae7db29d6048c438b98fa8d",
+      "baselineHash": "da9dffa92b663b60f852317a212fe068",
+      "linksCreated": 1,
+      "authCollisions": 0,
+      "linkCollisions": 0,
+      "windowsCreated": 0,
+      "auditCollisions": 0,
+      "profilesCreated": 1,
+      "publicCollisions": 0,
+      "windowCollisions": 0,
+      "profileCollisions": 0,
+      "publicUsersCreated": 2,
+      "reservasCollisions": 0,
+      "otherActiveSuperadmins": 1
+    }
+  },
+  "reconciliation": {
+    "reconciliation": {
+      "window": {
+        "ativo": true,
+        "revogado_em": null,
+        "vigencia_fim": "2026-12-09",
+        "vigencia_inicio": "2026-12-08"
+      },
+      "sessions": 0,
+      "auth_users": 0,
+      "audit_counts": {
+        "criar_ampliacao_horario": 1,
+        "alterar_ampliacao_horario": 2
+      },
+      "public_users": 2
+    }
+  },
+  "cleanup": {
+    "cleanup_commit": {
+      "cleanupCommitted": true,
+      "independentVerificationRequired": true
+    }
+  },
+  "independentCleanup": {
+    "limpeza_independente": {
+      "links": 0,
+      "audits": 0,
+      "windows": 0,
+      "profiles": 0,
+      "reservas": 0,
+      "authUsers": 0,
+      "fkResidual": 0,
+      "publicUsers": 0,
+      "authSessions": 0,
+      "profileWindows": 0,
+      "schemaUnchanged": true,
+      "outsideUnchanged": true
+    }
+  },
+  "auth": {
+    "created": 2,
+    "deleted": 2,
+    "logoutFailures": 0,
+    "deleteFailures": 0
+  },
+  "http": {
+    "confirmedSteps": 11,
+    "plannedSteps": 14,
+    "pending": "sa_revogar",
+    "revocationConfirmed": false,
+    "expiredWindowInactiveByVigency": true,
+    "staleEdit409": true
+  },
+  "limits": [
+    "Falha inicial preservada; causa ainda em investigação; sem replay",
+    "Sem interface real, concorrência nativa ou consumidor de continuidade",
+    "Sem usuário real, grant, whitelist, cron, migration ou alteração PROD"
+  ],
+  "nodeGuardTests": {
+    "passed": 249,
+    "failed": 0,
+    "skipped": 0,
+    "files": 12,
+    "log": ".env.ampliacoes-integrado-node-final.log"
+  },
+  "localSQL": {
+    "passed": 23,
+    "failed": 0,
+    "engine": "PG17.5 WASM",
+    "executor": "comercial_datas",
+    "peer": "recebimento: zero pendências"
+  }
+}

@@ -421,3 +421,124 @@ EXECUTE; DROP de campos com histórico não integra esta proposta. Antes de PROD
 revalidar metadados/FKs/ACL/trigger na fonte de destino, revisar migration e
 ensaiar o engine compatível. Não há aplicação remota ou publicação autorizada
 ao agente desta frente.
+
+## Próximo recorte — contexto ligado a comando e sessão confiável
+
+**Somente especificação; nenhum schema, adapter ou consumidor criado.** A leitura
+dirigida dos callers abaixo foi feita no primário `7e2452e731b133548b7997ac7994b485d55cfc20`.
+Referências de linhas/mtime retratam esse SHA, sem provar o estado de revisões
+posteriores. AUT-002 posterior altera o helper Matic; sua nova versão deverá
+ser relida antes de integrar o contexto, preservando a restrição adicional.
+Qualquer migration posterior aguardará integração/revisão central do pacote
+individual. Os nomes/campos de contexto nesta seção são contratos propostos,
+não colunas existentes confirmadas no banco.
+
+### Identidade e sessão
+
+`requireAuthenticatedUser` (`src/lib/auth/api-auth.ts:79–143`) usa `getUser()` e
+consulta o usuário público por email; retorna UUID Auth em `user.id` e UUID do
+aplicativo em `allowedUser.id`, mas não retorna identificador de sessão.
+Recebimento (`matic-auth.ts:4–22`) retorna UUID Auth após whitelist, sem trocar
+essa identidade pelo UUID público. Uma implementação futura deve manter os
+dois IDs distintos e obter ambos da mesma autenticação confirmada. Perfil,
+unidade, autor e permissões atuais continuam sendo revalidados; nenhum desses
+dados pode ser aceito do body para autorizar continuidade.
+
+O SDK instalado possui `getClaims()` com verificação; decode isolado de JWT,
+`getSession()` sem verificação e `user_metadata` não bastam. O futuro adapter
+deverá vincular `session_id` e `sub` verificados ao **mesmo token** cuja identidade
+foi autenticada, sem fazer duas leituras de sessão que possam trocar de usuário
+durante refresh. Um UUID aleatório do cliente/cookie não prova essa ligação.
+Access/refresh token, cookie e assinatura não serão persistidos nem logados.
+
+O [contrato de sessões do Supabase](https://supabase.com/docs/guides/auth/sessions)
+relaciona `session_id` à sessão Auth. Logout remove essa sessão, mas um JWT pode
+continuar utilizável até expirar; presença da linha também não prova validade
+temporal completa. Assinatura válida, expiração do token e sessão ainda válida
+são verificações distintas. Portanto não se promete revogação imediata apenas
+com claims locais; tampouco se inventa TTL de contexto ou se altera configuração
+Auth para simular essa garantia.
+
+O [guia SSR atual](https://supabase.com/docs/guides/auth/server-side/advanced-guide)
+recomenda `getUser()` quando importa detectar sessão encerrada. Isso orienta o
+adapter mínimo, mas não homologa a revogação no projeto por inferência. Logout,
+refresh, inactivity/single-session e binding do mesmo JWT ainda precisam de
+ensaio Auth contido antes de consumidor ou ponte SQL; nenhum foi feito aqui.
+
+MCP somente metadados, DEV e PROD: `auth.sessions.id/user_id` são UUID não NULL;
+`not_after` é timestamptz nullable; a FK de usuário aponta para `auth.users` com
+CASCADE. `service_role` **não possui SELECT** nessa tabela em ambos os destinos.
+Nenhuma linha de sessão/usuário foi lida. Não criar FK RESTRICT do contexto para
+a sessão efêmera, pois impediria o lifecycle de logout/limpeza. O histórico pode
+reter sua referência restrita sem reter credenciais. Antes do SQL, fechar uma
+ponte mínima de validade que não exponha `auth.sessions`: autenticação confiável
+do mesmo request e, se necessária a checagem de revogação no banco, função
+privada estreita que só responde sobre o par sessão/UUID Auth autenticado.
+Não abrir SELECT da tabela inteira nem usar presença/not_after isolados como
+substitutos da validade Auth. Ownership/ACL e concorrência com logout/refresh
+precisam de ensaio próprio; esta especificação não concede acesso a Auth.
+
+### Comandos reais e limites de atomicidade existentes
+
+| Fluxo e evidência atual | Ponto proposto para emissão/fim, sem ativar agora |
+|---|---|
+| Recebimento: `conferencia-volumes.ts:20–66` chama `conferir_recebimento_item` e só depois registra atividade. O SQL canônico `20261103125021_recebimento_conferir_todos.sql:19–43` mantém Matic/RLS e locks pai→item→volumes. Timer/atividade posterior não identifica o conferente nem é transação do delta. | Um delta/conferência **aceito** pode gerar o recibo do ator e recebimento na mesma transação do comando. Não inserir recibo autorizador depois do commit, nem devolver erro para induzir repetição de delta já salvo. Fechar/cancelar invalida a etapa. Preservar `authenticated`, whitelist/RLS e os locks existentes; não trocar o caller por serviço só para acomodar contexto. |
+| Prancheta: `FichaPageClient.tsx:720–743` possui auto-início; POST `atendimentos/rascunhos/route.ts:152–275` insere rascunho ou devolve existente por `draftClientId`. PATCH `[id]/rascunho/route.ts:197–214` grava dados/atividade com versão; conclusão `[id]/concluir/route.ts:200–210` chama RPC. | Auto-início por mount/cache, replay do rascunho existente e simples renovação de timestamp não são comprovação suficiente de trabalho iniciado. Instrumentar comando deliberado de domínio, confirmado com efeito/versão no servidor, antes de habilitar continuidade. Encerrar no commit da conclusão e negar ao prazo real expirado, respeitando autor/unidade/prazo atuais. Não substituir cinco dias por um TTL novo. |
+| Pedidos: `server/contexto.ts:162–177` aplica janela antes do pedido; `repositorio.ts:330–436` usa RPCs por fornecedor e versão. `decorisi-handlers.ts:68–100` valida escopo/autoria, cria com idempotency key e fecha pela cotação; `status-handlers.ts:93–123` valida estado/versão/perfil antes da transição. | Criar/editar um RASCUNHO comercial com efeito aceito é candidato ao recibo da **etapa de venda**. Replay de chave antiga não cria novo ator/sessão. Fechamento da venda encerra esse contexto no mesmo commit; etapa de Gestão/Pós-venda exige autorização/início próprios. Não herdar o recibo comercial para avançar status posterior. |
+
+São pontos candidatos, não equivalência já demonstrada. Nenhum histórico antigo
+contém automaticamente sessão e snapshot temporal suficientes; não haverá
+backfill pelo status/created_at/última atividade. Antes de cada adapter, conferir
+SQL efetivo, relações e writers concorrentes no destino via MCP, preservando
+as regras e respostas já aprovadas. Nos caminhos com múltiplas escritas HTTP,
+uma chamada posterior `registrar_contexto` não torna o conjunto atômico.
+
+### Registro e protocolo propostos
+
+Cada recibo futuro precisa de: identificador imutável do comando/evento;
+UUID público do ator e sujeito Auth correspondente; referência verificada da
+sessão; módulo/atividade/entidade/etapa e unidade aplicável; instante de aceite
+do servidor; origem por ID e snapshot da data BRT/intervalo que autorizou o
+início; versão/efeito de domínio confirmado; encerramento/revogação explícitos.
+O ID recebido no body apenas identifica uma tentativa, nunca autoriza nada.
+Fatos atuais de domínio e gates não viram um snapshot permanente de permissões.
+FKs de atores/origens e lifecycle da entidade precisam de prova de compatibilidade
+antes do schema; não reproduzir o bloqueio de operações legadas discutido em C.
+
+Protocolo mínimo a ensaiar antes do consumidor:
+
+1. Autenticar o request e confirmar mesma identidade/sessão; carregar gates
+   atuais e escopo autorizado, mantendo whitelist/sigilo/unidade/autoria/prazo.
+2. No comando transacional, sob locks coerentes com o domínio e a origem,
+   revalidar início permitido no instante de aceite. Um preflight HTTP anterior
+   ao cutoff não autoriza commit de novo início aceito depois do limite.
+3. Efetivar domínio + recibo + auditoria juntos. Falha antes do commit reverte
+   todos; se o domínio já foi salvo pelo contrato antigo, não inventar recibo
+   retroativo. Rollout não pode prometer continuidade nesse caminho ainda não
+   instrumentado nem ativar cutoff novo que interrompa trabalhos legítimos.
+4. Repetição da mesma operação deve reconciliar o recibo/resultado original,
+   sem trocar ator/sessão/etapa, renovar início ou repetir delta. Fingerprint
+   conflitante é conflito explícito. CAS de revisão sozinho não é idempotência:
+   após resposta perdida, ler/reconciliar antes de novo comando, sem apenas
+   renovar a revisão e reenviar cegamente.
+5. Ao continuar fora da faixa, exigir o recibo do mesmo ator/sessão/escopo e
+   estado atual ainda válido. GET/polling podem consultar contexto existente,
+   mas não criam/renovam início. Outra sessão não herda automaticamente o
+   contexto; retomada/abandono entre sessões/dias permanece gate operacional
+   descrito acima, sem inferir regra nova de transferência ou duração.
+6. Conclusão/revogação/saída da etapa e perda dos gates invalidam a continuidade;
+   edição normal de horário e expiração natural preservam aceite histórico
+   confiável, conforme o avaliador puro. Logout/remoção de sessão precisa da
+   verificação adequada, sem converter histórico apagado em autorização.
+
+Aceite futuro inclui rollback em cada escrita; cutoff durante espera por lock;
+revogação/edição da origem concorrentes; comando repetido/resposta perdida;
+mesmo usuário em sessão diferente; sessão revogada/ausente; contexto de outro
+ator/unidade/entidade/etapa; mount/cache/GET/no-op sem recibo; conclusão por
+outro writer; falha Auth/leitura sem grant; referências/histórico preservados
+na limpeza. Primeiro local PG17 e depois DEV real com cleanup verificável;
+nenhum ensaio desses foi executado nesta etapa documental. Sem consumidor,
+cron/middleware/guards permanecem como estão. Nenhuma migration nova foi gerada.
+O avaliador puro atual não recebe/verifica sessão; o futuro adapter deve provar
+esse vínculo antes de entregar um contexto à função. Esta seção não altera os
+tipos congelados nem afirma que a verificação já está implementada.

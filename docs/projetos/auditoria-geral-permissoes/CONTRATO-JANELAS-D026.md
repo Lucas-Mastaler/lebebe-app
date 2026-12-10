@@ -227,9 +227,9 @@ fluxo e a distinção entre continuação e retomada de atividade abandonada. N�
 há nova decisão pendente sobre a direção de horário aprovada; isso não autoriza
 inferir duração, pessoas, contexto ou concessões ausentes nos dados atuais.
 
-## Limites desta entrega
+## Limites da investigação inicial
 
-Somente este documento foi criado na nova worktree. Sem runtime, migration,
+Na investigação inicial, somente este documento foi criado na nova worktree. Sem runtime, migration,
 env/dependências, Auth, grants, fixtures remotas, providers, browser, commit ou
 push nessa frente. Nenhum cron/guard foi desativado. As consultas MCP foram
 somente leitura; não demonstram um operador real concluindo fora do horário.
@@ -244,3 +244,54 @@ de superadmin. DEV fixa `search_path` no trigger. Fixture PGlite com referência
 qualificadas não prova essa compatibilidade PROD. Nenhum SQL CON-001 foi alterado
 por esta investigação; aplicação DEV e eventual correção/release são do agente
 principal e não autorizam publicação por arrasto.
+
+## Checkpoint 10/12/2026 — avaliador puro, ainda isolado
+
+`src/lib/auth/avaliador-temporal.ts` define contratos TypeScript **propostos** e
+`avaliarAcessoTemporal`; nenhum schema/guard/cron/API foi conectado ou alterado.
+O relógio é obrigatório e fornecido pelo servidor futuro; não usa `Date.now()`
+implícito. Reutiliza `getTipoJanelaAtual` e `getHoraLocalString` existentes, sem
+chamar a factory Supabase importada pelo módulo antigo. O intervalo privado do
+legado não é exportado: a mesma comparação `[início,fim)` é centralizada no novo
+avaliador, sem extrair/refatorar o core operacional nesta etapa.
+
+O resultado distingue acesso por perfil/ampliação, que permite iniciar no escopo
+pedido, de continuidade, que nunca permite iniciar outra atividade. Os
+requisitos atuais são decisões confiáveis já verificadas pelo caller; sigilo,
+whitelist, unidade/autoria, prazo, estado e capacidades não são recalculados por
+listas de perfis dentro do avaliador. O bypass de horário de superadmin continua
+no guard legado: esta função isolada trata usuários sujeitos a perfil/janela.
+
+O recibo de início requer evento/comando de domínio aceito, método de escrita,
+instante UTC canônico, autorização de início e janela aceita naquele instante,
+com data BRT e referência de origem coerentes. Não há emissão de recibo/contexto
+nem aceitação de página aberta, GET/HEAD, polling ou apenas status aberto. Um
+adapter futuro deve carregar/verificar esses fatos no servidor; **objetos do
+browser com os mesmos campos não são prova**. O avaliador puro não demonstra
+que o registro existe no banco ou que um operador real iniciou a atividade.
+
+Persistência/adapters ainda necessários:
+
+- Normalizar timestamps lidos para `Date.toISOString()` sem inventar instante;
+  horas do contrato inicial são `HH:mm:ss`, inclusive fim `24:00:00`. Precisão
+  não suportada não pode ser truncada/arredondada para conceder mais tempo.
+- Distinguir falha de leitura de ausência; não preencher autorizador/vigência
+  em linha legada. A projeção só entrega contratos completos e é validada de
+  forma fechada, incluindo datas inexistentes, duplicatas e arrays esparsos.
+- Vincular ator/escopo e recibo ao comando transacional aceito. Não transformar
+  `fluxoAindaValido=true` vindo do body, de um GET ou do simples estado aberto
+  em comprovação. Autenticação e vínculo entre UUID Auth e usuário do aplicativo
+  são responsabilidades do adapter confiável.
+- Persistir origem e histórico suficientes para comprovar a janela na aceitação.
+  Alteração/revogação da origem não pode ser disfarçada de expiração natural.
+  Contexto baseado em ampliação precisa da origem preservada e não revogada;
+  faltar a origem nega. Expiração por data/hora barra novos inícios, preservando
+  somente a conclusão legitimamente comprovada e ainda válida.
+- Em horário normal, acesso regular continua sendo decidido por perfil/união:
+  contexto antigo não é a fonte desse acesso nem remove direitos regulares.
+  Fora do horário, nenhum contexto revogado/encerrado ou escopo/ator divergente
+  permite continuar. Não há TTL novo nem backfill.
+
+Os testes desta etapa são funções/fixtures locais com factory de transporte
+proibida. Integração, concorrência, persistência, cron, Auth real, browser e
+funcionários permanecem fora desse checkpoint; não é ativação nem release.

@@ -1,7 +1,7 @@
 {
   "dataOperacional": "2026-12-10",
   "decisao": "D-026",
-  "estado": "QA6029_PG17_APROVADA_C_PUBLICADO_SEM_ATIVACAO_REAL",
+  "estado": "QA941_PG17_APROVADA_UI_PREPARATORIA_SQL609_DEV12_SEM_ATIVACAO_REAL",
   "ativacaoReal": false,
   "migrationsProd": 4,
   "pedidos": {
@@ -291,14 +291,16 @@
     "skips": 0,
     "log": ".env.d026-final-node.log",
     "logSha256": "6d439169778b5b65450545ffb4e3d847208afce282c6c90084442d867c5d4dac",
-    "comandoProveniencia": "Coleta Root; comando anterior de41casos preservado em scriptsNodeHistorico."
+    "comandoProveniencia": "Coleta Root; comando anterior de41casos preservado em scriptsNodeHistorico.",
+    "marcoHistorico": "602907e4b;42casos não foram apresentados como nova execução na pipeline941."
   },
   "limites": [
-    "Totais dirigidos e ensaios repetidos se sobrepõem; não somar à geral nem dobrar60/61casos.",
-    "6254/0/8 é o código602907e4b emPG17.5;5869PG18 e41Node anteriores foram preservados como históricos.",
-    "Horário/sessão/UI precisam consumidores e homologação própria; página aberta não constitui início.",
-    "C publicou estrutura sem conceder direitos ou aplicar matriz; A6 positivo nativo/A3 URL/role-status trigger seguem com gates técnicos.",
-    "Logs pós-C são consultas amostrais com janela15min, não observação contínua.",
+    "Baterias dirigidas e repetições se sobrepõem; não somar à geral ou dobrar61SQL.",
+    "6316/0/8 refere-se a941PG17.5;6254/6029 e5869/062PG18 são históricos preservados.",
+    "UI preparatória152focais/58browser usa fixtures e não ativa consumidor/cron ou usuários reais.",
+    "C permanece com quatro migrations PROD e sete pacotes; A3 não publicado/URL pública pendente; A6 positivo nativo/A7 ensaio nativo e preflight próprios.",
+    "SQL609 posterior à geral aplicado sóDEV12; trigger e app intactos, não A7PROD.",
+    "Logs pós-C são amostrais com janela15min; não observação contínua.",
     "Ativação em funcionários continua reservada à revisão posterior."
   ],
   "consultaConfiguracoes": {
@@ -421,17 +423,17 @@
     }
   },
   "checksConjunto": {
-    "codigoBase": "602907e4b89875998ac82b4eef0bb47b44084946",
+    "codigoBase": "941c340f50d00164c73f3167315261ed50c60ffc",
     "geral": {
       "success": true,
-      "aprovados": 6254,
+      "aprovados": 6316,
       "falhas": 0,
       "skips": 8,
-      "arquivos": 396,
-      "inicioEpochMs": 1796880320773,
+      "arquivos": 397,
+      "inicioEpochMs": 1796886284547,
       "PGliteRuntime": "C:/workspace/permissoes-pg17-d026/runtime/package/dist/index.js",
       "postgresSimuladoVersion": "17.5",
-      "workers": 1,
+      "workers": 2,
       "skipsDetalhados": [
         {
           "arquivo": "consulta-datas-mere.test.ts",
@@ -466,7 +468,8 @@
           "caso": "Lua em Redis real isolado bloqueia concorrência, repetições, 21ª consulta e CNPJ bloqueado"
         }
       ],
-      "limiteVersao": "PGlite0.3.16/PG17.5 WASM um backend; não equivale a Auth/concorrência/cluster nativo PROD17.6."
+      "limiteVersao": "PGlite0.3.16/PG17.5 WASM um backend; não equivale a Auth/concorrência/cluster nativo PROD17.6.",
+      "arquivosProveniencia": "397 entradas testResults; numTotalTestSuites do reporter também conta suítes aninhadas."
     },
     "TypeScriptExitCode": 0,
     "lint": {
@@ -476,25 +479,22 @@
     "build": {
       "exitCode": 0,
       "next": "16.5.1",
-      "log": ".env.d026-final-integrado-build.log",
+      "log": ".env.d026-horarios-recuperacao-build.log",
       "TypeScriptIncluido": true
     },
+    "pipeline": ".env.d026-horarios-recuperacao-qa.json",
     "hashes": {
-      ".env.d026-final-geral-pg17.json": "49b0fad151917e4ce7284c85d22633424bd7c9d9cabb7bfb606ec426a8942c37",
-      ".env.d026-final-geral-pg17.log": "5556d78646b78749f48d3209e7197fc97a6b94a2e6b43f41bccfdc315e7ea478",
-      ".env.d026-final-lint.json": "64160600cd97de7195e9cfe07040566ed61d977bfb4e91ca989f5eaef062dcd1",
-      ".env.d026-final-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      ".env.d026-final-node.log": "6d439169778b5b65450545ffb4e3d847208afce282c6c90084442d867c5d4dac",
-      ".env.d026-final-integrado-build.log": "f5d0296b0620049955a32d98cad1aea57ce890769d29c28e2e2a593a7894720f"
+      ".env.d026-horarios-recuperacao-build.log": "a3bc6dd6867c34f949bdafe9e0dc80b1d083d60a3828b55f1ed6d08f5aa31cbe",
+      ".env.d026-horarios-recuperacao-geral.json": "30d5cbea856e7b15852fc26c2c22727787d3cf350e59521fa4dc26fdf30706f8",
+      ".env.d026-horarios-recuperacao-geral.log": "20e6c4f616c5879b6fedf1a91a1411b0cc088be19a33a56b6f8ab185ff85e3ac",
+      ".env.d026-horarios-recuperacao-lint.json": "1df1902c04a5ca2bfbaeb4c74e8ef30e9937d8e677aaff9d5fe360d75d9c3dd2",
+      ".env.d026-horarios-recuperacao-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      ".env.d026-horarios-recuperacao-qa.json": "f103d17a8188d492b3292bd9734dd1a38772004181a68ad6f14d338e9fb627df",
+      ".env.d026-horarios-recuperacao-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
-    "tentativaPreliminarPG18": {
-      "resultado": "Falhou no assert de versão SQL/engine; preservada como histórico, não falha funcional demonstrada nem ensaio17.5.",
-      "naoSomarBaterias": true,
-      "falhas": 1,
-      "classe": "Assert engine17 do ensaio AUT002, não falha funcional demonstrada."
-    },
-    "limiteEscopo": "Código602907e4b; UIhorários posterior em implementação DEV não é automaticamente coberta.",
-    "provaRoot": "verificacoes-integrado-final-d026.json"
+    "limiteEscopo": "Última geral941 inclui A3/UI preparatória; SQL609 posterior tem QA dirigida própria, não nova geral.",
+    "naoSomarHistoricosOuDirigidos": true,
+    "provaRoot": "verificacoes-integrado-horarios-recuperacao-d026.json"
   },
   "temporalPuro": {
     "commits": [
@@ -529,7 +529,7 @@
       "jsonSha256": "4a9f0ae78c415dcf6f621641e76a43adae91b62ac80ce9a7f9b2af520c6ef374"
     }
   },
-  "migrationsDEVContinuidade": 11,
+  "migrationsDEVContinuidade": 12,
   "pacotesPublicados": 7,
   "migrationsProdEscopo": "Somente quatro SQL C desta continuidade; não é contagem histórica total do projeto.",
   "checksConjuntoHistoricoPG18": {
@@ -689,8 +689,14 @@
       "sessaoHelperCasos": 53,
       "isolados": true,
       "consumidorOperacionalContinuidade": false,
-      "UI": "Implementação DEV local em andamento; não homologada por mera inclusão dos recortes.",
-      "semConcessaoOuAtivacaoReal": true
+      "UI": "Implementada e integrada941;152focais/58browser fixtures desktop/mobile,0chamadas reais,2capturas Root inspecionadas. Sem consumidor operacional.",
+      "semConcessaoOuAtivacaoReal": true,
+      "provaUI": "verificacoes-horarios-ui-d026.json",
+      "UICommitOrigem": "6fce5d14692d5c1370366ccdc8515d4179df947c",
+      "UIIntegrada": "941c340f5",
+      "casosFocaisUI": 152,
+      "browserCenariosFixture": 58,
+      "chamadasReaisBrowser": 0
     },
     "A6": {
       "commit": "641563999112e2badec05582dd637dba5be3f9da",
@@ -730,12 +736,102 @@
       "LEBEBE_APP_URLValor": "não confirmado",
       "NEXT_PUBLIC_APP_URL": "não apareceu na metadata listada; não prova ausência no runtime/build",
       "semResetReal": true,
-      "proximoCandidato": "Novo candidato sobre mainC em preparação; URL pública perguntada pelo Root de forma assíncrona, resposta pendente.",
+      "proximoCandidato": "Canônico3bf concluído e integrado3fc; QA própria4779/0/8 e geral941 distintas, publicação/URL pública continuam pendentes.",
       "setupPreTypecheckExitCode": 0,
-      "canonizacaoEnv": "Em implementação no novo candidato sobre mainC; não homologada pelo QA histórico A3."
+      "canonizacaoEnv": "Implementada e testada; origem runtime pública Production ainda não confirmada.",
+      "manifesto": "manifesto-release-a3-d026.json",
+      "candidato": "3bf89e0ba14af8919b823231d53bd4a74ccda166",
+      "integrado": "3fc779873",
+      "qaIsolada": {
+        "aprovados": 4779,
+        "falhas": 0,
+        "skips": 8,
+        "arquivos": 328,
+        "focaisIncluidos": 66,
+        "TypeScriptExitCode": 0,
+        "lint": {
+          "erros": 0,
+          "avisos": 60
+        },
+        "buildExitCode": 0
+      },
+      "publicado": false,
+      "emailRealEnviado": false,
+      "gateURLPublicaAsync": "Pergunta do Root sem resposta; não inferir valor, hardcode ou alterar env/settings."
     },
     "roleStatus": {
-      "bloqueioProd": "Trigger legado com usuarios_permitidos sem schema e search_path incompatível; não alterado em PROD."
+      "historicoD025": "Migration inicial DEV20261210024906 e prova original preservadas; path vazio herdado era incompatível com triggerPROD.",
+      "compatibilidadePosterior": {
+        "commit": "609c2f671a6dc45f239c23d624b0f6493c0eb8b6",
+        "arquivos": 2,
+        "SQLDirigidosPG17_5": 37,
+        "TypeScriptEscopadoExitCode": 0,
+        "lintErros": 0,
+        "peerAchados": 0,
+        "aplicacaoDEV": "20261210071635",
+        "RPCs": 2,
+        "security": "INVOKER",
+        "owner": "postgres",
+        "execute": "somente service_role",
+        "searchPath": [
+          "pg_catalog",
+          "public",
+          "pg_temp"
+        ],
+        "corposCanonicosPreservados": true,
+        "triggerLegadoIntacto": true,
+        "estadoUsuariosPreservado": true,
+        "SGI": {
+          "digestAntesDepois": "f51ea4d5a004948043fdddd9995a5d20",
+          "formula": "nova expanded; comparar somente antes/depois deste recorte, não45cc/bd49/C PROD"
+        },
+        "ensaioNativoRollback": {
+          "estado": "APROVADO_DEV17.12",
+          "escritasSinteticas": 2,
+          "auditoriasSinteticas": 2,
+          "rollbackSubtransacaoP0268": true,
+          "rollbackTotal": true,
+          "cleanupIndependenteZero": true,
+          "AuthHTTPReal": false,
+          "prova": "verificacoes-role-status-path-dev-d026.json"
+        },
+        "deltaFuncionalApp": false,
+        "sqlSha256GitLF": "316c9c28a9afb2325f5dd5c90a6be9b3cbc099e178f347a972b02d9e37d632ec"
+      },
+      "funcoesExistemPROD": false,
+      "aplicadoPROD": false,
+      "publicadoA7": false,
+      "proximoPasso": "QA/preflight da release A7 e preparação de AuthHTTP sintético autorizado com transporte e cleanup fechados; nenhum A7 PROD ainda.",
+      "provaCompatibilidadeDEV": "verificacoes-role-status-path-dev-d026.json",
+      "candidatoA7": {
+        "commit": "6c03686e7b8ff858fd560bd87573d8608519e37d",
+        "tree": "4445f418d4be6e5837430e26c7826e15e2f5ecb8",
+        "base": "a0c904edc5b77d9d153fa5b46dc0af1e087a46b2",
+        "paths": 6,
+        "focal": 116,
+        "geral": {
+          "pass": 4787,
+          "fail": 0,
+          "skip": 8,
+          "files": 328
+        },
+        "SQLExterno": {
+          "pass": 38,
+          "fail": 0,
+          "skip": 0,
+          "engine": "PG17.5",
+          "separadoDaGeral": true
+        },
+        "lint": {
+          "errors": 0,
+          "warnings": 60,
+          "baselineIdentica": true
+        },
+        "TypeScriptExit": 0,
+        "buildExit": 0,
+        "AuthHTTPReal": false,
+        "publicado": false
+      }
     }
   },
   "integracaoMainC": {
@@ -753,5 +849,136 @@
       "avisos": 0
     },
     "semRepetirQAApp": true
+  },
+  "checksConjuntoHistoricoPG17": {
+    "codigoBase": "602907e4b89875998ac82b4eef0bb47b44084946",
+    "geral": {
+      "success": true,
+      "aprovados": 6254,
+      "falhas": 0,
+      "skips": 8,
+      "arquivos": 396,
+      "inicioEpochMs": 1796880320773,
+      "PGliteRuntime": "C:/workspace/permissoes-pg17-d026/runtime/package/dist/index.js",
+      "postgresSimuladoVersion": "17.5",
+      "workers": 1,
+      "skipsDetalhados": [
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere resolve coordenadas por CEP + numero e nao tenta outras estrategias"
+        },
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere usa endereco completo quando CEP + numero nao encontra"
+        },
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere usa logradouro + numero + cidade + UF quando endereco completo nao encontra"
+        },
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere nao escolhe aleatoriamente quando CEP retorna multiplos candidatos"
+        },
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere rejeita lat/lng invalidos do geo_cache"
+        },
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere retorna geo_cache_nao_resolvido quando nenhuma estrategia encontra"
+        },
+        {
+          "arquivo": "drive-xml.integration.test.ts",
+          "caso": "Drive real: grava, verifica bytes, repete e reconhece FEITO sem duplicar"
+        },
+        {
+          "arquivo": "dfe-limites.integration.test.ts",
+          "caso": "Lua em Redis real isolado bloqueia concorrência, repetições, 21ª consulta e CNPJ bloqueado"
+        }
+      ],
+      "limiteVersao": "PGlite0.3.16/PG17.5 WASM um backend; não equivale a Auth/concorrência/cluster nativo PROD17.6."
+    },
+    "TypeScriptExitCode": 0,
+    "lint": {
+      "erros": 0,
+      "avisos": 59
+    },
+    "build": {
+      "exitCode": 0,
+      "next": "16.5.1",
+      "log": ".env.d026-final-integrado-build.log",
+      "TypeScriptIncluido": true
+    },
+    "hashes": {
+      ".env.d026-final-geral-pg17.json": "49b0fad151917e4ce7284c85d22633424bd7c9d9cabb7bfb606ec426a8942c37",
+      ".env.d026-final-geral-pg17.log": "5556d78646b78749f48d3209e7197fc97a6b94a2e6b43f41bccfdc315e7ea478",
+      ".env.d026-final-lint.json": "64160600cd97de7195e9cfe07040566ed61d977bfb4e91ca989f5eaef062dcd1",
+      ".env.d026-final-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      ".env.d026-final-node.log": "6d439169778b5b65450545ffb4e3d847208afce282c6c90084442d867c5d4dac",
+      ".env.d026-final-integrado-build.log": "f5d0296b0620049955a32d98cad1aea57ce890769d29c28e2e2a593a7894720f"
+    },
+    "tentativaPreliminarPG18": {
+      "resultado": "Falhou no assert de versão SQL/engine; preservada como histórico, não falha funcional demonstrada nem ensaio17.5.",
+      "naoSomarBaterias": true,
+      "falhas": 1,
+      "classe": "Assert engine17 do ensaio AUT002, não falha funcional demonstrada."
+    },
+    "limiteEscopo": "Código602907e4b; UIhorários posterior em implementação DEV não é automaticamente coberta.",
+    "provaRoot": "verificacoes-integrado-final-d026.json"
+  },
+  "horariosUI": {
+    "prova": "verificacoes-horarios-ui-d026.json",
+    "origem": "6fce5d14692d5c1370366ccdc8515d4179df947c",
+    "integracao": "941c340f5",
+    "qaFocal": {
+      "suites": 7,
+      "pass": 152,
+      "fail": 0,
+      "skip": 0,
+      "maxWorkers": 1,
+      "log": ".env.janelas-ui-test-final.log"
+    },
+    "browser": {
+      "exit": 0,
+      "cenarios": 58,
+      "desktop": 29,
+      "mobile": 29,
+      "errosJS": 0,
+      "chamadasReais": 0,
+      "proof": ".env.janelas-ui-browser.json",
+      "sha256": "5b1cbc3b45ed5df0249afc53f700d06d4e40bcfeffe387223a03dce825c3fbe5",
+      "log": ".env.janelas-ui-browser-final.log"
+    },
+    "RootInspecionouCapturas": 2,
+    "ativacaoOperacional": false
+  },
+  "dependenciasA3A7": {
+    "provaIgnorada": ".env.a3-dependencias-ro.json",
+    "sha256": "5b365c552f307a0c131566b1c2c2104bdfd9d995b381f7d61fa141af575f5675",
+    "lockSha256": "eb567bec6f09c4e619266c21710585fe7395e4a5672eee23274b2a9114d476de",
+    "auditProd": {
+      "info": 0,
+      "low": 0,
+      "moderate": 9,
+      "high": 8,
+      "critical": 0,
+      "total": 17
+    },
+    "auditCompleto": {
+      "info": 0,
+      "low": 1,
+      "moderate": 12,
+      "high": 15,
+      "critical": 0,
+      "total": 28
+    },
+    "URLsRemanescentesComparados": 67,
+    "URLsNovos": 0,
+    "URLsRemovidos": 0,
+    "atualizacoesExecutadas": false,
+    "riscoResidualAberto": true,
+    "limite": "Não contar escopos diferentes como alertas novos; zeroCritical não autoriza release/upgrade. Candidatas exigem aprovação e ensaio próprios.",
+    "refinamento": "Resend6.12.3 troca parser por postal-mime; mailparser3.9.11 ainda fixa transitivas afetadas. Nenhum DFE/Recebimento alterado.",
+    "prova": "verificacoes-dependencias-a3-a7-d026.json"
   }
 }

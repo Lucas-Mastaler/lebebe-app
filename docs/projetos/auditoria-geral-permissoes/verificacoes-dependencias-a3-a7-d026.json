@@ -1,0 +1,324 @@
+{
+  "objetivo": "RO dependencias A3 recuperacao e futuro A7 role/status",
+  "worktree": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-release-a3-canonica\\le-bebe",
+  "head": "3bf89e0ba14af8919b823231d53bd4a74ccda166",
+  "lockSha256": "eb567bec6f09c4e619266c21710585fe7395e4a5672eee23274b2a9114d476de",
+  "lockPrimarioSha256": "eb567bec6f09c4e619266c21710585fe7395e4a5672eee23274b2a9114d476de",
+  "entradas": {
+    "producao": {
+      "info": 0,
+      "low": 0,
+      "moderate": 9,
+      "high": 8,
+      "critical": 0,
+      "total": 17
+    },
+    "incluindoDev": {
+      "info": 0,
+      "low": 1,
+      "moderate": 12,
+      "high": 15,
+      "critical": 0,
+      "total": 28
+    },
+    "somenteCompleta": [
+      "@babel/core",
+      "@humanfs/node",
+      "@vitest/mocker",
+      "ajv",
+      "browserslist",
+      "flatted",
+      "js-yaml",
+      "picomatch",
+      "vite",
+      "vitest",
+      "zod"
+    ],
+    "conceito": "Contagens de entradas de pacotes/cadeias no npm audit, nao numero de CVEs nem exploracoes."
+  },
+  "baseline": {
+    "documento": "docs/projetos/auditoria-geral-permissoes/DEPENDENCIAS.md",
+    "json": "triagem-dependencias-20261209.json",
+    "historica": {
+      "total": 23,
+      "critical": 2,
+      "high": 11,
+      "moderate": 10
+    },
+    "vigenteRegistrada": {
+      "total": 17,
+      "critical": 0,
+      "high": 8,
+      "moderate": 9
+    },
+    "comparacaoURLs": [
+      {
+        "pacote": "brace-expansion",
+        "urlsAntigos": 7,
+        "urlsAtuais": 7,
+        "urlsAdicionados": [],
+        "urlsRemovidos": []
+      },
+      {
+        "pacote": "gaxios",
+        "urlsAntigos": 0,
+        "urlsAtuais": 0,
+        "urlsAdicionados": [],
+        "urlsRemovidos": []
+      },
+      {
+        "pacote": "glob",
+        "urlsAntigos": 2,
+        "urlsAtuais": 2,
+        "urlsAdicionados": [],
+        "urlsRemovidos": []
+      },
+      {
+        "pacote": "google-auth-library",
+        "urlsAntigos": 0,
+        "urlsAtuais": 0,
+        "urlsAdicionados": [],
+        "urlsRemovidos": []
+      },
+      {
+        "pacote": "linkify-it",
+        "urlsAntigos": 2,
+        "urlsAtuais": 2,
+        "urlsAdicionados": [],
+        "urlsRemovidos": []
+      },
+      {
+        "pacote": "lodash",
+        "urlsAntigos": 2,
+        "urlsAtuais": 2,
+        "urlsAdicionados": [],
+        "urlsRemovidos": []
+      },
+      {
+        "pacote": "mailparser",
+        "urlsAntigos": 1,
+        "urlsAtuais": 1,
+        "urlsAdicionados": [],
+        "urlsRemovidos": []
+      },
+      {
+        "pacote": "minimatch",
+        "urlsAntigos": 2,
+        "urlsAtuais": 2,
+        "urlsAdicionados": [],
+        "urlsRemovidos": []
+      },
+      {
+        "pacote": "node-forge",
+        "urlsAntigos": 22,
+        "urlsAtuais": 22,
+        "urlsAdicionados": [],
+        "urlsRemovidos": []
+      },
+      {
+        "pacote": "nodemailer",
+        "urlsAntigos": 20,
+        "urlsAtuais": 20,
+        "urlsAdicionados": [],
+        "urlsRemovidos": []
+      },
+      {
+        "pacote": "qs",
+        "urlsAntigos": 4,
+        "urlsAtuais": 4,
+        "urlsAdicionados": [],
+        "urlsRemovidos": []
+      },
+      {
+        "pacote": "resend",
+        "urlsAntigos": 0,
+        "urlsAtuais": 0,
+        "urlsAdicionados": [],
+        "urlsRemovidos": []
+      },
+      {
+        "pacote": "rimraf",
+        "urlsAntigos": 0,
+        "urlsAtuais": 0,
+        "urlsAdicionados": [],
+        "urlsRemovidos": []
+      },
+      {
+        "pacote": "source-map-js",
+        "urlsAntigos": 1,
+        "urlsAtuais": 1,
+        "urlsAdicionados": [],
+        "urlsRemovidos": []
+      },
+      {
+        "pacote": "svix",
+        "urlsAntigos": 0,
+        "urlsAtuais": 0,
+        "urlsAdicionados": [],
+        "urlsRemovidos": []
+      },
+      {
+        "pacote": "uuid",
+        "urlsAntigos": 1,
+        "urlsAtuais": 1,
+        "urlsAdicionados": [],
+        "urlsRemovidos": []
+      },
+      {
+        "pacote": "ws",
+        "urlsAntigos": 3,
+        "urlsAtuais": 3,
+        "urlsAdicionados": [],
+        "urlsRemovidos": []
+      }
+    ],
+    "novosNomesProd": [],
+    "limite": "Compara snapshots locais fornecidos; nao afirma advisories futuros imutaveis nem que todo uso e seguro."
+  },
+  "altosProd": [
+    {
+      "cadeia": "google-auth-library > gaxios > rimraf > glob > minimatch",
+      "candidata": "2.1.7, ainda sem ensaio",
+      "instalada": "2.0.2",
+      "rangeAgregado": ">=2.0.0 <2.1.7",
+      "pacote": "brace-expansion",
+      "uso": "Expansao de globs; nenhum glob controlado por input A3/A7 identificado",
+      "fontes": [
+        "https://github.com/advisories/GHSA-qhr7-859c-m2p7",
+        "https://github.com/advisories/GHSA-q2hr-2g5m-vwhr"
+      ]
+    },
+    {
+      "cadeia": "resend > mailparser",
+      "candidata": "5.0.2 via pai compativel, nao override cego",
+      "instalada": "5.0.0",
+      "rangeAgregado": "<=5.0.1",
+      "pacote": "linkify-it",
+      "uso": "SDK carrega linkifier; .match/.test vulneraveis sao usados no parse de email recebido, nao em emails.send observado",
+      "fontes": [
+        "https://github.com/advisories/GHSA-v245-v573-v5vm"
+      ]
+    },
+    {
+      "cadeia": "recharts",
+      "candidata": "4.18.0 via pai compativel, sem ensaio",
+      "instalada": "4.17.23",
+      "rangeAgregado": ">=4.0.0 <=4.17.23",
+      "pacote": "lodash",
+      "uso": "Graficos usam lodash/find, every, throttle etc.; _.template/imports com chaves nao confiaveis nao identificado em A3/A7",
+      "fontes": [
+        "https://github.com/advisories/GHSA-r5fr-rjxr-66jc",
+        "https://github.com/advisories/GHSA-f23m-r3pf-42rh"
+      ]
+    },
+    {
+      "cadeia": "resend",
+      "candidata": "3.9.11 historica NAO encerra cadeia: pin linkify-it5.0.1 e nodemailer9.0.1 continuam afetados",
+      "instalada": "3.9.1",
+      "rangeAgregado": "<=3.9.10 (inclui cadeia)",
+      "pacote": "mailparser",
+      "uso": "Import estatico pelo SDK; simpleParser encontrado em receiving.forwardPassthrough, nao em emails.send",
+      "fontes": [
+        "https://github.com/advisories/GHSA-7gmj-h9xc-mcxc",
+        "https://github.com/advisories/GHSA-v245-v573-v5vm"
+      ]
+    },
+    {
+      "cadeia": "direta",
+      "candidata": "1.4.4 em recorte DFE proprio autorizado, certificados sinteticos e paridade antes de runtime",
+      "instalada": "1.4.0",
+      "rangeAgregado": "<=1.4.3",
+      "pacote": "node-forge",
+      "uso": "DFE chama asn1.fromDer e pkcs12FromAsn1, primitivas afetadas. Entrada PFX vem de env e tem limite100k; nao e prova de mitigacao nem upload publico demonstrado. Fora do delta A3/A7",
+      "fontes": [
+        "https://github.com/advisories/GHSA-jc66-7q78-782g",
+        "https://github.com/advisories/GHSA-rhr8-3pm8-cq29",
+        "https://github.com/advisories/GHSA-w73w-hhm4-q25p"
+      ]
+    },
+    {
+      "cadeia": "resend > mailparser",
+      "candidata": "Nao instalar isoladamente: salto major10.1.4 e pins do pai; preferir analisar Resend em pacote separado",
+      "instalada": "7.0.11",
+      "rangeAgregado": "<=10.1.3",
+      "pacote": "nodemailer",
+      "uso": "Mailparser usa addressparser; nao foi encontrado transporter/sendMail SMTP proprio em A3. Resend send realiza POST JSON via fetch, sem parsing/composicao MIME local observado",
+      "fontes": [
+        "https://github.com/advisories/GHSA-p6gq-j5cr-w38f",
+        "https://github.com/advisories/GHSA-v53p-9fqp-m79j",
+        "https://github.com/advisories/GHSA-85x2-q946-cp5h"
+      ]
+    },
+    {
+      "cadeia": "next > postcss; tambem @tailwindcss/node no lock",
+      "candidata": "1.2.2 via pai compativel; ensaio build/CSS e audit separado",
+      "instalada": "1.2.1",
+      "rangeAgregado": ">=1.0.0 <1.2.2",
+      "pacote": "source-map-js",
+      "uso": "Pipeline sourcemap/CSS; nao identificado carregamento de source map nao confiavel em A3/A7",
+      "fontes": [
+        "https://github.com/advisories/GHSA-68fv-2mgg-jv7q"
+      ]
+    },
+    {
+      "cadeia": "@supabase/supabase-js2.93.3 > @supabase/realtime-js2.93.3",
+      "candidata": "8.23.0 pela faixa8.x compativel, apenas proposta; regressao Auth/SSR/RPC/realtime se usado e novo audit",
+      "instalada": "8.19.0",
+      "rangeAgregado": ">=8.0.0 <8.23.0",
+      "pacote": "ws",
+      "uso": "Supabase instancia RealtimeClient mas connect separado. A7 usa rpc -> rest.rpc -> HTTP/rpc; busca estatica de app channel/subscribe/realtime vazia. Nao e prova de ausencia global/exploracao",
+      "fontes": [
+        "https://github.com/advisories/GHSA-58qx-3vcg-4xpx",
+        "https://github.com/advisories/GHSA-96hv-2xvq-fx4p",
+        "https://github.com/advisories/GHSA-37g9-w4hg-h9qr"
+      ]
+    }
+  ],
+  "A3": {
+    "rota": "src/app/api/auth/recuperar-senha/route.ts:68",
+    "helper": "src/lib/email/resend.ts:9",
+    "sdk": "node_modules/resend/dist/index.mjs:654",
+    "fluxo": "emails.send -> create -> parseEmailToApiOptions -> resend.post /emails -> fetch JSON",
+    "parser": "index.mjs:1 import estatico; simpleParser apenas forwardPassthrough:590",
+    "conclusao": "Sem novo delta de lock ou chamada as funcoes afetadas demonstrada pelo recorte A3. Residuos permanecem abertos; zero critical nao aprova release por si."
+  },
+  "A7": {
+    "fontePrimario": "src/lib/superadmin/role-status-usuario-legado.ts:18",
+    "fluxo": "guards Auth/preflights -> createServiceClient().rpc -> PostgREST HTTP",
+    "sdk": "SupabaseClient.ts:291; RealtimeClient.ts:179-193 nao chama connect",
+    "limite": "Nao executar RPC, Auth, SQL ou afirmar cobertura de todo aplicativo. Gates de SQL, guards e publicacao A7 independem desta triagem."
+  },
+  "propostaSeletiva": {
+    "resend": "6.9.1 ->6.12.3 somente se nova aprovacao de dependencia: troca mailparser por postal-mime2.7.4, svix1.92.2, enginesNode>=20; nova auditoria da closure e mocks enviarEmail/payload/erros/SDK real sem chave ou envio real.",
+    "forge": "1.4.4 separada de A3, sem alterar DFE nesta frente; sintese de certificados e contratos antes de qualquer runtime.",
+    "outros": "Ws8.23.0/source-map1.2.2/lodash4.18.0/brace2.1.7 sao candidatas fora de ranges conhecidos, nao instaladas/testadas/aprovadas. Sem audit fix --force, overrides globais ou upgrades por arrasto.",
+    "gate": "Triagem nao acrescenta bloqueio tecnico novo comprovado para A3/A7; decisao de release deve registrar risco residual17 e demais gates, sem declarar seguro por zeroCritical."
+  },
+  "fontesOficiais": [
+    "https://registry.npmjs.org/resend/6.12.3",
+    "https://registry.npmjs.org/mailparser/3.9.11",
+    "https://registry.npmjs.org/node-forge/1.4.4"
+  ],
+  "audits": [
+    {
+      "path": ".env.a3-audit.json",
+      "sha256": "568f82944b7dfced768c3d602446218c775dedafc9c99cca4731f6df6f2a1830"
+    },
+    {
+      "path": ".env.a3-audit-prod.json",
+      "sha256": "e6dd45c6cb1ee815d8fe85cebd0b2cfa00a8c9e77d18a1fe48a1a53cf0379cf2"
+    }
+  ],
+  "metodo": [
+    "Leitura de dois npm audit JSON existentes, package-lock, npm ls --omit=dev --all e fontes/SDK instalados.",
+    "GET docs/advisories oficiais e npm view metadata readonly; sem instalar/atualizar pacotes.",
+    "Nenhum exploit, email, Auth, DML, DDL, provedor, build, suite geral ou mudanca de fonte/lock/env/Prod.",
+    "A3 build executado por outro agente; esta frente nao interfere."
+  ],
+  "limites": [
+    "Analise estatica dirigida, sem experimento de exploracao ou garantia de alcance negativo global.",
+    "Candidatas dependem de autorizacao de versao, closure nova, peer review e QA proprio.",
+    "Matriz/catalogo/DFE/Recebimento e atualizacoes alemNext/imagens permanecem fora de escopo."
+  ],
+  "proofOrigemSha256": "5b365c552f307a0c131566b1c2c2104bdfd9d995b381f7d61fa141af575f5675"
+}

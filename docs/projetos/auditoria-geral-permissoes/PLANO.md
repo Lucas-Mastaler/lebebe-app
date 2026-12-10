@@ -10,13 +10,16 @@ As restrições históricas abaixo são lidas à luz da autorização mais recen
 
 - [x] Registrar as decisões humanas sobre continuidade, exceções de horário, Pedidos, laboratórios, desativação e concessões iniciais editáveis; ativação real permanece posterior.
 - [x] Atualizar contratos/matriz/proposta/aceite D-026;460células preservadas, proposta92/88valores+4Ptécnicos porperfil/zerodependênciasinválidas, gerador seminferência de direitos. Nenhuma carga real.
-- [ ] Implementar evidência de operação iniciada/continuidade delimitada e ampliação individual com vigência, autorizador, auditoria e expiração; nenhuma liberação geral por página aberta.
-- [x] Implementar localmente avanço por etapa D-013/cba6cfce4,282dirigidos/TS/lint aprovados, rascunho/Decorisi/cancelamento/custos/polling preservados; geral/build do integrado cobertos pelo QA6029, publicação funcional própria continua pendente.
-- [x] Integrar seiscontroles aprovados, consulta ConfigDatas e custos no mesmo resolvedor UI/API, fechando92registros candidatos; configuração editável e sigilo/whitelist/gates preservados. QA602907e4b:6.254/0/8 em396arquivosPG17.5,42Node,TS0/lint0erros59avisos/build0; sem ativação real.
+- [ ] Integrar evidência de comando efetivamente aceito, ator/entidade/etapa/sessão e consumidores de continuidade; persistência/API/UI de ampliação estão preparadas nos recortes abaixo, sem liberação por página aberta.
+- [x] Implementar localmente avanço por etapa D-013/cba6cfce4,282dirigidos/TS/lint aprovados e contratos preservados; geral/build do integrado cobertos pela QA941, publicação funcional própria continua pendente.
+- [x] Integrar seiscontroles, consulta ConfigDatas e custos no mesmo resolvedor UI/API,92registros candidatos. Última geral941:6.316/0/8 em397arquivosPG17.5,TS0/lint0erros59avisos/build0;6029=6.254 e062=5.869 são históricos separados, sem ativação real.
 - [x] Implementar bloqueios dos quatro laboratórios no servidor, inclusive middleware exato Datas:44dirigidos/peerRO/lint semerros, componentes operacionais intactos. A4 publicado emPR9/mainf564/deploymentREADY, pós-check4labs404/Auth200/logs0; semDDL/rollback.
 - [x] Revalidar lifecycle/compatibilidade/ACL/recuperação de C:60SQLPG17.5,208decisõesporfase/112deps,4blobsGitLF e QA4.731/0/8+TS/lint/build. Publicado PR11/maina0c904edc/READY,4PRODmigrations conferidas e pós-check amostral aprovado; zero grants/modoaplicado.
-- [x] Regredir/preparar/publicar sete pacotes A/B1/A2/B2–B5/A4/A5/C sob gates próprios, sem ativação automática da matriz. Onze migrations DEV da continuidade e quatro PROD exclusivamenteC, sem rollback executado.
-- [ ] Fechar positivos nativos/aceite próprio A6 e URL efetiva A3; manter role/status bloqueado pelo trigger PROD e consumidores de horário/sessão em homologação DEV.
+- [x] Regredir/preparar/publicar sete pacotes A/B1/A2/B2–B5/A4/A5/C sob gates próprios, sem ativação automática da matriz. Doze migrations DEV e quatro PROD exclusivamenteC, sem rollback de publicação executado.
+- [x] Preparar UI individual de ampliações em DEV local/SA/alvos sintéticos, mesmo parser, sem consumidores:7arquivos/6fce5d146 integrados941c340f5;152focais/58browser mocks desktop/mobile, duas capturas inspecionadas, zero chamadas reais.
+- [x] Canonizar A3 em3bf e integrar3fc:66focais/4.779isolados/TS/lint/build aprovados; não publicar nem enviar email até confirmar URL pública e gates próprios.
+- [x] Preparar/revisar SQL role/status609c2f671:37SQLPG17.5/TSescopado/lint0/peer; aplicar exclusivamenteDEV20261210071635 com pós-DDL, sem alterar trigger/corpos do app. Ensaio nativo rollback aprovado/limpo, A7/PROD ainda sujeitos a QA/preflight de release.
+- [ ] Fechar positivo nativo/aceite A6, resposta de URL pública efetiva A3 e preflight/QA de release A7 após ensaio nativo SQL609 DEV aprovado; manter consumidores de horário/sessão sem ativação até homologação própria.
 
 - [x] Integrar os recortes confirmados 4D/4E/4F/4G ao mesmo resolvedor, com entrada explícita, whitelists e regras operacionais preservadas.
 - [x] Ensaiar/aplicar individualmente em DEV OS com versão, criação atômica/idempotente e controle administrativo transacional; preparar a conferência canônica ausente sem replay.
@@ -39,7 +42,7 @@ As restrições históricas abaixo são lidas à luz da autorização mais recen
 - [x] Aprovar TypeScript/lint/geral/build do integrado83/RPCs/writer:5.456/0/8,27Node,TS0/lint0erros59avisos/build completo; proposta83 regenerada. Atualização documental/PR em fechamento.
 - [x] Extrair/publicar A2 pela PR7/mainc746 sem CON-009/gates DEV/DDL;4.658/0/8,TS/lint/build/Preview/smoke e pós-check Auth/adminAPIs200/console0/logs0.
 - [x] Compor/publicar B2–B5 emPR8/mainc5acb6e9b:12arquivos,4.694/0/8,163dirigidos/TS/lint/build/Preview; pós-check autenticado de quatro rotas/logs amostrais, semDDL/rollback.
-- [x] Integrar/revisar/ensaiar CON-001 role/status emDEV:5554casosúnicos/0/8+TS/lint/build no recorte, migration20261210024906, ensaio service_role e rollback completo/resíduoszero. PROD bloqueado pela configuração do trigger antigo; não é claim global.
+- [x] Integrar/revisar/ensaiar CON-001 role/status inicial emDEV:5554casosúnicos/0/8+TS/lint/build no recorte, migration20261210024906 e rollback/resíduoszero. A limitação histórica do path PROD motivou o delta609 abaixo; não é claim global de todos writers.
 - [ ] CON-001 legado, CON-005/006, DES-002, homologação Matic representativa, provedores reais e versões de dependências continuam com gates próprios.
 
 Fundação estrutural autorizada em D-016. Interface administrativa isolada autorizada em D-017; D-020 autoriza integração funcional e aplicação somente em alvos sintéticos isolados. Checkbox concluído significa entrega verificada, não autorização de mudança futura. Não há estimativa de prazo. A fundação anterior está em FUNDACAO-IMPLEMENTADA.md; a entrega vigente D-020 está em CONTINUIDADE-D020.md. Propostas operacionais não aprovadas continuam propostas.

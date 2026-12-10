@@ -565,6 +565,39 @@ ativa. A ponte de validade SQL e os recibos transacionais continuam pendentes.
 A API de ampliações foi integrada em4c67b2606/602907e4b, com114casos dirigidos,
 exclusivamente DEV local, superadmin ativo e alvos sintéticos do manifesto
 validado. Usa as RPCs auditadas/CAS já ensaiadas em DEV; não altera guards,
-middleware, cron ou usuários reais. A tela administrativa está em preparação
-separada. Estes avanços não tornam implementado o protocolo de continuidade
-operacional especificado acima.
+middleware, cron ou usuários reais. Naquele marco, a tela administrativa ainda
+estava em preparação separada. Estes avanços não implementam o protocolo de
+continuidade operacional especificado acima.
+
+### Checkpoint posterior: UI preparatória validada, consumidores pendentes
+
+A UI individual6fce5d146 foi integrada em941c340f5. Reutiliza lista/diálogo de
+usuários e componentes DS existentes, sem editar Perfis, ui/* ou o catálogo. O
+servidor projeta somente operationalIds do mesmo parser de manifesto; a API
+revalida alvo/identidade e continua autoridade. Recurso indisponível fora de
+DEV local/superadmin ativo/alvos sintéticos, sem concessões ou Auth novos.
+Datas inicial/final, dias e horas preservam24:00 e segundos; autor/data/estado
+vêm do servidor. O DTO não expõe uma timeline de auditoria.409 preserva draft
+e bloqueia replay;503 ou resposta perdida exige GET de reconciliação, sem
+renovar revisão e repetir comando automaticamente. CAS não é recibo idempotente.
+
+QA própria:152focais em7suítes, TS/lint0 e58cenários headless(29desktop/29mobile),
+com Auth/SA/manifesto/permissões/HTTP declaradamente simulados,0chamadas reais.
+Root inspecionou duas capturas sintéticas sem achado. A geral integrada941
+posterior passou6.316/0/8 em397arquivosPG17.5,TS0/lint0erros59avisos/build0.
+Não somar dirigidos/browsers à geral nem equiparar fixtures a sessão/RPC reais.
+Ver [prova UI](verificacoes-horarios-ui-d026.json) e
+[consolidação](verificacoes-implementacoes-d026.json) e
+[QA941](verificacoes-integrado-horarios-recuperacao-d026.json).
+
+Não há consumidor operacional de horário ou continuidade, alteração de cron/
+middleware/guards, ativação em funcionários ou backfill. A próxima entrega
+continua sendo o contexto/recibo confiável ligado ao comando real e ao estado
+atual, com homologação por fluxo antes de bloquear novos inícios.
+
+Separadamente,609c2f671 adicionou somente SQL/teste de compatibilidade role/status
+após a QA941:37casosPG17.5/TSescopado/lint0/peer, trigger legado intacto. A12ª
+migration DEV20261210071635 fixou path pg_catalog/public/pg_temp nas duas RPCs
+INVOKER/service-only, preservando corpos e estado; ensaio nativo rollback
+ainda pendente. Não é aplicação/publicação A7 em PROD nem consumidor deste contrato.
+[Pós-DDL DEV da compatibilidade](verificacoes-role-status-path-dev-d026.json).

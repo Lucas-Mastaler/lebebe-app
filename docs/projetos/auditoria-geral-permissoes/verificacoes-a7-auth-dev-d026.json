@@ -12,12 +12,6 @@
     "passed": 101,
     "failed": 0
   },
-  "guardAndPackageTestsRoot": {
-    "passed": 122,
-    "failed": 0,
-    "source": "f4c110e85",
-    "log": ".env.a7-auth-integrado-node-pacotes.log"
-  },
   "packageGuardFix": {
     "commit": "e15523c53f85b25c8b46db1fa8ed45eb7c6325a9",
     "integrated": "0703847b6",
@@ -78,6 +72,182 @@
     "originalManifestPreserved": true
   },
   "nativeSqlProof": "verificacoes-role-status-path-dev-d026.json",
-  "releaseGate": "BLOQUEADO: causa transporte HTTP e execucao completa ainda nao confirmadas",
-  "productionChanges": 0
+  "releaseGate": "Auth HTTP DEV aprovado nesta nova execucao; causa inicial nao confirmada, evidencias preservadas; PROD sujeito a preflight/Preview/peer/rollback/monitoramento.",
+  "productionChanges": 0,
+  "guardAndPackageTestsRoot": {
+    "passed": 122,
+    "failed": 0,
+    "source": "f4c110e85",
+    "log": ".env.a7-auth-integrado-node-pacotes.log"
+  },
+  "anonymousDiagnostic": {
+    "source": "d2bb97555",
+    "scopeHash": "19c1eb102906b495da39de5913decd62c013761ff6f000a59f1fe80c94e9f553",
+    "authCreated": 0,
+    "setupExecuted": false,
+    "results": [
+      {
+        "step": "anon_role",
+        "status": 401
+      },
+      {
+        "step": "anon_status",
+        "status": 401
+      }
+    ],
+    "scopeConsumed": true,
+    "independentVerification": {
+      "limpeza_independente": {
+        "audits": 0,
+        "reservas": 0,
+        "authUsers": 0,
+        "fkResidual": 0,
+        "publicUsers": 0,
+        "authSessions": 0,
+        "profileResidual": 0,
+        "schemaUnchanged": true,
+        "outsideUsersUnchanged": true
+      }
+    },
+    "archive": ".env.a7-anon-tentativa2"
+  },
+  "thirdAttempt": {
+    "source": "d2bb97555",
+    "candidateUnchanged": true,
+    "setup": {
+      "moduleId": "ae8697dc-3732-41ac-8c52-88236078de1a",
+      "authUsers": 0,
+      "checkedAt": 1796894542001,
+      "scopeHash": "1f76b593667a428ec07db7b54eb4fc4c6a7e1962b9d58c8806b3ed4ac5aba655",
+      "schemaHash": "78e82d5ed7303109c2b1d900e8ef72ca",
+      "baselineUsersHash": "15cfca277f85c70a2c18bc5c9e9e2a8d",
+      "publicUsersCreated": 3,
+      "otherActiveSuperadmins": 1
+    },
+    "result": {
+      "etapa": "AUTH_LIMPO",
+      "httpEsperado": true,
+      "httpReconciliar": false,
+      "codigoFalha": null,
+      "diagnosticoFalha": null,
+      "falha": false,
+      "interrompido": false,
+      "logoutFalhas": 0,
+      "authDeleteFalhas": 0,
+      "authCriados": 2,
+      "authExcluidos": 2,
+      "authReconciliacaoPendente": 0,
+      "limpezaPublica": "ROOT_MCP_OBRIGATORIO",
+      "rollbackGlobalHTTP": false,
+      "auditorias": "Root deve conferir quatro eventos positivos e zero efeitos das negacoes pelo SQL separado."
+    },
+    "httpResults": [
+      {
+        "step": "anon_role",
+        "status": 401,
+        "expected": 401,
+        "accepted": true
+      },
+      {
+        "step": "anon_status",
+        "status": 401,
+        "expected": 401,
+        "accepted": true
+      },
+      {
+        "step": "comum_role",
+        "status": 403,
+        "expected": 403,
+        "accepted": true
+      },
+      {
+        "step": "comum_status",
+        "status": 403,
+        "expected": 403,
+        "accepted": true
+      },
+      {
+        "step": "sa_role",
+        "status": 200,
+        "expected": 200,
+        "accepted": true
+      },
+      {
+        "step": "restaurar_role",
+        "status": 200,
+        "expected": 200,
+        "accepted": true
+      },
+      {
+        "step": "sa_status",
+        "status": 200,
+        "expected": 200,
+        "accepted": true
+      },
+      {
+        "step": "restaurar_status",
+        "status": 200,
+        "expected": 200,
+        "accepted": true
+      }
+    ],
+    "createdAt": 1796894518927,
+    "expires": 1796898118927,
+    "reconciliation": {
+      "auditSummary": [
+        {
+          "acao": "ROLE_ALTERADA",
+          "role_nova": "superadmin",
+          "role_anterior": "user",
+          "marcadoresExatos": true
+        },
+        {
+          "acao": "ROLE_ALTERADA",
+          "role_nova": "user",
+          "role_anterior": "superadmin",
+          "marcadoresExatos": true
+        },
+        {
+          "acao": "USUARIO_BLOQUEADO",
+          "role_nova": null,
+          "role_anterior": "user",
+          "marcadoresExatos": true
+        },
+        {
+          "acao": "USUARIO_DESBLOQUEADO",
+          "role_nova": null,
+          "role_anterior": "user",
+          "marcadoresExatos": true
+        }
+      ],
+      "targetRestored": true,
+      "schemaUnchanged": true,
+      "commonAuditCount": 0,
+      "ownedPositiveAudits": 4,
+      "allOwnAuditReferences": 4,
+      "outsideUsersUnchanged": true
+    },
+    "cleanup": {
+      "cleanup_commit": {
+        "cleanupCommitted": true,
+        "independentVerificationRequired": true
+      }
+    },
+    "independentCleanup": {
+      "limpeza_independente": {
+        "audits": 0,
+        "reservas": 0,
+        "authUsers": 0,
+        "fkResidual": 0,
+        "publicUsers": 0,
+        "authSessions": 0,
+        "profileResidual": 0,
+        "schemaUnchanged": true,
+        "outsideUsersUnchanged": true
+      }
+    },
+    "serverAlreadyWarm": true,
+    "log": ".env.a7-auth-http-tentativa3.log",
+    "firstFailureNotReproduced": true
+  }
 }

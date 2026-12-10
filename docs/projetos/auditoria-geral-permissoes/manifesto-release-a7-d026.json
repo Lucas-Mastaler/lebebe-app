@@ -315,7 +315,8 @@
   "rootNativeProof": "verificacoes-role-status-path-dev-d026.json",
   "rootNativeSummary": "DEV2escritas/2audits emservice_role,subTXP0268/totalROLLBACK,negativasatoruser e4EXEC,revisaoSQLpinned/cleanupindep0;naoAuthHTTPreal",
   "publicacaoRoot": {
-    "estado": "PENDENTE_AUTH_HTTP_SINTETICO_E_PREFLIGHT_RELEASE",
+    "estado": "AUTH_HTTP_DEV_APROVADO_PENDENTE_PREFLIGHT_RELEASE",
+    "rootAuthProof": "verificacoes-a7-auth-dev-d026.json",
     "DDLPROD": false,
     "published": false
   }

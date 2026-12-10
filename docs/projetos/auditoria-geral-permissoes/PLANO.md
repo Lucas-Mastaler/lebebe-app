@@ -20,6 +20,7 @@ As restrições históricas abaixo são lidas à luz da autorização mais recen
 - [x] Canonizar A3 em3bf e integrar3fc:66focais/4.779isolados/TS/lint/build aprovados; não publicar nem enviar email até confirmar URL pública e gates próprios.
 - [x] Preparar/revisar SQL role/status609c2f671:37SQLPG17.5/TSescopado/lint0/peer; aplicar exclusivamenteDEV20261210071635 com pós-DDL, sem alterar trigger/corpos do app. Ensaio nativo rollback aprovado/limpo, A7/PROD ainda sujeitos a QA/preflight de release.
 - [ ] Fechar positivo nativo/aceite A6, resposta de URL pública efetiva A3 e preflight/QA de release A7 após ensaio nativo SQL609 DEV aprovado; manter consumidores de horário/sessão sem ativação até homologação própria.
+- [x] Homologar A7/AuthHTTPDEV no candidato6c: oito passos401/403/200 e quatro auditorias, restauração/cleanup independente zero; preservar primeira falha de transporte e diagnóstico anônimo separado. Não é publicação nem consumidor de horário.
 
 - [x] Integrar os recortes confirmados 4D/4E/4F/4G ao mesmo resolvedor, com entrada explícita, whitelists e regras operacionais preservadas.
 - [x] Ensaiar/aplicar individualmente em DEV OS com versão, criação atômica/idempotente e controle administrativo transacional; preparar a conferência canônica ausente sem replay.

@@ -48,6 +48,10 @@ CAScancelar974739d96 impede sobrescrever fechamento que venceu a disputa;13casos
 
 PermaneceEMEXECUÇÃO, com commits enviados àPR#4Draft. HoráriosAPI homologado14HTTP/4audits/cleanup0; falta consumidor operacional com continuidade real. Fechamento+pendência eCAScancelar implementados/testados, SQLpreparadoDEV; faltam positivoMaticlegítimo, concorrêncianativa e coordenação doswriters/recuperação. Semativaçãofuncionários ou nova publicaçãoPROD; aplicaçãoantiga compatívelcom funçãoDEVaditiva, sem restauração/reabertura.
 
+## Limite do positivo Matic
+
+Nova contagem MCPDEV:whitelistsCODE/SQL têm2entradascada,zeroemcomum;Authcorrespondente0 e cadastroativocorrespondente0. Login isolado não resolve. Equivalência autorizada de ambiente e autenticação legítima continuam gates, sem alterarwhitelist ou criaridentidadeoperacional para simular aprovação.
+
 ## Pendências reais e próximos passos
 
 - Integrar e homologar consumidores de horário/sessão e seu início persistido por comando real. A UI preparatória já passou QA local, mas fixtures não homologam sessão/ator/RPC reais nem continuidade fora do horário. Preservar conclusões legítimas e impedir novos inícios fora da janela.

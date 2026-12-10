@@ -200,5 +200,20 @@
     "rollback": "app anterior compativel; leave-additive semDROP/restore/reabertura",
     "productionApplied": false
   },
-  "rootGeneralProof": "verificacoes-integrado-fechamento-local-d026.json"
+  "rootGeneralProof": "verificacoes-integrado-fechamento-local-d026.json",
+  "nativeMaticGateFresh": {
+    "environment": "DEVlwsahhiivxewvwlctppx",
+    "method": "MCP_RO_aggregate_counts_no_identity_returned",
+    "counts": {
+      "commonEntries": 0,
+      "dbAllowlistEntries": 2,
+      "authUsersMatchingDB": 0,
+      "codeAllowlistEntries": 2,
+      "authUsersMatchingCode": 0,
+      "activePublicMatchingCode": 0
+    },
+    "whitelistChanged": false,
+    "authCreated": 0,
+    "consequence": "WhitelistCODEeSQLDEVdisjuntas;nenhumaAuthcorrespondente. Loginisoladonaodestravatestepositivo. Preservarwhitelistecontas;naomintaridentidadeoperacionalparaencenarpassagem."
+  }
 }

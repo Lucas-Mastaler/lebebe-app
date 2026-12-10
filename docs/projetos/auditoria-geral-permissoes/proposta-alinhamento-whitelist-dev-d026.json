@@ -1,0 +1,95 @@
+{
+  "status": "PROPOSTA_NAO_APLICADA_SEM_AUTORIZACAO_EXECUCAO",
+  "scope": "DEVonly exact2CODE=PROD,zeroAuthcreated,zerochangesCODEorPROD",
+  "sourceCode": "src/lib/auth/matic-emails.ts",
+  "sourceCodeSha256": "ece62c4ffa3734770ece5f21439e75e1a93c29e4326590d2f5d94ecf020f80ff",
+  "sourceDevMetadata": ".env.fechamento-local-helpers-dev.json",
+  "sourceProdMetadata": ".env.fechamento-local-helpers-prod.json",
+  "sourceGate": ".env.matic-gate-current-root.json",
+  "gate": {
+    "commonEntries": 0,
+    "dbAllowlistEntries": 2,
+    "authUsersMatchingDB": 0,
+    "codeAllowlistEntries": 2,
+    "authUsersMatchingCode": 0,
+    "activePublicMatchingCode": 0
+  },
+  "listCounts": {
+    "code": 2,
+    "prod": 2,
+    "oldDev": 2,
+    "codeEqualsProd": true,
+    "oldDevIntersectionCode": 0
+  },
+  "hashes": {
+    "oldBodyRawMd5": "09f0ace3ffa73a02a42bae2947da556d",
+    "newBodyRawMd5": "c9f4a3918604b6c7fb76fa7592b8973c",
+    "oldDefinitionSha256": "0f8a7602b9b8c6ae55d90ebc9bda1eb9af8603758562d056de15fd0bbeb3678b",
+    "newDefinitionSha256": "e2dd127603870c8edecef29bd6c36eaecd5d69c8d835478674fa42195327342f"
+  },
+  "files": [
+    {
+      "path": ".env.matic-whitelist-dev-alinhar.sql",
+      "sha256": "2a74e2f07522ebb678a54a4c4cd884dad40a4c319dffe61e3d57d1a5c0a5234d"
+    },
+    {
+      "path": ".env.matic-whitelist-dev-restaurar.sql",
+      "sha256": "da2cd8ac45a8004793609cae4852d9cec85e53206decb97715af71db844ac33a"
+    }
+  ],
+  "authorization": {
+    "needsHumanDecisionForApplication": true,
+    "newPreparationAuthorizedByRoot": true,
+    "userAttachment": "648f8d2e-faf2-4b49-babb-774c0cdb41a3/Texto colado.txt",
+    "lines": "315-322",
+    "quote": "Continuam sem autorização de mudança: [...] Substituição da whitelist Matic. [...] Preserve o comportamento existente.",
+    "reason": "Alinhamento altera efetivamente quem passa pelo RLS DEV; permissao aditiva generica nao supersede reserva explicita."
+  },
+  "pending": [
+    "RootfreshMCPconfirmaowner/config/ACL/bodyactualantesqualquerexecucao",
+    "decisaohumanaespecificaparaaplicarDEV",
+    "AuthlegitimoCODEausenteatual;naocriadoouimpersonado",
+    "positivoMaticrealnaohomologado"
+  ],
+  "localParserInitialFailure": "42702 ambiguous alias p versus PLpgSQL variable; SQL aliases renamed pol/helper before retest",
+  "localOnly": {
+    "engine": "170005",
+    "parserBothScripts": true,
+    "oldListReturn": [
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "alignedListReturn": [
+      false,
+      false,
+      true,
+      true,
+      false
+    ],
+    "restoredListReturn": [
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "restoredDefinitionExact": true,
+    "metadataGuardPassed": true,
+    "engineGateReplacedOnlyInMemory": "170012->170005",
+    "realAuth": false,
+    "remoteExecution": false
+  },
+  "sqlPropostoNaoExecutar": {
+    ".env.matic-whitelist-dev-alinhar.sql": "-- PROPOSTA LOCAL, SEM AUTORIZACAO DE APLICACAO. NAO executar automaticamente.\n-- Somente MCP DEV lwsahhiivxewvwlctppx / PG17.12; confirmar project_ref fora do SQL.\n-- Alinhar somente os2 literais DEV aos2 CODE=PROD; nenhuma conta/Auth/grant/whitelist CODE ou PROD sera alterada.\n-- Root deve obter decisao humana especifica antes de aplicar; nao e migration.\nbegin;set local statement_timeout='10s';set local lock_timeout='2s';set local TimeZone='UTC';\ndo $proposta$\ndeclare p pg_proc;antes text;depois text;proc_meta text;\nbegin\n if current_user<>'postgres' or current_setting('server_version_num')<>'170012' then raise exception 'MATIC_PROPOSTA_DESTINO_EXECUTOR_DIVERGENTE';end if;\n select * into strict p from pg_proc where oid='public.is_matic_user()'::regprocedure;\n if md5(p.prosrc)<>'09f0ace3ffa73a02a42bae2947da556d' or pg_get_userbyid(p.proowner)<>'postgres' or not p.prosecdef or p.provolatile<>'s' or p.pronargs<>0 or p.proretset or p.prorettype<>'boolean'::regtype or p.proconfig is distinct from array['search_path=public, extensions, pg_temp']::text[] then raise exception 'MATIC_PROPOSTA_BODY_OWNER_CONFIG_DIVERGENTE';end if;\n if not has_function_privilege('authenticated',p.oid,'execute') or not has_function_privilege('service_role',p.oid,'execute') or has_function_privilege('anon',p.oid,'execute') or exists(select 1 from aclexplode(coalesce(p.proacl,acldefault('f',p.proowner))) a where a.grantee not in(p.proowner,'authenticated'::regrole::oid,'service_role'::regrole::oid) or (a.grantee<>p.proowner and a.is_grantable)) then raise exception 'MATIC_PROPOSTA_ACL_DIVERGENTE';end if;\n proc_meta:=md5((to_jsonb(p)-'prosrc')::text);\n select x.hash into antes from(with dados as(\n select 'policies:'||coalesce(string_agg(to_jsonb(pol)::text,E'\\n' order by pol.oid),'') v from pg_policy pol\n union all select 'tables:'||coalesce(string_agg((to_jsonb(c)-'reltuples'-'relpages'-'relallvisible'-'relallfrozen')::text,E'\\n' order by c.oid),'') from pg_class c where c.oid in('public.recebimentos'::regclass,'public.recebimento_problemas_pendentes'::regclass,'public.usuarios_permitidos'::regclass)\n union all select 'constraints:'||coalesce(string_agg(to_jsonb(c)::text,E'\\n' order by c.oid),'') from pg_constraint c where c.conrelid in('public.recebimentos'::regclass,'public.recebimento_problemas_pendentes'::regclass,'public.usuarios_permitidos'::regclass) or c.confrelid in('public.recebimentos'::regclass,'public.recebimento_problemas_pendentes'::regclass,'public.usuarios_permitidos'::regclass)\n union all select 'triggers:'||coalesce(string_agg(to_jsonb(t)::text,E'\\n' order by t.oid),'') from pg_trigger t where t.tgrelid in('public.recebimentos'::regclass,'public.recebimento_problemas_pendentes'::regclass,'public.usuarios_permitidos'::regclass)\n union all select 'dependencies:'||coalesce(string_agg(to_jsonb(d)::text,E'\\n' order by to_jsonb(d)::text),'') from pg_depend d where (d.classid='pg_proc'::regclass and d.objid='public.is_matic_user()'::regprocedure) or (d.refclassid='pg_proc'::regclass and d.refobjid='public.is_matic_user()'::regprocedure)\n union all select 'helper_privado:'||coalesce(string_agg(to_jsonb(helper)::text,E'\\n' order by helper.oid),'') from pg_proc helper where helper.oid='recebimento_autorizacao_privado.usuario_matic_nao_desativado()'::regprocedure\n)select md5(string_agg(v,E'\\n' order by v)) from dados) x(hash);\n execute $def$CREATE OR REPLACE FUNCTION public.is_matic_user()\n RETURNS boolean\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO 'public', 'extensions', 'pg_temp'\nAS $function$\r\nBEGIN\r\n  RETURN (\r\n    SELECT auth.jwt() ->> 'email' IN (\r\n      'posvenda@lebebe.com.br',\r\n      'lucas@lebebe.com.br'\r\n    )\r\n  );\r\nEND;\r\n$function$\n$def$;\n select * into strict p from pg_proc where oid='public.is_matic_user()'::regprocedure;\n select x.hash into depois from(with dados as(\n select 'policies:'||coalesce(string_agg(to_jsonb(pol)::text,E'\\n' order by pol.oid),'') v from pg_policy pol\n union all select 'tables:'||coalesce(string_agg((to_jsonb(c)-'reltuples'-'relpages'-'relallvisible'-'relallfrozen')::text,E'\\n' order by c.oid),'') from pg_class c where c.oid in('public.recebimentos'::regclass,'public.recebimento_problemas_pendentes'::regclass,'public.usuarios_permitidos'::regclass)\n union all select 'constraints:'||coalesce(string_agg(to_jsonb(c)::text,E'\\n' order by c.oid),'') from pg_constraint c where c.conrelid in('public.recebimentos'::regclass,'public.recebimento_problemas_pendentes'::regclass,'public.usuarios_permitidos'::regclass) or c.confrelid in('public.recebimentos'::regclass,'public.recebimento_problemas_pendentes'::regclass,'public.usuarios_permitidos'::regclass)\n union all select 'triggers:'||coalesce(string_agg(to_jsonb(t)::text,E'\\n' order by t.oid),'') from pg_trigger t where t.tgrelid in('public.recebimentos'::regclass,'public.recebimento_problemas_pendentes'::regclass,'public.usuarios_permitidos'::regclass)\n union all select 'dependencies:'||coalesce(string_agg(to_jsonb(d)::text,E'\\n' order by to_jsonb(d)::text),'') from pg_depend d where (d.classid='pg_proc'::regclass and d.objid='public.is_matic_user()'::regprocedure) or (d.refclassid='pg_proc'::regclass and d.refobjid='public.is_matic_user()'::regprocedure)\n union all select 'helper_privado:'||coalesce(string_agg(to_jsonb(helper)::text,E'\\n' order by helper.oid),'') from pg_proc helper where helper.oid='recebimento_autorizacao_privado.usuario_matic_nao_desativado()'::regprocedure\n)select md5(string_agg(v,E'\\n' order by v)) from dados) x(hash);\n if md5(p.prosrc)<>'c9f4a3918604b6c7fb76fa7592b8973c' or md5((to_jsonb(p)-'prosrc')::text)<>proc_meta or antes<>depois then raise exception 'MATIC_PROPOSTA_METADATA_NAO_PRESERVADA';end if;\nend $proposta$;\ncommit;\nselect jsonb_build_object('bodyMd5',md5(prosrc),'owner',pg_get_userbyid(proowner),'config',proconfig,'acl',proacl::text,'securityDefiner',prosecdef) as poscondicao from pg_proc where oid='public.is_matic_user()'::regprocedure;\n",
+    ".env.matic-whitelist-dev-restaurar.sql": "-- PROPOSTA LOCAL, SEM AUTORIZACAO DE APLICACAO. NAO executar automaticamente.\n-- Somente MCP DEV lwsahhiivxewvwlctppx / PG17.12; confirmar project_ref fora do SQL.\n-- Restaurar definicao DEV anterior EXATA inclusiveCRLF do corpo; nenhuma conta/Auth/grant/whitelist CODE ou PROD sera alterada.\n-- Root deve obter decisao humana especifica antes de aplicar; nao e migration.\nbegin;set local statement_timeout='10s';set local lock_timeout='2s';set local TimeZone='UTC';\ndo $proposta$\ndeclare p pg_proc;antes text;depois text;proc_meta text;\nbegin\n if current_user<>'postgres' or current_setting('server_version_num')<>'170012' then raise exception 'MATIC_PROPOSTA_DESTINO_EXECUTOR_DIVERGENTE';end if;\n select * into strict p from pg_proc where oid='public.is_matic_user()'::regprocedure;\n if md5(p.prosrc)<>'c9f4a3918604b6c7fb76fa7592b8973c' or pg_get_userbyid(p.proowner)<>'postgres' or not p.prosecdef or p.provolatile<>'s' or p.pronargs<>0 or p.proretset or p.prorettype<>'boolean'::regtype or p.proconfig is distinct from array['search_path=public, extensions, pg_temp']::text[] then raise exception 'MATIC_PROPOSTA_BODY_OWNER_CONFIG_DIVERGENTE';end if;\n if not has_function_privilege('authenticated',p.oid,'execute') or not has_function_privilege('service_role',p.oid,'execute') or has_function_privilege('anon',p.oid,'execute') or exists(select 1 from aclexplode(coalesce(p.proacl,acldefault('f',p.proowner))) a where a.grantee not in(p.proowner,'authenticated'::regrole::oid,'service_role'::regrole::oid) or (a.grantee<>p.proowner and a.is_grantable)) then raise exception 'MATIC_PROPOSTA_ACL_DIVERGENTE';end if;\n proc_meta:=md5((to_jsonb(p)-'prosrc')::text);\n select x.hash into antes from(with dados as(\n select 'policies:'||coalesce(string_agg(to_jsonb(pol)::text,E'\\n' order by pol.oid),'') v from pg_policy pol\n union all select 'tables:'||coalesce(string_agg((to_jsonb(c)-'reltuples'-'relpages'-'relallvisible'-'relallfrozen')::text,E'\\n' order by c.oid),'') from pg_class c where c.oid in('public.recebimentos'::regclass,'public.recebimento_problemas_pendentes'::regclass,'public.usuarios_permitidos'::regclass)\n union all select 'constraints:'||coalesce(string_agg(to_jsonb(c)::text,E'\\n' order by c.oid),'') from pg_constraint c where c.conrelid in('public.recebimentos'::regclass,'public.recebimento_problemas_pendentes'::regclass,'public.usuarios_permitidos'::regclass) or c.confrelid in('public.recebimentos'::regclass,'public.recebimento_problemas_pendentes'::regclass,'public.usuarios_permitidos'::regclass)\n union all select 'triggers:'||coalesce(string_agg(to_jsonb(t)::text,E'\\n' order by t.oid),'') from pg_trigger t where t.tgrelid in('public.recebimentos'::regclass,'public.recebimento_problemas_pendentes'::regclass,'public.usuarios_permitidos'::regclass)\n union all select 'dependencies:'||coalesce(string_agg(to_jsonb(d)::text,E'\\n' order by to_jsonb(d)::text),'') from pg_depend d where (d.classid='pg_proc'::regclass and d.objid='public.is_matic_user()'::regprocedure) or (d.refclassid='pg_proc'::regclass and d.refobjid='public.is_matic_user()'::regprocedure)\n union all select 'helper_privado:'||coalesce(string_agg(to_jsonb(helper)::text,E'\\n' order by helper.oid),'') from pg_proc helper where helper.oid='recebimento_autorizacao_privado.usuario_matic_nao_desativado()'::regprocedure\n)select md5(string_agg(v,E'\\n' order by v)) from dados) x(hash);\n execute $def$CREATE OR REPLACE FUNCTION public.is_matic_user()\n RETURNS boolean\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO 'public', 'extensions', 'pg_temp'\nAS $function$\r\nBEGIN\r\n  RETURN (\r\n    SELECT auth.jwt() ->> 'email' IN (\r\n      'dev-account-1@example.test',\r\n      'dev-account-2@example.test'\r\n    )\r\n  );\r\nEND;\r\n$function$\n$def$;\n select * into strict p from pg_proc where oid='public.is_matic_user()'::regprocedure;\n select x.hash into depois from(with dados as(\n select 'policies:'||coalesce(string_agg(to_jsonb(pol)::text,E'\\n' order by pol.oid),'') v from pg_policy pol\n union all select 'tables:'||coalesce(string_agg((to_jsonb(c)-'reltuples'-'relpages'-'relallvisible'-'relallfrozen')::text,E'\\n' order by c.oid),'') from pg_class c where c.oid in('public.recebimentos'::regclass,'public.recebimento_problemas_pendentes'::regclass,'public.usuarios_permitidos'::regclass)\n union all select 'constraints:'||coalesce(string_agg(to_jsonb(c)::text,E'\\n' order by c.oid),'') from pg_constraint c where c.conrelid in('public.recebimentos'::regclass,'public.recebimento_problemas_pendentes'::regclass,'public.usuarios_permitidos'::regclass) or c.confrelid in('public.recebimentos'::regclass,'public.recebimento_problemas_pendentes'::regclass,'public.usuarios_permitidos'::regclass)\n union all select 'triggers:'||coalesce(string_agg(to_jsonb(t)::text,E'\\n' order by t.oid),'') from pg_trigger t where t.tgrelid in('public.recebimentos'::regclass,'public.recebimento_problemas_pendentes'::regclass,'public.usuarios_permitidos'::regclass)\n union all select 'dependencies:'||coalesce(string_agg(to_jsonb(d)::text,E'\\n' order by to_jsonb(d)::text),'') from pg_depend d where (d.classid='pg_proc'::regclass and d.objid='public.is_matic_user()'::regprocedure) or (d.refclassid='pg_proc'::regclass and d.refobjid='public.is_matic_user()'::regprocedure)\n union all select 'helper_privado:'||coalesce(string_agg(to_jsonb(helper)::text,E'\\n' order by helper.oid),'') from pg_proc helper where helper.oid='recebimento_autorizacao_privado.usuario_matic_nao_desativado()'::regprocedure\n)select md5(string_agg(v,E'\\n' order by v)) from dados) x(hash);\n if md5(p.prosrc)<>'09f0ace3ffa73a02a42bae2947da556d' or md5((to_jsonb(p)-'prosrc')::text)<>proc_meta or antes<>depois then raise exception 'MATIC_PROPOSTA_METADATA_NAO_PRESERVADA';end if;\nend $proposta$;\ncommit;\nselect jsonb_build_object('bodyMd5',md5(prosrc),'owner',pg_get_userbyid(proowner),'config',proconfig,'acl',proacl::text,'securityDefiner',prosecdef) as poscondicao from pg_proc where oid='public.is_matic_user()'::regprocedure;\n"
+  },
+  "rootReview": {
+    "scopeReviewed": true,
+    "noProductionOrAccountChanges": true,
+    "executionRequiresExplicitUserDecision": true,
+    "freshMcpBeforeExecution": true
+  }
+}

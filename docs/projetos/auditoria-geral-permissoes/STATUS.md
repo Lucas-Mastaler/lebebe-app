@@ -97,6 +97,8 @@ CAScancelar974739d96/origem920d173a6 integrado, doisarquivos. UPDATE exige estad
 
 MCPsomenteleitura confirmou whitelistCODE=2/whitelistSQLDEV=2/interseção=0; AuthcorrespondenteàCODE=0/àSQLDEV=0 e cadastro público ativo correspondenteàCODE=0. Nenhuma identidade foi retornada, criada ou promovida. Logo o positivo nativo exige resolver explicitamente a equivalência autorizada do ambiente e uma autenticação legítima; pedir login isolado agora seria insuficiente. Não alterar listas nem criar operador para forçar homologação. Isso bloqueia A6/positivoRecebimento, sem bloquear implementação/testesisolados decontinuidade. [Prova](verificacoes-fechamento-local-d026.json).
 
+Proposta concreta de alinhamento somenteDEV à lista operacional exata CODE=PROD, sem incluir conta técnica/sintética, preparada e ensaiada emPG17.5 com reversão exata do corpo/metadata. Nenhumaexecução. Pedidooriginal648...linhas315–322 reservou expressamente “Substituição da whitelist Matic”; aplicação requer decisão específica, não inferida da autorização aditiva. [SQL/prova/reversão](proposta-alinhamento-whitelist-dev-d026.json). Mesmo se aprovada, autenticação legítima ainda necessária, sem impersonar/criarconta real porinferência.
+
 ## Retomada segura da rodada
 
 Tudo integrado foi commitado e enviado à branch da PR#4, mantida Draft/deploymentbloqueado. Produção continua main51b41f142/A3 e novepacotes; nenhuma publicação crítica adicional. DEV recebeu somente a13ªmigrationcontrolada20261210130223, sem dados comerciais. Ensaios Auth encerrados/identidades removidas/servidor3251próprioparado e limpezaindependente0. As fontes QA são explícitas: geral a78/6.498/0/8 e incremento974/208focais+TS/lint/build; não somar nem atribuir uma bateria a outroSHA.

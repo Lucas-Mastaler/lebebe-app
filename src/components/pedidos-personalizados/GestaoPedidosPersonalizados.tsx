@@ -89,6 +89,7 @@ import {
 } from './gestao-modelo'
 import type { ContagensStatusGestao, ErrosAdministrativos, EstadoAdministrativo, EstadoTransicaoGestao, FiltrosGestao, PaginaPedidos, PedidoDetalhe, ProdutoExclusiveDetalhe, TapeteDetalhe } from './gestao-modelo'
 import { dataOperacionalBrasil } from '@/lib/pedidos-personalizados/prazo'
+import { iniciarPollingPedidos, reconciliarProdutoSgi } from './polling-pedidos'
 
 function formatarData(valor: string) {
   return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(valor))
@@ -419,49 +420,53 @@ export function GestaoPedidosPersonalizados() {
   }, [carregarLista])
 
   useEffect(() => {
-    const pendente = resultado?.itens.some((item) => (
+    const listaPendente = resultado?.itens.some((item) => (
       item.produtoSgi?.status === 'PENDENTE'
       || item.produtoSgi?.status === 'PROCESSANDO'
       || renomeacaoProdutoSgiEstaPendente(item.produtoSgi)
     ))
-    if (!pendente) return
+    const detalhePendente = detalhe && (detalhe.produtoSgi?.status === 'PENDENTE'
+      || detalhe.produtoSgi?.status === 'PROCESSANDO' || renomeacaoProdutoSgiEstaPendente(detalhe.produtoSgi))
+    if (!listaPendente && !detalhePendente) return
 
-    const controller = new AbortController()
-    const intervalId = window.setInterval(() => {
-      void carregarLista(controller.signal)
-    }, 5000)
-
-    return () => {
-      controller.abort()
-      window.clearInterval(intervalId)
-    }
-  }, [resultado, carregarLista])
-
-  useEffect(() => {
-    const pedidoId = detalhe?.id
-    const status = detalhe?.produtoSgi?.status
-    const renomeacaoPendente = renomeacaoProdutoSgiEstaPendente(detalhe?.produtoSgi)
-    if (!pedidoId || ((status !== 'PENDENTE' && status !== 'PROCESSANDO') && !renomeacaoPendente)) return
-
-    let cancelado = false
-    const intervalId = window.setInterval(() => {
-      void carregarDetalheGestao(pedidoId).then((pedido) => {
-        if (cancelado) return
-        registrarEstadoRenomeacao(pedido)
-        setDetalhe(pedido)
-        if (!renomeacaoPendente && pedido.produtoSgi?.status === 'CONCLUIDO') {
-          toast.success('Produto criado no SGI.')
-          window.clearInterval(intervalId)
+    return iniciarPollingPedidos(async signal => {
+      const listaAtualizada = listaPendente ? await listarPedidosGestao(filtrosAplicados, pagina, signal) : null
+      if (signal.aborted) return
+      const item = listaAtualizada?.itens.find(item => item.id === detalhe?.id)
+      const emEdicao = editando || editandoProdutos || editandoAdministrativo || salvando || alterandoStatus
+      // Concluir as leituras antes de publicar estado: setResultado reinicia o
+      // efeito e abortaria um detalhe lento que ainda pertence a este ciclo.
+      let pedido: PedidoDetalhe | null = null
+      let falhaDetalhe = false
+      if (detalhePendente && detalhe && !emEdicao && (!item || item.version !== detalhe.version)) {
+        try { pedido = await carregarDetalheGestao(detalhe.id) }
+        catch (error) {
+          falhaDetalhe = true
+          if (!signal.aborted) setErro(mensagemErroGestao(error))
         }
-        if (pedido.produtoSgi?.status === 'ERRO' || !renomeacaoProdutoSgiEstaPendente(pedido.produtoSgi)) window.clearInterval(intervalId)
-      }).catch(() => undefined)
-    }, 5000)
-
-    return () => {
-      cancelado = true
-      window.clearInterval(intervalId)
-    }
-  }, [detalhe, registrarEstadoRenomeacao])
+      }
+      if (signal.aborted) return
+      if (!falhaDetalhe) setErro(null)
+      if (listaAtualizada) {
+        listaAtualizada.itens.forEach(registrarEstadoRenomeacao)
+        setResultado(listaAtualizada)
+      }
+      if (!detalhePendente || !detalhe) return
+      if (item && (emEdicao || item.version === detalhe.version)) {
+        registrarEstadoRenomeacao(item)
+        setDetalhe(atual => reconciliarProdutoSgi(atual, item))
+        if (detalhe.produtoSgi?.status !== 'CONCLUIDO' && item.produtoSgi?.status === 'CONCLUIDO') toast.success('Produto criado no SGI.')
+        return
+      }
+      // Versão nova exige um retrato consistente antes da próxima operação.
+      // Edição aberta conserva campos e versão para que o conflito seja explícito.
+      if (!pedido) return
+      registrarEstadoRenomeacao(pedido)
+      setDetalhe(pedido)
+      setFormulario(detalheParaFormulario(pedido))
+      if (detalhe.produtoSgi?.status !== 'CONCLUIDO' && pedido.produtoSgi?.status === 'CONCLUIDO') toast.success('Produto criado no SGI.')
+    }, error => setErro(mensagemErroGestao(error)))
+  }, [resultado, detalhe, filtrosAplicados, pagina, editando, editandoProdutos, editandoAdministrativo, salvando, alterandoStatus, registrarEstadoRenomeacao])
 
   const carregarContagens = useCallback(async (signal?: AbortSignal) => {
     setCarregandoContagens(true)

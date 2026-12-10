@@ -39,6 +39,7 @@ interface Recebimento {
   quantos_chapas: number | null
   obs: string | null
   status: string
+  tem_divergencias: boolean
   total_previsto: number
   total_recebido: number
   total_itens: number
@@ -383,7 +384,10 @@ function RecebimentoCard({ rec, onReload }: { rec: Recebimento; onReload: () => 
   const [showCancelarModal, setShowCancelarModal] = useState(false)
   const [showDetailsModal, setShowDetailsModal] = useState(false)
   const [canceling, setCanceling] = useState(false)
-  const [hasDivergencias, setHasDivergencias] = useState(false)
+  const hasDivergencias = rec.status === 'fechado' && rec.tem_divergencias
+  const [loadingDivergencias, setLoadingDivergencias] = useState(false)
+  const [erroDivergencias, setErroDivergencias] = useState(false)
+  const [tentativaDivergencias, setTentativaDivergencias] = useState(0)
   const [divergenciasPorNF, setDivergenciasPorNF] = useState<Map<string, number>>(new Map())
   const [divergenciasDetalhes, setDivergenciasDetalhes] = useState<Map<string, Array<{
     codigo_produto: string
@@ -399,13 +403,17 @@ function RecebimentoCard({ rec, onReload }: { rec: Recebimento; onReload: () => 
   const qtdOS = rec.qtd_os || 0
 
   useEffect(() => {
+    if (!showDetailsModal || !isFechado) return
+    let ativo = true
     async function checkDivergencias() {
+      setLoadingDivergencias(true)
+      setErroDivergencias(false)
       try {
         const res = await fetch(`/api/recebimento/${rec.id}`)
         if (res.ok) {
           const data = await res.json()
+          if (!ativo) return
           const itensComDivergencia = data.itens?.filter((item: { divergencia_tipo?: unknown }) => item.divergencia_tipo) || []
-          setHasDivergencias(itensComDivergencia.length > 0)
 
           // Contar divergências por NF e armazenar detalhes
           const countMap = new Map<string, number>()
@@ -435,15 +443,19 @@ function RecebimentoCard({ rec, onReload }: { rec: Recebimento; onReload: () => 
 
           setDivergenciasPorNF(countMap)
           setDivergenciasDetalhes(detalhesMap)
+        } else {
+          if (ativo) setErroDivergencias(true)
         }
       } catch (err) {
         console.error('Erro ao verificar divergências:', err)
+        if (ativo) setErroDivergencias(true)
+      } finally {
+        if (ativo) setLoadingDivergencias(false)
       }
     }
-    if (isFechado) {
-      checkDivergencias()
-    }
-  }, [rec.id, isFechado])
+    void checkDivergencias()
+    return () => { ativo = false }
+  }, [rec.id, isFechado, showDetailsModal, tentativaDivergencias])
 
   async function handleCancelar() {
     setCanceling(true)
@@ -573,6 +585,11 @@ function RecebimentoCard({ rec, onReload }: { rec: Recebimento; onReload: () => 
         <DialogContent className="max-w-2xl">
           <DialogHeader title="Notas Fiscais do Recebimento" />
           <DialogBody>
+            {loadingDivergencias && <p role="status" className="mb-3 text-sm text-slate-500">Consultando divergências…</p>}
+            {erroDivergencias && <Alert tone="danger" className="mb-3">
+              Não foi possível consultar as divergências deste recebimento.
+              <Button variant="secondary" size="sm" onClick={() => setTentativaDivergencias(value => value + 1)}>Consultar novamente</Button>
+            </Alert>}
             <div className="space-y-3">
               {nfes.map((nfeLink, i) => {
                 const nfNumero = nfeLink.nfe?.numero_nf || '?'

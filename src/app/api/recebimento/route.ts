@@ -45,7 +45,10 @@ export async function GET(request: NextRequest) {
         id,
         volumes_previstos_total,
         volumes_recebidos_total,
+        divergencia_tipo,
         nfe_item:nfe_item_id (
+          codigo_produto,
+          descricao,
           nfe:nfe_id (
             is_os
           )
@@ -54,7 +57,8 @@ export async function GET(request: NextRequest) {
       recebimento_os (
         os_numero,
         volumes_previstos,
-        volumes_recebidos
+        volumes_recebidos,
+        divergencia_tipo
       )
     `, { count: 'exact' })
 
@@ -78,6 +82,24 @@ export async function GET(request: NextRequest) {
   if (error) {
     console.error('[LOG] Erro ao listar recebimentos:', error)
     return NextResponse.json({ error: error.message }, { status: 500 })
+  }
+
+  type ItemDivergencia = { divergencia_tipo?: string | null; nfe_item?: { codigo_produto?: string | null; descricao?: string | null; nfe?: { is_os?: boolean } } | null }
+  const referenciasSku = new Set<string>()
+  // O detalhe descarta produtos legados cuja linha representa um volume avulso.
+  // Só carregar referências se essa classificação puder alterar o indicador.
+  const precisaClassificarAvulsos = (data || []).some(rec => (rec.recebimento_itens || []).some((item: ItemDivergencia) =>
+    !item.nfe_item?.nfe?.is_os && item.divergencia_tipo && item.nfe_item?.codigo_produto && isDescricaoVolumeAvulso(item.nfe_item.descricao)))
+  if (precisaClassificarAvulsos) {
+    const { data: skus, error: skuError } = await supabase.from('matic_sku').select('ref_meia, ref_inteira')
+    if (skuError) {
+      console.error('[RECEBIMENTO LISTA] Erro ao classificar divergências de avulsos:', { code: skuError.code })
+      return NextResponse.json({ error: 'Erro ao classificar divergências' }, { status: 500 })
+    }
+    for (const sku of skus || []) {
+      if (sku.ref_meia) referenciasSku.add(normalizeCode(sku.ref_meia))
+      if (sku.ref_inteira) referenciasSku.add(normalizeCode(sku.ref_inteira))
+    }
   }
 
   // Calculate progress for each recebimento
@@ -156,6 +178,9 @@ export async function GET(request: NextRequest) {
     
     return {
       ...rec,
+      tem_divergencias: itens.some((item: ItemDivergencia) => Boolean(item.divergencia_tipo)
+        && !(item.nfe_item?.codigo_produto && isDescricaoVolumeAvulso(item.nfe_item.descricao) && referenciasSku.has(normalizeCode(item.nfe_item.codigo_produto))))
+        || osTracking.some((os: {divergencia_tipo?: string | null}) => Boolean(os.divergencia_tipo)),
       total_previsto: totalPrevisto,
       total_recebido: totalRecebido,
       total_itens: itens.length,

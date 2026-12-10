@@ -254,7 +254,7 @@ function BotaoAvancoStatus({
   disabled?: boolean
   className?: string
   variant?: 'primary' | 'secondary'
-  /** Regra de UI (não de acesso): esconde o botão para perfis que não operam as etapas pós-Venda Fechada — ver `permiteVerAvancoStatus`. A API/RPC não muda. */
+  /** Regra de etapa compartilhada com a API; não substitui os demais gates de acesso. */
   dispensaLayout?: boolean
   podeVer?: boolean
 }) {
@@ -323,9 +323,13 @@ export function GestaoPedidosPersonalizados() {
     acessoTotal: acessoTotalPermissoes,
     perfilChave,
   })
+  const podeAlterarStatus = podeCapacidade('pedidos_personalizados.status_alterar')
+  const podeFecharDecorisi = podeCapacidade('pedidos_personalizados.decorisi_fechar')
   const podeVerAvancoStatus = useCallback(
-    (status: StatusPedidoPersonalizado) => permiteVerAvancoStatus(status, perfilChave, acessoTotalPermissoes),
-    [perfilChave, acessoTotalPermissoes]
+    (status: StatusPedidoPersonalizado, fornecedor?: string) =>
+      (status === 'RASCUNHO' && fornecedor === 'decorisi' ? podeFecharDecorisi : podeAlterarStatus)
+      && permiteVerAvancoStatus(status, perfilChave, acessoTotalPermissoes),
+    [perfilChave, acessoTotalPermissoes, podeAlterarStatus, podeFecharDecorisi]
   )
   const [opcoes, setOpcoes] = useState<OpcoesNovoPedido | null>(null)
   const [filtros, setFiltros] = useState<FiltrosGestao>(FILTROS_VAZIOS)
@@ -801,6 +805,7 @@ export function GestaoPedidosPersonalizados() {
   async function confirmarTransicao() {
     if (transicao.destino === 'CANCELADO' && !podeCapacidade('pedidos_personalizados.cancelar')) { setErro('Acesso ao cancelamento não confirmado.'); return }
     if (!detalhe || !transicao.destino || salvando || pendenciasTransicao.length > 0) return
+    if (transicao.destino !== 'CANCELADO' && !podeVerAvancoStatus(detalhe.status, detalhe.fornecedor?.chave)) { setErro('Acesso ao avanço de status não confirmado.'); return }
     setSalvando(true)
     try {
       await transicionarStatusGestao(detalhe.id, detalhe.version, {
@@ -1090,7 +1095,7 @@ export function GestaoPedidosPersonalizados() {
                       disabled={carregandoDetalhe}
                       className="min-h-11 font-semibold shadow-sm"
                       onClick={() => void abrirTransicaoPeloCard(item.id)}
-                      podeVer={podeVerAvancoStatus(item.status)}
+                      podeVer={podeVerAvancoStatus(item.status, item.fornecedor?.chave)}
                     />
                     <BotaoCancelarPedido
                       status={item.status}
@@ -1501,7 +1506,7 @@ export function GestaoPedidosPersonalizados() {
                     </>
                   )}
                   <BotaoCancelarPedido disabled={!podeCapacidade('pedidos_personalizados.cancelar')} status={detalhe.status} fornecedor={detalhe.fornecedor} onClick={() => abrirTransicao('CANCELADO')} />
-                  <BotaoAvancoStatus dispensaLayout={decorisiDispensaLayout(detalhe.decorisiItens ?? [])} status={detalhe.status} fornecedor={detalhe.fornecedor} onClick={() => abrirTransicao()} className="font-semibold shadow-sm" podeVer={podeVerAvancoStatus(detalhe.status)} />
+                  <BotaoAvancoStatus dispensaLayout={decorisiDispensaLayout(detalhe.decorisiItens ?? [])} status={detalhe.status} fornecedor={detalhe.fornecedor} onClick={() => abrirTransicao()} className="font-semibold shadow-sm" podeVer={podeVerAvancoStatus(detalhe.status, detalhe.fornecedor?.chave)} />
                 </>
               )}
               <Button type="button" variant="ghost" disabled={salvando} onClick={() => void recarregarDetalhe()}><RefreshCw />Recarregar</Button>

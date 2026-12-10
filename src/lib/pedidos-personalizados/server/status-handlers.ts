@@ -5,6 +5,7 @@ import { carregarContextoPedidosPersonalizados, type ContextoPedidosPersonalizad
 import { ehUuid, jsonErro, lerJsonLimitado, registrarResultado, type ContextoLogPedidos } from './http'
 import { RepositorioPedidosPersonalizados } from './repositorio'
 import { validarTransicaoStatus } from './validacao-api'
+import { exigirPerfilAvancoStatus } from './avanco-status'
 
 type Dependencias = {
   carregarContexto: typeof carregarContextoPedidosPersonalizados
@@ -74,14 +75,11 @@ export async function transicionarStatus(
   if (!corpo.ok) return corpo.response
   const validacao = validarTransicaoStatus(corpo.valor)
   if (!validacao.ok) return jsonErro(validacao.codigo, validacao.mensagem, 422)
-  if (validacao.dados.statusDestino === 'CANCELADO') {
-    // D-013 permanece legada para avanços; cancelamento tem contrato próprio.
-    const exigir = acesso.contexto.verificarCapacidade
-    if (!exigir) return jsonErro('ERRO_INTERNO', 'Não foi possível validar o cancelamento.', 503)
-    const negado = await exigir('pedidos_personalizados.cancelar', gatesConsulta(true), { modulo: 'pedidos_personalizados_gestao', rota: '/pedidos-personalizados' })
-    if (negado) return negado
-  }
-
+  const cancelamento = validacao.dados.statusDestino === 'CANCELADO'
+  const exigir = acesso.contexto.verificarCapacidade
+  if (!exigir) return jsonErro('ERRO_INTERNO', cancelamento ? 'Não foi possível validar o cancelamento.' : 'Não foi possível validar a alteração de status.', 503)
+  const negado = await exigir(cancelamento ? 'pedidos_personalizados.cancelar' : 'pedidos_personalizados.status_alterar', gatesConsulta(true), { modulo: 'pedidos_personalizados_gestao', rota: '/pedidos-personalizados' })
+  if (negado) return negado
 
   const repo = deps.criarRepositorio(acesso.contexto)
   const atual = await repo.buscarPedidoNoEscopo(pedidoId, acesso.contexto.unidades.map((item) => item.id))
@@ -92,6 +90,10 @@ export async function transicionarStatus(
   // A RPC Decorisi valida a composição completa sob lock; não inferir o fluxo pelo payload.
   if (!fornecedor || (fornecedor !== 'decorisi' && !podeTransicionarStatus(atual.data.status, validacao.dados.statusDestino, fornecedor))) {
     return jsonErro('TRANSICAO_STATUS_INVALIDA', 'Esta transicao de status nao e permitida.', 422)
+  }
+  if (!cancelamento) {
+    const perfilNegado = await exigirPerfilAvancoStatus(acesso.contexto, atual.data.status)
+    if (perfilNegado) return perfilNegado
   }
 
   if (fornecedor === 'decorisi') {

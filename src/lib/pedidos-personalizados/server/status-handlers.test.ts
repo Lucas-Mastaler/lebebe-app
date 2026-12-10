@@ -9,8 +9,10 @@ const UNIDADE = '30000000-0000-4000-8000-000000000001'
 const EVENTO = '40000000-0000-4000-8000-000000000001'
 
 function contexto(): ContextoPedidosPersonalizados {
+  const perfil = { select: vi.fn(), eq: vi.fn(), maybeSingle: vi.fn(async () => ({ data: { app_perfis_acesso: { chave: 'gestao', ativo: true } }, error: null })) }
+  perfil.select.mockReturnValue(perfil); perfil.eq.mockReturnValue(perfil)
   return {
-    supabase: {} as ContextoPedidosPersonalizados['supabase'],
+    supabase: { from: vi.fn(() => perfil) } as unknown as ContextoPedidosPersonalizados['supabase'],
     allowedUser: { id: USUARIO, email: 'teste@example.com', role: 'user' } as ContextoPedidosPersonalizados['allowedUser'],
     moduloAutorizado: 'pedidos_personalizados_gestao',
     verificarCapacidade: vi.fn(async () => null),
@@ -37,7 +39,76 @@ function request(body: unknown) {
   return new Request('http://localhost/status', { method: 'POST', body: JSON.stringify(body) })
 }
 
+function contextoPerfil(chave: string | null, ativo = true) {
+  const ctx = contexto()
+  const q = { select: vi.fn(), eq: vi.fn(), maybeSingle: vi.fn(async () => ({ data: chave === null ? null : { app_perfis_acesso: { chave, ativo } }, error: null })) }
+  q.select.mockReturnValue(q); q.eq.mockReturnValue(q)
+  ctx.supabase = { from: vi.fn(() => q) } as unknown as ContextoPedidosPersonalizados['supabase']
+  return ctx
+}
+
 describe('handler de transicao de status', () => {
+  it.each(['consultora', 'supervisora_loja'])('D-013: %s continua fechando o rascunho, sem exigir perfil operacional', async chave => {
+    const c = deps('RASCUNHO'), ctx = contextoPerfil(chave)
+    vi.mocked(c.deps.carregarContexto).mockResolvedValue({ ok: true, contexto: ctx })
+    expect((await transicionarStatus(request({ expectedVersion: 1, statusDestino: 'VENDA FECHADA', numeroLancamento: '123' }), PEDIDO, c.deps)).status).toBe(200)
+    expect(ctx.supabase.from).not.toHaveBeenCalled()
+    expect(ctx.verificarCapacidade).toHaveBeenCalledWith('pedidos_personalizados.status_alterar', expect.anything(), expect.anything())
+    expect(c.repo.transicionarStatus).toHaveBeenCalledWith(expect.objectContaining({ p_status_destino: 'VENDA FECHADA', p_usuario_id: USUARIO, p_expected_version: 1 }))
+  })
+  it.each(['moriah_tapetes', 'lebebe_exclusive', 'decorisi'])('D-013: consultora não avança após Venda fechada em %s', async fornecedor => {
+    const rpcDecorisi = vi.fn(), c = deps('VENDA FECHADA', {
+      buscarPedidoNoEscopo: vi.fn().mockResolvedValue({ data: { status: 'VENDA FECHADA', fornecedor: { chave: fornecedor } }, error: null }),
+      transicionarStatusDecorisi: rpcDecorisi,
+    })
+    const ctx = contextoPerfil('consultora')
+    vi.mocked(c.deps.carregarContexto).mockResolvedValue({ ok: true, contexto: ctx })
+    const destino = fornecedor === 'moriah_tapetes' ? 'AGUARDANDO LAYOUT' : 'EM PRODUÇÃO'
+    const response = await transicionarStatus(request({ expectedVersion: 1, statusDestino: destino, comprador: 'GESTAO' }), PEDIDO, c.deps)
+    expect(response.status).toBe(403)
+    expect(c.repo.transicionarStatus).not.toHaveBeenCalled(); expect(rpcDecorisi).not.toHaveBeenCalled()
+  })
+  it.each(['gestao', 'pos_venda'])('D-013: perfil ativo %s conserva avanço e conflito de versão', async chave => {
+    const c = deps(), ctx = contextoPerfil(chave)
+    vi.mocked(c.deps.carregarContexto).mockResolvedValue({ ok: true, contexto: ctx })
+    expect((await transicionarStatus(request({ expectedVersion: 1, statusDestino: 'AGUARDANDO LAYOUT' }), PEDIDO, c.deps)).status).toBe(200)
+    c.repo.transicionarStatus.mockResolvedValueOnce({ data: null, error: { code: 'P0003', message: 'CONFLITO_VERSAO' } })
+    expect((await transicionarStatus(request({ expectedVersion: 1, statusDestino: 'AGUARDANDO LAYOUT' }), PEDIDO, c.deps)).status).toBe(409)
+  })
+  it('D-013: superadmin avança sem vínculo de perfil; o módulo/escopo continuam anteriores', async () => {
+    const c = deps(), ctx = contextoPerfil(null)
+    ctx.allowedUser.role = 'superadmin'
+    vi.mocked(c.deps.carregarContexto).mockResolvedValue({ ok: true, contexto: ctx })
+    expect((await transicionarStatus(request({ expectedVersion: 1, statusDestino: 'AGUARDANDO LAYOUT' }), PEDIDO, c.deps)).status).toBe(200)
+    expect(ctx.supabase.from).not.toHaveBeenCalled()
+  })
+  it('D-013: perfil forjado no body é rejeitado sem consulta nem RPC', async () => {
+    const c = deps(), ctx = contextoPerfil('consultora')
+    vi.mocked(c.deps.carregarContexto).mockResolvedValue({ ok: true, contexto: ctx })
+    expect((await transicionarStatus(request({ expectedVersion: 1, statusDestino: 'AGUARDANDO LAYOUT', perfilChave: 'gestao' }), PEDIDO, c.deps)).status).toBe(422)
+    expect(ctx.supabase.from).not.toHaveBeenCalled(); expect(c.deps.criarRepositorio).not.toHaveBeenCalled()
+  })
+  it('D-013: pedido fora do escopo retorna404 antes de ler perfil ou avançar', async () => {
+    const c = deps('VENDA FECHADA', { buscarPedidoNoEscopo: vi.fn().mockResolvedValue({ data: null, error: null }) }), ctx = contextoPerfil('gestao')
+    vi.mocked(c.deps.carregarContexto).mockResolvedValue({ ok: true, contexto: ctx })
+    expect((await transicionarStatus(request({ expectedVersion: 1, statusDestino: 'AGUARDANDO LAYOUT' }), PEDIDO, c.deps)).status).toBe(404)
+    expect(ctx.supabase.from).not.toHaveBeenCalled(); expect(c.repo.transicionarStatus).not.toHaveBeenCalled()
+    expect(c.repo.buscarPedidoNoEscopo).toHaveBeenCalledWith(PEDIDO, [UNIDADE])
+  })
+  it('D-013: falha de leitura do perfil retorna503 sem chamada de transição', async () => {
+    const c = deps(), ctx = contextoPerfil('gestao')
+    vi.mocked(ctx.supabase.from).mockImplementationOnce(() => { throw Error('fixture_indisponivel') })
+    vi.mocked(c.deps.carregarContexto).mockResolvedValue({ ok: true, contexto: ctx })
+    expect((await transicionarStatus(request({ expectedVersion: 1, statusDestino: 'AGUARDANDO LAYOUT' }), PEDIDO, c.deps)).status).toBe(503)
+    expect(c.repo.transicionarStatus).not.toHaveBeenCalled()
+  })
+  it('cancelar mantém capacidade própria e não ganha a restrição de perfil do avanço', async () => {
+    const c = deps(), ctx = contextoPerfil('consultora')
+    vi.mocked(c.deps.carregarContexto).mockResolvedValue({ ok: true, contexto: ctx })
+    expect((await transicionarStatus(request({ expectedVersion: 1, statusDestino: 'CANCELADO', justificativa: 'Solicitação do cliente' }), PEDIDO, c.deps)).status).toBe(200)
+    expect(ctx.supabase.from).not.toHaveBeenCalled()
+    expect(ctx.verificarCapacidade).toHaveBeenCalledExactlyOnceWith('pedidos_personalizados.cancelar', expect.anything(), expect.anything())
+  })
   it('nega cancelar antes de consultar pedido ou chamar RPC', async () => {
     const cenario = deps()
     const ctx = contexto()
@@ -56,13 +127,14 @@ describe('handler de transicao de status', () => {
     expect((await transicionarStatus(request({ expectedVersion: 1, statusDestino: 'CANCELADO', justificativa: 'Solicitação sintética' }), PEDIDO, cenario.deps)).status).toBe(503)
     expect(cenario.deps.criarRepositorio).not.toHaveBeenCalled()
   })
-  it('não aplica a capacidade de cancelamento a avanços D-013', async () => {
+  it('aplica a capacidade própria de avanço D-013 antes da consulta sem usar cancelar', async () => {
     const cenario = deps()
     const ctx = contexto()
     ctx.verificarCapacidade = vi.fn(async () => NextResponse.json({ ok: false, message: 'Negado' }, { status: 403 }))
     vi.mocked(cenario.deps.carregarContexto).mockResolvedValue({ ok: true, contexto: ctx })
-    expect((await transicionarStatus(request({ expectedVersion: 1, statusDestino: 'AGUARDANDO LAYOUT' }), PEDIDO, cenario.deps)).status).toBe(200)
-    expect(ctx.verificarCapacidade).not.toHaveBeenCalled()
+    expect((await transicionarStatus(request({ expectedVersion: 1, statusDestino: 'AGUARDANDO LAYOUT' }), PEDIDO, cenario.deps)).status).toBe(403)
+    expect(ctx.verificarCapacidade).toHaveBeenCalledExactlyOnceWith('pedidos_personalizados.status_alterar', expect.anything(), { modulo: 'pedidos_personalizados_gestao', rota: '/pedidos-personalizados' })
+    expect(cenario.deps.criarRepositorio).not.toHaveBeenCalled()
   })
 
   it.each([null, { code: 'P0001', message: 'TRANSICAO_STATUS_INVALIDA' }])('delega o caminho direto Decorisi à composição validada pela RPC: %j', async (error) => {

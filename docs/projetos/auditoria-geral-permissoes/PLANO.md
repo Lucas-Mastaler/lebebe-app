@@ -12,15 +12,16 @@ As restrições históricas abaixo são lidas à luz da autorização mais recen
 - [x] Atualizar contratos/matriz/proposta/aceite D-026;460células preservadas, proposta92/88valores+4Ptécnicos porperfil/zerodependênciasinválidas, gerador seminferência de direitos. Nenhuma carga real.
 - [ ] Integrar evidência de comando efetivamente aceito, ator/entidade/etapa/sessão e consumidores de continuidade; persistência/API/UI de ampliação estão preparadas nos recortes abaixo, sem liberação por página aberta.
 - [x] Implementar localmente avanço por etapa D-013/cba6cfce4,282dirigidos/TS/lint aprovados e contratos preservados; geral/build do integrado cobertos pela QA941, publicação funcional própria continua pendente.
-- [x] Integrar seiscontroles, consulta ConfigDatas e custos no mesmo resolvedor UI/API,92registros candidatos. Última geral941:6.316/0/8 em397arquivosPG17.5,TS0/lint0erros59avisos/build0;6029=6.254 e062=5.869 são históricos separados, sem ativação real.
+- [x] Integrar seiscontroles, consulta ConfigDatas e custos no mesmo resolvedor UI/API,92registros candidatos. Última geral3fb:6.395/0/8 em399arquivosPG17.5,TS0/lint0erros59avisos/build0;6029=6.254 e062=5.869 são históricos separados, sem ativação real.
 - [x] Implementar bloqueios dos quatro laboratórios no servidor, inclusive middleware exato Datas:44dirigidos/peerRO/lint semerros, componentes operacionais intactos. A4 publicado emPR9/mainf564/deploymentREADY, pós-check4labs404/Auth200/logs0; semDDL/rollback.
 - [x] Revalidar lifecycle/compatibilidade/ACL/recuperação de C:60SQLPG17.5,208decisõesporfase/112deps,4blobsGitLF e QA4.731/0/8+TS/lint/build. Publicado PR11/maina0c904edc/READY,4PRODmigrations conferidas e pós-check amostral aprovado; zero grants/modoaplicado.
-- [x] Regredir/preparar/publicar sete pacotes A/B1/A2/B2–B5/A4/A5/C sob gates próprios, sem ativação automática da matriz. Doze migrations DEV e quatro PROD exclusivamenteC, sem rollback de publicação executado.
+- [x] Regredir/preparar/publicar oito pacotes A/B1/A2/B2–B5/A4/A5/C/A7 sob gates próprios, sem ativação automática da matriz. Doze migrations DEV e cinco PROD (quatroC e umaA7), sem rollback de publicação executado.
 - [x] Preparar UI individual de ampliações em DEV local/SA/alvos sintéticos, mesmo parser, sem consumidores:7arquivos/6fce5d146 integrados941c340f5;152focais/58browser mocks desktop/mobile, duas capturas inspecionadas, zero chamadas reais.
 - [x] Canonizar A3 em3bf e integrar3fc:66focais/4.779isolados/TS/lint/build aprovados; não publicar nem enviar email até confirmar URL pública e gates próprios.
 - [x] Preparar/revisar SQL role/status609c2f671:37SQLPG17.5/TSescopado/lint0/peer; aplicar exclusivamenteDEV20261210071635 com pós-DDL, sem alterar trigger/corpos do app. Ensaio nativo rollback aprovado/limpo, A7/PROD ainda sujeitos a QA/preflight de release.
-- [ ] Fechar positivo nativo/aceite A6, resposta de URL pública efetiva A3 e preflight/QA de release A7 após ensaio nativo SQL609 DEV aprovado; manter consumidores de horário/sessão sem ativação até homologação própria.
+- [ ] Fechar positivo nativo/aceite A6 e publicação A3 após URL pública confirmada pelo usuário; A7 publicado/pos-checado sob gates próprios; manter consumidores de horário/sessão sem ativação até homologação própria.
 - [x] Homologar A7/AuthHTTPDEV no candidato6c: oito passos401/403/200 e quatro auditorias, restauração/cleanup independente zero; preservar primeira falha de transporte e diagnóstico anônimo separado. Não é publicação nem consumidor de horário.
+- [x] Checkpoint3fb: geral6.395/0/8 em399arquivosPG17.5,176Node separados, TS0/lint0erros59avisos/build0. Plano puro de finalização3fb sem consumidor,31novos/66focais e peerRO0; não encerra atomicidade ou homologa Auth/provedor de Recebimento.
 
 - [x] Integrar os recortes confirmados 4D/4E/4F/4G ao mesmo resolvedor, com entrada explícita, whitelists e regras operacionais preservadas.
 - [x] Ensaiar/aplicar individualmente em DEV OS com versão, criação atômica/idempotente e controle administrativo transacional; preparar a conferência canônica ausente sem replay.
@@ -31,7 +32,7 @@ As restrições históricas abaixo são lidas à luz da autorização mais recen
 - [x] Implementar recortes CON-003/004/008/011/012 e DES-001/003/004/005/007 com limites registrados no relatório.
 - [x] Preparar proposta local de carga das 75 capacidades integradas e ensaio puro de canário/comparação/reversão; nenhuma conexão de ativação operacional.
 - [x] Concluir regressão geral/build do candidato integrado, evidência sanitizada e commits por finalidade; publicação documental na PR #4 em fechamento.
-- [x] Encerrar avaliação/publicação dos sete pacotes já entregues sob D-022, incluindo C/PR11. Isso não encerra as fases inteiras nem libera A3/A6 ou consumidores futuros.
+- [x] Encerrar avaliação/publicação dos oito pacotes já entregues sob D-022, incluindo C/PR11 e A7/PR12. Isso não encerra as fases inteiras nem libera A3/A6 ou consumidores futuros.
 - [x] Publicar A e B por PRs5/6 e deployments separados, sem migration PROD; pós-check A aprovado.
 - [x] Concluir consulta autenticada pós-B após login normal/devolução do navegador pelo usuário: Filtrar e paginação200,142 resultados/20 linhas, console0 e MCPerror/fatal15min sem linhas; C e próximos pacotes seguem com gates próprios.
 - [x] Extrair candidatos locais B2 e B3 sobre a produçãoad7ea5442, sem gates4F ou estruturas DEV, com testes de paridade/contagem e QA completo próprios; sem publicação.

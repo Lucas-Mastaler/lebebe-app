@@ -1,10 +1,21 @@
 # Releases controladas — D-022/D-023
 
-10/12/2026. Estado: **sete pacotes A/B1/A2/B2–B5/A4/A5/C publicados e pós-checados nas amostras registradas**. Produção atual a0c904edc/C, READY; quatro migrations PROD C aplicadas/conferidas,12migrations DEV nesta continuidade. Zero grants/modo aplicado/rollback executado. A autorização D-022 exige gates próprios por pacote; a PR #4 permanece Draft com deployment automático bloqueado.
+10/12/2026. Estado: **oito pacotes A/B1/A2/B2–B5/A4/A5/C/A7 publicados e pós-checados nas amostras registradas**. Produção atual52039856e/A7 READY; cinco migrations PROD (quatroC e umaA7) aplicadas/conferidas, dozeDEV. Zero grants/modo aplicado/rollback executado. A PR#4 permanece Draft com deployment automático bloqueado.
+
+## Publicação A7 — 10/12/2026
+
+[PR#12](https://github.com/Lucas-Mastaler/lebebe-app/pull/12), candidato6c03686e7b8ff858fd560bd87573d8608519e37d, merge52039856e980b9c802c59336bd0802935cf8a7ff às09:35:41UTC. Árvores idênticas4445f418d4be6e5837430e26c7826e15e2f5ecb8, exatamente seis arquivos. Duas RPCs INVOKER/service-only tornam role/status e auditoria transacionais; guards/trigger legado preservados, sem matriz, infraestrutura DEV, convites ou demais writers no mutex.
+
+QA própria4.787/0/8 em328arquivos,116dirigidos incluídos, TS0/lint0erros60avisos/build0 e38SQLPG17.5 externos. AuthHTTPDEV oito passos401/403/200, quatro auditorias e cleanup independente zero. Primeira falha de transporte foi preservada/limpa; diagnóstico anônimo401x2 e nova execução completa passaram sem atribuir causa. Preview dpl_4gFJWHRHXyGP4SQC8xU5uL6aYX1u READY/checksSUCCESS, login200/me401/handlersGET405.
+
+Migration fonte20261210070104 aplicada uma vez em PRODcomo20261210093507, SHA256GitLF316c9c28a9afb2325f5dd5c90a6be9b3cbc099e178f347a972b02d9e37d632ec, lock3s/statement30s. Pós-DDL owner/ACL/path/corpos aprovados;16usuários/2superadminsativos/3002auditorias, fingerprints/triggers e SGIe4d26e53e576e0e94b6fa94836c68db4 preservados. Saúde MCP e cinco serviços confirmados, DashboardHealthy/GitHubdesconectado; sinal inicialUnhealthy não persistiu, sem causa atribuída.
+
+Deployment dpl_3Rai1JMgpD8b37eKUPimi5VQHE7o/lebebe-lqqv3yjwn-lebebes-projects.vercel.app READY/production/lebebe.cloud. Pós-check: login200/meanon401/quatrolabs404; PATCHanon401x2 emUUIDconfirmadoinexistente, semidentidade criada. Sessão legítima/adminUsuários/perfis/unidades/permissões200, Inicio carregado/console0. Primeira consulta error/fatal15m vazia com deployment menor15min; não é observação contínua ou mutação real de usuários.
+
+Rollback: appC/dpl_7gNp2gWwFXuz3ZLqEvntMJJi2g5S, mantendo duas funções aditivas e auditorias. MCP da lista específica rollback recebeu403, CLIsemLogin; contaautorizadaVercel mostrou CReady/InstantRollback habilitado, semclicar. Nenhum rollback, restore ou credencial nova. [Manifesto](manifesto-release-a7-d026.json), [AuthDEV](verificacoes-a7-auth-dev-d026.json), [PROD](verificacoes-role-status-prod-d026.json) e [pós-check](verificacoes-pos-publicacao-a7-d026.json).
 
 ## Publicação C — 10/12/2026
 
-Checkpoint posterior: PR#12/A7 mesclada52039856e; migration aditiva PROD20261210093507 aplicada e pós-DDL aprovado, sem DML ou alteração do trigger. Deployment dpl_3Rai1JMgpD8b37eKUPimi5VQHE7o embuild; publicação/pós-check A7 ainda não concluídos. C permanece o app anterior/rollback. [Evidência do banco](verificacoes-role-status-prod-d026.json).
 
 [PR #11](https://github.com/Lucas-Mastaler/lebebe-app/pull/11), candidato8c6160fa84d2607d1dc1d1386bc7af8ad794d1c4, árvore0599940126d78764c2e752bc36af038b563b19f5, base A5/bfeb7b1f4. Merge a0c904edc5b77d9d153fa5b46dc0af1e087a46b2 às06:07:38UTC/03:07:38SãoPaulo. Exatamente quatro SQL; nenhum consumidor HTTP/UI/Provider/fixture/isolamento DEV ou mudança de Auth/cron/dependências. D-026 resolveu lifecycle; as FKs RESTRICT e retenção de histórico são preservadas.
 

@@ -287,5 +287,17 @@
     "conflitoResolvido": "Somente teste auditoria-callers: preservar RPCs atomicos/guards D025 e restaurar cobertura CON009 com origem canonica. Nenhum caller voltou a DML separado.",
     "publicado": false,
     "qaIntegradaEmCurso": "941c340f50d00164c73f3167315261ed50c60ffc"
+  },
+  "productionCanonicalUrlConfirmation": {
+    "key": "LEBEBE_APP_URL",
+    "environment": "Production",
+    "value": "https://lebebe.cloud",
+    "source": "confirmacao explicita do usuario nesta conversa",
+    "secretsIncluded": false
+  },
+  "releaseAfterA7": {
+    "state": "REBASE_QA_PREVIEW_PREFLIGHT_PENDENTES",
+    "productionBase": "52039856e980b9c802c59336bd0802935cf8a7ff",
+    "noProductionEmailSent": true
   }
 }

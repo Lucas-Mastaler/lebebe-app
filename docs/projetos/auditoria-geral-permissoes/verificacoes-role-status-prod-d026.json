@@ -237,7 +237,14 @@
     "dataRestore": false,
     "rollbackExecuted": false
   },
-  "release": {
+  "limits": [
+    "mutex cobre somente as duas RPCs; convites/DML direto/binario antigo permanecem fora",
+    "Sem aplicacao da matriz/permissoes funcionais reais",
+    "Nenhuma identidade/fixture/guardDEV no pacote",
+    "Sinal Dashboard Unhealthy inicial nao persistiu; causa nao atribuida; five service checks saudaveis antesDDL",
+    "Sem teste comercial ficticio em PROD"
+  ],
+  "releaseAtDDL": {
     "pr": 12,
     "merge": "52039856e980b9c802c59336bd0802935cf8a7ff",
     "mergedAt": "2026-12-10T09:35:41Z",
@@ -252,11 +259,20 @@
     "rollbackDeployment": "dpl_7gNp2gWwFXuz3ZLqEvntMJJi2g5S",
     "productionPostCheckPending": true
   },
-  "limits": [
-    "mutex cobre somente as duas RPCs; convites/DML direto/binario antigo permanecem fora",
-    "Sem aplicacao da matriz/permissoes funcionais reais",
-    "Nenhuma identidade/fixture/guardDEV no pacote",
-    "Sinal Dashboard Unhealthy inicial nao persistiu; causa nao atribuida; five service checks saudaveis antesDDL",
-    "Sem teste comercial ficticio em PROD"
-  ]
+  "release": {
+    "pr": 12,
+    "merge": "52039856e980b9c802c59336bd0802935cf8a7ff",
+    "mergedAt": "2026-12-10T09:35:41Z",
+    "candidate": "6c03686e7b8ff858fd560bd87573d8608519e37d",
+    "tree": "4445f418d4be6e5837430e26c7826e15e2f5ecb8",
+    "migrationRemote": "20261210093507",
+    "migrationLocal": "20261210070104",
+    "migrationName": "usuarios_role_status_search_path_compativel",
+    "deployment": "dpl_3Rai1JMgpD8b37eKUPimi5VQHE7o",
+    "deploymentUrl": "lebebe-lqqv3yjwn-lebebes-projects.vercel.app",
+    "state": "READY",
+    "rollbackDeployment": "dpl_7gNp2gWwFXuz3ZLqEvntMJJi2g5S",
+    "productionPostCheckPending": false,
+    "postProof": "verificacoes-pos-publicacao-a7-d026.json"
+  }
 }

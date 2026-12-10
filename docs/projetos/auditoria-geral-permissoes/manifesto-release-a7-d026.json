@@ -315,9 +315,14 @@
   "rootNativeProof": "verificacoes-role-status-path-dev-d026.json",
   "rootNativeSummary": "DEV2escritas/2audits emservice_role,subTXP0268/totalROLLBACK,negativasatoruser e4EXEC,revisaoSQLpinned/cleanupindep0;naoAuthHTTPreal",
   "publicacaoRoot": {
-    "estado": "AUTH_HTTP_DEV_APROVADO_PENDENTE_PREFLIGHT_RELEASE",
+    "estado": "PUBLICADO_E_POS_CHECADO",
     "rootAuthProof": "verificacoes-a7-auth-dev-d026.json",
-    "DDLPROD": false,
-    "published": false
+    "DDLPROD": true,
+    "published": true,
+    "pr": 12,
+    "merge": "52039856e980b9c802c59336bd0802935cf8a7ff",
+    "deployment": "dpl_3Rai1JMgpD8b37eKUPimi5VQHE7o",
+    "remoteMigration": "20261210093507",
+    "postProof": "verificacoes-pos-publicacao-a7-d026.json"
   }
 }

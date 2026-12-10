@@ -1,0 +1,239 @@
+{
+  "release": {
+    "pr": 12,
+    "merge": "52039856e980b9c802c59336bd0802935cf8a7ff",
+    "mergedAt": "2026-12-10T09:35:41Z",
+    "candidate": "6c03686e7b8ff858fd560bd87573d8608519e37d",
+    "tree": "4445f418d4be6e5837430e26c7826e15e2f5ecb8",
+    "migrationRemote": "20261210093507",
+    "migrationLocal": "20261210070104",
+    "migrationName": "usuarios_role_status_search_path_compativel",
+    "deployment": "dpl_3Rai1JMgpD8b37eKUPimi5VQHE7o",
+    "deploymentUrl": "lebebe-lqqv3yjwn-lebebes-projects.vercel.app",
+    "state": "READY",
+    "rollbackDeployment": "dpl_7gNp2gWwFXuz3ZLqEvntMJJi2g5S",
+    "productionPostCheckPending": false,
+    "postVerifiedUTC": "2026-12-10 09:42:31 UTC"
+  },
+  "productionUrl": "https://lebebe.cloud",
+  "candidateTreeMatchesMerge": true,
+  "canonicalHttp": [
+    {
+      "path": "/login",
+      "status": 200
+    },
+    {
+      "path": "/api/me/permissoes",
+      "status": 401
+    },
+    {
+      "path": "/design-system",
+      "status": 404
+    },
+    {
+      "path": "/preview-pv-batido",
+      "status": 404
+    },
+    {
+      "path": "/atendimento-presencial/prancheta/teste-produtos-essenciais",
+      "status": 404
+    },
+    {
+      "path": "/procurar-datas/dev-v2",
+      "status": 404
+    }
+  ],
+  "negativeAuth": {
+    "targetExistsInProd": false,
+    "targetValidatedByMcp": true,
+    "requests": [
+      {
+        "path": "/api/superadmin/usuarios/[UUID-inexistente]/role",
+        "method": "PATCH",
+        "anonymous": true,
+        "status": 401
+      },
+      {
+        "path": "/api/superadmin/usuarios/[UUID-inexistente]/status",
+        "method": "PATCH",
+        "anonymous": true,
+        "status": 401
+      }
+    ],
+    "identityCreated": false,
+    "commercialOperation": false
+  },
+  "browser": {
+    "production": true,
+    "existingAuthorizedSession": true,
+    "canonicalAdmin": "/superadmin?tab=usuarios",
+    "adminLoaded": true,
+    "usersGet200": 2,
+    "profilesGet200": true,
+    "unitsGet200": true,
+    "permissionsGet200": 3,
+    "inicioLoaded": true,
+    "consoleErrors": 0,
+    "networkTruncated": false,
+    "hasMore": false,
+    "noMutations": true,
+    "originalTabsUntouched": true,
+    "temporaryTabClosed": true
+  },
+  "database": {
+    "state": {
+      "engine": "17.6",
+      "sgiHash": "e4d26e53e576e0e94b6fa94836c68db4",
+      "executor": "postgres",
+      "auditCount": 3002,
+      "userCounts": {
+        "total": 16,
+        "activeSA": 2
+      },
+      "userTriggers": [
+        {
+          "name": "trigger_validar_superadmin_ativo",
+          "owner": "postgres",
+          "config": null,
+          "definer": false,
+          "function": "validar_superadmin_ativo()",
+          "bodyMd5LF": "cf433bbceca7342a6e939e79682d50ab",
+          "bodyMd5Raw": "99141af5be4660ff1965a7b142bd727a"
+        },
+        {
+          "name": "update_usuarios_permitidos_updated_at",
+          "owner": "postgres",
+          "config": null,
+          "definer": false,
+          "function": "update_updated_at_column()",
+          "bodyMd5LF": "ef6b2d76360a727c9d6479352655b7ba",
+          "bodyMd5Raw": "f8e60420464fcae4aadb3052672979ef"
+        }
+      ],
+      "userStateHash": "0c00368153e320647e1d64a394f8f24a",
+      "roleStatusFunctions": 2,
+      "untrustedSchemaCreate": [
+        {
+          "role": "anon",
+          "create": false,
+          "schema": "pg_catalog"
+        },
+        {
+          "role": "authenticated",
+          "create": false,
+          "schema": "pg_catalog"
+        },
+        {
+          "role": "service_role",
+          "create": false,
+          "schema": "pg_catalog"
+        },
+        {
+          "role": "anon",
+          "create": false,
+          "schema": "public"
+        },
+        {
+          "role": "authenticated",
+          "create": false,
+          "schema": "public"
+        },
+        {
+          "role": "service_role",
+          "create": false,
+          "schema": "public"
+        }
+      ]
+    },
+    "functions": {
+      "history": [
+        {
+          "name": "usuarios_role_status_search_path_compativel",
+          "version": "20261210093507"
+        }
+      ],
+      "functions": [
+        {
+          "acl": [
+            "postgres=X/postgres",
+            "service_role=X/postgres"
+          ],
+          "anon": false,
+          "owner": "postgres",
+          "config": [
+            "search_path=pg_catalog, public, pg_temp"
+          ],
+          "definer": false,
+          "service": true,
+          "bodyMd5LF": "acd537ccd866a2e3250bd924c3022e7b",
+          "signature": "alterar_role_usuario_legado(uuid,text,uuid,text,text,text)",
+          "authenticated": false
+        },
+        {
+          "acl": [
+            "postgres=X/postgres",
+            "service_role=X/postgres"
+          ],
+          "anon": false,
+          "owner": "postgres",
+          "config": [
+            "search_path=pg_catalog, public, pg_temp"
+          ],
+          "definer": false,
+          "service": true,
+          "bodyMd5LF": "7f2bc1e4bdf8d5b1610a77b7489733c5",
+          "signature": "alterar_status_usuario_legado(uuid,text,uuid,boolean,text,text)",
+          "authenticated": false
+        }
+      ]
+    },
+    "preMigrationStateHash": "0c00368153e320647e1d64a394f8f24a",
+    "unchangedUsersAuditTriggersSgi": true,
+    "noDataDmlMigration": true
+  },
+  "monitor": {
+    "observedUTC": "2026-12-10 09:42:31 UTC",
+    "query": {
+      "deploymentId": "dpl_3Rai1JMgpD8b37eKUPimi5VQHE7o",
+      "level": [
+        "error",
+        "fatal"
+      ],
+      "group_by": "requestPath",
+      "since": "15m",
+      "limit": 25
+    },
+    "result": "tabela vazia, zero grupos",
+    "continuousObservation": false,
+    "note": "Deployment READY ha menos de15min nesta primeira coleta; janela consultada nao equivale a observacao continua."
+  },
+  "rollback": {
+    "mcpRollbackListStatus": 403,
+    "mcpResource": "deploymentRollback",
+    "cliFallback": "vercel list lebebe-app --scope team_I0WBfDxBumXilSluZJLusvfp --environment production --meta githubCommitSha=a0c904edc5b77d9d153fa5b46dc0af1e087a46b2 --limit 3 --json",
+    "cliResult": "login_required",
+    "browserExistingAuthorizedAccount": true,
+    "target": "dpl_7gNp2gWwFXuz3ZLqEvntMJJi2g5S",
+    "targetSource": "a0c904edc5b77d9d153fa5b46dc0af1e087a46b2",
+    "targetReady": true,
+    "instantRollbackMenuEnabled": true,
+    "actionNotClicked": true,
+    "rollbackExecuted": false,
+    "temporaryTabClosed": true,
+    "noNewCredentials": true
+  },
+  "noMatrixActivation": true,
+  "realFunctionalGrantsApplied": 0,
+  "realUserRoleStatusMutationsByAgent": 0,
+  "rollbackExecuted": false,
+  "remaining": [
+    "Gate A3 URL publica",
+    "Gate A6 whitelist legitima",
+    "Consumidores horarios/sessao e atomicidade global Recebimento"
+  ],
+  "limits": [
+    "Auth positivo de alteracao foi homologado em DEV; PROD somente leitura e negativas em UUID previamente confirmado inexistente",
+    "Primeiro transporte local falhou e foi arquivado/limpo; causa nao afirmada",
+    "Prototipos DEV/fixtures/Auth/guards nao incluidos nos seis arquivos publicados"
+  ]
+}

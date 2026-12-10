@@ -8,7 +8,7 @@ type Usuario = { id: string; email: string; role: string; ativo: boolean; update
 type Auditoria = { metadata: Record<string, unknown> }
 const runtime = process.env.PRANCHETA_PGLITE_RUNTIME
 const canonical = readFileSync(new URL('../../../supabase/migrations/20261210013734_usuarios_role_status_legados_transacionais.sql', import.meta.url), 'utf8').replace(/\r\n/g, '\n')
-const sqlNova = readFileSync(new URL('../../../supabase/migrations/20261210070104_usuarios_role_status_search_path_compativel.sql', import.meta.url), 'utf8')
+const sqlNova = readFileSync(new URL('../../../supabase/migrations/20261210070104_usuarios_role_status_search_path_compativel.sql', import.meta.url), 'utf8').replace(/\r\n/g, '\n')
 const ids = {
   "ator": "00000000-0000-4000-8000-000000000001",
   "outroAdmin": "00000000-0000-4000-8000-000000000002",

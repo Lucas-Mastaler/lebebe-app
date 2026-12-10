@@ -33,18 +33,25 @@ export async function POST(
     return NextResponse.json({ error: 'Recebimento não está aberto' }, { status: 400 })
   }
 
-  // Cancel
-  const { error } = await supabase
+  // Revalidar na escrita: um fechamento pode ter vencido depois do preflight.
+  const { data: cancelado, error } = await supabase
     .from('recebimentos')
     .update({
       status: 'cancelado',
       data_fim: new Date().toISOString(),
     })
     .eq('id', id)
+    .eq('status', 'aberto')
+    .select('id')
+    .maybeSingle()
 
   if (error) {
     console.error('[LOG] Erro ao cancelar recebimento:', error)
     return NextResponse.json({ error: error.message }, { status: 500 })
+  }
+
+  if (!cancelado) {
+    return NextResponse.json({ error: 'Recebimento não está aberto' }, { status: 400 })
   }
 
   console.log(`[LOG] Recebimento ${id} cancelado por ${auth.email}`)

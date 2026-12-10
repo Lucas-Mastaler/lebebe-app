@@ -1,3 +1,4 @@
+import { exigirCapacidadeUsuarios } from '@/lib/superadmin/permissoes-usuarios'
 import { createServiceClient } from '@/lib/supabase/service'
 import { registrarAuditoria } from '@/lib/auth/helpers'
 import { requireSuperadminUsersAccess } from '@/lib/auth/superadmin-users-access'
@@ -15,6 +16,8 @@ export async function PATCH(
     if (!auth.ok) {
       return auth.response
     }
+    const negada = await exigirCapacidadeUsuarios(auth, 'usuarios.status_alterar')
+    if (negada) return negada
 
     const { id } = await params
 

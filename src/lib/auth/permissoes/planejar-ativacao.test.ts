@@ -55,3 +55,71 @@ describe('preparação de carga revisável e ativação somente em ensaio isolad
     expect(()=>ensaiar({plano:{...plano(),pendentesPorCanario:{}}})).toThrow('pendencias_nao_revisadas')
   })
 })
+
+describe('pré-condição técnica do plano Gmail agrupado', () => {
+  const entradas = [
+    { chave: 'recebimento.nfe_importar', consulta: 'recebimento.visualizar', modulo: 'recebimento', rota: '/recebimento' },
+    { chave: 'pos_venda.nfe_importar', consulta: 'pos_venda.visualizar', modulo: 'pos_venda', rota: '/pos-venda/importar-nfe' },
+  ] as const
+  const planoGmail = (): PlanoAtivacaoIsolada => ({ ...plano(), lotes: entradas.map(e => ({ modulo: e.modulo, modo: 'aplicacao', chaves: [e.chave], camadasHomologadas: true })) })
+  const contextoGmail = (): ContextoPermissoes & { versao: string } => ({ ...contexto(),
+    registradas: entradas.flatMap(e => [e.chave, e.consulta]),
+    perfilConcessoes: Object.fromEntries(entradas.flatMap(e => [[e.chave, true], [e.consulta, true]])),
+    modulos: Object.fromEntries(entradas.map(e => [e.modulo, { ativo: true, permitido: true, somenteSuperadmin: false, modo: 'legado' }])),
+  })
+  const ensaiarGmail = (entrada: typeof entradas[number], config: PlanoAtivacaoIsolada | null = planoGmail(), extra: Partial<Parameters<typeof ensaiarAtivacaoControlada>[0]> = {}) => ensaiar({
+    pedido: { chave: entrada.chave, modulo: entrada.modulo, rota: entrada.rota, gates: { ...gates, whitelist: { aplica: true, permitido: true } } },
+    contexto: contextoGmail(), plano: config, ...extra,
+  })
+
+  it.each(entradas)('$chave exige o outro módulo preparado no mesmo plano', entrada => {
+    const config = planoGmail()
+    config.lotes = config.lotes.filter(l => l.modulo === entrada.modulo)
+    expect(() => ensaiarGmail(entrada, config)).toThrow('grupo_gmail_nao_preparado')
+  })
+  it.each(entradas)('$chave rejeita contraparte em comparação, lote inválido, sem homologação ou P', entrada => {
+    const contraparte = entradas.find(e => e.modulo !== entrada.modulo)!
+    for (const alterar of [
+      (p: PlanoAtivacaoIsolada) => { p.lotes = p.lotes.map(l => l.modulo === contraparte.modulo ? { ...l, modo: 'comparacao' } : l) },
+      (p: PlanoAtivacaoIsolada) => { p.lotes = p.lotes.map(l => l.modulo === contraparte.modulo ? { ...l, chaves: [contraparte.consulta] } : l) },
+      (p: PlanoAtivacaoIsolada) => { p.lotes = p.lotes.map(l => l.modulo === contraparte.modulo ? { ...l, chaves: [contraparte.chave, contraparte.chave] } : l) },
+      (p: PlanoAtivacaoIsolada) => { p.lotes = p.lotes.map(l => l.modulo === contraparte.modulo ? { ...l, chaves: [contraparte.chave, 'dashboard.visualizar'] } : l) },
+      (p: PlanoAtivacaoIsolada) => { p.lotes = p.lotes.map(l => l.modulo === contraparte.modulo ? { ...l, camadasHomologadas: false } : l) },
+      (p: PlanoAtivacaoIsolada) => { p.pendentesPorCanario = { canario: [contraparte.chave] } },
+    ]) {
+      const config = planoGmail(); alterar(config)
+      expect(() => ensaiarGmail(entrada, config)).toThrow('grupo_gmail_nao_preparado')
+    }
+  })
+  it.each(entradas)('$chave exige a própria homologação e revisão do plano', entrada => {
+    expect(() => ensaiarGmail(entrada, { ...planoGmail(), revisaoHumana: '' })).toThrow('plano_invalido')
+    expect(() => ensaiarGmail(entrada, { ...planoGmail(), versaoEsperada: 'outra' })).toThrow('versao_divergente')
+    const config = planoGmail()
+    config.lotes = config.lotes.map(l => l.modulo === entrada.modulo ? { ...l, camadasHomologadas: false } : l)
+    expect(() => ensaiarGmail(entrada, config)).toThrow('camadas_nao_homologadas')
+  })
+  it.each(entradas)('$chave com os dois lotes preparados não exige grant na contraparte', entrada => {
+    const contraparte = entradas.find(e => e.modulo !== entrada.modulo)!
+    const base = contextoGmail()
+    const ctx = { ...base, perfilConcessoes: { ...base.perfilConcessoes, [contraparte.chave]: false } }
+    expect(ensaiarGmail(entrada, planoGmail(), { contexto: ctx }).resultado).toMatchObject({ modo: 'aplicacao', efetiva: { permitido: true } })
+    const semConcessao = { ...ctx, perfilConcessoes: { ...ctx.perfilConcessoes, [entrada.chave]: false } }
+    expect(ensaiarGmail(entrada, planoGmail(), { contexto: semConcessao }).resultado).toMatchObject({ modo: 'aplicacao', efetiva: { permitido: false } })
+    expect(ensaiarGmail(entrada, null, { contexto: ctx }).resultado).toMatchObject({ modo: 'legado', efetiva: { permitido: true } })
+  })
+  it.each(entradas)('$chave em comparação ou P preserva o legado sem exigir agrupamento', entrada => {
+    const config = planoGmail()
+    config.lotes = config.lotes.filter(l => l.modulo === entrada.modulo).map(l => ({ ...l, modo: 'comparacao', camadasHomologadas: false }))
+    expect(ensaiarGmail(entrada, config).resultado).toMatchObject({ modo: 'comparacao', efetiva: { permitido: true } })
+    config.lotes = config.lotes.map(l => ({ ...l, modo: 'aplicacao' }))
+    config.pendentesPorCanario = { canario: [entrada.chave] }
+    expect(ensaiarGmail(entrada, config).resultado).toMatchObject({ modo: 'legado', efetiva: { permitido: true } })
+  })
+  it.each(entradas)('$chave sem aplicação efetiva conserva TTL, canário e chave fora do lote', entrada => {
+    const config = planoGmail(); config.lotes = config.lotes.filter(l => l.modulo === entrada.modulo)
+    for (const p of [null, { ...config, expiraEm: agora - 1 }, { ...config, canarios: ['outro'] },
+      { ...config, lotes: config.lotes.map(l => ({ ...l, chaves: [entrada.consulta] })) }]) {
+      expect(ensaiarGmail(entrada, p).resultado).toMatchObject({ modo: 'legado', efetiva: { permitido: true } })
+    }
+  })
+})

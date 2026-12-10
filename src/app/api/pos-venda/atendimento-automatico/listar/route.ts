@@ -1,3 +1,4 @@
+import { exigirCapacidade, gatesConsulta } from '@/lib/auth/permissoes/migracao-servidor'
 import { NextRequest, NextResponse } from 'next/server'
 import { requireModuleAccess } from '@/lib/auth/module-access'
 import { createServiceClient } from '@/lib/supabase/service'
@@ -6,6 +7,8 @@ import { COLUNAS_SESSAO_LISTAGEM, projetarSessaoListagem } from '@/lib/atendimen
 export async function GET(request: NextRequest) {
   const access = await requireModuleAccess('pos_venda_atendimento_automatico')
   if (!access.ok) return access.response
+  const negativa = await exigirCapacidade(access, 'pos_venda_atendimento_automatico.visualizar', gatesConsulta(), { modulo: 'pos_venda_atendimento_automatico', rota: '/pos-venda/atendimento-automatico' })
+  if (negativa) return negativa
 
   try {
     const supabase = createServiceClient()

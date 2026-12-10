@@ -54,5 +54,13 @@ export const CAPACIDADES_INTEGRADAS = [...CONSULTAS_LOTE_INICIAL,'promocoes_mes.
   'recebimento.sku_visualizar',
   'recebimento.tempo_revisar',
   'recebimento.timer_operar',
-  'recebimento.visualizar'
+  'recebimento.visualizar',
+  'pos_venda.visualizar',
+  'pos_venda.nfe_importar',
+  'pos_venda_atendimento_automatico.visualizar',
+  'superadmin_usuarios.visualizar',
+  'usuarios.criar',
+  'usuarios.perfil_atribuir',
+  'usuarios.status_alterar',
+  'usuarios.unidades_atribuir'
 ] as const

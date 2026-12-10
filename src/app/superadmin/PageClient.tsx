@@ -12,6 +12,8 @@ import PerfilEditor from './_components/PerfilEditor'
 import EditorCapacidades from './_components/EditorCapacidades'
 import { carregarListaAdministrativa } from '@/lib/superadmin/carregar-lista'
 import { transporteAdministrativo } from '@/lib/auth/permissoes/editor-http'
+import { usePermissoes } from '@/lib/hooks/usePermissoes'
+import { projetarAcoesUsuarios } from '@/lib/superadmin/permissoes-usuarios-cliente'
 import {
   PageContainer, PageHeader, Card, CardHeader, CardContent, Button, IconButton,
   FormField, Input, Badge, Alert, Spinner, ResponsiveTable,
@@ -72,6 +74,8 @@ export default function SuperAdminPageClient({
 }) {
   const router = useRouter()
   const searchParams = useSearchParams()
+  const permissoesUsuarios = usePermissoes({ modulo: 'superadmin_usuarios', rota: '/superadmin' })
+  const { consultar: podeConsultarUsuarios, criar: podeCriarUsuario, perfil: podeAtribuirPerfil, status: podeAlterarStatus, unidades: podeAtribuirUnidades } = projetarAcoesUsuarios(permissoesUsuarios)
   const [usuarios, setUsuarios] = useState<UsuarioComPerfil[]>([])
   const [perfisDisponiveis, setPerfisDisponiveis] = useState<PerfilResumido[]>([])
   const [unidadesDisponiveis, setUnidadesDisponiveis] = useState<UnidadeResumida[]>([])
@@ -111,10 +115,22 @@ export default function SuperAdminPageClient({
   useEffect(() => {
     loadData()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeTab])
+  }, [activeTab, podeConsultarUsuarios])
 
   async function loadData() {
     if (activeTab === 'usuarios') {
+      if (!podeConsultarUsuarios) {
+        revisoesLeitura.current.usuarios++
+        revisoesLeitura.current.perfis++
+        revisoesLeitura.current.unidades++
+        setUsuarios([])
+        setPerfisDisponiveis([])
+        setUnidadesDisponiveis([])
+        setCatalogosConfirmados({ perfis: false, unidades: false })
+        setCarregandoCatalogos({ perfis: false, unidades: false })
+        setLoading(false)
+        return
+      }
       await Promise.all([loadUsuarios(), loadPerfisDisponiveis(), loadUnidades()])
     } else if (activeTab === 'auditoria' && acessoTotal) {
       await loadAuditoria(filtrosAuditoria.applied)
@@ -223,6 +239,7 @@ export default function SuperAdminPageClient({
   }
 
   async function handleAdicionarUsuario() {
+    if (!podeCriarUsuario) return
     if (!novoEmail) return
     if (addingUser) return
 
@@ -273,6 +290,7 @@ export default function SuperAdminPageClient({
   }
 
   async function handleBloquearUsuario(usuario: UsuarioComPerfil) {
+    if (!podeAlterarStatus) return
     if (EMAILS_PROTEGIDOS.includes(usuario.email)) {
       alert('Não é permitido bloquear os superadmins iniciais')
       return
@@ -303,6 +321,7 @@ export default function SuperAdminPageClient({
   }
 
   async function handleDesbloquearUsuario(usuario: UsuarioComPerfil) {
+    if (!podeAlterarStatus) return
     try {
       const response = await fetch(`/api/superadmin/usuarios/${usuario.id}/status`, {
         method: 'PATCH',
@@ -352,6 +371,7 @@ export default function SuperAdminPageClient({
   }
 
   async function handleAtribuirPerfil(usuario: UsuarioComPerfil, perfilId: string) {
+    if (!podeAtribuirPerfil) return
     if (!catalogosConfirmados.perfis) return
     setPerfilLoadingId(usuario.id)
     try {
@@ -378,6 +398,7 @@ export default function SuperAdminPageClient({
   }
 
   async function handleRemoverPerfil(usuario: UsuarioComPerfil) {
+    if (!podeAtribuirPerfil) return
     const confirm = window.confirm(`Remover perfil de ${usuario.email}?`)
     if (!confirm) return
 
@@ -413,6 +434,7 @@ export default function SuperAdminPageClient({
   }
 
   function abrirDialogUnidades(usuario: UsuarioComPerfil) {
+    if (!podeAtribuirUnidades) return
     setUnidadesDialogUsuario(usuario)
     setUnidadesSelecionadas(usuario.unidades.map((u) => u.id))
   }
@@ -426,6 +448,7 @@ export default function SuperAdminPageClient({
   }
 
   async function handleSalvarUnidades() {
+    if (!podeAtribuirUnidades) return
     if (!unidadesDialogUsuario || !catalogosConfirmados.unidades) return
 
     setSavingUnidades(true)
@@ -472,6 +495,7 @@ export default function SuperAdminPageClient({
           </SegmentedTabsList>
 
           <TabsContent value="usuarios">
+            {!podeConsultarUsuarios ? <Alert tone={permissoesUsuarios.loading ? 'info' : 'danger'}>{permissoesUsuarios.loading ? 'Confirmando acesso aos usuários...' : 'Acesso aos usuários não confirmado.'}</Alert> : <>
             {Object.values(errosLeitura).some(Boolean) && <Alert tone="danger">Não foi possível confirmar {[
               errosLeitura.usuarios && 'usuários', errosLeitura.perfis && 'perfis', errosLeitura.unidades && 'unidades',
             ].filter(Boolean).join(', ')}. As alterações que dependem dessas informações estão indisponíveis. <Button variant="secondary" size="sm" onClick={() => void loadData()} disabled={loading || carregandoCatalogos.perfis || carregandoCatalogos.unidades}>Tentar novamente</Button></Alert>}
@@ -479,9 +503,9 @@ export default function SuperAdminPageClient({
               <CardHeader
                 title="Usuários Permitidos"
                 action={
-                  <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+                  <Dialog open={dialogOpen && podeCriarUsuario} onOpenChange={setDialogOpen}>
                     <DialogTrigger asChild>
-                      <Button>Adicionar Usuário</Button>
+                      <Button disabled={!podeCriarUsuario}>Adicionar Usuário</Button>
                     </DialogTrigger>
                     <DialogContent>
                       <DialogHeader title="Adicionar Novo Usuário" />
@@ -561,7 +585,7 @@ export default function SuperAdminPageClient({
 
                           <Button
                             onClick={handleAdicionarUsuario}
-                            disabled={!novoEmail || !catalogosConfirmados.perfis || !catalogosConfirmados.unidades}
+                            disabled={!podeCriarUsuario || !novoEmail || !catalogosConfirmados.perfis || !catalogosConfirmados.unidades}
                             loading={addingUser}
                             className="w-full"
                           >
@@ -615,7 +639,7 @@ export default function SuperAdminPageClient({
                                 if (v === SEM_PERFIL) return
                                 handleAtribuirPerfil(u, v)
                               }}
-                              disabled={isPerfilLoading || !catalogosConfirmados.perfis}
+                              disabled={!podeAtribuirPerfil || isPerfilLoading || !catalogosConfirmados.perfis}
                             >
                               <SelectTrigger className="h-8 w-full min-w-[140px] text-sm">
                                 <SelectValue />
@@ -639,7 +663,7 @@ export default function SuperAdminPageClient({
                                 variant="ghost"
                                 aria-label="Remover perfil"
                                 title="Remover perfil"
-                                disabled={isPerfilLoading || !catalogosConfirmados.perfis}
+                                disabled={!podeAtribuirPerfil || isPerfilLoading || !catalogosConfirmados.perfis}
                                 onClick={() => handleRemoverPerfil(u)}
                               >
                                 <X className="size-3.5" />
@@ -661,7 +685,7 @@ export default function SuperAdminPageClient({
                           <button
                             type="button"
                             onClick={() => abrirDialogUnidades(u)}
-                            disabled={(!acessoTotal && u.role === 'superadmin') || !catalogosConfirmados.unidades}
+                            disabled={!podeAtribuirUnidades || (!acessoTotal && u.role === 'superadmin') || !catalogosConfirmados.unidades}
                             className="text-xs font-medium text-primary hover:text-primary/80 disabled:cursor-not-allowed disabled:opacity-50"
                           >
                             Editar
@@ -694,14 +718,14 @@ export default function SuperAdminPageClient({
                         variant="ghost"
                         aria-label="Bloquear usuário"
                         title="Bloquear"
-                        disabled={isProtegido}
+                        disabled={isProtegido || !podeAlterarStatus}
                         className="text-red-600 hover:bg-red-100"
                         onClick={() => handleBloquearUsuario(u)}
                       >
                         <Ban className="size-4" />
                       </IconButton>
                     ) : (
-                      <Button variant="secondary" size="sm" onClick={() => handleDesbloquearUsuario(u)}>
+                      <Button variant="secondary" size="sm" disabled={!podeAlterarStatus} onClick={() => handleDesbloquearUsuario(u)}>
                         Desbloquear
                       </Button>
                     )
@@ -727,10 +751,11 @@ export default function SuperAdminPageClient({
                 />
               </CardContent>
             </Card>
+            </>}
           </TabsContent>
 
           <Dialog
-            open={unidadesDialogUsuario !== null}
+            open={unidadesDialogUsuario !== null && podeAtribuirUnidades}
             onOpenChange={(open) => {
               if (!open) {
                 setUnidadesDialogUsuario(null)
@@ -750,14 +775,14 @@ export default function SuperAdminPageClient({
                           type="checkbox"
                           checked={unidadesSelecionadas.includes(unidade.id)}
                           onChange={() => toggleUnidadeSelecionada(unidade.id)}
-                          disabled={savingUnidades}
+                          disabled={savingUnidades || !podeAtribuirUnidades}
                           className="rounded border-slate-300 text-primary focus:ring-primary/40"
                         />
                         {unidade.nome}
                       </label>
                     ))}
                   </div>
-                  <Button onClick={handleSalvarUnidades} loading={savingUnidades} className="w-full">
+                  <Button onClick={handleSalvarUnidades} disabled={!podeAtribuirUnidades} loading={savingUnidades} className="w-full">
                     Salvar unidades
                   </Button>
                 </div>

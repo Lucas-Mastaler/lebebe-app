@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback, useRef } from 'react'
+import { usePermissoes } from '@/lib/hooks/usePermissoes'
 import { criarSolicitadorControle } from '@/lib/atendimento-automatico/solicitar-controle'
 import { Bot, Ban, Unlock, Square, RefreshCw, Search } from 'lucide-react'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -206,6 +207,8 @@ function formatarData(data: string | null): string {
 }
 
 export function PageClient() {
+  const permissoes = usePermissoes({ modulo: 'pos_venda_atendimento_automatico', rota: '/pos-venda/atendimento-automatico' })
+  const podeVisualizar = !permissoes.loading && !permissoes.error && permissoes.capacidades['pos_venda_atendimento_automatico.visualizar'] !== false
   const solicitarControle = useRef(criarSolicitadorControle())
   const [sessoes, setSessoes] = useState<Sessao[]>([])
   const [loading, setLoading] = useState(true)
@@ -214,6 +217,7 @@ export function PageClient() {
   const filtros = useFilterState<FiltrosAtendimentoAutomatico>(FILTROS_VAZIOS)
 
   const buscar = useCallback(async (valores: FiltrosAtendimentoAutomatico) => {
+    if (!podeVisualizar) return
     setLoading(true)
     setError(null)
     try {
@@ -231,14 +235,14 @@ export function PageClient() {
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [podeVisualizar])
 
   const carregar = useCallback(() => buscar(filtros.applied), [buscar, filtros.applied])
 
   useEffect(() => {
-    carregar()
+    if (podeVisualizar) void carregar()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [podeVisualizar])
 
   function aplicarFiltros() {
     filtros.apply()
@@ -261,6 +265,9 @@ export function PageClient() {
       setActionLoading(null)
     }
   }
+
+  if (permissoes.loading) return null
+  if (!podeVisualizar) return <Alert tone="danger">Acesso ao atendimento automático não confirmado.</Alert>
 
   return (
     <PageContainer>

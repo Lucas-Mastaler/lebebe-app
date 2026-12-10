@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { usePermissoes } from '@/lib/hooks/usePermissoes'
 import { CalendarDays, Download, AlertCircle, CheckCircle2, Package, Loader2, FileText, Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { createClient } from '@/lib/supabase/client'
@@ -20,6 +21,8 @@ interface ImportResult {
 }
 
 export default function ImportarNfeMaticPage() {
+  const permissoes=usePermissoes({modulo:'pos_venda',rota:'/pos-venda/importar-nfe-matic'})
+  const podeImportar=!permissoes.loading&&!permissoes.error&&permissoes.capacidades['pos_venda.nfe_importar']!==false
   const router = useRouter()
   const [authorized, setAuthorized] = useState(false)
   const [loading, setLoading] = useState(true)
@@ -44,6 +47,7 @@ export default function ImportarNfeMaticPage() {
   }, [router])
 
   async function handleImport() {
+    if (!podeImportar) { setErrorMsg('Acesso à operação não confirmado.'); return }
     setErrorMsg('')
     setResult(null)
 
@@ -149,7 +153,7 @@ export default function ImportarNfeMaticPage() {
 
         <Button
           onClick={handleImport}
-          disabled={importing}
+          disabled={importing || !podeImportar}
           className="w-full sm:w-auto bg-[#00A5E6] hover:bg-[#0090cc] text-white"
         >
           {importing ? (

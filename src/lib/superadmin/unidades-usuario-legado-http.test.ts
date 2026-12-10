@@ -56,7 +56,7 @@ describe('CON-001 HTTP: unidades legadas transacionais', () => {
     expect(exigirCapacidadeUsuarios).not.toHaveBeenCalled(); expect(createServiceClient).not.toHaveBeenCalled()
   })
   it.each([403, 503])('gate funcional %i bloqueia antes de query ou RPC', async status => {
-    vi.mocked(exigirCapacidadeUsuarios).mockResolvedValue(NextResponse.json({ ok: false }, { status }))
+    vi.mocked(exigirCapacidadeUsuarios).mockResolvedValue(NextResponse.json({ ok: false, message: 'fixture negada' }, { status }))
     expect((await PUT(req(), params)).status).toBe(status)
     expect(createServiceClient).not.toHaveBeenCalled(); expect(rpc).not.toHaveBeenCalled()
   })

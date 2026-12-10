@@ -53,12 +53,13 @@ export function criarMigracaoServidor(auth: RequireAuthenticatedUserSuccess) {
         return { permitido:false,motivo:'falha_leitura',status:503,modo:'aplicacao' } as const
       }
   }
-  return { consultar, exigir: async (chave: ChavePermissao, gates = gatesConsulta(), entrada?: ContextoEntrada) => respostaNegada(await consultar(chave,gates,entrada)) }
+  return { consultar, obterContexto:contexto.obter, exigir: async (chave: ChavePermissao, gates = gatesConsulta(), entrada?: ContextoEntrada) => respostaNegada(await consultar(chave,gates,entrada)) }
 }
 
 // Apenas a consulta que abre a página pode removê-la do menu. Negar uma
 // consulta complementar (IA, métricas, anexos) não bloqueia o módulo inteiro.
 const CONSULTA_PAGINA: Partial<Record<ContextoEntrada['modulo'], ChavePermissao>> = {
+  pos_venda:'pos_venda.visualizar', pos_venda_atendimento_automatico:'pos_venda_atendimento_automatico.visualizar', superadmin_usuarios:'superadmin_usuarios.visualizar',
   agendamentos:'agendamentos.visualizar', horarios_agendamentos:'horarios_agendamentos.visualizar', dashboard:'dashboard.visualizar', chamados_finalizados:'chamados_finalizados.visualizar',
   promocoes_mes:'promocoes_mes.visualizar',promocoes_mes_view:'promocoes_mes.vigentes_visualizar',hub_vendas_recuperacao:'hub_vendas_recuperacao.visualizar',digisac_finalizacoes_automaticas:'digisac_finalizacoes_automaticas.visualizar',
   pedidos_personalizados_gestao:'pedidos_personalizados_gestao.visualizar',pedidos_personalizados_novo:'pedidos_personalizados_novo.visualizar',

@@ -1,3 +1,4 @@
+import { exigirCapacidadeUsuarios } from '@/lib/superadmin/permissoes-usuarios'
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/service'
 import { requireSuperadminUsersAccess } from '@/lib/auth/superadmin-users-access'
@@ -11,6 +12,8 @@ export async function GET() {
     if (!auth.ok) {
       return auth.response
     }
+    const negada = await exigirCapacidadeUsuarios(auth, 'superadmin_usuarios.visualizar')
+    if (negada) return negada
 
     const supabaseAdmin = createServiceClient()
 

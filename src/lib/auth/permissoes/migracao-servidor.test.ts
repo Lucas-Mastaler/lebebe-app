@@ -47,6 +47,7 @@ describe('F4: adapter único, isolado e compatível',()=>{
   })
   it('contexto usa uma leitura para várias decisões na requisição',async()=>{
     const adapter=criarMigracaoServidor(auth)
+    await adapter.obterContexto()
     await Promise.all([adapter.consultar('dashboard.visualizar',gatesConsulta()),adapter.consultar('dashboard.visualizar',gatesConsulta())])
     expect(carregarContextoServidor).toHaveBeenCalledExactlyOnceWith(auth)
   })
@@ -71,5 +72,21 @@ describe('F4: adapter único, isolado e compatível',()=>{
   it('menu omite página negada; consulta pendente não revoga capacidade legada',async()=>{
     vi.mocked(carregarContextoServidor).mockResolvedValue({...snapshot(),perfilConcessoes:{}})
     expect(await projetarCapacidades(auth,['inicio','dashboard','chamados_finalizados'])).toEqual({chavesPermitidas:['inicio','chamados_finalizados'],capacidades:{'dashboard.visualizar':false},capacidadesPorEntrada:{'dashboard:/dashboard':{'dashboard.visualizar':false}}})
+  })
+  it.each([
+    ['pos_venda','pos_venda.visualizar'],
+    ['pos_venda_atendimento_automatico','pos_venda_atendimento_automatico.visualizar'],
+    ['superadmin_usuarios','superadmin_usuarios.visualizar'],
+  ] as const)('consulta negada remove somente módulo %s',async(modulo,chave)=>{
+    vi.mocked(carregarContextoServidor).mockResolvedValue({...snapshot(),registradas:[chave],perfilConcessoes:{},modulos:{[modulo]:{ativo:true,permitido:true,somenteSuperadmin:false,modo:'aplicacao'}}})
+    const dto=await projetarCapacidades(auth,['inicio',modulo])
+    expect(dto.chavesPermitidas).toEqual(['inicio']);expect(dto.capacidades?.[chave]).toBe(false)
+  })
+  it('negar importação não oculta a entrada Pós-venda autorizada',async()=>{
+    vi.mocked(carregarContextoServidor).mockResolvedValue({...snapshot(),registradas:['pos_venda.visualizar','pos_venda.nfe_importar'],perfilConcessoes:{'pos_venda.visualizar':true},modulos:{pos_venda:{ativo:true,permitido:true,somenteSuperadmin:false,modo:'aplicacao'}}})
+    const dto=await projetarCapacidades(auth,['pos_venda'])
+    expect(dto.chavesPermitidas).toEqual(['pos_venda'])
+    expect(dto.capacidadesPorEntrada?.['pos_venda:/pos-venda/importar-nfe']['pos_venda.nfe_importar']).toBe(false)
+    expect(dto.capacidadesPorEntrada?.['pos_venda:/pos-venda/importar-nfe-matic']['pos_venda.nfe_importar']).toBe(false)
   })
 })

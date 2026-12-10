@@ -34,6 +34,23 @@ export type PlanoAtivacaoIsolada = {
   lotes: readonly { modulo: AppModuleKey; modo: Exclude<ModoMigracao,'legado'>; chaves: readonly ChavePermissao[]; camadasHomologadas: boolean }[]
 }
 
+const grupoGmail = [
+  { modulo: 'recebimento', chave: 'recebimento.nfe_importar' },
+  { modulo: 'pos_venda', chave: 'pos_venda.nfe_importar' },
+] as const
+
+// Pré-condição técnica do plano: o endpoint Gmail só aplica seu OR quando as
+// duas entradas estão em aplicação. Não exige concessões nas duas entradas.
+function exigirGrupoGmailPreparado(plano: PlanoAtivacaoIsolada, pendentes: readonly ChavePermissao[]) {
+  if (grupoGmail.some(entrada => {
+    const lote = plano.lotes.find(l => l.modulo === entrada.modulo)
+    return !lote || lote.modo !== 'aplicacao' || lote.camadasHomologadas !== true
+      || !lote.chaves.includes(entrada.chave) || pendentes.includes(entrada.chave)
+      || new Set(lote.chaves).size !== lote.chaves.length
+      || lote.chaves.some(c => !obterPermissao(c)?.entradas.some(e => e.modulo === lote.modulo))
+  })) throw Error('grupo_gmail_nao_preparado')
+}
+
 // Usa o resolvedor existente com o contexto relido da operação; não cria outra
 // política de autorização nem mantém grants em cache. P fica legado por chave.
 export function ensaiarAtivacaoControlada(args: {
@@ -64,6 +81,7 @@ export function ensaiarAtivacaoControlada(args: {
         const definicao = obterPermissao(pedido.chave)
         if (definicao && !definicao.pendencias.length && !pendentes.includes(definicao.chave) && lote.chaves.includes(definicao.chave)) {
           if (lote.modo === 'aplicacao' && !lote.camadasHomologadas) throw Error('camadas_nao_homologadas')
+          if (lote.modo === 'aplicacao' && grupoGmail.some(e => e.chave === pedido.chave)) exigirGrupoGmailPreparado(plano, pendentes)
           modo = lote.modo
         }
       }

@@ -50,7 +50,6 @@ const casos=[
   ['SKU ler','GET',()=>import('@/app/api/matic/sku/route'),'recebimento.sku_visualizar','/recebimento/produtos'],
   ['SKU criar','POST',()=>import('@/app/api/matic/sku/route'),'recebimento.sku_editar','/recebimento/produtos'],
   ['SKU editar','PATCH',()=>import('@/app/api/matic/sku/[codigo]/route'),'recebimento.sku_editar','/recebimento/produtos'],
-  ['NFe email','POST',()=>import('@/app/api/nfe/importar/route'),'recebimento.nfe_importar','/recebimento'],
   ['volume normal','POST',()=>import('@/app/api/recebimento/[id]/item/[itemId]/volume/[volumeNumero]/route'),'recebimento.conferir','/recebimento/[id]'],
   ['todos volumes','POST',()=>import('@/app/api/recebimento/[id]/item/[itemId]/conferir-todos/route'),'recebimento.conferir','/recebimento/[id]'],
   ['divergência normal','PATCH',()=>import('@/app/api/recebimento/[id]/item/[itemId]/route'),'recebimento.divergencias_gerenciar','/recebimento/[id]'],

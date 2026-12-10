@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
+import { exigirImportacaoNfeAppsScript } from '@/lib/recebimento/permissoes-importacao-nfe'
 
 // POST /api/matic/importar-nfe — proxy seguro para Apps Script
 export async function POST(request: NextRequest) {
@@ -8,6 +9,9 @@ export async function POST(request: NextRequest) {
   if (!auth.authorized) {
     return NextResponse.json({ ok: false, error: 'Acesso negado' }, { status: 403 })
   }
+
+  const negativa = await exigirImportacaoNfeAppsScript()
+  if (negativa) return negativa
 
   // 2) Ler body
   let body: { inicio?: string; fim?: string }

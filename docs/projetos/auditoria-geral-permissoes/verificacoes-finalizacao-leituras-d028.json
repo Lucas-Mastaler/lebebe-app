@@ -555,7 +555,25 @@
   "behavior": "Any error/null/non-array at six validation reads returns503 before cache/SKU/timer/close/Sheets/VPS/Calendar; empty successful arrays remain allowed; no business rules changed.",
   "limits": [
     "Initial receiving read404, post-validation reads/writes, timer/CAS/atomicity global and external effects remain unchanged.",
-    "Full integrated QA/typecheck/build for this new source pending; prior6723 source851 is historical.",
+    "Prior6723 source851 is historical; general6834/TS/lint/build source0fe covers this change.",
     "No production release or migration in this change."
-  ]
+  ],
+  "integratedQA": {
+    "source": "0fe2d8f1017b249ab59bd9bf4a1647be18c22879",
+    "passed": 6834,
+    "failed": 0,
+    "skipped": 8,
+    "typescriptExit": 0,
+    "lintErrors": 0,
+    "lintWarnings": 59,
+    "buildExit": 0,
+    "proof": "verificacoes-integrado-retomada-finalizacao-d028.json"
+  },
+  "peer": {
+    "agent": "comercial_datas",
+    "findings": 0,
+    "source": "99ee3b3ce4c58d570103e58108e6da4fe52d5883",
+    "postFirstDMLByteIdenticalToParent": true,
+    "old53TestsByteIdentical": true
+  }
 }

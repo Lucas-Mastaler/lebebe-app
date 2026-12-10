@@ -7,6 +7,16 @@ primário: D-026 resolve D-004. Esses registros atualizados ainda não pertencem
 ao commit-base desta worktree; suas versões históricas aqui não reabrem a decisão.
 Este contrato complementa o projeto existente, sem substituir seu PLANO/STATUS.
 
+## D-028: consulta factual e retomada SSR
+
+A RPC consultar_retomada_recebimento(p_recebimento uuid) tem DTO exato {recebimento_id,permitido}. Só contexto próprio da mesma sessão/perfil/entidade/etapa/epoch, ainda válido e com primeirocomando+recibo+auditoria correlacionados pode permitir retomada. Parentdeve estaraberto; origem revogada não autoriza, expiração natural conserva aceite. Authexp/not_after são revalidados no mesmo instante da decisão, após bridge. O GET não minta/renova contexto e não reserva direito para DML futuro; mutadores mantêm validação independente.
+
+O SSR sempre chama o wrapper original primeiro; só recusa de horário em DEV fechado consulta a alternativa. Revalida módulo, sujeito e whitelist, usa o mesmo JWT verificado/fresco e só após TRUE exige capacidade com gate temporal satisfeito pela continuidade. Não fabrica janela ordinária ou dispensa capacidade. Modulo negado, flagsOFF e SA preservam o caminho original. Indisponibilidade falha fechada com erro estável; não chamar o throw SSR de HTTP503 literal sem ensaio Next.
+
+Fonte0fe2:400SDK/SSRfixtures e93SQL17.5, geral6.834/0/8/TS0/lint0erros59avisos/build0; revisões sem achados. Reader fonte20261210150938 aplicado sóDEVcomo20261210153412, coreOFFepoch1;duasfunções/ACL/4negativas e baseline15 preservados. Nenhum AuthMatic/HTTPNext positivo ou concorrência nativa demonstrados. [QA](verificacoes-integrado-retomada-finalizacao-d028.json) / [Native](verificacoes-retomada-dev-d028.json).
+
+Cron e middleware continuam inalterados: não há exceção global por existir contexto. SDK/dados oficiais não comprovam revogação por ban/unban1s, e signOut exigeJWT; versãoAuthnativa ainda não ensaiada neste marco. Antes de preservar uma sessão, fechar a fronteira dos requests, outras sessões e RPC/RLSdiretos. Novo guard/runner de experimentoAuthdescartável em preparação, semcadastro/perfil/grants/whitelist ou Authnativo jáexecutado. [Contrato logout](verificacoes-contrato-logout-d028.json).
+
 ## Piloto consumido de delta — checkpoint vigente
 
 917cab879/bf7fc7f0a/ea324b705 integram o guard de ampliações sob flag DEV, cliente/HTTP/SAMEJWT e núcleo SQL aditivo desligado. Cada intenção deliberada recebe novo commandId; operationContextId permanece estável por ator, sessão Auth, recebimento e etapa conferencia_delta_normal. IDs do cliente são referências. GET, montagem e polling não criam nem renovam contexto.

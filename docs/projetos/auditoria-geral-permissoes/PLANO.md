@@ -6,7 +6,8 @@
 
 - [x] Reproduzir/corrigir seis leituras inconclusivas de finalização em99ee3b3ce:53antigos/24falhas antes,77/0 depois e lint0; nenhum DML/provedor real.
 - [x] Integrar consulta factual de retomada e SSR302/0fe2,400focais/93SQL/peer0;NativeDEV16reader153412/OFF e4negativas,semAuth/DML. Fimexp/not_after no instante de decisão corrigido em4casosON/OFF após2repros falsopositivos históricos.
-- [ ] FecharTS/build da fonte0fe2; geral6.834/0/8 em409arquivos e lint0erros59avisos jáaprovados. NãoatribuirQA851 ao novocódigo.
+- [x] FecharQA0fe2:6.834/0/8 em409arquivos,TypeScript0/lint0erros59avisos/build0; provas distintas e peer0.
+- [ ] Preparar/revisar guard+runner fechado de logoutAuth isolado, sem alterar modos antigos ou executar em contas existentes.
 - [ ] Concluir fronteiras API/DB diretas e contrato de logout seletivo antes de qualquer exceção cron/middleware; sem skip global ou APIinventada.
 
 ## Marco vigente D-021/D-022

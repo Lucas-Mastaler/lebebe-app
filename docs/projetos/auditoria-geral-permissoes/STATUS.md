@@ -1,7 +1,7 @@
 # Status — Permissões, confiabilidade e desempenho
 
 Projeto: auditoria-geral-permissoes
-Estado: EM_EXECUCAO — D-026/D-027; piloto de continuidade desativado
+Estado: EM_EXECUCAO — D-026/D-028; piloto de continuidade desativado
 Atualizado: 10/12/2026 (São Paulo)
 PR: https://github.com/Lucas-Mastaler/lebebe-app/pull/4 — Draft
 Branch: codex/auditoria-geral-permissoes
@@ -41,7 +41,7 @@ Fundação C publicada sem ativação:92metadados/112entradas,26modos legados e 
 
 92 capacidades integradas no candidato DEV, mesmo resolvedor UI/API. Proposta local:88 valores definidos e quatro pendências técnicas por perfil, zero dependências inválidas,460células revisadas preservadas. Não há transporte de aplicação da matriz a funcionários. Pedidos, custos e seis controles D-026 continuam sujeitos à homologação/publicação funcional própria. [Consolidação](verificacoes-implementacoes-d026.json).
 
-Última QA completa comprovada: **`85130bb889a73eab2acb9fd152197c0cabffd22a`:6.723 aprovados/zero falhas/oito skips em408arquivos**, PostgreSQL17.5/PGlite isolado; **TypeScript0, lint0erros/59avisos da base e build completo0**. Oito skips: seis geocaches preexistentes e dois opt-in Drive/Redis reais. [Prova atual](verificacoes-integrado-recuperacao-d027.json). Histórico ea324/6.695 preservado separadamente, sem somar. Após a QA, fac7f9f85 integrou somente o script browser; sintaxe/lint0 e árvores src/supabase byteidênticas à fonte851. PostgreSQL WASM de uma conexão não equivale ao DEV17.12/PROD17.6 nativos.
+Última QA completa: **`0fe2d8f1017b249ab59bd9bf4a1647be18c22879`:6.834 aprovados/zero falhas/oito skips em409arquivosPG17.5**, TypeScript0/lint0erros59avisos/build0. [Prova](verificacoes-integrado-retomada-finalizacao-d028.json). São oito skips conhecidos (seisgeocache e Drive/Redisopt-in). Fonte851/6.723/browser30 e ea324/6.695 preservadas como históricas, sem somar baterias. Novos SDK/SSR possuem400focais eSQL93 separados/abrangidos pela geral; nenhum HTTPNext/AuthMatic positivo foi demonstrado. NativeDEV17.12 segue separado de PGlite17.5.
 
 ## Horários e piloto de continuidade
 
@@ -81,16 +81,16 @@ Uma linha SA sintética herdada, semAuth/perfil/grants/reserva, permanece em qua
 
 ## D-028 — continuação técnica em curso
 
-99ee3b3ce corrige leituras inconclusivas antes do primeiroDML:24repros falharam antes (18HTTP200 indevidos/6shapeexceptions),77casos passaram após a correção, lint0. Metadados8tabelas confirmados somenteleituraMCP emDEV/PROD. Não é atomicidade global ou QA completa nova. Retomada own/SSR integrada3020622c7/0fd202d31/0fe2d8f10;400focaisadapter/página e93SQL17.5,peer0. Reader fonte20261210150938 aplicado sóDEVcomo20261210153412: duasfunções/hash/ACL corretos,baseline15 intacta,4negativas(pública+privada×anon/authsemclaims),OFFepoch1/semAuth/DML. Geral0fe2 aprovada6.834/0/8 em409arquivos;lint0erros59avisos,TS/build emexecução. Nenhuma flag ativa. [Native16](verificacoes-retomada-dev-d028.json). [Prova](verificacoes-finalizacao-leituras-d028.json).
+99ee3b3ce corrige leituras inconclusivas antes do primeiroDML:24repros falharam antes (18HTTP200 indevidos/6shapeexceptions),77casos passaram após a correção, lint0. Metadados8tabelas confirmados somenteleituraMCP emDEV/PROD. Não é atomicidade global ou QA completa nova. Retomada own/SSR integrada3020622c7/0fd202d31/0fe2d8f10;400focaisadapter/página e93SQL17.5,peer0. Reader fonte20261210150938 aplicado sóDEVcomo20261210153412: duasfunções/hash/ACL corretos,baseline15 intacta,4negativas(pública+privada×anon/authsemclaims),OFFepoch1/semAuth/DML. QA0fe2 completa6.834/0/8 em409arquivos,TypeScript0/lint0erros59avisos/build0. Nenhuma flag ativa. [Native16](verificacoes-retomada-dev-d028.json). [Prova](verificacoes-finalizacao-leituras-d028.json).
 
 Cron permanece inalterado. Não assumir que ban/unban1s revoga sessões: docs atuais/SDK/upstream contradizem o comentário legado; versão Auth nativa não foi demonstrada. Sem API oficial porsession_id identificada, admin.signOut exigeJWT. Antes de qualquer exceção, cobrir request/session/entidade e RPC/RLSdiretos; outro login/rota não deve herdar liberação por existir contexto. Evidência SDK offline consolidada, separada de Auth real. [Contrato](verificacoes-contrato-logout-d028.json). Guard/runner dedicado de ensaioAuth descartável em preparação; nenhuma criação ou ação Auth nativa desse ensaio foi executada.
 
 ## Retomada segura
 
-1. ConcluirTS/build e prova final da nova fonte0fe2 apósgeral6.834/0/8/lint0. QA85130/6.723 e browser30 são históricos próprios; novaentregaSSRtem400focais eSQL93 separados.
+1. QA0fe2 encerrada e preservada:6.834/0/8,TS/lint/build aprovados. Guard/runner fechado para experimentoAuth de logout em preparação; não executar antes de revisão, preflightMCP e recuperação próprios.
 2. Manter core DEV OFF e flags desabilitadas. SQL aplicado não deve ser editado; correção futura exige migration própria, sem replay. Não ativar piloto ou funcionários por associação.
 3. Completar Auth/cadastro operacional Matic legítimo e ensaios nativos de concorrência/recuperação, sem efeitos comerciais fictícios em PROD.
 4. Completar compatibilidade de cron/middleware/página/ações auxiliares antes de considerar continuidade operacional pronta; outros writers/finalização continuam gates reais.
 5. Salvar commits/evidências, atualizar esta PR Draft e relatório; preparar release independente somente quando todos os gates forem atendidos. Nenhuma decisão técnica rotineira exige nova aprovação humana.
 
-App85130, scriptfac7f9f85 e provas nativas preservados em commits distintos na branch da PR#4. Corpo da PR acompanha QA6723, dezesseisDEV e gates remanescentes; Draft/deployment bloqueado mantidos. [Relatório consolidado](RELATORIO-EXECUTIVO.md) / [plano](PLANO.md) / [decisões](DECISOES.md). Log legado congelado preservado.
+App0fe2, leitorNative16 e provas preservados em commits distintos na branch da PR#4. Corpo da PR acompanha QA6834, dezesseisDEV e gates remanescentes; Draft/deployment bloqueado mantidos. [Relatório consolidado](RELATORIO-EXECUTIVO.md) / [plano](PLANO.md) / [decisões](DECISOES.md). Log legado congelado preservado.

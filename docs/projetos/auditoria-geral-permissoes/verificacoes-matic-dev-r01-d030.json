@@ -9,7 +9,9 @@
     "operationalId": "61c5cddd-664c-4604-87b4-c2bfa82fe506",
     "profileId": "c722028d-039e-4e3a-9be0-e7aa1b986068",
     "role": "user",
-    "modules": ["recebimento"],
+    "modules": [
+      "recebimento"
+    ],
     "authMechanism": "admin.generateLink sem envio de email + verifyOtp + getUser reais; cookies e OTP somente RAM",
     "createdExclusivelyForDev": true,
     "employeeOrExistingTechnicalIdentityUsed": false,
@@ -32,34 +34,214 @@
     "ownerAclSearchPathPreserved": true,
     "privateReservationRls": true,
     "authenticatedDirectSelect": false,
-    "gates": ["issuer DEV assinado", "Auth UID + email confirmados", "sessao propria presente e vigente", "ban", "cadastro ativo user", "perfil proprio ativo", "vinculo atual", "modulo ativo permitido", "expiracao da reserva"],
+    "gates": [
+      "issuer DEV assinado",
+      "Auth UID + email confirmados",
+      "sessao propria presente e vigente",
+      "ban",
+      "cadastro ativo user",
+      "perfil proprio ativo",
+      "vinculo atual",
+      "modulo ativo permitido",
+      "expiracao da reserva"
+    ],
     "operationalWhitelistPreserved": true,
     "productionWrites": 0,
     "firstReservationAttempt": "app_permissoes_homologacao recusou42501/alvo_homologacao_invalido; transacao revertida. Regra existente preservada; reserva Matic privada separada."
   },
   "localTests": {
-    "vitestWhitelistAndAuthAndProjection": {"passed":50,"failed":0},
-    "nodeSafetyAndPolicy": {"passed":10,"failed":0},
-    "sqlWhitelistPg175": {"tests":1,"assertedGateVariants":20,"failed":0,"fullDdlSourceExecuted":true},
+    "vitestWhitelistAndAuthAndProjection": {
+      "passed": 50,
+      "failed": 0
+    },
+    "nodeSafetyAndPolicy": {
+      "passed": 11,
+      "failed": 0
+    },
+    "sqlWhitelistPg175": {
+      "tests": 1,
+      "assertedGateVariants": 20,
+      "failed": 0,
+      "fullDdlSourceExecuted": true
+    },
     "peerReview": "R03 independente: sem bloqueio material PROD; ajustes de RPC getter, wrappers e nfe_item_id incorporados."
   },
   "realAuthenticatedHttp": [
-    {"scenario":"login verifyOtp + getUser", "result":"OK"},
-    {"path":"/api/me/permissoes","status":200,"assertion":"perfil proprio, role user, apenas recebimento"},
-    {"path":"/api/recebimento","status":200,"assertion":"lista inicial vazia"},
-    {"path":"/recebimento","status":200,"assertion":"SSR autenticado; nao e QA visual"},
-    {"path":"/api/recebimento","method":"POST","status":201,"assertion":"criacao atomica com NF normal2x2volumes e NF OS"},
-    {"path":"/api/recebimento/2c7b39bb-f91a-4684-93a0-9477f01f2b16","status":200,"assertion":"notas, itens, SKU, localizacao, OS, total previsto6, recebido0"},
-    {"scenario":"timer iniciar","status":200,"assertion":"rodando true, instante do banco"},
-    {"scenario":"volume1 delta+1","status":200,"assertion":"recebido1/previsto4, cache e volume conferidos no retorno"},
-    {"scenario":"divergencia invalida falta","statuses":[400,500],"assertion":"fixture invalida recusada pelas constraints atuais; banco confirmou valores faltou/sobrou/avaria; nenhuma regra relaxada"}
+    {
+      "scenario": "login verifyOtp + getUser",
+      "result": "OK"
+    },
+    {
+      "path": "/api/me/permissoes",
+      "status": 200,
+      "assertion": "perfil proprio, role user, apenas recebimento"
+    },
+    {
+      "path": "/api/recebimento",
+      "status": 200,
+      "assertion": "lista inicial vazia"
+    },
+    {
+      "path": "/recebimento",
+      "status": 200,
+      "assertion": "SSR autenticado; nao e QA visual"
+    },
+    {
+      "path": "/api/recebimento",
+      "method": "POST",
+      "status": 201,
+      "assertion": "criacao atomica com NF normal2x2volumes e NF OS"
+    },
+    {
+      "path": "/api/recebimento/2c7b39bb-f91a-4684-93a0-9477f01f2b16",
+      "status": 200,
+      "assertion": "notas, itens, SKU, localizacao, OS, total previsto6, recebido0"
+    },
+    {
+      "scenario": "timer iniciar",
+      "status": 200,
+      "assertion": "rodando true, instante do banco"
+    },
+    {
+      "scenario": "volume1 delta+1",
+      "status": 200,
+      "assertion": "recebido1/previsto4, cache e volume conferidos no retorno"
+    },
+    {
+      "scenario": "divergencia invalida falta",
+      "statuses": [
+        400,
+        500
+      ],
+      "assertion": "fixture invalida recusada pelas constraints atuais; banco confirmou valores faltou/sobrou/avaria; nenhuma regra relaxada"
+    },
+    {
+      "scenario": "OS com faltou e volumes1/2",
+      "status": 200
+    },
+    {
+      "scenario": "item localizacao e divergencia faltou",
+      "status": 200
+    },
+    {
+      "scenario": "wrapper timer com coreOFF",
+      "status": 503,
+      "assertion": "nao cai no legado quando flagHTTP estiverON"
+    },
+    {
+      "scenario": "piloto delta2 antes corte",
+      "status": 200,
+      "assertion": "efeito_novo true; volume2 de0para1, total2; comando/recibo/contexto reais"
+    },
+    {
+      "scenario": "GET recibo delta2",
+      "status": 200,
+      "assertion": "efeito_novo false e total2, sem reaplicar"
+    },
+    {
+      "scenario": "corte configurado apos inicio real",
+      "assertion": "core temporario ONepoch2; perfil sintetico de24h para fim19:13BRT, comando aceito19:12BRT; relogio real nao alterado"
+    },
+    {
+      "scenario": "detalhe proprio apos corte HTTP e SSR",
+      "statuses": [
+        200,
+        200
+      ]
+    },
+    {
+      "scenario": "outra entidade sem contexto mesmo usuario",
+      "status": 403,
+      "assertion": "primeira tentativa503 do guardtooling nao contada; incluiuse entidade sintetica no manifesto e confirmou403 real"
+    },
+    {
+      "scenario": "listagem apos corte API e SSR",
+      "statuses": [
+        403,
+        403
+      ],
+      "assertion": "sessao preservada para entidade em curso; semsignOut"
+    },
+    {
+      "scenario": "timer mesma sessao apos corte",
+      "status": 200
+    },
+    {
+      "scenario": "segunda sessao mesmo usuario detalhe e timer",
+      "statuses": [
+        403,
+        403
+      ],
+      "assertion": "outra sessao nao herda contexto"
+    },
+    {
+      "scenario": "delta1 novo apos corte e pausa longa",
+      "status": 200,
+      "assertion": "volume1 de1para2; estado historico sintetico de20min preparado porMCP so no recebimento proprio; SQL criou pausa903s, nao alterou clock"
+    },
+    {
+      "scenario": "revisao pausa trabalhando apos corte",
+      "status": 200
+    },
+    {
+      "scenario": "revisao pausa periodo22:04-22:10 apos corte",
+      "status": 200
+    },
+    {
+      "scenario": "desativacao cadastro sintetico com contexto existente",
+      "status": 403,
+      "assertion": "timer negado; cadastro reativado para demais ensaios"
+    },
+    {
+      "status": 200,
+      "assertion": "3 linhas de volumes, cache6 e capacidades transitorias0",
+      "scenario": "reset atomico VPI2 para3 e conferir todos"
+    },
+    {
+      "status": 200,
+      "assertion": "um efeito_novo true e um false; um recibo persistido",
+      "scenario": "dois comandos delta identicos concorrentes"
+    },
+    {
+      "status": 200,
+      "assertion": "GET factual confirmou sem repetir; volumes e cache conferidos MCP",
+      "scenario": "resposta delta descartada apos HTTP real"
+    },
+    {
+      "status": 503,
+      "assertion": "constraint DEV23514 preservada; nenhuma persistencia parcial",
+      "scenario": "finalizacao duracao sem par manual"
+    },
+    {
+      "status": 200,
+      "assertion": "600seg com inicio/fim explicitos; fechado; recibo1,pendencia1,journal3; capacidades0",
+      "scenario": "finalizacao manual apos corte resposta descartada"
+    },
+    {
+      "status": 200,
+      "assertion": "reconciliado true efeito_novo false; payload atual nao executado; hash journal preservado",
+      "scenario": "reenvio finalizacao com payload diferente"
+    },
+    {
+      "scenario": "logout local real",
+      "assertion": "sessao propria removida; getter posterior403; outras identidades preservadas"
+    }
   ],
   "fixtures": {
-    "marker":"homologacao-d030-cc0e59fe-e969-430a-9baf-e6ca1bc0d3dd",
-    "recebimentoId":"2c7b39bb-f91a-4684-93a0-9477f01f2b16",
-    "nfeIds":["9b413d75-c192-4111-9094-4f9d5ef0f8ff","6455ea20-6bce-46e2-aba1-161beec11fab"],
-    "itemId":"4cf4e5d3-76fd-4d03-88df-320c1d0023ad",
-    "sku":"HOMD030cc0e59fe"
+    "marker": "homologacao-d030-cc0e59fe-e969-430a-9baf-e6ca1bc0d3dd",
+    "recebimentoId": "2c7b39bb-f91a-4684-93a0-9477f01f2b16",
+    "nfeIds": [
+      "9b413d75-c192-4111-9094-4f9d5ef0f8ff",
+      "6455ea20-6bce-46e2-aba1-161beec11fab"
+    ],
+    "itemId": "4cf4e5d3-76fd-4d03-88df-320c1d0023ad",
+    "sku": "HOMD030cc0e59fe"
   },
-  "limits": ["Sem aceite humano", "Sem browser visual", "Sem efeitos comerciais em PROD", "Sem integrações externas reais", "Cenarios restantes ainda em execucao"]
+  "limits": [
+    "Sem aceite humano",
+    "Sem browser visual",
+    "Sem efeitos comerciais em PROD",
+    "Sem integrações externas reais",
+    "Cenarios restantes ainda em execucao"
+  ]
 }

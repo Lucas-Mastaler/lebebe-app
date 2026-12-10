@@ -2,6 +2,10 @@ import { createHash } from 'node:crypto';
 const ref = 'lwsahhiivxewvwlctppx';
 const uuid = /^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
 const hashes = new Set();
+const sessions = new Map();
+const refreshes = new Map();
+const tag = s => `${s.project}:${s.nonce}:${s.authId}:${s.expires}`;
+const hash = value => createHash('sha256').update(value).digest('hex');
 export function maticScopeValid(s, now = Date.now()) {
   return s?.purpose === 'd030-matic-dev' && s.project === ref && s.version === 1
     && Number.isSafeInteger(s.expires) && now < s.expires && s.expires - now <= 24 * 3600000
@@ -12,7 +16,14 @@ export function maticScopeValid(s, now = Date.now()) {
     && Array.isArray(s.nfeItemIds) && s.nfeItemIds.length <= 30 && s.nfeItemIds.every(v => uuid.test(v))
     && Array.isArray(s.operacoes) && s.operacoes.length <= 10 && s.operacoes.every(v => uuid.test(v))
     && Array.isArray(s.recebimentos) && s.recebimentos.length <= 10 && s.recebimentos.every(v => uuid.test(v))
-    && (s.itemIds === undefined || Array.isArray(s.itemIds) && s.itemIds.length <= 20 && s.itemIds.every(v=>uuid.test(v)));
+    && (s.itemIds === undefined || Array.isArray(s.itemIds) && s.itemIds.length <= 20 && s.itemIds.every(v=>uuid.test(v)))
+    && (s.pausaIds === undefined || Array.isArray(s.pausaIds) && s.pausaIds.length <= 20 && s.pausaIds.every(v=>uuid.test(v)));
+}
+export function reservarSessaoMatic(s, accessToken, refreshToken) {
+  if (!maticScopeValid(s) || !s.authId || typeof accessToken !== 'string' || accessToken.length < 40
+    || typeof refreshToken !== 'string' || refreshToken.length < 10) throw Error('MATIC_SESSAO_RECUSADA');
+  sessions.set(hash(accessToken),tag(s));
+  refreshes.set(hash(refreshToken),tag(s));
 }
 export function reservarOtpMatic(s, hash) {
   if (!maticScopeValid(s) || !s.authId || !/^[a-f0-9]{40,64}$/.test(hash)) throw Error('MATIC_OTP_RECUSADO');
@@ -25,6 +36,11 @@ export function maticRequestAllowed(u, o, s) {
   if (u.origin !== `https://${ref}.supabase.co` || u.hash || u.username || u.password) return false;
   const method = String(o.method ?? 'GET').toUpperCase();
   if (['GET','HEAD'].includes(method)) return true;
+  if (method === 'POST' && u.pathname === '/auth/v1/logout' && u.search === '?scope=local'
+    && (o.body === undefined || o.body === null || o.body === '')) {
+    const bearer=new Headers(o.headers).get('authorization');
+    return bearer?.startsWith('Bearer ') === true && sessions.get(hash(bearer.slice(7))) === tag(s);
+  }
   let b; try { b = typeof o.body === 'string' ? JSON.parse(o.body) : null; } catch { return false; }
   if (method === 'DELETE' && s.authId && u.pathname === `/auth/v1/admin/users/${s.authId}` && !u.search) return true;
   const ownRec = value => s.recebimentos.includes(value);
@@ -40,6 +56,12 @@ export function maticRequestAllowed(u, o, s) {
       && keys(b,['corredor_final','nivel_final','prateleira_final','divergencia_tipo','divergencia_obs','avaria_foto_url']);
   }
   if (method !== 'POST' || !b || typeof b !== 'object' || Array.isArray(b)) return false;
+  if (u.pathname === '/auth/v1/token' && u.search === '?grant_type=refresh_token'
+    && typeof b.refresh_token === 'string' && Object.keys(b).join(',') === 'refresh_token') {
+    const key=hash(b.refresh_token), valid=refreshes.get(key) === tag(s);
+    if (valid) refreshes.delete(key);
+    return valid;
+  }
   if (u.pathname === '/rest/v1/recebimento_pausas') return ownRec(b.recebimento_id)
     && [...u.searchParams.keys()].every(k=>['select','on_conflict'].includes(k))
     && keys(b,['recebimento_id','ultima_atividade','inicio_pausa','fim_pausa','duracao_pausa_segundos','status']);
@@ -53,13 +75,27 @@ export function maticRequestAllowed(u, o, s) {
   if (rpc === 'is_matic_user') return Object.keys(b).length === 0;
   if (rpc === 'consultar_janela_recebimento') return Object.keys(b).length === 0;
   if (rpc === 'consultar_retomada_recebimento') return ownRec(b.p_recebimento) && Object.keys(b).join(',') === 'p_recebimento';
+  if (['consultar_finalizacao_recebimento','consultar_cancelamento_recebimento','cancelar_recebimento_com_continuidade'].includes(rpc)) return ownRec(b.p_recebimento) && Object.keys(b).join(',') === 'p_recebimento';
+  if (['finalizar_recebimento_local_validado','finalizar_recebimento_com_integracoes','finalizar_recebimento_com_continuidade'].includes(rpc))
+    return ownRec(b.p_recebimento) && b.p_snapshot && typeof b.p_snapshot === 'object' && !Array.isArray(b.p_snapshot)
+      && keys(b,['p_recebimento','p_data_fim','p_duracao_segundos','p_correcao_manual','p_manual_inicio','p_manual_fim','p_problema','p_snapshot','p_integracoes'])
+      && (b.p_integracoes == null || b.p_integracoes.vps?.recebimentoId === b.p_recebimento && b.p_integracoes.calendar?.recebimentoId === b.p_recebimento);
+  if (['consultar_entregas_recebimento','iniciar_entrega_recebimento','concluir_entrega_recebimento','reconciliar_entrega_recebimento'].includes(rpc))
+    return ownRec(b.p_recebimento) && (rpc === 'consultar_entregas_recebimento' || ['sheets','vps','calendar'].includes(b.p_destino))
+      && keys(b,['p_recebimento','p_destino','p_tentativa','p_confirmada','p_referencia','p_presente','p_evidencia']);
+  if (['recalcular_recebimento_atomico','verificar_inatividade_recebimento_atomica','recalcular_recebimento_com_continuidade','verificar_inatividade_recebimento_com_continuidade'].includes(rpc))
+    return ownRec(b.p_recebimento) && Object.keys(b).join(',') === 'p_recebimento';
+  if (['editar_recebimento_item_atomico','editar_recebimento_item_com_continuidade'].includes(rpc)) return ownRec(b.p_recebimento) && ownItem(b.p_item)
+    && keys(b,['p_recebimento','p_item','p_campos']);
   if (['controlar_timer_recebimento','controlar_timer_recebimento_com_continuidade'].includes(rpc)) return ownRec(b.p_recebimento) && keys(b,['p_recebimento','p_rodando']);
   if (['revisar_pausa_recebimento','revisar_pausa_recebimento_com_continuidade'].includes(rpc)) return ownRec(b.p_recebimento) && s.pausaIds?.includes(b.p_pausa) === true
     && keys(b,['p_recebimento','p_pausa','p_decisao','p_inicio','p_fim']);
-  if (rpc === 'salvar_recebimento_os') return ownRec(b.p_recebimento_id) && b.p_os_numero === `HOM-D030-OS-${s.nonce.slice(0,8)}`
+  if (['salvar_recebimento_os','salvar_recebimento_os_com_atividade','salvar_recebimento_os_com_continuidade'].includes(rpc)) return ownRec(b.p_recebimento_id) && b.p_os_numero === `HOM-D030-OS-${s.nonce.slice(0,8)}`
     && keys(b,['p_recebimento_id','p_os_numero','p_alteracao']);
-  if (rpc === 'conferir_recebimento_item') return ownRec(b.p_recebimento_id) && ownItem(b.p_item_id)
+  if (['conferir_recebimento_item','conferir_recebimento_item_com_atividade'].includes(rpc)) return ownRec(b.p_recebimento_id) && ownItem(b.p_item_id)
     && keys(b,['p_recebimento_id','p_item_id','p_volume_numero','p_delta']);
+  if (rpc === 'conferir_todos_recebimento_com_continuidade') return ownRec(b.p_recebimento) && ownItem(b.p_item)
+    && keys(b,['p_recebimento','p_item']);
   if (['conferir_delta_recebimento_com_continuidade','consultar_comando_delta_recebimento'].includes(rpc))
     return ownRec(b.p_recebimento) && ownItem(b.p_item) && uuid.test(b.p_contexto) && uuid.test(b.p_comando)
       && keys(b,['p_recebimento','p_item','p_contexto','p_comando','p_volume','p_delta']);

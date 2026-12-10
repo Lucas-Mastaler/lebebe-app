@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { maticScopeValid, maticRequestAllowed, reservarOtpMatic } from './matic-homologacao-policy.mjs';
+import { maticScopeValid, maticRequestAllowed, reservarOtpMatic, reservarSessaoMatic } from './matic-homologacao-policy.mjs';
 const id = n => `00000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
 const scope = () => ({version:1,purpose:'d030-matic-dev',project:'lwsahhiivxewvwlctppx',nonce:id(1),
   expires:Date.now()+3600000,email:`matic-homologacao-${id(1)}@example.invalid`,authId:id(2),
@@ -44,4 +44,14 @@ test('criação recebimento exige operação/notas/marcador sintéticos',()=>run
   assert.equal(maticRequestAllowed(url('/rest/v1/rpc/criar_recebimento_atomico'),post(b),s),true);
   for(const patch of [{p_operacao:id(9)},{p_nfe_ids:[id(9)]},{p_itens:[{nfe_item_id:id(9)}]},{p_dados:{obs:'comercial'}},{extra:true}])
     assert.equal(maticRequestAllowed(url('/rest/v1/rpc/criar_recebimento_atomico'),post({...b,...patch}),s),false);
+}));
+test('refresh e logout local exigem credenciais da sessao propria reservadas so em RAM',()=>run(()=>{
+  const s=scope(),token='access-fixture-'.repeat(8),refresh='refresh-fixture-token';
+  const logout={method:'POST',headers:{authorization:`Bearer ${token}`}};
+  assert.equal(maticRequestAllowed(url('/auth/v1/logout?scope=local'),logout,s),false);
+  reservarSessaoMatic(s,token,refresh);
+  assert.equal(maticRequestAllowed(url('/auth/v1/logout?scope=local'),logout,s),true);
+  assert.equal(maticRequestAllowed(url('/auth/v1/logout?scope=global'),logout,s),false);
+  assert.equal(maticRequestAllowed(url('/auth/v1/token?grant_type=refresh_token'),post({refresh_token:refresh}),s),true);
+  assert.equal(maticRequestAllowed(url('/auth/v1/token?grant_type=refresh_token'),post({refresh_token:refresh}),s),false);
 }));

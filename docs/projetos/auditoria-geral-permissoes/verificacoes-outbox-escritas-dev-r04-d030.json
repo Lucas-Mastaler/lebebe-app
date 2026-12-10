@@ -1,0 +1,8 @@
+{
+  "state":"OUTBOX_DEV_IMPLANTADA_WRITERS_EM_VALIDACAO",
+  "outbox":{"source":"20261210214022_recebimento_integracoes_duraveis.sql","applied":"20261210220119_recebimento_integracoes_duraveis","project":"lwsahhiivxewvwlctppx","rootDirected":{"passed":223,"failed":0,"skipped":0,"suites":4},"priorPublicHash":"50514b957d493a5d63e9fe557379d1e3","priorPublicPreserved":true,"privateTables":2,"bothRlsOwnerOnly":true,"functions":7,"aclAndSearchPathReviewed":true,"deliveriesAtInstall":0,"coreOffEpoch1AtInstall":true,"productionWrites":0},
+  "negativeMcp":[{"role":"anon","target":"iniciar_entrega_recebimento","code":"42501"},{"role":"authenticated","target":"private.entregas SELECT","code":"42501"}],
+  "writers":{"sourceCommits":["68d0a7b06fb02eb09a7c50fb01faf65be9dd25e7","c2c8444a1c07b32fb7e5a2e1b0e69fcafc2bd459"],"rootFirstDirected":{"passed":96,"failed":0,"skipped":0,"suites":5},"rootResetCleanupRecheck":{"passed":24,"failed":0,"skipped":0},"remoteMigrations":"PENDENTES","scope":["OS e bulk com atividade na mesma TX", "recalculo sob locks com dados frescos", "polling atomico sem criar contexto", "ownership antes do reset", "DELETE estrito por capacidade TX/ator/item com prova diferida e descarte"],"afterCut":"Wrappers de continuidade proprios ainda em implementacao; ordinary nao herda contexto"},
+  "externalIntegrations":{"mode":"blocked","realCommercialEffects":0,"technicalMocksAndNativeClaimsOnly":true,"uncertainRetry":"Nunca automatico; consultar provedor e reconciliar tentativa propria antes de reenviar"},
+  "limits":["Nao e integracao externa real", "Nao e aceite operacional humano", "Nenhum pacote PROD ou flag operacional habilitados"]
+}

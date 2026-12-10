@@ -10,6 +10,14 @@ Locks do contexto: ensaio local PostgreSQL17.12 comprovou serialização entre a
 
 CON005: erro/null/formato não-array em leituras de NFe/itens/OS/classificação não equivale a ausência de registros. O repro99ee registra24falhas anteriores (18sucessos indevidos/6exceções de formato) e77casos aprovados após negar503 antes do primeiroDML, com diagnóstico opaco por etapa. Resultados/regras de sucesso e ordem cache/SKU/timer/fechamento/Sheets/VPS/Calendar preservados; atomicidade global, concorrência e recuperação externa continuam pendentes. [Prova](verificacoes-finalizacao-leituras-d028.json).
 
+### D-028 — Snapshot e sequência técnica de writers
+
+Snapshot integrado7be1/78a após corrigir NULL/coleções truncáveis;234focais/0/0, peer0 e cinco cenários PG17.12/nove amostras reais de bloqueio. Migration não aplicada. SQL LAB4b174:41SQL17.5, oito dirigidos e cinco concorrentes PG17.12, sem remoto; não é migration. HTTP em implementação. [Provas](verificacoes-fronteira-snapshot-nativo-d028.json).
+
+Próximo lote A: delta6+timer/pausa na mesmaTX, removendo só SSR posterior do ramo piloto. Preservar canônica4args, fórmulas/limiares atuais, Auth/RLS INVOKER e pai→filhos. DTO estrito10keysrecibo/4resultado exige adapter/rollout compatíveis; getter/replay não renovam atividade. Sem RPC genérica de atividade/GET como início. Falha timer/pausa deve reverter delta/recibo/auditoria. Lote B: controles timer e revisão de pausas sob lock pai; capacidades próprias preservadas, conferência automática não herda timer_operar/tempo_revisar. Recálculo/polling não comprovam proibição de manutenção fresca apósfecho: preservar legado e distinguir pedido obsoleto via CAS(status,data_fim) pré/pós espera, calculando dados atuais sob locks. Propostas técnicas ainda não implementadas/homologadas.
+
+Writers4args/bulk, OS e item também registram atividade depois do efeito; item inclui DELETE/INSERT por serviceclient e exige lote próprio. Não ativar guard global antes de acoplar cada efeito legítimo ao timer. Resolver problema pendente e reprocessar agenda apósfecho são fluxos existentes separados, sem trigger genérico de proibição. ABA administrativo/reabertura não homologado, sem callerApp confirmado. Cron/middleware/SELECT legado/outbox continuam gates; nenhuma nova decisão humana solicitada.
+
 ## D-027 — Equivalência da whitelist somente DEV
 
 **APROVADO expressamente pelo usuário:** “Autorizar somente alinhamento DEV”, em resposta à proposta concreta registrada na PR#4. A exceção autoriza alinhar somente os dois literais da whitelistSQLDEV à mesma lista operacional CODE=PROD, preservando owner/config/ACL/RLS e sem alterar produção. Não autoriza criar/promover contas técnicas/sintéticas, impersonar funcionário ou ativar matriz/permissões reais. Autenticação legítima é etapa separada.

@@ -99,9 +99,13 @@ Commit1e738a5cd: corpo do bridge igual ao anterior exceto os dois locks de perfi
 
 Última geral6.834 e447Node são anteriores à nova migration; não atribuir essas baterias a1e738. Frentes consumidas de finalização local e fronteira HTTP/SQL continuam em implementação/revisão, sem novo release ou ativação.
 
-## Revisão da finalização snapshot em curso
+## Snapshot integrado e fronteira SQL local
 
-Candidato isolado8adfc89c2 (não integrado/aplicado) reuniu216testes focais,TS/lint e cauda de integrações preservada. PeerRoot identificou dois gates: retorno interno NULL precisava IS DISTINCT FROM para garantir rollback; coleções REST sem paginação poderiam gerar409 permanente por truncamento. Receiver está corrigindo ambos na fonte ainda não aplicada. Não atribuir aprovação ou atomicidade completa ao candidato anterior.
+Fonte8adfc89c2+d544f6f83 integrada em7be1d77d2/78a7640e8 e salva no GitHub, sem deploy. Cache/SKU/timer/fecho/pendência passam pela mesmaTX INVOKER com snapshot sob locks. NULL interno causa rollback; coleções vêm de reader JSONB escalar completo, reutilizado pelo CAS. Cauda Sheets→VPS→Calendar byteidêntica. Peer0 e Root234focais/0/0 (102SQL17.5 incluídos). Migration20261210165622 NÃO aplicada; QA geral/TS/lint/build desta fonte pendentes.
+
+PG17.12 local: cinco cenários aprovados — baseline/rollback DEV e PROD, dois finalizadores, timer concorrente e inserção fantasma no catálogo. Nove amostras pg_blocking_pids; segundo finalizador ja_fechado e conflitos40001 sem gravação parcial. SQL LAB4b174 passou41SQL17.5/0, oito dirigidos PG17.12/0 (PT409 no COMMIT/rollback integral) e cinco concorrentes PG17.12/0 (sem perda/duplicação e alterações administrativas bloqueadas). Auth/Matic/clock simulados, nenhum fluxo comercial autenticado remoto. LAB não é migration e NÃO foi aplicado remotamente; HTTP em implementação separada, flagsOFF. [Provas/reprodutores](verificacoes-fronteira-snapshot-nativo-d028.json).
+
+CON005 continua PARCIAL: timer/pausa SSR apósdelta e outros writers podem acordar apósfecho; sem outbox/idempotência externa. Próximo lote mínimo: delta6+timer/pausa na mesmaTX, preservando canônica4args/DTO/recibo/getter/replay, antes de guard global. Recálculo/polling não têm proibição pós-fecho comprovada; preservar manutenção fresca e distinguir operação obsoleta, sem inventar restrição. Propostas ainda não implementadas/homologadas; sequência em DECISOES D-028.
 
 Prova nativa local do transporte: PostgREST16.6+PG17.12, maxRows5/tabela12; GET devolveu5/206(ContentRange0-4/12), RPCINVOKER JSONB escalar devolveu12/200(ContentRange0-0/1) sob a mesma RLS. Dois checks passaram. Dois containers e rede internal próprios removidos; nenhuma porta/mount/chave/identidade real ou PROD. Setup inicialmente sem HBA do peer falhou, logs/cleanup preservados; corrigida só a regra do peer/banco/role de fixture. O teste não homologa o novo reader/aplicativo completo. PROD observado só por agregados:346SKU,61itens/rec,6volumes/item,3pausas/rec; maxRows real não confirmado. [Prova e limites](verificacoes-limite-leituras-finalizacao-d028.json).
 

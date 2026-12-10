@@ -74,6 +74,12 @@ Ensaios em PostgreSQL17.12 real isolado confirmaram deltas concorrentes sem perd
 
 Migration170641/commit1e738 aplicada somenteDEVcomo171546, OFFepoch1.93SQLPG17.5,TypeScript/lint e peer aprovados; pós-MCP confirmou apenas o corpo previsto e uma entrada de histórico, preservando134outrasfunções, tabelas/policies/ACL/dados e histórico anterior. Três negativas reais aprovadas. Produção permanece inalterada; a QA geral6.834 e447Node são do estágio anterior e não são atribuídas à nova migration. [Prova/rollback](verificacoes-locks-contexto-dev-d028.json).
 
+## Snapshot e fronteira de escrita — checkpoint local
+
+Snapshot integrado7be1/78a: cache/SKU/timer/fecho/pendência na mesmaTX, comparação sob locks, reader JSON escalar e rollback para NULL.234focais/0/0 e peer0; cinco cenários PG17.12 aprovados com nove amostras reais de bloqueio. SQL LAB passou41SQL17.5, oito dirigidos e cinco concorrentes PG17.12, baterias separadas. Auth/Matic/clock simulados; não é homologação operacional remota. [Provas](verificacoes-fronteira-snapshot-nativo-d028.json).
+
+Migration snapshot pendente; LAB não é migration. HTTP em implementação e QA geral atual pendente. Timer/pausa pós-delta e writers tardios seguem gate; manutenção pós-fecho não será proibida por inferência. Nenhum novo deploy/ativação/DDL remoto neste checkpoint; DEV17controladas/OFFepoch1, PROD legado. CON005 parcial.
+
 ## Pendências reais e próximos passos
 
 - Integrar e homologar consumidores de horário/sessão e seu início persistido por comando real. A UI preparatória já passou QA local, mas fixtures não homologam sessão/ator/RPC reais nem continuidade fora do horário. Preservar conclusões legítimas e impedir novos inícios fora da janela.

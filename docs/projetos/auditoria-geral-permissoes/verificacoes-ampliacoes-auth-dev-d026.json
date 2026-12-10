@@ -1,14 +1,14 @@
 {
   "candidate": "87f53b9e20bfe5b69875fe962d11306b58c44238",
-  "harnessSource": "ce3b00f6654222344a34d70fd0fcd2e9e3431b38",
-  "scopeHash": "b9fd257e3e9ec06a618c8e321ee6d7df4ca662c7e231cd71df0f385a29ddd163",
+  "harnessSource": "633a06ba6",
+  "scopeHash": "c81c2842a162279af2bfff2f7ec9ad7ebcd8be28d174ac998d5bfd712a56bd4c",
   "environment": "DEV lwsahhiivxewvwlctppx",
   "engine": "PostgreSQL17.12 native",
-  "state": "TENTATIVA_INCOMPLETA_LIMPEZA_CONFIRMADA",
+  "state": "HOMOLOGACAO_AUTH_HTTP_DEV_CONCLUIDA_LIMPEZA_ZERO",
   "preflight": {
     "preflight_ro": {
-      "checkedAt": 1796906692743,
-      "scopeHash": "b9fd257e3e9ec06a618c8e321ee6d7df4ca662c7e231cd71df0f385a29ddd163",
+      "checkedAt": 1796907214636,
+      "scopeHash": "c81c2842a162279af2bfff2f7ec9ad7ebcd8be28d174ac998d5bfd712a56bd4c",
       "schemaHash": "074fb7423ae7db29d6048c438b98fa8d",
       "baselineHash": "da9dffa92b663b60f852317a212fe068",
       "authCollisions": 0,
@@ -24,8 +24,8 @@
   "setup": {
     "recibo_setup": {
       "authUsers": 0,
-      "checkedAt": 1796906769530,
-      "scopeHash": "b9fd257e3e9ec06a618c8e321ee6d7df4ca662c7e231cd71df0f385a29ddd163",
+      "checkedAt": 1796907238351,
+      "scopeHash": "c81c2842a162279af2bfff2f7ec9ad7ebcd8be28d174ac998d5bfd712a56bd4c",
       "schemaHash": "074fb7423ae7db29d6048c438b98fa8d",
       "baselineHash": "da9dffa92b663b60f852317a212fe068",
       "linksCreated": 1,
@@ -43,20 +43,56 @@
     }
   },
   "reconciliation": {
-    "reconciliation": {
+    "verificar_http_auditoria": {
       "window": {
-        "ativo": true,
-        "revogado_em": null,
-        "vigencia_fim": "2026-12-09",
-        "vigencia_inicio": "2026-12-08"
+        "ativo": false,
+        "idExato": true,
+        "revogado": true,
+        "autorExato": true,
+        "vigenciaFim": "2026-12-09",
+        "usuarioExato": true,
+        "vigenciaInicio": "2026-12-08"
       },
-      "sessions": 0,
-      "auth_users": 0,
-      "audit_counts": {
-        "criar_ampliacao_horario": 1,
-        "alterar_ampliacao_horario": 2
-      },
-      "public_users": 2
+      "reservas": 0,
+      "checkedAt": 1796907341010,
+      "scopeHash": "c81c2842a162279af2bfff2f7ec9ad7ebcd8be28d174ac998d5bfd712a56bd4c",
+      "schemaHash": "074fb7423ae7db29d6048c438b98fa8d",
+      "auditSummary": [
+        {
+          "acao": "criar_ampliacao_horario",
+          "alvoExato": true,
+          "atorExato": true,
+          "entidadeExata": true,
+          "revisaoValida": true
+        },
+        {
+          "acao": "alterar_ampliacao_horario",
+          "alvoExato": true,
+          "atorExato": true,
+          "entidadeExata": true,
+          "revisaoValida": true
+        },
+        {
+          "acao": "alterar_ampliacao_horario",
+          "alvoExato": true,
+          "atorExato": true,
+          "entidadeExata": true,
+          "revisaoValida": true
+        },
+        {
+          "acao": "revogar_ampliacao_horario",
+          "alvoExato": true,
+          "atorExato": true,
+          "entidadeExata": true,
+          "revisaoValida": true
+        }
+      ],
+      "baselineHash": "da9dffa92b663b60f852317a212fe068",
+      "profileWindows": 0,
+      "schemaUnchanged": true,
+      "outsideUnchanged": true,
+      "ownAuditReferences": 4,
+      "otherActiveSuperadmins": 1
     }
   },
   "cleanup": {
@@ -88,17 +124,19 @@
     "deleteFailures": 0
   },
   "http": {
-    "confirmedSteps": 11,
+    "confirmedSteps": 14,
     "plannedSteps": 14,
-    "pending": "sa_revogar",
-    "revocationConfirmed": false,
+    "allExpected": true,
+    "revocationConfirmed": true,
+    "revokedCannotEdit422": true,
     "expiredWindowInactiveByVigency": true,
     "staleEdit409": true
   },
   "limits": [
-    "Falha inicial preservada; causa ainda em investigação; sem replay",
-    "Sem interface real, concorrência nativa ou consumidor de continuidade",
-    "Sem usuário real, grant, whitelist, cron, migration ou alteração PROD"
+    "Primeira tentativa incompleta preservada; causa indeterminada e sem replay",
+    "Homologacao autentica da API/SQL de ampliacoes em DEV; UI anterior somente fixtures",
+    "Sem consumidor operacional de continuidade, usuario real ou ativacao em funcionarios",
+    "Sem grant/whitelist/cron/migration ou alteracao PROD neste ensaio"
   ],
   "nodeGuardTests": {
     "passed": 249,
@@ -113,5 +151,354 @@
     "engine": "PG17.5 WASM",
     "executor": "comercial_datas",
     "peer": "recebimento: zero pendências"
+  },
+  "firstAttempt": {
+    "candidate": "87f53b9e20bfe5b69875fe962d11306b58c44238",
+    "harnessSource": "ce3b00f6654222344a34d70fd0fcd2e9e3431b38",
+    "scopeHash": "b9fd257e3e9ec06a618c8e321ee6d7df4ca662c7e231cd71df0f385a29ddd163",
+    "environment": "DEV lwsahhiivxewvwlctppx",
+    "engine": "PostgreSQL17.12 native",
+    "state": "TENTATIVA_INCOMPLETA_LIMPEZA_CONFIRMADA",
+    "preflight": {
+      "preflight_ro": {
+        "checkedAt": 1796906692743,
+        "scopeHash": "b9fd257e3e9ec06a618c8e321ee6d7df4ca662c7e231cd71df0f385a29ddd163",
+        "schemaHash": "074fb7423ae7db29d6048c438b98fa8d",
+        "baselineHash": "da9dffa92b663b60f852317a212fe068",
+        "authCollisions": 0,
+        "linkCollisions": 0,
+        "auditCollisions": 0,
+        "publicCollisions": 0,
+        "windowCollisions": 0,
+        "profileCollisions": 0,
+        "reservasCollisions": 0,
+        "otherActiveSuperadmins": 1
+      }
+    },
+    "setup": {
+      "recibo_setup": {
+        "authUsers": 0,
+        "checkedAt": 1796906769530,
+        "scopeHash": "b9fd257e3e9ec06a618c8e321ee6d7df4ca662c7e231cd71df0f385a29ddd163",
+        "schemaHash": "074fb7423ae7db29d6048c438b98fa8d",
+        "baselineHash": "da9dffa92b663b60f852317a212fe068",
+        "linksCreated": 1,
+        "authCollisions": 0,
+        "linkCollisions": 0,
+        "windowsCreated": 0,
+        "auditCollisions": 0,
+        "profilesCreated": 1,
+        "publicCollisions": 0,
+        "windowCollisions": 0,
+        "profileCollisions": 0,
+        "publicUsersCreated": 2,
+        "reservasCollisions": 0,
+        "otherActiveSuperadmins": 1
+      }
+    },
+    "reconciliation": {
+      "reconciliation": {
+        "window": {
+          "ativo": true,
+          "revogado_em": null,
+          "vigencia_fim": "2026-12-09",
+          "vigencia_inicio": "2026-12-08"
+        },
+        "sessions": 0,
+        "auth_users": 0,
+        "audit_counts": {
+          "criar_ampliacao_horario": 1,
+          "alterar_ampliacao_horario": 2
+        },
+        "public_users": 2
+      }
+    },
+    "cleanup": {
+      "cleanup_commit": {
+        "cleanupCommitted": true,
+        "independentVerificationRequired": true
+      }
+    },
+    "independentCleanup": {
+      "limpeza_independente": {
+        "links": 0,
+        "audits": 0,
+        "windows": 0,
+        "profiles": 0,
+        "reservas": 0,
+        "authUsers": 0,
+        "fkResidual": 0,
+        "publicUsers": 0,
+        "authSessions": 0,
+        "profileWindows": 0,
+        "schemaUnchanged": true,
+        "outsideUnchanged": true
+      }
+    },
+    "auth": {
+      "created": 2,
+      "deleted": 2,
+      "logoutFailures": 0,
+      "deleteFailures": 0
+    },
+    "http": {
+      "confirmedSteps": 11,
+      "plannedSteps": 14,
+      "pending": "sa_revogar",
+      "revocationConfirmed": false,
+      "expiredWindowInactiveByVigency": true,
+      "staleEdit409": true
+    },
+    "limits": [
+      "Falha inicial preservada; causa ainda em investigação; sem replay",
+      "Sem interface real, concorrência nativa ou consumidor de continuidade",
+      "Sem usuário real, grant, whitelist, cron, migration ou alteração PROD"
+    ],
+    "nodeGuardTests": {
+      "passed": 249,
+      "failed": 0,
+      "skipped": 0,
+      "files": 12,
+      "log": ".env.ampliacoes-integrado-node-final.log"
+    },
+    "localSQL": {
+      "passed": 23,
+      "failed": 0,
+      "engine": "PG17.5 WASM",
+      "executor": "comercial_datas",
+      "peer": "recebimento: zero pendências"
+    }
+  },
+  "successfulAttempt": {
+    "candidate": "87f53b9e20bfe5b69875fe962d11306b58c44238",
+    "harness": "633a06ba6",
+    "scopeHash": "c81c2842a162279af2bfff2f7ec9ad7ebcd8be28d174ac998d5bfd712a56bd4c",
+    "preflight": {
+      "preflight_ro": {
+        "checkedAt": 1796907214636,
+        "scopeHash": "c81c2842a162279af2bfff2f7ec9ad7ebcd8be28d174ac998d5bfd712a56bd4c",
+        "schemaHash": "074fb7423ae7db29d6048c438b98fa8d",
+        "baselineHash": "da9dffa92b663b60f852317a212fe068",
+        "authCollisions": 0,
+        "linkCollisions": 0,
+        "auditCollisions": 0,
+        "publicCollisions": 0,
+        "windowCollisions": 0,
+        "profileCollisions": 0,
+        "reservasCollisions": 0,
+        "otherActiveSuperadmins": 1
+      }
+    },
+    "setup": {
+      "recibo_setup": {
+        "authUsers": 0,
+        "checkedAt": 1796907238351,
+        "scopeHash": "c81c2842a162279af2bfff2f7ec9ad7ebcd8be28d174ac998d5bfd712a56bd4c",
+        "schemaHash": "074fb7423ae7db29d6048c438b98fa8d",
+        "baselineHash": "da9dffa92b663b60f852317a212fe068",
+        "linksCreated": 1,
+        "authCollisions": 0,
+        "linkCollisions": 0,
+        "windowsCreated": 0,
+        "auditCollisions": 0,
+        "profilesCreated": 1,
+        "publicCollisions": 0,
+        "windowCollisions": 0,
+        "profileCollisions": 0,
+        "publicUsersCreated": 2,
+        "reservasCollisions": 0,
+        "otherActiveSuperadmins": 1
+      }
+    },
+    "verification": {
+      "verificar_http_auditoria": {
+        "window": {
+          "ativo": false,
+          "idExato": true,
+          "revogado": true,
+          "autorExato": true,
+          "vigenciaFim": "2026-12-09",
+          "usuarioExato": true,
+          "vigenciaInicio": "2026-12-08"
+        },
+        "reservas": 0,
+        "checkedAt": 1796907341010,
+        "scopeHash": "c81c2842a162279af2bfff2f7ec9ad7ebcd8be28d174ac998d5bfd712a56bd4c",
+        "schemaHash": "074fb7423ae7db29d6048c438b98fa8d",
+        "auditSummary": [
+          {
+            "acao": "criar_ampliacao_horario",
+            "alvoExato": true,
+            "atorExato": true,
+            "entidadeExata": true,
+            "revisaoValida": true
+          },
+          {
+            "acao": "alterar_ampliacao_horario",
+            "alvoExato": true,
+            "atorExato": true,
+            "entidadeExata": true,
+            "revisaoValida": true
+          },
+          {
+            "acao": "alterar_ampliacao_horario",
+            "alvoExato": true,
+            "atorExato": true,
+            "entidadeExata": true,
+            "revisaoValida": true
+          },
+          {
+            "acao": "revogar_ampliacao_horario",
+            "alvoExato": true,
+            "atorExato": true,
+            "entidadeExata": true,
+            "revisaoValida": true
+          }
+        ],
+        "baselineHash": "da9dffa92b663b60f852317a212fe068",
+        "profileWindows": 0,
+        "schemaUnchanged": true,
+        "outsideUnchanged": true,
+        "ownAuditReferences": 4,
+        "otherActiveSuperadmins": 1
+      }
+    },
+    "cleanup": {
+      "cleanup_commit": {
+        "cleanupCommitted": true,
+        "independentVerificationRequired": true
+      }
+    },
+    "independentCleanup": {
+      "limpeza_independente": {
+        "links": 0,
+        "audits": 0,
+        "windows": 0,
+        "profiles": 0,
+        "reservas": 0,
+        "authUsers": 0,
+        "fkResidual": 0,
+        "publicUsers": 0,
+        "authSessions": 0,
+        "profileWindows": 0,
+        "schemaUnchanged": true,
+        "outsideUnchanged": true
+      }
+    },
+    "httpSteps": 14,
+    "httpAllExpected": true,
+    "authCreated": 2,
+    "authDeleted": 2,
+    "errors": 0,
+    "automaticReplay": false,
+    "firstAttemptCause": "indeterminada; não reproduzida; diagnóstico não alterou guard/aceites",
+    "httpResults": [
+      {
+        "step": "anon_get",
+        "status": 401,
+        "expected": 401,
+        "accepted": true
+      },
+      {
+        "step": "anon_put",
+        "status": 401,
+        "expected": 401,
+        "accepted": true
+      },
+      {
+        "step": "alvo_get",
+        "status": 403,
+        "expected": 403,
+        "accepted": true
+      },
+      {
+        "step": "alvo_put",
+        "status": 403,
+        "expected": 403,
+        "accepted": true
+      },
+      {
+        "step": "sa_ler",
+        "status": 200,
+        "expected": 200,
+        "accepted": true
+      },
+      {
+        "step": "sa_criar",
+        "status": 200,
+        "expected": 200,
+        "accepted": true
+      },
+      {
+        "step": "sa_alterar",
+        "status": 200,
+        "expected": 200,
+        "accepted": true
+      },
+      {
+        "step": "sa_stale",
+        "status": 409,
+        "expected": 409,
+        "accepted": true
+      },
+      {
+        "step": "sa_reconciliar",
+        "status": 200,
+        "expected": 200,
+        "accepted": true
+      },
+      {
+        "step": "sa_expirar",
+        "status": 200,
+        "expected": 200,
+        "accepted": true
+      },
+      {
+        "step": "sa_ler_expirada",
+        "status": 200,
+        "expected": 200,
+        "accepted": true
+      },
+      {
+        "step": "sa_revogar",
+        "status": 200,
+        "expected": 200,
+        "accepted": true
+      },
+      {
+        "step": "sa_repetir_revogar",
+        "status": 200,
+        "expected": 200,
+        "accepted": true
+      },
+      {
+        "step": "sa_ressuscitar",
+        "status": 422,
+        "expected": 422,
+        "accepted": true
+      }
+    ],
+    "runnerResult": {
+      "etapa": "AUTH_LIMPO",
+      "httpEsperado": true,
+      "httpReconciliar": false,
+      "falha": false,
+      "diagnosticoFalha": null,
+      "authCriados": 2,
+      "authExcluidos": 2,
+      "authReconciliacaoPendente": 0,
+      "logoutFalhas": 0,
+      "authDeleteFalhas": 0,
+      "limpezaPublica": "ROOT_MCP_OBRIGATORIO",
+      "rollbackGlobalHTTP": false
+    },
+    "serverStopped": true,
+    "artifactHashes": {
+      ".env.permissoes-escopo.json": "986d6388fe947fbcff37acdc0bc8e2a0bbbcaae6901aaa2319441635c902b7e9",
+      ".env.ampliacoes-auth-preflight.json": "066f351324cf36531d18fa71913ed984d5be9134c19978f027ead840c85e4dde",
+      ".env.ampliacoes-auth-setup.json": "05365b0172b01af48c37259f56868db557196866c1146ddf2f352b0482db5f3c",
+      ".env.ampliacoes-auth-result.json": "aebcf530e152408f26fc21808ab47d212e590a661f2b2d381219f0265ed55a61",
+      ".env.ampliacoes-auth-server.log": "c9d45bf9887ed223d958e41a35b3ecf516c38bac36d0199f00b38b15d5d14501"
+    }
   }
 }

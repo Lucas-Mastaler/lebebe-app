@@ -34,7 +34,7 @@ O avaliador de horário é puro:87casos; persistência61SQL únicos em17.5 e API
 
 ## Avanço de sessão e horários
 
-SAMEJWT preparatório e ensaio Auth integrado/pushce3b00f66;249NodeRoot aprovados. Geral integrada6.435/0/8 já passou, TypeScript/lint sem erros e build completo aprovados (59 avisos da base). AuthHTTPDEV confirmou11/14passos, incluindo expiração e conflito409; interrompido antes da revogação sem causa atribuída. DoisAuthremovidos e cleanupindependenteMCP0resíduos, dados externos/schema preservados; servidor próprio encerrado. Revogação e continuidade operacional continuam pendentes. [Evidência e limites](verificacoes-ampliacoes-auth-dev-d026.json).
+SAMEJWT preparatório e ensaio Auth integrado/pushce3b00f66;249NodeRoot aprovados. Geral integrada6.435/0/8 já passou, TypeScript/lint sem erros e build completo aprovados (59 avisos da base). AuthHTTPDEV confirmou11/14passos, incluindo expiração e conflito409; interrompido antes da revogação sem causa atribuída. DoisAuthremovidos e cleanupindependenteMCP0resíduos, dados externos/schema preservados; servidor próprio encerrado. Nova tentativa completou14/14HTTP, quatroauditorias, expiração/revogação/409/422, Auth2removidos e cleanupMCPindependente0/schema-baseline preservados. API de ampliações homologada emDEV; continuidade operacional ainda pendente. [Evidência e limites](verificacoes-ampliacoes-auth-dev-d026.json).
 
 ## Pendências reais e próximos passos
 

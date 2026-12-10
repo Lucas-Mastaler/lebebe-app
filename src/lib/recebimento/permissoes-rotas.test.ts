@@ -70,7 +70,11 @@ describe('4G: gates antes de dados/efeitos e whitelist preservada',()=>{
     const response=await handler(new Request('https://example.invalid/api/recebimento',{method,...(method==='GET'?{}:{body:JSON.stringify({delta:1,divergencia_tipo:'faltou'})})}),
       {params:Promise.resolve({id:'00000000-0000-4000-8000-000000000001',itemId:'item',volumeNumero:'1',pausaId:'pausa',codigo:'sku'})})
     expect(response.status).toBe(403)
-    expect(negar).toHaveBeenCalledWith(chave,rota)
+    if (_nome === 'detalhe') {
+      expect(negar).toHaveBeenCalledWith(chave,rota, { tipo: 'detailentity', recebimentoId: '00000000-0000-4000-8000-000000000001' })
+    } else {
+      expect(negar).toHaveBeenCalledWith(chave,rota)
+    }
     expect(createClient).not.toHaveBeenCalled();expect(createServiceClient).not.toHaveBeenCalled()
     expect(enviarRecebimentoParaPlanilha).not.toHaveBeenCalled()
     expect(dispararAutomacaoBaixaEncomendas).not.toHaveBeenCalled()

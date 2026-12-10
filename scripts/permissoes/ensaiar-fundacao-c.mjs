@@ -1,23 +1,44 @@
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { pathToFileURL, fileURLToPath } from 'node:url'
+import { pathToFileURL } from 'node:url'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { criarFixture, carregarGuardLegado, carregarNucleoFuturo, IDS, uuid, TABELAS_LEGADAS, TABELAS_NOVAS } from './fundacao-c-fixture.mjs'
 
 // Ensaio opt-in: nenhum cliente Supabase, rede, .env loader ou DB remoto.
+// Flags adicionais: --app=A5 --sql-repo=checkout --sql-ref=commit.
+// SQL sempre vem de blobs Git LF selados; não há transporte remoto ou fallback raw.
 const args = Object.fromEntries(process.argv.slice(2).map(arg => { const at = arg.indexOf('='); assert.ok(at > 2, 'use --nome=caminho'); return [arg.slice(2, at), arg.slice(at + 1)] }))
-for (const key of ['runtime', 'typescript', 'fontes', 'metadados', 'saida']) assert.ok(args[key], `falta --${key}`)
-const root = resolve(fileURLToPath(new URL('../..', import.meta.url)))
+for (const key of ['runtime', 'typescript', 'fontes', 'metadados', 'saida', 'app', 'sql-repo', 'sql-ref']) assert.ok(args[key], `falta --${key}`)
+const root = resolve(args.app)
 const fonte = resolve(args.fontes)
+const sqlRepo = resolve(args['sql-repo'])
 const hash = value => createHash('sha256').update(value).digest('hex')
 const read = path => readFileSync(path, 'utf8')
+const git = (cwd, values) => execFileSync('git', values, { cwd, stdio: ['ignore', 'pipe', 'pipe'] })
+const gitText = (cwd, values) => git(cwd, values).toString('utf8').trim()
+const baseAppEsperada = 'bfeb7b1f4023280f9b87aece2e10e43bd50cfb64'
+const caminhosRuntime = ['src', 'package.json', 'package-lock.json', 'next.config.ts', 'tsconfig.json']
+assert.equal(resolve(gitText(root, ['rev-parse', '--show-toplevel'])).toLowerCase(), root.toLowerCase(), '--app deve ser a raiz do checkout')
+assert.equal(gitText(root, ['status', '--porcelain', '--', ...caminhosRuntime]), '', 'app_runtime_alterado: exige caminhos runtime limpos')
+assert.equal(gitText(root, ['diff', '--name-only', baseAppEsperada, 'HEAD', '--', ...caminhosRuntime]), '', 'app_runtime_base_inesperada: exige runtime A5 bfeb')
+const sqlCommit = gitText(sqlRepo, ['rev-parse', '--verify', '--end-of-options', args['sql-ref'] + '^{commit}'])
+assert.match(sqlCommit, /^[0-9a-f]{40}$/, 'sql-ref deve resolver um commit Git')
 const arquivos = [
-  ['20261209120740_fundacao_permissoes_funcionais.sql', 'f5b44610ebb45ec0de16af32e22b03b23b39cfe3542e60604651f9af4b8f1fe6'],
-  ['20261209120741_catalogo_permissoes_funcionais.sql', '7de725d878a78f0c86bd4aa5e4bdfb9eaf30f0fb017bc493affb129408b082ff'],
-  ['20261209142619_validar_dependencias_permissoes_funcionais.sql', 'c273298a7bb126bfb05615245c964845f3a77ff93ff3152de2d231b2dbc46d95'],
-].map(([name, expected]) => { const raw = readFileSync(resolve(fonte, 'supabase/migrations', name)); assert.equal(hash(raw), expected, name); return { name, sha256: expected, sql: raw.toString('utf8') } })
+  ['20261209120740_fundacao_permissoes_funcionais.sql', '5cc452fdfce7b404b48b89d86b73d3c8b9ba4c15d63abd7d7e5eb5af8ea7b8db'],
+  ['20261209120741_catalogo_permissoes_funcionais.sql', '3e648b044cb45ec900d4936164af9450740c32b6e3c7a3340fbfc40e9d7c4ae9'],
+  ['20261209142619_validar_dependencias_permissoes_funcionais.sql', '6959a3dfd4f9c9de2a68b80bd0a82d0e555cc6a60ca454682796c2ef619a7483'],
+  ['20261210050800_atualizar_metadados_d013_catalogo_permissoes.sql', '02bb8a0576ea540fbf4815347c81a9f2461d8419618369b4cdd947d5b7f34d7f'],
+].map(([name, expected]) => {
+  const path = 'supabase/migrations/' + name
+  const blob = git(sqlRepo, ['show', sqlCommit + ':' + path])
+  const raw = readFileSync(resolve(sqlRepo, path))
+  const normalizado = Buffer.from(raw.toString('utf8').replaceAll('\r\n', '\n'))
+  assert.equal(hash(blob), expected, name + ': hash Git LF inesperado')
+  assert.ok(blob.equals(normalizado), name + ': raw normalizado difere do blob Git')
+  return { name, sha256GitBlobLF: expected, sha256WorkingRaw: hash(raw), gitBlobOid: gitText(sqlRepo, ['rev-parse', sqlCommit + ':' + path]), rawReplaceCRLFEqualsGitBlob: true, sql: blob.toString('utf8') }
+})
 const metadata = JSON.parse(read(args.metadados))
 const sourceGuard = read(resolve(root, 'src/lib/auth/module-access.ts'))
 const { default: ts } = await import(pathToFileURL(resolve(args.typescript)).href)
@@ -32,7 +53,9 @@ const report = {
   tipo: 'ensaio LOCAL sintético, sem rede/DB remoto/DDL remoto/grants reais',
   baseApp: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
   fonteFuturaHead: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: fonte, encoding: 'utf8' }).trim(),
-  fontesSql: arquivos.map(({ name, sha256 }) => ({ name, sha256 })),
+  appRuntime: { baseEsperada: baseAppEsperada, caminhos: caminhosRuntime, equivalenteA5: true },
+  fonteSqlCommit: sqlCommit,
+  fontesSql: arquivos.map(a => ({ name: a.name, sha256GitBlobLF: a.sha256GitBlobLF, sha256WorkingRaw: a.sha256WorkingRaw, gitBlobOid: a.gitBlobOid, rawReplaceCRLFEqualsGitBlob: a.rawReplaceCRLFEqualsGitBlob })),
   guardReal: { path: 'src/lib/auth/module-access.ts', sha256: hash(sourceGuard), camada: 'funções TS reais transpileModule; adaptador SQL PGlite; Auth/NextResponse/transporte sintéticos; NÃO HTTP/Next SSR/JWT/cookies reais' },
   metadados: { sha256: hash(readFileSync(args.metadados)), coletaUTC: metadata.coletadoEmUTC, destino: metadata.destino, versaoProd: metadata.preflight.server_version },
   limites: [
@@ -42,7 +65,7 @@ const report = {
     'RLS usa corpos de identidade/últimoSA de fixture; nomes/eventos/constraints/ACL/defaultACL vêm de metadados reais RO.',
     'Operações administrativas antigas são SQL equivalentes, não execução de handlers HTTP.',
     'Runtime sintético anterior PGlite0.5.8 era PG18.3; os resultados anteriores continuam casos próprios, sem claim PG17.',
-    'Nenhuma das três migrations canônicas foi alterada; divergência de texto CAP047 é reportada separadamente de gates.',
+    'Três canônicas intactas; quarta migration corrige somente metadata CAP047; guard app A5 real, núcleo futuro só fixture externa.',
   ], casos: [],
 }
 const rows = async (sql, params = []) => (await db.query(sql, params)).rows
@@ -119,7 +142,7 @@ try {
     await db.exec("delete from public.app_modulos where chave='dashboard'")
     assert.equal(await count('app_permissoes_perfil'), 84)
   })
-  await caso('BEGIN três SQL exatos ROLLBACK: zero objetos novos e legado íntegro', async () => {
+  await caso('BEGIN quatro SQL exatos ROLLBACK: zero objetos novos e legado íntegro', async () => {
     for (const m of arquivos) await db.exec(m.sql)
     assert.equal(await count('app_permissoes'), 92)
   })
@@ -390,7 +413,7 @@ try {
     assert.equal(futuro.resolverPermissao({ ...withGrant, leitura: 'erro' }, pedido).status, 503)
     assert.throws(() => futuro.normalizarSnapshot(null), /snapshot_invalido/)
   })
-  await caso('catálogo SQL vs TS canônico: mesmas chaves/entradas/deps, texto CAP047 diverge sem mudar gate', async () => {
+  await caso('catálogo SQL vs TS canônico: mesmas chaves/entradas/deps/textos incluindo CAP047 corrigido', async () => {
     const catalogPath = resolve(fonte, 'src/lib/auth/permissoes/catalogo-dados.ts')
     const source = read(catalogPath)
     const mod = { exports: {} }
@@ -409,9 +432,57 @@ try {
         if (old.regrasPreservadas !== entry.regrasPreservadas) differences.push({ chave: p.chave, entrada: entry.id, campo: 'regrasPreservadas', sql: old.regrasPreservadas, ts: entry.regrasPreservadas })
       }
     }
-    assert.deepEqual(differences.map(d => d.entrada), ['CAP-047'])
+    assert.deepEqual(differences, [])
     report.catalogo = { pathTS: 'src/lib/auth/permissoes/catalogo-dados.ts', sha256TS: hash(source), divergenciasMetadata: differences, estruturaDepsIguais: true, pendenciasControles: 'campos somente TS; não persistidos por estas três migrations; nenhum grant implícito' }
   })
+
+  const metadataSql = arquivos[3].sql
+  const keyD013 = 'pedidos_personalizados.status_alterar'
+  const textoAtual = (await rows('select entradas->0->>\'regrasPreservadas\' texto from public.app_permissoes where chave=$1', [keyD013]))[0].texto
+  const originalSql = arquivos[1].sql.split(/\r?\n/).find(l => l.startsWith("('pedidos_personalizados.status_alterar',"))
+  const textoAntigo = originalSql.match(/"regrasPreservadas":"([^"]+)"/)[1]
+  const tabelaNovaSnapshot = async () => {
+    const state = {}
+    for (const t of TABELAS_NOVAS) state[t] = await rows('select to_jsonb(t) linha from public.'+t+' t order by to_jsonb(t)::text')
+    return state
+  }
+  await caso('metadata D013: texto antigo muda apenas campo permitido; ativo/versão e demais tabelas idênticos', async () => {
+    await db.query("update public.app_permissoes set entradas=jsonb_set(entradas,'{0,regrasPreservadas}',to_jsonb($1::text)),ativo=false,versao_catalogo=7 where chave=$2", [textoAntigo,keyD013])
+    const beforeMeta = await tabelaNovaSnapshot()
+    await db.exec(metadataSql)
+    const afterMeta = await tabelaNovaSnapshot()
+    const expectedMeta = structuredClone(beforeMeta)
+    expectedMeta.app_permissoes.find(r=>r.linha.chave===keyD013).linha.entradas[0].regrasPreservadas=textoAtual
+    assert.deepEqual(afterMeta, expectedMeta)
+  })
+  await caso('metadata D013: texto atual aceita reaplicação sem alterar linha ou demais tabelas', async () => {
+    const beforeMeta = await tabelaNovaSnapshot()
+    const xmin = (await rows('select xmin::text tx from public.app_permissoes where chave=$1',[keyD013]))[0].tx
+    await db.exec(metadataSql); await db.exec(metadataSql)
+    assert.deepEqual(await tabelaNovaSnapshot(),beforeMeta)
+    assert.equal((await rows('select xmin::text tx from public.app_permissoes where chave=$1',[keyD013]))[0].tx,xmin)
+  })
+  for (const [field,value] of [
+    ['id','CAP-999'],['modulo','dashboard'],['rota','/outra'],['dependencias',[]],['extra',true],['regrasPreservadas','texto inesperado'],['regrasPreservadas',null],
+  ]) await caso('metadata D013: rejeita estrutura/texto inesperado '+field+' '+JSON.stringify(value), async () => {
+    await db.query('update public.app_permissoes set entradas=jsonb_set(entradas,$1::text[], $2::jsonb,true) where chave=$3',[['0',field],JSON.stringify(value),keyD013])
+    const beforeMeta = await tabelaNovaSnapshot()
+    await erro(()=>db.exec(metadataSql),'22023')
+    assert.deepEqual(await tabelaNovaSnapshot(),beforeMeta)
+  })
+  await caso('metadata D013: rejeita segunda entrada sem alterar catálogo', async () => {
+    await db.query('update public.app_permissoes set entradas=entradas || entradas where chave=$1',[keyD013])
+    const beforeMeta = await tabelaNovaSnapshot()
+    await erro(()=>db.exec(metadataSql),'22023')
+    assert.deepEqual(await tabelaNovaSnapshot(),beforeMeta)
+  })
+  await caso('metadata D013: chave ausente falha fechada e não modifica outras capacidades', async () => {
+    await db.query('delete from public.app_permissoes where chave=$1',[keyD013])
+    const beforeMeta = await tabelaNovaSnapshot()
+    await erro(()=>db.exec(metadataSql),'22023')
+    assert.deepEqual(await tabelaNovaSnapshot(),beforeMeta)
+  })
+
   await caso('leave-additive: reverter só app mantém guard antigo idêntico, zero grants, 26 legado, dados intactos', async () => {
     const loadedOldAgain = carregarGuardLegado(ts, sourceGuard, db)
     const recovered = await matrizGuard(loadedOldAgain)

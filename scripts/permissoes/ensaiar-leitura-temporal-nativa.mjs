@@ -4,7 +4,8 @@ import {execFileSync,spawn} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
 const image='public.ecr.aws/supabase/postgres:17.12.0.002';
 const nonce=randomUUID(),name='lebebe-r03-read-'+nonce.slice(0,8);
-const fixture=execFileSync(process.execPath,['scripts/permissoes/ensaiar-leitura-temporal-recebimento.test.mjs','--emit-fixture'],{encoding:'utf8',maxBuffer:5_000_000});
+const readonly=process.argv.includes('--readonly');
+const fixture=execFileSync(process.execPath,[readonly?'scripts/permissoes/ensaiar-leitura-get-readonly.test.mjs':'scripts/permissoes/ensaiar-leitura-temporal-recebimento.test.mjs','--emit-fixture'],{encoding:'utf8',maxBuffer:5_000_000});
 const id=n=>`00000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
 const rec=id(6),item=id(7),before='2026-12-09T20:59:59Z',after='2026-12-09T21:00:00Z';
 const claims=JSON.stringify({role:'authenticated',sub:id(2),session_id:id(3),email:'ator@example.invalid',exp:2208988800});
@@ -32,6 +33,12 @@ try{
  check('projection-preserves-original-item-RLS',`begin;create policy fixture_native_item_deny on public.recebimento_itens as restrictive for select to authenticated using(false);${setting(after)}${assertSql(`public.ler_dados_finalizacao_recebimento('${rec}','itens',null)='[]'::jsonb`,'projection bypassed item RLS')}rollback;`);
  check('projection-preserves-original-catalog-RLS',`begin;create policy fixture_native_sku_deny on public.matic_sku as restrictive for select to authenticated using(false);${setting(after)}${assertSql(`public.ler_dados_finalizacao_recebimento('${rec}','classificacao_sku',null)='[]'::jsonb`,'projection bypassed sku RLS')}rollback;`);
  check('client-cannot-assume-projection-role',`begin;set session authorization authenticated;set role authenticated;do $deny$declare refused boolean:=false;begin begin execute 'set role recebimento_projecao_leitura';exception when insufficient_privilege then refused:=true;end;if not refused then raise exception 'projection role assumed';end if;end$deny$;rollback;`);
+ if(readonly){
+ check('GET-READ-ONLY-own-context-and-catalog-denied',`begin read only;${setting(after)}${assertSql('(select count(*)from public.recebimentos)=1','own parent missing')}${assertSql('(select count(*)from public.nfe)=1','linked note missing')}${assertSql('(select count(*)from public.matic_sku)=0','raw catalog leaked')}${assertSql(`jsonb_array_length(public.ler_dados_finalizacao_recebimento('${rec}','itens',null))=1`,'snapshot unavailable')}commit;`);
+ check('GET-READ-ONLY-window-keeps-ordinary-list',`begin read only;${setting(before)}${assertSql('(select count(*)from public.recebimentos)=2','ordinary parents changed')}commit;`);
+ sql('update public.app_perfis_acesso set ativo=false;');
+ check('GET-READ-ONLY-revocation-fresh',`begin read only;${setting(after)}do $deny$declare refused boolean:=false;begin begin perform count(*)from public.recebimentos;exception when sqlstate 'PT403'then refused:=true;end;if not refused then raise exception 'revocation not enforced';end if;end$deny$;commit;`);
+ }else{
  // As locks observadas vêm do bridge de identidade, não de timers artificiais
  // usados como evidência de contenção. A espera mantém a TX aberta para medir.
  const reader=asyncSql(`set application_name='r03_read_active';begin;${setting(after)}select count(*)from public.recebimentos;select pg_sleep(15);commit;`);
@@ -43,6 +50,7 @@ try{
  if(result.lockSamples.length<3)throw Error('Three native blocking observations not confirmed');
  await Promise.all([reader.promise,writer.promise]);
  check('revocation-after-wait-denies-next-read',`${setting(after)}do $deny$declare refused boolean:=false;begin begin perform count(*)from public.recebimentos;exception when sqlstate 'PT403'then refused:=true;end;if not refused then raise exception 'revocation not enforced';end if;end$deny$;`);
+ }
  sql('update public.app_perfis_acesso set ativo=true;');
  // Completar a fixture já iniciada. Nenhum relógio/data de cliente serve
  // como início; o delta acima é o efeito factual confirmado na própria TX.

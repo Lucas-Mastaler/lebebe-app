@@ -1,0 +1,21 @@
+{
+  "tarefa": "R-03",
+  "recorte": "Correção GET PostgREST READ ONLY, sem alterar writers",
+  "migration": "20261210225917_recebimento_leitura_get_somente_select.sql",
+  "causa": "Root confirmou Auth DEV real SQLSTATE 25006 no SELECT HTTP: leitores RLS invocavam helpers de identidade com locks FOR SHARE/UPDATE.",
+  "consulta_mcp": "DEV, três corpos e MD5 sem CR e contagem dos locks confirmados antes da alteração; nenhuma escrita remota por este agente.",
+  "implementacao": "Cópias privadas dos mesmos gates, removendo exclusivamente FOR SHARE/UPDATE e redirecionando chamadas entre leitores. Originais transacionais byte idênticos. Nenhum grant novo aos clientes.",
+  "pg17_5": {"aprovados": 7, "falhas": 0, "auth": "fixture", "relogio": "fixture"},
+  "pg17_12_nativo": {"aprovados": 11, "falhas": 0, "auth": "fixture", "relogio": "fixture", "cleanup": true, "rede": "none", "portas_mounts": false},
+  "criterios": [
+    "BEGIN READ ONLY lê apenas a entidade própria após corte; catálogo bruto continua negado",
+    "Janela atual legítima mantém a listagem ordinária",
+    "Snapshot respeita policies originais restritivas",
+    "Nova sessão não herda contexto; revogação aplicada antes da próxima requisição é respeitada",
+    "Finalização nativa com COMMIT continua canônica, recibo natural preservado",
+    "OFF preserva dados e comportamento anterior"
+  ],
+  "limite_concorrencia": "Leitura é observacional no snapshot do statement e não reserva autorização. Revogação concorrente confirmada vale no próximo statement/request; toda escrita continua revalidando os gates sob os locks originais e deferred constraints.",
+  "reversao": "Desligar o core DEV restaura leitores ordinários sem alterar dados; reversão estrutural requer migration posterior OFF que redirecione os três helpers RLS aos originais e remova apenas as cópias novas.",
+  "pendente": "Aplicação DEV e repetição HTTP/Auth real coordenadas pelo root; este ensaio local não representa aceite humano nem produção."
+}

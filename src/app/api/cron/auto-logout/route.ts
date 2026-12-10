@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
   try {
     const authHeader = request.headers.get('authorization')
     
-    if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+    if (!process.env.CRON_SECRET || authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
       console.error('[AUTO-LOGOUT] ❌ Unauthorized: CRON_SECRET não confere')
       console.error(`[AUTO-LOGOUT] Header recebido: ${authHeader ? 'Bearer ***' : '(vazio)'}`)
       console.error(`[AUTO-LOGOUT] CRON_SECRET env existe: ${!!process.env.CRON_SECRET}`)

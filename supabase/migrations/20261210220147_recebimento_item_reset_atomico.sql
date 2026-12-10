@@ -64,6 +64,8 @@ begin
  select count(*)::integer,coalesce(bool_and(v.volume_numero between 1 and new.volumes_por_item and v.qtd_prevista=new.quantidade and v.qtd_recebida=0),false)
  into n,valido from public.recebimento_item_volumes v where v.recebimento_item_id=new.item_id;
  if n<>new.volumes_por_item or not valido then raise sqlstate 'PT409' using message='rebuild_volumes_nao_comprovado';end if;
+ -- Capacidade efêmera: a prova terminou, não reter XID/ator nem autorização.
+ delete from recebimento_escritas_privado.resets where transacao=new.transacao and item_id=new.item_id;
  return null;
 end $$;
 revoke all on function recebimento_escritas_privado.comprovar_reset() from public,anon,authenticated,service_role;

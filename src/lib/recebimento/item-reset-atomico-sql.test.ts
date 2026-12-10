@@ -42,6 +42,7 @@ describe.skipIf(!runtime||!existsSync(runtime))('Reset item PG17.5: RLS/cap TX r
   expect((await edit())[0].r).toMatchObject({id:item,volumes_por_item:3,volumes_previstos_total:9,volumes_recebidos_total:0,pausa_criada:null})
   await db.exec('set constraints all immediate');const s=await snapshot();expect((s.recebimento_item_volumes as Row[]).sort((a,b)=>Number(a.volume_numero)-Number(b.volume_numero)).map(v=>[v.volume_numero,v.qtd_prevista,v.qtd_recebida])).toEqual([[1,3,0],[2,3,0],[3,3,0]])
   expect((s.recebimentos as Row[])[0].timer_rodando).toBe(true)
+  expect(s.caps).toEqual([])
  })
  it('metadata sem reset preserva volumes e IDs existentes',async()=>{const a=await snapshot();expect((await edit({corredor_final:'C',divergencia_tipo:'faltou'}))[0].r).toMatchObject({corredor_final:'C',divergencia_tipo:'faltou'});const b=await snapshot();expect(b.recebimento_item_volumes).toEqual(a.recebimento_item_volumes);expect(b.caps).toEqual([])})
  it('vpi inalterado junto metadata não reseta contagens',async()=>{const a=await snapshot();await edit({volumes_por_item:2,nivel_final:'N'});expect((await snapshot()).recebimento_item_volumes).toEqual(a.recebimento_item_volumes)})

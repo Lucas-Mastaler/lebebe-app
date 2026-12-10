@@ -8,9 +8,9 @@ import { sincronizarAgendaRecebimento } from '@/lib/recebimento/sincronizar-agen
 import type { ResumoAgenda } from '@/lib/recebimento/agenda-chegada'
 import { isDescricaoVolumeAvulso } from '@/lib/recebimento/volume-avulso'
 import { registroPodeFinalizar } from '@/lib/recebimento/finalizacao'
-import { encerrarTimerParaFinalizacao } from '@/lib/recebimento/timer-activity'
-import { precisaCorrecaoManual, validarCorrecaoManual, validarDuracaoManual } from '@/lib/recebimento/correcao-manual-tempo'
-import { existePausaPendente, somarSegundosReintegrados, type PausaRevisavel } from '@/lib/recebimento/pausas-revisao'
+import { validarDuracaoManual } from '@/lib/recebimento/correcao-manual-tempo'
+import { existePausaPendente, type PausaRevisavel } from '@/lib/recebimento/pausas-revisao'
+import { criarSnapshotFinalizacao, capturarLeituraFinalizacao, prepararFinalizacaoLocal } from '@/lib/recebimento/preparar-finalizacao-local'
 
 // Helper: remove leading zeros and trim spaces for matching (02685 -> 2685)
 function normalizeCode(code: string): string {
@@ -51,6 +51,7 @@ export async function POST(
   const duracaoManual = duracaoInformada ? validarDuracaoManual(body.duracao_manual_segundos) : null
   if (duracaoManual && !duracaoManual.valido) return NextResponse.json({ error: duracaoManual.erro }, { status: 400 })
   const supabase = await createClient()
+  const snapshot = criarSnapshotFinalizacao()
 
   // Verify recebimento exists and is open
   const { data: rec } = await supabase
@@ -66,6 +67,10 @@ export async function POST(
   if (rec.status !== 'aberto') {
     return NextResponse.json({ error: 'Recebimento já está fechado' }, { status: 400 })
   }
+  capturarLeituraFinalizacao(snapshot, 'recebimento', [{
+    data_inicio: rec.data_inicio, status: rec.status, timer_rodando: rec.timer_rodando, timer_segundos_totais: rec.timer_segundos_totais,
+    timer_ultima_acao: rec.timer_ultima_acao, ultima_atividade_conferencia: rec.ultima_atividade_conferencia,
+  }])
 
   // Identify which NFs are OS type (to exclude their items from validation)
   const { data: nfeLinks, error: erroNfeLinks } = await supabase
@@ -74,6 +79,7 @@ export async function POST(
     .eq('recebimento_id', id)
 
   if (erroNfeLinks || !Array.isArray(nfeLinks)) return falhaLeituraPreValidacao(id, 'nfe_links', erroNfeLinks)
+  capturarLeituraFinalizacao(snapshot, 'links', nfeLinks)
 
   const nfeOSIds = new Set(
     (nfeLinks || [])
@@ -88,6 +94,7 @@ export async function POST(
     .eq('recebimento_id', id)
 
   if (erroItens || !Array.isArray(itens)) return falhaLeituraPreValidacao(id, 'itens', erroItens)
+  capturarLeituraFinalizacao(snapshot, 'itens', itens)
 
   // Get nfe_item -> nfe mapping to identify OS items
   const nfeItemIds = (itens || []).map(i => i.nfe_item_id).filter(Boolean)
@@ -100,6 +107,7 @@ export async function POST(
       .in('id', nfeItemIds)
 
     if (erroMapeamentoOS || !Array.isArray(nfeItemsData)) return falhaLeituraPreValidacao(id, 'mapeamento_os', erroMapeamentoOS)
+    capturarLeituraFinalizacao(snapshot, 'mapeamento_os', nfeItemsData)
 
     for (const ni of (nfeItemsData || [])) {
       if (nfeOSIds.has(ni.nfe_id)) {
@@ -116,11 +124,10 @@ export async function POST(
   console.log(`[LOG] Validação: ${(itens || []).length} itens total, ${osItemIds.size} OS excluídos, ${itensNormais.length} normais para validar`)
 
   // Validar com os volumes reais em RAM; só corrigir o cache após itens/OS/pausas aprovados.
-  const correcoesVolumes: Array<{ itemId: string; anterior: number; total: number }> = []
   for (const item of itensNormais) {
     const { data: volumes, error: erroVolumes } = await supabase
       .from('recebimento_item_volumes')
-      .select('qtd_recebida')
+      .select('id, recebimento_item_id, volume_numero, qtd_prevista, qtd_recebida')
       .eq('recebimento_item_id', item.id)
 
     if (erroVolumes || !Array.isArray(volumes)) {
@@ -131,9 +138,9 @@ export async function POST(
       return NextResponse.json({ error: 'Não foi possível validar os volumes do recebimento. Tente novamente.' }, { status: 503 })
     }
     const realTotal = volumes.reduce((sum, v) => sum + (v.qtd_recebida || 0), 0)
+    snapshot.volumes.push(...structuredClone(volumes))
 
     if (realTotal !== item.volumes_recebidos_total) {
-      correcoesVolumes.push({ itemId: item.id, anterior: item.volumes_recebidos_total, total: realTotal })
       item.volumes_recebidos_total = realTotal
     }
   }
@@ -163,6 +170,7 @@ export async function POST(
     .select('os_numero, volumes_previstos, volumes_recebidos, divergencia_tipo, divergencia_obs')
     .eq('recebimento_id', id)
   if (erroOS || !Array.isArray(osTracking)) return falhaLeituraPreValidacao(id, 'os_tracking', erroOS)
+  capturarLeituraFinalizacao(snapshot, 'os', osTracking)
   const osTrackingMap = new Map((osTracking || []).map(os => [os.os_numero, os]))
   const osRegistros = new Map<string, {
     os_numero: string
@@ -220,6 +228,8 @@ export async function POST(
     ])
     if (erroClassificacaoItens || !Array.isArray(nfeItensNormais)) return falhaLeituraPreValidacao(id, 'classificacao_itens', erroClassificacaoItens)
     if (erroClassificacaoSku || !Array.isArray(skus)) return falhaLeituraPreValidacao(id, 'classificacao_sku', erroClassificacaoSku)
+    capturarLeituraFinalizacao(snapshot, 'classificacao_itens', nfeItensNormais)
+    capturarLeituraFinalizacao(snapshot, 'classificacao_sku', skus)
     const refsSku = new Set((skus || []).flatMap(sku => [sku.ref_meia, sku.ref_inteira]).filter(Boolean).map(ref => normalizeCode(ref as string)))
     for (const item of (nfeItensNormais || [])) {
       if (refsSku.has(normalizeCode(item.codigo_produto)) && isDescricaoVolumeAvulso(item.descricao)) {
@@ -253,6 +263,7 @@ export async function POST(
     return NextResponse.json({ error: 'Não foi possível validar os períodos de pausa do recebimento. Tente novamente.' }, { status: 503 })
   }
   const pausas = pausasLidas as PausaRevisavel[]
+  capturarLeituraFinalizacao(snapshot, 'pausas', pausas)
   if (!duracaoManual && existePausaPendente(pausas)) {
     return NextResponse.json({
       error: 'Existem períodos de pausa que precisam ser revisados antes de finalizar o recebimento.',
@@ -260,88 +271,36 @@ export async function POST(
     }, { status: 400 })
   }
 
-  for (const correcao of correcoesVolumes) {
-    console.log(`[LOG] Corrigindo dessincronia item ${correcao.itemId}: banco=${correcao.anterior}, real=${correcao.total}`)
-    await supabase
-      .from('recebimento_itens')
-      .update({ volumes_recebidos_total: correcao.total })
-      .eq('id', correcao.itemId)
-  }
-
-  // Update matic_sku with learned data (volumes_por_item, corredor, nivel, prateleira)
-  const { data: itensCompletos } = await supabase
+  // Aprendizado é aplicado sequencialmente SOMENTE dentro da transação.
+  const { data: itensCompletos, error: erroAprendizado } = await supabase
     .from('recebimento_itens')
-    .select(`
-      nfe_item_id,
-      volumes_por_item,
-      corredor_final,
-      nivel_final,
-      prateleira_final,
-      nfe_itens!inner (codigo_produto)
-    `)
+    .select('nfe_item_id, volumes_por_item, corredor_final, nivel_final, prateleira_final, nfe_itens!inner (codigo_produto)')
     .eq('recebimento_id', id)
-
-  for (const item of (itensCompletos || [])) {
-    const nfeItem = item.nfe_itens as unknown as { codigo_produto: string }
-    const codigoNF = nfeItem?.codigo_produto // Código da NF
-    
-    if (!codigoNF) continue
-
-    const codigoNormalizado = normalizeCode(codigoNF)
-
-    // Check if SKU exists by normalized ref_meia
-    const { data: allSkus } = await supabase
-      .from('matic_sku')
-      .select('codigo_produto, ref_meia')
-      .not('ref_meia', 'is', null)
-
-    // Find SKU with matching normalized ref_meia
-    const existingSku = allSkus?.find(sku => 
-      normalizeCode(sku.ref_meia || '') === codigoNormalizado
-    )
-
-    const updateData: Record<string, unknown> = {
-      ref_meia: codigoNormalizado, // Store normalized version
-      ativo: true,
-      updated_at: new Date().toISOString(),
-    }
-
-    // If exists, use its codigo_produto, otherwise create new with normalized code
-    if (existingSku) {
-      updateData.codigo_produto = existingSku.codigo_produto
-    } else {
-      updateData.codigo_produto = codigoNormalizado // Use normalized code as internal code for new items
-    }
-
-    if (item.volumes_por_item) updateData.volumes_por_item = item.volumes_por_item
-    if (item.corredor_final) updateData.corredor_sugerido = item.corredor_final
-    if (item.nivel_final) updateData.nivel_sugerido = item.nivel_final
-    if (item.prateleira_final) updateData.prateleira_sugerida = item.prateleira_final
-
-    await supabase
-      .from('matic_sku')
-      .upsert(updateData, { onConflict: 'codigo_produto' })
-  }
-
-  console.log(`[LOG] matic_sku atualizada com ${(itensCompletos || []).length} produtos`)
+  if (erroAprendizado || !Array.isArray(itensCompletos)) return falhaLeituraPreValidacao(id, 'aprendizado', erroAprendizado)
+  capturarLeituraFinalizacao(snapshot, 'aprendizado', itensCompletos)
 
   // Consolidar divergências para "Problemas do recebimento"
-  const { data: itensDivergencias } = await supabase
+  const { data: itensDivergencias, error: erroDivergencias } = await supabase
     .from('recebimento_itens')
     .select('divergencia_tipo, divergencia_obs, nfe_item_id')
     .eq('recebimento_id', id)
     .not('divergencia_tipo', 'is', null)
+
+  if (erroDivergencias || !Array.isArray(itensDivergencias)) return falhaLeituraPreValidacao(id, 'divergencias', erroDivergencias)
+  capturarLeituraFinalizacao(snapshot, 'divergencias', itensDivergencias)
 
   // Buscar códigos dos produtos separadamente
   const divergenciaItemIds = (itensDivergencias || []).map(i => i.nfe_item_id).filter(Boolean)
   const codigosMap = new Map<string, string>()
   
   if (divergenciaItemIds.length > 0) {
-    const { data: nfeItems } = await supabase
+    const { data: nfeItems, error: erroCodigos } = await supabase
       .from('nfe_itens')
       .select('id, codigo_produto')
       .in('id', divergenciaItemIds)
     
+    if (erroCodigos || !Array.isArray(nfeItems)) return falhaLeituraPreValidacao(id, 'codigos_divergencias', erroCodigos)
+    capturarLeituraFinalizacao(snapshot, 'codigos_divergencias', nfeItems)
     for (const nfeItem of (nfeItems || [])) {
       codigosMap.set(nfeItem.id, nfeItem.codigo_produto)
     }
@@ -383,11 +342,13 @@ export async function POST(
   }
 
   // Get NFe numbers and total weight
-  const { data: nfesData } = await supabase
+  const { data: nfesData, error: erroNfes } = await supabase
     .from('recebimento_nfes')
     .select('nfe:nfe_id(numero_nf, peso_total, volumes_total)')
     .eq('recebimento_id', id)
 
+  if (erroNfes || !Array.isArray(nfesData)) return falhaLeituraPreValidacao(id, 'nfes', erroNfes)
+  capturarLeituraFinalizacao(snapshot, 'nfes', nfesData)
   const nfeNumeros = (nfesData || [])
     .map((nfe: Record<string, unknown>) => {
       const nfeObj = nfe.nfe as { numero_nf: string } | null
@@ -402,73 +363,33 @@ export async function POST(
   }, 0)
 
   // Calcular volumes totais a partir dos itens recebidos
-  const { data: itensRecebidos } = await supabase
+  const { data: itensRecebidos, error: erroTotais } = await supabase
     .from('recebimento_itens')
     .select('volumes_recebidos_total')
     .eq('recebimento_id', id)
   
-  const totalVolumes = (itensRecebidos || []).reduce((sum, item) => sum + (item.volumes_recebidos_total || 0), 0)
+  if (erroTotais || !Array.isArray(itensRecebidos)) return falhaLeituraPreValidacao(id, 'totais', erroTotais)
+  capturarLeituraFinalizacao(snapshot, 'totais', itensRecebidos)
+  const totalVolumes = itens.reduce((sum, item) => sum + (item.volumes_recebidos_total || 0), 0)
 
-  // Encerra o timer usando a mesma regra central de inatividade (ver
-  // src/lib/recebimento/timer-activity.ts): se ainda estava legitimamente
-  // ativo, soma até agora; se já estava parado há mais de 5min, soma só até
-  // o limite correto.
-  const tempoAutomaticoSegundos = await encerrarTimerParaFinalizacao(supabase, id, dataFim)
+  // Snapshot inicial + CAS no banco substituem a reconciliação com DML prévio.
+  const { plano } = prepararFinalizacaoLocal({
+    referenciaIso: dataFim.toISOString(), recebimento: rec, itensNormais,
+    registrosOS: Array.from(osRegistros.values()), pausas,
+    manual: { duracaoSegundos: body.duracao_manual_segundos, inicio: body.correcao_manual_inicio, fim: body.correcao_manual_fim },
+  }, snapshot)
+  if (!plano.ok) return NextResponse.json(plano.resposta, { status: plano.status })
+  const { duracaoOficialSegundos, correcaoManualAplicada, manualInicioIso, manualFimIso } = plano
 
-  // Soma a contribuição das pausas já revisadas — sempre recalculada a
-  // partir dos registros persistidos (nunca de um valor acumulado à parte).
-  // Como o gate acima já garante zero pendentes, esta soma é definitiva.
-  const segundosReintegradosPausas = somarSegundosReintegrados(pausas)
-  const tempoEfetivoSegundos = tempoAutomaticoSegundos + segundosReintegradosPausas
-
-  if (segundosReintegradosPausas > 0) {
-    console.log(`[LOG][PAUSA] Recebimento ${id}: ${segundosReintegradosPausas}s reintegrados de ${pausas.length} pausa(s) na finalização`)
-  }
-
-  // Fallback manual: se o tempo automático + pausas revisadas ultrapassa
-  // 12h, exigimos confirmação do operador com início/fim reais antes de
-  // finalizar — nunca confiamos só no frontend para essa decisão. A duração
-  // manual, quando válida, passa a ser a oficial deste recebimento (ver
-  // obterDuracaoFinalDoRecebimento em metricas-tempo.ts) e tem prioridade
-  // máxima sobre tudo mais, inclusive sobre as pausas.
-  let duracaoOficialSegundos = tempoEfetivoSegundos
-  let correcaoManualAplicada = false
-  let manualInicioIso: string | null = null
-  let manualFimIso: string | null = null
-
-  if (duracaoManual?.valido) {
-    duracaoOficialSegundos = duracaoManual.segundos
-    correcaoManualAplicada = true
-  } else if (precisaCorrecaoManual(tempoEfetivoSegundos)) {
-    const validacao = validarCorrecaoManual({
-      inicio: body.correcao_manual_inicio,
-      fim: body.correcao_manual_fim,
-    })
-
-    if (!validacao.valido) {
-      return NextResponse.json({
-        error: validacao.erro,
-        requer_correcao_manual: true,
-        tempo_calculado_segundos: tempoEfetivoSegundos,
-      }, { status: 400 })
-    }
-
-    duracaoOficialSegundos = validacao.segundos
-    correcaoManualAplicada = true
-    manualInicioIso = validacao.inicioIso
-    manualFimIso = validacao.fimIso
-  }
-
-  // Migration-before-app: fechamento e pendência são uma transação INVOKER.
-  // Cache/SKU e reconciliação do timer acima ainda estão fora desta unidade.
+  // Migration-before-app. Cache/SKU/timer/fechamento/pendência na mesma TX.
   const argumentosFechamento = {
-    p_recebimento: id, p_data_fim: dataFim.toISOString(), p_duracao_segundos: duracaoOficialSegundos,
+    p_snapshot: snapshot, p_recebimento: id, p_data_fim: dataFim.toISOString(), p_duracao_segundos: duracaoOficialSegundos,
     p_correcao_manual: correcaoManualAplicada, p_manual_inicio: manualInicioIso, p_manual_fim: manualFimIso,
     p_problema: body.problema_proximos_carregamentos ? body.problema_proximos_carregamentos.trim() : null,
   }
   let resultadoFechamento: { data: unknown; error: { code?: string } | null }
   try {
-    resultadoFechamento = await supabase.rpc('fechar_recebimento_com_pendencia', argumentosFechamento)
+    resultadoFechamento = await supabase.rpc('finalizar_recebimento_local_validado', argumentosFechamento)
   } catch {
     // O envio pode ter sido aceito antes da falha de transporte. Sem replay.
     resultadoFechamento = { data: null, error: null }
@@ -476,6 +397,10 @@ export async function POST(
   const { data: fechamento, error } = resultadoFechamento
   const statusFechamento = fechamento && typeof fechamento === 'object' && !Array.isArray(fechamento)
     && Object.keys(fechamento).length === 1 && 'status' in fechamento ? fechamento.status : null
+  if (error?.code === '40001' && fechamento === null) {
+    console.warn('[LOG][FINALIZAR] Snapshot alterado; finalização recusada sem integrações', { recebimentoId: id, code: '40001' })
+    return NextResponse.json({ error: 'O recebimento foi alterado durante a finalização. Confira os dados antes de tentar novamente.' }, { status: 409 })
+  }
   if (error || typeof statusFechamento !== 'string' || !['fechado', 'ausente', 'ja_fechado'].includes(statusFechamento)) {
     const code = error?.code && /^(?:[A-Z0-9]{5}|PGRST\d{3})$/.test(error.code) ? error.code : 'FECHAMENTO_NAO_CONFIRMADO'
     console.error('[LOG][FINALIZAR] Fechamento local não confirmado; não enviar integrações', { recebimentoId: id, code })

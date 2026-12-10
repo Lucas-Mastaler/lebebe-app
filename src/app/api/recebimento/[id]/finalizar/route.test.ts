@@ -9,12 +9,14 @@ import { sincronizarAgendaRecebimento } from '@/lib/recebimento/sincronizar-agen
 
 vi.mock('@/lib/auth/matic-auth', () => ({ validateMaticUser: vi.fn() }))
 vi.mock('@/lib/supabase/server', () => ({ createClient: vi.fn() }))
-vi.mock('@/lib/recebimento/timer-activity', () => ({ encerrarTimerParaFinalizacao: vi.fn() }))
+vi.mock('@/lib/recebimento/timer-activity', async importOriginal => ({ ...await importOriginal<typeof import('@/lib/recebimento/timer-activity')>(), encerrarTimerParaFinalizacao: vi.fn() }))
+let tempoFixture = 3600
 vi.mock('@/lib/google/sheets-service', () => ({ enviarRecebimentoParaPlanilha: vi.fn() }))
 vi.mock('@/lib/integracoes/automacao-vps', () => ({ dispararAutomacaoBaixaEncomendas: vi.fn() }))
 vi.mock('@/lib/recebimento/sincronizar-agenda', () => ({ sincronizarAgendaRecebimento: vi.fn() }))
 
 beforeEach(() => {
+  tempoFixture = 3600
   vi.mocked(sincronizarAgendaRecebimento).mockReset()
   vi.mocked(sincronizarAgendaRecebimento).mockResolvedValue({ status: 'empty', simulacao: false, resultados: [] })
 })
@@ -25,6 +27,10 @@ const recebimentoId = 'rec-1'
 // suporta tanto leitura terminada em .single() quanto update/insert awaited
 // diretamente via .then(). `onUpdate` captura o payload de qualquer .update().
 function builder(result: unknown, onUpdate?: (payload: Record<string, unknown>) => void) {
+  const response = result as { data?: Record<string, unknown> }
+  if (response?.data && !Array.isArray(response.data) && 'status' in response.data) {
+    Object.assign(response.data, { timer_segundos_totais: tempoFixture, timer_rodando: false, timer_ultima_acao: null, ultima_atividade_conferencia: null })
+  }
   const chain: Record<string, unknown> = {
     select: vi.fn(() => chain),
     eq: vi.fn(() => chain),
@@ -49,7 +55,7 @@ function builder(result: unknown, onUpdate?: (payload: Record<string, unknown>) 
 function mockSupabase(queues: Record<string, unknown[]>, updatePayloads: Array<{ tabela: string } & Record<string, unknown>>) {
   vi.mocked(createClient).mockResolvedValue({
     rpc: vi.fn(async (nome: string, args: Record<string, unknown>) => {
-      expect(nome).toBe('fechar_recebimento_com_pendencia')
+      expect(nome).toBe('finalizar_recebimento_local_validado')
       updatePayloads.push({ tabela: 'recebimentos', ...estadoFinalRPC(args) })
       const resultado = queues.recebimentos.shift() as { error?: unknown } | undefined
       return { data: resultado?.error ? null : { status: 'fechado' }, error: resultado?.error ?? null }
@@ -119,7 +125,7 @@ describe('CON-005: leituras de validação inconclusivas não autorizam fechamen
     vi.clearAllMocks()
     efeitos.length = 0
     vi.mocked(validateMaticUser).mockResolvedValue({ authorized: true, email: 'fixture@example.invalid' })
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(3600)
+    tempoFixture = 3600
     vi.mocked(enviarRecebimentoParaPlanilha).mockResolvedValue({ sucesso: true })
     vi.spyOn(console, 'error').mockImplementation(() => {})
   })
@@ -186,7 +192,7 @@ describe('POST /api/recebimento/[id]/finalizar — fallback manual de tempo (>12
   })
 
   it('automático 8h: finaliza normalmente, sem exigir fallback', async () => {
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(8 * 3600)
+    tempoFixture = 8 * 3600
     mockSupabase(queuesBase(), updatePayloads)
 
     const response = await POST(requestBody(), { params: Promise.resolve({ id: recebimentoId }) })
@@ -198,7 +204,7 @@ describe('POST /api/recebimento/[id]/finalizar — fallback manual de tempo (>12
   })
 
   it('falha na agenda não desfaz fechamento nem impede Sheets e VPS', async () => {
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(3600)
+    tempoFixture = 3600
     vi.mocked(sincronizarAgendaRecebimento).mockRejectedValueOnce(new Error('falha'))
     mockSupabase(queuesBase(), updatePayloads)
     const response = await POST(requestBody(), { params: Promise.resolve({ id: recebimentoId }) })
@@ -211,7 +217,7 @@ describe('POST /api/recebimento/[id]/finalizar — fallback manual de tempo (>12
   })
 
   it('inclui resumo da agenda sem alterar os campos anteriores da resposta', async () => {
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(3600)
+    tempoFixture = 3600
     vi.mocked(sincronizarAgendaRecebimento).mockResolvedValueOnce({ status: 'empty', simulacao: false, resultados: [] })
     mockSupabase(queuesBase(), updatePayloads)
     const response = await POST(requestBody(), { params: Promise.resolve({ id: recebimentoId }) })
@@ -219,7 +225,7 @@ describe('POST /api/recebimento/[id]/finalizar — fallback manual de tempo (>12
   })
 
   it('não aciona a agenda quando a gravação do fechamento falha', async () => {
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(3600)
+    tempoFixture = 3600
     const queues = queuesBase()
     queues.recebimentos[1] = { error: { message: 'falha na gravação' } } as never
     mockSupabase(queues, updatePayloads)
@@ -230,7 +236,7 @@ describe('POST /api/recebimento/[id]/finalizar — fallback manual de tempo (>12
   })
 
   it('falha no Sheets não impede a integração da agenda nem o gatilho VPS', async () => {
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(3600)
+    tempoFixture = 3600
     vi.mocked(enviarRecebimentoParaPlanilha).mockResolvedValueOnce({ sucesso: false, erro: 'indisponível' })
     mockSupabase(queuesBase(), updatePayloads)
     const response = await POST(requestBody(), { params: Promise.resolve({ id: recebimentoId }) })
@@ -241,7 +247,7 @@ describe('POST /api/recebimento/[id]/finalizar — fallback manual de tempo (>12
   })
 
   it('exatamente 12h: finaliza normalmente (sem fallback)', async () => {
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(12 * 3600)
+    tempoFixture = 12 * 3600
     mockSupabase(queuesBase(), updatePayloads)
 
     const response = await POST(requestBody(), { params: Promise.resolve({ id: recebimentoId }) })
@@ -250,7 +256,7 @@ describe('POST /api/recebimento/[id]/finalizar — fallback manual de tempo (>12
   })
 
   it('12h + 1s sem correção manual: exige fallback e NÃO finaliza', async () => {
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(12 * 3600 + 1)
+    tempoFixture = 12 * 3600 + 1
     mockSupabase(queuesBase(), updatePayloads)
 
     const response = await POST(requestBody(), { params: Promise.resolve({ id: recebimentoId }) })
@@ -264,7 +270,7 @@ describe('POST /api/recebimento/[id]/finalizar — fallback manual de tempo (>12
   })
 
   it('18h sem correção manual: exige fallback (API não permite bypass do frontend)', async () => {
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(18 * 3600)
+    tempoFixture = 18 * 3600
     mockSupabase(queuesBase(), updatePayloads)
 
     // Corpo idêntico ao de uma finalização "normal" — sem nenhum campo de
@@ -276,7 +282,7 @@ describe('POST /api/recebimento/[id]/finalizar — fallback manual de tempo (>12
   })
 
   it('fallback sem início: rejeita', async () => {
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(18 * 3600)
+    tempoFixture = 18 * 3600
     mockSupabase(queuesBase(), updatePayloads)
 
     const response = await POST(
@@ -290,7 +296,7 @@ describe('POST /api/recebimento/[id]/finalizar — fallback manual de tempo (>12
   })
 
   it('fallback sem fim: rejeita', async () => {
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(18 * 3600)
+    tempoFixture = 18 * 3600
     mockSupabase(queuesBase(), updatePayloads)
 
     const response = await POST(
@@ -302,7 +308,7 @@ describe('POST /api/recebimento/[id]/finalizar — fallback manual de tempo (>12
   })
 
   it('fim anterior ao início: rejeita', async () => {
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(18 * 3600)
+    tempoFixture = 18 * 3600
     mockSupabase(queuesBase(), updatePayloads)
 
     const response = await POST(
@@ -317,7 +323,7 @@ describe('POST /api/recebimento/[id]/finalizar — fallback manual de tempo (>12
   })
 
   it('início = fim (duração zero): rejeita', async () => {
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(18 * 3600)
+    tempoFixture = 18 * 3600
     mockSupabase(queuesBase(), updatePayloads)
 
     const response = await POST(
@@ -332,7 +338,7 @@ describe('POST /api/recebimento/[id]/finalizar — fallback manual de tempo (>12
   })
 
   it('correção manual >12h: rejeita — o fallback não aceita outro valor irreal', async () => {
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(18 * 3600)
+    tempoFixture = 18 * 3600
     mockSupabase(queuesBase(), updatePayloads)
 
     const response = await POST(
@@ -348,7 +354,7 @@ describe('POST /api/recebimento/[id]/finalizar — fallback manual de tempo (>12
   })
 
   it('correção manual válida de 8h: aceita, finaliza e marca tempo_correcao_manual', async () => {
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(18 * 3600)
+    tempoFixture = 18 * 3600
     mockSupabase(queuesBase(), updatePayloads)
 
     const response = await POST(
@@ -371,7 +377,7 @@ describe('POST /api/recebimento/[id]/finalizar — fallback manual de tempo (>12
   })
 
   it('automático 18h + manual 08:00–15:30 (7h30): duração final = 7h30, planilha recebe 7h30', async () => {
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(18 * 3600)
+    tempoFixture = 18 * 3600
     mockSupabase(queuesBase(), updatePayloads)
 
     const response = await POST(
@@ -389,7 +395,7 @@ describe('POST /api/recebimento/[id]/finalizar — fallback manual de tempo (>12
   })
 
   it('timer fica parado (timer_rodando=false) depois da finalização, com ou sem correção manual', async () => {
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(5 * 3600)
+    tempoFixture = 5 * 3600
     mockSupabase(queuesBase(), updatePayloads)
 
     await POST(requestBody(), { params: Promise.resolve({ id: recebimentoId }) })
@@ -417,7 +423,7 @@ describe('POST /api/recebimento/[id]/finalizar — pausas revisáveis', () => {
   }
 
   it('duração manual prevalece sobre timer e pausa pendente, inclusive na planilha', async () => {
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(13 * 3600)
+    tempoFixture = 13 * 3600
     mockSupabase(queuesComPausas([{ id: 'p1', status: 'pendente', decisao: null, duracao_pausa_segundos: 2520 }]), updatePayloads)
     const response = await POST(requestBody({ duracao_manual_segundos: 5400 }), { params: Promise.resolve({ id: recebimentoId }) })
     expect(response.status).toBe(200)
@@ -432,7 +438,7 @@ describe('POST /api/recebimento/[id]/finalizar — pausas revisáveis', () => {
   })
 
   it('pausa pendente: bloqueia a finalização ANTES de tocar no timer (ordem correta — sem estado parcial)', async () => {
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(3 * 3600)
+    tempoFixture = 3 * 3600
     mockSupabase(queuesComPausas([{ id: 'p1', status: 'pendente', decisao: null, duracao_pausa_segundos: 2520 }]), updatePayloads)
 
     const response = await POST(requestBody(), { params: Promise.resolve({ id: recebimentoId }) })
@@ -450,7 +456,7 @@ describe('POST /api/recebimento/[id]/finalizar — pausas revisáveis', () => {
   })
 
   it('todas as pausas revisadas: finaliza normalmente somando a contribuição de cada uma', async () => {
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(3 * 3600) // 3h automático
+    tempoFixture = 3 * 3600 // 3h automático
     mockSupabase(
       queuesComPausas([
         { id: 'p1', status: 'revisado', decisao: 'trabalhando', duracao_pausa_segundos: 42 * 60, periodo_trabalhado_inicio: null, periodo_trabalhado_fim: null },
@@ -474,7 +480,7 @@ describe('POST /api/recebimento/[id]/finalizar — pausas revisáveis', () => {
   })
 
   it('sem pausas: comportamento idêntico ao já existente (regressão)', async () => {
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(8 * 3600)
+    tempoFixture = 8 * 3600
     mockSupabase(queuesComPausas([]), updatePayloads)
 
     const response = await POST(requestBody(), { params: Promise.resolve({ id: recebimentoId }) })
@@ -485,7 +491,7 @@ describe('POST /api/recebimento/[id]/finalizar — pausas revisáveis', () => {
   })
 
   it('automático + pausas reintegradas ultrapassa 12h: aciona o fallback manual já existente', async () => {
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(11 * 3600) // automático sozinho já é <=12h
+    tempoFixture = 11 * 3600 // automático sozinho já é <=12h
     mockSupabase(
       queuesComPausas([
         { id: 'p1', status: 'revisado', decisao: 'trabalhando', duracao_pausa_segundos: 90 * 60, periodo_trabalhado_inicio: null, periodo_trabalhado_fim: null }, // +1h30 -> 12h30 total
@@ -502,7 +508,7 @@ describe('POST /api/recebimento/[id]/finalizar — pausas revisáveis', () => {
   })
 
   it('correção manual >12h continua funcionando por cima da reintegração de pausas', async () => {
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(11 * 3600)
+    tempoFixture = 11 * 3600
     mockSupabase(
       queuesComPausas([
         { id: 'p1', status: 'revisado', decisao: 'trabalhando', duracao_pausa_segundos: 90 * 60, periodo_trabalhado_inicio: null, periodo_trabalhado_fim: null },
@@ -521,7 +527,7 @@ describe('POST /api/recebimento/[id]/finalizar — pausas revisáveis', () => {
   })
 
   it('dashboard/Sheets usam a duração oficial já com pausas reintegradas', async () => {
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(2 * 3600)
+    tempoFixture = 2 * 3600
     mockSupabase(
       queuesComPausas([
         { id: 'p1', status: 'revisado', decisao: 'trabalhando', duracao_pausa_segundos: 42 * 60, periodo_trabalhado_inicio: null, periodo_trabalhado_fim: null },
@@ -556,7 +562,7 @@ describe('CON-006: contrato não bloqueante e limite de recuperação externa',(
   beforeEach(()=>{
     vi.clearAllMocks();updates.length=0
     vi.mocked(validateMaticUser).mockResolvedValue({authorized:true,email:'matic@example.invalid'})
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(3600)
+    tempoFixture = 3600
     vi.mocked(dispararAutomacaoBaixaEncomendas).mockResolvedValue({sucesso:false,erro:'simulado'})
     mockSupabase(queuesBase(),updates)
   })
@@ -598,7 +604,6 @@ describe('CON-005-A: pré-validação com itens reais antes de qualquer escrita'
       ...queuesBase(),
       recebimento_itens: [
         { data: ['item-1', 'item-2'].map((id, i) => ({ id, nfe_item_id: `nf-item-${i}`, volumes_previstos_total: 2, volumes_recebidos_total: 0, divergencia_tipo: null })), error: null },
-        { error: null }, { error: null }, // correções diferidas, antes do aprendizado
         { data: [1, 2].map(i => ({ nfe_item_id: `nf-item-${i}`, volumes_por_item: i, corredor_final: `C${i}`, nivel_final: `N${i}`, prateleira_final: `P${i}`, nfe_itens: { codigo_produto: '00042' } })), error: null },
         { data: [], error: null }, // divergências
         { data: [{ volumes_recebidos_total: 2 }, { volumes_recebidos_total: 2 }], error: null },
@@ -616,9 +621,9 @@ describe('CON-005-A: pré-validação com itens reais antes de qualquer escrita'
 
   function usarFilas(filas: Record<string, unknown[]>) {
     rpc.mockImplementation(async (nome: string, args: Record<string, unknown>) => {
-      expect(nome).toBe('fechar_recebimento_com_pendencia')
+      expect(nome).toBe('finalizar_recebimento_local_validado')
       efeitos.push({ tabela: 'recebimentos', operacao: 'rpc', payload: estadoFinalRPC(args), filtros: [] })
-      ordem.push('rpc:fechar_recebimento_com_pendencia')
+      ordem.push('rpc:finalizar_recebimento_local_validado')
       return { data: { status: 'fechado' }, error: null }
     })
     vi.mocked(createClient).mockResolvedValue({
@@ -663,7 +668,7 @@ describe('CON-005-A: pré-validação com itens reais antes de qualquer escrita'
     efeitos.length = 0
     ordem.length = 0
     vi.mocked(validateMaticUser).mockResolvedValue({ authorized: true, email: 'matic@example.invalid' })
-    vi.mocked(encerrarTimerParaFinalizacao).mockImplementation(async () => { ordem.push('timer'); return 3600 })
+    tempoFixture = 3600
     vi.mocked(enviarRecebimentoParaPlanilha).mockImplementation(async () => { ordem.push('Sheets'); return { sucesso: true } })
     vi.mocked(dispararAutomacaoBaixaEncomendas).mockImplementation(async () => { ordem.push('VPS'); return { sucesso: true } })
     vi.mocked(sincronizarAgendaRecebimento).mockImplementation(async () => { ordem.push('Calendar'); return { status: 'empty', simulacao: false, resultados: [] } })
@@ -749,22 +754,15 @@ describe('CON-005-A: pré-validação com itens reais antes de qualquer escrita'
     usarFilas(filas)
     const res = await POST(requestBody(manual ? { duracao_manual_segundos: 5400 } : {}), { params: Promise.resolve({ id: recebimentoId }) })
     expect(res.status).toBe(200)
-    expect(efeitos.slice(0, 2)).toEqual([
-      { tabela: 'recebimento_itens', operacao: 'update', payload: { volumes_recebidos_total: 2 }, filtros: [{ campo: 'id', valor: 'item-1' }] },
-      { tabela: 'recebimento_itens', operacao: 'update', payload: { volumes_recebidos_total: 2 }, filtros: [{ campo: 'id', valor: 'item-2' }] },
-    ])
-    const sku = efeitos.filter(e => e.tabela === 'matic_sku')
-    expect(sku).toHaveLength(2)
-    for (const [index, efeito] of sku.entries()) expect(efeito).toMatchObject({ operacao: 'upsert', payload: {
-      codigo_produto: 'interno-42', ref_meia: '42', ativo: true, volumes_por_item: index + 1,
-      corredor_sugerido: `C${index + 1}`, nivel_sugerido: `N${index + 1}`, prateleira_sugerida: `P${index + 1}`,
-    } })
+    expect(efeitos).toHaveLength(1)
+    expect(efeitos[0]).toMatchObject({ tabela: 'recebimentos', operacao: 'rpc' })
     expect(ordem.filter(e => !e.startsWith('ler:'))).toEqual([
-      'update:recebimento_itens', 'update:recebimento_itens', 'upsert:matic_sku', 'upsert:matic_sku', 'timer', 'rpc:fechar_recebimento_com_pendencia', 'Sheets', 'VPS', 'Calendar',
+      'rpc:finalizar_recebimento_local_validado', 'Sheets', 'VPS', 'Calendar',
     ])
-    expect(ordem.indexOf('ler:recebimento_pausas')).toBeLessThan(ordem.indexOf('update:recebimento_itens'))
-    const primeiroSku = ordem.indexOf('upsert:matic_sku')
-    expect(ordem.slice(primeiroSku + 1, ordem.lastIndexOf('upsert:matic_sku'))).toContain('ler:matic_sku')
+    expect(rpc.mock.calls[0][1].p_snapshot).toMatchObject({
+      itens: [expect.objectContaining({ volumes_recebidos_total: 0 }), expect.objectContaining({ volumes_recebidos_total: 0 })],
+      aprendizado: [expect.objectContaining({ volumes_por_item: 1 }), expect.objectContaining({ volumes_por_item: 2 })],
+    })
     expect(efeitos.find(e => e.tabela === 'recebimentos')).toMatchObject({ payload: {
       status: 'fechado', timer_segundos_totais: manual ? 5400 : 3600, tempo_correcao_manual: manual,
       tempo_manual_inicio: null, tempo_manual_fim: null,
@@ -781,7 +779,7 @@ describe('CON-005 parcial: consumidor de fechamento e pendência atômicos', () 
     vi.clearAllMocks()
     efeitos.length = 0
     vi.mocked(validateMaticUser).mockResolvedValue({ authorized: true, email: 'matic@example.invalid' })
-    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(3600)
+    tempoFixture = 3600
     vi.mocked(enviarRecebimentoParaPlanilha).mockResolvedValue({ sucesso: true })
     mockSupabase(queuesBase(), efeitos)
     const client = await createClient()
@@ -799,7 +797,8 @@ describe('CON-005 parcial: consumidor de fechamento e pendência atômicos', () 
     const res = await POST(requestBody({ problema_proximos_carregamentos: problema }), { params: Promise.resolve({ id: recebimentoId }) })
     expect(res.status).toBe(200)
     expect(rpc).toHaveBeenCalledTimes(1)
-    expect(rpc).toHaveBeenCalledWith('fechar_recebimento_com_pendencia', {
+    expect(rpc).toHaveBeenCalledWith('finalizar_recebimento_local_validado', {
+      p_snapshot: expect.any(Object),
       p_recebimento: recebimentoId, p_data_fim: expect.any(String), p_duracao_segundos: 3600,
       p_correcao_manual: false, p_manual_inicio: null, p_manual_fim: null,
       p_problema: problema ? problema.trim() : null,
@@ -820,6 +819,7 @@ describe('CON-005 parcial: consumidor de fechamento e pendência atômicos', () 
   it.each([
     { data: null, error: { code: '42501', message: 'dado sigiloso', details: 'payload' } },
     { data: { status: 'fechado' }, error: { code: 'PGRST202', message: 'dado sigiloso' } },
+    { data: { status: 'fechado' }, error: { code: '40001', message: 'dado sigiloso' } },
     { data: null, error: { code: 'mensagem interna livre', message: 'dado sigiloso' } },
     { data: null, error: null },
     { data: [], error: null },
@@ -845,4 +845,12 @@ describe('CON-005 parcial: consumidor de fechamento e pendência atômicos', () 
     expect(console.error).toHaveBeenCalledWith('[LOG][FINALIZAR] Fechamento local não confirmado; não enviar integrações', { recebimentoId, code: 'FECHAMENTO_NAO_CONFIRMADO' })
     semExternos()
   })
+})
+
+
+describe('Finalização snapshot: nenhuma leitura posterior desconhecida ou conflito vira sucesso',()=>{
+ beforeEach(()=>{vi.clearAllMocks();vi.mocked(validateMaticUser).mockResolvedValue({authorized:true,email:'fixture@example.invalid'});vi.spyOn(console,'error').mockImplementation(()=>{})})
+ afterEach(()=>vi.restoreAllMocks())
+ for(const[tabela,indice]of [['recebimento_itens',1],['recebimento_itens',2],['recebimento_itens',3],['recebimento_nfes',1]] as const)it.each([{data:null,error:null},{data:[],error:{code:'42501',message:'PRIVATE',details:'SECRET'}}])(`leitura ${tabela}/${indice} falha sem DML (%j)`,async result=>{const filas:Record<string,unknown[]>=queuesBase(),efeitos:Array<{tabela:string}&Record<string,unknown>>=[];filas[tabela][indice]=result;mockSupabase(filas,efeitos);const client=await createClient();const response=await POST(requestBody(),{params:Promise.resolve({id:recebimentoId})});expect(response.status).toBe(503);expect(efeitos).toEqual([]);expect(client.rpc).not.toHaveBeenCalled();expect(encerrarTimerParaFinalizacao).not.toHaveBeenCalled();expect(enviarRecebimentoParaPlanilha).not.toHaveBeenCalled();expect(dispararAutomacaoBaixaEncomendas).not.toHaveBeenCalled();expect(sincronizarAgendaRecebimento).not.toHaveBeenCalled();expect(JSON.stringify(vi.mocked(console.error).mock.calls)).not.toMatch(/PRIVATE|SECRET/)})
+ it('conflitoCAS responde409 sem retry nem integrações',async()=>{const efeitos:Array<{tabela:string}&Record<string,unknown>>=[];mockSupabase(queuesBase(),efeitos);const client=await createClient();vi.mocked(client.rpc).mockResolvedValue({data:null,error:{code:'40001',message:'PRIVATE'}} as never);const response=await POST(requestBody(),{params:Promise.resolve({id:recebimentoId})});expect(response.status).toBe(409);expect(client.rpc).toHaveBeenCalledTimes(1);expect(encerrarTimerParaFinalizacao).not.toHaveBeenCalled();expect(enviarRecebimentoParaPlanilha).not.toHaveBeenCalled();expect(dispararAutomacaoBaixaEncomendas).not.toHaveBeenCalled();expect(sincronizarAgendaRecebimento).not.toHaveBeenCalled()})
 })

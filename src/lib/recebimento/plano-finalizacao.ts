@@ -53,7 +53,8 @@ export type ResultadoPlanoFinalizacao = {
 }
 
 /**
- * Sem I/O, Date.now(), persistência ou consumidor. Calcula o snapshot fornecido
+ * Sem I/O, Date.now() ou persistência. Consumido pela finalização local com CAS.
+ * Calcula o snapshot fornecido
  * supondo reconciliação bem-sucedida e sem mudança concorrente. O helper atual
  * de timer pode reler outro estado após perder CAS ou falhar na escrita; este
  * plano não representa esses caminhos, nem constitui autorização/lock/recibo.

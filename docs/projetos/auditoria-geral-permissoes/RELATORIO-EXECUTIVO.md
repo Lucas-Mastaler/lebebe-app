@@ -1,6 +1,6 @@
 # Relatório executivo — Le Bébé App
 
-## Checkpoint vigente — D-026, 10/12/2026
+## Checkpoint vigente — D-026/D-027, 10/12/2026
 
 As decisões humanas D-026 estão registradas. As 92 capacidades do catálogo foram integradas no candidato DEV, com o mesmo resolvedor na interface e na API. A proposta local tem 88 valores definidos e quatro pendências técnicas por perfil ativo, sem dependências inválidas. Valores false não são concessões positivas. Nenhuma matriz, concessão funcional ou modo de aplicação foi ativado para funcionários; produção mantém o legado.
 
@@ -28,7 +28,7 @@ Histórico preservado:602907e4b teve6.254/0/8 em396arquivosPG17.5,42Node/TS/lint
 
 ## Banco e funcionalidades ainda não ativadas
 
-Treze migrations dos recortes D-021–D-026 foram ensaiadas/aplicadas em DEV. A compatibilidade role/status também foi promovida individualmente em PROD20261210093507: INVOKER, execução apenas por serviço, path/corpos/ACL conferidos, sem alterar trigger ou dados. A fundação C mantém92metadados/112entradas,26modos legados e zero concessões/versões/auditorias funcionais. AuthHTTPDEV de A7 passou oito passos e quatro auditorias, com alvo restaurado e limpeza independente zero. A primeira falha local de transporte permaneceu registrada e não foi atribuída a uma causa não demonstrada. [Auth A7](verificacoes-a7-auth-dev-d026.json) / [estado completo](STATUS.md).
+Quatorze migrations controladas D-021–D-027 foram aplicadas em DEV: treze aditivas e um alinhamento de whitelist expressamente autorizado somenteDEV. O SQL do núcleo de continuidade ainda não foi aplicado. A compatibilidade role/status também foi promovida individualmente em PROD20261210093507: INVOKER, execução apenas por serviço, path/corpos/ACL conferidos, sem alterar trigger ou dados. A fundação C mantém92metadados/112entradas,26modos legados e zero concessões/versões/auditorias funcionais. AuthHTTPDEV de A7 passou oito passos e quatro auditorias, com alvo restaurado e limpeza independente zero. A primeira falha local de transporte permaneceu registrada e não foi atribuída a uma causa não demonstrada. [Auth A7](verificacoes-a7-auth-dev-d026.json) / [estado completo](STATUS.md).
 
 O avaliador de horário é puro:87casos; persistência61SQL únicos em17.5 e API114/sessão53 em recortes próprios. UI6fce5d146 integrada em941:152focais e58browser desktop/mobile com mocks explícitos,0chamadas reais e duas capturas inspecionadas pelo Root. Somente DEV local/SA/alvos sintéticos;24:00/segundos,409 preservando edição e503/reconciliação cobertos. Nenhum consumidor operacional, concessão/backfill/ativação ou alteração automática de cron/guards. [Contrato](CONTRATO-JANELAS-D026.md) e [prova UI](verificacoes-horarios-ui-d026.json).
 

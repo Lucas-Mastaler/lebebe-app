@@ -1,5 +1,6 @@
 // Somente DDL/fixtures fictícias para bancos descartáveis. Nunca é migration.
 import {execFileSync}from'node:child_process';import{readFileSync}from'node:fs';
+import{pathToFileURL}from'node:url';
 export function sqlFixtureAuxiliares(){
  const read=p=>readFileSync(p,'utf8').replaceAll('\r\n','\n');
  const base=execFileSync(process.execPath,['scripts/permissoes/ensaiar-finalizacao-continuada.test.mjs','--emit-fixture'],{encoding:'utf8',maxBuffer:4_000_000});
@@ -13,4 +14,4 @@ export function sqlFixtureAuxiliares(){
  const sources=['20261209205740_salvar_recebimento_os_com_versao.sql','20261210215358_recebimento_atividade_recalculo_atomicos.sql','20261210220147_recebimento_item_reset_atomico.sql','20261210221628_recebimento_auxiliares_continuidade_comprovada.sql'];
  return base+augment+sources.map(p=>'begin;'+read('supabase/migrations/'+p)+'commit;').join('\n');
 }
-if(process.argv.includes('--emit-fixture'))process.stdout.write(sqlFixtureAuxiliares());
+if(process.argv.includes('--emit-fixture')&&process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)process.stdout.write(sqlFixtureAuxiliares());

@@ -1,6 +1,7 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { deveDesconectarPorHorario, getDataHojeBRT } from '@/lib/auth/auto-logout'
+import { laboratorioHabilitado } from '@/lib/auth/laboratorio-ambiente'
 
 type CookieToSet = {
   name: string
@@ -9,6 +10,9 @@ type CookieToSet = {
 }
 
 export async function middleware(request: NextRequest) {
+  // Frente 0 / D-026: o laboratório não chega ao Auth/logout em Production.
+  if (request.nextUrl.pathname.replace(/\/$/, '') === '/procurar-datas/dev-v2'
+    && !laboratorioHabilitado()) return new NextResponse(null, { status: 404 })
   const response = NextResponse.next({
     request: {
       headers: request.headers,

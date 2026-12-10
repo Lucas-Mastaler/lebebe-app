@@ -1,6 +1,9 @@
 import { createClient } from '@/lib/supabase/server'
-import { redirect } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
+import { laboratorioHabilitado } from '@/lib/auth/laboratorio-ambiente'
 import DevV2PesquisarCompatClient from './DevV2PesquisarCompatClient'
+
+export const dynamic = 'force-dynamic'
 
 /**
  * Página interna de dev para validar o polling compatível simulado v2.
@@ -13,6 +16,7 @@ import DevV2PesquisarCompatClient from './DevV2PesquisarCompatClient'
  * nem banco. Consome apenas as rotas v2 paralelas já existentes.
  */
 export default async function DevV2PesquisarCompatPage() {
+  if (!laboratorioHabilitado()) notFound()
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 

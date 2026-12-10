@@ -1,6 +1,7 @@
 import { syntheticRequestAllowed } from './synthetic-policy.mjs';
 import { con001RequestAllowed } from './con001-concorrencia-policy.mjs';
 import { roleStatusAuthModePresent, roleStatusAuthRequestAllowed } from './role-status-auth-policy.mjs';
+import { ampliacoesModePresent, ampliacoesRequestAllowed } from './ampliacoes-auth-policy.mjs';
 export const DEV_REF='lwsahhiivxewvwlctppx';
 export function assertDevUrl(value) {
  let u;try{u=new URL(value)}catch{throw Error('DEV: URL invalida')}
@@ -22,6 +23,10 @@ export function assertDevDatabaseUrl(value) {
 }
 export function assertAllowedRequest(value,options={}) {
  let u;try{u=new URL(value)}catch{throw Error('DEV: requisicao invalida')}
+ if(ampliacoesModePresent()||options.ampliacoesScope!==undefined){
+  if(ampliacoesRequestAllowed(u,options))return;
+  throw Error('DEV: requisicao fora do escopo Ampliacoes Auth HTTP');
+ }
  if(roleStatusAuthModePresent()||options.roleStatusAuthScope!==undefined){
   if(roleStatusAuthRequestAllowed(u,options))return;
   throw Error('DEV: requisicao fora do escopo A7 Auth HTTP');

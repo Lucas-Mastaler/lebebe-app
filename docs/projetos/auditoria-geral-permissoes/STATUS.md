@@ -99,6 +99,12 @@ Commit1e738a5cd: corpo do bridge igual ao anterior exceto os dois locks de perfi
 
 Última geral6.834 e447Node são anteriores à nova migration; não atribuir essas baterias a1e738. Frentes consumidas de finalização local e fronteira HTTP/SQL continuam em implementação/revisão, sem novo release ou ativação.
 
+## Revisão da finalização snapshot em curso
+
+Candidato isolado8adfc89c2 (não integrado/aplicado) reuniu216testes focais,TS/lint e cauda de integrações preservada. PeerRoot identificou dois gates: retorno interno NULL precisava IS DISTINCT FROM para garantir rollback; coleções REST sem paginação poderiam gerar409 permanente por truncamento. Receiver está corrigindo ambos na fonte ainda não aplicada. Não atribuir aprovação ou atomicidade completa ao candidato anterior.
+
+Prova nativa local do transporte: PostgREST16.6+PG17.12, maxRows5/tabela12; GET devolveu5/206(ContentRange0-4/12), RPCINVOKER JSONB escalar devolveu12/200(ContentRange0-0/1) sob a mesma RLS. Dois checks passaram. Dois containers e rede internal próprios removidos; nenhuma porta/mount/chave/identidade real ou PROD. Setup inicialmente sem HBA do peer falhou, logs/cleanup preservados; corrigida só a regra do peer/banco/role de fixture. O teste não homologa o novo reader/aplicativo completo. PROD observado só por agregados:346SKU,61itens/rec,6volumes/item,3pausas/rec; maxRows real não confirmado. [Prova e limites](verificacoes-limite-leituras-finalizacao-d028.json).
+
 ## Retomada segura
 
 1. QA0fe2 preservada:6.834/0/8,TS/lint/build aprovados; tooling396891 com447Node/0. Ensaio real de duas sessões DEV concluído e cleanup independente0/baseline intacta; tentativa1 histórica preservada. Usar a evidência para compatibilizar horário/logout por request/sessão/entidade; nunca pular cron globalmente por haver contexto ou tratar getClaims como sessão viva.

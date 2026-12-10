@@ -3,8 +3,7 @@
 09/12/2026. **PREPARADO / PENDENTE. Não liberado para aplicação ou publicação.**
 Recorte de D-022: somente fundação, catálogo e validação de dependências; nenhuma
 interface/rota/consumidor operacional migrado. Este manifesto não autoriza DDL.
-Gate material aberto: compatibilidade do ciclo de vida de módulos com novas FKs
-`ON DELETE RESTRICT`. Não alterar essas FKs unilateralmente.
+Contrato humano de ciclo de vida resolvido emD-026: usuários/perfis/módulos usam desativação e reativação controlada, preservando histórico/vínculos/auditoria e último superadmin; desativados não concedem acesso. Exclusão definitiva excepcional exige procedimento próprio. Permanecem gates técnicos de compatibilidade/ensaio/recuperação com as FKs `ON DELETE RESTRICT`. Não alterar essas FKs para liberar a publicação.
 
 ## Evidência do destino — MCP somente leitura
 
@@ -180,8 +179,7 @@ Antes de liberar C:
 3. Comprovar contagens esperadas, preservação dos contratos antigos, negação de
    cliente direto e escrita direta do serviço, RPC autorizada, conflito de versão,
    dependências inválidas e rollback de falha da auditoria. Fixtures ficam no ensaio.
-4. Comparar DELETE de módulo antes/depois, registrar o bloqueio RESTRICT e obter
-   avaliação explícita do lifecycle/recuperação; não resolver alterando a FK por conta própria.
+4. Comparar DELETE de módulo antes/depois, registrar RESTRICT e comprovar tecnicamente desativação/reativação e recuperação conformeD-026; a decisão humana já foi aprovada. Não resolver alterando a FK por conta própria.
 5. Extrair candidato mínimo com SHA imutável; cumprir checks D-022/D-023 na base
    final e demonstrar rollback de aplicação sem depender de DROP. Só depois avaliar
    migrations individuais/pós-check e monitoramento pelo agente principal.

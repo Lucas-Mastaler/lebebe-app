@@ -1696,13 +1696,16 @@
           ]
         },
         "gestao": {
-          "estado": "P",
-          "motivo": "Ação existente inventariada; direito operacional por perfil ainda precisa de confirmação localizada adicional.",
+          "estado": "R",
+          "motivo": "Concessão inicial aprovada em D-026, editável pelo administrador e condicionada aos gates existentes; não é lista fixa de perfis no runtime nem ativação real.",
           "restricoes": [
-            "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
-            "Nenhuma carga gerada desta classificação. Preservar funcionamento atual enquanto a decisão estiver pendente."
+            "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+            "Observação tem limite de 100 caracteres; não conceder operações em chamados inexistentes nesta UI.",
+            "Configuração inicial editável; revisão/aplicação em usuários reais ainda posterior. Nenhuma concessão foi gravada por esta matriz."
           ],
-          "fontes": []
+          "fontes": [
+            "docs/projetos/auditoria-geral-permissoes/DECISOES.md#d-026"
+          ]
         },
         "pos_venda": {
           "estado": "B",
@@ -1726,13 +1729,16 @@
           ]
         },
         "supervisora_loja": {
-          "estado": "P",
-          "motivo": "Ação existente inventariada; direito operacional por perfil ainda precisa de confirmação localizada adicional.",
+          "estado": "R",
+          "motivo": "Concessão inicial aprovada em D-026, editável pelo administrador e condicionada aos gates existentes; não é lista fixa de perfis no runtime nem ativação real.",
           "restricoes": [
-            "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
-            "Nenhuma carga gerada desta classificação. Preservar funcionamento atual enquanto a decisão estiver pendente."
+            "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+            "Observação tem limite de 100 caracteres; não conceder operações em chamados inexistentes nesta UI.",
+            "Configuração inicial editável; revisão/aplicação em usuários reais ainda posterior. Nenhuma concessão foi gravada por esta matriz."
           ],
-          "fontes": []
+          "fontes": [
+            "docs/projetos/auditoria-geral-permissoes/DECISOES.md#d-026"
+          ]
         }
       }
     },
@@ -1844,22 +1850,28 @@
           ]
         },
         "gestao": {
-          "estado": "P",
-          "motivo": "Ação existente inventariada; direito operacional por perfil ainda precisa de confirmação localizada adicional.",
+          "estado": "R",
+          "motivo": "Concessão inicial aprovada em D-026, editável pelo administrador e condicionada aos gates existentes; não é lista fixa de perfis no runtime nem ativação real.",
           "restricoes": [
-            "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
-            "Nenhuma carga gerada desta classificação. Preservar funcionamento atual enquanto a decisão estiver pendente."
+            "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+            "Direito de editar/importar configurações aprovado em D-026, com validações e efeitos existentes. Esta revisão não altera valores, motor, OSRM/Haversine/ranking/frete nem autoriza ajuste por inferência.",
+            "Configuração inicial editável; revisão/aplicação em usuários reais ainda posterior. Nenhuma concessão foi gravada por esta matriz."
           ],
-          "fontes": []
+          "fontes": [
+            "docs/projetos/auditoria-geral-permissoes/DECISOES.md#d-026"
+          ]
         },
         "pos_venda": {
-          "estado": "P",
-          "motivo": "Ação existente inventariada; direito operacional por perfil ainda precisa de confirmação localizada adicional.",
+          "estado": "R",
+          "motivo": "Concessão inicial aprovada em D-026, editável pelo administrador e condicionada aos gates existentes; não é lista fixa de perfis no runtime nem ativação real.",
           "restricoes": [
-            "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
-            "Nenhuma carga gerada desta classificação. Preservar funcionamento atual enquanto a decisão estiver pendente."
+            "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+            "Direito de editar/importar configurações aprovado em D-026, com validações e efeitos existentes. Esta revisão não altera valores, motor, OSRM/Haversine/ranking/frete nem autoriza ajuste por inferência.",
+            "Configuração inicial editável; revisão/aplicação em usuários reais ainda posterior. Nenhuma concessão foi gravada por esta matriz."
           ],
-          "fontes": []
+          "fontes": [
+            "docs/projetos/auditoria-geral-permissoes/DECISOES.md#d-026"
+          ]
         },
         "recebimento": {
           "estado": "B",
@@ -1915,22 +1927,28 @@
           ]
         },
         "gestao": {
-          "estado": "P",
-          "motivo": "Ação existente inventariada; direito operacional por perfil ainda precisa de confirmação localizada adicional.",
+          "estado": "R",
+          "motivo": "Concessão inicial aprovada em D-026, editável pelo administrador e condicionada aos gates existentes; não é lista fixa de perfis no runtime nem ativação real.",
           "restricoes": [
-            "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
-            "Nenhuma carga gerada desta classificação. Preservar funcionamento atual enquanto a decisão estiver pendente."
+            "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+            "Direito de editar/importar configurações aprovado em D-026, com validações e efeitos existentes. Esta revisão não altera valores, motor, OSRM/Haversine/ranking/frete nem autoriza ajuste por inferência.",
+            "Configuração inicial editável; revisão/aplicação em usuários reais ainda posterior. Nenhuma concessão foi gravada por esta matriz."
           ],
-          "fontes": []
+          "fontes": [
+            "docs/projetos/auditoria-geral-permissoes/DECISOES.md#d-026"
+          ]
         },
         "pos_venda": {
-          "estado": "P",
-          "motivo": "Ação existente inventariada; direito operacional por perfil ainda precisa de confirmação localizada adicional.",
+          "estado": "R",
+          "motivo": "Concessão inicial aprovada em D-026, editável pelo administrador e condicionada aos gates existentes; não é lista fixa de perfis no runtime nem ativação real.",
           "restricoes": [
-            "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
-            "Nenhuma carga gerada desta classificação. Preservar funcionamento atual enquanto a decisão estiver pendente."
+            "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+            "Direito de editar/importar configurações aprovado em D-026, com validações e efeitos existentes. Esta revisão não altera valores, motor, OSRM/Haversine/ranking/frete nem autoriza ajuste por inferência.",
+            "Configuração inicial editável; revisão/aplicação em usuários reais ainda posterior. Nenhuma concessão foi gravada por esta matriz."
           ],
-          "fontes": []
+          "fontes": [
+            "docs/projetos/auditoria-geral-permissoes/DECISOES.md#d-026"
+          ]
         },
         "recebimento": {
           "estado": "B",
@@ -5073,54 +5091,60 @@
       ],
       "perfis": {
         "consultora": {
-          "estado": "P",
-          "motivo": "RASCUNHO → VENDA FECHADA é visível a todos que acessam. Depois, UI e API têm alcance diferente (D-013).",
+          "estado": "R",
+          "motivo": "D-026 preserva RASCUNHO → VENDA FECHADA para vendedor autorizado; etapas posteriores não são concedidas a este perfil. Não negar a chave inteira.",
           "restricoes": [
-            "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
-            "Preservar avanço de RASCUNHO para consultora/supervisora.",
-            "Após RASCUNHO: UI gestão/pós-venda/superadmin; backend não impõe essa lista. Decidir carga por estado; não negar a chave inteira por causa da pendência.",
-            "Transições, unidade e versão permanecem."
+            "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+            "Preservar criação e fechamento inicial do rascunho para vendedores autorizados.",
+            "Após Venda fechada, não avançar etapas posteriores por este perfil; somente Gestão/Pós-venda/Superadmin.",
+            "Transições, unidade, autoria, estado e versão permanecem; capacidade não remove esses gates.",
+            "D-026 resolve a decisão humana D-013; implementação/homologação do gate por etapa ainda necessária, sem ativação de matriz em usuários reais."
           ],
           "fontes": [
             "src/lib/pedidos-personalizados/server/contexto.ts",
             "src/lib/pedidos-personalizados/server/handlers.ts",
             "src/lib/pedidos-personalizados/status-fluxo.ts",
             "src/components/pedidos-personalizados/GestaoPedidosPersonalizados.tsx",
-            "src/components/pedidos-personalizados/FormularioNovoPedido.tsx"
+            "src/components/pedidos-personalizados/FormularioNovoPedido.tsx",
+            "docs/projetos/auditoria-geral-permissoes/DECISOES.md#d-026"
           ]
         },
         "gestao": {
           "estado": "R",
-          "motivo": "RASCUNHO → VENDA FECHADA é visível a todos que acessam. Depois, UI e API têm alcance diferente (D-013).",
+          "motivo": "D-026 preserva fechamento de rascunho e autoriza avanço após Venda fechada para Gestão/Pós-venda/Superadmin, com os demais gates.",
           "restricoes": [
-            "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
-            "Preservar avanço de RASCUNHO para consultora/supervisora.",
-            "Após RASCUNHO: UI gestão/pós-venda/superadmin; backend não impõe essa lista. Decidir carga por estado; não negar a chave inteira por causa da pendência.",
-            "Transições, unidade e versão permanecem."
+            "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+            "Preservar criação e fechamento inicial do rascunho para vendedores autorizados.",
+            "Após Venda fechada, avanço somente Gestão/Pós-venda/Superadmin, com autorização e gates válidos.",
+            "Transições, unidade, autoria, estado e versão permanecem; capacidade não remove esses gates.",
+            "D-026 resolve a decisão humana D-013; implementação/homologação do gate por etapa ainda necessária, sem ativação de matriz em usuários reais."
           ],
           "fontes": [
             "src/lib/pedidos-personalizados/server/contexto.ts",
             "src/lib/pedidos-personalizados/server/handlers.ts",
             "src/lib/pedidos-personalizados/status-fluxo.ts",
             "src/components/pedidos-personalizados/GestaoPedidosPersonalizados.tsx",
-            "src/components/pedidos-personalizados/FormularioNovoPedido.tsx"
+            "src/components/pedidos-personalizados/FormularioNovoPedido.tsx",
+            "docs/projetos/auditoria-geral-permissoes/DECISOES.md#d-026"
           ]
         },
         "pos_venda": {
           "estado": "R",
-          "motivo": "RASCUNHO → VENDA FECHADA é visível a todos que acessam. Depois, UI e API têm alcance diferente (D-013).",
+          "motivo": "D-026 preserva fechamento de rascunho e autoriza avanço após Venda fechada para Gestão/Pós-venda/Superadmin, com os demais gates.",
           "restricoes": [
-            "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
-            "Preservar avanço de RASCUNHO para consultora/supervisora.",
-            "Após RASCUNHO: UI gestão/pós-venda/superadmin; backend não impõe essa lista. Decidir carga por estado; não negar a chave inteira por causa da pendência.",
-            "Transições, unidade e versão permanecem."
+            "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+            "Preservar criação e fechamento inicial do rascunho para vendedores autorizados.",
+            "Após Venda fechada, avanço somente Gestão/Pós-venda/Superadmin, com autorização e gates válidos.",
+            "Transições, unidade, autoria, estado e versão permanecem; capacidade não remove esses gates.",
+            "D-026 resolve a decisão humana D-013; implementação/homologação do gate por etapa ainda necessária, sem ativação de matriz em usuários reais."
           ],
           "fontes": [
             "src/lib/pedidos-personalizados/server/contexto.ts",
             "src/lib/pedidos-personalizados/server/handlers.ts",
             "src/lib/pedidos-personalizados/status-fluxo.ts",
             "src/components/pedidos-personalizados/GestaoPedidosPersonalizados.tsx",
-            "src/components/pedidos-personalizados/FormularioNovoPedido.tsx"
+            "src/components/pedidos-personalizados/FormularioNovoPedido.tsx",
+            "docs/projetos/auditoria-geral-permissoes/DECISOES.md#d-026"
           ]
         },
         "recebimento": {
@@ -5134,20 +5158,22 @@
           ]
         },
         "supervisora_loja": {
-          "estado": "P",
-          "motivo": "RASCUNHO → VENDA FECHADA é visível a todos que acessam. Depois, UI e API têm alcance diferente (D-013).",
+          "estado": "R",
+          "motivo": "D-026 preserva RASCUNHO → VENDA FECHADA para vendedor autorizado; etapas posteriores não são concedidas a este perfil. Não negar a chave inteira.",
           "restricoes": [
-            "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
-            "Preservar avanço de RASCUNHO para consultora/supervisora.",
-            "Após RASCUNHO: UI gestão/pós-venda/superadmin; backend não impõe essa lista. Decidir carga por estado; não negar a chave inteira por causa da pendência.",
-            "Transições, unidade e versão permanecem."
+            "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+            "Preservar criação e fechamento inicial do rascunho para vendedores autorizados.",
+            "Após Venda fechada, não avançar etapas posteriores por este perfil; somente Gestão/Pós-venda/Superadmin.",
+            "Transições, unidade, autoria, estado e versão permanecem; capacidade não remove esses gates.",
+            "D-026 resolve a decisão humana D-013; implementação/homologação do gate por etapa ainda necessária, sem ativação de matriz em usuários reais."
           ],
           "fontes": [
             "src/lib/pedidos-personalizados/server/contexto.ts",
             "src/lib/pedidos-personalizados/server/handlers.ts",
             "src/lib/pedidos-personalizados/status-fluxo.ts",
             "src/components/pedidos-personalizados/GestaoPedidosPersonalizados.tsx",
-            "src/components/pedidos-personalizados/FormularioNovoPedido.tsx"
+            "src/components/pedidos-personalizados/FormularioNovoPedido.tsx",
+            "docs/projetos/auditoria-geral-permissoes/DECISOES.md#d-026"
           ]
         }
       }
@@ -5617,22 +5643,30 @@
           ]
         },
         "gestao": {
-          "estado": "P",
-          "motivo": "Ação existente inventariada; direito operacional por perfil ainda precisa de confirmação localizada adicional.",
+          "estado": "R",
+          "motivo": "Concessão inicial aprovada em D-026, editável pelo administrador e condicionada aos gates existentes; não é lista fixa de perfis no runtime nem ativação real.",
           "restricoes": [
-            "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
-            "Nenhuma carga gerada desta classificação. Preservar funcionamento atual enquanto a decisão estiver pendente."
+            "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+            "Manter máquina de estados Mère, pausas, bloqueios e gates; não habilitar respostas/POC por esta matriz.",
+            "Configuração inicial editável; revisão/aplicação em usuários reais ainda posterior. Nenhuma concessão foi gravada por esta matriz.",
+            "A chave existente cobre bloquear e desbloquear cliente (CAP-060/CAP-061); preservar ambas as entradas, sem criar capacidade nova ou estreitar o legado por inferência."
           ],
-          "fontes": []
+          "fontes": [
+            "docs/projetos/auditoria-geral-permissoes/DECISOES.md#d-026"
+          ]
         },
         "pos_venda": {
-          "estado": "P",
-          "motivo": "Ação existente inventariada; direito operacional por perfil ainda precisa de confirmação localizada adicional.",
+          "estado": "R",
+          "motivo": "Concessão inicial aprovada em D-026, editável pelo administrador e condicionada aos gates existentes; não é lista fixa de perfis no runtime nem ativação real.",
           "restricoes": [
-            "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
-            "Nenhuma carga gerada desta classificação. Preservar funcionamento atual enquanto a decisão estiver pendente."
+            "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+            "Manter máquina de estados Mère, pausas, bloqueios e gates; não habilitar respostas/POC por esta matriz.",
+            "Configuração inicial editável; revisão/aplicação em usuários reais ainda posterior. Nenhuma concessão foi gravada por esta matriz.",
+            "A chave existente cobre bloquear e desbloquear cliente (CAP-060/CAP-061); preservar ambas as entradas, sem criar capacidade nova ou estreitar o legado por inferência."
           ],
-          "fontes": []
+          "fontes": [
+            "docs/projetos/auditoria-geral-permissoes/DECISOES.md#d-026"
+          ]
         },
         "recebimento": {
           "estado": "B",
@@ -5688,22 +5722,28 @@
           ]
         },
         "gestao": {
-          "estado": "P",
-          "motivo": "Ação existente inventariada; direito operacional por perfil ainda precisa de confirmação localizada adicional.",
+          "estado": "R",
+          "motivo": "Concessão inicial aprovada em D-026, editável pelo administrador e condicionada aos gates existentes; não é lista fixa de perfis no runtime nem ativação real.",
           "restricoes": [
-            "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
-            "Nenhuma carga gerada desta classificação. Preservar funcionamento atual enquanto a decisão estiver pendente."
+            "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+            "Manter máquina de estados Mère, pausas, bloqueios e gates; não habilitar respostas/POC por esta matriz.",
+            "Configuração inicial editável; revisão/aplicação em usuários reais ainda posterior. Nenhuma concessão foi gravada por esta matriz."
           ],
-          "fontes": []
+          "fontes": [
+            "docs/projetos/auditoria-geral-permissoes/DECISOES.md#d-026"
+          ]
         },
         "pos_venda": {
-          "estado": "P",
-          "motivo": "Ação existente inventariada; direito operacional por perfil ainda precisa de confirmação localizada adicional.",
+          "estado": "R",
+          "motivo": "Concessão inicial aprovada em D-026, editável pelo administrador e condicionada aos gates existentes; não é lista fixa de perfis no runtime nem ativação real.",
           "restricoes": [
-            "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
-            "Nenhuma carga gerada desta classificação. Preservar funcionamento atual enquanto a decisão estiver pendente."
+            "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+            "Manter máquina de estados Mère, pausas, bloqueios e gates; não habilitar respostas/POC por esta matriz.",
+            "Configuração inicial editável; revisão/aplicação em usuários reais ainda posterior. Nenhuma concessão foi gravada por esta matriz."
           ],
-          "fontes": []
+          "fontes": [
+            "docs/projetos/auditoria-geral-permissoes/DECISOES.md#d-026"
+          ]
         },
         "recebimento": {
           "estado": "B",
@@ -5759,22 +5799,28 @@
           ]
         },
         "gestao": {
-          "estado": "P",
-          "motivo": "Ação existente inventariada; direito operacional por perfil ainda precisa de confirmação localizada adicional.",
+          "estado": "R",
+          "motivo": "Concessão inicial aprovada em D-026, editável pelo administrador e condicionada aos gates existentes; não é lista fixa de perfis no runtime nem ativação real.",
           "restricoes": [
-            "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
-            "Nenhuma carga gerada desta classificação. Preservar funcionamento atual enquanto a decisão estiver pendente."
+            "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+            "Manter máquina de estados Mère, pausas, bloqueios e gates; não habilitar respostas/POC por esta matriz.",
+            "Configuração inicial editável; revisão/aplicação em usuários reais ainda posterior. Nenhuma concessão foi gravada por esta matriz."
           ],
-          "fontes": []
+          "fontes": [
+            "docs/projetos/auditoria-geral-permissoes/DECISOES.md#d-026"
+          ]
         },
         "pos_venda": {
-          "estado": "P",
-          "motivo": "Ação existente inventariada; direito operacional por perfil ainda precisa de confirmação localizada adicional.",
+          "estado": "R",
+          "motivo": "Concessão inicial aprovada em D-026, editável pelo administrador e condicionada aos gates existentes; não é lista fixa de perfis no runtime nem ativação real.",
           "restricoes": [
-            "Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.",
-            "Nenhuma carga gerada desta classificação. Preservar funcionamento atual enquanto a decisão estiver pendente."
+            "Sessão válida, usuário e perfil ativos, módulo/dependências e restrições operacionais preservados. D-026: novos inícios respeitam a janela; continuidade somente de operação efetivamente iniciada e válida, não de página aberta; exceção individual amplia somente na vigência auditada.",
+            "Manter máquina de estados Mère, pausas, bloqueios e gates; não habilitar respostas/POC por esta matriz.",
+            "Configuração inicial editável; revisão/aplicação em usuários reais ainda posterior. Nenhuma concessão foi gravada por esta matriz."
           ],
-          "fontes": []
+          "fontes": [
+            "docs/projetos/auditoria-geral-permissoes/DECISOES.md#d-026"
+          ]
         },
         "recebimento": {
           "estado": "B",

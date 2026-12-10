@@ -678,7 +678,7 @@
     "efeitosColaterais": "IP/user-agent passam a vir da requisição original, com mesma precedência de headers; não mudar falha de auditoria após mutação legada para HTTP500 novo.",
     "testesNecessarios": "Origin/APP_URL maliciosos ignorados, ausência de fetch/token servidor, validação de payload e logs seguros, receiver401/email sessão e contratos dos callers, TypeScript/lint/build.",
     "medicao": "Sem benchmark ou exploração; confirmar destino e persistência em testes controlados.",
-    "statusD024": "Corrigido no candidato80e3b4556:19 calls preservadas,113 testes dirigidos/revisão independente. Integrado24519f7b5 aprovado TS0/lint0erros59avisos/build completo/5456pass0fail8skip/27Node. A2 separado sobre main050f1f514 em QA próprio, ainda não publicado.",
+    "statusD024": "Corrigido no integrado80e3b4556 e publicado separadamente em A2 PR7/mainc7466f4a2, deploymentREADY dpl_Enx4r1sCPYBZVRvLYMPTd9DJH6z5. QA A2 4658/0/8,TS/lint0erros60avisos/build/Preview/smoke; pos-check Auth/adminAPIs200/console0/logs15m0. Sem DDL/rollback ou prova de vazamento ocorrido.",
     "limitesD024": "DB/Auth/provedores em memória nos testes; metadados DEV/PROD somente leitura. Atomicidade role/status/cadastro e logs antigos de provedor permanecem pendentes. Não alegar saneamento global ou vazamento efetivamente ocorrido."
   }
 ]

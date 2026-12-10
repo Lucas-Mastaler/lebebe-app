@@ -1,6 +1,26 @@
 # Releases controladas — D-022/D-023
 
-09/12/2026. Estado: **A/B publicados e READY**. A e B pós-validados nas amostras registradas; nenhuma outra publicação neste marco. C pendente de compatibilidade. Nenhuma migration PROD executada. Autorização do usuário é condicional a todos os gates. O bloqueio de deploy da branch da PR #4 continua obrigatório.
+09/12/2026. Estado: **A/B1/A2/B2–B5 publicados e pós-checados nas amostras registradas**. Produção atualc5acb6e9b/B2–B5, READY. C pendente de compatibilidade técnica; contrato humano de desativação aprovado emD-026. Nenhuma migration PROD executada. Autorização do usuário é condicional a todos os gates. O bloqueio de deploy da branch da PR #4 continua obrigatório.
+
+## Publicação B2–B5 — 09/12/2026
+
+[PR #8](https://github.com/Lucas-Mastaler/lebebe-app/pull/8), candidato `b65079d1a7a185cd03bac4edbefa6e0f9d6b0fc6`, merge `c5acb6e9b01f47f5fbb011c24c5d7a116577061d` às02:03:13UTC/23:03:13SãoPaulo. Delta exato12arquivos (7fontes/5testes) sobreA2/c746; sem migrations, concessões, ambientes ou fixtures DEV. B2 agrega métricas em passagem única; B3 adia seções opcionais do detalhe comercial; B4 compartilha polling preservando edição; B5 evita detalhe de cartões fechados. POST de criação de Recebimento permaneceu byteidêntico à base. Árvore final `3c56df898353c5705ea77c16219dd06539044b81` preservada no alinhamento da base.
+
+Gates compostos: TypeScript0, lint0erros/60avisos,4.694/0/8 com PGlite,163 dirigidos e build completo16.5.1. Preview `dpl_CRx3Tnz4QLDSERqGd5fqKWAypWT2` READY/checksSUCCESS, login200/me401 via MCP. Os oito skips preservados são seis preexistentes de geocache e dois opt-in Drive/Redis. Ensaios individuais de browser/paridade complementam esses gates; não são benchmark de latência produtiva.
+
+Deployment `dpl_3gUm5ESi6V2v5D31oeXfmGsGARXp`, `lebebe-mp6isdfap-lebebes-projects.vercel.app`, READY/production/mainc5ac/aliaseslebebe.cloud. Pós-check autenticado somente leitura: métricas POST200 e Resumo principal/faixas/provedores renderizados; Comercial consulta200/3.074 resultados/20linhas e detalhe semerro, somente GETs estruturais, zero leituras opcionais automáticas; Pedidos opções/contagem/lista200; Recebimento lista200, indicadorbooleano/resumosnuméricos válidos e zeroGETs de detalhes fechados. Período real da consulta comercial01/01–09/12, sem alegar que o preenchimento DOM de datas alterou o estado React. Console0, sem sync/IA/finalização ou escrita comercial fictícia. MCP final02:28:04UTC: aliases/SHA/READY e monitor error/fatal15min sem linhas retornadas. É amostra de uma sessão, não todos funcionários/integrações.
+
+Rollback identificável paraA2 `dpl_Enx4r1sCPYBZVRvLYMPTd9DJH6z5`, compatível semDDL; não executado. [Manifesto](manifesto-release-b2-b5-d024.json), [pós-check](verificacoes-pos-publicacao-b2-b5-d024.json). PR #4 reconciliada com main emf22d40b2a, mantendo seu conteúdo integrado e bloqueio automático.
+
+## Publicação A2 — 09/12/2026
+
+[PR #7](https://github.com/Lucas-Mastaler/lebebe-app/pull/7), candidato `050f1f514a8814df0721b08b49b792072d612ab2`, merge `c7466f4a232f6e336cbcc9f135a707f312e08c09` às01:37:46UTC/22:37:46SãoPaulo.16 arquivos (11fontes/5testes) sobre mainad7; árvore merge/candidato idêntica. Writer server-only direto no sink existente elimina destino HTTP derivado de Origin e envio do token pelos sete callers.19 chamadas/argumentos/ordem/validação preservados;16 opções Origin removidas na base publicada. IP/UA agora da requisição original. Falhas best-effort observáveis, sem claim de atomicidade geral ou vazamento ocorrido. Contrato legado de recuperação preservado; CON-009 e gates funcionais DEV permanecem na PR #4.
+
+Gates: TypeScript0, lint integral0erros/60avisos idênticos ao baseline,4.658/0/8 com PGlite ativo,73 dirigidos, build completo16.5.1 e24 requisições locais (login/assets200, páginas307login, me401 e auditoria400/401). Oito skips: seis geocache preexistentes e dois opt-in Drive/Redis. Sink PROD conferido MCPRO: schema/RLS/serviceINSERT/triggers0; nenhuma linha lida/escrita para teste, nenhuma migration/env/cron alterado. Preview `dpl_EmfkRtmEKyfEV3Tu8pkPSoQqrLN8` READY/checksSUCCESS; MCP login200/me401.
+
+Produção `dpl_Enx4r1sCPYBZVRvLYMPTd9DJH6z5`, `lebebe-holfdvmnr-lebebes-projects.vercel.app`, READY/production/mainc746/aliaseslebebe.cloud reconfirmados. Pós-check: sessão legítima existente em nova aba temporária, Início/admin carregados, APIs usuários/perfis/unidades/me200, meJSONok, zero erros console/imagens quebradas e MCPerror/fatal15min sem linhas. Recuperação redirecionou usuário autenticado ao Início; não foi disparado email/logout/convite/role/status ou operação comercial fictícia. Persistência positiva real do novo writer não foi provocada em PROD: contratos positivos/erros/ordem foram testados com Auth/DB/providers em memória. Uma amostra não valida todos funcionários/integrações.
+
+Rollback identificável para B `dpl_A61C7KRPYj23b9m2tYq5rSNUpDKF`, READY/base compatível, zero DDL. Não executado como ensaio ou por regressão. Manifesto [A2](manifesto-release-a2-d024.json) e [pós-check](verificacoes-pos-publicacao-a2-d024.json). PR #4 reconciliada com main em40ccd5e94, mantendo seu código CON-009/teste atual; árvore funcional integrada permaneceu idêntica à verificada. B2–B5 só avançam depois de seus gates próprios na basec746.
 
 ## Publicação B — 09/12/2026
 
@@ -49,11 +69,11 @@ Checkout `codex/release-a0-dependencias` sobre a mesma main9ea; A1 reproduzido c
 
 Node local24.13.0 compatível com o requisito mais estrito do lint (^20.19/^22.13/>=24). Next instalado16.5.1 e sharp0.35.6/libvips8.18.8 carregaram com sucesso após npm ci ignorando scripts de instalação; os checks/build posteriores confirmaram a composição testada, com a ressalva de lint abaixo. Audit omit=dev final do novo lock: **zero críticos/oito altos/nove moderados**,17 entradas. Isso não prova ausência de vulnerabilidades; os17 alertas restantes não foram corrigidos por arrasto. O audit pré-cross-spawn tinha um crítico e foi substituído pelo resultado final. Nesse ensaio, TypeScript, suíte4.575/oito skips/zero falhas e build passaram, mas lint falhou com137 erros/64avisos; essa composição de lint não foi publicada. A release A final preservou eslint-config-next16.1.4 e o toolchain baseline, com lint zero erros/60avisos, como registrado na publicação A e nos JSONs específicos. Os137 diagnósticos continuam pendentes, sem supressão.
 
-## Pacote B — B1 publicado; demais recortes não publicados
+## Pacote B — B1 e B2–B5 publicados
 
 B1 DES-003 foi publicado na PR #6: consulta de histórico restrita aos telefones/tickets vinculados em `api/sgi/vendas`, preservando auth/JSON/joins legados. O pós-check Auth positivo de B1 foi concluído em D-024 após login normal do usuário. O arquivo do candidato integrado da PR #4 também contém CON-008 e 4F; esses hunks não integraram B1 e não devem ser copiados por inteiro para os próximos recortes. B2 DES-005: rota de performance + paginador e testes, preservando economia global. B3 DES-004: seções lazy/abort e elegibilidade IA compartilhada. B4 DES-007: polling compartilhado com preservação de edição/versão/custos. B5 DES-001: apenas GET/card, sem transportar POST/RPC de criação.
 
-Nenhum destes recortes requer migration. Contagens locais de requests não demonstram ganho de latência em PROD; extração e regressão sobre main são gates próprios. B1 já foi publicada; B2–B5 não foram publicados nem liberados por esse aceite. O bloqueio localizado de Auth B foi encerrado; novas publicações dependem de base atual, regressões e todos os gates pertinentes.
+Nenhum destes recortes requer migration. Contagens locais de requests não demonstram ganho de latência em PROD. B1 e a composição B2–B5 foram publicadas separadamente, sob os próprios gates documentados acima. Novas publicações dependem de base atual, regressões e todos os gates pertinentes.
 
 ## Pacote C — não publicado, estrutura sem ativação
 

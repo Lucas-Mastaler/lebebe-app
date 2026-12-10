@@ -1,5 +1,18 @@
 # Catálogo consolidado e contrato do futuro resolvedor
 
+## Contrato vigente D-026 — decisão aprovada, ativação posterior
+
+09/12/2026. [D-026](DECISOES.md) resolve D-004/D-007/D-013 e as seis concessões iniciais abaixo. As descrições anteriores de pendência são históricas. Esta atualização documental não aplica grants, modos ou migrations, nem declara a implementação ou homologação desses complementos concluída.
+
+- **Horário e continuidade:** impedir novas atividades após o limite; permitir concluir somente operação efetivamente iniciada, com evidência confiável do fluxo, escopo e estado válidos. Página aberta não caracteriza início. Fim da operação ou revogação invalida a continuidade; ela não ignora sessão, usuário/perfil/módulo inativo, whitelist, unidade, autoria, prazo, estado ou sigilo.
+- **Exceção individual:** amplia o horário do perfil somente durante a vigência, com data inicial/final, horário permitido, autorizador, auditoria e expiração automática. Não substitui permanentemente o perfil nem ativa indiscriminadamente janelas individuais legadas.
+- **Pedidos:** vendedores autorizados preservam criação e RASCUNHO → VENDA FECHADA. Após Venda fechada, avanço somente por Gestão, Pós-venda ou Superadmin, com os demais gates. A chave `pedidos_personalizados.status_alterar` é condicional por etapa: não negar a chave inteira a consultora/supervisora nem liberar a elas etapas posteriores.
+- **Laboratórios:** somente DEV e Preview controlados; entradas indisponíveis em Production. Bibliotecas, componentes e recursos compartilhados por funcionalidades operacionais reais permanecem disponíveis.
+- **Cadastros:** desativar usuários, perfis e módulos preservando vínculos, histórico e auditoria; desativados não concedem acesso operacional. Reativação exige autorização administrativa e validações. Preservar o último superadmin válido; exclusão definitiva excepcional exige procedimento próprio, inclusive limpeza sintética DEV sem contornar trigger.
+- **Concessões iniciais editáveis:** `chamados_finalizados.observacoes_editar` para Gestão e Supervisora; `configuracoes_procurar_datas.editar`/`importar` e `pos_venda_atendimento_automatico.bloqueio_cliente`/`bloqueio_temporario`/`parar` para Gestão e Pós-venda. São dados iniciais alteráveis pelo administrador, não condicionais fixas de perfil no runtime; dependências e gates permanecem. A chave `bloqueio_cliente` cobre bloquear e desbloquear cliente (CAP-060/CAP-061): preservar ambas as entradas existentes, sem criar capacidade nova, estreitar o legado por inferência ou alterar a máquina de estados Mère.
+
+**Aceite:** distinguir página aberta de início efetivo, invalidar continuidade após fim/revogação, rejeitar exceção futura/expirada/inválida, testar transições por etapa/perfil e concessões editáveis sem hardcode, negar laboratórios em Production preservando recursos operacionais, regredir desativação/reativação/último superadmin. Sigilo de custos internos e whitelist Matic permanecem independentes das concessões. Lacunas técnicas de negociação e de pesquisar/pré-agendar Datas exigem homologação, não nova decisão humana nem deny presumido. Ativação em usuários reais permanece reservada à revisão posterior.
+
 > D-020 (09/12/2026): F3 técnica autenticada encerrada e consumidores 4A–4C integrados **somente em isolamento DEV**, com 21 chaves, provider compartilhado e modos sintéticos por reserva. Produção permanece legada. CONTINUIDADE-D020.md/STATUS.md registram os contratos executados e limites atuais; as descrições anteriores abaixo são históricas.
 
 
@@ -33,8 +46,8 @@ CAP-108 e CAP-109 passam a usar o mesmo direito de consulta; pesquisar/paginar/a
 | Gestão Hub autorizada | inclui consulta Hub conforme contrato atual, sem segundo checkbox equivalente |
 | Consultora/supervisora + custo | omitir campo no backend, ainda que haja concessão financeira genérica |
 | Perfil alterado / revogação | backend relê versão/contexto; UI invalida após save e foco; sessão Auth permanece |
-| Janela de API/continuidade/janela individual | PENDENTE D-004: adaptar somente depois da decisão; testes de horário não assumem nova semântica |
-| Avanço Pedidos depois de RASCUNHO | PENDENTE D-013: não converter lista de UX em proibição já existente |
+| Janela de API/continuidade/janela individual | D-026: novos inícios bloqueados fora da janela; continuidade de operação efetivamente iniciada e válida; exceção amplia somente na vigência auditada |
+| Avanço Pedidos | D-026: RASCUNHO → VENDA FECHADA preservado aos vendedores autorizados; avanço posterior somente Gestão/Pós-venda/Superadmin, sem remover outros gates |
 
 Casos futuros devem combinar override allow/deny/ausente/erro, perfil ativo/inativo/ausente, modo legado/comparação/aplicado, dependências OR, contexto válido/inválido, falha de auditoria e versão concorrente. Os testes executados nesta entrega validam integridade do catálogo, não o futuro resolvedor ainda inexistente.
 
@@ -46,4 +59,4 @@ Versão de configuração por alvo permite DTO compacto e conflito 409. Uma RPC 
 
 ## Lotes e paralelismo
 
-Piloto Agendamentos/Horários/Dashboard/Chamados → Promoções view/gestão → Hub/DigiSac → Pedidos → Atendimento → Comercial/Datas → Matic. Clientes pode compartilhar a capacidade canônica com Ficha, sem exigir as duas telas. Catálogo/testes puros e plano de dependências são independentes do DEV; evolução SQL/RPC de Prancheta e SGI exige reserva e ensaio dedicado. Núcleo/auditoria/provider são compartilhados: não editar em paralelo sem coordenação. D-004/D-013 e whitelist/sigilo continuam gates, não decisões presumidas.
+Piloto Agendamentos/Horários/Dashboard/Chamados → Promoções view/gestão → Hub/DigiSac → Pedidos → Atendimento → Comercial/Datas → Matic. Clientes pode compartilhar a capacidade canônica com Ficha, sem exigir as duas telas. Catálogo/testes puros e plano de dependências são independentes do DEV; evolução SQL/RPC de Prancheta e SGI exige reserva e ensaio dedicado. Núcleo/auditoria/provider são compartilhados: não editar em paralelo sem coordenação. D-026 define os contratos operacionais; integração/homologação, whitelist e sigilo continuam gates, sem ativação presumida.

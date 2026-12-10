@@ -1,6 +1,14 @@
 # Escopo — Auditoria geral e evolução de permissões
 
-**Estado:** APROVADO — continuidade D-021 e meta D-022; publicação condicionada aos gates, operação de permissões em legado
+**Estado:** APROVADO — meta D-022 e decisões operacionais D-026; publicação condicionada aos gates, permissões reais ainda em legado
+
+## Contrato operacional vigente D-026
+
+O usuário resolveu horários/continuidade, ampliação individual com vigência e auditoria, avanço de Pedidos conforme a interface, laboratórios somente DEV/Preview, desativação/reativação com histórico e concessões iniciais editáveis. Contrato completo e critérios de aceite em [D-026](DECISOES.md). As referências históricas a D-004/D-007/D-013 pendentes abaixo ficam superadas por essa decisão; implementação/testes não são declarados concluídos pela aprovação.
+
+Permitir conclusão somente de operação efetivamente iniciada; página aberta não basta. A ampliação individual tem início/fim de vigência, horário, autorizador, auditoria e expiração automática, sem substituir permanentemente o perfil. Após Venda fechada, avanço de Pedidos para Gestão/Pós-venda/Superadmin, preservando criação/fechamento inicial pelos vendedores autorizados. Usuário/perfil/módulo desativado não concede acesso; reativação autorizada e proteção do último superadmin preservadas. Exclusões definitivas excepcionais exigem procedimento próprio.
+
+As concessões iniciais aprovadas em D-026 são dados de configuração, alteráveis pelo administrador, sem hardcode dessas listas no runtime. Custos, whitelist Matic e demais restrições continuam válidos. Nenhuma carga/ativação em funcionários reais; essa revisão permanece posterior. Multiagentes com reservas e integração coordenadas; sem novas aprovações para decisões exclusivamente técnicas dentro do escopo.
 
 ## Autorização vigente D-022
 

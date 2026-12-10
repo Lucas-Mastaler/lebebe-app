@@ -1,10 +1,21 @@
 # Matriz administrativa de compatibilidade
 
-09/12/2026. **Somente revisão; nenhuma concessão aplicada.** 92 chaves × cinco perfis existentes (quatro ativos). Configuração PROD reconfirmada por MCP em transação READ ONLY, sem usuários ou dados comerciais. DEV contém apenas um perfil sintético de gestão e não foi usado como espelho dos perfis operacionais.
+09/12/2026. **Somente revisão; nenhuma concessão aplicada.** 92 chaves × cinco perfis existentes (quatro ativos). A configuração histórica foi capturada por MCP em transação READ ONLY, sem usuários ou dados comerciais; D-026 acrescenta somente as decisões humanas aprovadas nas células identificadas, não uma nova captura do banco. DEV não é espelho dos perfis operacionais.
 
-**C**: concessão atual confirmada; **B**: bloqueio atual confirmado do fluxo normal; **R**: autorização com restrição; **P**: decisão pendente. Todas exigem sessão/ativo e gates atuais. Ausência de módulo bloqueia a tela; não prova que toda API legada esteja fechada. Uma API aceitar a operação sozinha não foi usada como prova de direito.
+**C**: concessão atual confirmada; **B**: bloqueio atual confirmado do fluxo normal; **R**: autorização com restrição (inclui concessões iniciais D-026 ainda não aplicadas); **P**: pendência técnica de homologação nas quatro chaves restantes. Todas exigem sessão/ativo e gates atuais. Ausência de módulo bloqueia a tela; não prova que toda API legada esteja fechada. Uma API aceitar a operação sozinha não foi usada como prova de direito.
 
 As células detalhadas, fontes, dependências por entrada, restrições e hashes de código estão em `compatibilidade-operacional-revisada.json`. O relatório anterior de consultas básicas permanece histórico e passa a apontar esta revisão.
+
+## Decisão vigente D-026
+
+Foram alteradas somente16 das460 células:12 concessões iniciais editáveis nas seis chaves abaixo e quatro células ativas de status por etapa. A fonte de cada célula é D-026; hashes e demais444 células históricas foram preservados.14 células mudam de P para R; duas de status já eram R e receberam o contrato aprovado. Permanecem16 P técnicos, quatro por perfil ativo, sem conversão presumida em deny/grant.
+
+- Gestão + Supervisora: `chamados_finalizados.observacoes_editar`, preservando limite e dependência de consulta.
+- Gestão + Pós-venda: `configuracoes_procurar_datas.editar`/`importar` e `pos_venda_atendimento_automatico.bloqueio_cliente`/`bloqueio_temporario`/`parar`. A chave `bloqueio_cliente` cobre **bloquear e desbloquear cliente**, suas duas entradas atuais; não criar capacidade nova nem estreitar o legado por inferência. Preservar máquina de estados Mère e não habilitar POC/respostas por esta matriz.
+- As seis concessões são configuração inicial editável pelo administrador, não listas fixas de perfis no runtime. Permissão, módulo, dependências e escopos operacionais continuam necessários.
+- `pedidos_personalizados.status_alterar`: consultora/supervisora preservam RASCUNHO → VENDA FECHADA quando autorizadas, sem avanço posterior; Gestão/Pós-venda/Superadmin avançam após Venda fechada, com estado/unidade/autoria/versão e demais gates. Não bloquear a chave inteira ao preservar essa separação.
+
+Horário bloqueia novos inícios após o limite; continuidade exige operação efetivamente iniciada e válida, não página aberta. Exceção individual amplia a janela do perfil somente na vigência, com início/fim, horário, autorizador, auditoria e expiração. Fim/revogação invalida continuidade. Laboratórios somente DEV/Preview controlados, sem retirar componentes operacionais. Desativação preserva vínculos/histórico/auditoria e retira acesso; reativação administrativa validada e proteção do último superadmin permanecem. Custos internos, whitelist, unidade, autoria, prazo e estado não são removidos por concessão. Ativação real fica para revisão posterior; critérios completos em CONTRATOS-PERMISSOES.md.
 
 ## Delta de integração D-020
 
@@ -16,18 +27,18 @@ As 92 × cinco classificações C/B/R/P continuam como referência legada, sem c
 - Supervisora: edição de atendimento por unidade continua permitida. Custos internos continuam bloqueados.
 - Gestão: acesso à Prancheta não concede edição de atendimento concluído. Consulta do Hub não concede gestão do Hub.
 - Pós-venda: mantém criação de pedido e atendimento no escopo atual; não ganha edição de atendimento concluído.
-- D-013: RASCUNHO → VENDA FECHADA continua para todos com acesso; a pendência se refere às etapas posteriores. P não significa revogação.
+- D-026 resolve D-013: RASCUNHO → VENDA FECHADA continua para vendedores autorizados; avanço posterior somente Gestão/Pós-venda/Superadmin. Integração/homologação ainda necessária; não negar a chave inteira.
 - Recebimento e importação NF-e exigem whitelist independente; ser superadmin ou ter perfil não a substitui.
 
 ## Resumo por perfil
 
 | Perfil | Ativo | C | B | R | P |
 |---|---|---:|---:|---:|---:|
-| consultora | Sim | 5 | 63 | 19 | 5 |
-| gestao | Sim | 20 | 5 | 57 | 10 |
-| pos_venda | Sim | 9 | 39 | 35 | 9 |
+| consultora | Sim | 5 | 63 | 20 | 4 |
+| gestao | Sim | 20 | 5 | 63 | 4 |
+| pos_venda | Sim | 9 | 39 | 40 | 4 |
 | recebimento | Não | 0 | 92 | 0 | 0 |
-| supervisora_loja | Sim | 14 | 31 | 41 | 6 |
+| supervisora_loja | Sim | 14 | 31 | 43 | 4 |
 
 ## As 92 chaves
 
@@ -48,10 +59,10 @@ As 92 × cinco classificações C/B/R/P continuam como referência legada, sem c
 | `atendimento_presencial_fluxo_lojas.atualizar` — Forçar atualização externa | B | R | B | B | R |
 | `atendimento_presencial_fluxo_lojas.visualizar` — Consultar comparação e auditoria | B | R | B | B | R |
 | `atendimento_presencial_registros.visualizar` — Consultar salvos e detalhe | R | R | R | B | R |
-| `chamados_finalizados.observacoes_editar` — Editar observação de contato | B | P | B | B | P |
+| `chamados_finalizados.observacoes_editar` — Editar observação de contato | B | R | B | B | R |
 | `chamados_finalizados.visualizar` — Pesquisar chamados e agendamentos vinculados | B | C | B | B | C |
-| `configuracoes_procurar_datas.editar` — Editar parâmetro | B | P | P | B | B |
-| `configuracoes_procurar_datas.importar` — Importar configuração da planilha | B | P | P | B | B |
+| `configuracoes_procurar_datas.editar` — Editar parâmetro | B | R | R | B | B |
+| `configuracoes_procurar_datas.importar` — Importar configuração da planilha | B | R | R | B | B |
 | `configuracoes_procurar_datas.visualizar` — Consultar configuração e comparação | B | C | C | B | B |
 | `dashboard.visualizar` — Consultar métricas e detalhamento | B | C | B | B | C |
 | `digisac_finalizacoes_automaticas.configurar` — Habilitar ou desabilitar conexão | B | R | B | B | R |
@@ -86,14 +97,14 @@ As 92 × cinco classificações C/B/R/P continuam como referência legada, sem c
 | `pedidos_personalizados.observacoes_criar` — Adicionar observação | R | R | R | B | R |
 | `pedidos_personalizados.produto_sgi_solicitar` — Solicitar produto SGI | R | R | R | B | R |
 | `pedidos_personalizados.produtos_editar` — Editar produtos | R | R | R | B | R |
-| `pedidos_personalizados.status_alterar` — Avançar status | P | R | R | B | P |
+| `pedidos_personalizados.status_alterar` — Avançar status conforme etapa D-026 | R | R | R | B | R |
 | `pedidos_personalizados_gestao.visualizar` — Pesquisar pedidos e detalhe | R | R | R | B | R |
 | `pedidos_personalizados_novo.visualizar` — Consultar opções e catálogo | R | R | R | B | R |
 | `pos_venda.nfe_importar` — Importar NFes de email | B | R | B | B | B |
 | `pos_venda.visualizar` — Entrar no Pós-venda | B | C | B | B | B |
-| `pos_venda_atendimento_automatico.bloqueio_cliente` — Bloquear cliente permanentemente | B | P | P | B | B |
-| `pos_venda_atendimento_automatico.bloqueio_temporario` — Bloquear por 24 horas | B | P | P | B | B |
-| `pos_venda_atendimento_automatico.parar` — Parar atendimento | B | P | P | B | B |
+| `pos_venda_atendimento_automatico.bloqueio_cliente` — Bloquear/desbloquear cliente | B | R | R | B | B |
+| `pos_venda_atendimento_automatico.bloqueio_temporario` — Bloquear por 24 horas | B | R | R | B | B |
+| `pos_venda_atendimento_automatico.parar` — Parar atendimento | B | R | R | B | B |
 | `pos_venda_atendimento_automatico.visualizar` — Consultar sessões e diagnóstico | B | C | C | B | B |
 | `procurar_datas.pesquisar` — Pesquisar datas e acompanhar resultados | P | P | P | B | P |
 | `procurar_datas.pre_agendar` — Pré-agendar candidato | P | P | P | B | P |
@@ -128,4 +139,4 @@ As 92 × cinco classificações C/B/R/P continuam como referência legada, sem c
 
 ## Pendências delimitadas
 
-Negociações: confirmar os recortes efetivos de RPC/estado/autor antes da carga. Configuração de Datas, pré-agendamento e comandos específicos de atendimento automático: células P conservadoras até confirmar o direito operacional por ação. Não alterado motor nem regras. D-004/D-013/D-007/whitelist/custos/dependências permanecem. Esta matriz não é seed, migration ou autorização de ativação.
+Negociações (`negociacoes_corrigir`/`negociacoes_operar`) e Datas (`pesquisar`/`pre_agendar`): homologar recortes efetivos de RPC/estado/autor e fluxo antes da carga. São quatro chaves com16 células P técnicas, não decisões humanas pendentes. Preservar legado enquanto não homologadas, sem presumir deny nem concessão. D-026 resolve D-004/D-013/D-007 e as seis concessões iniciais; implementação e testes permanecem necessários. Motor, OSRM/Haversine/ranking/frete não foram alterados. Whitelist, sigilo e escopos continuam gates. Esta matriz não é seed, migration ou autorização de ativação.

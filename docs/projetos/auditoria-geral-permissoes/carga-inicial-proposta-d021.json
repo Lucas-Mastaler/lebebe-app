@@ -2,9 +2,9 @@
   "somenteProposta": true,
   "aplicarAoBanco": false,
   "revalidacaoOperacional": "pendente; matriz histórica não prova comportamento por usuário",
-  "codigoBase": "80e3b455602efa2cb50a8154118d4f5c2df3cf9c",
+  "codigoBase": "f60f3eba53e2c77f8ca3c7a87a26f06d1b4e63e8",
   "fonte": "docs/projetos/auditoria-geral-permissoes/compatibilidade-operacional-revisada.json",
-  "fonteSha256": "97b0223c2a70217acee1324e62e8ae7216386bda4661f268e35045119fc4847a",
+  "fonteSha256": "dd12571824f80669da4fca11334a0e6d22abeaaf542389d170f3c68383ccdb78",
   "capacidadesIntegradas": 83,
   "perfis": [
     {

@@ -1,0 +1,244 @@
+{
+  "data_operacional": "2026-12-09",
+  "pacote": "B2-B5 desempenho",
+  "estado": "PUBLICADO_READY_POS_CHECK_AMOSTRAL_APROVADO",
+  "base": "c7466f4a232f6e336cbcc9f135a707f312e08c09",
+  "candidato": "b65079d1a7a185cd03bac4edbefa6e0f9d6b0fc6",
+  "arvore": "3c56df898353c5705ea77c16219dd06539044b81",
+  "pr": "https://github.com/Lucas-Mastaler/lebebe-app/pull/8",
+  "manifesto_origem_sha256": "239dbda73dcd508db8b40d4b3245ff46c707dd5804af012addcb56161eb7c713",
+  "allowlist": [
+    {
+      "caminho": "src/app/api/procurar-datas/performance/route.test.ts",
+      "lote": "B2",
+      "blobGit": "eb4ea5a2e1bcdd6a84f215d60f132b68ee8c041a",
+      "sha256Blob": "5b3eac6d671a23ec951b7324517546bb05c0da5df30ebc813b4e00bc286e3a66",
+      "identicoAoCommitFonte": true,
+      "tipo": "teste"
+    },
+    {
+      "caminho": "src/app/api/procurar-datas/performance/route.ts",
+      "lote": "B2",
+      "blobGit": "b59f6ab976c38a654bb259ef0b94a3ca35c68707",
+      "sha256Blob": "ece45d96dc3bc75bb73a5dfbf6135b9ef46376ad6b17a09ea56274159841a31a",
+      "identicoAoCommitFonte": true,
+      "tipo": "fonte"
+    },
+    {
+      "caminho": "src/app/api/recebimento/route-lista.test.ts",
+      "lote": "B5",
+      "blobGit": "e961fc7f1266c27e2dc3bbed61824de7725a8380",
+      "sha256Blob": "6eb788a8b4f3fdc0b7ada8b42265b5459e5376f4a22657732b7264cc315eae45",
+      "identicoAoCommitFonte": true,
+      "tipo": "teste"
+    },
+    {
+      "caminho": "src/app/api/recebimento/route.ts",
+      "lote": "B5",
+      "blobGit": "464d11667015fe5fb2df5894ae65768b339ca2b8",
+      "sha256Blob": "7eb0e3a468260f7870c74f91b581e9e86bcb1b37939cfa2038aa3f10a44908f2",
+      "identicoAoCommitFonte": true,
+      "tipo": "fonte"
+    },
+    {
+      "caminho": "src/app/recebimento/PageClient.tsx",
+      "lote": "B5",
+      "blobGit": "3f19737b8ac55b7532e3e07151a24f61ccd5baab",
+      "sha256Blob": "649f92bb3cc5e1bf24781847c0f1064428dda7f5eeb749df50a59645cdd8e06d",
+      "identicoAoCommitFonte": true,
+      "tipo": "fonte"
+    },
+    {
+      "caminho": "src/components/inteligencia-comercial/ModalDetalheVenda.tsx",
+      "lote": "B3",
+      "blobGit": "64f86b0cca1c487906eae94dde06f66ea0e8ec88",
+      "sha256Blob": "4be814ec1bb5213cc48e60ddc8f8141ab1c3e79e05c654d163d0318197ac3f16",
+      "identicoAoCommitFonte": true,
+      "tipo": "fonte"
+    },
+    {
+      "caminho": "src/components/pedidos-personalizados/gestao-modelo.test.ts",
+      "lote": "B4",
+      "blobGit": "35669b793317b2c5a474ad3459b87a62cf312faa",
+      "sha256Blob": "fddd5114213f5ee83d186694b9bad759b8ae3f6e0e75233e3ecf653897429ef6",
+      "identicoAoCommitFonte": true,
+      "tipo": "teste"
+    },
+    {
+      "caminho": "src/components/pedidos-personalizados/GestaoPedidosPersonalizados.tsx",
+      "lote": "B4",
+      "blobGit": "4b01c1499f15b1d37ee7f12660de4fe56eb08f78",
+      "sha256Blob": "f83282ba6d7209135fce2c9ba8c24c73794577c706b866ab0baab0bb4a1e2834",
+      "identicoAoCommitFonte": true,
+      "tipo": "fonte"
+    },
+    {
+      "caminho": "src/components/pedidos-personalizados/polling-pedidos.test.ts",
+      "lote": "B4",
+      "blobGit": "21f5661d6be2a932a7d226d00a62668b0744aa9f",
+      "sha256Blob": "a5408a3f94b55f74bef99049e60295b4fbe28f9ead172ec5bda3eeff3ea31f0a",
+      "identicoAoCommitFonte": true,
+      "tipo": "teste"
+    },
+    {
+      "caminho": "src/components/pedidos-personalizados/polling-pedidos.ts",
+      "lote": "B4",
+      "blobGit": "f10f644988f8d13a1a65cae8c38ac7987a6b3561",
+      "sha256Blob": "7925ec9388416d07dc912c6eaaa04801252a4bb5514892aaa9e66ca17d4924d3",
+      "identicoAoCommitFonte": true,
+      "tipo": "fonte"
+    },
+    {
+      "caminho": "src/lib/supabase/ler-consulta-completa.test.ts",
+      "lote": "B2",
+      "blobGit": "9f0484c3fc4dcd2d6cd452fb4d8e1c2e6d02d062",
+      "sha256Blob": "99064edca39f82f35d1f3c6ef9fbf6552d9ceb23d3b5440aa65580db7ad57412",
+      "identicoAoCommitFonte": true,
+      "tipo": "teste"
+    },
+    {
+      "caminho": "src/lib/supabase/ler-consulta-completa.ts",
+      "lote": "B2",
+      "blobGit": "9c6c77905e0fa2b9a16cd44d780e8ab229e2a2b7",
+      "sha256Blob": "c517fe816e1770186287e5ca620f42bd55335fc3ebdf90f106d1519be2a68d58",
+      "identicoAoCommitFonte": true,
+      "tipo": "fonte"
+    }
+  ],
+  "totais": {
+    "arquivos": 12,
+    "fontes": 7,
+    "testes": 5,
+    "recortes": 4,
+    "sobreposicoes": 0
+  },
+  "checks": {
+    "typescript": {
+      "exit_code": 0,
+      "fonte_check": "437ab065a336d065dee36db9b4c59c71789e6faf",
+      "arvore_identica_ao_candidato": true,
+      "log_sha256": "c1e97067c5f479a44a6f57297a0a8f87a59d181c3c529910f8bf059094bc3abb"
+    },
+    "lint": {
+      "exit_code": 0,
+      "erros": 0,
+      "avisos": 60,
+      "log_sha256": "7c7a9654bc944e4f203ec2bac6b093bfd12f6fbcdb0d27cf59f79f3b4e097f60"
+    },
+    "dirigidos": {
+      "aprovados": 163,
+      "falhas": 0,
+      "arquivos": 12,
+      "workers": 1,
+      "log_sha256": "d77b49ea62b2582de001f20eacd2383e17bcbd84c8d274e5d50e97e21d80bdad"
+    },
+    "geral": {
+      "aprovados": 4694,
+      "falhas": 0,
+      "nao_executados": 8,
+      "arquivos": 324,
+      "workers": 1,
+      "pglite": true,
+      "json_sha256": "ebcb0045bb59aa3e4f30dbe4fdc78d8ac0255b791aa134a95f43b2eb88cd19f8",
+      "skips": [
+        {
+          "grupo": "seis skips preexistentes geocache/Mere",
+          "quantidade": 6
+        },
+        {
+          "grupo": "Drive real opt-in nao executado",
+          "quantidade": 1
+        },
+        {
+          "grupo": "Redis real opt-in nao executado",
+          "quantidade": 1
+        }
+      ]
+    },
+    "build": {
+      "exit_code": 0,
+      "next": "16.5.1",
+      "head": "b65079d1a7a185cd03bac4edbefa6e0f9d6b0fc6",
+      "compilacao_s": 53,
+      "typescript_s": 114,
+      "log_sha256": "569df887803e592993b212b61db6ffa1fe375e374efeea78473ccd1a9ea88671"
+    },
+    "diff_check": true,
+    "tree_base_alinhada_sem_alterar_blobs": true
+  },
+  "preview": {
+    "deployment": "dpl_CRx3Tnz4QLDSERqGd5fqKWAypWT2",
+    "url": "lebebe-2qoxzb68u-lebebes-projects.vercel.app",
+    "state": "READY",
+    "sha": "b65079d1a7a185cd03bac4edbefa6e0f9d6b0fc6",
+    "checks_github": "SUCCESS",
+    "mcp_login": 200,
+    "mcp_me_sem_sessao": 401,
+    "cookies_links_de_acesso_persistidos": false
+  },
+  "regressao_individual": {
+    "B2": "manifesto-release-b2-d023.json",
+    "B3": "manifesto-release-b3-d023.json",
+    "B4": "manifesto-release-b4-d023.json",
+    "B5": "manifesto-release-b5-d023.json",
+    "blobs_identicos_aos_recortes": true,
+    "browser": "Componentes reais desktop/mobile sobre transporte simulado nos candidatos individuais; nao e Auth operacional da uniao."
+  },
+  "beneficios_locais": {
+    "B2": "Tres/quatro familias de consulta em vez de seis; paginacao completa e economia global paritaria,12 casos37/1501 registros.",
+    "B3": "Tres GETs opcionais no abrir venda para zero; carga por secao e elegibilidade compartilhada.",
+    "B4": "Fixture60s:13 listas+1detalhe; resposta lenta/edicao/detalhe500/lista valida/recuperacao testados.",
+    "B5": "20 cartoes fechados:20 GETs de detalhe para zero, mais um na expansao; normal/OS/avulso33 paritarios."
+  },
+  "preflight_producao": {
+    "base_confirmada": "c7466f4a232f6e336cbcc9f135a707f312e08c09",
+    "deployment_rollback": "dpl_Enx4r1sCPYBZVRvLYMPTd9DJH6z5",
+    "estado_anterior": "READY",
+    "aliases_canonicos": true,
+    "pos_a2": "verificacoes-pos-publicacao-a2-d024.json",
+    "logs_error_fatal15min_grupos": 0,
+    "recebimento_auth_referencia": {
+      "rota": "/api/recebimento?page=1&limit=1",
+      "status": 200,
+      "json_linhas": 1,
+      "console_erros": 0,
+      "dados_pessoais_persistidos": false
+    }
+  },
+  "escopo": {
+    "migrations": 0,
+    "deps_env_flags_crons_webhooks_alterados": false,
+    "ativacao_permissoes_reais": false,
+    "fixtures_runtime_dev": false,
+    "post_criacao_recebimento_identico": true,
+    "auth_e_regras_operacionais_preservadas": true,
+    "a2_ja_na_base_sem_delta_no_pacote": true
+  },
+  "rollback": {
+    "destino": "dpl_Enx4r1sCPYBZVRvLYMPTd9DJH6z5",
+    "banco_sem_mudanca": true,
+    "trafego_revertido_como_ensaio": false
+  },
+  "limites": [
+    "Nao e ganho de latencia/TTFB PROD ou homologacao de todos funcionarios/integracoes.",
+    "Checks anteriores a alinhamento main foram reutilizados somente porque a arvore integral permaneceu identica; build ocorreu na HEAD alinhada.",
+    "Finalizacao, comandos comerciais, matrix e outras capacidades DEV nao integram este delta.",
+    "Oito skips sao preexistentes/opt-in; nenhuma verificacao foi desativada para aprovar."
+  ],
+  "publication": {
+    "pr": 8,
+    "candidato": "b65079d1a7a185cd03bac4edbefa6e0f9d6b0fc6",
+    "merge": "c5acb6e9b01f47f5fbb011c24c5d7a116577061d",
+    "mergedAtUtc": "2026-12-10T02:03:13Z",
+    "mergedAtSaoPaulo": "2026-12-09T23:03:13-03:00",
+    "arvore_merge_identica_candidato": true,
+    "deployment": "dpl_3gUm5ESi6V2v5D31oeXfmGsGARXp",
+    "url": "lebebe-mp6isdfap-lebebes-projects.vercel.app",
+    "state": "READY",
+    "target": "production",
+    "alias": "lebebe.cloud",
+    "migrations_prod": 0,
+    "rollback_executado": false,
+    "pos_check": "verificacoes-pos-publicacao-b2-b5-d024.json"
+  }
+}

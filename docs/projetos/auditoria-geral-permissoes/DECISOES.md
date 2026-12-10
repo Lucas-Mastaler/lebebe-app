@@ -1,5 +1,31 @@
 # Decisões — Evolução de permissões, desempenho e confiabilidade
 
+## D-026 — Decisões operacionais aprovadas pelo usuário
+
+09/12/2026. **APROVADAS expressamente pelo usuário na continuidade da meta.** Resolvem as decisões humanas D-004/D-007/D-013 e as concessões iniciais enumeradas abaixo. A implementação e os ensaios continuam sujeitos aos gates D-022; nenhuma ativação de permissões em usuários reais foi autorizada.
+
+1. **Fim do horário:** impedir novas atividades após o limite, permitindo concluir operações efetivamente iniciadas, com permissões e restrições válidas. Página aberta não é evidência de início. Conferência, atendimento ou outra atividade legítima não pode ser interrompida no meio apenas pelo horário. A continuidade precisa de evidência confiável do fluxo, escopo da operação e estado ainda válido; não é liberação geral de acesso.
+2. **Ampliação individual de horário:** exceção com data inicial/final de vigência, horário permitido, responsável pela autorização, auditoria e expiração automática. Durante a vigência, amplia o horário do perfil; não substitui permanentemente sua configuração. Não ativar as linhas individuais legadas indiscriminadamente ou conceder exceções a funcionários por inferência.
+3. **Pedidos personalizados:** vendedores autorizados continuam criando pedidos e fechando a venda do rascunho. Após Venda fechada, o avanço fica restrito a Gestão, Pós-venda e Superadmin, conforme a interface atual. Unidade, estado, versão, permissões e demais regras continuam válidos. Não negar a chave inteira a consultoras que precisam fechar o rascunho.
+4. **Laboratórios/demonstrações:** exclusivamente DEV e Preview controlados. Não precisam estar disponíveis em produção. Componentes e recursos usados em funcionalidades operacionais reais permanecem disponíveis; não remover bibliotecas ou fluxos reais por compartilharem código com um laboratório.
+5. **Cadastros:** usuários, perfis e módulos usam desativação, preservando vínculos, histórico e auditoria. Cadastro desativado não pode continuar concedendo acesso operacional. Reativação é possível com autorização administrativa e validações. Exclusões definitivas excepcionais, como obrigações legais e limpeza de recursos sintéticos DEV, precisam de procedimento próprio/controlado. Preservar a proteção do último superadministrador válido; não contornar o trigger para limpar fixtures.
+6. **Concessões iniciais editáveis:** Gestão e Supervisora de loja podem editar observações de contatos finalizados. Gestão e Pós-venda podem editar parâmetros/importar configurações da busca de datas e, no atendimento automático, bloquear permanentemente, bloquear por24h e parar atendimento. Essas são configurações iniciais da matriz, não listas fixas de perfis hardcoded no runtime. O administrador poderá alterá-las pelo gerenciamento de permissões, respeitando os outros gates.
+7. **Invariantes:** sigilo dos custos internos, whitelist Matic, unidade, autoria, prazo, estado e demais regras aprovadas preservados. Ativação em usuários reais continua reservada à revisão posterior; atualizar a proposta não é aplicar a matriz.
+
+Critérios de aceite adicionais: testes distinguem página aberta de operação iniciada; exceção não vigente/expirada não amplia acesso e nunca ignora usuário/perfil/módulo inativo ou restrições operacionais; o fim da operação/revogação invalida sua continuidade; avanço de pedidos é testado por etapa e perfil; todas as entradas de laboratório ficam indisponíveis em Production sem afetar seus componentes operacionais; concessões iniciais podem ser alteradas por configuração e não são condicionais fixas de perfil; desativação/reativação e último superadmin têm regressões próprias. Explicitar limites de outros writers, ambiente e serviços reais.
+
+Continuidade autorizada: registrar no Harness, atualizar contratos/matriz/aceite, implementar e validar autonomamente, usando multiagentes quando trouxer benefício. Decisões exclusivamente técnicas dentro desses contratos não exigem nova aprovação. Enquanto houver lacuna técnica localizada, registrar e avançar nas frentes independentes. C passa a usar o contrato de desativação aprovado, mas mantém seus gates técnicos de compatibilidade, ensaio, recuperação e publicação.
+
+## D-025 — Recorte transacional de função e status de usuário
+
+09/12/2026. **Decisão técnica dentro de D-021/D-022 para corrigir CON-001; não é uma aprovação humana nova de regra de negócio.** Após publicar A2 de transporte separadamente, preparar duas RPCs de serviço no checkout local `codex/con001-role-status`, base8de3ecba9. Alteração de role/status e evento em `auditoria_acessos` devem confirmar na mesma transação. Falha da auditoria passa a rollback da alteração e HTTP500; essa é diferença explícita em relação ao best-effort200 anterior, necessária à correção de consistência. Sucesso, validações, prioridade de preflights, delegação e erros do trigger permanecem conforme os fluxos atuais.
+
+Não acrescentar ao backend a proibição de rebaixar role que hoje existe só na UI para identidades protegidas. A lista usada pelo trigger é fonte operacional; não copiar identidades DEV para PROD. MCP confirmou cláusulas equivalentes após redigir emails no banco, mas hashes brutos/listas são diferentes. Preservar inclusive a condição HTTP mais restritiva para superadmin já inativo, e não converter indiscriminadamente erro do trigger500 em409.
+
+Metadata deve ser construída com valores revalidados sob lock, mantendo ações, campos, validação de email e limite legado de JSON.stringify/UTF-16; não introduzir CAS acidental por dados antigos do preflight. Contexto IP/UA vem do SSR. Mutex comum aos dois novos caminhos e locks ordenados não comprovam proteção global de convites/reativação, DML direto ou todos os writers. Sem tabela/constraint/policy nova, reset/repair/replay ou dependência implícita da fundação C.
+
+Estado atualizado: código integrado emf60f3eba5; migration20261210024906 aplicada somenteDEV viaMCP. Ensaio service_role confirmou efeito/auditoria e rollback subtransação/total, resíduoszero. Prova verificacoes-role-status-dev-d025.json. Nenhuma aplicaçãoPROD. MCP confirmou que o triggerPROD validar_superadmin_ativo não fixa search_path e usa tabela semschema: transições protegidas falhariam sob RPCnova de caminho vazio. Não alterar triggerPROD por arrasto; resolver e ensaiar compatibilidade antes de qualquer publicação. Demais gatesD-022 permanecem.
+
 ## D-024 — Complementos técnicos, concorrência demonstrada e auditoria sem HTTP interno
 
 09/12/2026. **Decisões técnicas dentro das autorizações D-021/D-022/D-023; não são novas aprovações humanas de regras de negócio.** Integrar os oito recortes confirmados restantes de Pós-venda, importação NFe e Usuários: 83 capacidades no mesmo resolvedor. Sete chaves com células P e duas chaves fora desses lotes continuam legadas. A importação Gmail é compartilhada por Recebimento e Pós-venda: enquanto os dois módulos não estiverem em aplicação, o backend conserva o legado; quando ambos estiverem, aceita uma das entradas autorizadas (OR), sem exigir concessões de ambas. O planejador puro exige preparar/homologar o grupo inteiro antes do canário. Não conectar ativação real, conceder permissões ou resolver D-004/D-007/D-013.
@@ -110,7 +136,7 @@ Recomendação: manter um perfil por usuário, overrides explícitos e módulo a
 
 ## D-004 — Exceções operacionais e janela de API
 
-**PENDENTE; comportamento atual preservado.** Matic usa whitelist JS/SQL e módulo na página; APIs antigas não consultam ativo/módulo. Superadmin fora da whitelist não passa. Recomenda-se acrescentar os guards sem remover whitelist na primeira onda.
+**DECISÃO HUMANA RESOLVIDA EM D-026; implementação/validação pendentes.** O texto abaixo conserva o diagnóstico anterior. Matic usa whitelist JS/SQL e módulo na página; APIs antigas não consultam ativo/módulo. Superadmin fora da whitelist não passa. Acrescentar guards sem remover whitelist, respeitando o contrato vigente e os gates de publicação/ativação.
 
 Definir se a janela bloqueia somente início ou também continuidade/finalização. Não interromper operação legítima por uniformização. Janelas individuais permanecem sem efeito até decidir se complementam, restringem ou substituem o perfil. Manter delegação de Usuários, escopos de unidade/autoria e consultora com prazo de três dias; gestao não ganha edição na Prancheta.
 
@@ -124,7 +150,7 @@ Definir se a janela bloqueia somente início ou também continuidade/finalizaç�
 
 ## D-007 — Exposição de laboratórios
 
-**PENDENTE, sem alteração atual.** /design-system e teste de essenciais têm role administrativa; /preview-pv-batido é demonstração sem gate próprio. Definir se previews/laboratórios entram no futuro release. Não criar direito por demonstração nem declarar vazamento comercial por uma demo sem persistência.
+**RESOLVIDA EM D-026: somente DEV/Preview controlados; implementação/validação pendentes.** /design-system e teste de essenciais têm role administrativa; /preview-pv-batido é demonstração sem gate próprio no diagnóstico anterior. Não criar direito operacional por demonstração nem remover componentes usados em fluxos reais.
 
 ## D-008 — Dependências
 
@@ -148,7 +174,7 @@ Definir se a janela bloqueia somente início ou também continuidade/finalizaç�
 
 ## D-013 — Avanço de status em Pedidos: UX e autorização atual diferem
 
-**PENDENTE.** status-fluxo.ts:84 documenta restrição intencional somente de UX: após RASCUNHO, o botão aparece para gestao/pos_venda/superadmin, mas a API admite os outros perfis que passam módulo/escopo/estado/versão. Em RASCUNHO o avanço é mostrado a todos que já acessam.
+**RESOLVIDA EM D-026; implementação/validação pendentes.** Formalizar o comportamento da interface: fechamento do rascunho por vendedores autorizados e etapas posteriores à Venda fechada para Gestão/Pós-venda/Superadmin. Diagnóstico anterior: status-fluxo.ts:84 restringia somente UX; API admitia outros perfis que passassem módulo/escopo/estado/versão. Os demais gates permanecem.
 
 Definir se a nova capacidade pós-venda reproduz o acesso de backend ou formaliza a lista operacional da UI. Essa decisão altera a carga de compatibilidade e precisa de aprovação explícita; não converter comentário de UX em proibição já existente.
 

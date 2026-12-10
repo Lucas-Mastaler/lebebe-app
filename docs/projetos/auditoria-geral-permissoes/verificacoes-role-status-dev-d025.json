@@ -1,0 +1,87 @@
+{
+  "versao": 1,
+  "dataOperacional": "2026-12-09",
+  "decisao": "D-025",
+  "destino": "DEV",
+  "projeto": "lwsahhiivxewvwlctppx",
+  "codigoBase": "f60f3eba53e2c77f8ca3c7a87a26f06d1b4e63e8",
+  "migration": {
+    "arquivo": "supabase/migrations/20261210013734_usuarios_role_status_legados_transacionais.sql",
+    "sha256": "a3567ceaccc805b0935e7acf0c5ebbc786d9912dbf9f2960526069a6751bf7d7",
+    "versaoRemota": "20261210024906",
+    "aplicada": true
+  },
+  "posDDL": [
+    {
+      "verificacao": {
+        "modos": {
+          "legado": 26
+        },
+        "funcoes": [
+          {
+            "nome": "alterar_role_usuario_legado",
+            "config": [
+              "search_path=\"\""
+            ],
+            "invoker": true,
+            "anon_execute": false,
+            "service_execute": true,
+            "authenticated_execute": false
+          },
+          {
+            "nome": "alterar_status_usuario_legado",
+            "config": [
+              "search_path=\"\""
+            ],
+            "invoker": true,
+            "anon_execute": false,
+            "service_execute": true,
+            "authenticated_execute": false
+          }
+        ],
+        "sgi_hash": "45cc5a14dbd425556c63236556f3e8f7",
+        "migration": [
+          {
+            "name": "usuarios_role_status_legados_transacionais",
+            "version": "20261210024906"
+          }
+        ],
+        "grants_perfil": 0,
+        "grants_usuario": 0
+      }
+    }
+  ],
+  "ensaio": {
+    "roleEfetiva": "service_role",
+    "usuariosSinteticosTransacionais": 3,
+    "authCriados": 0,
+    "operacoesConfirmadasNoBloco": 2,
+    "auditoriasConfirmadasNoBloco": 2,
+    "rollbackSubtransacaoVerificado": true,
+    "rollbackTotal": true,
+    "resultado": [
+      {
+        "usuarios_residuais_esperado_zero": 0,
+        "auditorias_residuais_esperado_zero": 0
+      }
+    ],
+    "checagemIndependente": [
+      {
+        "usuarios_residuais": 0,
+        "auditorias_residuais": 0
+      }
+    ],
+    "falhaAuditoriaInjetada": "somente PGlite; nenhum trigger de teste criado em DEV",
+    "concorrencia": "nao ensaiada neste recorte"
+  },
+  "prod": {
+    "migrationsAplicadas": 0,
+    "publicacao": false,
+    "impedimento": "validar_superadmin_ativo sem proconfig usa tabela usuarios_permitidos sem schema. RPC nova com search_path vazio nao e compativel com esse trigger nas transicoes protegidas. Nenhum trigger PROD alterado; recorte pendente."
+  },
+  "limites": [
+    "Sem CAS novo; writers antigos, convites e DML direto nao participam do mutex.",
+    "Sem grants funcionais ou alteracao de modos legados.",
+    "Nao e teste HTTP Auth real ou fluxo comercial."
+  ]
+}

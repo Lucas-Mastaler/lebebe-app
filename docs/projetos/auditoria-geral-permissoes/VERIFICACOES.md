@@ -1,14 +1,14 @@
 # Verificações executadas e plano de regressão
 
-## Checkpoint vigente D-024 — 09/12/2026
+## Checkpoint vigente D-026 — 09/12/2026
 
-**83 capacidades no candidato integrado**, com oito complementos confirmados de Pós-venda/NFe/Usuários; sete chaves P e duas fora desses lotes continuam legadas. Guards, escopos, sigilo, whitelist e decisões D-004/D-007/D-013 permanecem preservados. Não houve carga de matriz ou ativação funcional em usuários reais.
+**83 capacidades no candidato integrado**, com oito complementos confirmados de Pós-venda/NFe/Usuários; sete chaves com contrato D-026 em implementação e duas fora desses lotes continuam legadas. Guards, escopos, sigilo e whitelist preservados; decisões humanas D-004/D-007/D-013 resolvidas porD-026, implementação em andamento. Não houve carga de matriz ou ativação funcional em usuários reais.
 
 **QA local do integrado aprovada com limites em24519f7b5.** TypeScript0, lint0erros/59avisos, build completo16.5.1, **5.456 aprovações únicas/zero falhas/oito não executados** e27 testes Node. Geral inicial5.261/0/203, seguida dos195 casos SQL antes omitidos (195/0/0); não há duplicação na soma. Oito restantes: seis skips preexistentes de geocache e dois opt-in reais Drive/Redis, sem supressão de checks. [Prova sanitizada atual](verificacoes-complementos-d024.json). Isso não encerra homologação operacional ou fases inteiras.
 
 | Recorte / evidência | Resultado confirmado | Limite |
 | --- | --- | --- |
-| Banco D-021–D-024 — [STATUS](STATUS.md) / [DECISOES](DECISOES.md) | **7 aditivos DEV / 0 migrations PROD**, com pós-checks | Não é paridade integral DEV/PROD nem allowlist automática de C. |
+| Banco D-021–D-024 — [STATUS](STATUS.md) / [DECISOES](DECISOES.md) | **8 aditivos DEV / 0 migrations PROD**, com pós-checks | Não é paridade integral DEV/PROD nem allowlist automática de C. |
 | Perfil CAS — [prova real D-024](verificacoes-con001-concorrencia-real-d024.json) | SQL MCP + PostgREST HTTP reais; sete amostras de bloqueio, uma alteração/uma auditoria e revisão obsoleta recusada | HTTP 500/código 40001; o mapeamento do aplicativo para 409 não foi exercido com Auth real. |
 | Vínculo de perfil e unidades — [D-024](DECISOES.md) / [unidades DEV](verificacoes-unidades-dev-d024.json) | Mutação/auditoria transacionais nesses dois recortes; operações, negações e rollback integral conferidos | Last-write-wins sem CAS obrigatório; sem concorrência/Auth de operador nesses recortes; role/status/cadastro/convite separados. |
 | Controles NFe — [browser D-024](verificacoes-importacao-nfe-browser-d024.json) | **28 cenários** em dois clientes e duas larguras; 20 sem POST, 16 POSTs interceptados e 24 validações de período sem POST; zero pageErrors | Auth/whitelist/permissões/HTTP fixtures. Nenhuma API Next, DB, provedor ou importação operacional executada. |
@@ -16,6 +16,12 @@
 | QA geral atual de 83 capacidades/RPCs/writer | **Aprovada localmente com limites**:5.456/0/8,27 Node,TS/lint/build | Prova atual em verificacoes-complementos-d024.json; não é validação operacional completa. |
 
 Os sete aditivos são OS CAS, controle administrativo automático, criação atômica de Recebimento, conferência canônica exclusivamente DEV, perfil legado transacional, vínculo de perfil e unidades. Os dois últimos têm registros remotos UTC `20261210001428` e `20261210005105`; a data operacional é 09/12. Os demais registros constam no STATUS. Sem reset/replay/repair; modos globais legados e constraint contra aplicação preservados.
+
+### D-025 / D-026 — complemento vigente
+
+D-026 aprova continuidade de operações realmente iniciadas, exceção individual de horário com vigência/auditoria, regra de avanço pós-Venda fechada, laboratórios exclusivosDEV/Preview e desativação/reativação preservando histórico. Matriz revisada em16células; concessões iniciais editáveis, nenhuma carga/ativação real.
+
+Role/status emf60f3eba5:177dirigidos,TypeScript/build/lint aprovados. Geral5553/1/8 seguida de correção da comparaçãoCRLF e reteste4/4 resulta5.554casosúnicos/zero falhas/oito skips; não é nova geral. MigrationDEV20261210024906 aplicada; ensaio com service_role confirmou duasoperações/duasauditorias e rollback de subtransação/total, resíduoszero. [Prova](verificacoes-role-status-dev-d025.json). TriggerPROD usa tabela semschema e não fixa search_path: incompatível com RPCnova nas transições protegidas; publicação desse recorte pendente, semalterartriggerPROD.
 
 ### CON-001 — concorrência real demonstrada no recorte de perfil
 
@@ -26,10 +32,11 @@ Alvos/auditoria descartáveis foram removidos, o escopo foi consumido/expirado e
 ### Publicações e candidatos independentes
 
 - **A / [PR #5](https://github.com/Lucas-Mastaler/lebebe-app/pull/5):** merge `b1a8dafc9e522513639d644bf4550bfab8079a2e`, READY, pós-check autenticado/HTTP/logs limitado à amostra descrita em [verificações A](verificacoes-release-a-d023.json).
-- **B / [PR #6](https://github.com/Lucas-Mastaler/lebebe-app/pull/6):** merge `ad7ea5442574cb9f450aa64b9a6202e059e4637e`, READY. Negação anônima/logs e **consulta positiva autenticada amostral concluídos**, conforme informado pelo coordenador. Na sessão legítima de Inteligência Comercial, filtro 01–09/12 retornou 142 resultados/20 linhas, com paginação 2/8, `/api/sgi/vendas` 200, console sem erros e monitor error/fatal de 15 minutos sem linhas; sem escrita/sincronização/IA. O login manual antes pendente foi satisfeito, sem extrapolar para todos os usuários ou para TTFB/desempenho real. Deployment canônico dpl_A61C7KRPYj23b9m2tYq5rSNUpDKF/READY/mainad7 reconfirmado via MCP. [Pós-check B D-024](verificacoes-pos-publicacao-b-d024.json) e [verificações da release](verificacoes-release-b-d023.json). Nenhum outro pacote publicado; novas releases dependem de gates próprios.
+- **B / [PR #6](https://github.com/Lucas-Mastaler/lebebe-app/pull/6):** merge `ad7ea5442574cb9f450aa64b9a6202e059e4637e`, READY. Negação anônima/logs e **consulta positiva autenticada amostral concluídos**, conforme informado pelo coordenador. Na sessão legítima de Inteligência Comercial, filtro 01–09/12 retornou 142 resultados/20 linhas, com paginação 2/8, `/api/sgi/vendas` 200, console sem erros e monitor error/fatal de 15 minutos sem linhas; sem escrita/sincronização/IA. O login manual antes pendente foi satisfeito, sem extrapolar para todos os usuários ou para TTFB/desempenho real. Deployment canônico dpl_A61C7KRPYj23b9m2tYq5rSNUpDKF/READY/mainad7 reconfirmado via MCP. [Pós-check B D-024](verificacoes-pos-publicacao-b-d024.json) e [verificações da release](verificacoes-release-b-d023.json). A2 foi publicada posteriormente e está registrada abaixo; novas releases dependem de gates próprios.
+- **A2:** [PR #7](https://github.com/Lucas-Mastaler/lebebe-app/pull/7), merge `c7466f4a232f6e336cbcc9f135a707f312e08c09`, deployment `dpl_Enx4r1sCPYBZVRvLYMPTd9DJH6z5` READY/aliases canônicos. Pós-check amostral Auth/adminAPIs200/console0/logs15min sem linhas, sem rollback/DDL. [Manifesto](manifesto-release-a2-d024.json) e [pós-check](verificacoes-pos-publicacao-a2-d024.json). Role/status D-025 integrados e ensaiados somenteDEV, sem publicação; cadastro/convite permanecem separados.
 - **C:** não publicado/liberado; compatibilidade, ensaio e recuperação em [CANDIDATO-C](CANDIDATO-C.md), incluindo lifecycle das FKs `RESTRICT`. Zero migrations PROD.
 
-B2–B5 estão completos **somente no recorte de QA local** dos respectivos manifestos, sem push/deployment:
+B2–B5 individuais estão completos **somente no recorte de QA local** dos manifestos, sem push/deployment. Composição sobre A2/c746:4.694/0/8,163dirigidos,TS/lint0erros60avisos; build em curso na HEADb65079d1a, árvore idêntica a437 e delta exato12arquivos de desempenho:
 
 | Candidato | Commit local | Geral: aprovados / falhas / não executados | Demais checks e fonte |
 | --- | --- | --- | --- |

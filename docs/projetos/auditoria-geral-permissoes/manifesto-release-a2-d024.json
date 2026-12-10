@@ -1,0 +1,420 @@
+{
+  "candidato": "A2 transporte auditoria",
+  "estado": "PUBLICADO_READY_POS_CHECK_AMOSTRAL_APROVADO",
+  "criadoEmUtc": "2026-12-10T01:12:55.529Z",
+  "base": "ad7ea5442574cb9f450aa64b9a6202e059e4637e",
+  "branch": "codex/release-a2-auditoria",
+  "commit": "050f1f514a8814df0721b08b49b792072d612ab2",
+  "treeFingerprint": "117e197384757ddb4e8eb65cc65dca00b4e65d68e0a4df6997c3835b19b0ad9d",
+  "allowlist": [
+    {
+      "file": "src/app/api/auditoria/registrar/route.test.ts",
+      "sha256": "551570f0f3b77c2151d60249a66759a9a7927e54c9049b5e0b33ba696008007e",
+      "gitBlob": "2b04d2fb76fc7f38c1ea24d5c0a39950cbe10b59"
+    },
+    {
+      "file": "src/app/api/auditoria/registrar/route.ts",
+      "sha256": "404c71ba38d5d15f9634313a5f334e627862a6101a8bac44f77633e32ded48d9",
+      "gitBlob": "de7796980ff6b047d70c8dd2fa87f616e8ef1c07"
+    },
+    {
+      "file": "src/app/api/auth/logout/route.ts",
+      "sha256": "d5ede796c70a9e8a40bbce846e16321f5cb77ff79ea4d04f84e48279ee7319a1",
+      "gitBlob": "a9a5e2acda3b6b34fe086fcc6fedca4a861869f1"
+    },
+    {
+      "file": "src/app/api/auth/recuperar-senha/route.ts",
+      "sha256": "82ce24f75db838a5db5d0ce29e262eee005e978a81405bd0a42205d04d9548c1",
+      "gitBlob": "2d252cadac9da64c9be6f87662cde4db0c23da3d"
+    },
+    {
+      "file": "src/app/api/superadmin/adicionar-usuario/route.ts",
+      "sha256": "749d5c1936be50326bb594c80297f1333be51ff6a5d786afe15356a03812a32d",
+      "gitBlob": "a8c4cb7d9b7740667982a44e455255b9d84fce31"
+    },
+    {
+      "file": "src/app/api/superadmin/reenviar-convite/route.ts",
+      "sha256": "4636de3ba9d7c2ad2c385542c1c1b1bfec323fad42122b2dfd05c72456ebc9a9",
+      "gitBlob": "b9a29f2d78b182269834b963130934c5339d4b6d"
+    },
+    {
+      "file": "src/app/api/superadmin/usuarios/[id]/role/route.ts",
+      "sha256": "e7d160bc40068006f113b4c1e668f00daed9883d17c99a27f54eea199c1b3e15",
+      "gitBlob": "8a64bf55087b51b23de7590358a96ef4af8abf8e"
+    },
+    {
+      "file": "src/app/api/superadmin/usuarios/[id]/status/route.ts",
+      "sha256": "2c9a0a4425011a540f0a4c4d5a8181c638141423198588b499d921ccf99e416e",
+      "gitBlob": "fce24c56d38742e7bbb1f4a5264fa3dd746f942b"
+    },
+    {
+      "file": "src/app/auth/callback/route.test.ts",
+      "sha256": "7a794e6cda3f75278723a1eb6f65dbc99d89e1cb5122535802d04785a06461d9",
+      "gitBlob": "1c62f7a986876a76f7b652943012c1fab7ae3e14"
+    },
+    {
+      "file": "src/app/auth/callback/route.ts",
+      "sha256": "f71e5edb587c82c74ab2d2927845a0f3769c04e5ef72dbf16fdedb218a0a4c0f",
+      "gitBlob": "c0769841f364c93454b1fee220d0cd3a98c6535b"
+    },
+    {
+      "file": "src/lib/auth/auditoria-callers.test.ts",
+      "sha256": "89aaff199fe5e179964326e2add31d2ec19090ef1e27997b3a09e933e2676990",
+      "gitBlob": "785f3b11b8d66351e5ed8c9cd9cb7ed29d54f172"
+    },
+    {
+      "file": "src/lib/auth/auditoria-contrato.ts",
+      "sha256": "1ba23894def5b28d6f3eeb6afad19d06a6cb954b93861af595d264cc66a538b6",
+      "gitBlob": "ca384ff99508c21678cb245367199c0a76ed34b1"
+    },
+    {
+      "file": "src/lib/auth/auditoria-servidor.test.ts",
+      "sha256": "a744410d9a462c3b07a573c73f0f9634d80ffacb88e49c93734b81c305b1fdff",
+      "gitBlob": "8dc0467348dce7f00b9bc1f0cf8d849e2cb2082d"
+    },
+    {
+      "file": "src/lib/auth/auditoria-servidor.ts",
+      "sha256": "06c58f77d2088ce19dc2604fbbd3828fc63c6a783ae918f1c73cb9558ef80c8a",
+      "gitBlob": "49eefb9ef9d4d977706bf70837cf201b263b9c33"
+    },
+    {
+      "file": "src/lib/auth/helpers-auditoria.test.ts",
+      "sha256": "a60cfe3f8d3b270e196e5c179a76e2a2977f76a284b8440f6794f279661e653b",
+      "gitBlob": "21cfe363d069d4413b55b94b52157d00174fd105"
+    },
+    {
+      "file": "src/lib/auth/helpers.ts",
+      "sha256": "5835bc5cde1a673dbfdf27a97e5b01d041d195ec908e0df79535a0e475133567",
+      "gitBlob": "41c38f08bff163035fdf3ecdb8847de05c140b52"
+    }
+  ],
+  "escopo": {
+    "sources": 11,
+    "tests": 5,
+    "callers": 7,
+    "calls": 19,
+    "originOptionsRemoved": 16,
+    "firstThreeCallArgumentsPreserved": true,
+    "legacyRecoveryPreserved": true,
+    "functionalPermissionsIncluded": false,
+    "CON009Included": false,
+    "DDL": false,
+    "envDependenciesIncluded": false
+  },
+  "checks": {
+    "dirigidos": {
+      "passed": 73,
+      "failed": 0,
+      "skipped": 0,
+      "files": 5
+    },
+    "lintDirigido": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "typecheck": {
+      "exitCode": 0
+    },
+    "geral": {
+      "passed": 4658,
+      "failed": 0,
+      "skipped": 8,
+      "files": 320,
+      "workers": 1,
+      "pglite": true,
+      "startedUtc": "2026-12-10T01:18:10.2333429Z",
+      "finishedUtc": "2026-12-10T01:27:33.2804359Z",
+      "durationSeconds": 563.0289249,
+      "exitCode": 0
+    },
+    "build": {
+      "startedUtc": "2026-12-10T01:28:43.3908121Z",
+      "finishedUtc": "2026-12-10T01:32:47.0893458Z",
+      "durationSeconds": 243.6779643,
+      "exitCode": 0,
+      "typescriptIncluded": true
+    },
+    "diffCheck": true,
+    "skips": [
+      {
+        "file": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+        "test": "consulta-datas-mere resolve coordenadas por CEP + numero e nao tenta outras estrategias",
+        "status": "skipped"
+      },
+      {
+        "file": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+        "test": "consulta-datas-mere usa endereco completo quando CEP + numero nao encontra",
+        "status": "skipped"
+      },
+      {
+        "file": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+        "test": "consulta-datas-mere usa logradouro + numero + cidade + UF quando endereco completo nao encontra",
+        "status": "skipped"
+      },
+      {
+        "file": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+        "test": "consulta-datas-mere nao escolhe aleatoriamente quando CEP retorna multiplos candidatos",
+        "status": "skipped"
+      },
+      {
+        "file": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+        "test": "consulta-datas-mere rejeita lat/lng invalidos do geo_cache",
+        "status": "skipped"
+      },
+      {
+        "file": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+        "test": "consulta-datas-mere retorna geo_cache_nao_resolvido quando nenhuma estrategia encontra",
+        "status": "skipped"
+      },
+      {
+        "file": "src/lib/google/drive-xml.integration.test.ts",
+        "test": "Drive real: grava, verifica bytes, repete e reconhece FEITO sem duplicar",
+        "status": "skipped"
+      },
+      {
+        "file": "src/lib/recebimento/dfe-limites.integration.test.ts",
+        "test": "Lua em Redis real isolado: concorrencia, repeticoes, limite e CNPJ bloqueado",
+        "status": "skipped"
+      }
+    ],
+    "lintIntegral": {
+      "errors": 0,
+      "warnings": 60,
+      "baselineWarningSetMatchesB2": true,
+      "durationSeconds": 198.7057261,
+      "exitCode": 0
+    },
+    "smokeHttp": {
+      "success": true,
+      "transport": "HTTP loopback sem cookies/auth",
+      "statuses": [
+        {
+          "method": "GET",
+          "path": "/login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/_next/static/chunks/361w87mea3yxc.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/_next/static/chunks/44u_5jaby_1tt.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/_next/static/chunks/3uh0otvl5rml7.js",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/_next/static/chunks/1thuqo8sw02q0.js",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/_next/static/chunks/2ftncwtppwkfx.js",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/_next/static/chunks/0x7a6egeu7efb.js",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/_next/static/chunks/0ur1gf9pj4r1b.js",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/_next/static/chunks/08qrzthaa92uu.js",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/_next/static/chunks/1yowe-u_3kl7d.js",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/_next/static/chunks/18qzdioimi7vt.js",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/_next/static/chunks/3nasdr9jr786c.js",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/_next/static/chunks/38ndco2bggt8o.js",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/_next/static/chunks/2p870z_l-azx3.js",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/_next/static/chunks/0yjh4d6quvqhe.js",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/_next/static/chunks/0cz1d0mv5g_q7.js",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/superadmin",
+          "status": 307,
+          "redirectPath": "/login"
+        },
+        {
+          "method": "GET",
+          "path": "/recebimento",
+          "status": 307,
+          "redirectPath": "/login"
+        },
+        {
+          "method": "GET",
+          "path": "/pos-venda",
+          "status": 307,
+          "redirectPath": "/login"
+        },
+        {
+          "method": "GET",
+          "path": "/dashboard",
+          "status": 307,
+          "redirectPath": "/login"
+        },
+        {
+          "method": "GET",
+          "path": "/api/me/permissoes",
+          "status": 401
+        },
+        {
+          "method": "POST",
+          "path": "/api/auditoria/registrar",
+          "payload": "invalido",
+          "status": 400
+        },
+        {
+          "method": "POST",
+          "path": "/api/auditoria/registrar",
+          "payload": "acao_valida_sem_sessao",
+          "status": 401
+        }
+      ],
+      "assets": 16,
+      "serverPid": 16312,
+      "logs": {
+        "ready": true,
+        "errorLines": 0
+      },
+      "DBwrite": false,
+      "AuthCreated": false,
+      "providers": false,
+      "prebuiltProduction": false,
+      "serverClosed": true
+    },
+    "baseAndAllowlistExact": true,
+    "worktreeClean": true,
+    "proofHashes": {
+      "testes-dirigidos.json": "19c2f8a71424639a563bb8b0461e70833f2f05c2f14d603952c5da3df39e7cd5",
+      "testes-geral.json": "d5e2f8a1a5cba1323a72bcd8ea998db5b89b268547c40d2c3a5d8971b81756a3",
+      "testes-geral-tempos.json": "106ecd3560a07a985cc9366dac269748ca70f15a2257bcd6dba15d92ea263772",
+      "typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lint-dirigido.json": "88cccef095d431f5e9642c506518928fc80f0b4e0cc5b6182a08566507aaefbd",
+      "lint-geral.json": "fc6eb671511464daf1f9fc1cbc102ea1998812501d0997db997fd01afb2a55d0",
+      "build.log": "c67d94b867cd5e10b6555608234abdcf02e0c8d6e3fe173193bd66e1a44e31d3",
+      "build-tempos.json": "c0a51ded55cb0494d8a80bbbb7da3a3708211e5e084606dd1bd1260a55f3d66f",
+      "smoke-http.json": "c3a7a765a7159cf4c5d584e2180e655a41715d60db913b05c700e2d2e2bfa237"
+    }
+  },
+  "runtime": {
+    "next": "16.5.1",
+    "eslintConfigNext": "16.1.4",
+    "lockSha256": "eb567bec6f09c4e619266c21710585fe7395e4a5672eee23274b2a9114d476de",
+    "install": false,
+    "source": "Dependencias fisicas B2; guard QA ignorado B4; ambiente somente DEV minimo."
+  },
+  "mcpRO": {
+    "auditoria_acessos": {
+      "schemaDevProdEquivalent": true,
+      "rls": true,
+      "serviceInsert": true,
+      "rowsRead": false,
+      "writes": false
+    }
+  },
+  "limits": [
+    "Best-effort não confirma atomicidade da mutação e auditoria",
+    "IP/UA da requisição original com mesma precedência; não do antigo POST interno",
+    "Callback usa mock do writer no seu teste; demais seis callers compostos com writer real em memória",
+    "Sem persistência DB real, Auth/provider ou browser validados no candidato",
+    "Logs antigos dos providers preservados e fora do recorte",
+    "Build QA futuro DEV não deve ser promovido prebuilt PROD"
+  ],
+  "publication": {
+    "pr": 7,
+    "candidato": "050f1f514a8814df0721b08b49b792072d612ab2",
+    "merge": "c7466f4a232f6e336cbcc9f135a707f312e08c09",
+    "mergedAtUtc": "2026-12-10T01:37:46Z",
+    "mergedAtSaoPaulo": "2026-12-09T22:37:46-03:00",
+    "arvoreMergeIdenticaAoCandidato": true,
+    "deployment": "dpl_Enx4r1sCPYBZVRvLYMPTd9DJH6z5",
+    "url": "lebebe-holfdvmnr-lebebes-projects.vercel.app",
+    "state": "READY",
+    "target": "production",
+    "alias": "lebebe.cloud",
+    "migrationsProd": 0,
+    "rollbackExecutado": false,
+    "posCheck": "verificacoes-pos-publicacao-a2-d024.json"
+  },
+  "origemIntegrada": "80e3b4556",
+  "rollback": {
+    "escopo": "somente código do commit A2; nenhuma migration, env ou dependência alterada",
+    "acao": "revert do commit A2 sob coordenação; não apagar auditorias persistidas",
+    "limite": "retornar à base também restaura o risco conhecido do transporte legado com Origin; avaliar correção controlada antes de escolher rollback"
+  },
+  "manifestoOrigemSha256": "62a10b1afd0a91173528b634a84d9b96d1dc83b4b9743c08293e6b3eeca0a293",
+  "pr": "https://github.com/Lucas-Mastaler/lebebe-app/pull/7",
+  "preview": {
+    "deployment": "dpl_EmfkRtmEKyfEV3Tu8pkPSoQqrLN8",
+    "url": "lebebe-pe745tv8t-lebebes-projects.vercel.app",
+    "state": "READY",
+    "sha": "050f1f514a8814df0721b08b49b792072d612ab2",
+    "checksGithub": "SUCCESS",
+    "mcpGetLogin": 200,
+    "mcpGetMePermissoes": 401,
+    "linksDeAcessoOuCookiesPersistidos": false
+  },
+  "preflightProd": {
+    "projeto": "prj_2FG9ZqbGLBU4ffzFZIWPIfdefEIJ",
+    "equipe": "team_I0WBfDxBumXilSluZJLusvfp",
+    "supabase": "phsoawbdvhurroryfnok",
+    "postgres": "17.6",
+    "sink": "public.auditoria_acessos",
+    "rls": true,
+    "serviceInsert": true,
+    "triggersUsuario": 0,
+    "schemaConferidoMcpRO": true,
+    "migrations": 0,
+    "base": "ad7ea5442574cb9f450aa64b9a6202e059e4637e",
+    "deploymentAnterior": "dpl_A61C7KRPYj23b9m2tYq5rSNUpDKF",
+    "stateAnterior": "READY",
+    "aliasesCanonicosConferidos": true,
+    "logsErrorFatal15minGrupos": 0,
+    "alteracaoEnvOuCron": false
+  }
+}

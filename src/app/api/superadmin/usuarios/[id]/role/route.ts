@@ -1,5 +1,5 @@
 import { createServiceClient } from '@/lib/supabase/service'
-import { registrarAuditoria } from '@/lib/auth/helpers'
+import { registrarAuditoria } from '@/lib/auth/auditoria-servidor'
 import { requireAuthenticatedUser } from '@/lib/auth/api-auth'
 import { NextResponse } from 'next/server'
 
@@ -113,8 +113,6 @@ export async function PATCH(
       usuario_alvo_id: alvo.id,
       role_anterior: alvo.role,
       role_nova: role,
-    }, {
-      baseUrl: request.headers.get('origin') || undefined,
     })
 
     return NextResponse.json({

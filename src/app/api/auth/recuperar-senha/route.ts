@@ -1,6 +1,6 @@
 import { createServiceClient } from '@/lib/supabase/service'
 import { createClient } from '@/lib/supabase/server'
-import { registrarAuditoria } from '@/lib/auth/helpers'
+import { registrarAuditoria } from '@/lib/auth/auditoria-servidor'
 import { enviarEmail, gerarHtmlResetSenha } from '@/lib/email/resend'
 import { NextResponse } from 'next/server'
 
@@ -60,8 +60,6 @@ export async function POST(request: Request) {
 
       await registrarAuditoria('RESET_EMAIL_FAILED', emailNormalizado, {
         error: resetError?.message || 'Link não gerado',
-      }, {
-        baseUrl: request.headers.get('origin') || undefined,
       })
 
       return NextResponse.json(
@@ -92,13 +90,9 @@ export async function POST(request: Request) {
 
       await registrarAuditoria('RESET_EMAIL_SENT', emailNormalizado, {
         action: 'password_reset',
-      }, {
-        baseUrl: request.headers.get('origin') || undefined,
       })
 
-      await registrarAuditoria('RESET_SOLICITADO', emailNormalizado, {}, {
-        baseUrl: request.headers.get('origin') || undefined,
-      })
+      await registrarAuditoria('RESET_SOLICITADO', emailNormalizado, {})
 
       return NextResponse.json({
         ok: true,
@@ -112,8 +106,6 @@ export async function POST(request: Request) {
 
       await registrarAuditoria('RESET_EMAIL_FAILED', emailNormalizado, {
         error: errorMessage,
-      }, {
-        baseUrl: request.headers.get('origin') || undefined,
       })
 
       return NextResponse.json(

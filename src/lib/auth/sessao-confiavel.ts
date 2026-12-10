@@ -570,6 +570,8 @@ async function enviarFinalizacaoRecebimento(token: string, exp: number, config: 
     if (!configurarLab()) return falhaFinalizacao()
     if (!expValida(exp)) return negar(401) as FalhaSessao
     if (error) {
+      console.error('[RECEBIMENTO][FINALIZACAO]', { etapa: consulta ? 'consulta_rpc' : 'fechamento_rpc',
+        code: /^(?:[A-Z0-9]{5}|PGRST[0-9]{3})$/.test(error.code ?? '') ? error.code : 'RPC_ERRO', recebimentoId: comando.recebimentoId })
       if (status === 403 && error.code === 'PT403') return Object.freeze({ ok: false, status: 403, codigo: 'PT403' })
       if (status === 404 && error.code === 'PT404') return Object.freeze({ ok: false, status: 404, codigo: 'PT404' })
       if (status === 409 && error.code === 'PT409' || error.code === '40001') return Object.freeze({ ok: false, status: 409, codigo: error.code })
@@ -582,5 +584,8 @@ async function enviarFinalizacaoRecebimento(token: string, exp: number, config: 
     }
     if (!chaves(data, ['status','efeito_novo']) || data.status !== 'fechado' || typeof data.efeito_novo !== 'boolean') return falhaFinalizacao()
     return Object.freeze({ ok: true, recebimentoId: comando.recebimentoId, confirmado: true, efeitoNovo: data.efeito_novo })
-  } catch { return falhaFinalizacao() }
+  } catch {
+    console.error('[RECEBIMENTO][FINALIZACAO]', { etapa: consulta ? 'consulta_transporte' : 'fechamento_transporte', code: 'TRANSPORTE_NAO_CONFIRMADO', recebimentoId: comando.recebimentoId })
+    return falhaFinalizacao()
+  }
 }

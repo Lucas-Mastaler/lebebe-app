@@ -2,6 +2,7 @@ import { exigirPermissaoRecebimento } from '@/lib/recebimento/permissoes-servido
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
+import { escritasAtomicasDevAtivas, falhaEscritaAtomica } from '@/lib/recebimento/escritas-atomicas'
 
 // POST /api/recebimento/[id]/recalcular — recalculate volumes_recebidos_total for all items
 export async function POST(
@@ -17,6 +18,14 @@ export async function POST(
 
   const { id } = await params
   const supabase = await createClient()
+  if (escritasAtomicasDevAtivas()) {
+    try {
+      const {data,error} = await supabase.rpc('recalcular_recebimento_atomico',{p_recebimento:id})
+      if (error || !data || typeof data!=='object' || Array.isArray(data)
+        || !Number.isInteger(data.itens_atualizados) || data.itens_atualizados<0 || data.erros!==0) return falhaEscritaAtomica(error?.code)
+      return NextResponse.json(data)
+    } catch { return falhaEscritaAtomica() }
+  }
 
   // Get all items from this recebimento
   const { data: itens, error: itensError } = await supabase

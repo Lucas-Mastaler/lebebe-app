@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server'
 import { createServiceClient } from '@/lib/supabase/service'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
 import { registrarAtividadeConferencia } from '@/lib/recebimento/timer-activity'
+import { escritasAtomicasDevAtivas, falhaEscritaAtomica } from '@/lib/recebimento/escritas-atomicas'
 
 // PATCH /api/recebimento/[id]/item/[itemId] — update local or divergência
 export async function PATCH(
@@ -35,15 +36,18 @@ export async function PATCH(
   }
   const supabase = await createClient()
 
-  // Verify recebimento is open
-  const { data: rec } = await supabase
-    .from('recebimentos')
-    .select('status')
-    .eq('id', id)
-    .single()
+  if (!escritasAtomicasDevAtivas()) {
+    // Verify recebimento is open
+    const { data: rec } = await supabase
+      .from('recebimentos')
+      .select('status')
+      .eq('id', id)
+      .single()
 
-  if (!rec || rec.status !== 'aberto') {
-    return NextResponse.json({ error: 'Recebimento não está aberto' }, { status: 400 })
+    if (!rec || rec.status !== 'aberto') {
+      return NextResponse.json({ error: 'Recebimento não está aberto' }, { status: 400 })
+    }
+
   }
 
   // Build update object with only allowed fields
@@ -59,15 +63,32 @@ export async function PATCH(
     ? Math.max(1, parseInt(body.volumes_por_item) || 1)
     : null
 
+  if (escritasAtomicasDevAtivas()) {
+    try {
+      const {data,error} = await supabase.rpc('editar_recebimento_item_atomico',{
+        p_recebimento:id,p_item:itemId,p_campos:{...updateFields,...(newVolumesPorItem===null?{}:{volumes_por_item:newVolumesPorItem})},
+      })
+      if (error || !data || typeof data.id!=='string' || !('pausa_criada' in data)) return falhaEscritaAtomica(error?.code)
+      return NextResponse.json(data)
+    } catch { return falhaEscritaAtomica() }
+  }
+
   // Handle volumes_por_item change FIRST (before updating item)
   // CRITICAL: Only reset if volumes_por_item CHANGED, not just if it was sent
   if (newVolumesPorItem !== null) {
     // Get current volumes_por_item and volumes_previstos_total to check if it changed
-    const { data: currentItem } = await supabase
+    const { data: currentItem, error: currentItemError } = await supabase
       .from('recebimento_itens')
       .select('volumes_por_item, volumes_previstos_total')
       .eq('id', itemId)
+      .eq('recebimento_id', id)
       .single()
+
+    // Nunca excluir volumes pelo ID antes de comprovar o vínculo com o pai.
+    // Leitura inconclusiva não equivale a item com configuração padrão.
+    if (currentItemError || !currentItem) {
+      return NextResponse.json({ error: 'Não foi possível confirmar o produto neste recebimento.' }, { status: currentItemError ? 503 : 404 })
+    }
 
     const currentVolumesPorItem = currentItem?.volumes_por_item || 1
     const currentVolumesPrevistosTotal = currentItem?.volumes_previstos_total || 0

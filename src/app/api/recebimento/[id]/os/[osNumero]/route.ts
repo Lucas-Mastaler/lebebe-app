@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
 import { registrarAtividadeConferencia } from '@/lib/recebimento/timer-activity'
 import { criarVerificadorPermissoesRecebimento } from '@/lib/recebimento/permissoes-servidor'
+import { escritasAtomicasDevAtivas, falhaEscritaAtomica } from '@/lib/recebimento/escritas-atomicas'
 
 // PATCH /api/recebimento/[id]/os/[osNumero] — update OS volumes and divergência
 export async function PATCH(
@@ -42,9 +43,11 @@ export async function PATCH(
     ...body, volumes_recebidos:Math.max(0,body.volumes_recebidos as number),
     volumes_previstos:body.volumes_previstos || 0, somente_divergencia:somenteDivergencia,
   }
-  const { data, error } = await supabase.rpc('salvar_recebimento_os',{
+  const atomico = escritasAtomicasDevAtivas()
+  let data: Record<string,unknown> | null, error: {code:string} | null
+  try { ({data,error} = await supabase.rpc(atomico ? 'salvar_recebimento_os_com_atividade' : 'salvar_recebimento_os',{
     p_recebimento_id:id,p_os_numero:osNumero,p_alteracao:alteracao,
-  })
+  })) } catch { return falhaEscritaAtomica() }
   if (error) {
     const status: Record<string,number> = { PT400:400, PT403:403, PT404:404, PT409:409, '22007':400, '22008':400, '22P02':400, '22003':400, '23514':400 }
     const mensagens: Record<number,string> = {
@@ -57,6 +60,10 @@ export async function PATCH(
   }
   // O absoluto já foi salvo. Uma falha posterior no timer não pode incentivar
   // reenvio nem esconder o estado confirmado da conferência.
+  if (atomico) {
+    if (!data || typeof data.id!=='string' || !('pausa_criada' in data)) return falhaEscritaAtomica()
+    return NextResponse.json(data)
+  }
   let pausaCriada = null
   try { pausaCriada = (await registrarAtividadeConferencia(supabase,id)).pausaCriada } catch (error) {
     console.error('[RECEBIMENTO OS] Conferência salva; atividade não confirmada',{recebimentoId:id,osNumero,error})

@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
 import { verificarInatividade } from '@/lib/recebimento/timer-activity'
+import { escritasAtomicasDevAtivas, falhaEscritaAtomica } from '@/lib/recebimento/escritas-atomicas'
 
 // POST /api/recebimento/[id]/check-inactivity
 // Verifica inatividade e pausa timer se necessário
@@ -19,6 +20,13 @@ export async function POST(
 
   const { id } = await params
   const supabase = await createClient()
+  if (escritasAtomicasDevAtivas()) {
+    try {
+      const {data,error} = await supabase.rpc('verificar_inatividade_recebimento_atomica',{p_recebimento:id})
+      if (error || typeof data!=='boolean') return falhaEscritaAtomica(error?.code)
+      return NextResponse.json({auto_paused:data,message:data?'Timer pausado por inatividade':'Sem inatividade detectada'})
+    } catch { return falhaEscritaAtomica() }
+  }
 
   const wasAutoPaused = await verificarInatividade(supabase, id)
 

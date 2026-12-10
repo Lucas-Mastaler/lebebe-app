@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase/server'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
 import { registrarAtividadeConferencia } from '@/lib/recebimento/timer-activity'
 import type { PausaRevisavel } from '@/lib/recebimento/pausas-revisao'
+import { escritasAtomicasDevAtivas, falhaEscritaAtomica } from './escritas-atomicas'
 
 export interface ResultadoConferencia {
   volumes: Array<{ id: string; volume_numero: number; qtd_prevista: number; qtd_recebida: number }>
@@ -27,12 +28,14 @@ export async function conferirVolumes(
   if (negativa) return negativa
 
   const supabase = await createClient()
-  const { data, error } = await supabase.rpc('conferir_recebimento_item', {
+  const atomico = escritasAtomicasDevAtivas()
+  let data: unknown, error: {code:string} | null
+  try { ({data,error} = await supabase.rpc(atomico ? 'conferir_recebimento_item_com_atividade' : 'conferir_recebimento_item', {
     p_recebimento_id: recebimentoId,
     p_item_id: itemId,
     p_volume_numero: alteracao?.volumeNumero ?? null,
     p_delta: alteracao?.delta ?? null,
-  })
+  })) } catch { return falhaEscritaAtomica() }
   if (error) {
     const mensagens: Record<string, { status: number; mensagem: string }> = {
       PT403: { status: 403, mensagem: 'Acesso negado' },
@@ -49,14 +52,18 @@ export async function conferirVolumes(
     )
   }
 
-  const resultado = data as ResultadoConferencia
+  if (atomico && (!data || typeof data!=='object' || !('volumes' in data) || !Array.isArray(data.volumes)
+    || !('pausa_criada' in data))) return falhaEscritaAtomica()
+
+  const resultado = data as ResultadoConferencia & { pausa_criada?: PausaRevisavel | null }
   const volume = alteracao && resultado.volumes.find(v => v.volume_numero === alteracao.volumeNumero)
   // Quantities are committed. Never report a retryable failure for an already
   // saved delta just because activity registration failed afterwards.
-  let pausaCriada: PausaRevisavel | null = null
-  try {
+  let pausaCriada: PausaRevisavel | null = resultado.pausa_criada ?? null
+  try { if (!atomico) {
     const atividade = await registrarAtividadeConferencia(supabase, recebimentoId)
     pausaCriada = atividade.pausaCriada
+  }
   } catch (error) {
     console.error('[RECEBIMENTO] Conferência salva; falha ao registrar atividade', { recebimentoId, itemId, error })
   }

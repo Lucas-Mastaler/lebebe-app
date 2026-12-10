@@ -89,8 +89,16 @@ describe.skipIf(!runtime||!existsSync(runtime))('5. PostgreSQL isolado: schema, 
     await salvar(1,{},admin,'usuario',usuario);expect(await quantidade('app_permissoes_funcionais_usuario')).toBe(0)
   })
   it('FKs impedem vínculos inválidos e exclusão de capacidade concedida',async()=>{
-    // ON DELETE RESTRICT usa SQLSTATE restrict_violation (23001).
-    await salvar();await expect(db.exec("delete from public.app_permissoes where chave='dashboard.visualizar'")).rejects.toMatchObject({code:'23001'})
+    // PG17 usa foreign_key_violation; PG18 distingue restrict_violation.
+    const versao=Number((await db.query("select current_setting('server_version_num')::int versao")).rows[0].versao)
+    await salvar();await db.exec('savepoint excluir_capacidade')
+    await expect(db.exec("delete from public.app_permissoes where chave='dashboard.visualizar'")).rejects.toMatchObject({
+      code:versao>=180000?'23001':'23503',constraint:'app_permissoes_funcionais_perfil_permissao_chave_fkey',
+    })
+    await db.exec('rollback to savepoint excluir_capacidade')
+    expect((await db.query("select count(*)::int n from public.app_permissoes where chave='dashboard.visualizar'")).rows[0].n).toBe(1)
+    expect(await quantidade('app_permissoes_funcionais_perfil')).toBe(1)
+    expect(await quantidade('app_permissoes_auditoria')).toBe(1)
   })
   it('aplicação permanece bloqueada mesmo por edição SQL privilegiada',async()=>{
     await expect(db.exec("update public.app_permissoes_migracao set modo='aplicacao'")).rejects.toMatchObject({code:'23514'})

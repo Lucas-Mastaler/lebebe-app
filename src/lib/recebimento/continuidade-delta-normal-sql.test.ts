@@ -465,6 +465,20 @@ describe.skipIf(!runtime || !existsSync(runtime))('Piloto SQL consumível delta 
       await agora('2026-12-09T20:59:58Z')
       expect(await retomada()).toEqual({ recebimento_id: ids.rec, permitido: false })
     })
+    it.each([['exp', true], ['not_after', true], ['exp', false], ['not_after', false]] as const)('%s vencido entre bridge e decisão de retomada preserva403 (ON=%s)', async (limite, ligado) => {
+      await rpc()
+      if (!ligado) await owner('update recebimento_continuidade_privado.configuracao set habilitado=false')
+      if (limite === 'exp') {
+        const j = { ...JSON.parse(claims()), exp: Date.parse(depoisCorte) / 1000 }
+        await owner(`select set_config('request.jwt.claims','${JSON.stringify(j)}',true)`)
+      } else await owner(`update auth.sessions set not_after='${depoisCorte}'`)
+      // Clock apenas da fixture: todos os checks no ator_atual ainda são válidos;
+      // o primeiro instante após sua saída já ultrapassou o limite Auth.
+      await owner(`create or replace function recebimento_continuidade_privado.agora() returns timestamptz language plpgsql volatile set search_path='' as $$declare contexto text;begin get diagnostics contexto=PG_CONTEXT;if position('ator_atual' in contexto)>0 then return '${antesCorte}'::timestamptz;end if;return '2026-12-09T21:00:01Z'::timestamptz;end$$`)
+      const antes = await estado()
+      await erro(() => retomada(), 'PT403')
+      expect(await estado()).toEqual(antes)
+    })
     it('perfil de origem precisa continuar sendo o perfil atual, sem herança de contexto', async () => {
       await rpc()
       await owner(`insert into public.app_perfis_acesso values('${uuid(30)}','perfil_novo',true);update public.app_usuarios_perfis set perfil_id='${uuid(30)}';insert into public.app_permissoes_perfil(perfil_id,modulo_id,permitido) values('${uuid(30)}','${ids.modulo}',true)`)

@@ -22,8 +22,13 @@ begin
  if p_recebimento is null then raise sqlstate 'PT400' using message='recebimento_invalido';end if;
  if not coalesce(public.is_matic_user(),false) then raise sqlstate 'PT403' using message='Acesso negado';end if;
  a:=recebimento_continuidade_privado.ator_atual();
- if not (a->>'habilitado')::boolean then return jsonb_build_object('recebimento_id',p_recebimento,'permitido',false);end if;
  instante:=recebimento_continuidade_privado.agora();
+ -- O bridge já travou o par próprio. A passagem do tempo ainda pode vencer
+ -- exp/not_after antes da decisão; revalidar no mesmo instante, sem novo lock.
+ if (auth.jwt()->>'exp')::numeric<=extract(epoch from instante) or not exists(
+  select 1 from auth.sessions s where s.id=(a->>'sessao')::uuid and s.user_id=(a->>'auth')::uuid and (s.not_after is null or s.not_after>instante)
+ ) then raise sqlstate 'PT403' using message='sessao_nao_confirmada';end if;
+ if not (a->>'habilitado')::boolean then return jsonb_build_object('recebimento_id',p_recebimento,'permitido',false);end if;
  -- Somente SELECT sobre domínio/contexto/origem. Não adicionar locks aqui.
  -- ator_atual mantém seu próprio contrato de locks/identidade/gates existentes.
  select exists(

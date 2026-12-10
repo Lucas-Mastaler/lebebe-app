@@ -1,69 +1,86 @@
-// Revisão administrativa reproduzível, sem rede e sem escrita no banco.
+// Reproduz a matriz revisada, sem rede, banco ou inferência de concessões.
+// Decisões humanas/capturas históricas são a entrada canônica. Atualizar fontes,
+// hashes, perfis ou células exige revisão própria; este renderer não os recalcula.
 import fs from 'node:fs';
-import crypto from 'node:crypto';
-import { carregarModuloPuro } from './carregar-modulo-ts.mjs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 const pasta = 'docs/projetos/auditoria-geral-permissoes/';
-const { CATALOGO_PERMISSOES } = carregarModuloPuro('src/lib/auth/permissoes-app.ts');
-const origem = JSON.parse(fs.readFileSync(pasta + 'evidencias-perfis-fase3-20261209.json', 'utf8'));
-const inventario = JSON.parse(fs.readFileSync(pasta + 'inventario-funcional.json', 'utf8'));
-const comum = ['Sessão válida, usuário e perfil ativos; módulo quando exigido; janela atual da página. A semântica nova de D-004 não foi presumida.'];
-const gruposRevisados = {
-  clientes: ['src/lib/atendimento-presencial/api-auth.ts', 'src/app/api/atendimento-presencial/clientes/route.ts', 'src/app/atendimento-presencial/clientes/PageClient.tsx', 'src/app/atendimento-presencial/prancheta/FichaPageClient.tsx'],
-  atendimento: ['src/lib/atendimento-presencial/rascunhos.ts', 'src/app/api/atendimento-presencial/atendimentos/[id]/concluir/route.ts', 'src/app/api/atendimento-presencial/atendimentos/[id]/route.ts', 'src/app/atendimento-presencial/registros/RegistrosPageClient.tsx'],
-  pedidos: ['src/lib/pedidos-personalizados/server/contexto.ts', 'src/lib/pedidos-personalizados/server/handlers.ts', 'src/lib/pedidos-personalizados/status-fluxo.ts', 'src/components/pedidos-personalizados/GestaoPedidosPersonalizados.tsx', 'src/components/pedidos-personalizados/FormularioNovoPedido.tsx'],
-  hub: ['src/app/hub-vendas/PageClient.tsx', 'src/lib/auth/module-access.ts', 'src/app/api/hub-vendas/filas/[id]/acao/route.ts', 'src/app/api/hub-vendas/limite/route.ts'],
-  comercial: ['src/lib/auth/sgi-auth.ts', 'src/components/inteligencia-comercial/ModalDetalheVenda.tsx', 'src/components/inteligencia-comercial/ModalObservacoes.tsx', 'src/app/api/sgi/observacoes/route.ts', 'src/app/api/sgi/observacoes/[id]/route.ts'],
-  usuarios: ['src/lib/auth/superadmin-users-access.ts', 'src/lib/superadmin/usuarios.ts', 'src/app/superadmin/PageClient.tsx'],
-  promocoes: ['src/lib/promocoes-mes/handlers.ts', 'src/app/promocoes-do-mes/PageClient.tsx', 'src/app/promocoes-mes/view/page.tsx'],
-};
-function resultado(estado, motivo, restricoes = [], fontes = []) { return { estado, motivo, restricoes: [...comum, ...restricoes], fontes }; }
-function avaliar(p, perfil) {
-  const k = p.chave;
-  if (!perfil.ativo) return resultado('B', 'Perfil inativo. Não participa da carga operacional.', [], ['src/lib/auth/module-access.ts']);
-  if (k === 'promocoes_mes.vigentes_visualizar') return resultado('C', 'Leitura vigente exige usuário permitido ativo, inclusive sem perfil; não exige módulo de gestão.', ['Vigência e URLs privadas permanecem.'], gruposRevisados.promocoes);
-  if (p.sensibilidade === 'custo_interno' && ['consultora', 'supervisora_loja'].includes(perfil.perfil)) return resultado('B', 'Sigilo fixo de custo interno confirmado no servidor; um checkbox financeiro não o remove.', ['Preço de venda, desconto, frete cobrado e total continuam visíveis.'], ['src/lib/auth/custo-interno.ts', 'src/lib/pedidos-personalizados/server/contexto.ts']);
-  const entradas = p.entradas.filter(e => perfil.modulos.includes(e.modulo));
-  if (!entradas.length) return resultado('B', 'Nenhuma entrada de tela possui concessão de módulo neste perfil. Bloqueio confirmado do fluxo normal; API permissiva isolada não prova direito operacional.', ['Não é afirmação de inexistência de caminhos diretos legados; revalidar por lote antes da migração.'], ['src/lib/auth/module-access.ts']);
-  if (p.sensibilidade === 'custo_interno') return resultado('R', 'Perfil ativo identificado fora da lista fixa de sigilo; custo permitido no contexto autorizado do pedido.', ['Conferir unidade, acesso ao pedido e omissão em erro/sem perfil.'], ['src/lib/auth/custo-interno.ts', 'src/lib/pedidos-personalizados/server/contexto.ts']);
-  if (k.startsWith('hub_vendas_gestao.') && !perfil.modulos.includes('hub_vendas_gestao')) return resultado('B', 'Consulta do Hub não concede ações de gerenciamento; módulo de gestão ausente.', [], gruposRevisados.hub);
-  if (k === 'atendimento_presencial.registros_editar') {
-    if (['gestao', 'pos_venda'].includes(perfil.perfil)) return resultado('B', 'Regra explícita de edição de atendimento concluído bloqueia este perfil, mesmo com módulo de consulta.', [], gruposRevisados.atendimento);
-    return resultado('R', 'Edição operacional autorizada com recorte de objeto.', [perfil.perfil === 'consultora' ? 'Somente atendimento próprio, até três dias após a conclusão.' : 'Unidades autorizadas; supervisora pode editar, sem transformar gestão em editora.', 'Versão esperada, estado e validação da ficha.'], gruposRevisados.atendimento);
+const estados = ['C', 'B', 'R', 'P'];
+const escapar = valor => valor.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+export function gerarMatrizOperacional(matriz, markdown) {
+  if (matriz?.somenteRevisao !== true || matriz?.naoAplicarAoBanco !== true
+    || !Array.isArray(matriz.perfis) || !matriz.perfis.length || !Array.isArray(matriz.linhas) || !matriz.linhas.length
+    || typeof markdown !== 'string') throw Error('matriz_revisada_invalida');
+  const perfis = matriz.perfis.map(p => {
+    if (!p || typeof p.perfil !== 'string' || !p.perfil || typeof p.ativo !== 'boolean') throw Error('perfil_invalido');
+    return p.perfil;
+  });
+  if (new Set(perfis).size !== perfis.length) throw Error('perfil_duplicado');
+  const porChave = new Map();
+  for (const linha of matriz.linhas) {
+    if (!linha || typeof linha.chave !== 'string' || !linha.chave || porChave.has(linha.chave)
+      || !linha.perfis || Object.keys(linha.perfis).length !== perfis.length) throw Error('linha_invalida');
+    for (const perfil of perfis) {
+      const celula = linha.perfis[perfil];
+      if (!celula || !estados.includes(celula.estado) || typeof celula.motivo !== 'string'
+        || !Array.isArray(celula.fontes) || !celula.fontes.every(f => typeof f === 'string')
+        || !Array.isArray(celula.restricoes) || !celula.restricoes.every(r => typeof r === 'string')) throw Error('celula_invalida');
+    }
+    porChave.set(linha.chave, linha);
   }
-  if (k === 'pedidos_personalizados.status_alterar') return resultado(['gestao', 'pos_venda'].includes(perfil.perfil) ? 'R' : 'P', 'RASCUNHO → VENDA FECHADA é visível a todos que acessam. Depois, UI e API têm alcance diferente (D-013).', ['Preservar avanço de RASCUNHO para consultora/supervisora.', 'Após RASCUNHO: UI gestão/pós-venda/superadmin; backend não impõe essa lista. Decidir carga por estado; não negar a chave inteira por causa da pendência.', 'Transições, unidade e versão permanecem.'], gruposRevisados.pedidos);
-  if (k.startsWith('recebimento.') || k === 'pos_venda.nfe_importar') return resultado('R', 'Perfil/módulo não basta: whitelist Matic continua independente, inclusive para superadmin.', ['Não inferir whitelist pelo perfil; nenhum email foi exportado.', 'Timer, volumes, estado, divergências e importações mantêm seus gates. Janela/continuidade aguardam D-004.', 'Esta classificação não é autorização de novas integrações.'], ['src/lib/auth/matic-auth.ts', 'src/lib/auth/matic-emails.ts', 'src/app/api/nfe/importar/route.ts']);
-  if (k.startsWith('usuarios.') || k === 'superadmin_usuarios.visualizar') return resultado('R', 'Administração limitada de usuários pelo módulo já concedido; Perfis/Auditoria/role continuam superadmin-only.', ['Não alterar a si, superadmin ou usuários protegidos; atribuição somente de perfis admitidos pelo helper atual.', 'Nenhuma nova delegação administrativa.'], gruposRevisados.usuarios);
-  if (k.startsWith('pedidos_personalizados.') || k.startsWith('pedidos_personalizados_')) return resultado('R', 'Operação apresentada na interface e protegida pelos módulos existentes; manter os gates de objeto.', ['Unidades ativas vinculadas ao executor; janela atual.', 'Produtos apenas em RASCUNHO; comercial nos estados atuais; administração antes de RECEBIDO/CANCELADO; anexos conforme o estado.', 'Criar pedido permanece direito operacional dos quatro perfis ativos que possuem Novo pedido. Não depende de conceder avanço pós-venda.', ...p.entradas.map(e => e.regrasPreservadas)], gruposRevisados.pedidos);
-  if (k.startsWith('atendimento_presencial.negociacoes_')) return resultado('P', 'Fluxo e botões existentes confirmados, mas RPCs de negociação têm recortes próprios de estado/autor/perfil e DEV parcial.', ['Preservar o uso atual; não converter a lacuna de homologação em negação na carga.', 'Revisar a função SQL efetiva de cada ação em lote específico antes de consolidar concessão.'], ['src/app/api/atendimento-presencial/negociacoes/route.ts', 'supabase/migrations/20261104131151_prancheta_negociacoes.sql']);
-  if (k.startsWith('atendimento_presencial_fluxo_lojas.')) return resultado('R', 'Fluxo exige módulo e perfil gestão/supervisora/superadmin no servidor.', ['Somente unidades autorizadas; janela e validação de origem da atualização.'], ['src/lib/atendimento-presencial/fluxo-lojas-server.ts', 'src/app/api/atendimento-presencial/fluxo-lojas/atualizar/route.ts']);
-  if (['atendimento_presencial.clientes_criar', 'atendimento_presencial.clientes_editar', 'atendimento_presencial.clientes_visualizar'].includes(k)) return resultado('C', 'Ação exposta intencionalmente em Clientes/Ficha e protegida no servidor, sem exclusão destes quatro perfis ativos.', ['Telefone normalizado/unicidade, validações e versão continuam obrigatórios.', 'Uma entrada alternativa basta; não exigir as duas páginas.'], gruposRevisados.clientes);
-  if (k.startsWith('atendimento_presencial.') || k.startsWith('atendimento_presencial_')) return resultado('R', 'Atividade operacional atual confirmada pelo fluxo Ficha/Registros/Clientes.', ['Consultora acessa rascunhos próprios; demais perfis por unidades autorizadas. Expiração de cinco dias, versão e validação de conclusão permanecem.', 'Concluir atendimento continua disponível à consultora no próprio rascunho válido; não reduzir a carga a consultas.'], gruposRevisados.atendimento);
-  if (k.startsWith('hub_vendas_gestao.')) return resultado('R', 'Interface e API separam gerenciamento da consulta; este perfil possui gestão.', ['Estado da fila, motivos, confirmação e limites/gradualidade. Consulta incluída sem checkbox equivalente adicional.'], gruposRevisados.hub);
-  if (k.startsWith('inteligencia_comercial.')) return resultado(k.endsWith('visualizar') ? 'C' : 'R', 'Capacidade exposta na interface comercial; backend valida usuário comercial ativo, sem role adicional nestas ações.', ['Vendas sem cliente excluídas; disponibilidade/sincronização dos chamados antes de IA; limites da integração e estado da fila.', 'Backend mais permissivo para quem não tem tela não fundamenta concessão a outros perfis.'], gruposRevisados.comercial);
-  if (k.startsWith('promocoes_mes.')) return resultado(k.endsWith('visualizar') ? 'C' : 'R', 'Administração protegida por promocoes_mes; não confundir com leitor de vigentes.', ['Vigência, limites de arquivo e vínculo privado de Storage.'], gruposRevisados.promocoes);
-  if (k.startsWith('digisac_finalizacoes_automaticas.')) return resultado(k.endsWith('visualizar') ? 'C' : 'R', 'Ações existentes da tela são protegidas pelo mesmo módulo em API, sem nova exclusão por perfil.', ['Conexão habilitada, estado do chamado, confirmação e limites atuais de lote/execução.'], ['src/app/digisac/finalizacoes-automaticas/PageClient.tsx', 'src/app/api/digisac/finalizacoes-automaticas/conexoes/route.ts']);
-  if (p.categoria === 'consulta') return resultado('C', 'Consulta intencional da página concedida, confirmada no inventário e no guard atual.', p.entradas.map(e => e.regrasPreservadas), ['src/lib/auth/module-access.ts']);
-  return resultado('P', 'Ação existente inventariada; direito operacional por perfil ainda precisa de confirmação localizada adicional.', ['Nenhuma carga gerada desta classificação. Preservar funcionamento atual enquanto a decisão estiver pendente.']);
+  const resumo = Object.fromEntries(perfis.map(perfil => [perfil, Object.fromEntries(estados.map(estado =>
+    [estado, matriz.linhas.filter(l => l.perfis[perfil].estado === estado).length]))]));
+  // Somente valores das tabelas são derivados. Preservar títulos, rótulos,
+  // decisões, critérios de aceite e limites já revisados no Markdown.
+  const eol = markdown.includes('\r\n') ? '\r\n' : '\n';
+  const linhas = markdown.replaceAll('\r\n', '\n').split('\n');
+  const cabecalhos = linhas.filter(linha => linha.startsWith('| Chave / funcionalidade |'));
+  if (cabecalhos.length !== 1 || JSON.stringify(cabecalhos[0].split('|').slice(2, -1).map(p => p.trim())) !== JSON.stringify(perfis)) {
+    throw Error('perfis_markdown_incompativeis');
+  }
+  for (const perfil of matriz.perfis) {
+    const re = new RegExp('^\\| ' + escapar(perfil.perfil) + ' \\|');
+    const indices = linhas.flatMap((linha, indice) => re.test(linha) ? [indice] : []);
+    if (indices.length !== 1) throw Error('resumo_markdown_incompativel');
+    linhas[indices[0]] = `| ${perfil.perfil} | ${perfil.ativo ? 'Sim' : 'Não'} | ${estados.map(e => resumo[perfil.perfil][e]).join(' | ')} |`;
+  }
+  const vistas = new Set();
+  for (let i = 0; i < linhas.length; i++) {
+    const match = /^\| `([^`]+)`/.exec(linhas[i]);
+    if (!match) continue;
+    const chave = match[1], linha = porChave.get(chave);
+    if (!linha || vistas.has(chave)) throw Error('tabela_markdown_incompativel');
+    vistas.add(chave);
+    const rotulo = linhas[i].split('|')[1];
+    linhas[i] = `|${rotulo}| ${perfis.map(p => linha.perfis[p].estado).join(' | ')} |`;
+  }
+  if (vistas.size !== porChave.size) throw Error('tabela_markdown_incompleta');
+  return { matriz, markdown: linhas.join(eol), resumo };
 }
-const linhas = CATALOGO_PERMISSOES.map(p => {
-  const registros = p.entradas.map(e => inventario.funcionalidades.find(x => x.id === e.id)).filter(Boolean);
-  const fontesInventario = [...new Set(registros.flatMap(x => [...x.componentes, ...x.operacoesBackend]))];
-  return { chave: p.chave, nome: p.nome, entradas: p.entradas, fontesInventario,
-    perfis: Object.fromEntries(origem.perfis.map(perfil => [perfil.perfil, avaliar(p, perfil)])) };
-});
-const fontes = [...new Set(linhas.flatMap(l => Object.values(l.perfis).flatMap(p => p.fontes)))].filter(f => fs.existsSync(f));
-const resultadoFinal = { data: origem.data, somenteRevisao: true, naoAplicarAoBanco: true,
-  fonteConfiguracao: 'evidencias-perfis-fase3-20261209.json (MCP READ ONLY atual)',
-  legenda: { C: 'Concessão atual confirmada', B: 'Bloqueio atual confirmado', R: 'Restrição condicional', P: 'Decisão pendente' },
-  limites: ['Análise estática e configuração, sem homologação por usuário real.', 'B por ausência de módulo descreve o fluxo normal da tela; não afirma fechamento de todos os caminhos diretos.', 'Perfis são diferentes de roles; superadmin é exceção de role com whitelist e sigilo preservados.', 'D-013 contém concessão parcial confirmada de RASCUNHO, detalhada na célula.'],
-  perfis: origem.perfis.map(p => ({ perfil: p.perfil, ativo: p.ativo })),
-  fontesConferidas: fontes.map(f => ({ arquivo: f, sha256: crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex') })), linhas };
-fs.writeFileSync(pasta + 'compatibilidade-operacional-revisada.json', JSON.stringify(resultadoFinal, null, 2) + '\n');
-const perfis = origem.perfis.map(p => p.perfil);
-const resumo = Object.fromEntries(perfis.map(perfil => [perfil, Object.fromEntries(['C','B','R','P'].map(s => [s, linhas.filter(l => l.perfis[perfil].estado === s).length]))]));
-const md = ['# Matriz administrativa de compatibilidade', '', '09/12/2026. **Somente revisão; nenhuma concessão aplicada.** 92 chaves × cinco perfis existentes (quatro ativos). Configuração PROD reconfirmada por MCP em transação READ ONLY, sem usuários ou dados comerciais. DEV contém apenas um perfil sintético de gestão e não foi usado como espelho dos perfis operacionais.', '', '**C**: concessão atual confirmada; **B**: bloqueio atual confirmado do fluxo normal; **R**: autorização com restrição; **P**: decisão pendente. Todas exigem sessão/ativo e gates atuais. Ausência de módulo bloqueia a tela; não prova que toda API legada esteja fechada. Uma API aceitar a operação sozinha não foi usada como prova de direito.', '', 'As células detalhadas, fontes, dependências por entrada, restrições e hashes de código estão em `compatibilidade-operacional-revisada.json`. O relatório anterior de consultas básicas permanece histórico e passa a apontar esta revisão.', '', '## Atividades que devem ser preservadas', '', '- Consultora: cadastrar/editar cliente, criar pedido e concluir o próprio atendimento válido estão confirmados (C/R). Edição de atendimento concluído é própria e até três dias. Nenhuma carga deve ignorar essas ações.', '- Supervisora: edição de atendimento por unidade continua permitida. Custos internos continuam bloqueados.', '- Gestão: acesso à Prancheta não concede edição de atendimento concluído. Consulta do Hub não concede gestão do Hub.', '- Pós-venda: mantém criação de pedido e atendimento no escopo atual; não ganha edição de atendimento concluído.', '- D-013: RASCUNHO → VENDA FECHADA continua para todos com acesso; a pendência se refere às etapas posteriores. P não significa revogação.', '- Recebimento e importação NF-e exigem whitelist independente; ser superadmin ou ter perfil não a substitui.', '', '## Resumo por perfil', '', '| Perfil | Ativo | C | B | R | P |', '|---|---|---:|---:|---:|---:|', ...origem.perfis.map(p => `| ${p.perfil} | ${p.ativo ? 'Sim' : 'Não'} | ${['C','B','R','P'].map(s => resumo[p.perfil][s]).join(' | ')} |`), '', '## As 92 chaves', '', '| Chave / funcionalidade | ' + perfis.join(' | ') + ' |', '|---|' + perfis.map(() => ':---:').join('|') + '|', ...linhas.map(l => `| \`${l.chave}\` — ${l.nome.replaceAll('|','/')} | ${perfis.map(p => l.perfis[p].estado).join(' | ')} |`), '', '## Pendências delimitadas', '', 'Negociações: confirmar os recortes efetivos de RPC/estado/autor antes da carga. Configuração de Datas, pré-agendamento e comandos específicos de atendimento automático: células P conservadoras até confirmar o direito operacional por ação. Não alterado motor nem regras. D-004/D-013/D-007/whitelist/custos/dependências permanecem. Esta matriz não é seed, migration ou autorização de ativação.', ''];
-fs.writeFileSync(pasta + 'MATRIZ-COMPATIBILIDADE.md', md.join('\n'));
-const previa = JSON.parse(fs.readFileSync(pasta + 'compatibilidade-perfis-preliminar.json', 'utf8'));
-previa.revisaoOperacional = { data: origem.data, matriz: 'compatibilidade-operacional-revisada.json', explicacao: 'Prévia inicial de consultas mantida como histórico; concessões operacionais e condicionais agora detalhadas na matriz de 92 chaves. Não usar a prévia inicial como carga.' };
-fs.writeFileSync(pasta + 'compatibilidade-perfis-preliminar.json', JSON.stringify(previa, null, 2) + '\n');
-console.log(JSON.stringify({ chaves: linhas.length, perfis: perfis.length, resumo }));
+
+export function executarGeracao({ raiz = process.cwd(), conferir = false } = {}) {
+  const arquivoJson = path.resolve(raiz, pasta, 'compatibilidade-operacional-revisada.json');
+  const arquivoMd = path.resolve(raiz, pasta, 'MATRIZ-COMPATIBILIDADE.md');
+  const jsonAnterior = fs.readFileSync(arquivoJson, 'utf8');
+  const mdAnterior = fs.readFileSync(arquivoMd, 'utf8');
+  const resultado = gerarMatrizOperacional(JSON.parse(jsonAnterior), mdAnterior);
+  const json = JSON.stringify(resultado.matriz, null, 2) + '\n';
+  const semDrift = json.replaceAll('\r\n', '\n') === jsonAnterior.replaceAll('\r\n', '\n')
+    && resultado.markdown === mdAnterior;
+  if (!conferir) {
+    fs.writeFileSync(arquivoJson, json);
+    fs.writeFileSync(arquivoMd, resultado.markdown);
+  }
+  return { chaves: resultado.matriz.linhas.length, perfis: resultado.matriz.perfis.length, resumo: resultado.resumo,
+    somenteRevisao: true, naoAplicarAoBanco: true, semDrift };
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  if (process.argv.slice(2).some(arg => arg !== '--check')) throw Error('argumento_invalido');
+  const conferir = process.argv.includes('--check');
+  const resultado = executarGeracao({ conferir });
+  console.log(JSON.stringify(resultado));
+  if (conferir && !resultado.semDrift) process.exitCode = 1;
+}

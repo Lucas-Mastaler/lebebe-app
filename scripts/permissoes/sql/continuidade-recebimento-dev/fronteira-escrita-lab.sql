@@ -19,8 +19,8 @@ create table recebimento_fronteira_lab.intencoes(
  ordem bigint generated always as identity unique,tx xid8 not null,comando uuid not null,contexto uuid not null,
  recebimento uuid not null,item uuid not null,volume integer not null,delta integer not null check(delta in(-1,1)),
  ator uuid not null,auth_user uuid not null,sessao uuid not null,item_antes jsonb not null,
- volume_antes jsonb,volume_depois jsonb,item_depois jsonb,receipt jsonb,receipt_tx xid8,
- pai_antes jsonb not null,referencia timestamptz,pai_esperado jsonb,pai_depois jsonb,pausa_esperada jsonb,pausa_antes jsonb,pausa_depois jsonb,
+ volume_antes jsonb,volume_depois jsonb,item_esperado jsonb,item_depois jsonb,receipt jsonb,receipt_tx xid8,
+ pai_antes jsonb not null,referencia timestamptz,pai_esperado jsonb,pai_tentado boolean not null default false,pai_depois jsonb,pausa_esperada jsonb,pausa_antes jsonb,pausa_depois jsonb,
  primary key(tx,comando)
 );
 alter table recebimento_fronteira_lab.intencoes enable row level security;
@@ -132,7 +132,7 @@ end$$;
 -- SECDEF só lê/checka domínio e escreve a cap privada; A mantém DML INVOKER.
 create function recebimento_fronteira_lab.capturar_referencia(p_contexto uuid,p_comando uuid,p_recebimento uuid,p_item uuid,p_volume integer,p_delta integer) returns timestamptz
 language plpgsql volatile security definer set search_path='' set timezone='UTC' as $$
-declare c recebimento_fronteira_lab.intencoes%rowtype;identidade jsonb;pai jsonb;esperado jsonb;pausa jsonb;ref timestamptz;
+declare c recebimento_fronteira_lab.intencoes%rowtype;identidade jsonb;pai jsonb;esperado jsonb;pausa jsonb;ref timestamptz;instante timestamptz;
 begin
  select * into c from recebimento_fronteira_lab.intencoes where tx=pg_current_xact_id() and comando=p_comando
   and (contexto,recebimento,item,volume,delta)=(p_contexto,p_recebimento,p_item,p_volume,p_delta) for update;
@@ -148,9 +148,11 @@ begin
   then raise sqlstate 'PT403' using message='atividade_anterior_incompleta';end if;
  select to_jsonb(p) into pai from public.recebimentos p where p.id=c.recebimento for update;
  if pai is distinct from c.pai_antes then raise sqlstate 'PT403' using message='pai_divergente_antes_atividade';end if;
- ref:=date_trunc('milliseconds',recebimento_continuidade_privado.agora());
- if (auth.jwt()->>'exp')::numeric<=extract(epoch from ref) or not exists(select 1 from auth.sessions s where s.id=c.sessao and s.user_id=c.auth_user and(s.not_after is null or s.not_after>ref))
+ instante:=recebimento_continuidade_privado.agora();
+ -- Auth usa a mesma captura BRUTA; floor ms só rege a fórmula Date do timer.
+ if (auth.jwt()->>'exp')::numeric<=extract(epoch from instante) or not exists(select 1 from auth.sessions s where s.id=c.sessao and s.user_id=c.auth_user and(s.not_after is null or s.not_after>instante))
   then raise sqlstate 'PT403' using message='sessao_nao_confirmada';end if;
+ ref:=date_trunc('milliseconds',instante);
  esperado:=recebimento_fronteira_lab.calcular_atividade(c.pai_antes,ref);
  if esperado->'pausa'<>'null'::jsonb then
   select to_jsonb(p) into pausa from public.recebimento_pausas p where p.recebimento_id=c.recebimento and p.ultima_atividade=(esperado#>>'{pausa,ultima_atividade}')::timestamptz for update;
@@ -176,8 +178,8 @@ begin
    if auth.uid() is distinct from c.auth_user or(auth.jwt()->>'session_id')::uuid is distinct from c.sessao
     then raise sqlstate 'PT403' using message='cap_transacional_ausente';end if;
    if tg_table_name='recebimentos' then
-    if to_jsonb(old) is distinct from c.pai_antes or to_jsonb(new) is distinct from c.pai_esperado then raise sqlstate 'PT403' using message='atividade_fora_cap';end if;
-    update recebimento_fronteira_lab.intencoes set pai_depois=to_jsonb(new) where tx=c.tx and comando=c.comando;
+    if c.pai_tentado or to_jsonb(old) is distinct from c.pai_antes or to_jsonb(new) is distinct from c.pai_esperado then raise sqlstate 'PT403' using message='atividade_fora_cap';end if;
+    update recebimento_fronteira_lab.intencoes set pai_tentado=true where tx=c.tx and comando=c.comando;
    else
     if c.pausa_esperada is null or c.pausa_depois is not null or(to_jsonb(new)-'id'-'created_at'-'updated_at')is distinct from c.pausa_esperada
      or new.id is null or(new.created_at,new.updated_at)is distinct from(transaction_timestamp(),transaction_timestamp()) then raise sqlstate 'PT403' using message='pausa_fora_cap';end if;
@@ -196,12 +198,12 @@ begin
    if not recebimento_continuidade_privado.item_normal(c.recebimento,c.item) then raise sqlstate 'PT403' using message='item_fora_piloto';end if;
    update recebimento_fronteira_lab.intencoes set volume_antes=to_jsonb(old),volume_depois=to_jsonb(new) where tx=c.tx and comando=c.comando;
   else
-   if c.receipt_tx is distinct from pg_current_xact_id() or c.receipt is null or c.item_depois is not null or old.id<>c.item
+   if c.receipt_tx is distinct from pg_current_xact_id() or c.receipt is null or c.item_esperado is not null or c.item_depois is not null or old.id<>c.item
     or to_jsonb(old) is distinct from c.item_antes or to_jsonb(new)-'volumes_recebidos_total' is distinct from to_jsonb(old)-'volumes_recebidos_total'
     or new.volumes_recebidos_total::bigint is distinct from (c.receipt#>>'{resultado,item_total_recebido}')::bigint then raise sqlstate 'PT403' using message='cache_fora_cap';end if;
    select coalesce(sum(qtd_recebida),0) into total from public.recebimento_item_volumes where recebimento_item_id=c.item;
    if new.volumes_recebidos_total::bigint<>total then raise sqlstate 'PT409' using message='agregado_nao_confirmado';end if;
-   update recebimento_fronteira_lab.intencoes set item_depois=to_jsonb(new) where tx=c.tx and comando=c.comando;
+   update recebimento_fronteira_lab.intencoes set item_esperado=to_jsonb(new) where tx=c.tx and comando=c.comando;
   end if;
   return new;
  end if;
@@ -213,6 +215,35 @@ create trigger fronteira_dml before insert or update or delete on public.recebim
 create trigger fronteira_dml before insert or update or delete on public.recebimento_itens for each row execute function recebimento_fronteira_lab.proteger_dml();
 create trigger fronteira_dml before insert or update or delete on public.recebimento_item_volumes for each row execute function recebimento_fronteira_lab.proteger_dml();
 create trigger fronteira_dml before insert or update or delete on public.recebimento_pausas for each row execute function recebimento_fronteira_lab.proteger_dml();
+
+-- BEFORE apenas valida/arma. Só AFTER comprova UPDATE real, inclusive OLD=NEW:
+-- um trigger posterior RETURN NULL não pode fabricar cache/atividade na cap.
+create function recebimento_fronteira_lab.registrar_atualizacao() returns trigger
+language plpgsql volatile security definer set search_path='' set timezone='UTC' as $$
+declare c recebimento_fronteira_lab.intencoes%rowtype;cmd text;ctx text;
+begin
+ if current_setting('role',true)is distinct from'authenticated' or not(select habilitado from recebimento_continuidade_privado.configuracao where id)then return new;end if;
+ if tg_table_name='recebimento_itens' then
+  cmd:=nullif(current_setting('recebimento_continuidade.comando',true),'');ctx:=nullif(current_setting('recebimento_continuidade.contexto',true),'');
+  if cmd is null and ctx is null then return new;end if;
+  select * into c from recebimento_fronteira_lab.intencoes where tx=pg_current_xact_id() and comando=cmd::uuid and contexto=ctx::uuid and item=new.id for update;
+  if not found or c.item_esperado is null or c.item_depois is not null or to_jsonb(old)is distinct from c.item_antes or to_jsonb(new)is distinct from c.item_esperado
+   then raise sqlstate'PT403'using message='cache_sem_update_real';end if;
+ else
+  select * into c from recebimento_fronteira_lab.intencoes where tx=pg_current_xact_id() and recebimento=new.id and referencia is not null and pai_tentado and pai_depois is null order by ordem limit 1 for update;
+  if not found then return new;end if;
+  if to_jsonb(old)is distinct from c.pai_antes or to_jsonb(new)is distinct from c.pai_esperado then raise sqlstate'PT403'using message='atividade_sem_update_real';end if;
+ end if;
+ if auth.uid()is distinct from c.auth_user or(auth.jwt()->>'session_id')::uuid is distinct from c.sessao then raise sqlstate'PT403'using message='cap_transacional_ausente';end if;
+ if tg_table_name='recebimento_itens' then
+  update recebimento_fronteira_lab.intencoes set item_depois=to_jsonb(new)where tx=c.tx and comando=c.comando;
+ else
+  update recebimento_fronteira_lab.intencoes set pai_depois=to_jsonb(new)where tx=c.tx and comando=c.comando;
+ end if;
+ return new;
+end$$;
+create trigger fronteira_item_efeito after update on public.recebimento_itens for each row execute function recebimento_fronteira_lab.registrar_atualizacao();
+create trigger fronteira_pai_efeito after update on public.recebimentos for each row execute function recebimento_fronteira_lab.registrar_atualizacao();
 
 create function recebimento_fronteira_lab.receber_pausa() returns trigger
 language plpgsql volatile security definer set search_path='' set timezone='UTC' as $$
@@ -257,7 +288,8 @@ begin
  -- depois da limpeza privada nao encontram linhas; cliente nao tem DELETE.
  for c in select * from recebimento_fronteira_lab.intencoes where tx=new.tx order by ordem loop
  if c.receipt_tx is distinct from c.tx or c.volume_antes is null or c.volume_depois is null or c.item_depois is null or c.receipt is null
-  or c.referencia is null or c.pai_esperado is null or c.pai_depois is distinct from c.pai_esperado
+  or c.item_esperado is null or c.item_depois is distinct from c.item_esperado
+  or c.referencia is null or c.pai_esperado is null or not c.pai_tentado or c.pai_depois is distinct from c.pai_esperado
   or c.receipt is distinct from (select to_jsonb(x) from recebimento_continuidade_privado.comandos x where x.id=c.comando)
   or not exists(select 1 from recebimento_continuidade_privado.auditoria a where a.comando_id=c.comando and a.contexto_id=c.contexto and a.acao='delta_aceito' and a.criado_em=(c.receipt->>'aceito_em')::timestamptz)
   then raise sqlstate 'PT409' using message='cadeia_incompleta';end if;

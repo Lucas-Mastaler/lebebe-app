@@ -319,7 +319,7 @@ if (process.argv.includes('--emit-fixture')) {
   it('pausa conflitante ja revisada nao duplica nem reabre decisao',async()=>{
     await setOldActivity();await owner(`insert into public.recebimento_pausas(recebimento_id,ultima_atividade,inicio_pausa,fim_pausa,duracao_pausa_segundos,status,decisao) values('${ids.rec}','2026-12-09T19:59:59Z','2026-12-09T20:04:59Z','2026-12-09T20:05:59Z',60,'revisado','trabalhando')`);const r=await rpc();assert.equal(r.pausa_criada.status,'revisado');assert.equal(r.pausa_criada.decisao,'trabalhando');await db.exec('set constraints all immediate');
   });
-  for(const [kind,code] of [['pausa_null','P0001'],['timer_null','P0001'],['pausa_tamper','PT403'],['timer_tamper','PT409']])it(`falha ${kind} rollback de TODA cadeia A`,async()=>{
+  for(const [kind,code] of [['pausa_null','P0001'],['timer_null','P0001'],['pausa_tamper','PT403'],['timer_tamper','PT403']])it(`falha ${kind} rollback de TODA cadeia A`,async()=>{
     await setOldActivity();const table=kind.startsWith('timer')?'recebimentos':'recebimento_pausas',op=table==='recebimentos'?'update':'insert';
     const body=kind.endsWith('null')?'return null;':kind==='pausa_tamper'?"new.status:='revisado';new.decisao:='trabalhando';return new;":"new.obs:='alterado';return new;";
     await owner(`create function recebimento_fronteira_lab.fixture_falha_a() returns trigger language plpgsql as $$begin ${body}end$$;create trigger z_fixture_falha_a before ${op} on public.${table} for each row execute function recebimento_fronteira_lab.fixture_falha_a()`);
@@ -378,6 +378,25 @@ if (process.argv.includes('--emit-fixture')) {
 
   it('delta -1 novo apos corte usa mesma origem e cadeia timer, sem reemitir +1',async()=>{
     await rpc();await clock(corte);const r=await rpc(id(81),ids.ctx,-1);assert.equal(r.recibo.efeito_novo,true);assert.equal(r.recibo.resultado.item_total_recebido,0);assert.equal(r.recibo.resultado.item_status,'pendente');assert.equal(r.pausa_criada,null);await db.exec('set constraints all immediate');const s=await state();assert.equal(s['recebimento_fronteira_lab.intencoes'].length,0);assert.equal(s['recebimento_continuidade_privado.comandos'].length,2);assert.equal(Date.parse(s['public.recebimentos'][0].r.ultima_atividade_conferencia),Date.parse(corte));
+  });
+
+  for(const table of ['recebimento_itens','recebimentos'])it(`AFTER real obrigatorio em ${table}: OLD=NEW+RETURNNULL nega COMMIT e rollback integral`,async()=>{
+    try {
+      await db.exec('rollback;reset role');
+      if(table==='recebimento_itens')await db.exec('update public.recebimento_itens set volumes_recebidos_total=1');
+      else await db.exec(`update public.recebimentos set timer_rodando=true,timer_ultima_acao='${antes}',ultima_atividade_conferencia='${antes}'`);
+      await db.exec(`create function public.fixture_null_after_before()returns trigger language plpgsql as $$begin return null;end$$;create trigger zzz_null_after_before before update on public.${table} for each row execute function public.fixture_null_after_before()`);
+      await db.exec(`begin;select set_config('fixture.agora','${antes}',true);select set_config('laboratorio.matic','true',true);select set_config('request.jwt.claims','${claims()}',true);select set_config('request.jwt.claim','',true);select set_config('request.jwt.claim.sub','',true);update recebimento_continuidade_privado.configuracao set habilitado=true;set role authenticated`);
+      const before=await state();await prepare();await marker();await rows('update public.recebimento_item_volumes set qtd_recebida=1 where id=$1',[ids.vol]);
+      const cache=await rows('update public.recebimento_itens set volumes_recebidos_total=1 where id=$1 returning id',[ids.item]);
+      if(table==='recebimento_itens')assert.equal(cache.length,0);
+      else {assert.equal(cache.length,1);const ref=await reference();const update=await rows('update public.recebimentos set ultima_atividade_conferencia=$1 where id=$2 returning id',[ref,ids.rec]);assert.equal(update.length,0);}
+      await assert.rejects(()=>db.exec('commit'),e=>e.code==='PT409');assert.deepEqual(await state(),before);
+    }finally{await db.exec('rollback;reset role');await db.close();db=new Factory();await db.exec(sqlFixture());await db.exec('begin');}
+  });
+
+  it('Auth not_after usa instante bruto unico antes do floor ms da referencia',async()=>{
+    await directEffect();await owner(`update auth.sessions set not_after='2026-12-09T20:59:59.789500Z';create table laboratorio.clock_boundary(n integer);insert into laboratorio.clock_boundary values(0);create or replace function recebimento_continuidade_privado.agora()returns timestamptz language plpgsql volatile set search_path='' as $$declare i integer;begin update laboratorio.clock_boundary set n=n+1 returning n into i;return case when i<=4 then '2026-12-09T20:59:59.789400Z'::timestamptz else '2026-12-09T20:59:59.789600Z'::timestamptz end;end$$`);await deny(reference);
   });
 
 });

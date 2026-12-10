@@ -599,5 +599,7 @@ Separadamente,609c2f671 adicionou somente SQL/teste de compatibilidade role/stat
 após a QA941:37casosPG17.5/TSescopado/lint0/peer, trigger legado intacto. A12ª
 migration DEV20261210071635 fixou path pg_catalog/public/pg_temp nas duas RPCs
 INVOKER/service-only, preservando corpos e estado; ensaio nativo rollback
-ainda pendente. Não é aplicação/publicação A7 em PROD nem consumidor deste contrato.
+aprovado com duas escritas/duas auditorias próprias, negativas de ator/ACL e
+limpeza independente zero. Auth HTTP do candidato A7 continua em preparação;
+não é aplicação/publicação A7 em PROD nem consumidor deste contrato.
 [Pós-DDL DEV da compatibilidade](verificacoes-role-status-path-dev-d026.json).

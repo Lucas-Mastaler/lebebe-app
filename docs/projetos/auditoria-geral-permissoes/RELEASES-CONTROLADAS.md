@@ -1,6 +1,6 @@
 # Releases controladas — D-022/D-023
 
-10/12/2026. Estado: **sete pacotes A/B1/A2/B2–B5/A4/A5/C publicados e pós-checados nas amostras registradas**. Produção atual a0c904edc/C, READY; quatro migrations PROD C aplicadas/conferidas,11migrations DEV nesta continuidade. Zero grants/modo aplicado/rollback executado. A autorização D-022 exige gates próprios por pacote; a PR #4 permanece Draft com deployment automático bloqueado.
+10/12/2026. Estado: **sete pacotes A/B1/A2/B2–B5/A4/A5/C publicados e pós-checados nas amostras registradas**. Produção atual a0c904edc/C, READY; quatro migrations PROD C aplicadas/conferidas,12migrations DEV nesta continuidade. Zero grants/modo aplicado/rollback executado. A autorização D-022 exige gates próprios por pacote; a PR #4 permanece Draft com deployment automático bloqueado.
 
 ## Publicação C — 10/12/2026
 

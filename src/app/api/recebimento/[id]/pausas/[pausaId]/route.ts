@@ -2,6 +2,7 @@ import { exigirPermissaoRecebimento } from '@/lib/recebimento/permissoes-servido
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
+import { fronteiraTemporalRecebimentoHabilitada } from '@/lib/recebimento/acesso-temporal'
 // UUID input/output equivalentes ao tipo PG: caixa, braces e hífens opcionais.
 // Inválido vira NULL para manter a prioridade de erros dentro da RPC sob lock.
 function uuidParaRpc(valor: unknown): string | null {
@@ -29,18 +30,22 @@ export async function PATCH(
   if (!auth.authorized) {
     return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
   }
-  const negativa = await exigirPermissaoRecebimento('recebimento.tempo_revisar','/recebimento/[id]')
+  const piloto = fronteiraTemporalRecebimentoHabilitada()
+  const negativa = piloto ? null : await exigirPermissaoRecebimento('recebimento.tempo_revisar','/recebimento/[id]')
   if (negativa) return negativa
 
   const { id, pausaId } = await params
   const recebimentoUuid = uuidParaRpc(id), pausaUuid = uuidParaRpc(pausaId)
   const body = await request.json().catch(() => ({}))
-  const supabase = await createClient()
-
-  const { data, error } = await supabase.rpc('revisar_pausa_recebimento', {
+  const resultado = piloto
+    ? await (await import('@/lib/recebimento/controle-continuado')).executarControleContinuado({ tipo: 'pausa', recebimentoId: recebimentoUuid ?? id, pausaId: pausaUuid ?? pausaId,
+      decisao: typeof body.decisao === 'string' ? body.decisao : null, inicio: periodoParaRpc(body.periodo_trabalhado_inicio), fim: periodoParaRpc(body.periodo_trabalhado_fim) })
+    : await (await createClient()).rpc('revisar_pausa_recebimento', {
     p_recebimento:recebimentoUuid, p_pausa:pausaUuid, p_decisao:typeof body.decisao === 'string' ? body.decisao : null,
     p_inicio:periodoParaRpc(body.periodo_trabalhado_inicio), p_fim:periodoParaRpc(body.periodo_trabalhado_fim),
   })
+  if ('response' in resultado && resultado.response) return resultado.response
+  const { data, error } = resultado
   if (error) {
     const mensagens: Record<string,string> = {
       recebimento_fechado:'Recebimento já está fechado', decisao_invalida:'Decisão inválida', pausa_ausente:'Pausa não encontrada.',
@@ -52,9 +57,11 @@ export async function PATCH(
     if (error.code === 'PT403') return NextResponse.json({ error:'Acesso negado' }, { status:403 })
     if (error.code === 'PT400' && mensagens[error.message]) return NextResponse.json({ error:mensagens[error.message] }, { status:400 })
     console.error('[RECEBIMENTO PAUSA] Decisão não confirmada', { code: /^[A-Z0-9]{5}$/.test(error.code ?? '') ? error.code : 'RPC_ERRO' })
+    if (piloto) return NextResponse.json({ error:'Não foi possível confirmar a decisão. Consulte o estado salvo antes de tentar novamente.' }, { status:503 })
     return NextResponse.json({ error:'Erro ao salvar a decisão.' }, { status:400 })
   }
   if (!recebimentoUuid || !pausaUuid || !data || typeof data !== 'object' || Array.isArray(data) || uuidParaRpc(data.id) !== pausaUuid || uuidParaRpc(data.recebimento_id) !== recebimentoUuid || data.status !== 'revisado') {
+    if (piloto) return NextResponse.json({ error:'Não foi possível confirmar a decisão. Consulte o estado salvo antes de tentar novamente.' }, { status:503 })
     return NextResponse.json({ error:'Erro ao salvar a decisão.' }, { status:400 })
   }
 

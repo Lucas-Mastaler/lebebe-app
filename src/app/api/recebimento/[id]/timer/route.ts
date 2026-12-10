@@ -2,6 +2,7 @@ import { exigirPermissaoRecebimento } from '@/lib/recebimento/permissoes-servido
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
+import { fronteiraTemporalRecebimentoHabilitada } from '@/lib/recebimento/acesso-temporal'
 
 // UUID input/output equivalentes ao tipo PG: caixa, braces e hífens opcionais.
 // Inválido vira NULL para manter a prioridade de erros dentro da RPC sob lock.
@@ -22,18 +23,21 @@ export async function PATCH(
   if (!auth.authorized) {
     return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
   }
-  const negativa = await exigirPermissaoRecebimento('recebimento.timer_operar','/recebimento/[id]')
+  const piloto = fronteiraTemporalRecebimentoHabilitada()
+  const negativa = piloto ? null : await exigirPermissaoRecebimento('recebimento.timer_operar','/recebimento/[id]')
   if (negativa) return negativa
 
   const { id } = await params
   const recebimentoUuid = uuidParaRpc(id)
   const body = await request.json()
-  const supabase = await createClient()
-
   // Uma TX: pai aberto sob lock, clock do banco e fórmula legada.
-  const { data, error } = await supabase.rpc('controlar_timer_recebimento', {
+  const resultado = piloto
+    ? await (await import('@/lib/recebimento/controle-continuado')).executarControleContinuado({ tipo: 'timer', recebimentoId: recebimentoUuid ?? id, rodando: body.timer_rodando === undefined ? null : body.timer_rodando === true })
+    : await (await createClient()).rpc('controlar_timer_recebimento', {
     p_recebimento: recebimentoUuid, p_rodando: body.timer_rodando === undefined ? null : body.timer_rodando === true,
   })
+  if ('response' in resultado && resultado.response) return resultado.response
+  const { data, error } = resultado
   if (error) {
     const mensagens: Record<string, string> = { recebimento_fechado:'Recebimento já está fechado', campo_ausente:'Nenhum campo para atualizar' }
     if (error.code === 'PT404') return NextResponse.json({ error:'Recebimento não encontrado' }, { status:404 })

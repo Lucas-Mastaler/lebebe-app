@@ -68,6 +68,7 @@ export function criarLeitorSessaoConfiavelPorRequisicao() {
   let enviarDelta: ((config: ConfigLab, comando: ComandoDeltaContinuidade, consulta: boolean) => Promise<ResultadoDeltaContinuidade>) | undefined
   let enviarRetomada: ((config: ConfigLab, recebimentoId: string) => Promise<ResultadoRetomadaRecebimento>) | undefined
   let enviarJanela: ((config: ConfigLab) => Promise<ResultadoJanelaRecebimento>) | undefined
+  let enviarControle: ((config: ConfigLab, comando: ComandoControleRecebimento) => Promise<ResultadoControleRecebimento>) | undefined
   const obter = () => leitura ??= carregarSessaoConfiavel((token, exp, role) => {
     // Fora do laboratório, obter() continua sem reter JWT para transporte.
     if (!configurarLab()) return
@@ -76,6 +77,7 @@ export function criarLeitorSessaoConfiavelPorRequisicao() {
     enviarDelta = (config, comando, consulta) => enviarDeltaContinuidade(token, exp, config, comando, consulta)
     enviarRetomada = (config, recebimentoId) => consultarRetomadaRecebimento(token, exp, config, recebimentoId)
     enviarJanela = config => consultarJanelaRecebimento(token, exp, config)
+    enviarControle = (config, comando) => enviarControleRecebimento(token, exp, config, comando)
   })
   async function usarDelta<T>(comando: ComandoDeltaContinuidade, consulta: boolean, callback: (capacidade: CapacidadeDeltaContinuidade) => Promise<T>): Promise<ResultadoCallbackDelta<T>> {
     const config = configurarLab(), copia = copiarDeltaContinuidade(comando)
@@ -99,6 +101,26 @@ export function criarLeitorSessaoConfiavelPorRequisicao() {
   }
   return Object.freeze({
     obter,
+    async comControleRecebimentoAutenticado<T>(comando: ComandoControleRecebimento, callback: (capacidade: CapacidadeControleRecebimento) => Promise<T>): Promise<ResultadoCallbackControle<T>> {
+      const config = configurarLab(), copia = copiarControleRecebimento(comando)
+      if (!config || !copia || typeof callback !== 'function') return falhaControle()
+      const identidade = await obter()
+      if (!identidade.ok) return identidade
+      if (!enviarControle || !vigente?.()) return negar(401) as FalhaSessao
+      const enviarVinculado = enviarControle
+      let ativa = true, envio: Promise<ResultadoControleRecebimento> | undefined
+      const capacidade = Object.freeze({ identidade, executar: () => {
+        if (!ativa) return Promise.resolve(falhaControle())
+        return envio ??= enviarVinculado(config, copia)
+      } })
+      let valor: T | undefined, falhou = false
+      try { valor = await callback(capacidade) } catch { falhou = true } finally { ativa = false }
+      const resultado = envio ? await envio : undefined
+      // A resposta pode ter sido perdida após commit. Sem retry nem fallback.
+      if (falhou) return falhaControle()
+      if (resultado && !resultado.ok) return resultado
+      return Object.freeze({ ok: true, valor: valor as T })
+    },
     async comJanelaRecebimentoAutenticada<T>(callback: (capacidade: CapacidadeJanelaRecebimento) => Promise<T>): Promise<ResultadoCallbackJanela<T>> {
       const config = configurarLab()
       if (!config || typeof callback !== 'function') return falhaJanela()
@@ -427,4 +449,55 @@ async function consultarJanelaRecebimento(token: string, exp: number, config: Co
     if (!registro(data) || !chaves(data, ['permitido']) || typeof data.permitido !== 'boolean') return falhaJanela()
     return Object.freeze({ ok: true, permitido: data.permitido })
   } catch { return falhaJanela() }
+}
+
+export type ComandoControleRecebimento = Readonly<{ tipo: 'timer'; recebimentoId: string; rodando: boolean | null }>
+  | Readonly<{ tipo: 'pausa'; recebimentoId: string; pausaId: string; decisao: string | null; inicio: string | null; fim: string | null }>
+type FalhaControleRecebimento = Readonly<{ ok: false; status: 400 | 403 | 404 | 503; codigo: string; mensagem: string }>
+export type ResultadoControleRecebimento = Readonly<{ ok: true; dados: Record<string, unknown> }> | FalhaSessao | FalhaControleRecebimento
+export type CapacidadeControleRecebimento = Readonly<{
+  identidade: Extract<ResultadoSessaoConfiavel, { ok: true }>; executar: () => Promise<ResultadoControleRecebimento>
+}>
+type ResultadoCallbackControle<T> = Readonly<{ ok: true; valor: T }> | FalhaSessao | FalhaControleRecebimento
+const falhaControle = (): FalhaControleRecebimento => Object.freeze({ ok: false, status: 503, codigo: 'PT503', mensagem: 'controle_indisponivel' })
+function copiarControleRecebimento(c: ComandoControleRecebimento): ComandoControleRecebimento | null {
+  if (!registro(c) || !uuidValido(c.recebimentoId)) return null
+  if (c.tipo === 'timer' && chaves(c, ['tipo','recebimentoId','rodando']) && (c.rodando === null || typeof c.rodando === 'boolean')) {
+    return Object.freeze({ tipo: 'timer', recebimentoId: c.recebimentoId.toLowerCase(), rodando: c.rodando })
+  }
+  if (c.tipo === 'pausa' && chaves(c, ['tipo','recebimentoId','pausaId','decisao','inicio','fim']) && uuidValido(c.pausaId)
+    && [c.decisao,c.inicio,c.fim].every(v => v === null || typeof v === 'string')) {
+    return Object.freeze({ tipo: 'pausa', recebimentoId: c.recebimentoId.toLowerCase(), pausaId: c.pausaId.toLowerCase(), decisao: c.decisao, inicio: c.inicio, fim: c.fim })
+  }
+  return null
+}
+const ERROS_CONTROLE = new Set(['campo_ausente','recebimento_fechado','decisao_invalida','pausa_ausente','inicio_ausente','fim_ausente','inicio_invalido','fim_invalido','ordem_invalida','periodo_fora_janela'])
+async function enviarControleRecebimento(token: string, exp: number, config: ConfigLab, comando: ComandoControleRecebimento): Promise<ResultadoControleRecebimento> {
+  if (!configurarLab()) return falhaControle()
+  if (!expValida(exp)) return negar(401) as FalhaSessao
+  const rpc = comando.tipo === 'timer' ? 'controlar_timer_recebimento_com_continuidade' : 'revisar_pausa_recebimento_com_continuidade'
+  const args = comando.tipo === 'timer' ? { p_recebimento: comando.recebimentoId, p_rodando: comando.rodando }
+    : { p_recebimento: comando.recebimentoId, p_pausa: comando.pausaId, p_decisao: comando.decisao, p_inicio: comando.inicio, p_fim: comando.fim }
+  try {
+    const corpo = JSON.stringify(args)
+    const transporte: typeof fetch = (input, init) => {
+      const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url), h = new Headers(init?.headers)
+      if (!configurarLab() || !expValida(exp) || url.origin !== config.url || url.pathname !== '/rest/v1/rpc/' + rpc || url.search || url.username || url.password || url.hash
+        || init?.method !== 'POST' || init.body !== corpo || h.get('Authorization') !== 'Bearer ' + token || h.get('apikey') !== config.chavePublica) throw Error('controle_nao_confirmado')
+      return fetch(input, { ...init, redirect: 'error' })
+    }
+    const client = criarClienteRpc(config.url, config.chavePublica, { accessToken: async () => token,
+      auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false }, global: { fetch: transporte } })
+    const { data, error, status } = await client.rpc(rpc, args)
+    if (!configurarLab()) return falhaControle()
+    if (!expValida(exp)) return negar(401) as FalhaSessao
+    if (error) {
+      if (status === 403 && error.code === 'PT403') return Object.freeze({ ok: false, status: 403, codigo: 'PT403', mensagem: 'acesso_negado' })
+      if (status === 404 && error.code === 'PT404') return Object.freeze({ ok: false, status: 404, codigo: 'PT404', mensagem: 'recebimento_ausente' })
+      if (status === 400 && error.code === 'PT400' && ERROS_CONTROLE.has(error.message)) return Object.freeze({ ok: false, status: 400, codigo: 'PT400', mensagem: error.message })
+      return falhaControle()
+    }
+    if (!registro(data)) return falhaControle()
+    return Object.freeze({ ok: true, dados: data })
+  } catch { return falhaControle() }
 }

@@ -27,6 +27,11 @@ export function criarVerificadorPermissoesRecebimento(escopo: EscopoTemporalRece
       && (!leitor || chave !== 'recebimento.conferir' || rota !== '/recebimento/[id]')) {
       return NextResponse.json({ error: 'Acesso temporal não confirmado' }, { status: 503 })
     }
+    if (acesso.temporal.modo === 'controle_sql' && (!leitor || rota !== '/recebimento/[id]'
+      || (escopoFixado.tipo === 'timer_sql' ? chave !== 'recebimento.timer_operar'
+        : escopoFixado.tipo === 'pausa_sql' ? chave !== 'recebimento.tempo_revisar' : true))) {
+      return NextResponse.json({ error: 'Acesso temporal não confirmado' }, { status: 503 })
+    }
     if (!acesso.migracao) return null
     const gates = { ...gatesConsulta(acesso.temporal.horarioValidado), whitelist:{aplica:true as const,permitido:isMaticEmail(acesso.email)} }
     return acesso.migracao.exigir(chave,gates,{modulo:'recebimento',rota})

@@ -41,3 +41,16 @@ it('précheckdelta_sql nãoafirmahorárioTRUE e fica restritoàcaprota/leitor6',
  expect(await criarVerificadorPermissoesRecebimento(escopo,leitor)('recebimento.conferir','/recebimento/[id]')).toBe(null);expect(exigir).toHaveBeenCalledWith('recebimento.conferir',{whitelist:{aplica:true,permitido:true}},{modulo:'recebimento',rota:'/recebimento/[id]'})
  exigir.mockClear();for(const[chave,rota]of [['recebimento.finalizar','/recebimento/[id]'],['recebimento.sku_editar','/recebimento/produtos']] as const){expect((await criarVerificadorPermissoesRecebimento(escopo,leitor)(chave,rota))?.status).toBe(503)}expect((await criarVerificadorPermissoesRecebimento(escopo)('recebimento.conferir','/recebimento/[id]'))?.status).toBe(503);expect(exigir).not.toHaveBeenCalled()
 })
+
+it.each(['timer_sql','pausa_sql'] as const)('précheck %s exige capacidade exata, rota e leitor, sem declarar janela permitida',async tipo=>{
+ temporal.enabled.mockReturnValue(true);temporal.autorizar.mockResolvedValue({ok:true,modo:'controle_sql',horarioValidado:false})
+ const leitor={} as never,escopo={tipo,recebimentoId:'00000000-0000-4000-8000-000000000005'},chave=tipo==='timer_sql'?'recebimento.timer_operar':'recebimento.tempo_revisar'
+ expect(await criarVerificadorPermissoesRecebimento(escopo,leitor)(chave,'/recebimento/[id]')).toBe(null)
+ expect(exigir).toHaveBeenCalledWith(chave,{whitelist:{aplica:true,permitido:true}},{modulo:'recebimento',rota:'/recebimento/[id]'})
+ exigir.mockClear()
+ expect((await criarVerificadorPermissoesRecebimento(escopo,leitor)('recebimento.finalizar','/recebimento/[id]'))?.status).toBe(503)
+ expect((await criarVerificadorPermissoesRecebimento(escopo,leitor)(tipo==='timer_sql'?'recebimento.tempo_revisar':'recebimento.timer_operar','/recebimento/[id]'))?.status).toBe(503)
+ expect((await criarVerificadorPermissoesRecebimento(escopo,leitor)(chave,'/recebimento'))?.status).toBe(503)
+ expect((await criarVerificadorPermissoesRecebimento(escopo)(chave,'/recebimento/[id]'))?.status).toBe(503)
+ expect(exigir).not.toHaveBeenCalled()
+})

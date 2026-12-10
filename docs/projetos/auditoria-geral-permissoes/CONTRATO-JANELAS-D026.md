@@ -603,3 +603,22 @@ aprovado com duas escritas/duas auditorias próprias, negativas de ator/ACL e
 limpeza independente zero. Auth HTTP do candidato A7 continua em preparação;
 não é aplicação/publicação A7 em PROD nem consumidor deste contrato.
 [Pós-DDL DEV da compatibilidade](verificacoes-role-status-path-dev-d026.json).
+
+### Checkpoint posterior: protótipo SQL de recibo, sem consumidor
+
+O commit87f53b9e2 integra somente três arquivos de laboratório descartável.
+Root executou53casos no PostgreSQL17.5/PGlite; peerRO não encontrou bloqueios.
+A ponte deriva o par Auth/sessão do próprio JWT simulado e recusa GUCs
+ambíguas; não concede SELECT de Auth ao cliente/serviço. O wrapper INVOKER
+reutiliza a RPC canônica de conferência sem alterar corpo/ACL/config.
+Um trigger exclusivamente LAB deriva o recibo de efeito real OLD/NEW ±1,
+com agregado validado no commit, auditoria atômica e replay sem novo delta
+ou início. GUC de comando não prova que o DML passou pelo wrapper.
+
+Esses53casos são separados da geral3fb/6.395. Auth, relógio e whitelist são
+fixtures; somente uma conexão foi usada. Assinatura/issuer/gateway, getUser
+fresco, transporte do mesmo JWT, gates HTTP e concorrência nativa continuam
+sem homologação neste protótipo. A origem inicial contempla apenas janela
+de perfil; não integra ampliações, consumidores ou retomada entre sessões.
+Nenhuma migration, trigger remoto, grant real, cron ou guard operacional foi
+alterado. [Prova do protótipo](verificacoes-recibo-conferencia-prototipo-d026.json).

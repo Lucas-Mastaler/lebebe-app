@@ -296,8 +296,16 @@
     "secretsIncluded": false
   },
   "releaseAfterA7": {
-    "state": "REBASE_QA_PREVIEW_PREFLIGHT_PENDENTES",
+    "state": "MAIN_MERGED_DEPLOYMENT_BUILDING",
     "productionBase": "52039856e980b9c802c59336bd0802935cf8a7ff",
-    "noProductionEmailSent": true
+    "noProductionEmailSent": true,
+    "candidate": "22354eed2e46b3153b15c90a78aa5ec5dfb6d524",
+    "tree": "178b8c8c97460b70d659783481fcc2b7e9e5bc8f",
+    "pr": 13,
+    "merge": "51b41f142fcc04633a2c56b076c202784bffe96a",
+    "deployment": "dpl_3Y8zitYQiJPRXGJGgEgjTfUjRZBv",
+    "qaProof": "verificacoes-release-a3-d026.json",
+    "testsPassed": 4835,
+    "published": false
   }
 }

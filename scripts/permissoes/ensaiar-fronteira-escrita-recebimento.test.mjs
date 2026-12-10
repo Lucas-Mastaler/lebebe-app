@@ -113,6 +113,31 @@ if (process.argv.includes('--emit-fixture')) {
     await deny(() => rows('select * from auth.sessions'), '42501');
     await clock(corte); assert.equal((await rows('select count(*)::integer n from public.recebimentos'))[0].n, 1);
   });
+  it('wrapper6 divergente aborta LAB antes do DDL e rollback preserva catalogo/dados', async () => {
+    const isolado = new Factory();
+    const assinatura = 'public.conferir_delta_recebimento_com_continuidade(uuid,uuid,uuid,uuid,integer,integer)';
+    const catalogo = `select jsonb_build_object(
+      'funcoes',(select jsonb_agg(pg_get_functiondef(p.oid) order by p.oid) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname in('public','recebimento_continuidade_privado','recebimento_fronteira_lab')),
+      'relacoes',(select jsonb_agg(to_jsonb(c) order by c.oid) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname in('public','recebimento_continuidade_privado','recebimento_fronteira_lab')),
+      'triggers',(select jsonb_agg(to_jsonb(t) order by t.oid) from pg_trigger t where t.tgrelid in('public.recebimentos'::regclass,'public.recebimento_itens'::regclass,'public.recebimento_item_volumes'::regclass)),
+      'volume',(select to_jsonb(v) from public.recebimento_item_volumes v),
+      'comandos',(select count(*) from recebimento_continuidade_privado.comandos),
+      'auditoria',(select count(*) from recebimento_continuidade_privado.auditoria)) estado`;
+    try {
+      const fixture = sqlFixture(), inicioLab = fixture.indexOf("select set_config('lebebe.laboratorio_descartavel','fronteira-d028',false);");
+      assert.ok(inicioLab > 0);
+      await isolado.exec(fixture.slice(0, inicioLab));
+      assert.equal((await isolado.query('select md5(replace(prosrc,chr(13),\'\')) h from pg_proc where oid=$1::regprocedure', [assinatura])).rows[0].h, '7dd908dbc283279e22226fddc7430018');
+      await isolado.exec(`create or replace function ${assinatura.replace('(uuid,uuid,uuid,uuid,integer,integer)', '(p_contexto uuid,p_comando uuid,p_recebimento uuid,p_item uuid,p_volume integer,p_delta integer)')}
+        returns jsonb language plpgsql security invoker set search_path='' as $$begin return '{"status":"fixture_outra_versao"}'::jsonb;end$$;`);
+      const antes = (await isolado.query(catalogo)).rows[0].estado;
+      await isolado.exec("begin;select set_config('lebebe.laboratorio_descartavel','fronteira-d028',true)");
+      try { await assert.rejects(() => isolado.exec(lab), error => error.code === 'P0001' && error.message === 'Wrapper6 de continuidade incompatível com esta LAB'); }
+      finally { await isolado.exec('rollback'); }
+      assert.deepEqual((await isolado.query(catalogo)).rows[0].estado, antes);
+      assert.equal((await isolado.query("select to_regnamespace('recebimento_fronteira_lab') n")).rows[0].n, null);
+    } finally { await isolado.close(); }
+  });
   it('wrapper6 bodyso1PERFORMextra; reader/ator/fontes historicas preservados', async () => {
     const source = read('supabase/migrations/20261210132852_continuidade_delta_normal_recebimento.sql');
     const at = source.indexOf('function public.conferir_delta_recebimento_com_continuidade('), start = source.indexOf('as $$', at) + 5;

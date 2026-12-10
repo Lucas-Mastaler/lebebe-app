@@ -7,6 +7,8 @@
 do $preflight$ begin
  if current_setting('lebebe.laboratorio_descartavel',true) is distinct from 'fronteira-d028' then raise exception 'Somente LAB descartavel explicitamente marcado';end if;
  if current_user<>'postgres' or to_regnamespace('recebimento_fronteira_lab') is not null then raise exception 'LAB owner/ausencia nao confirmados';end if;
+ if (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid=to_regprocedure('public.conferir_delta_recebimento_com_continuidade(uuid,uuid,uuid,uuid,integer,integer)'))
+  is distinct from '7dd908dbc283279e22226fddc7430018' then raise exception 'Wrapper6 de continuidade incompatível com esta LAB';end if;
  if (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.conferir_recebimento_item(uuid,uuid,integer,integer)'::regprocedure)<>'8f1deb18dcc24b6876a6eee2f3a3df4b'
   or (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='recebimento_continuidade_privado.ator_atual()'::regprocedure)<>'7ad9d06e7385955fad38bbd16da47977' then raise exception 'Fontes canonicamente revistas divergentes';end if;
 end $preflight$;

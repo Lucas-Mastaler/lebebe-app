@@ -305,3 +305,119 @@ Persistência/adapters ainda necessários:
 Os testes desta etapa são funções/fixtures locais com factory de transporte
 proibida. Integração, concorrência, persistência, cron, Auth real, browser e
 funcionários permanecem fora desse checkpoint; não é ativação nem release.
+
+## Proposta local — persistência individual, sem consumidor
+
+O novo pacote `20261210033629_ampliacoes_individuais_horario_temporarias.sql`
+foi gerado por `supabase migration new`. É uma proposta aditiva local; não foi
+aplicado remotamente por este agente. Não contém seed, bootstrap, grants para
+funcionários, capability nova, policy, tabela ou trigger novo. O avaliador puro
+e os consumidores/core/cron permanecem congelados e sem integração com o pacote.
+
+O preflight MCP somente leitura confirmou, em DEV e PROD, zero linhas em
+`app_janelas_acesso_usuario`, as nove colunas antigas e a ausência dos cinco
+campos propostos. A tabela já tem RLS, sem acesso direto `anon/authenticated`;
+`service_role` conserva CRUD existente. `usuario_id` referencia o UUID público
+de `usuarios_permitidos`, com `ON DELETE CASCADE` já existente; nenhum UUID de
+`auth.users` pode ser presumido equivalente. A auditoria existente é
+`app_auditoria_permissoes`, com ator/alvo referenciando usuários públicos e
+`NO ACTION`. O trigger existente de `updated_at` só atribui `NEW.updated_at` e
+retorna `NEW`: ao contrário da pendência CON-001 acima, seu corpo não resolve
+tabela sem schema. DEV fixa `search_path`; PROD não fixa. O ensaio deve cobrir
+ambas as configurações, sem alterar o trigger real nem copiar identidades reais.
+
+Os campos propostos são `vigencia_inicio date`, `vigencia_fim date`,
+`autorizado_por uuid`, `autorizado_em timestamptz` e `revogado_em timestamptz`.
+Todos são nullable para manter linhas legadas intactas. A constraint admite
+vigência/autorização inteiramente NULL ou inteiramente preenchida e ordenada;
+um subconjunto preenchido é inválido. NULL completo nunca é concessão. Revogar
+legado apenas o retira: não fabrica período nem autorizador. A nova FK do
+autorizador usa `RESTRICT`, conforme D-026; a FK antiga do usuário não é alterada.
+Toda mutação nova gera auditoria cujo alvo/ator também impede DELETE comum
+referenciado. A aplicação continua usando desativação; purga legal controlada
+não é implementada ou homologada neste pacote.
+
+Assinaturas propostas, ambas `SECURITY INVOKER`, `search_path=''` e EXECUTE
+somente `service_role`. `TimeZone='UTC'` estabiliza timestamps/revisão entre
+conexões; o cálculo de vigência continua usando BRT explicitamente:
+
+- `consultar_ampliacoes_horario_usuario(p_ator uuid, p_usuario uuid)` retorna
+  snapshot/revisão. Revalida ator ativo no banco; permite próprio usuário ou
+  superadmin ativo lendo outro usuário. Só o leitor SA pode examinar alvo
+  inativo. O snapshot inclui as linhas legadas/inativas para diagnóstico/origem,
+  marcando `contrato_temporal_completo` e `vigente`. Expiração é calculada com
+  relógio do banco em BRT, data inclusiva, hora `[início,fim)`, dias e estado
+  atual de usuário/perfil. Ler não modifica linhas nem produz auditoria.
+- `operar_ampliacao_horario_usuario(p_ator uuid, p_usuario uuid,
+  p_operacao text, p_janela uuid, p_dados jsonb, p_revisao_esperada text)` aceita
+  `criar`, `alterar` ou `revogar`. Revalida superadmin ativo no banco e exige
+  usuário/perfil ativo para conceder/editar. Revogar continua possível se alvo
+  ou perfil estiver inativo/ausente. A revisão SHA-256 é obrigatória; relógio e
+  flags calculadas não entram no hash. Lock ordenado de usuários, vínculo,
+  perfil e linhas por ID serializa writers deste contrato. Revisão antiga
+  gera SQLSTATE `40001`, inclusive após resposta perdida, sem segundo evento.
+
+O JSON de criar/editar aceita somente `diasSemana`, `horaInicio`, `horaFim`,
+`vigenciaInicio` e `vigenciaFim`; rejeita campos de identidade, autorizador,
+estado, relógio ou timezone enviados no body. UUID de janela é definido pelo
+caller confiável, sem tomar posse de ID de outro alvo. O servidor futuro deverá
+validar Auth e mapear email/usuário público antes da chamada: **`p_ator` nunca
+vem de body/query/claim não verificado**. EXECUTE serviço não transforma esta
+RPC em autenticação de sessão. Não há endpoint individual existente que possa
+ser simplesmente substituído: o inventário encontrou apenas leitura antiga em
+`/api/me/permissoes`; a administração de janelas de **perfil** usa guard SA ativo
+em `/api/superadmin/perfis/[id]/janelas`. Este pacote não cria endpoint nem
+alarga delegação com base no guard de usuários de outro fluxo.
+
+Criar/editar obtém autorizador e instante no banco, mantém ID na edição e
+audita antes/depois na mesma transação. A edição normal de datas/horas não
+equivale a revogação retroativa; o futuro recibo de comando aceito deverá
+preservar o período/snapshot histórico como descrito acima. Revogar marca
+`ativo=false` e `revogado_em` e não permite reativar o mesmo ID por edição.
+Nova concessão após revogação exige novo ID, para não ressuscitar origens de
+continuidade antigas. Repetição de revogação já concluída com revisão atual é
+sem efeito/sem segunda auditoria; revisão antiga segue conflito explícito.
+Falha de escrita ou INSERT da auditoria reverte integralmente a operação.
+Essas garantias abrangem as duas RPCs; não tornam DML direto de serviço/admin
+em outro protocolo auditado ou submetido à revisão. O CRUD de serviço existente
+é preservado e nenhum writer individual antigo foi localizado neste recorte.
+
+O snapshot ainda não é decisão de módulo/domínio e não substitui whitelist,
+sigilo, unidades, autoria, prazo, estado ou capacidades. O adapter futuro deve
+validar e normalizar tipos do banco para o contrato puro, diferenciar falha de
+leitura/ausência e carregar origens históricas sem filtrar apenas vigentes.
+Não há contexto/recibo persistido, TTL, backfill, consumo em middleware/cron,
+horas extras atribuídas ou ativação de permissões reais.
+
+Ensaio executado em `src/lib/auth/ampliacoes-horario-persistencia.test.ts`:
+PostgreSQL descartável, fixtures locais sem Auth, ACL/RLS/table/trigger mínimos
+comparáveis ao preflight; falha injetada em escrita e auditoria; controle de
+revisão serializado; leitura própria/SA; NULL legado; revogação/expiração;
+rollback final com zero linhas próprias/auditoria. PGlite em uma sessão não
+prova disputa real entre duas conexões, integridade de SSR/Auth ou operação
+comercial. A versão efetiva do engine deve constar da prova; não se pode
+inferir PostgreSQL 17 pelo nome do caminho do runtime. Aplicação DEV, ensaio
+multi-sessão e pós-check ACL/dados reais continuam sob coordenação central.
+
+Checkpoint local: 61 casos passaram, zero falhas/skips, em PostgreSQL
+18.3 / PGlite 0.5.8 (`server_version_num=180003`), e os mesmos 61 casos passaram
+novamente em PostgreSQL 17.5 / PGlite 0.3.16 (`server_version_num=170005`). O
+runtime 17 foi extraído de pacote npm oficial isolado, com integridade
+SHA-512/SHA-256 verificada pelo outro agente, sem mudar dependências do app.
+Isso aproxima a versão principal, mas não equivale a DEV 17.12 ou PROD 17.6.
+TypeScript escopado e lint do teste passaram. Não chamar o runtime inicial 18
+de PostgreSQL 17 nem somar as duas execuções como 122 casos distintos.
+Um teste dirigido reproduziu conflito CAS falso ao trocar somente o timezone
+da conexão; fixar UTC na serialização das duas RPCs corrigiu a causa, mantendo
+BRT explícito na vigência. A falha inicial e a repetição completa aprovada foram
+preservadas em provas locais ignoradas. Nenhuma suíte geral/build deste pacote,
+sessão Auth real ou operação após cutoff foi validada por essa bateria.
+
+Reversão: sem consumidor, interromper a integração futura é suficiente para
+manter o aplicativo antigo. Não apagar colunas/linhas/auditoria para simular
+rollback; se houver concessões futuras, preservar os registros e controlar
+revogação auditada. Eventual retirada de funções exige checar dependências e
+EXECUTE; DROP de campos com histórico não integra esta proposta. Antes de PROD,
+revalidar metadados/FKs/ACL/trigger na fonte de destino, revisar migration e
+ensaiar o engine compatível. Não há aplicação remota ou publicação autorizada
+ao agente desta frente.

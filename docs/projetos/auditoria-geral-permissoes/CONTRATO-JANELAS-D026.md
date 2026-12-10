@@ -1,11 +1,27 @@
 # D-026 — Contrato técnico de horários e continuidade
 
-09/12/2026. Investigação e plano, **sem implementação de runtime ou DDL**.
+Contrato evolutivo D-026. O levantamento original abaixo era investigativo; checkpoints registram a implementação posterior. Produção permanece em modo legado.
 Worktree `codex/janelas-d026`, base `f22d40b2acb7a3421a464e6a1c18e83f0cf7495f`.
 A decisão humana vigente foi lida em `DECISOES.md` e `ESCOPO.md` do checkout
 primário: D-026 resolve D-004. Esses registros atualizados ainda não pertencem
 ao commit-base desta worktree; suas versões históricas aqui não reabrem a decisão.
 Este contrato complementa o projeto existente, sem substituir seu PLANO/STATUS.
+
+## Piloto consumido de delta — checkpoint vigente
+
+917cab879/bf7fc7f0a/ea324b705 integram o guard de ampliações sob flag DEV, cliente/HTTP/SAMEJWT e núcleo SQL aditivo desligado. Cada intenção deliberada recebe novo commandId; operationContextId permanece estável por ator, sessão Auth, recebimento e etapa conferencia_delta_normal. IDs do cliente são referências. GET, montagem e polling não criam nem renovam contexto.
+
+As RPCs conferir_delta_recebimento_com_continuidade e consultar_comando_delta_recebimento recebem p_contexto, p_comando, p_recebimento, p_item, p_volume e p_delta. O mutador INVOKER preserva a canônica. O trigger de efeito cria contexto, recibo e auditoria na transação; o agregado é validado no COMMIT. Configuração privada inicia OFF, com epoch monotônico. Quando ON, fechar/cancelar encerra contextos permanentemente; falha dessa auditoria reverte o fechamento. Esse comportamento adicional está desativado por padrão.
+
+Origem: perfil OU ampliação; mesma sessão, perfil, entidade e etapa. Novos comandos do contexto aceito podem continuar após o corte. Expiração natural não revoga o aceite; revogação, encerramento e epoch inválido negam. Horário, exp e not_after são conferidos no instante de aceite após classificação e locks.
+
+O snapshot canônico precisa estar em legado: comparação/aplicação retornam PT503 no piloto, sem duplicar o resolvedor SQL nem ignorar capacidade. O guard TS mantém whitelist e recebimento.conferir. Superadmin conserva o protocolo antigo e seu bypass de horário. Bulk e OS permanecem legados. A classificação preserva VOLUME com/sem SKU, associação OS e normalização JS.
+
+O DTO correlaciona seis referências, fingerprint, resultado e efeito_novo. Novo efeito é true; replay/getter são false. Timer best-effort somente após novo COMMIT, fora da transação. Recibo comprova execução, mas não é o estado atual: após confirmá-lo, a UI consulta o agregado atual. Ausência/erro preserva IDs pendentes e bloqueio. Reload carrega metadados sem inferir commit; storage inválido não dispara envio.
+
+Validações dos recortes: guard 127 focais Root, consumidor 324, núcleo 54 SQL PG17.5 e browser 18 desktop/mobile, com revisões sem pendências. Root inspecionou duas capturas. Geral/build da integração em curso. Backend/Auth do browser são simulados. Nenhuma flag foi habilitada e o SQL core não foi aplicado neste checkpoint. [Prova](verificacoes-continuidade-consumidor-d026.json).
+
+Antes de rollout faltam Auth/cadastro Matic DEV legítimos, concorrência nativa/contenção, cron seletivo, middleware, retomada da página e auxiliares. Contexto obsoleto após rollback/reativação requer recuperação sem liberar incerto ou perder continuidade válida por uma rejeição de quantidade. Não inventar TTL, desabilitar cron ou abrir prefixos de API para contornar gates. D-027 alinhou apenas a whitelist DEV; nenhuma identidade Matic foi criada.
 
 ## Decisão preservada
 

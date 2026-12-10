@@ -1,0 +1,424 @@
+{
+  "integratedSource": "ea324b7059107155543356fbff2570276ccfc120",
+  "state": "INTEGRADO_QA_GERAL_EM_CURSO_DESLIGADO",
+  "consumerOrigin": "5097417961a189d064ea31f0d579250fb7bdbc3b",
+  "consumerIntegration": "bf7fc7f0a",
+  "coreOrigin": "6d0e21278c476a0ed72d615642f2716fdacd6b66",
+  "coreIntegration": "ea324b705",
+  "browserOrigin": "203aaba6f740865c0b4d97d3802b3cb48c17a90f",
+  "browserIntegration": "e456188e9",
+  "consumerProof": {
+    "commit": "5097417961a189d064ea31f0d579250fb7bdbc3b",
+    "base": "b7398aa7e348bbbb22fa8213f757f1316e9173b8",
+    "paths": [
+      {
+        "path": "src/app/api/recebimento/[id]/item/[itemId]/volume/[volumeNumero]/route.ts",
+        "gitLfSha256": "8e40b2797f0106596234dbdbb5a200484d583c8fbdf2560efb201368883477de",
+        "normalizedWorkingSha256": "8e40b2797f0106596234dbdbb5a200484d583c8fbdf2560efb201368883477de"
+      },
+      {
+        "path": "src/app/recebimento/[id]/PageClient.tsx",
+        "gitLfSha256": "9c73390e17b3492b2bfdce246da875868fdc2ca1bb087e7befac95dd56a5a9d1",
+        "normalizedWorkingSha256": "9c73390e17b3492b2bfdce246da875868fdc2ca1bb087e7befac95dd56a5a9d1"
+      },
+      {
+        "path": "src/app/recebimento/[id]/page-piloto.test.ts",
+        "gitLfSha256": "d8f690ca5c6e3f360dc30cd2a6f17ade048bd63a5564948db51a8ac3457aaa95",
+        "normalizedWorkingSha256": "d8f690ca5c6e3f360dc30cd2a6f17ade048bd63a5564948db51a8ac3457aaa95"
+      },
+      {
+        "path": "src/app/recebimento/[id]/page.tsx",
+        "gitLfSha256": "1d0eac69557e15ebbf7c74b26fb87acf74654f75f42be04e430b2bb8358219d8",
+        "normalizedWorkingSha256": "1d0eac69557e15ebbf7c74b26fb87acf74654f75f42be04e430b2bb8358219d8"
+      },
+      {
+        "path": "src/lib/auth/matic-auth-callers.test.ts",
+        "gitLfSha256": "3766649b13e084590fc8e65ca2ac2abba3385458c274caac5dff3d316f75e503",
+        "normalizedWorkingSha256": "3766649b13e084590fc8e65ca2ac2abba3385458c274caac5dff3d316f75e503"
+      },
+      {
+        "path": "src/lib/auth/sessao-confiavel.ts",
+        "gitLfSha256": "3b9d8bbd8c83e164cda74ee854331e18cd81307a5492bfe4935bbb9a1ea1c6f5",
+        "normalizedWorkingSha256": "3b9d8bbd8c83e164cda74ee854331e18cd81307a5492bfe4935bbb9a1ea1c6f5"
+      },
+      {
+        "path": "src/lib/auth/sessao-delta-continuidade.test.ts",
+        "gitLfSha256": "d9724939231a450136ab0379c21033d265d3750376330281e17e0522f5c80889",
+        "normalizedWorkingSha256": "d9724939231a450136ab0379c21033d265d3750376330281e17e0522f5c80889"
+      },
+      {
+        "path": "src/lib/recebimento/comando-delta-cliente.test.ts",
+        "gitLfSha256": "f8dd8760a9f4e756f712e4fca6474df4870299af785b0e40a56ff25d624d03d6",
+        "normalizedWorkingSha256": "f8dd8760a9f4e756f712e4fca6474df4870299af785b0e40a56ff25d624d03d6"
+      },
+      {
+        "path": "src/lib/recebimento/comando-delta-cliente.ts",
+        "gitLfSha256": "8c91440f92c1821b712f61a26cbb191aa0450c0e00457c4e2fd001a1da9575f9",
+        "normalizedWorkingSha256": "8c91440f92c1821b712f61a26cbb191aa0450c0e00457c4e2fd001a1da9575f9"
+      },
+      {
+        "path": "src/lib/recebimento/conferencia-volumes-piloto.test.ts",
+        "gitLfSha256": "6b6878068b6367e5407a536575099c70a09c7bae0b1653403ee30f97142da581",
+        "normalizedWorkingSha256": "6b6878068b6367e5407a536575099c70a09c7bae0b1653403ee30f97142da581"
+      },
+      {
+        "path": "src/lib/recebimento/conferencia-volumes.test.ts",
+        "gitLfSha256": "861ff9864df969c293bf9fe32dbc74d48ad80e1c172f0a8c8e540dbc41011ef0",
+        "normalizedWorkingSha256": "861ff9864df969c293bf9fe32dbc74d48ad80e1c172f0a8c8e540dbc41011ef0"
+      },
+      {
+        "path": "src/lib/recebimento/conferencia-volumes.ts",
+        "gitLfSha256": "c9f0abf04b51591a0a91eb52f85c98049c3dda78aac205e16e24702f68d0ebc7",
+        "normalizedWorkingSha256": "c9f0abf04b51591a0a91eb52f85c98049c3dda78aac205e16e24702f68d0ebc7"
+      },
+      {
+        "path": "src/lib/recebimento/permissoes-rotas.test.ts",
+        "gitLfSha256": "91cca44a114b8f4446a19ce23a75a7b38af95f9ca85918ed9c176ce06705d815",
+        "normalizedWorkingSha256": "91cca44a114b8f4446a19ce23a75a7b38af95f9ca85918ed9c176ce06705d815"
+      }
+    ],
+    "checks": {
+      "focused": {
+        "pass": 324,
+        "fail": 0,
+        "skip": 0,
+        "files": 9,
+        "new": 99,
+        "regression": 225,
+        "oldSameJwtIntactCases": 93,
+        "log": ".env.consumer-focais-final.log"
+      },
+      "scopedTypescript": {
+        "exit": 0,
+        "log": ".env.consumer-tsc-final.log",
+        "config": ".env.consumer-tsconfig.json"
+      },
+      "lint": {
+        "exit": 0,
+        "files": 13,
+        "errors": 0,
+        "warnings": 9,
+        "baselineWarnings": 9,
+        "log": ".env.consumer-lint-final.log"
+      },
+      "diffcheck": true,
+      "peer": {
+        "reviewer": "comercial_datas",
+        "pendingFindings": 0,
+        "browserCasesPassed": 18,
+        "browserProofPending": false,
+        "browser": {
+          "owner": "comercial_datas",
+          "pass": 18,
+          "fail": 0,
+          "viewports": [
+            1365,
+            390
+          ],
+          "mouseAndMobileTap": true,
+          "pageErrors": 0,
+          "egress": 0,
+          "sourceHead": "5097417961a189d064ea31f0d579250fb7bdbc3b",
+          "sourceHashParity13": true,
+          "script": "C:/Users/lebeb/.codex/worktrees/lebebe-recebimento-fechamento-local-d026/le-bebe/scripts/recebimento/validar-continuidade-delta-browser.mjs",
+          "scriptSha256": "2142f36aef5d85cd5fd96fbc8f670857ff6f9d7aa7d8f0027292bb5c9d69bbcb",
+          "proof": "C:/Users/lebeb/.codex/worktrees/lebebe-recebimento-fechamento-local-d026/le-bebe/node_modules/.cache/continuidade-delta-browser/proof.json",
+          "proofSha256": "c38f014b3643da1250afc56c62a893a15ddc7740c4e433c3aa4349451c5cf8b4",
+          "deliverySha256": "f5069ae65ee9ce292a09feef56498a5443a4db103c344465c3dc84540537253a",
+          "runtime": "Real PageClient/Provider/hook/controller; mocked backend/Auth/whitelist/receipts",
+          "nativeSsrApiSqlAuth": false
+        }
+      },
+      "ui": {
+        "jsxNodes": 335,
+        "jsxIdentical": true,
+        "unchangedNamedFunctions": 29
+      },
+      "legacy": {
+        "conferirVolumesByteIdentical": true,
+        "oldFiveArgsCopierIdentical": true,
+        "oldFiveArgsTransportIdentical": true,
+        "serverOnlyMockFixtureAdditions": 3
+      }
+    },
+    "closedFindings": [
+      {
+        "source": "browser",
+        "finding": "Pending restored before initial metadata load left loading forever",
+        "fix": "Initial GET may populate page without confirming receipt or clearing pending; polling stays guarded",
+        "initialProof": "Owner preserves proof-reload-antes.json and both screenshots"
+      },
+      {
+        "source": "Root review",
+        "finding": "SafeInteger could exceed PostgreSQL int4 and make reconciliation permanently invalid",
+        "fix": "Pilot route/core/controller reject above2147483647 before Auth/transport/UUID persistence; legacy unchanged",
+        "tests": 10
+      }
+    ],
+    "effects": {
+      "remoteDdl": 0,
+      "remoteDml": 0,
+      "nativeAuth": 0,
+      "providerEffects": 0,
+      "push": 0,
+      "wholeAppQa": 0
+    },
+    "limits": [
+      "ENV and DB opt-in OFF by default; production remains legacy; superadmin remains legacy.",
+      "Native Matic positive unavailable because no legitimate DEV whitelist match; no whitelist/grant changes.",
+      "Initial metadata/aggregate never proves command acceptance; absent receipt stays indeterminate without automatic delta replay.",
+      "Timer activity remains best-effort outside the domain/receipt transaction and runs only after efeito_novo=true.",
+      "Browser backend/Auth are mocks; no native multi-session/logout timing or global enforcement across bulk/OS/other writers claimed.",
+      "Global build/full-suite reserved for Root integration."
+    ]
+  },
+  "coreProof": {
+    "base": "b7398aa7e348bbbb22fa8213f757f1316e9173b8",
+    "sourceHashes": {
+      "supabase/migrations/20261210132852_continuidade_delta_normal_recebimento.sql": "6b5e4f691c7f20d5249b2a18a8bf56dd563ca955f9fef1a0e68c642454e03235",
+      "src/lib/recebimento/continuidade-delta-normal-sql.test.ts": "e3048855acee7c82f61176273ad4e2ccda052e6e1da9912a7324c5987ccbb920"
+    },
+    "objetivo": "Piloto consumível de continuidade delta unitário normal, configuração DB+ENV desligada por padrão",
+    "qa": {
+      "sql": {
+        "passed": 54,
+        "failed": 0,
+        "skips": 0,
+        "files": 1,
+        "log": ".env.continuidade-core-test.log",
+        "sha256": "08f2dd5d1a394ce1336e27c832fd5e10a718342f1129e4c36fdf96f2a35ea79f",
+        "engine": "PostgreSQL17.5-WASM",
+        "version_num": 170005,
+        "runtime": "C:/workspace/permissoes-pg17-d026/runtime/package/dist/index.js",
+        "package": "@electric-sql/pglite0.3.16"
+      },
+      "typescript": {
+        "exit": 0,
+        "scope": ".env.continuidade-core-tsconfig.json",
+        "log": ".env.continuidade-core-tsc.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "lint": {
+        "exit": 0,
+        "errors": 0,
+        "warnings": 0,
+        "files": 1,
+        "log": ".env.continuidade-core-lint.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "diffCheck": 0
+    },
+    "contrato": {
+      "ids": "operationContextId estável por ator/Auth/sessão/perfil/recebimento/etapa; commandId novo por intenção.",
+      "origens": [
+        "perfil",
+        "ampliacao"
+      ],
+      "SA": "Protocolo legado, não aplica piloto; envelope manualPT503 antes de exigir perfil/mint.",
+      "efeitoNovo": "true somente resposta do novo efeito; false no replay/getter; não persiste um boolean histórico true.",
+      "config": "OFF epoch1; transiçõesOFF/ON incrementam epoch. Contextos anteriores não ressuscitam.",
+      "fechamento": "Trigger parent DBON encerra contexto permanentemente e audita na mesmaTX; falha reverte status. OFF não escreve contexto, epoch invalida.",
+      "canonico": "Corpo/ACL/config da conferir_recebimento_item preservados e comparados antes/depois. RPCs novas INVOKER authenticated-only; privadosDEF ownpair; nenhum grant emAuth.",
+      "gates": "Snapshot canônico via owner, só legado suportado; comparacao/aplicacao/missing→PT503. TS continua autoridade de capacidade; body não carrega booleans de autorização."
+    },
+    "semanticaNormal": "JS trimECMAScript+ASCIIzeros semcasefold; wordboundaryASCII; OS apenasNFeassociada; VOLUME sóavulso comSKUreftruthy; VOLUMEsemSKU, codigoNULL/NIausente normais.",
+    "limites": [
+      "Uma conexãoPGlite17.5; não prova concorrência nativaDEV17.12/PROD17.6 ou Auth/JWT real.",
+      "Auth/GUCs/clock/whitelist são fixtures locais; snapshot central e canônica usam corpos reais do repo.",
+      "Histórico no momento daQA: DEV0matchingMatic. Atualização factualRoot posterior D027 applied20261210135955: commonCODE×DB2; Authmatching0/public0. PositivoAuthreal continua pendente; não criadas identidades ou grants nesta frente.",
+      "SQL normalidade é snapshot no aceite; não serializa todos writersSKU/importação.",
+      "FORUPDATE no módulo/perfil é ponto de serialização; contenção/escala requer ensaio nativo antesPROD.",
+      "Bulk/OS/finalizar/timer seguem contratos legados; não há consumidor cron/middleware/restore-page.",
+      "PROD não tem5campos ampliação: pré-requisito de schema próprio, sem apply por arrasto.",
+      "Nenhum TTL/backfill/transferência de sessão. Histórico de recibo não é snapshot atual do item."
+    ],
+    "efeitos": {
+      "AuthReal": 0,
+      "HTTPReal": 0,
+      "DBReal": 0,
+      "DDLRemoto": 0,
+      "push": 0,
+      "publicacao": 0
+    },
+    "historicoQA": [
+      "1ºharness esperava triggerimutável comoauthenticated; ACL42501 precede trigger, teste corrigido paraowner.",
+      "Triggerimutável compartilhado referenciava camposOLD de outra tabela; engine42703 reproduzido e corrigido comIFnested.52finais/0.",
+      "Acrescentado check exp/not_after no MESMO instante de aceite pós-classificação, sem expor Auth;54 finais incluindo2casos com contexto prévio e clock avançado durante classificação."
+    ],
+    "consumer": "Pedidos implementa transporteSAMEJWT6args/HTTP/client em WT própria; nenhum dos seusJS alterado nesta frente.",
+    "commit": "6d0e21278c476a0ed72d615642f2716fdacd6b66",
+    "peer": {
+      "agente": "comercial_datas",
+      "achados": 0,
+      "hashesConferidos": true,
+      "execucaoDoPeer": false,
+      "rootLeuSQL": true
+    },
+    "gitBlobs": {
+      "supabase/migrations/20261210132852_continuidade_delta_normal_recebimento.sql": {
+        "blob": "665438dd1685fdf2abfbe14835ec0ce12e3ee36d",
+        "sha256LF": "6b5e4f691c7f20d5249b2a18a8bf56dd563ca955f9fef1a0e68c642454e03235"
+      },
+      "src/lib/recebimento/continuidade-delta-normal-sql.test.ts": {
+        "blob": "8010e7e4791bae49dd73384a31c1107013920276",
+        "sha256LF": "e3048855acee7c82f61176273ad4e2ccda052e6e1da9912a7324c5987ccbb920"
+      }
+    }
+  },
+  "browserProof": {
+    "sourceCommit": "5097417961a189d064ea31f0d579250fb7bdbc3b",
+    "sourceCommitAtRun": "5097417961a189d064ea31f0d579250fb7bdbc3b",
+    "sourceHashesUnchanged": true,
+    "hashes": [
+      {
+        "path": "src/app/api/recebimento/[id]/item/[itemId]/volume/[volumeNumero]/route.ts",
+        "sha256LF": "8e40b2797f0106596234dbdbb5a200484d583c8fbdf2560efb201368883477de"
+      },
+      {
+        "path": "src/app/recebimento/[id]/PageClient.tsx",
+        "sha256LF": "9c73390e17b3492b2bfdce246da875868fdc2ca1bb087e7befac95dd56a5a9d1"
+      },
+      {
+        "path": "src/app/recebimento/[id]/page.tsx",
+        "sha256LF": "1d0eac69557e15ebbf7c74b26fb87acf74654f75f42be04e430b2bb8358219d8"
+      },
+      {
+        "path": "src/lib/auth/matic-auth-callers.test.ts",
+        "sha256LF": "3766649b13e084590fc8e65ca2ac2abba3385458c274caac5dff3d316f75e503"
+      },
+      {
+        "path": "src/lib/auth/sessao-confiavel.ts",
+        "sha256LF": "3b9d8bbd8c83e164cda74ee854331e18cd81307a5492bfe4935bbb9a1ea1c6f5"
+      },
+      {
+        "path": "src/lib/recebimento/conferencia-volumes.test.ts",
+        "sha256LF": "861ff9864df969c293bf9fe32dbc74d48ad80e1c172f0a8c8e540dbc41011ef0"
+      },
+      {
+        "path": "src/lib/recebimento/conferencia-volumes.ts",
+        "sha256LF": "c9f0abf04b51591a0a91eb52f85c98049c3dda78aac205e16e24702f68d0ebc7"
+      },
+      {
+        "path": "src/lib/recebimento/permissoes-rotas.test.ts",
+        "sha256LF": "91cca44a114b8f4446a19ce23a75a7b38af95f9ca85918ed9c176ce06705d815"
+      },
+      {
+        "path": "src/app/recebimento/[id]/page-piloto.test.ts",
+        "sha256LF": "d8f690ca5c6e3f360dc30cd2a6f17ade048bd63a5564948db51a8ac3457aaa95"
+      },
+      {
+        "path": "src/lib/auth/sessao-delta-continuidade.test.ts",
+        "sha256LF": "d9724939231a450136ab0379c21033d265d3750376330281e17e0522f5c80889"
+      },
+      {
+        "path": "src/lib/recebimento/comando-delta-cliente.test.ts",
+        "sha256LF": "f8dd8760a9f4e756f712e4fca6474df4870299af785b0e40a56ff25d624d03d6"
+      },
+      {
+        "path": "src/lib/recebimento/comando-delta-cliente.ts",
+        "sha256LF": "8c91440f92c1821b712f61a26cbb191aa0450c0e00457c4e2fd001a1da9575f9"
+      },
+      {
+        "path": "src/lib/recebimento/conferencia-volumes-piloto.test.ts",
+        "sha256LF": "6b6878068b6367e5407a536575099c70a09c7bae0b1653403ee30f97142da581"
+      }
+    ],
+    "script": "scripts/recebimento/validar-continuidade-delta-browser.mjs",
+    "scriptSHA": "2142f36aef5d85cd5fd96fbc8f670857ff6f9d7aa7d8f0027292bb5c9d69bbcb",
+    "proof": {
+      "path": "node_modules/.cache/continuidade-delta-browser/proof.json",
+      "sha256": "c38f014b3643da1250afc56c62a893a15ddc7740c4e433c3aa4349451c5cf8b4"
+    },
+    "validation": {
+      "cases": 18,
+      "passed": 18,
+      "failed": 0,
+      "pageErrors": 0,
+      "outsideOriginRequests": 0,
+      "syntaxExit": 0,
+      "lintErrors": 0,
+      "lintWarnings": 0
+    },
+    "regression": {
+      "before": "node_modules/.cache/continuidade-delta-browser/proof-reload-antes.json",
+      "beforeSHA": "ee86a915cecb56ca8d54ab4227b670d58a65e38867a3829081127b227d7486bc",
+      "beforeFailure": "reload pending semGETdetail e Carregando nos2viewports",
+      "after": "reload GETdetailmonta1/5 mantendoIDs/pending/bloqueio; getterconfirmado libera semnovoPOST"
+    },
+    "screenshots": [
+      {
+        "path": "node_modules/.cache/continuidade-delta-browser/ids-390.png",
+        "sha256": "4d536ea6ba66003d7d5424b4289375a60a43f42dad1087725e85392dcab14825"
+      },
+      {
+        "path": "node_modules/.cache/continuidade-delta-browser/lost-ausente-1365.png",
+        "sha256": "0ad13928fbddf270d6c549e0d6d2fa8ef424061507745ef31f216411deabb87a"
+      },
+      {
+        "path": "node_modules/.cache/continuidade-delta-browser/reload-pendente-390.png",
+        "sha256": "71f2377146b36bef3e977d49e5564d8d48e976a0cbe743138806d4c495ab9dc0"
+      },
+      {
+        "path": "node_modules/.cache/continuidade-delta-browser/reload-pendente-1365.png",
+        "sha256": "b48a28591eaaa5fadc6acbfca04d04cca6b2cb91799b0b52ba31910576d0697f"
+      },
+      {
+        "path": "node_modules/.cache/continuidade-delta-browser/reload-390.png",
+        "sha256": "f686a77e68be7576e56dd7b9d1739380047fb756342344fec1ea0c66db6b815d"
+      },
+      {
+        "path": "node_modules/.cache/continuidade-delta-browser/reload-1365.png",
+        "sha256": "30699385d32b85bb93969f6a303fd37802ecff11d05836a62715a7797fbe9acb"
+      }
+    ],
+    "peer": {
+      "runtimeAndContracts": "0pending apósreloadfix9c73390eINT4boundRoot",
+      "sqlSignaturesConfirmedByReceiver": true,
+      "unitOrSqlTestsExecutedByPeer": false,
+      "browserExecutedByPeer": true
+    },
+    "limits": [
+      "Sem Next SSR/Page server/API handlers/SQL/Auth reais",
+      "Props piloto são fixture; flagoff cobre propsnull, não homologação env servidor",
+      "Mount dispara check-inactivity legado; 0POST refere-se a comandos delta, discriminados",
+      "UUID wrapper só observa crypto.randomUUID real na fixture",
+      "Backend/Auth/whitelist/receipt inteiramente simulados; semservidorNext/APIhandlers/SQLnative",
+      "Mobileemulation+touchrealPlaywright; naoaparelhofisico",
+      "Mount0POSTrefere-seadelta; check-inactivitylegadoautomaticodiscriminadoporcaso",
+      "HEAD509741796registradonoencerramento;13hashesverificadosantesedepoisprovarammesmasfontesdurantebateria"
+    ]
+  },
+  "rootVisualReview": {
+    "files": [
+      "reload-pendente-390.png",
+      "lost-ausente-1365.png"
+    ],
+    "passed": true,
+    "synthetic": true
+  },
+  "proofHashes": {
+    "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-consumidor-d026\\le-bebe\\.env.consumer-entrega.json": "e3eb6d6b50b5857c89a20b4e382833b108ce52a2ada4073e1fd1b1a07c45bf21",
+    "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-continuidade-delta-normal-d026\\le-bebe\\.env.continuidade-core-proof.json": "d54b40b87d1dcd1cbd9511410350e501016681704dd225ece3bcc88d717b048b",
+    "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\entrega.json": "f5069ae65ee9ce292a09feef56498a5443a4db103c344465c3dc84540537253a",
+    "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\proof.json": "c38f014b3643da1250afc56c62a893a15ddc7740c4e433c3aa4349451c5cf8b4"
+  },
+  "rootGlobalQA": {
+    "state": "RUNNING",
+    "source": "ea324b7059107155543356fbff2570276ccfc120",
+    "pipeline": ".env.d027-continuidade-piloto-qa.json"
+  },
+  "currentEffects": {
+    "envFlagsEnabled": false,
+    "coreDBMigrationApplied": false,
+    "coreDBConfigurationEnabled": false,
+    "newRealUserPermissions": 0,
+    "productionPublished": false
+  },
+  "remainingGates": [
+    "Auth e cadastro Matic DEV legítimos, sem impersonação",
+    "DDL core somente após QA, preflight fresco e revisão; configuração OFF",
+    "Concorrência nativa e contenção dos locks de módulo/perfil",
+    "Cron, middleware, retomada da página fora do horário e endpoints auxiliares",
+    "Recuperação de contexto obsoleto após rollback sem liberar comando incerto"
+  ]
+}

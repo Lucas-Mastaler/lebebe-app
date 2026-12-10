@@ -119,6 +119,12 @@ Usuárioautorizou “Autorizar somente alinhamento DEV”. Fonte20261210135422 a
 
 PositivoMaticcontinua pendente de autenticação legítima/cadastro operacional autorizado noDEV. Nenhuma conta técnica foi promovida ou usada para representar funcionário; produção não alterada. [Decisão](DECISOES.md) e [prova/reversão](proposta-alinhamento-whitelist-dev-d026.json).
 
+## Piloto persistido de continuidade integrado
+
+917cab879/bf7fc7f0a/ea324b705/e456188e9 integram guard, cliente/HTTP/SAMEJWT, SQL default OFF e browser reprodutível. Contexto nasce com efeito aceito, vinculado à sessão/ator/perfil/recebimento; permite novo comando após corte no mesmo contexto, validando origem, epoch e encerramento. Timer só recebe atividade de novo efeito. Recibo próprio e consulta do agregado atual reconciliam sem reaplicar; ausência conserva IDs. O bug de reload foi corrigido.
+
+Recortes: consumidor 324 testes, núcleo 54 SQL, guard 127 e browser 18 aprovados; revisões sem pendências e duas capturas Root. Geral ea324 em curso; core SQL não aplicado e flags desabilitadas. Faltam Auth/cadastro Matic DEV, concorrência nativa/contenção, cron/middleware/página/auxiliares e recuperação de contexto obsoleto. Não equivale à continuidade completa. [Prova](verificacoes-continuidade-consumidor-d026.json).
+
 ## Próximos passos
 
 1. Horários D-026: persistência61SQL, API114 e sessão53 passaram em recortes próprios. UI preparatória6fce5d146 integrada em941c340f5:152focais,58browser fixtures desktop/mobile, Root inspecionou duas imagens;0Auth/DB/provedor/comando real. Mesmo parser de manifesto, somente DEV local/SA/alvos sintéticos;24:00 e segundos preservados,409 mantém edição e503 exige reconciliação. Sem consumidor operacional de continuidade, cron/guards ou ativação real. [Prova UI](verificacoes-horarios-ui-d026.json). Próximo passo é ligar comando aceito/ator/entidade/etapa/revisão/sessão aos consumidores, sem converter página aberta ou GET em início.

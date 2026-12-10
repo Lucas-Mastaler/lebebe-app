@@ -64,7 +64,9 @@ Retomada SSR mantém wrapper original, módulo, whitelist e capacidade; só prov
 
 Seis leituras inconclusivas da finalização agora retornam503 antes do primeiroDML:24repros históricos (18sucessos indevidos/6exceções) passaram apóscorreção,77casos de rota/peer0 e geral completa aprovados. Cache/SKU/timer e o trecho inteiro a partir do primeiroDML são byteidênticos ao pai; não é atomicidade global ou outbox. [Prova](verificacoes-finalizacao-leituras-d028.json).
 
-Cron permaneceinalterado: documentação atual/SDK não sustentam a afirmação de que ban/unban1s revoga todas sessões; getUser/getClaims não devem ser confundidos com prova de auth.sessions. Não foi identificada API porSID semJWT. Um ensaioAuthdescartável, semcadastro/perfil/grants/whitelist, está em preparação com modo fechado; nenhum Auth desseensaio foi criado. Não pularcron globalmente nem guardarJWTs. [Contrato e fontes](verificacoes-contrato-logout-d028.json).
+Cron permanece inalterado: documentação atual/SDK não sustentam a afirmação de que ban/unban1s revoga todas as sessões; getUser/getClaims não equivalem à prova de auth.sessions. Não foi identificada API por SID sem JWT. Guard/runner fechado integrado em714b0b0e8/5b327f39e, 414 testes Node/zero falhas, sintaxe/lint0 e peer sem achados. Aplicação/SQL idênticos à QA0fe2.
+
+O ensaio Auth descartável DEV1 parou em LINK_A, antes de sessões/ban/logout, sem cadastro/perfil/grants/whitelist. Recuperação fechada confirmou identidade pelo provedor e DELETE próprio; MCP independente confirmou Auth0/sessões0 e todas as baselines externas preservadas. Desvio de relógio MCP/Node confirmado (mínimo2.120ms); repro da causa inicial pendente, sem relaxar guard, repetir criação ou reutilizar a reserva. Portanto a seletividade ainda não foi homologada. Nenhuma mudança PROD, cron ou middleware. [Contrato e fontes](verificacoes-contrato-logout-d028.json) / [prova do ensaio e limpeza](verificacoes-logout-auth-dev-d028.json).
 
 ## Pendências reais e próximos passos
 

@@ -1,0 +1,482 @@
+{
+  "purpose": "D-028 ensaio isolado Auth DEV de logout",
+  "status": "INCONCLUSIVO_SEM_SESSOES_LIMPEZA_CONFIRMADA",
+  "source": {
+    "commit": "5b327f39e53cdaabf5c4e403a407a92d9cca9ca2",
+    "tree": "3bbf2a9f7a8accd85a679b0f01bf86222995217e",
+    "originCommits": [
+      "021dc98cf808e24fc861ddfdd433799f5c18b910",
+      "ea4979a006f0249152580e50465e38448658756b"
+    ],
+    "integratedCommits": [
+      "714b0b0e8",
+      "5b327f39e"
+    ],
+    "peer": {
+      "agent": "recebimento",
+      "scope": "7 blobs de tooling; cache externo exige paridade byte a byte",
+      "findings": 0
+    }
+  },
+  "qa": {
+    "node": {
+      "files": 14,
+      "pass": 414,
+      "fail": 0,
+      "skip": 0,
+      "log": ".env.logout-root-node.log"
+    },
+    "syntaxFiles": 7,
+    "syntaxExit": 0,
+    "lintFiles": 7,
+    "lintErrors": 0,
+    "lintWarnings": 0,
+    "cacheFilesByteEqual": 8,
+    "appSourceUnchangedSince": "0fe2d8f1017b249ab59bd9bf4a1647be18c22879",
+    "appQa": "6834 pass/0 fail/8 skip; TypeScript0/lint0errors59warnings/build0; bateria separada"
+  },
+  "preflight": {
+    "checkedAt": 1796920005295,
+    "scope": {
+      "email": "permissoes-677f9c8e-bfa9-4fdf-859b-8f20e318cc32@example.invalid",
+      "op": "21fc77e3-2e41-4362-abe3-9d850b779c97",
+      "nonce": "677f9c8e-bfa9-4fdf-859b-8f20e318cc32",
+      "scopeHash": "01c3dc80d22a7fffcf5e3c19a1ebcf1877d1876f473bf810cc5f15bace93a112"
+    },
+    "baselineQuery": "select jsonb_build_object(\n'authCollisions',(select count(*) from auth.users where email='permissoes-677f9c8e-bfa9-4fdf-859b-8f20e318cc32@example.invalid' or id='21fc77e3-2e41-4362-abe3-9d850b779c97'::uuid),\n'publicCollisions',(select count(*) from public.usuarios_permitidos t where to_jsonb(t)::text like '%permissoes-677f9c8e-bfa9-4fdf-859b-8f20e318cc32@example.invalid%' or to_jsonb(t)::text like '%21fc77e3-2e41-4362-abe3-9d850b779c97%'),\n'sessionsCollisions',(select count(*) from auth.sessions s where s.user_id='21fc77e3-2e41-4362-abe3-9d850b779c97'::uuid or s.user_id in(select id from auth.users where email='permissoes-677f9c8e-bfa9-4fdf-859b-8f20e318cc32@example.invalid')),\n'authOther',(select jsonb_build_object('count',count(*),'hash',md5(coalesce(jsonb_agg(jsonb_build_array(id,email,created_at,banned_until) order by id)::text,'[]'))) from auth.users where email is distinct from 'permissoes-677f9c8e-bfa9-4fdf-859b-8f20e318cc32@example.invalid'),\n'sessionsOther',(select jsonb_build_object('count',count(*),'hash',md5(coalesce(jsonb_agg(jsonb_build_array(s.id,s.user_id,s.created_at,s.not_after) order by s.id)::text,'[]'))) from auth.sessions s where s.user_id not in(select id from auth.users where email='permissoes-677f9c8e-bfa9-4fdf-859b-8f20e318cc32@example.invalid')),\n'publicCore',jsonb_build_object('public.usuarios_permitidos',(select jsonb_build_object('count',count(*),'hash',md5(coalesce(jsonb_agg(to_jsonb(t) order by to_jsonb(t)::text)::text,'[]'))) from public.usuarios_permitidos t),'public.app_perfis_acesso',(select jsonb_build_object('count',count(*),'hash',md5(coalesce(jsonb_agg(to_jsonb(t) order by to_jsonb(t)::text)::text,'[]'))) from public.app_perfis_acesso t),'public.app_usuarios_perfis',(select jsonb_build_object('count',count(*),'hash',md5(coalesce(jsonb_agg(to_jsonb(t) order by to_jsonb(t)::text)::text,'[]'))) from public.app_usuarios_perfis t),'public.app_modulos',(select jsonb_build_object('count',count(*),'hash',md5(coalesce(jsonb_agg(to_jsonb(t) order by to_jsonb(t)::text)::text,'[]'))) from public.app_modulos t),'public.app_permissoes_perfil',(select jsonb_build_object('count',count(*),'hash',md5(coalesce(jsonb_agg(to_jsonb(t) order by to_jsonb(t)::text)::text,'[]'))) from public.app_permissoes_perfil t),'public.app_permissoes_usuario',(select jsonb_build_object('count',count(*),'hash',md5(coalesce(jsonb_agg(to_jsonb(t) order by to_jsonb(t)::text)::text,'[]'))) from public.app_permissoes_usuario t),'public.app_janelas_acesso_perfil',(select jsonb_build_object('count',count(*),'hash',md5(coalesce(jsonb_agg(to_jsonb(t) order by to_jsonb(t)::text)::text,'[]'))) from public.app_janelas_acesso_perfil t),'public.app_janelas_acesso_usuario',(select jsonb_build_object('count',count(*),'hash',md5(coalesce(jsonb_agg(to_jsonb(t) order by to_jsonb(t)::text)::text,'[]'))) from public.app_janelas_acesso_usuario t),'recebimento_continuidade_privado.configuracao',(select jsonb_build_object('count',count(*),'hash',md5(coalesce(jsonb_agg(to_jsonb(t) order by to_jsonb(t)::text)::text,'[]'))) from recebimento_continuidade_privado.configuracao t),'recebimento_continuidade_privado.operacoes',(select jsonb_build_object('count',count(*),'hash',md5(coalesce(jsonb_agg(to_jsonb(t) order by to_jsonb(t)::text)::text,'[]'))) from recebimento_continuidade_privado.operacoes t),'recebimento_continuidade_privado.comandos',(select jsonb_build_object('count',count(*),'hash',md5(coalesce(jsonb_agg(to_jsonb(t) order by to_jsonb(t)::text)::text,'[]'))) from recebimento_continuidade_privado.comandos t),'recebimento_continuidade_privado.auditoria',(select jsonb_build_object('count',count(*),'hash',md5(coalesce(jsonb_agg(to_jsonb(t) order by to_jsonb(t)::text)::text,'[]'))) from recebimento_continuidade_privado.auditoria t)),\n'functionMetadata',(select md5(coalesce(jsonb_agg(jsonb_build_array(p.oid,md5(pg_get_functiondef(p.oid)),p.proacl::text) order by p.oid)::text,'[]')) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname in('public','recebimento_continuidade_privado') and p.prokind='f')\n) proof;",
+    "baseline": [
+      {
+        "proof": {
+          "authOther": {
+            "hash": "35fb8e4018211f11265be6e02ea479d5",
+            "count": 3
+          },
+          "publicCore": {
+            "public.app_modulos": {
+              "hash": "f6d41fbd46ee6a9eddfa4c28977b19d0",
+              "count": 26
+            },
+            "public.app_perfis_acesso": {
+              "hash": "d1c5c93ecfb636802125951f09bb723b",
+              "count": 1
+            },
+            "public.app_usuarios_perfis": {
+              "hash": "efbcf29928f5d25a3b7ddb7f7926f76a",
+              "count": 1
+            },
+            "public.usuarios_permitidos": {
+              "hash": "f93df3db1f67c77845b168e827abc814",
+              "count": 4
+            },
+            "public.app_permissoes_perfil": {
+              "hash": "b92c2c0586874cc6d18db6c79393ab85",
+              "count": 7
+            },
+            "public.app_permissoes_usuario": {
+              "hash": "d751713988987e9331980363e24189ce",
+              "count": 0
+            },
+            "public.app_janelas_acesso_perfil": {
+              "hash": "4dc5efde72dc9cdb81a007cc76333f56",
+              "count": 3
+            },
+            "public.app_janelas_acesso_usuario": {
+              "hash": "d751713988987e9331980363e24189ce",
+              "count": 0
+            },
+            "recebimento_continuidade_privado.comandos": {
+              "hash": "d751713988987e9331980363e24189ce",
+              "count": 0
+            },
+            "recebimento_continuidade_privado.auditoria": {
+              "hash": "d751713988987e9331980363e24189ce",
+              "count": 0
+            },
+            "recebimento_continuidade_privado.operacoes": {
+              "hash": "d751713988987e9331980363e24189ce",
+              "count": 0
+            },
+            "recebimento_continuidade_privado.configuracao": {
+              "hash": "73169d1c76926d4cda61d6c33e02a87d",
+              "count": 1
+            }
+          },
+          "sessionsOther": {
+            "hash": "c00d202cf533a1c51d9d4c461c3e27a1",
+            "count": 17
+          },
+          "authCollisions": 0,
+          "functionMetadata": "633f1c845e6199e170be5e5c156cfad0",
+          "publicCollisions": 0,
+          "sessionsCollisions": 0
+        }
+      }
+    ],
+    "schemaQuery": "select n.nspname||'.'||c.relname relation,\n(select jsonb_agg(jsonb_build_array(a.attname,pg_catalog.format_type(a.atttypid,a.atttypmod),a.attnotnull) order by a.attnum) from pg_catalog.pg_attribute a where a.attrelid=c.oid and a.attnum>0 and not a.attisdropped and a.attname in('id','email','user_id','created_at','banned_until','not_after')) columns,\n(select count(*) from pg_catalog.pg_trigger t where t.tgrelid=c.oid and not t.tgisinternal) user_triggers,\nc.relacl::text acl,c.relrowsecurity rls\nfrom pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid=c.relnamespace where n.nspname='auth' and c.relname in('users','sessions') order by c.relname;",
+    "schema": [
+      {
+        "relation": "auth.sessions",
+        "columns": [
+          [
+            "id",
+            "uuid",
+            true
+          ],
+          [
+            "user_id",
+            "uuid",
+            true
+          ],
+          [
+            "created_at",
+            "timestamp with time zone",
+            false
+          ],
+          [
+            "not_after",
+            "timestamp with time zone",
+            false
+          ]
+        ],
+        "user_triggers": 0,
+        "acl": "{postgres=ar*wdDxtm/supabase_auth_admin,supabase_auth_admin=arwdDxtm/supabase_auth_admin,dashboard_user=arwdDxtm/supabase_auth_admin}",
+        "rls": true
+      },
+      {
+        "relation": "auth.users",
+        "columns": [
+          [
+            "id",
+            "uuid",
+            true
+          ],
+          [
+            "email",
+            "character varying(255)",
+            false
+          ],
+          [
+            "created_at",
+            "timestamp with time zone",
+            false
+          ],
+          [
+            "banned_until",
+            "timestamp with time zone",
+            false
+          ]
+        ],
+        "user_triggers": 0,
+        "acl": "{supabase_auth_admin=arwdDxtm/supabase_auth_admin,dashboard_user=arwdDxtm/supabase_auth_admin,postgres=ar*wdDxtm/supabase_auth_admin}",
+        "rls": true
+      }
+    ]
+  },
+  "native": {
+    "attempt": 1,
+    "phase": "LINK_A",
+    "failureCode": "FALHA_NAO_CLASSIFICADA",
+    "outcome": "FALHA_REQUER_RECONCILIACAO",
+    "scopeHash": "01c3dc80d22a7fffcf5e3c19a1ebcf1877d1876f473bf810cc5f15bace93a112",
+    "executionStartedAt": 1796920022725,
+    "authId": "1438f2d5-61fe-4f00-8602-99486f180d35",
+    "providerCreatedAt": "2026-12-10T16:27:07.367981Z",
+    "sessionsCreated": 0,
+    "sessionObservationsCompleted": 0,
+    "banOrLogoutExecuted": false,
+    "emailSendRequested": 0,
+    "publicWrites": 0,
+    "profileWrites": 0,
+    "grantsWrites": 0,
+    "whitelistWrites": 0,
+    "discovery": {
+      "query": "select id,email,created_at,banned_until,(select count(*) from auth.sessions s where s.user_id=u.id) own_sessions from auth.users u where email='permissoes-677f9c8e-bfa9-4fdf-859b-8f20e318cc32@example.invalid';",
+      "rows": [
+        {
+          "id": "1438f2d5-61fe-4f00-8602-99486f180d35",
+          "email": "permissoes-677f9c8e-bfa9-4fdf-859b-8f20e318cc32@example.invalid",
+          "created_at": "2026-12-10 16:27:07.367981+00",
+          "banned_until": null,
+          "own_sessions": 0
+        }
+      ]
+    },
+    "recovery": {
+      "query": "select\n(select count(*) from auth.users where email='permissoes-677f9c8e-bfa9-4fdf-859b-8f20e318cc32@example.invalid') auth_collisions,\n(select count(*) from public.usuarios_permitidos t where to_jsonb(t)::text like '%677f9c8e-bfa9-4fdf-859b-8f20e318cc32%' or to_jsonb(t)::text like '%1438f2d5-61fe-4f00-8602-99486f180d35%' or to_jsonb(t)::text like '%21fc77e3-2e41-4362-abe3-9d850b779c97%') public_collisions,\n(select count(*) from public.app_usuarios_perfis t where to_jsonb(t)::text like '%1438f2d5-61fe-4f00-8602-99486f180d35%' or to_jsonb(t)::text like '%21fc77e3-2e41-4362-abe3-9d850b779c97%') profile_collisions,\n(select count(*) from public.app_permissoes_usuario t where to_jsonb(t)::text like '%1438f2d5-61fe-4f00-8602-99486f180d35%' or to_jsonb(t)::text like '%21fc77e3-2e41-4362-abe3-9d850b779c97%') grants_collisions;",
+      "rows": [
+        {
+          "auth_collisions": 1,
+          "public_collisions": 0,
+          "profile_collisions": 0,
+          "grants_collisions": 0
+        }
+      ],
+      "providerOwnGetConfirmed": true,
+      "ownDeleteApiConfirmed": true,
+      "rearmed": false,
+      "proof": ".env.logout-auth-reconciliacao-proof.json"
+    },
+    "independentCleanup": {
+      "query": "select (select count(*) from auth.users where id='1438f2d5-61fe-4f00-8602-99486f180d35'::uuid or email='permissoes-677f9c8e-bfa9-4fdf-859b-8f20e318cc32@example.invalid') own_auth,(select count(*) from auth.sessions where user_id='1438f2d5-61fe-4f00-8602-99486f180d35'::uuid) own_sessions;",
+      "rows": [
+        {
+          "own_auth": 0,
+          "own_sessions": 0
+        }
+      ],
+      "authZero": true,
+      "sessionsZero": true
+    },
+    "baselineAfter": [
+      {
+        "proof": {
+          "authOther": {
+            "hash": "35fb8e4018211f11265be6e02ea479d5",
+            "count": 3
+          },
+          "publicCore": {
+            "public.app_modulos": {
+              "hash": "f6d41fbd46ee6a9eddfa4c28977b19d0",
+              "count": 26
+            },
+            "public.app_perfis_acesso": {
+              "hash": "d1c5c93ecfb636802125951f09bb723b",
+              "count": 1
+            },
+            "public.app_usuarios_perfis": {
+              "hash": "efbcf29928f5d25a3b7ddb7f7926f76a",
+              "count": 1
+            },
+            "public.usuarios_permitidos": {
+              "hash": "f93df3db1f67c77845b168e827abc814",
+              "count": 4
+            },
+            "public.app_permissoes_perfil": {
+              "hash": "b92c2c0586874cc6d18db6c79393ab85",
+              "count": 7
+            },
+            "public.app_permissoes_usuario": {
+              "hash": "d751713988987e9331980363e24189ce",
+              "count": 0
+            },
+            "public.app_janelas_acesso_perfil": {
+              "hash": "4dc5efde72dc9cdb81a007cc76333f56",
+              "count": 3
+            },
+            "public.app_janelas_acesso_usuario": {
+              "hash": "d751713988987e9331980363e24189ce",
+              "count": 0
+            },
+            "recebimento_continuidade_privado.comandos": {
+              "hash": "d751713988987e9331980363e24189ce",
+              "count": 0
+            },
+            "recebimento_continuidade_privado.auditoria": {
+              "hash": "d751713988987e9331980363e24189ce",
+              "count": 0
+            },
+            "recebimento_continuidade_privado.operacoes": {
+              "hash": "d751713988987e9331980363e24189ce",
+              "count": 0
+            },
+            "recebimento_continuidade_privado.configuracao": {
+              "hash": "73169d1c76926d4cda61d6c33e02a87d",
+              "count": 1
+            }
+          },
+          "sessionsOther": {
+            "hash": "c00d202cf533a1c51d9d4c461c3e27a1",
+            "count": 17
+          },
+          "authCollisions": 0,
+          "functionMetadata": "633f1c845e6199e170be5e5c156cfad0",
+          "publicCollisions": 0,
+          "sessionsCollisions": 0
+        }
+      }
+    ],
+    "schemaAfter": [
+      {
+        "relation": "auth.sessions",
+        "columns": [
+          [
+            "id",
+            "uuid",
+            true
+          ],
+          [
+            "user_id",
+            "uuid",
+            true
+          ],
+          [
+            "created_at",
+            "timestamp with time zone",
+            false
+          ],
+          [
+            "not_after",
+            "timestamp with time zone",
+            false
+          ]
+        ],
+        "user_triggers": 0,
+        "acl": "{postgres=ar*wdDxtm/supabase_auth_admin,supabase_auth_admin=arwdDxtm/supabase_auth_admin,dashboard_user=arwdDxtm/supabase_auth_admin}",
+        "rls": true
+      },
+      {
+        "relation": "auth.users",
+        "columns": [
+          [
+            "id",
+            "uuid",
+            true
+          ],
+          [
+            "email",
+            "character varying(255)",
+            false
+          ],
+          [
+            "created_at",
+            "timestamp with time zone",
+            false
+          ],
+          [
+            "banned_until",
+            "timestamp with time zone",
+            false
+          ]
+        ],
+        "user_triggers": 0,
+        "acl": "{supabase_auth_admin=arwdDxtm/supabase_auth_admin,dashboard_user=arwdDxtm/supabase_auth_admin,postgres=ar*wdDxtm/supabase_auth_admin}",
+        "rls": true
+      }
+    ],
+    "baselineUnchanged": true,
+    "schemaUnchanged": true,
+    "clock": {
+      "nodeBefore": 1796920109390,
+      "mcpServer": 1796920112824,
+      "nodeAfter": 1796920110704,
+      "serverAheadMinimumMs": 2120,
+      "cause": "Desvio de relÃ³gio confirmado na mediÃ§Ã£o; confirmarIdentidadeLogout rejeita created_at futuro. Causalidade da falha inicial pendente de repro dirigido."
+    },
+    "sdk": {
+      "@supabase/supabase-js": "2.93.3",
+      "@supabase/auth-js": "2.93.3"
+    }
+  },
+  "limits": [
+    "NÃ£o comprova seletividade local/global ou efeito ban/unban; nenhuma sessÃ£o aberta nesta tentativa.",
+    "NÃ£o Ã© Auth Matic, SSR Next, fluxo comercial ou produÃ§Ã£o.",
+    "Nenhuma reserva reutilizada, nenhum retry de criaÃ§Ã£o, nenhum dado Auth alterado por SQL.",
+    "RecuperaÃ§Ã£o GET/DELETE foi ensaiada nativamente com identidade prÃ³pria; MCP0 Ã© independente do proof da API.",
+    "Primeiro wrapper falhou por encoding utf8-sig antes do Node/rede; corrigido para utf-8-sig sem mudar guard.",
+    "ProduÃ§Ã£o, cron, middleware, core OFF/epoch1 e permissÃµes de funcionÃ¡rios preservados."
+  ],
+  "next": [
+    "Confirmar repro de relÃ³gio e preparar soluÃ§Ã£o com autoridade temporal verificÃ¡vel sem tolerÃ¢ncia arbitrÃ¡ria.",
+    "Somente apÃ³s revisÃ£o/QA, nova reserva independente e novo preflight podem ensaiar duas sessÃµes.",
+    "Continuar fronteiras de horÃ¡rio e atomicidade/concorrÃªncia/recuperaÃ§Ã£o dentro do escopo vigente."
+  ],
+  "ignoredArtifacts": [
+    {
+      "path": ".env.logout-root-qa.json",
+      "sha256": "e4bf1f7dc763d01850ce7c9da8b49ff2728f2b73b8a03c2433f049332104a853"
+    },
+    {
+      "path": ".env.logout-root-node.log",
+      "sha256": "0ad9c9abb12ea8697fb99838cc62e152071e12204a7b3d1e4bcd0711d19169ee"
+    },
+    {
+      "path": ".env.logout-root-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".env.logout-root-qa.py",
+      "sha256": "a4fc20016a77d64c1d5659032be2a964a06ec9b2c4ce6fa375896faa5aacc6db"
+    },
+    {
+      "path": ".env.logout-root-native.py",
+      "sha256": "3f87e69985238637d4eb35a893bd31b72a32a8984d695e7730132ea52c318222"
+    },
+    {
+      "path": ".env.logout-auth-attempt1-before-recovery-scope.json",
+      "sha256": "440587d91f238852726ee53bde41415ba287c076bfed602054d9d9bf3e1c52f8"
+    },
+    {
+      "path": ".env.logout-auth-attempt1-proof.json",
+      "sha256": "e35ef27654e0d6dc91a8c5645ec565553f24f56013fd7ae751f7d7e2457d143d"
+    },
+    {
+      "path": ".env.logout-root-preflight-evidence.json",
+      "sha256": "900c082c43ad1f76b25c17626e24785c53730e91b588f1f43e315533f922f73e"
+    },
+    {
+      "path": ".env.logout-root-preflight.json",
+      "sha256": "c5bbd447d0a378a4f133a9eb27c598e8ca8542bfa72b4279185aa66b8076f742"
+    },
+    {
+      "path": ".env.logout-root-recovery-receipt.json",
+      "sha256": "47b008bc1906808217477c40248fdd54ebc457175405da0b9e49350a1b00fa78"
+    },
+    {
+      "path": ".env.logout-auth-reconciliacao-proof.json",
+      "sha256": "3dfe7d91598f33b2fade6068d4d85d7f37f78959f3b744763e90c574a48ba54b"
+    },
+    {
+      "path": ".env.logout-auth-escopo.json",
+      "sha256": "5f9ee6073dd60b11c3a8fb73b58a2fd0a9c078e7c8b0244f69f6446d02710cfc"
+    }
+  ],
+  "nodeQaDetails": {
+    "source": "5b327f39e53cdaabf5c4e403a407a92d9cca9ca2",
+    "tests": [
+      "scripts/dev-safety/ampliacoes-auth-policy.test.mjs",
+      "scripts/dev-safety/catalog.test.mjs",
+      "scripts/dev-safety/con001-concorrencia-policy.test.mjs",
+      "scripts/dev-safety/logout-auth-policy.test.mjs",
+      "scripts/dev-safety/policy.test.mjs",
+      "scripts/dev-safety/promocoes-policy.test.mjs",
+      "scripts/dev-safety/role-status-auth-policy.test.mjs",
+      "scripts/dev-safety/synthetic-policy.test.mjs",
+      "scripts/permissoes/con001-concorrencia-http.test.mjs",
+      "scripts/permissoes/homologar-ampliacoes-auth.test.mjs",
+      "scripts/permissoes/homologar-logout-auth.test.mjs",
+      "scripts/permissoes/homologar-role-status-auth-anonimo.test.mjs",
+      "scripts/permissoes/homologar-role-status-auth-diagnostico.test.mjs",
+      "scripts/permissoes/homologar-role-status-auth-pacotes.test.mjs"
+    ],
+    "changed": [
+      "scripts/dev-safety/logout-auth-policy.mjs",
+      "scripts/dev-safety/logout-auth-policy.test.mjs",
+      "scripts/dev-safety/policy.mjs",
+      "scripts/dev-safety/register.mjs",
+      "scripts/permissoes/homologar-logout-auth.mjs",
+      "scripts/permissoes/homologar-logout-auth.test.mjs",
+      "scripts/permissoes/homologar-role-status-auth.mjs"
+    ],
+    "checks": [
+      {
+        "name": "node",
+        "exit": 0
+      },
+      {
+        "name": "lint",
+        "exit": 0
+      }
+    ],
+    "syntaxFiles": 7,
+    "cacheBytes": {
+      "register.mjs": "a20b4631936cdd5e0ebee8263692345cdd826ef85df8548e77ccba7d175f56cd",
+      "policy.mjs": "dcba6841fc40b2f5e47964c6a890209345f309d9661c50c31065eec9b62ec00b",
+      "synthetic-policy.mjs": "15a212e8166bf65717ffefbf3cc23075b595607686266c26493f07a45460c530",
+      "promocoes-policy.mjs": "7fc4a761b5707c174674d1b0348786585c06a60fded9293c9f1307edc345affc",
+      "con001-concorrencia-policy.mjs": "ddb0d3b7cd6d1887ee19955c8264cd011e877f26c7ec6dbe119a547ebcbc7517",
+      "role-status-auth-policy.mjs": "59158d01127023bdbf88fd70bb24258a56d4bba6049ca329b0a2ecac5ff7e4f1",
+      "ampliacoes-auth-policy.mjs": "7154a390e2f82f239ada6e48e8886e94b33b153179fbd3f3438c56865a13cf83",
+      "logout-auth-policy.mjs": "eb317c76b97d67b1bccec8ad3bced24d4372b09d0c4e7a65554fb69224e2b7d7"
+    }
+  }
+}

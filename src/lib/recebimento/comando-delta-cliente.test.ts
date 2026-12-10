@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { criarControladorDelta, classificarRecusaDelta, reciboConfirmaComando } from './comando-delta-cliente'
+import { criarControladorDelta, consultarContextoParaNovoDelta, classificarRecusaDelta, reciboConfirmaComando } from './comando-delta-cliente'
 const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12,'0')}`
 const escopo = { recebimentoId:id(1),authUserId:id(2),sessionId:id(3) }
 function fixture() { const dados = new Map<string,string>(); const storage = { getItem:vi.fn((k:string)=>dados.get(k)??null),setItem:vi.fn((k:string,v:string)=>{dados.set(k,v)}) }; let n=10;const uuid=vi.fn(()=>id(n++)); return { dados,storage,uuid } }
@@ -55,4 +55,28 @@ it('somente POST410+marker exato é reset;403/400 comuns preservam referência c
  expect(classificarRecusaDelta(410,{status:'contexto_encerrado'})).toBe('encerrar')
  for(const status of [400,403]){expect(classificarRecusaDelta(status,{status:'recusado'})).toBe('recusar');expect(classificarRecusaDelta(status,{status:'contexto_encerrado'})).toBe('reconciliar')}
  expect(classificarRecusaDelta(200,{status:'contexto_encerrado'})).toBe('reconciliar')
+})
+
+it('adota contexto auxiliar real antes do primeiro delta: só gera commandId real',()=>{
+ const f=fixture(),c=criarControladorDelta(f.storage,escopo,f.uuid)
+ c.adotarContextoExistente({recebimento_id:escopo.recebimentoId,contexto_id:id(70),permitido:true})
+ expect(f.uuid).not.toHaveBeenCalled();const p=c.iniciar(id(4),1,1);expect(p.operationContextId).toBe(id(70));expect(f.uuid).toHaveBeenCalledTimes(1)
+})
+it('pending incerto e restaurado nunca troca IDs por lookup',async()=>{
+ const f=fixture(),c=criarControladorDelta(f.storage,escopo,f.uuid),p=c.iniciar(id(4),1,1),saved=[...f.dados.values()][0]
+ const fetchMock=vi.spyOn(globalThis,'fetch')
+ try{const restored=criarControladorDelta(f.storage,escopo,f.uuid);expect(()=>restored.adotarContextoExistente({recebimento_id:escopo.recebimentoId,contexto_id:id(70),permitido:true})).toThrow();await expect(consultarContextoParaNovoDelta(restored,escopo.recebimentoId)).rejects.toThrow();expect(restored.pendente).toEqual(p);expect([...f.dados.values()][0]).toBe(saved);expect(fetchMock).not.toHaveBeenCalled();expect(f.uuid).toHaveBeenCalledTimes(2)}finally{fetchMock.mockRestore()}
+})
+it('lookup factual sem contexto não cria IDs/início; clique seguinte passa decisão ao mutator',async()=>{
+ const f=fixture(),c=criarControladorDelta(f.storage,escopo,f.uuid),fetchMock=vi.spyOn(globalThis,'fetch').mockResolvedValue(Response.json({recebimento_id:escopo.recebimentoId,contexto_id:null,permitido:false}))
+ try{await consultarContextoParaNovoDelta(c,escopo.recebimentoId);expect(c.possuiContexto).toBe(false);expect(f.uuid).not.toHaveBeenCalled();expect(f.storage.setItem).not.toHaveBeenCalled();expect(fetchMock).toHaveBeenCalledExactlyOnceWith(`/api/recebimento/${escopo.recebimentoId}/contexto`,{method:'GET',cache:'no-store'})}finally{fetchMock.mockRestore()}
+})
+it.each([null,{}, {recebimento_id:id(99),contexto_id:id(70),permitido:true},{recebimento_id:escopo.recebimentoId,contexto_id:null,permitido:true},{recebimento_id:escopo.recebimentoId,contexto_id:id(70),permitido:false}])('lookup inválido%j não gera nem envia comando',async dto=>{
+ const f=fixture(),c=criarControladorDelta(f.storage,escopo,f.uuid),fetchMock=vi.spyOn(globalThis,'fetch').mockResolvedValue(Response.json(dto))
+ try{await expect(consultarContextoParaNovoDelta(c,escopo.recebimentoId)).rejects.toThrow();expect(c.pendente).toBeNull();expect(c.possuiContexto).toBe(false);expect(f.uuid).not.toHaveBeenCalled();expect(f.storage.setItem).not.toHaveBeenCalled();expect(fetchMock).toHaveBeenCalledTimes(1)}finally{fetchMock.mockRestore()}
+})
+it('lookup em voo não substitui comando criado enquanto aguardava resposta',async()=>{
+ const f=fixture(),c=criarControladorDelta(f.storage,escopo,f.uuid);let responder!:(r:Response)=>void
+ const fetchMock=vi.spyOn(globalThis,'fetch').mockImplementation(()=>new Promise(resolve=>{responder=resolve}))
+ try{const consulta=consultarContextoParaNovoDelta(c,escopo.recebimentoId),p=c.iniciar(id(4),1,1);responder(Response.json({recebimento_id:escopo.recebimentoId,contexto_id:id(70),permitido:true}));await expect(consulta).rejects.toThrow();expect(c.pendente).toEqual(p);expect(f.uuid).toHaveBeenCalledTimes(2)}finally{fetchMock.mockRestore()}
 })

@@ -6,7 +6,7 @@ import { isMaticEmail } from '@/lib/auth/matic-emails'
 export type LeitorTemporalRecebimento = ReturnType<typeof criarLeitorSessaoConfiavelPorRequisicao>
 export type EscopoTemporalRecebimento = Readonly<{ tipo: 'ordinary' }>
   | Readonly<{ tipo: 'delta6' | 'receipt6' | 'detailentity' | 'timer_sql' | 'pausa_sql' | 'finalreceipt' | 'finalizeentity'
-    | 'item_sql' | 'os_sql' | 'bulk_sql' | 'recalculo_sql' | 'inatividade_sql' | 'cancel_sql' | 'cancelreceipt'; recebimentoId: string }>
+    | 'item_sql' | 'os_sql' | 'bulk_sql' | 'recalculo_sql' | 'inatividade_sql' | 'cancel_sql' | 'cancelreceipt' | 'contextreceipt'; recebimentoId: string }>
 export type ResultadoTemporalRecebimento =
   | Readonly<{ ok: true; modo: 'legado' | 'janela' | 'continuidade' | 'recibo' | 'delta_sql' | 'controle_sql' | 'recibo_final' | 'finalizacao_sql' | 'auxiliar_sql' | 'cancelamento_sql' | 'recibo_cancelamento'; horarioValidado: boolean }>
   | Readonly<{ ok: false; response: NextResponse }>
@@ -25,7 +25,7 @@ const permitir = (modo: 'legado' | 'janela' | 'continuidade' | 'recibo' | 'delta
 function escopoValido(e: EscopoTemporalRecebimento) {
   if (!e || typeof e !== 'object' || Array.isArray(e)) return false
   if (e.tipo === 'ordinary') return Object.keys(e).join(',') === 'tipo'
-  return ['delta6','receipt6','detailentity','timer_sql','pausa_sql','finalreceipt','finalizeentity','item_sql','os_sql','bulk_sql','recalculo_sql','inatividade_sql','cancel_sql','cancelreceipt'].includes(e.tipo) && Object.keys(e).sort().join(',') === 'recebimentoId,tipo'
+  return ['delta6','receipt6','detailentity','timer_sql','pausa_sql','finalreceipt','finalizeentity','item_sql','os_sql','bulk_sql','recalculo_sql','inatividade_sql','cancel_sql','cancelreceipt','contextreceipt'].includes(e.tipo) && Object.keys(e).sort().join(',') === 'recebimentoId,tipo'
     && /^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(e.recebimentoId)
 }
 
@@ -53,6 +53,7 @@ export async function autorizarAcessoTemporalRecebimento(
     if (auth.user.id.toLowerCase() !== sessao.authUserId || auth.email.toLowerCase() !== sessao.email) return negar(403)
     // Recibo histórico é apenas reconciliação própria, inclusive após fechamento.
     // A RPC getter valida o par e tuple. Não é uma dispensa temporal para DML.
+    if (pedido.tipo === 'contextreceipt') return permitir('recibo', false)
     if (pedido.tipo === 'receipt6') return permitir('recibo', false)
     if (pedido.tipo === 'cancelreceipt') return permitir('recibo_cancelamento', false)
     if (pedido.tipo === 'cancel_sql') return permitir('cancelamento_sql', false)

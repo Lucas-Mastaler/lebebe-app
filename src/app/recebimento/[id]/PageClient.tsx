@@ -1,7 +1,7 @@
 'use client'
 import { consultarCancelamentoCliente } from '@/lib/recebimento/consultar-cancelamento-cliente'
 
-import { criarControladorDelta, classificarRecusaDelta, reciboConfirmaComando, type ComandoClienteDelta } from '@/lib/recebimento/comando-delta-cliente'
+import { criarControladorDelta, consultarContextoParaNovoDelta, classificarRecusaDelta, reciboConfirmaComando, type ComandoClienteDelta } from '@/lib/recebimento/comando-delta-cliente'
 import { consultarFatoFinalizacao } from '@/lib/recebimento/finalizacao-cliente'
 
 import { useEffect, useState, useCallback, useRef } from 'react'
@@ -153,6 +153,7 @@ export default function ConferenciaPage({ sessaoPiloto = null }: { sessaoPiloto?
   const [conferindoTudo, setConferindoTudo] = useState(new Set<string>())
   const [errosConferencia, setErrosConferencia] = useState<Record<string, string>>({})
   const [reconciliarItens, setReconciliarItens] = useState(new Set<string>())
+  const preparandoDelta = useRef(false)
   const controladorDelta = useRef<ReturnType<typeof criarControladorDelta> | null>(null)
   const authPiloto = sessaoPiloto?.authUserId, sessaoIdPiloto = sessaoPiloto?.sessionId
   useEffect(() => {
@@ -567,7 +568,7 @@ export default function ConferenciaPage({ sessaoPiloto = null }: { sessaoPiloto?
 
   async function alterarQuantidade(itemId: string, alteracao?: { volumeNumero: number; delta: number }) {
     // Synchronous guard survives a card disappearing under active filters.
-    if (!podeConferir || !podeVisualizar || pendentesRef.current.has(itemId) || showFinalizar || localModal || recebimento?.status !== 'aberto') return
+    if (preparandoDelta.current || !podeConferir || !podeVisualizar || pendentesRef.current.has(itemId) || showFinalizar || localModal || recebimento?.status !== 'aberto') return
     let comando: ComandoClienteDelta | undefined
     if (sessaoPiloto && alteracao) {
       const c = controladorDelta.current
@@ -577,8 +578,16 @@ export default function ConferenciaPage({ sessaoPiloto = null }: { sessaoPiloto?
       if (c.pendente) {
         setErrosConferencia(prev => ({ ...prev, [itemId]: 'Há uma conferência pendente de confirmação. Consulte o estado antes de continuar.' })); return
       }
-      try { comando = c.iniciar(itemId, alteracao.volumeNumero, alteracao.delta as -1 | 1) }
+      preparandoDelta.current = true
+      try {
+        await consultarContextoParaNovoDelta(c, recebimentoId)
+        // Navegação, troca de sessão ou outra tentativa enquanto o GET estava
+        // em voo não pode reutilizar seu resultado no novo controlador.
+        if (controladorDelta.current !== c || c.pendente) throw Error('contexto_delta_alterado')
+        comando = c.iniciar(itemId, alteracao.volumeNumero, alteracao.delta as -1 | 1)
+      }
       catch { setErrosConferencia(prev => ({ ...prev, [itemId]: 'Não foi possível preparar esta alteração. Nenhum envio foi iniciado.' })); return }
+      finally { preparandoDelta.current = false }
     }
     revisaoConferencia.current++
     pendentesRef.current.add(itemId)

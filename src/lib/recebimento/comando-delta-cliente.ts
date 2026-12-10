@@ -32,6 +32,17 @@ export function criarControladorDelta(storage: StorageDelta, escopo: EscopoClien
   return Object.freeze({
     get pendente() { return estado.pendente },
     get bloqueado() { return bloqueado },
+    get possuiContexto() { return estado.contexto !== null },
+    // Apenas referência factual retornada pelo getter own/SAMEJWT. Não autoriza
+    // o delta e nunca substitui a tuple de uma tentativa pendente/incerta.
+    adotarContextoExistente(v: unknown) {
+      if (bloqueado || estado.pendente) throw Error('delta_pendente_ou_storage_invalido')
+      if (!registro(v) || !keys(v, 'contexto_id,permitido,recebimento_id') || v.recebimento_id !== escopo.recebimentoId
+        || typeof v.permitido !== 'boolean' || !(v.contexto_id === null || uuid(v.contexto_id))
+        || v.permitido !== (v.contexto_id !== null)) throw Error('contexto_delta_nao_confirmado')
+      if (estado.contexto !== null && v.contexto_id !== estado.contexto) throw Error('contexto_delta_divergente')
+      if (v.contexto_id !== null && estado.contexto === null) salvar({ ...estado, contexto: v.contexto_id })
+    },
     // Chamar somente no evento deliberado, depois dos guards síncronos da UI.
     iniciar(itemId: string, volumeNumero: number, delta: -1 | 1): ComandoClienteDelta {
       if (bloqueado || estado.pendente) throw Error('delta_pendente_ou_storage_invalido')
@@ -56,6 +67,16 @@ export function criarControladorDelta(storage: StorageDelta, escopo: EscopoClien
       salvar({ ...estado, pendente: null })
     },
   })
+}
+
+// Chamado somente no clique deliberado, antes de iniciar/gerar IDs. Getter
+// ausente, inválido ou incerto interrompe a preparação; não dispara POST.
+export async function consultarContextoParaNovoDelta(controlador: ReturnType<typeof criarControladorDelta>, recebimentoId: string) {
+  if (controlador.bloqueado || controlador.pendente) throw Error('delta_pendente_ou_storage_invalido')
+  if (controlador.possuiContexto) return
+  const res = await fetch(`/api/recebimento/${recebimentoId}/contexto`, { method: 'GET', cache: 'no-store' })
+  if (!res.ok) throw Error('contexto_delta_nao_confirmado')
+  controlador.adotarContextoExistente(await res.json())
 }
 
 // Checagem de correlação/DTO, não prova de autorização. Somente o servidor lê

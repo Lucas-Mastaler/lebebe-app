@@ -67,6 +67,7 @@ export function criarLeitorSessaoConfiavelPorRequisicao() {
   let vigente: (() => boolean) | undefined
   let enviar: ((config: ConfigLab, comando: ComandoConferenciaLab) => Promise<ResultadoConferenciaLab>) | undefined
   let enviarDelta: ((config: ConfigLab, comando: ComandoDeltaContinuidade, consulta: boolean) => Promise<ResultadoDeltaContinuidade>) | undefined
+  let enviarContexto: ((config: ConfigLab, recebimentoId: string) => Promise<ResultadoContextoRecebimento>) | undefined
   let enviarRetomada: ((config: ConfigLab, recebimentoId: string) => Promise<ResultadoRetomadaRecebimento>) | undefined
   let enviarJanela: ((config: ConfigLab) => Promise<ResultadoJanelaRecebimento>) | undefined
   let enviarControle: ((config: ConfigLab, comando: ComandoControleRecebimento) => Promise<ResultadoControleRecebimento>) | undefined
@@ -79,6 +80,7 @@ export function criarLeitorSessaoConfiavelPorRequisicao() {
     vigente = () => role === 'authenticated' && expValida(exp)
     enviar = (config, comando) => enviarConferenciaLab(token, exp, config, comando)
     enviarDelta = (config, comando, consulta) => enviarDeltaContinuidade(token, exp, config, comando, consulta)
+    enviarContexto = (config, recebimentoId) => consultarContextoRecebimento(token, exp, config, recebimentoId)
     enviarRetomada = (config, recebimentoId) => consultarRetomadaRecebimento(token, exp, config, recebimentoId)
     enviarJanela = config => consultarJanelaRecebimento(token, exp, config)
     enviarControle = (config, comando) => enviarControleRecebimento(token, exp, config, comando)
@@ -201,6 +203,26 @@ export function criarLeitorSessaoConfiavelPorRequisicao() {
       try { valor = await callback(capacidade) } catch { falhou = true } finally { ativa = false }
       const resultado = envio ? await envio : undefined
       if (falhou) return falhaJanela()
+      if (resultado && !resultado.ok) return resultado
+      return Object.freeze({ ok: true, valor: valor as T })
+    },
+    async comContextoAutenticado<T>(recebimentoId: string, callback: (capacidade: CapacidadeContextoRecebimento) => Promise<T>): Promise<ResultadoCallbackContexto<T>> {
+      const config = configurarLab()
+      if (!config || !uuidValido(recebimentoId) || typeof callback !== 'function') return falhaContexto()
+      const id = recebimentoId.toLowerCase()
+      const identidade = await obter()
+      if (!identidade.ok) return identidade
+      if (!enviarContexto || !vigente?.()) return negar(401) as FalhaSessao
+      const enviarVinculado = enviarContexto
+      let ativa = true, envio: Promise<ResultadoContextoRecebimento> | undefined
+      const capacidade = Object.freeze({ identidade, executar: () => {
+        if (!ativa) return Promise.resolve(falhaContexto())
+        return envio ??= enviarVinculado(config, id)
+      } })
+      let valor: T | undefined, falhou = false
+      try { valor = await callback(capacidade) } catch { falhou = true } finally { ativa = false }
+      const resultado = envio ? await envio : undefined
+      if (falhou) return falhaContexto()
       if (resultado && !resultado.ok) return resultado
       return Object.freeze({ ok: true, valor: valor as T })
     },
@@ -742,4 +764,37 @@ async function enviarCancelamentoRecebimento(token: string, exp: number, config:
     console.error('[RECEBIMENTO][CANCELAMENTO]', { etapa: consulta ? 'consulta_transporte' : 'cancelamento_transporte', code: 'TRANSPORTE_NAO_CONFIRMADO', recebimentoId: comando.recebimentoId })
     return falhaCancelamento()
   }
+}
+
+type FalhaContextoRecebimento = Readonly<{ ok: false; status: 403 | 503; motivo: 'contexto_negada' | 'contexto_indisponivel' }>
+export type ResultadoContextoRecebimento = Readonly<{ ok: true; recebimentoId: string; contextoId: string | null; permitido: boolean }> | FalhaSessao | FalhaContextoRecebimento
+export type CapacidadeContextoRecebimento = Readonly<{
+  identidade: Extract<ResultadoSessaoConfiavel, { ok: true }>; executar: () => Promise<ResultadoContextoRecebimento>
+}>
+type ResultadoCallbackContexto<T> = Readonly<{ ok: true; valor: T }> | FalhaSessao | FalhaContextoRecebimento
+const falhaContexto = (): FalhaContextoRecebimento => Object.freeze({ ok: false, status: 503, motivo: 'contexto_indisponivel' })
+async function consultarContextoRecebimento(token: string, exp: number, config: ConfigLab, recebimentoId: string): Promise<ResultadoContextoRecebimento> {
+  if (!configurarLab()) return falhaContexto()
+  if (!expValida(exp)) return negar(401) as FalhaSessao
+  const rpc = 'consultar_contexto_continuidade_recebimento'
+  try {
+    const corpo = JSON.stringify({ p_recebimento: recebimentoId })
+    const transporte: typeof fetch = (input, init) => {
+      const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url), h = new Headers(init?.headers)
+      if (!configurarLab() || !expValida(exp) || url.origin !== config.url || url.pathname !== '/rest/v1/rpc/' + rpc || url.search || url.username || url.password || url.hash
+        || init?.method !== 'POST' || init.body !== corpo || h.get('Authorization') !== 'Bearer ' + token || h.get('apikey') !== config.chavePublica) throw Error('transporte_lab_nao_confirmado')
+      return fetch(input, { ...init, redirect: 'error' })
+    }
+    const client = criarClienteRpc(config.url, config.chavePublica, { accessToken: async () => token,
+      auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false }, global: { fetch: transporte } })
+    const { data, error, status } = await client.rpc(rpc, { p_recebimento: recebimentoId })
+    if (!configurarLab()) return falhaContexto()
+    if (!expValida(exp)) return negar(401) as FalhaSessao
+    if (error) {
+      if (status === 403 && error.code === 'PT403') return Object.freeze({ ok: false, status: 403, motivo: 'contexto_negada' })
+      return falhaContexto()
+    }
+    if (!registro(data) || !chaves(data, ['recebimento_id','contexto_id','permitido']) || data.recebimento_id !== recebimentoId || typeof data.permitido !== 'boolean' || !(data.contexto_id === null || uuidValido(data.contexto_id)) || data.permitido !== (data.contexto_id !== null)) return falhaContexto()
+    return Object.freeze({ ok: true, recebimentoId, contextoId: data.contexto_id, permitido: data.permitido })
+  } catch { return falhaContexto() }
 }

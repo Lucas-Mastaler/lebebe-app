@@ -23,6 +23,8 @@ As restrições históricas abaixo são lidas à luz da autorização mais recen
 - [x] Homologar A7/AuthHTTPDEV no candidato6c: oito passos401/403/200 e quatro auditorias, restauração/cleanup independente zero; preservar primeira falha de transporte e diagnóstico anônimo separado. Não é publicação nem consumidor de horário.
 - [x] Checkpoint3fb: geral6.395/0/8 em399arquivosPG17.5,176Node separados, TS0/lint0erros59avisos/build0. Plano puro de finalização3fb sem consumidor,31novos/66focais e peerRO0; não encerra atomicidade ou homologa Auth/provedor de Recebimento.
 - [x] Integrar SAMEJWT preparatório e9a885778 e ensaioAuthce3b00f66;249NodeRoot/0 e peerRO, sem consumidor/ativação.
+- [x] Integrar fechamento+pendênciaa78c144d9,195focais49SQL17.5incluídos/peer0/TSescopado-lint0;CON005parcial,SQLantesapp obrigatório.
+- [ ] ConcluirQAgeral a78 e preflight/aplicaçãoDEV/pós-DDL; sem publicaçãoPRODaté gates próprios.
 - [x] Concluir AuthHTTPDEV de ampliações14/14,4auditorias,expiração/revogação/409/422 e cleanupindependente0/baseline-schema inalterados. Tentativa1 incompleta e causa indeterminada preservadas; não homologa consumidor operacional.
 - [x] Fechar QA integrada da fontece3:6.435/0/8 em400arquivos,249Node separados, TS0/lint0erros59avisos/build0; evidência versionada.
 

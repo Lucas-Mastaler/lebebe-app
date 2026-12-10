@@ -83,6 +83,12 @@ Ensaio nativo DEV de ampliações na fonte87f53b9e2:11 dos14passos HTTP confirma
 
 Nova tentativa com escopo próprio c81c2842 completou14/14HTTP, quatroauditorias exatas e janela revogada;409stale/422editrevogada/expiração/revogação repetida sem auditoriaextra confirmados. Auth2/2removidos, cleanupMCPindependente0 em todas estruturas/schema e baseline inalterados, servidor próprio parado. Diagnóstico633a06ba6 passou33focaisRoot;266Node doexecutor incluem17novos e peerRO0, sem relaxaraceites/retry ou atribuir causa histórica. API de ampliações homologada emDEV; consumidor operacional/continuidade ainda não implementado. Recebimento tem frente isolada em implementação para UPDATE final+INSERT de pendência atômicos sob RLS, com migration/QA/review ainda pendentes; não é resolução global de CON005. Nenhuma alteração PROD ou ativação de funcionários nestes recortes.
 
+## Fechamento e pendência — integração local
+
+Recorte integrado a78c144d9/origem0e6639070: quatroarquivos, INVOKER/ACLauthenticated, lockpai/status e UPDATEfinal+INSERTopcional na mesma transação, sem alterarRLS/policies/constraints. Falha de pendência agora reverte o fechamento e retorna500controlado; zero-row e resultado incerto não disparam integrações. Ordem anterior deSKU/timer e posteriorSheets/VPS/Calendar preservadas. Executor195focais/0,49SQLPG17.5 incluídos,TSescopado0/lint0 e peerRO0; RootleuSQL/diff/metadadosMCPfresh. QA geral da fontea78 emcurso. Migration20261210124444 precisa preceder app e ainda não foi aplicada; semPROD. [Prova](verificacoes-fechamento-local-d026.json).
+
+CON005continuaPARCIAL: timer/cache/SKU prévios e writerslegados fora da transação, sem outbox/idempotência global. Concorrência nativa/recuperação de resposta perdida e positivo Matic legítimo seguem gates; não ampliarwhitelist nem alterarconta real. Reversãoapp mantém função aditiva semuso, semreabrir recebimentos/restaurar dados.
+
 ## Próximos passos
 
 1. Horários D-026: persistência61SQL, API114 e sessão53 passaram em recortes próprios. UI preparatória6fce5d146 integrada em941c340f5:152focais,58browser fixtures desktop/mobile, Root inspecionou duas imagens;0Auth/DB/provedor/comando real. Mesmo parser de manifesto, somente DEV local/SA/alvos sintéticos;24:00 e segundos preservados,409 mantém edição e503 exige reconciliação. Sem consumidor operacional de continuidade, cron/guards ou ativação real. [Prova UI](verificacoes-horarios-ui-d026.json). Próximo passo é ligar comando aceito/ator/entidade/etapa/revisão/sessão aos consumidores, sem converter página aberta ou GET em início.

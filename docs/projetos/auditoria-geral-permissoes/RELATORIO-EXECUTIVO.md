@@ -36,6 +36,12 @@ O avaliador de horário é puro:87casos; persistência61SQL únicos em17.5 e API
 
 SAMEJWT preparatório e ensaio Auth integrado/pushce3b00f66;249NodeRoot aprovados. Geral integrada6.435/0/8 já passou, TypeScript/lint sem erros e build completo aprovados (59 avisos da base). AuthHTTPDEV confirmou11/14passos, incluindo expiração e conflito409; interrompido antes da revogação sem causa atribuída. DoisAuthremovidos e cleanupindependenteMCP0resíduos, dados externos/schema preservados; servidor próprio encerrado. Nova tentativa completou14/14HTTP, quatroauditorias, expiração/revogação/409/422, Auth2removidos e cleanupMCPindependente0/schema-baseline preservados. API de ampliações homologada emDEV; continuidade operacional ainda pendente. [Evidência e limites](verificacoes-ampliacoes-auth-dev-d026.json).
 
+## Fechamento e pendência — integração local
+
+Recorte integrado a78c144d9/origem0e6639070: quatroarquivos, INVOKER/ACLauthenticated, lockpai/status e UPDATEfinal+INSERTopcional na mesma transação, sem alterarRLS/policies/constraints. Falha de pendência agora reverte o fechamento e retorna500controlado; zero-row e resultado incerto não disparam integrações. Ordem anterior deSKU/timer e posteriorSheets/VPS/Calendar preservadas. Executor195focais/0,49SQLPG17.5 incluídos,TSescopado0/lint0 e peerRO0; RootleuSQL/diff/metadadosMCPfresh. QA geral da fontea78 emcurso. Migration20261210124444 precisa preceder app e ainda não foi aplicada; semPROD. [Prova](verificacoes-fechamento-local-d026.json).
+
+CON005continuaPARCIAL: timer/cache/SKU prévios e writerslegados fora da transação, sem outbox/idempotência global. Concorrência nativa/recuperação de resposta perdida e positivo Matic legítimo seguem gates; não ampliarwhitelist nem alterarconta real. Reversãoapp mantém função aditiva semuso, semreabrir recebimentos/restaurar dados.
+
 ## Pendências reais e próximos passos
 
 - Integrar e homologar consumidores de horário/sessão e seu início persistido por comando real. A UI preparatória já passou QA local, mas fixtures não homologam sessão/ator/RPC reais nem continuidade fora do horário. Preservar conclusões legítimas e impedir novos inícios fora da janela.

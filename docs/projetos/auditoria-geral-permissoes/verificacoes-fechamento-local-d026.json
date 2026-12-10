@@ -1,0 +1,130 @@
+{
+  "objetivo": "Fechamento e pendência opcional atômicos, CON005 parcial",
+  "base": "ce3b00f6654222344a34d70fd0fcd2e9e3431b38",
+  "sourceHashes": {
+    "src/app/api/recebimento/[id]/finalizar/route.ts": "7093ee94ccfe65a68b8ecd3c09ec70c35ffe228504190f8b87fc42d770413c0b",
+    "src/app/api/recebimento/[id]/finalizar/route.test.ts": "b45b27ad1aaa6974df2918ebf68266c634270aed8294a2d7c31f530c94c74d9e",
+    "supabase/migrations/20261210124444_recebimento_fechamento_com_pendencia.sql": "a84293cfd5aa0584ee63ef10955179a3c90c384bc282f2320dadc31af03eaae0",
+    "src/lib/recebimento/fechamento-local-sql.test.ts": "e3564da24cd8f287a5d7ed59d7f61c14b1507845bdf8e893ad9cdc05aa26555b"
+  },
+  "validacoes": {
+    "focal": {
+      "aprovados": 195,
+      "falhas": 0,
+      "skips": 0,
+      "arquivos": [
+        {
+          "path": "src/lib/auth/matic-auth-callers.test.ts",
+          "casos": 93
+        },
+        {
+          "path": "src/lib/recebimento/fechamento-local-sql.test.ts",
+          "casos": 49
+        },
+        {
+          "path": "src/app/api/recebimento/[id]/finalizar/route.test.ts",
+          "casos": 53
+        }
+      ],
+      "report": ".env.fechamento-local-vitest.json",
+      "sha256": "ca9b85b39b4af8ccef8e58edf44919d8d09ba6413b93996e871dacb99a27be71"
+    },
+    "retesteRotaFinal": {
+      "aprovados": 53,
+      "falhas": 0,
+      "motivo": "describe novo movido ao fim e EOF normalizado; sem mudança semântica",
+      "report": ".env.fechamento-local-rota-final.json",
+      "sha256": "30b0f781693c74a5273e5641606712ddea75ec14f2fa5b51a3c8df5742d7fa13"
+    },
+    "typecheck": {
+      "exit": 0,
+      "escopo": ".env.fechamento-local-tsconfig.json",
+      "log": ".env.fechamento-local-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint": {
+      "exit": 0,
+      "erros": 0,
+      "avisos": 0,
+      "arquivos": 3,
+      "log": ".env.fechamento-local-lint-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "diffCheck": {
+      "exit": 0
+    },
+    "sqlRuntime": {
+      "package": "@electric-sql/pglite",
+      "version": "0.3.16",
+      "postgresql": "17.5",
+      "versionNum": 170005,
+      "path": "C:/workspace/permissoes-pg17-d026/runtime/package/dist/index.js",
+      "limite": "Uma conexão WASM; não comprova concorrência nativa17.6/17.12 ou Auth/RLS Supabase reais."
+    }
+  },
+  "comandos": [
+    "LEBEBE_OFFLINE_TEST=1 PRANCHETA_PGLITE_RUNTIME=<PG17.5> node scripts/dev-safety/run.mjs test <rota> <SQLtest> <matic-auth-callers> --maxWorkers=1 --reporter=json --outputFile=.env.fechamento-local-vitest.json",
+    "LEBEBE_OFFLINE_TEST=1 NODE_ENV=development node --import ./scripts/dev-safety/register.mjs node_modules/typescript/bin/tsc -p .env.fechamento-local-tsconfig.json",
+    "LEBEBE_OFFLINE_TEST=1 NODE_ENV=development node --import ./scripts/dev-safety/register.mjs node_modules/eslint/bin/eslint.js <3arquivos>"
+  ],
+  "efeitosRemotos": 0,
+  "AuthReal": 0,
+  "HTTPReal": 0,
+  "DBReal": 0,
+  "publicacao": 0,
+  "mudancaTecnica": "Falha de INSERT da pendência antes ignorada agora aborta e reverte o fechamento, com500 controlado. Nenhuma integração após falha ou resultado incerto.",
+  "garantias": [
+    "UPDATE final e INSERT opcional na mesma transação INVOKER",
+    "SELECT pai FOR UPDATE e status aberto revalidado",
+    "UPDATE/INSERT zero-row não confirmam sucesso",
+    "ACL função só authenticated; sem novo grant em tabelas/policies",
+    "Constraints manuais divergentes preservadas",
+    "SKU sequencial, normalização JS, timer5min/fallback12h e ordem dos provedores preservados"
+  ],
+  "limites": [
+    "Cache/SKU/reconciliação timer anteriores permanecem fora da unidade",
+    "Writers legados podem alterar estado após commit; CON005 não globalmente resolvido",
+    "Sem recibo durável/idempotência/outbox; resposta perdida exige reconciliação e não gera replay",
+    "Erro técnico500 não garante que request perdido não tenha commitado",
+    "Rollback aplicação leave-additive: manter função sem uso, sem reabrir nem desfazer SKU",
+    "Migration-before-app obrigatório; ausência da RPC nega com500 sem fallback legado"
+  ],
+  "fixtures": "Auth/whitelist/helpers RLS e HTTP mockados explicitamente; constraints/colunas/FKs/policies/ACL das duas tabelas modelados a partir do MCP RO freshRoot. Nenhuma identidade real copiada.",
+  "historicoHarness": "Primeiras tentativas de lint negadas pelo guard por configuração offline ausente no filho/test environment; nenhum transporte. Corrigido somente comando de execução, sem relaxar guard.",
+  "buildGeral": "Não executados, conforme coordenaçãoRoot",
+  "commit": "0e66390702a05bc3e79b23c22f3fedaa052002b5",
+  "peer": {
+    "agente": "comercial_datas",
+    "resultado": "0 achados concretos em4paths; sem executar testes/rede",
+    "prefixoESufixoLegados": "Comparação LF contra ce3 preserva conteúdo inteiro anterior ao bloco final e sufixo Sheets/VPS/Calendar"
+  },
+  "gitBlobs": {
+    "src/app/api/recebimento/[id]/finalizar/route.ts": {
+      "blob": "b7f1aa4aaf317fb523b5753e61a010a7c04561cf",
+      "sha256LF": "7093ee94ccfe65a68b8ecd3c09ec70c35ffe228504190f8b87fc42d770413c0b"
+    },
+    "src/app/api/recebimento/[id]/finalizar/route.test.ts": {
+      "blob": "3217ab0fdcd3583d8da09db2e6b0d12a974a7bfa",
+      "sha256LF": "b45b27ad1aaa6974df2918ebf68266c634270aed8294a2d7c31f530c94c74d9e"
+    },
+    "supabase/migrations/20261210124444_recebimento_fechamento_com_pendencia.sql": {
+      "blob": "4c62e0eebf7a61d928b0f58969657e427d390410",
+      "sha256LF": "a84293cfd5aa0584ee63ef10955179a3c90c384bc282f2320dadc31af03eaae0"
+    },
+    "src/lib/recebimento/fechamento-local-sql.test.ts": {
+      "blob": "25acdb0935ea7b6da3060eedfc68eae8036b1150",
+      "sha256LF": "e3564da24cd8f287a5d7ed59d7f61c14b1507845bdf8e893ad9cdc05aa26555b"
+    }
+  },
+  "primaryIntegration": "a78c144d90b0045a3f31c2195b69243016ec61d9",
+  "proofOriginSHA256": "22b219b1f0dc10999075dd19cb1a17abcb679ee07493bf945bcd3752e89d9c7b",
+  "rootReview": {
+    "paths": 4,
+    "concreteFindings": 0,
+    "metadataMcpFresh": true,
+    "sqlBodyReviewed": true,
+    "appFullQA": "RUNNING",
+    "nativeMigrationApplied": false,
+    "productionPublished": false
+  }
+}

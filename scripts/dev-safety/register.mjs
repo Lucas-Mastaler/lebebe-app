@@ -29,6 +29,11 @@ if(process.env.LEBEBE_OFFLINE_TEST==='1'){
  process.env.TESTAR_DRIVE_XML='0';process.env.DFE_TEST_REDIS='0';
 }
 for(const n of ['ATENDIMENTO_POSVENDA_AUTO_REPLY_ENABLED','ATENDIMENTO_POSVENDA_CALENDAR_WRITE_ENABLED','ATENDIMENTO_POSVENDA_IA_FALLBACK_ENABLED','DIGISAC_TRIAGEM_LOJA_ATIVA'])process.env[n]='false';
+function lerEscopoCon001(){
+ if(process.env.NODE_ENV==='development'&&!process.env.VERCEL&&process.env.LEBEBE_CON001_CONCORRENCIA_ESCOPO){
+  try{return JSON.parse(readFileSync(process.env.LEBEBE_CON001_CONCORRENCIA_ESCOPO,'utf8'))}catch{throw Error('DEV: escopo CON001 invalido')}
+ }
+}
 if(!globalThis.__lebebeDevTransportGuard){
  const originalFetch=globalThis.fetch;
  globalThis.fetch=function(input,init){
@@ -36,12 +41,12 @@ if(!globalThis.__lebebeDevTransportGuard){
   if(process.env.NODE_ENV==='development'&&!process.env.VERCEL&&process.env.LEBEBE_PERMISSOES_ESCOPO){
    try{syntheticScope=JSON.parse(readFileSync(process.env.LEBEBE_PERMISSOES_ESCOPO,'utf8'))}catch{throw Error('DEV: escopo sintetico invalido')}
   }
-  assertAllowedRequest(typeof input==='string'||input instanceof URL?input:input.url,{method:init?.method??input?.method??'GET',headers:init?.headers??input?.headers,body:init?.body,syntheticScope,allowFontAssets:process.env.LEBEBE_FONT_ASSETS==='read-only'});
+  assertAllowedRequest(typeof input==='string'||input instanceof URL?input:input.url,{method:init?.method??input?.method??'GET',headers:init?.headers??input?.headers,body:init?.body,syntheticScope,con001Scope:lerEscopoCon001(),allowFontAssets:process.env.LEBEBE_FONT_ASSETS==='read-only'});
   return originalFetch(input,{...init,redirect:'error'})
  };
  for(const client of [http,https])for(const name of ['request','get']){
   const original=client[name],protocol=client===https?'https:':'http:';
-  client[name]=function(input,...args){const address=typeof input==='string'||input instanceof URL?input:(input.protocol||protocol)+'//'+(input.hostname||input.host)+(input.port?':'+input.port:'')+(input.path||'/');const objectOptions=typeof input==='object'&&!(input instanceof URL)?input:{};const requestOptions=typeof args[0]==='object'&&args[0]!==null?args[0]:{};assertAllowedRequest(address,{method:requestOptions.method??objectOptions.method??'GET',headers:requestOptions.headers??objectOptions.headers,allowFontAssets:process.env.LEBEBE_FONT_ASSETS==='read-only'});return Reflect.apply(original,this,[input,...args])};
+  client[name]=function(input,...args){const address=typeof input==='string'||input instanceof URL?input:(input.protocol||protocol)+'//'+(input.hostname||input.host)+(input.port?':'+input.port:'')+(input.path||'/');const objectOptions=typeof input==='object'&&!(input instanceof URL)?input:{};const requestOptions=typeof args[0]==='object'&&args[0]!==null?args[0]:{};assertAllowedRequest(address,{method:requestOptions.method??objectOptions.method??'GET',headers:requestOptions.headers??objectOptions.headers,con001Scope:lerEscopoCon001(),allowFontAssets:process.env.LEBEBE_FONT_ASSETS==='read-only'});return Reflect.apply(original,this,[input,...args])};
  }
  syncBuiltinESMExports();globalThis.__lebebeDevTransportGuard=true;
 }

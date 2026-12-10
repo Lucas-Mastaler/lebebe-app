@@ -1,4 +1,5 @@
 import { syntheticRequestAllowed } from './synthetic-policy.mjs';
+import { con001RequestAllowed } from './con001-concorrencia-policy.mjs';
 export const DEV_REF='lwsahhiivxewvwlctppx';
 export function assertDevUrl(value) {
  let u;try{u=new URL(value)}catch{throw Error('DEV: URL invalida')}
@@ -20,6 +21,10 @@ export function assertDevDatabaseUrl(value) {
 }
 export function assertAllowedRequest(value,options={}) {
  let u;try{u=new URL(value)}catch{throw Error('DEV: requisicao invalida')}
+ if(options.con001Scope!==undefined){
+  if(process.env.LEBEBE_OFFLINE_TEST!=='1'&&con001RequestAllowed(u,options))return;
+  throw Error('DEV: requisicao fora do escopo CON001');
+ }
  if(process.env.LEBEBE_OFFLINE_TEST==='1'){
   if(['http:','https:'].includes(u.protocol)&&['localhost','127.0.0.1','[::1]'].includes(u.hostname)&&!u.username&&!u.password)return;
   throw Error('DEV: integracao externa bloqueada antes do transporte');

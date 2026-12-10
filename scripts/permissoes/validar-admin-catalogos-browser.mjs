@@ -10,7 +10,7 @@ const origin = 'http://127.0.0.1:3237';
 const virtual = {
   'next/navigation': `const params=new URLSearchParams();const router={push:()=>{},replace:()=>{}};export const useRouter=()=>router;export const useSearchParams=()=>params;export const usePathname=()=>'/superadmin';`,
   'next/link': `import React from 'react';export default function Link({href,children,...props}){return React.createElement('a',{...props,href},children)}`,
-  '@/lib/supabase/client': `export function createClient(){throw Error('Fixture proíbe acesso ao Supabase real')}`,
+  '@/lib/supabase/client': `export function createClient(){return {auth:{onAuthStateChange(){return {data:{subscription:{unsubscribe(){}}}}}},from(){throw Error('Fixture proíbe acesso ao Supabase real')}}}`,
 };
 const server = await createServer({
   configFile: false, root,
@@ -27,7 +27,7 @@ const server = await createServer({
     configureServer(s) {
       s.middlewares.use(async (req, res, next) => {
         if (req.url !== '/') return next();
-        const html = `<!doctype html><html lang="pt-BR"><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/src/app/globals.css"></head><body><div id="root"></div><script type="module">import React from 'react';import{createRoot}from'react-dom/client';import PageClient from '/src/app/superadmin/PageClient.tsx';createRoot(document.getElementById('root')).render(React.createElement(PageClient,{initialTab:'usuarios',acessoTotal:true,editorCapacidadesDev:false}));</script></body></html>`;
+        const html = `<!doctype html><html lang="pt-BR"><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/src/app/globals.css"></head><body><div id="root"></div><script type="module">import React from 'react';import{createRoot}from'react-dom/client';import PageClient from '/src/app/superadmin/PageClient.tsx';import{ProviderPermissoes}from'/src/lib/auth/permissoes/ProviderPermissoes.tsx';import{carregarPermissoesCliente}from'/src/lib/auth/permissoes/carregar-cliente.ts';createRoot(document.getElementById('root')).render(React.createElement(ProviderPermissoes,{carregar:carregarPermissoesCliente},React.createElement(PageClient,{initialTab:'usuarios',acessoTotal:true,editorCapacidadesDev:false})));</script></body></html>`;
         res.setHeader('Content-Type', 'text/html');
         res.end(await server.transformIndexHtml('/', html));
       });
@@ -54,6 +54,7 @@ try {
   for (const viewport of [{ width: 1365, height: 900 }, { width: 390, height: 844 }]) {
     const filas = { perfis: [], unidades: [] };
     const erros = [], mutacoes = [], inesperadas = [], falhasRotas = [];
+    let leiturasPermissoes = 0;
     const bloqueios = [];
     const context = await browser.newContext({ viewport });
     const page = await context.newPage();
@@ -68,6 +69,11 @@ try {
         if (url.origin !== origin) { inesperadas.push(url.origin); return route.abort('blockedbyclient'); }
         if (!url.pathname.startsWith('/api/')) return route.continue();
         if (request.method() !== 'GET') { mutacoes.push({ method: request.method(), path: url.pathname }); return route.abort('blockedbyclient'); }
+        if (url.pathname === '/api/me/permissoes') {
+          leiturasPermissoes++;
+          // Contrato do loader real: projeção vazia conserva as ações legadas.
+          return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, acessoTotal: true, chavesPermitidas: ['superadmin_usuarios'], capacidades: {}, capacidadesPorEntrada: {} }) });
+        }
         let plano;
         if (url.pathname === '/api/superadmin/usuarios') plano = resposta(200, 'usuarios', [usuario]);
         else if (url.pathname === '/api/superadmin/perfis') plano = resposta(200, 'perfis'); // PerfilEditor legado da outra tab.
@@ -170,8 +176,9 @@ try {
       assert.deepEqual(inesperadas, []);
       assert.deepEqual(mutacoes, []);
       assert.deepEqual(erros, []);
+      assert.ok(leiturasPermissoes > 0, 'Provider e loader reais devem confirmar a projeção por HTTP local');
       assert.equal(filas.perfis.length + filas.unidades.length, 0);
-      resultados.push({ width: viewport.width, erros403e500Explicitos: true, vazioConfirmado: true, recuperacaoManual: true, retryBloqueadoDuranteCarga: true, sucessoAntigoDescartado: true, erroAntigoDescartado: true, mutacoes: 0, pageerrors: 0 });
+      resultados.push({ width: viewport.width, providerPermissoesReal: true, loaderPermissoesReal: true, permissaoConfirmadaPorHttpLocal: true, erros403e500Explicitos: true, vazioConfirmado: true, recuperacaoManual: true, retryBloqueadoDuranteCarga: true, sucessoAntigoDescartado: true, erroAntigoDescartado: true, mutacoes: 0, pageerrors: 0 });
     } catch (error) {
       console.error(JSON.stringify({ width: viewport.width, erros, falhasRotas, inesperadas, mutacoes, filasPendentes: { perfis: filas.perfis.length, unidades: filas.unidades.length } }));
       await screenshot('falha').catch(() => {});

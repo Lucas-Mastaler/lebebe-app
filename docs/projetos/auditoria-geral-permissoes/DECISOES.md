@@ -12,7 +12,10 @@ CON005: erro/null/formato não-array em leituras de NFe/itens/OS/classificação
 
 ### D-028 — Snapshot e sequência técnica de writers
 
-Snapshot integrado7be1/78a após corrigir NULL/coleções truncáveis;234focais/0/0, peer0 e cinco cenários PG17.12/nove amostras reais de bloqueio. Migration não aplicada. SQL LAB4b174:41SQL17.5, oito dirigidos e cinco concorrentes PG17.12, sem remoto; não é migration. HTTP em implementação. [Provas](verificacoes-fronteira-snapshot-nativo-d028.json).
+Checkpoint de execução: QA snapshotdd505 completou6.960/0/8,TS/lint/build0;502Node separados/0. Migration snapshot aplicada sóDEV184811 após revisão leave-additive; duasRPCs novas,135anteriores e todos os metadados/dados/histórico anteriores preservados,6negativas42501/pósidêntico. DEV18controladas/OFFepoch1; nenhumPROD. HTTP894a integrado, peer0/394Rootfocais em recorte distinto dos345owner. LoteA timer/pausa em preparação isolada; não confundir com publicação ou ativação. Provas:verificacoes-integrado-snapshot-d028.json,verificacoes-snapshot-dev-d028.json,verificacoes-fronteira-http-d028.json.
+
+
+Snapshot integrado7be1/78a após corrigir NULL/coleções truncáveis;234focais/0/0, peer0 e cinco cenários PG17.12/nove amostras reais de bloqueio. Aplicação DEV posterior registrada no checkpoint acima. SQL LAB4b174:41SQL17.5, oito dirigidos e cinco concorrentes PG17.12, sem remoto; não é migration. HTTP integrado894a conforme checkpoint acima. [Provas](verificacoes-fronteira-snapshot-nativo-d028.json).
 
 Próximo lote A: delta6+timer/pausa na mesmaTX, removendo só SSR posterior do ramo piloto. Preservar canônica4args, fórmulas/limiares atuais, Auth/RLS INVOKER e pai→filhos. DTO estrito10keysrecibo/4resultado exige adapter/rollout compatíveis; getter/replay não renovam atividade. Sem RPC genérica de atividade/GET como início. Falha timer/pausa deve reverter delta/recibo/auditoria. Lote B: controles timer e revisão de pausas sob lock pai; capacidades próprias preservadas, conferência automática não herda timer_operar/tempo_revisar. Recálculo/polling não comprovam proibição de manutenção fresca apósfecho: preservar legado e distinguir pedido obsoleto via CAS(status,data_fim) pré/pós espera, calculando dados atuais sob locks. Propostas técnicas ainda não implementadas/homologadas.
 

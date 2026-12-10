@@ -12,7 +12,9 @@
 - [x] Comprovar concorrência em PostgreSQL17.12 local:3casosbaseline/5apóscorreção de locks/3checksrollback; preservar Auth simulado separado do nativoDEV. Migration170641 aplicada DEV171546/OFFepoch1,93SQL/TS/lint/peer aprovados e3negativas reais.
 - [x] Integrar snapshot7be1/78a: cache/SKU/timer/fecho/pendência na mesmaTX,234focais/0/0, peer0 e cinco cenários PG17.12/0 com nove bloqueios reais. Migration pendente; CON005 global não encerrado.
 - [x] Ensaiar fronteira SQL LAB4b174:41SQL17.5/0, oito dirigidos e cinco concorrentes PG17.12/0, sem remoto. LAB não é migration, flagsOFF.
-- [ ] QA geral/TS/lint/build do novo integrado; revisar/aplicar snapshot somente DEV com pré/pós MCP e compatibilidade antiga.
+- [x] QA snapshotdd505:6.960/0/8,TS/lint/build0; aditivo aplicado sóDEV184811,135anteriores/dados/metadados preservados,6negativas42501 e coreOFFepoch1.
+- [x] Integrar HTTP894a:10paths/peer0/394Rootfocais; decisão delta6 autoritativaSQL/PT410 preservada.
+- [ ] QA final integrada após timer/pausa atômicos; fronteira DB ainda LAB, sem ativação.
 - [ ] Delta6+timer/pausa na mesmaTX e writers tardios protegidos sem proibir manutenção pós-fecho por inferência; outbox/idempotência externa continuam lote próprio.
 - [ ] Concluir fronteiras API/DB diretas e contrato de logout seletivo antes de qualquer exceção cron/middleware; sem skip global ou APIinventada.
 

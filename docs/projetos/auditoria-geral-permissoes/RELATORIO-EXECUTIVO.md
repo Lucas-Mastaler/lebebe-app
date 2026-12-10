@@ -1,12 +1,12 @@
 # Relatório executivo — Le Bébé App
 
-## Checkpoint vigente — D-026/D-027, 10/12/2026
+## Checkpoint vigente — D-026/D-028, 10/12/2026
 
 As decisões humanas D-026 estão registradas. As 92 capacidades do catálogo foram integradas no candidato DEV, com o mesmo resolvedor na interface e na API. A proposta local tem 88 valores definidos e quatro pendências técnicas por perfil ativo, sem dependências inválidas. Valores false não são concessões positivas. Nenhuma matriz, concessão funcional ou modo de aplicação foi ativado para funcionários; produção mantém o legado.
 
 Pedidos preserva o fechamento de rascunho pelos vendedores autorizados; etapas posteriores exigem Gestão/Pós-venda/Superadmin, com os demais controles. Custos exigem o sigilo fixo e a capacidade: Consultora/Supervisora continuam sem receber campos internos, enquanto preço e total da venda permanecem. As concessões iniciais aprovadas são dados editáveis, sem listas fixas de perfis nos seis novos controles.
 
-Última QA completa integrada: **0fe2d8f1017b249ab59bd9bf4a1647be18c22879:6.834 aprovados, zero falhas e oito skips em409arquivosPG17.5; TypeScript0, lint0erros/59avisos e build completo0**. [QA atual](verificacoes-integrado-retomada-finalizacao-d028.json). Fonte851/6.723/browser30 e ea324/6.695 são históricas. NovoSDK/SSR400focais eSQL93 não somam à geral; simulações não equivalem a AuthMatic/HTTPNext/nativaConcorrência. Nenhuma flag/matriz real ativada.
+Última QA completa: **dd505:6.960 aprovados, zero falhas, oito skips em411arquivosPG17.5; TypeScript0, lint0erros/59avisos e build0.** [QA snapshot](verificacoes-integrado-snapshot-d028.json). Precede HTTP894a e timer atômico em preparação.502Node separados/0falhas/skips; HTTPRoot394focais/0/0, peer0. Não somar baterias nem chamar fixtures de homologação comercial. QA0fe2/6.834 e anteriores ficam históricas. Flags/matriz real permanecem desativadas.
 
 Histórico preservado:602907e4b teve6.254/0/8 em396arquivosPG17.5,42Node/TS/lint/build;062d2bbf4 teve5.869/0/8 em388arquivosPG18.3 e41Node. Depois daquele marco, o atributo da célula passou seis pares de browser,24SSR e build/TS3a61e2519. Não somar baterias ou atribuí-las ao mesmo SHA. A tentativa preliminar em18.3 que falhou no assert de engine foi preservada. PGlite17.5 é WASM/um backend, separado de DEV17.12/PROD17.6 e dos ensaios nativos. [Browser histórico](verificacoes-browser-controles-d026.json).
 
@@ -78,7 +78,7 @@ Migration170641/commit1e738 aplicada somenteDEVcomo171546, OFFepoch1.93SQLPG17.5
 
 Snapshot integrado7be1/78a: cache/SKU/timer/fecho/pendência na mesmaTX, comparação sob locks, reader JSON escalar e rollback para NULL.234focais/0/0 e peer0; cinco cenários PG17.12 aprovados com nove amostras reais de bloqueio. SQL LAB passou41SQL17.5, oito dirigidos e cinco concorrentes PG17.12, baterias separadas. Auth/Matic/clock simulados; não é homologação operacional remota. [Provas](verificacoes-fronteira-snapshot-nativo-d028.json).
 
-Migration snapshot pendente; LAB não é migration. HTTP em implementação e QA geral atual pendente. Timer/pausa pós-delta e writers tardios seguem gate; manutenção pós-fecho não será proibida por inferência. Nenhum novo deploy/ativação/DDL remoto neste checkpoint; DEV17controladas/OFFepoch1, PROD legado. CON005 parcial.
+Snapshot aplicado somenteDEV184811 apósQA completa; pós-MCP confirmou2RPCs novas,135anteriores/dados/metadados/histórico intactos,6negativas42501 e pósidêntico. [DEV](verificacoes-snapshot-dev-d028.json). DEV18controladas/OFFepoch1. HTTP894a integrado/peer0/394Rootfocais; LAB não é migration nem foi aplicado remoto. Timer/pausa pós-delta e writers tardios seguem gate; loteA em preparação isolada. QA final integrada pendente; nenhuma nova publicação/ativaçãoPROD. CON005 parcial.
 
 ## Pendências reais e próximos passos
 

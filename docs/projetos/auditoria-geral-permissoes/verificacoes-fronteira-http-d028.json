@@ -1,0 +1,165 @@
+{
+  "status": "INTEGRADO_OFF_FOCAL_ROOT_APROVADO",
+  "source": "8c079c3928cba01e8aaef4477d39f0031bc41390",
+  "integrated": "894a2159f",
+  "ownerProofSha256": "b3b22db52f502099ffc98961d1e1d1a457674a67be4a149bde82eb1af1cf6ad6",
+  "ownerProof": {
+    "commit": "8c079c3928cba01e8aaef4477d39f0031bc41390",
+    "tree": "f15daeda0c550831d5a0590a83f4bb4898a192b6",
+    "base": "dd26f64a6b65de74a86724a02eb08657e3984393",
+    "status": "PREPARADO_DEV_OFF_PEER_PENDENTE",
+    "tests": {
+      "pass": 345,
+      "fail": 0,
+      "skip": 0,
+      "files": 11,
+      "log": ".env.fronteira-http-focais4.log",
+      "earlier": [
+        {
+          "log": ".env.fronteira-http-focais2.log",
+          "pass": 119
+        },
+        {
+          "log": ".env.fronteira-http-focais3.log",
+          "pass": 303
+        }
+      ],
+      "guard": "NODE_OPTIONS=--import=./scripts/dev-safety/register.mjs; LEBEBE_OFFLINE_TEST=1; external blocked; keys fixtures"
+    },
+    "typecheck": {
+      "exit": 0,
+      "scope": 10,
+      "config": ".env.fronteira-http-tsconfig.json",
+      "log": ".env.fronteira-http-tsc-final.log"
+    },
+    "lint": {
+      "exit": 0,
+      "files": 10,
+      "errors": 0,
+      "warnings": 0,
+      "log": ".env.fronteira-http-lint-final.log"
+    },
+    "parity": {
+      "base": "dd26f64a6b65de74a86724a02eb08657e3984393",
+      "oldTransport": {
+        "negar": true,
+        "erroAuth": true,
+        "carregarSessaoConfiavel": true,
+        "configurarLab": true,
+        "chavePublicaValida": true,
+        "copiarComando": true,
+        "projetarConferencia": true,
+        "enviarConferenciaLab": true,
+        "copiarDeltaContinuidade": true,
+        "projetarReciboDelta": true,
+        "enviarDeltaContinuidade": true,
+        "consultarRetomadaRecebimento": true
+      },
+      "legacyConferirVolumesByteEqualLF": true,
+      "detailDomainByteEqualLF": true,
+      "unchangedTestPaths": [
+        "src/lib/recebimento/conferencia-volumes.test.ts",
+        "src/lib/auth/sessao-confiavel.test.ts",
+        "src/lib/auth/sessao-delta-continuidade.test.ts",
+        "src/lib/auth/sessao-retomada-recebimento.test.ts",
+        "src/lib/auth/sessao-confiavel-transporte.test.ts",
+        "src/lib/recebimento/comando-delta-cliente.test.ts"
+      ]
+    },
+    "contracts": {
+      "ordinary": "janelaDBatual;contextoqualquernãoautoriza",
+      "delta6": "PRECHECKdelta_sql;horario.aplica:false;somenteconferir/rota/leitor;SQLSAMEJWT6decideON/janela/owncontexto/PT410antesDML",
+      "receipt6": "factualownSQL;semjanela/mint/atividade",
+      "detailentity": "janelaatualOUretomadaownUUIDexato",
+      "janelaRPC": "public.consultar_janela_recebimento()→{permitido:boolean};zeroargs/fixed/private/strict"
+    },
+    "limits": [
+      "SQLLABnãoé migration/nãoremotamenteaplicado;coreOFF",
+      "HTTPnãofechaRPC4/tableDMLdiretossozinho;gateSQL/nativepermanece",
+      "SELECT/RLSdiretaspreservadasnoLAB;nenhumaaberturanovadecatálogoporctx",
+      "Finalizar/OS/SKU/timer/pausasnãoherdamctxdelta;açõesordináriasforacorteNEGAM",
+      "cron/middleware/PageClient/finalizador/DDL/Auth/provider/envsecretsintocados",
+      "Semfullsuite/build/browser/native nesteagente;QAglobalRootposterior"
+    ],
+    "files": {
+      "src/app/api/recebimento/[id]/route.test.ts": {
+        "raw": "1f019489165b584e1bb93d139910bbffe072e109fc026483a3e5b862d95b4958",
+        "gitLF": "5bd648e12749d8a83e5310125e016d4a1f2704fe9d1d1baaba27939da9981d3a"
+      },
+      "src/app/api/recebimento/[id]/route.ts": {
+        "raw": "ad189b9de5b63e135cc220f0addb1ee100b5c59ebaf089b25cd96251fb477bc1",
+        "gitLF": "1dce041280fcf161997e239958e961dbe5de69cd780116d8de4dd8aeee3be3a8"
+      },
+      "src/lib/auth/sessao-confiavel.ts": {
+        "raw": "ed4820fc6b457a0987f2140e718364638ea9bb4465581036a83fa50f5891688f",
+        "gitLF": "585325406432f4e9b561375c1dcbe7bccfb10b2438933f8e2fc3c27580aee16c"
+      },
+      "src/lib/auth/sessao-janela-recebimento.test.ts": {
+        "raw": "3b45c272e7044e113c4847059f0f197742ef6bc163700599051974d417250e78",
+        "gitLF": "6ce113dd449b362209ca370c32e135f7bb31211786a9c8890546df3288c1e225"
+      },
+      "src/lib/recebimento/acesso-temporal.test.ts": {
+        "raw": "ed0f520333ea3eebe35e2d913a27234be655c0a0487071886358bff8ba7fe60b",
+        "gitLF": "a5ac0fcb7515ff3d164b7bf30108c327bc2df82f570a214d2872585c8d26e4c2"
+      },
+      "src/lib/recebimento/acesso-temporal.ts": {
+        "raw": "1eb4a47e9c4004f29d450c24c7a108339f8058218be47b42889e21c59675f3dd",
+        "gitLF": "1ef335161bacdacf6cf64bbd990451ad49cb89be8afad5984a42c8b52570255b"
+      },
+      "src/lib/recebimento/conferencia-volumes-piloto.test.ts": {
+        "raw": "20f01466d0726145f8632b0bf5d54d6808037467b86dd13a7f822cb99a3cc024",
+        "gitLF": "2f504c2a2fabe185bfe5988bb7b23d6a0c77a2865f6da36bd285aa2113d7113a"
+      },
+      "src/lib/recebimento/conferencia-volumes.ts": {
+        "raw": "053df59a7889ce2d3c862aea42ec9f670d5763fe666b4867db77ef613f7a4481",
+        "gitLF": "053df59a7889ce2d3c862aea42ec9f670d5763fe666b4867db77ef613f7a4481"
+      },
+      "src/lib/recebimento/permissoes-servidor.test.ts": {
+        "raw": "3e2b7027a730eb12b8407d637db700d37f01d86066b0ad06a9bfaa51515ba653",
+        "gitLF": "2582b6c244df2878138e5292bd863ac24c4a8e6cf0c8bf6c55b58191a3aa663c"
+      },
+      "src/lib/recebimento/permissoes-servidor.ts": {
+        "raw": "e6ccf6360d181304f476e7f5aa38572265a48ee9a2153acfc8a2d4471dafad37",
+        "gitLF": "c616af9036c95c9748b607cc8ed3d914bd0ccfd4c584770660c2eb1c87feb68b"
+      }
+    }
+  },
+  "peer": {
+    "reviewer": "comercial_datas",
+    "materialFindings": 0,
+    "manifestSha256": "6606437533a4f9a5dc64c82b35b9998fdd0b2131aa0a204478a35b3f9b0b251b",
+    "checks": "10blobsRAW/LF/Git,12functionsSDK/legacy4args/domainGET/6testsbaselineidenticosLF;delta_sqlpreservaPT410"
+  },
+  "rootSourceReview": {
+    "sourceFilesRead": 5,
+    "materialFindings": 0
+  },
+  "gates": [
+    "LABDBinseparavel paraaceitedeprotecao,naoe migration/naoaplicadoremoto.",
+    "Delta6delegatemporalSQL;prechecknaoafirmahorarioTRUE/direitoDML.",
+    "Ordinaryjanelaatual;detailentidadeownretomada;receiptfactualsematividade.",
+    "AuthMaticreal,SELECTRLS,cron/middleware,auxiliares/finalizarposcortecontinuampendentes.",
+    "FlagsOFF/coreDEVepoch1,nenhumPRODativado."
+  ],
+  "rootFocal": {
+    "source": "894a2159f4a80af67983a2f14142a962ecfb299f",
+    "files": [
+      "src/lib/auth/sessao-confiavel-transporte.test.ts",
+      "src/lib/auth/sessao-confiavel.test.ts",
+      "src/lib/auth/sessao-delta-continuidade.test.ts",
+      "src/lib/auth/sessao-janela-recebimento.test.ts",
+      "src/lib/auth/sessao-retomada-recebimento.test.ts",
+      "src/lib/recebimento/acesso-temporal.test.ts",
+      "src/lib/recebimento/conferencia-volumes-piloto.test.ts",
+      "src/lib/recebimento/conferencia-volumes.test.ts",
+      "src/lib/recebimento/permissoes-servidor.test.ts",
+      "src/app/api/recebimento/[id]/route.test.ts",
+      "src/app/api/recebimento/[id]/finalizar/route.test.ts"
+    ],
+    "passed": 394,
+    "failed": 0,
+    "skipped": 0,
+    "log": "JSON report written to C:/Users/lebeb/.codex/worktrees/lebebe-auditoria-documentacao/.env.d028-http-root-focal.json\n",
+    "runner": "import pathlib,json,os,subprocess\nr=pathlib.Path.cwd();files=[str(p).replace('\\\\','/') for p in (r/'src/lib/auth').glob('sessao*.test.ts')]\nfiles += [str(r/'src/lib/recebimento'/n) for n in ['acesso-temporal.test.ts','conferencia-volumes-piloto.test.ts','conferencia-volumes.test.ts','permissoes-servidor.test.ts']]\nfiles += [str(r/p) for p in ['src/app/api/recebimento/[id]/route.test.ts','src/app/api/recebimento/[id]/finalizar/route.test.ts']]\nfiles=[str(pathlib.Path(f).relative_to(r)).replace('\\\\','/') for f in files];assert len(files)==11 and all((r/f).exists() for f in files)\nenv=os.environ.copy();env.update({'PRANCHETA_PGLITE_RUNTIME':'C:/workspace/permissoes-pg17-d026/runtime/package/dist/index.js','NEXT_PUBLIC_SUPABASE_URL':'https://lwsahhiivxewvwlctppx.supabase.co','LEBEBE_EXPECTED_SUPABASE_REF':'lwsahhiivxewvwlctppx','LEBEBE_ENV':'development','LEBEBE_EXTERNAL_MODE':'blocked'})\nwith open('.env.d028-http-root-focal.log','w',encoding='utf8') as f:p=subprocess.run(['node','scripts/dev-safety/run.mjs','test',*files,'--reporter=json','--outputFile=.env.d028-http-root-focal.json'],env=env,stdout=f,stderr=subprocess.STDOUT)\nassert p.returncode==0\nv=json.loads((r/'.env.d028-http-root-focal.json').read_text(encoding='utf8'));assert v['success'] and v['numFailedTests']==0 and v['numPendingTests']==0\npath=r/'docs/projetos/auditoria-geral-permissoes/verificacoes-fronteira-http-d028.json';j=json.loads(path.read_text(encoding='utf8'));j['status']='INTEGRADO_OFF_FOCAL_ROOT_APROVADO';j['rootFocal']={'source':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'files':files,'passed':v['numPassedTests'],'failed':0,'skipped':0,'log':(r/'.env.d028-http-root-focal.log').read_text(encoding='utf8'),'runner':pathlib.Path(__file__).read_text(encoding='utf8')};path.write_text(json.dumps(j,ensure_ascii=False,indent=2)+'\\n',encoding='utf8');print('ROOT_HTTP_PASS',v['numPassedTests'],flush=True)\n"
+  }
+}

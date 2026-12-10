@@ -57,6 +57,21 @@ export function validarConteudoPacotes({ pacoteCandidato, lockCandidato, pacoteF
   }
   if (!isDeepStrictEqual(candidato, fonte)) throw Error('runtime_pacotes_divergente');
 }
+export function diagnosticoFalhaControlado(error, fase) {
+  const fases = ['preflight', 'auth_generate', 'auth_verify', 'auth_session', 'http_fetch', 'http_json', 'http_result'];
+  const nomes = ['Error', 'TypeError', 'SyntaxError', 'AbortError', 'TimeoutError'];
+  const codigos = ['ECONNREFUSED', 'ECONNRESET', 'ENOTFOUND', 'ETIMEDOUT', 'EHOSTUNREACH',
+    'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_HEADERS_TIMEOUT', 'UND_ERR_BODY_TIMEOUT', 'UND_ERR_SOCKET', 'UND_ERR_INVALID_ARG'];
+  // Mensagens nunca são persistidas: somente sentinelas exatas conhecidas viram códigos fixos.
+  const guard = {
+    'DEV: requisicao fora do escopo A7 Auth HTTP': 'A7_GUARD_DENIED',
+    'DEV: escopo A7 invalido': 'A7_SCOPE_INVALID',
+    'DEV: arquivo A7 recusado': 'A7_SCOPE_FILE_DENIED',
+  };
+  const mensagemGuard = typeof error?.message === 'string' && Object.hasOwn(guard, error.message) ? guard[error.message] : undefined;
+  const codigo = mensagemGuard ?? [error?.code, error?.cause?.code].find(code => codigos.includes(code)) ?? 'UNKNOWN';
+  return { fase: fases.includes(fase) ? fase : 'unknown', nome: nomes.includes(error?.name) ? error.name : 'OtherError', codigo };
+}
 export function confirmarCandidato(candidate) {
   const cwd = fs.realpathSync(candidate), git = args => execFileSync('git', args, { cwd, encoding: 'utf8', windowsHide: true }).trim();
   if (git(['rev-parse', '--show-toplevel']).toLowerCase() !== cwd.replaceAll('\\', '/').toLowerCase()
@@ -104,6 +119,7 @@ async function executar(candidate, scope, file, cleanupOnly) {
     { auth: { persistSession: false, autoRefreshToken: false }, global: { fetch: safeFetch } });
   const sessions = new Map(), clients = [], results = scope.httpResults;
   let failed = false, interrupted = false, logoutFailures = 0, deleteFailures = 0;
+  let fase = 'preflight';
   const interrupt = () => { interrupted = true; };
   process.on('SIGINT', interrupt); process.on('SIGTERM', interrupt);
   const checkInterrupt = () => { if (interrupted) throw Error('interrompido'); };
@@ -116,6 +132,7 @@ async function executar(candidate, scope, file, cleanupOnly) {
       checkInterrupt(); actor.generation = 'pendente'; salvar(file, scope);
       // Timeout/resposta perdida fica incerto. Nunca chamar generateLink de novo.
       let generated;
+      fase = 'auth_generate';
       try { generated = await admin.auth.admin.generateLink({ type: 'magiclink', email: actor.email }); }
       catch { actor.generation = 'incerto'; salvar(file, scope); throw Error('auth_geracao_incerta'); }
       try { confirmarAuthGerado(scope, actor, generated.data); }
@@ -131,8 +148,10 @@ async function executar(candidate, scope, file, cleanupOnly) {
           getAll: () => [...jar].map(([name, value]) => ({ name, value })),
           setAll: values => values.forEach(c => jar.set(c.name, c.value)),
         } });
+      fase = 'auth_verify';
       const verified = await client.auth.verifyOtp({ type: 'email', token_hash: generated.data.properties.hashed_token });
       if (verified.error || verified.data.user?.id !== actor.authId || verified.data.user?.email !== actor.email || !verified.data.session?.access_token) throw Error('auth_sessao_nao_confirmada');
+      fase = 'auth_session';
       reservations.reserveSyntheticAuthSession(scope, actor.email, actor.authId, verified.data.session.access_token);
       clients.push(client); sessions.set(actor.kind, [...jar].map(([k, v]) => `${k}=${v}`).join('; '));
     }
@@ -146,19 +165,23 @@ async function executar(candidate, scope, file, cleanupOnly) {
     ];
     for (const [step, actorKind, kind, body, expected] of steps) {
       checkInterrupt(); scope.pendingHttpStep = step; salvar(file, scope);
+      fase = 'http_fetch';
       const response = await fetch(`${A7_ORIGIN}/api/superadmin/usuarios/${target.operationalId}/${kind}`, {
         method: 'PATCH', headers: { 'Content-Type': 'application/json', 'user-agent': A7_UA, 'x-forwarded-for': A7_IP,
           ...(actorKind ? { cookie: sessions.get(actorKind) } : {}) }, body: JSON.stringify(body), signal: AbortSignal.timeout(30_000),
       });
+      fase = 'http_json';
       const content = await response.json();
       results.push({ step, status: response.status, expected, accepted: response.status === expected && (expected !== 200 || content.ok === true) });
       delete scope.pendingHttpStep; salvar(file, scope);
+      fase = 'http_result';
       if (!results.at(-1).accepted) throw Error('http_resultado_divergente');
     }
     scope.stage = 'HTTP_CONFIRMADO'; scope.httpOutcome = 'confirmado'; salvar(file, scope);
   } catch (error) {
     const known = ['interrompido', 'preflight_ou_estado_nao_confirmado', 'auth_geracao_incerta', 'auth_resposta_nao_confirmada', 'auth_login_nao_confirmado', 'auth_sessao_nao_confirmada', 'http_resultado_divergente'];
     scope.failureCode = known.includes(error?.message) ? error.message : 'transporte_nao_confirmado';
+    scope.failureDiagnostic = diagnosticoFalhaControlado(error, fase);
     failed = true; scope.stage = 'RECONCILIAR'; scope.httpOutcome = 'reconciliar'; salvar(file, scope);
   } finally {
     // Não restaurar/repetir HTTP automaticamente em falha: Root reconcilia por MCP.
@@ -179,6 +202,7 @@ async function executar(candidate, scope, file, cleanupOnly) {
     salvar(file, scope); process.off('SIGINT', interrupt); process.off('SIGTERM', interrupt);
     const output = { etapa: scope.stage, httpEsperado: results.length === 8 && results.every(r => r.accepted),
       httpReconciliar: scope.httpOutcome === 'reconciliar', codigoFalha: scope.failureCode ?? null,
+      diagnosticoFalha: scope.failureDiagnostic ?? null,
       falha: failed, interrompido: interrupted, logoutFalhas: logoutFailures, authDeleteFalhas: deleteFailures,
       authCriados: scope.actors.filter(a => a.authCreated).length, authExcluidos: scope.actors.filter(a => a.authDeleted).length,
       authReconciliacaoPendente: unresolved, limpezaPublica: 'ROOT_MCP_OBRIGATORIO', rollbackGlobalHTTP: false,

@@ -1,7 +1,7 @@
 # Status — Permissões, confiabilidade e desempenho
 
 Projeto: auditoria-geral-permissoes
-Estado: EM_EXECUCAO (projeto) — fechamento da rodada D-029; piloto de continuidade desativado
+Estado: EM_EXECUCAO (projeto) — rodada D-029 ENCERRADA; piloto de continuidade desativado
 Atualizado: 10/12/2026 (São Paulo)
 PR: https://github.com/Lucas-Mastaler/lebebe-app/pull/4 — Draft
 Branch: codex/auditoria-geral-permissoes
@@ -135,6 +135,6 @@ Prova nativa local do transporte: PostgREST16.6+PG17.12, maxRows5/tabela12; GET 
 
 Nenhuma nova decisão de regra de negócio é solicitada: D-026 permanece resolvida. Dependências residuais e melhorias independentes já registradas ficam em suas tarefas, sem abrir auditoria nesta rodada. Recuperação A3 já publicada; envio/recebimento real de email não foi ensaiado. Nenhum teste simulado/nativo local equivale à homologação humana ou à validação completa de produção.
 
-A rodada encerra os recortes viáveis como implementação técnica integrada e ensaiada, sem declarar continuidade operacional homologada ou CON005 global. Container PG17.12 próprio encerrado/removido após zero outros backends; demais containers preservados. [Cleanup](verificacoes-cleanup-nativo-d029.json).
+A rodada encerra os recortes viáveis como implementação técnica integrada e ensaiada, sem declarar continuidade operacional homologada ou CON005 global. Fonte funcional66d; evidências/Harness30cfedbb1 enviados ao GitHub, corpo PR#4 conferido integralmente/Draft/deploymentbloqueado, revisão final independente0achados materiais. Não retomar automaticamente R-01–R-05 como expansão desta rodada; são tarefas posteriores. Container PG17.12 próprio encerrado/removido após zero outros backends; demais containers preservados. [Cleanup](verificacoes-cleanup-nativo-d029.json).
 
 Snapshot/HTTP e provas preservados em commits distintos na branch da PR#4. DEV20controladas/OFFepoch1; nenhum novo PROD. Draft/deployment bloqueado mantidos. Atualizar corpo da PR junto ao checkpoint. [Relatório consolidado](RELATORIO-EXECUTIVO.md) / [plano](PLANO.md) / [decisões](DECISOES.md). Log legado congelado preservado.

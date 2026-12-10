@@ -7,9 +7,9 @@
 - [x] Registrar a fronteira aprovada: somente timer/pausas manuais, concorrência do Recebimento e horários/continuidade HTTP+banco já em implementação.
 - [x] Concluir e integrar os recortes viáveis; corrigir somente bloqueadores do funcionamento/aceite atual. Demais achados serão tarefas posteriores.
 - [x] Executar testes dirigidos necessários e regressão geral final sobre a versão consolidada, com evidências e limites explícitos.
-- [ ] Atualizar Harness, publicar commits e atualizar PR #4, preservando bloqueio de deployment automático.
+- [x] Atualizar Harness, publicar commits e atualizar PR #4, preservando bloqueio de deployment automático. Evidências30cfedbb1 enviadas; corpo Draft conferido integralmente, fonte funcional66d inalterada.
 - [x] Consolidar os nove pacotes publicados e as pendências específicas, distinguindo dependências do usuário, identidade operacional, integração externa e homologação humana.
-- [ ] Encerrar esta rodada em estado seguro e retomável, sem exigir conclusão integral do projeto, publicação crítica ou ativação das permissões reais.
+- [x] Encerrar esta rodada em estado seguro e retomável, sem exigir conclusão integral do projeto, publicação crítica ou ativação das permissões reais. R-01–R-05 registradas, revisão independente final0achados materiais e ambiente isolado próprio limpo.
 
 ## Lote técnico D-028 em execução
 

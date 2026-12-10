@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import {
   A7_COMMIT, A7_TREE, A7_MODULE, A7_ORIGIN, A7_PROJECT, A7_IP, A7_UA,
   ROLE_STATUS_AUTH_FILE, ROLE_STATUS_AUTH_FLAG, roleStatusAuthScopeValid, roleStatusPreflightValid, roleStatusScopeHash,
@@ -35,11 +36,37 @@ export function renderizarSQL(template, scope) {
   if ((template.match(/__A7_SCOPE_JSON__/g) ?? []).length !== 1) throw Error('sql_template_invalido');
   return template.replace('__A7_SCOPE_JSON__', JSON.stringify(scope).replaceAll("'", "''"));
 }
+export function validarConteudoPacotes({ pacoteCandidato, lockCandidato, pacoteFonte, lockFonte, pacoteGit, lockGit }) {
+  const lf = value => value.toString('utf8').replaceAll('\r\n', '\n');
+  if (lf(pacoteCandidato) !== lf(pacoteGit) || lf(lockCandidato) !== lf(lockGit)
+    || lf(lockFonte) !== lf(lockCandidato)) throw Error('runtime_pacotes_divergente');
+  const candidato = JSON.parse(lf(pacoteCandidato)), fonte = JSON.parse(lf(pacoteFonte));
+  // O Harness tem estes seis comandos locais adicionais; nenhum outro conteúdo pode divergir.
+  const scriptsLocais = {
+    'dev:perfis:safe': 'node scripts/dev-safety/run.mjs dev-perfis',
+    'dev:safe': 'node scripts/dev-safety/run.mjs dev',
+    'build:safe': 'node scripts/dev-safety/run.mjs build',
+    'test:safe': 'node scripts/dev-safety/run.mjs test',
+    'typecheck:safe': 'node scripts/dev-safety/run.mjs typecheck',
+    'lint:safe': 'node scripts/dev-safety/run.mjs lint',
+  };
+  for (const [name, value] of Object.entries(scriptsLocais)) {
+    if (!Object.hasOwn(fonte.scripts ?? {}, name)) continue;
+    if (fonte.scripts[name] !== value) throw Error('runtime_pacotes_divergente');
+    delete fonte.scripts[name];
+  }
+  if (!isDeepStrictEqual(candidato, fonte)) throw Error('runtime_pacotes_divergente');
+}
 export function confirmarCandidato(candidate) {
   const cwd = fs.realpathSync(candidate), git = args => execFileSync('git', args, { cwd, encoding: 'utf8', windowsHide: true }).trim();
   if (git(['rev-parse', '--show-toplevel']).toLowerCase() !== cwd.replaceAll('\\', '/').toLowerCase()
     || git(['rev-parse', 'HEAD']) !== A7_COMMIT || git(['rev-parse', 'HEAD^{tree}']) !== A7_TREE || git(['status', '--porcelain'])) throw Error('candidato_divergente');
-  for (const name of ['package.json', 'package-lock.json']) if (!fs.readFileSync(path.join(cwd, name)).equals(fs.readFileSync(path.join(sourceRoot, name)))) throw Error('runtime_pacotes_divergente');
+  const gitBlob = name => execFileSync('git', ['show', `${A7_COMMIT}:${name}`], { cwd, windowsHide: true });
+  validarConteudoPacotes({
+    pacoteCandidato: fs.readFileSync(path.join(cwd, 'package.json')), lockCandidato: fs.readFileSync(path.join(cwd, 'package-lock.json')),
+    pacoteFonte: fs.readFileSync(path.join(sourceRoot, 'package.json')), lockFonte: fs.readFileSync(path.join(sourceRoot, 'package-lock.json')),
+    pacoteGit: gitBlob('package.json'), lockGit: gitBlob('package-lock.json'),
+  });
   const lock = JSON.parse(fs.readFileSync(path.join(cwd, 'package-lock.json'), 'utf8'));
   for (const name of ['@supabase/supabase-js', '@supabase/ssr', '@supabase/auth-js']) {
     for (const location of [cwd, sourceRoot]) if (JSON.parse(fs.readFileSync(path.join(location, 'node_modules', name, 'package.json'), 'utf8')).version !== lock.packages['node_modules/' + name].version) throw Error('sdk_instalado_divergente');

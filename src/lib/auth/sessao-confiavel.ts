@@ -70,6 +70,7 @@ export function criarLeitorSessaoConfiavelPorRequisicao() {
   let enviarRetomada: ((config: ConfigLab, recebimentoId: string) => Promise<ResultadoRetomadaRecebimento>) | undefined
   let enviarJanela: ((config: ConfigLab) => Promise<ResultadoJanelaRecebimento>) | undefined
   let enviarControle: ((config: ConfigLab, comando: ComandoControleRecebimento) => Promise<ResultadoControleRecebimento>) | undefined
+  let enviarCancelamento: ((config: ConfigLab, comando: ComandoCancelamentoRecebimento) => Promise<ResultadoCancelamentoRecebimento>) | undefined
   let enviarFinalizacao: ((config: ConfigLab, comando: ComandoFinalizacaoRecebimento) => Promise<ResultadoFinalizacaoRecebimento>) | undefined
   let enviarAuxiliar: ((config: ConfigLab, comando: ComandoAuxiliarRecebimento) => Promise<ResultadoAuxiliarRecebimento>) | undefined
   const obter = () => leitura ??= carregarSessaoConfiavel((token, exp, role) => {
@@ -81,6 +82,7 @@ export function criarLeitorSessaoConfiavelPorRequisicao() {
     enviarRetomada = (config, recebimentoId) => consultarRetomadaRecebimento(token, exp, config, recebimentoId)
     enviarJanela = config => consultarJanelaRecebimento(token, exp, config)
     enviarControle = (config, comando) => enviarControleRecebimento(token, exp, config, comando)
+    enviarCancelamento = (config, comando) => enviarCancelamentoRecebimento(token, exp, config, comando)
     enviarFinalizacao = (config, comando) => enviarFinalizacaoRecebimento(token, exp, config, comando)
     enviarAuxiliar = (config, comando) => enviarAuxiliarRecebimento(token, exp, config, comando)
   })
@@ -122,6 +124,25 @@ export function criarLeitorSessaoConfiavelPorRequisicao() {
       try { valor = await callback(capacidade) } catch { falhou = true } finally { ativa = false }
       const resultado = envio ? await envio : undefined
       if (falhou) return falhaAuxiliar()
+      if (resultado && !resultado.ok) return resultado
+      return Object.freeze({ ok: true, valor: valor as T })
+    },
+    async comCancelamentoAutenticado<T>(comando: ComandoCancelamentoRecebimento, callback: (capacidade: CapacidadeCancelamentoRecebimento) => Promise<T>): Promise<ResultadoCallbackCancelamento<T>> {
+      const config = configurarLab(), copia = copiarCancelamentoRecebimento(comando)
+      if (!config || !copia || typeof callback !== 'function') return falhaCancelamento()
+      const identidade = await obter()
+      if (!identidade.ok) return identidade
+      if (!enviarCancelamento || !vigente?.()) return negar(401) as FalhaSessao
+      const enviarVinculado = enviarCancelamento
+      let ativa = true, envio: Promise<ResultadoCancelamentoRecebimento> | undefined
+      const capacidade = Object.freeze({ identidade, executar: () => {
+        if (!ativa) return Promise.resolve(falhaCancelamento())
+        return envio ??= enviarVinculado(config, copia)
+      } })
+      let valor: T | undefined, falhou = false
+      try { valor = await callback(capacidade) } catch { falhou = true } finally { ativa = false }
+      const resultado = envio ? await envio : undefined
+      if (falhou) return falhaCancelamento()
       if (resultado && !resultado.ok) return resultado
       return Object.freeze({ ok: true, valor: valor as T })
     },
@@ -668,4 +689,57 @@ async function enviarAuxiliarRecebimento(token: string, exp: number, config: Con
     if (comando.tipo === 'inatividade' ? typeof data !== 'boolean' : !registro(data)) return falhaAuxiliar()
     return Object.freeze({ ok: true, dados: data as Record<string, unknown> | boolean })
   } catch { return falhaAuxiliar() }
+}
+
+export type ComandoCancelamentoRecebimento = Readonly<{ tipo: 'consultar' | 'cancelar'; recebimentoId: string }>
+type FalhaCancelamentoRecebimento = Readonly<{ ok: false; status: 400 | 403 | 404 | 409 | 503; codigo: string }>
+export type ResultadoCancelamentoRecebimento = Readonly<{ ok: true; recebimentoId: string; confirmado: boolean; efeitoNovo: boolean }> | FalhaSessao | FalhaCancelamentoRecebimento
+export type CapacidadeCancelamentoRecebimento = Readonly<{
+  identidade: Extract<ResultadoSessaoConfiavel, { ok: true }>; executar: () => Promise<ResultadoCancelamentoRecebimento>
+}>
+type ResultadoCallbackCancelamento<T> = Readonly<{ ok: true; valor: T }> | FalhaSessao | FalhaCancelamentoRecebimento
+const falhaCancelamento = (): FalhaCancelamentoRecebimento => Object.freeze({ ok: false, status: 503, codigo: 'PT503' })
+function copiarCancelamentoRecebimento(comando: ComandoCancelamentoRecebimento): ComandoCancelamentoRecebimento | null {
+  if (!registro(comando) || !uuidValido(comando.recebimentoId)) return null
+  if (!['consultar','cancelar'].includes(comando.tipo) || !chaves(comando, ['tipo','recebimentoId'])) return null
+  return Object.freeze({ tipo: comando.tipo, recebimentoId: comando.recebimentoId.toLowerCase() })
+}
+async function enviarCancelamentoRecebimento(token: string, exp: number, config: ConfigLab, comando: ComandoCancelamentoRecebimento): Promise<ResultadoCancelamentoRecebimento> {
+  if (!configurarLab()) return falhaCancelamento()
+  if (!expValida(exp)) return negar(401) as FalhaSessao
+  const consulta = comando.tipo === 'consultar'
+  const rpc = consulta ? 'consultar_cancelamento_recebimento' : 'cancelar_recebimento_com_continuidade'
+  const args = { p_recebimento: comando.recebimentoId }
+  try {
+    const corpo = JSON.stringify(args)
+    const transporte: typeof fetch = (input, init) => {
+      const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url), h = new Headers(init?.headers)
+      if (!configurarLab() || !expValida(exp) || url.origin !== config.url || url.pathname !== '/rest/v1/rpc/' + rpc || url.search || url.username || url.password || url.hash
+        || init?.method !== 'POST' || init.body !== corpo || h.get('Authorization') !== 'Bearer ' + token || h.get('apikey') !== config.chavePublica) throw Error('cancelamento_nao_confirmada')
+      return fetch(input, { ...init, redirect: 'error' })
+    }
+    const client = criarClienteRpc(config.url, config.chavePublica, { accessToken: async () => token,
+      auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false }, global: { fetch: transporte } })
+    const { data, error, status } = await client.rpc(rpc, args)
+    if (!configurarLab()) return falhaCancelamento()
+    if (!expValida(exp)) return negar(401) as FalhaSessao
+    if (error) {
+      console.error('[RECEBIMENTO][CANCELAMENTO]', { etapa: consulta ? 'consulta_rpc' : 'cancelamento_rpc',
+        code: /^(?:[A-Z0-9]{5}|PGRST[0-9]{3})$/.test(error.code ?? '') ? error.code : 'RPC_ERRO', recebimentoId: comando.recebimentoId })
+      if (status === 403 && error.code === 'PT403') return Object.freeze({ ok: false, status: 403, codigo: 'PT403' })
+      if (status === 404 && error.code === 'PT404') return Object.freeze({ ok: false, status: 404, codigo: 'PT404' })
+      if (status === 409 && error.code === 'PT409' || error.code === '40001') return Object.freeze({ ok: false, status: 409, codigo: error.code })
+      return falhaCancelamento()
+    }
+    if (!registro(data)) return falhaCancelamento()
+    if (consulta) {
+      if (!chaves(data, ['recebimento_id','confirmado']) || data.recebimento_id !== comando.recebimentoId || typeof data.confirmado !== 'boolean') return falhaCancelamento()
+      return Object.freeze({ ok: true, recebimentoId: comando.recebimentoId, confirmado: data.confirmado, efeitoNovo: false })
+    }
+    if (!chaves(data, ['status','efeito_novo']) || data.status !== 'cancelado' || typeof data.efeito_novo !== 'boolean') return falhaCancelamento()
+    return Object.freeze({ ok: true, recebimentoId: comando.recebimentoId, confirmado: true, efeitoNovo: data.efeito_novo })
+  } catch {
+    console.error('[RECEBIMENTO][CANCELAMENTO]', { etapa: consulta ? 'consulta_transporte' : 'cancelamento_transporte', code: 'TRANSPORTE_NAO_CONFIRMADO', recebimentoId: comando.recebimentoId })
+    return falhaCancelamento()
+  }
 }

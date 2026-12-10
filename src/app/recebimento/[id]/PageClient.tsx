@@ -1,4 +1,5 @@
 'use client'
+import { consultarCancelamentoCliente } from '@/lib/recebimento/consultar-cancelamento-cliente'
 
 import { criarControladorDelta, classificarRecusaDelta, reciboConfirmaComando, type ComandoClienteDelta } from '@/lib/recebimento/comando-delta-cliente'
 import { consultarFatoFinalizacao } from '@/lib/recebimento/finalizacao-cliente'
@@ -981,6 +982,7 @@ export default function ConferenciaPage({ sessaoPiloto = null }: { sessaoPiloto?
       {/* Cancelar Modal */}
       {showCancelar && podeCancelar && (
         <CancelarModal
+          pilotoContinuado={Boolean(sessaoPiloto)}
           recebimentoId={recebimentoId}
           onClose={() => setShowCancelar(false)}
           onSuccess={() => {
@@ -2428,18 +2430,29 @@ function FinalizarModal({
 
 function CancelarModal({
   recebimentoId,
+  pilotoContinuado = false,
   onClose,
   onSuccess,
 }: {
+  pilotoContinuado?: boolean
   recebimentoId: string
   onClose: () => void
   onSuccess: () => void
 }) {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
+  const [consultaPendente, setConsultaPendente] = useState(false)
+  async function consultar() {
+    setConsultaPendente(true)
+    if (await consultarCancelamentoCliente(recebimentoId)) { toast.success('Cancelamento anterior confirmado'); onSuccess(); return true }
+    setError('Cancelamento ainda não confirmado. Consulte novamente o estado salvo antes de enviar outro comando.')
+    return false
+  }
 
   async function handleCancelar() {
+    if (saving) return
     setSaving(true)
+    if (consultaPendente) { try { await consultar() } finally { setSaving(false) }; return }
     setError('')
     try {
       const res = await fetch(`/api/recebimento/${recebimentoId}/cancelar`, {
@@ -2447,6 +2460,7 @@ function CancelarModal({
       })
       const data = await res.json()
       if (!res.ok) {
+        if (pilotoContinuado && res.status >= 409) { await consultar(); setSaving(false); return }
         setError(data.error || 'Erro ao cancelar')
         toast.error(data.error || 'Não foi possível cancelar o recebimento')
         setSaving(false)
@@ -2455,6 +2469,7 @@ function CancelarModal({
       toast.success('Recebimento cancelado com sucesso')
       onSuccess()
     } catch {
+      if (pilotoContinuado) { await consultar(); setSaving(false); return }
       setError('Erro de conexão')
       toast.error('Erro de conexão ao cancelar recebimento')
       setSaving(false)
@@ -2479,7 +2494,7 @@ function CancelarModal({
         <div className="flex gap-3">
           <Button variant="outline" onClick={onClose} className="flex-1" disabled={saving}>Voltar</Button>
           <Button onClick={handleCancelar} className="flex-1 bg-red-600 hover:bg-red-700" disabled={saving}>
-            {saving ? 'Cancelando...' : 'Confirmar Cancelamento'}
+            {saving ? (consultaPendente ? 'Consultando...' : 'Cancelando...') : consultaPendente ? 'Consultar cancelamento' : 'Confirmar Cancelamento'}
           </Button>
         </div>
       </div>

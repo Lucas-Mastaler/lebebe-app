@@ -77,3 +77,10 @@ it.each([
  expect((await criarVerificadorPermissoesRecebimento(escopo,leitor)(chave,'/recebimento'))?.status).toBe(503)
  expect((await criarVerificadorPermissoesRecebimento(escopo)(chave,'/recebimento/[id]'))?.status).toBe(503);expect(exigir).not.toHaveBeenCalled()
 })
+
+it.each(['cancelamento_sql','recibo_cancelamento'] as const)('%s só delega cancelar na rota exata e com leitor',async modo=>{
+ temporal.enabled.mockReturnValue(true);temporal.autorizar.mockResolvedValue({ok:true,modo,horarioValidado:false});const leitor={} as never,escopo={tipo:modo==='cancelamento_sql'?'cancel_sql' as const:'cancelreceipt' as const,recebimentoId:'00000000-0000-4000-8000-000000000005'}
+ expect(await criarVerificadorPermissoesRecebimento(escopo,leitor)('recebimento.cancelar','/recebimento/[id]')).toBe(null)
+ expect(exigir).toHaveBeenCalledWith('recebimento.cancelar',{whitelist:{aplica:true,permitido:true}},{modulo:'recebimento',rota:'/recebimento/[id]'})
+ exigir.mockClear();expect((await criarVerificadorPermissoesRecebimento(escopo,leitor)('recebimento.finalizar','/recebimento/[id]'))?.status).toBe(503);expect((await criarVerificadorPermissoesRecebimento(escopo,leitor)('recebimento.cancelar','/recebimento'))?.status).toBe(503);expect((await criarVerificadorPermissoesRecebimento(escopo)('recebimento.cancelar','/recebimento/[id]'))?.status).toBe(503);expect(exigir).not.toHaveBeenCalled()
+})

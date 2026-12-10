@@ -38,6 +38,10 @@ export function criarVerificadorPermissoesRecebimento(escopo: EscopoTemporalRece
         : !['recebimento.finalizar','recebimento.tempo_revisar','recebimento.divergencias_gerenciar'].includes(chave)))) {
       return NextResponse.json({ error: 'Acesso temporal não confirmado' }, { status: 503 })
     }
+    if (['cancelamento_sql','recibo_cancelamento'].includes(acesso.temporal.modo)
+      && (!leitor || rota !== '/recebimento/[id]' || chave !== 'recebimento.cancelar')) {
+      return NextResponse.json({ error: 'Acesso temporal não confirmado' }, { status: 503 })
+    }
     if (acesso.temporal.modo === 'auxiliar_sql') {
       const chaves: Readonly<Record<string, readonly string[]>> = {
         item_sql: ['recebimento.sku_editar','recebimento.divergencias_gerenciar','recebimento.visualizar'],

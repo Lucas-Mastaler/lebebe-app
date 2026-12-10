@@ -80,3 +80,7 @@ it.each([['contexto_encerrado',410,'contexto_encerrado'],['comando_recusado',403
 it('delta6incerto conservaindeterminação semfallback ouatividade; não é recusa definitiva',async()=>{
  const {conferirDeltaPiloto}=await import('./conferencia-volumes');m.execute.mockResolvedValue({ok:false,motivo:'reconciliar',comandoId:id(8),contextoOperacaoId:id(7)});const r=await conferirDeltaPiloto({recebimentoId:id(5),itemId:id(6),volumeNumero:1,delta:1,contextoOperacaoId:id(7),comandoId:id(8)});expect(r.status).toBe(503);expect((await r.json()).status).toBe('nao_confirmado');expect(m.execute).toHaveBeenCalledTimes(1);expect(m.timer).not.toHaveBeenCalled();expect(m.legacyRpc).not.toHaveBeenCalled()
 })
+
+it.each(['cancel_sql','cancelreceipt'] as const)('%s não fabrica janela nem lê contexto encerrado',async tipo=>{
+ expect(await run({tipo,recebimentoId:id(5)})).toEqual({ok:true,modo:tipo==='cancel_sql'?'cancelamento_sql':'recibo_cancelamento',horarioValidado:false});expect(m.obter).toHaveBeenCalledTimes(1);expect(m.module).toHaveBeenCalledTimes(1);expect(m.janela).not.toHaveBeenCalled();expect(m.retomada).not.toHaveBeenCalled()
+})

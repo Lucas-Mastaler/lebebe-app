@@ -6,9 +6,9 @@ import { isMaticEmail } from '@/lib/auth/matic-emails'
 export type LeitorTemporalRecebimento = ReturnType<typeof criarLeitorSessaoConfiavelPorRequisicao>
 export type EscopoTemporalRecebimento = Readonly<{ tipo: 'ordinary' }>
   | Readonly<{ tipo: 'delta6' | 'receipt6' | 'detailentity' | 'timer_sql' | 'pausa_sql' | 'finalreceipt' | 'finalizeentity'
-    | 'item_sql' | 'os_sql' | 'bulk_sql' | 'recalculo_sql' | 'inatividade_sql'; recebimentoId: string }>
+    | 'item_sql' | 'os_sql' | 'bulk_sql' | 'recalculo_sql' | 'inatividade_sql' | 'cancel_sql' | 'cancelreceipt'; recebimentoId: string }>
 export type ResultadoTemporalRecebimento =
-  | Readonly<{ ok: true; modo: 'legado' | 'janela' | 'continuidade' | 'recibo' | 'delta_sql' | 'controle_sql' | 'recibo_final' | 'finalizacao_sql' | 'auxiliar_sql'; horarioValidado: boolean }>
+  | Readonly<{ ok: true; modo: 'legado' | 'janela' | 'continuidade' | 'recibo' | 'delta_sql' | 'controle_sql' | 'recibo_final' | 'finalizacao_sql' | 'auxiliar_sql' | 'cancelamento_sql' | 'recibo_cancelamento'; horarioValidado: boolean }>
   | Readonly<{ ok: false; response: NextResponse }>
 
 // Guard leve antes do import server-only. OFF não acrescenta Auth/queries ao legado.
@@ -21,11 +21,11 @@ export function fronteiraTemporalRecebimentoHabilitada(env = process.env) {
 }
 const negar = (status: 400 | 401 | 403 | 503): ResultadoTemporalRecebimento => ({ ok: false,
   response: NextResponse.json({ error: status === 503 ? 'Não foi possível confirmar o acesso temporal' : 'Acesso negado' }, { status, headers: { 'Cache-Control': 'no-store' } }) })
-const permitir = (modo: 'legado' | 'janela' | 'continuidade' | 'recibo' | 'delta_sql' | 'controle_sql' | 'recibo_final' | 'finalizacao_sql' | 'auxiliar_sql', horarioValidado: boolean): ResultadoTemporalRecebimento => Object.freeze({ ok: true, modo, horarioValidado })
+const permitir = (modo: 'legado' | 'janela' | 'continuidade' | 'recibo' | 'delta_sql' | 'controle_sql' | 'recibo_final' | 'finalizacao_sql' | 'auxiliar_sql' | 'cancelamento_sql' | 'recibo_cancelamento', horarioValidado: boolean): ResultadoTemporalRecebimento => Object.freeze({ ok: true, modo, horarioValidado })
 function escopoValido(e: EscopoTemporalRecebimento) {
   if (!e || typeof e !== 'object' || Array.isArray(e)) return false
   if (e.tipo === 'ordinary') return Object.keys(e).join(',') === 'tipo'
-  return ['delta6','receipt6','detailentity','timer_sql','pausa_sql','finalreceipt','finalizeentity','item_sql','os_sql','bulk_sql','recalculo_sql','inatividade_sql'].includes(e.tipo) && Object.keys(e).sort().join(',') === 'recebimentoId,tipo'
+  return ['delta6','receipt6','detailentity','timer_sql','pausa_sql','finalreceipt','finalizeentity','item_sql','os_sql','bulk_sql','recalculo_sql','inatividade_sql','cancel_sql','cancelreceipt'].includes(e.tipo) && Object.keys(e).sort().join(',') === 'recebimentoId,tipo'
     && /^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(e.recebimentoId)
 }
 
@@ -54,6 +54,8 @@ export async function autorizarAcessoTemporalRecebimento(
     // Recibo histórico é apenas reconciliação própria, inclusive após fechamento.
     // A RPC getter valida o par e tuple. Não é uma dispensa temporal para DML.
     if (pedido.tipo === 'receipt6') return permitir('recibo', false)
+    if (pedido.tipo === 'cancelreceipt') return permitir('recibo_cancelamento', false)
+    if (pedido.tipo === 'cancel_sql') return permitir('cancelamento_sql', false)
     if (pedido.tipo === 'finalreceipt') return permitir('recibo_final', false)
     // Só o mutator SAMEJWT de seis argumentos decide janela/continuidade no
     // commit. Um reader FALSE não distingue contexto próprio obsoleto (410)

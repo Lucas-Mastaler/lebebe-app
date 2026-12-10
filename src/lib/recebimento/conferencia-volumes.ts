@@ -1,3 +1,4 @@
+import { criarLeitorSessaoConfiavelPorRequisicao, pilotoDeltaRecebimentoHabilitado, type ComandoDeltaContinuidade } from '@/lib/auth/sessao-confiavel'
 import { exigirPermissaoRecebimento } from '@/lib/recebimento/permissoes-servidor'
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
@@ -64,4 +65,37 @@ export async function conferirVolumes(
     ...(volume ? { volume_numero: volume.volume_numero, qtd_recebida: volume.qtd_recebida, qtd_prevista: volume.qtd_prevista } : {}),
     pausa_criada: pausaCriada,
   })
+}
+
+
+// Entrada do piloto explícita; ausência de flag nunca cai no DML legado.
+export async function conferirDeltaPiloto(comando: ComandoDeltaContinuidade, consulta = false) {
+  if (!pilotoDeltaRecebimentoHabilitado()) return NextResponse.json({ error: 'Piloto de conferência indisponível' }, { status: 503 })
+  const auth = await validateMaticUser()
+  if (!auth.authorized) return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
+  const negativa = await exigirPermissaoRecebimento('recebimento.conferir', '/recebimento/[id]')
+  if (negativa) return negativa
+  const leitor = criarLeitorSessaoConfiavelPorRequisicao()
+  const executar = consulta ? leitor.comConsultaDeltaAutenticada : leitor.comDeltaAutenticado
+  const retorno = await executar(comando, async capacidade => {
+    // O guard legado e a capacidade precisam representar o mesmo sujeito.
+    if (!auth.userId || auth.userId.toLowerCase() !== capacidade.identidade.authUserId || auth.email?.toLowerCase() !== capacidade.identidade.email) {
+      return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
+    }
+    const r = await capacidade.executar()
+    if (!r.ok) return null // O resultado externo preserva a falha da capacidade.
+    if (!r.recibo) return NextResponse.json({ status: 'nao_confirmado' })
+    let pausaCriada: PausaRevisavel | null = null
+    if (!consulta && r.recibo.efeito_novo) {
+      try {
+        // Somente timer best-effort após NOVO commit. Comando/getter usam SAMEJWT.
+        const atividade = await registrarAtividadeConferencia(await createClient(), comando.recebimentoId)
+        pausaCriada = atividade.pausaCriada
+      } catch { console.error('[RECEBIMENTO] Conferência piloto salva; atividade não confirmada') }
+    }
+    return NextResponse.json({ ...r.recibo, pausa_criada: pausaCriada })
+  })
+  if (retorno.ok && retorno.valor) return retorno.valor
+  if (!retorno.ok && 'status' in retorno) return NextResponse.json({ error: 'Não foi possível confirmar a conferência', status: 'recusado' }, { status: retorno.status })
+  return NextResponse.json({ error: 'Consulte o comando antes de continuar', status: 'nao_confirmado' }, { status: 503 })
 }

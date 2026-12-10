@@ -64,14 +64,38 @@ export function criarLeitorSessaoConfiavelPorRequisicao() {
   let leitura: Promise<ResultadoSessaoConfiavel> | undefined
   let vigente: (() => boolean) | undefined
   let enviar: ((config: ConfigLab, comando: ComandoConferenciaLab) => Promise<ResultadoConferenciaLab>) | undefined
+  let enviarDelta: ((config: ConfigLab, comando: ComandoDeltaContinuidade, consulta: boolean) => Promise<ResultadoDeltaContinuidade>) | undefined
   const obter = () => leitura ??= carregarSessaoConfiavel((token, exp, role) => {
     // Fora do laboratório, obter() continua sem reter JWT para transporte.
     if (!configurarLab()) return
     vigente = () => role === 'authenticated' && expValida(exp)
     enviar = (config, comando) => enviarConferenciaLab(token, exp, config, comando)
+    enviarDelta = (config, comando, consulta) => enviarDeltaContinuidade(token, exp, config, comando, consulta)
   })
+  async function usarDelta<T>(comando: ComandoDeltaContinuidade, consulta: boolean, callback: (capacidade: CapacidadeDeltaContinuidade) => Promise<T>): Promise<ResultadoCallbackDelta<T>> {
+    const config = configurarLab(), copia = copiarDeltaContinuidade(comando)
+    if (!config) return falhaLab('laboratorio_indisponivel')
+    if (!copia || typeof callback !== 'function') return falhaLab('comando_invalido')
+    const identidade = await obter()
+    if (!identidade.ok) return identidade
+    if (!enviarDelta || !vigente?.()) return negar(401) as FalhaSessao
+    const enviarVinculado = enviarDelta
+    let ativa = true, envio: Promise<ResultadoDeltaContinuidade> | undefined
+    const capacidade = Object.freeze({ identidade, executar: () => {
+      if (!ativa) return Promise.resolve(falhaLab('capacidade_encerrada'))
+      return envio ??= enviarVinculado(config, copia, consulta)
+    } })
+    let valor: T | undefined, falhou = false
+    try { valor = await callback(capacidade) } catch { falhou = true } finally { ativa = false }
+    const resultado = envio ? await envio : undefined
+    if (falhou) return envio ? reconciliarDelta(copia) : falhaLab('callback_nao_confirmado')
+    if (resultado && !resultado.ok) return resultado
+    return Object.freeze({ ok: true, valor: valor as T })
+  }
   return Object.freeze({
     obter,
+    comDeltaAutenticado: <T>(comando: ComandoDeltaContinuidade, callback: (capacidade: CapacidadeDeltaContinuidade) => Promise<T>) => usarDelta(comando, false, callback),
+    comConsultaDeltaAutenticada: <T>(comando: ComandoDeltaContinuidade, callback: (capacidade: CapacidadeDeltaContinuidade) => Promise<T>) => usarDelta(comando, true, callback),
     // Preparatório e sem consumidor. O wrapper LAB não está publicado. O
     // transporte SAMEJWT não substitui guards/RLS nem torna logout+RPC atômicos.
     async comConferenciaAutenticada<T>(comando: ComandoConferenciaLab, callback: (capacidade: CapacidadeConferenciaLab) => Promise<T>): Promise<ResultadoCallbackLab<T>> {
@@ -205,4 +229,60 @@ async function enviarConferenciaLab(token: string, exp: number, config: ConfigLa
     // resposta perdida pode já ter commitado: nenhuma repetição automática.
     return reconciliarLab(comando, 'rpc')
   }
+}
+
+
+// Piloto futuro: opt-in local e RPCs fixas. Não concede direitos, não ativa DB.
+export const pilotoDeltaRecebimentoHabilitado = () => configurarLab() !== null
+export type ComandoDeltaContinuidade = ComandoConferenciaLab & Readonly<{ contextoOperacaoId: string }>
+export type ReciboDeltaContinuidade = Readonly<{
+  status: 'confirmado'; efeito_novo: boolean; contexto_id: string; comando_id: string; recebimento_id: string; item_id: string
+  volume_numero: number; delta: -1 | 1; fingerprint: string; resultado: ConferenciaLab
+}>
+type FalhaDelta = FalhaSessao | FalhaLab
+  | Readonly<{ ok: false; status: 400 | 403 | 404 | 409 | 422 | 503; motivo: 'comando_recusado' }>
+  | Readonly<{ ok: false; motivo: 'reconciliar'; comandoId: string; contextoOperacaoId: string }>
+export type ResultadoDeltaContinuidade = Readonly<{ ok: true; recibo: ReciboDeltaContinuidade | null }> | FalhaDelta
+export type CapacidadeDeltaContinuidade = Readonly<{
+  identidade: Extract<ResultadoSessaoConfiavel, { ok: true }>; executar: () => Promise<ResultadoDeltaContinuidade>
+}>
+type ResultadoCallbackDelta<T> = Readonly<{ ok: true; valor: T }> | FalhaDelta
+const reconciliarDelta = (c: ComandoDeltaContinuidade): FalhaDelta => Object.freeze({ ok: false, motivo: 'reconciliar', comandoId: c.comandoId, contextoOperacaoId: c.contextoOperacaoId })
+function copiarDeltaContinuidade(v: ComandoDeltaContinuidade): ComandoDeltaContinuidade | null {
+  if (!registro(v) || !chaves(v, ['comandoId','contextoOperacaoId','recebimentoId','itemId','volumeNumero','delta']) || !uuidValido(v.contextoOperacaoId) || !Number.isSafeInteger(v.volumeNumero) || v.volumeNumero < 1 || v.volumeNumero > 2147483647) return null
+  const c = copiarComando({ comandoId: v.comandoId, recebimentoId: v.recebimentoId, itemId: v.itemId, volumeNumero: v.volumeNumero, delta: v.delta })
+  return c ? Object.freeze({ ...c, contextoOperacaoId: v.contextoOperacaoId }) : null
+}
+function projetarReciboDelta(v: unknown, c: ComandoDeltaContinuidade): ReciboDeltaContinuidade | null {
+  if (!registro(v) || !chaves(v, ['status','efeito_novo','contexto_id','comando_id','recebimento_id','item_id','volume_numero','delta','fingerprint','resultado'])
+    || v.status !== 'confirmado' || typeof v.efeito_novo !== 'boolean' || v.contexto_id !== c.contextoOperacaoId || v.comando_id !== c.comandoId || v.recebimento_id !== c.recebimentoId
+    || v.item_id !== c.itemId || v.volume_numero !== c.volumeNumero || v.delta !== c.delta || typeof v.fingerprint !== 'string' || !/^[a-f0-9]{32}$/.test(v.fingerprint)) return null
+  const resultado = projetarConferencia(v.resultado)
+  return resultado ? Object.freeze({ status: 'confirmado', efeito_novo: v.efeito_novo as boolean, contexto_id: c.contextoOperacaoId, comando_id: c.comandoId, recebimento_id: c.recebimentoId,
+    item_id: c.itemId, volume_numero: c.volumeNumero, delta: c.delta, fingerprint: v.fingerprint, resultado }) : null
+}
+async function enviarDeltaContinuidade(token: string, exp: number, config: ConfigLab, comando: ComandoDeltaContinuidade, consulta: boolean): Promise<ResultadoDeltaContinuidade> {
+  if (!configurarLab()) return falhaLab('laboratorio_indisponivel')
+  if (!expValida(exp)) return negar(401) as FalhaSessao
+  const rpc = consulta ? 'consultar_comando_delta_recebimento' : 'conferir_delta_recebimento_com_continuidade'
+  try {
+    const transporte: typeof fetch = (input, init) => {
+      const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url), h = new Headers(init?.headers)
+      if (!configurarLab() || !expValida(exp) || url.origin !== config.url || url.pathname !== '/rest/v1/rpc/' + rpc || url.search || url.username || url.password
+        || init?.method !== 'POST' || h.get('Authorization') !== 'Bearer ' + token || h.get('apikey') !== config.chavePublica) throw Error('transporte_lab_nao_confirmado')
+      return fetch(input, { ...init, redirect: 'error' })
+    }
+    const client = criarClienteRpc(config.url, config.chavePublica, { accessToken: async () => token,
+      auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false }, global: { fetch: transporte } })
+    const { data, error } = await client.rpc(rpc, { p_contexto: comando.contextoOperacaoId, p_comando: comando.comandoId,
+      p_recebimento: comando.recebimentoId, p_item: comando.itemId, p_volume: comando.volumeNumero, p_delta: comando.delta })
+    if (error) {
+      const codigos: Record<string, 400 | 403 | 404 | 409 | 422 | 503 | undefined> = { PT400:400, PT403:403, PT404:404, PT409:409, PT422:422, PT503:503 }
+      const status = codigos[error.code]
+      return status ? Object.freeze({ ok: false, status, motivo: 'comando_recusado' }) : reconciliarDelta(comando)
+    }
+    if (consulta && registro(data) && chaves(data, ['status']) && data.status === 'nao_confirmado') return Object.freeze({ ok: true, recibo: null })
+    const recibo = projetarReciboDelta(data, comando)
+    return recibo && (!consulta || recibo.efeito_novo === false) ? Object.freeze({ ok: true, recibo }) : reconciliarDelta(comando)
+  } catch { return reconciliarDelta(comando) }
 }

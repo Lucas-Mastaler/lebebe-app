@@ -1,3 +1,4 @@
+vi.mock('server-only', () => ({}))
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
 import { createClient } from '@/lib/supabase/server'

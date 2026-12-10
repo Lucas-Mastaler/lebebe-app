@@ -1,5 +1,7 @@
 'use client'
 
+import { criarControladorDelta, reciboConfirmaComando, type ComandoClienteDelta } from '@/lib/recebimento/comando-delta-cliente'
+
 import { useEffect, useState, useCallback, useRef } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import {
@@ -116,7 +118,7 @@ interface RecebimentoDetail {
 // Main Page
 // =========================================================
 
-export default function ConferenciaPage() {
+export default function ConferenciaPage({ sessaoPiloto = null }: { sessaoPiloto?: { authUserId: string; sessionId: string } | null }) {
   const permissoes = usePermissoes({modulo:'recebimento',rota:'/recebimento/[id]'})
   const podeVisualizar = !permissoes.loading && !permissoes.error && permissoes.capacidades['recebimento.visualizar'] !== false
   const podeConferir = permissoes.capacidades['recebimento.conferir'] !== false
@@ -143,11 +145,28 @@ export default function ConferenciaPage() {
   const [showCategorias, setShowCategorias] = useState(false)
   const pendentesRef = useRef(new Set<string>())
   const revisaoConferencia = useRef(0)
+  const recebimentoCarregadoRef = useRef<string | null>(null)
   const consultasRef = useRef(new Set<string>())
   const [itensPendentes, setItensPendentes] = useState(new Set<string>())
   const [conferindoTudo, setConferindoTudo] = useState(new Set<string>())
   const [errosConferencia, setErrosConferencia] = useState<Record<string, string>>({})
   const [reconciliarItens, setReconciliarItens] = useState(new Set<string>())
+  const controladorDelta = useRef<ReturnType<typeof criarControladorDelta> | null>(null)
+  const authPiloto = sessaoPiloto?.authUserId, sessaoIdPiloto = sessaoPiloto?.sessionId
+  useEffect(() => {
+    controladorDelta.current = null
+    if (!authPiloto || !sessaoIdPiloto) return
+    let storage: Pick<Storage, 'getItem' | 'setItem'>
+    try { storage = window.sessionStorage } catch { storage = { getItem: () => { throw Error('storage_indisponivel') }, setItem: () => { throw Error('storage_indisponivel') } } }
+    const c = criarControladorDelta(storage, { recebimentoId, authUserId: authPiloto, sessionId: sessaoIdPiloto })
+    controladorDelta.current = c
+    if (c.pendente) {
+      pendentesRef.current.add(c.pendente.itemId)
+      setItensPendentes(new Set(pendentesRef.current))
+      setReconciliarItens(prev => new Set(prev).add(c.pendente!.itemId))
+      setErrosConferencia(prev => ({ ...prev, [c.pendente!.itemId]: 'Comando pendente de confirmação. Consulte o estado antes de continuar.' }))
+    }
+  }, [recebimentoId, authPiloto, sessaoIdPiloto])
   const [showCancelar, setShowCancelar] = useState(false)
   const [localModal, setLocalModal] = useState<RecebimentoItem | null>(null)
   const [divModal, setDivModal] = useState<RecebimentoItem | null>(null)
@@ -233,13 +252,18 @@ export default function ConferenciaPage() {
   }, [router])
 
   const loadRecebimento = useCallback(async () => {
-    if (!podeVisualizar || pendentesRef.current.size > 0) return
+    // Restaurar pendência não pode esconder o botão de reconciliação. Esta
+    // primeira consulta só monta a página: não confirma comando nem limpa IDs.
+    const consultaInicialPendente = recebimentoCarregadoRef.current !== recebimentoId
+      && controladorDelta.current?.pendente?.recebimentoId === recebimentoId
+    if (!podeVisualizar || (pendentesRef.current.size > 0 && !consultaInicialPendente)) return
     const revisao = revisaoConferencia.current
     try {
       const res = await fetch(`/api/recebimento/${recebimentoId}`)
       if (res.ok) {
         const data = await res.json()
-        if (pendentesRef.current.size > 0 || revisao !== revisaoConferencia.current) return
+        if ((pendentesRef.current.size > 0 && !consultaInicialPendente) || revisao !== revisaoConferencia.current) return
+        recebimentoCarregadoRef.current = recebimentoId
         setRecebimento(data)
         // Load timer state from database
         setTimerRunning(data.timer_rodando || false)
@@ -507,6 +531,13 @@ export default function ConferenciaPage() {
     if (consultasRef.current.has(itemId)) return
     consultasRef.current.add(itemId)
     try {
+      const pendente = controladorDelta.current?.pendente
+      if (sessaoPiloto && pendente?.itemId === itemId) {
+        const q = new URLSearchParams({ commandId: pendente.commandId, operationContextId: pendente.operationContextId, delta: String(pendente.delta) })
+        const r = await fetch(`/api/recebimento/${recebimentoId}/item/${itemId}/volume/${pendente.volumeNumero}?${q}`, { cache: 'no-store' })
+        const recibo = await r.json()
+        if (!r.ok || !reciboConfirmaComando(recibo, pendente)) throw Error('comando_nao_confirmado')
+      }
       const res = await fetch(`/api/recebimento/${recebimentoId}`, { cache: 'no-store' })
       if (!res.ok) throw new Error('Falha na consulta de reconciliação')
       const atual: RecebimentoDetail = await res.json()
@@ -521,6 +552,7 @@ export default function ConferenciaPage() {
         const itens = prev.itens.map(it => porId.get(it.id) ?? it)
         return { ...prev, status: atual.status, itens, total_recebido: itens.reduce((total, it) => total + it.volumes_recebidos_total, 0) }
       })
+      if (sessaoPiloto && pendente?.itemId === itemId) controladorDelta.current!.confirmar(pendente)
       relacionados.forEach(it => liberarItem(it.id))
     } catch (error) {
       console.error('[RECEBIMENTO] Falha ao consultar conferência', { itemId, error })
@@ -534,6 +566,18 @@ export default function ConferenciaPage() {
   async function alterarQuantidade(itemId: string, alteracao?: { volumeNumero: number; delta: number }) {
     // Synchronous guard survives a card disappearing under active filters.
     if (!podeConferir || !podeVisualizar || pendentesRef.current.has(itemId) || showFinalizar || localModal || recebimento?.status !== 'aberto') return
+    let comando: ComandoClienteDelta | undefined
+    if (sessaoPiloto && alteracao) {
+      const c = controladorDelta.current
+      if (!c || c.bloqueado) {
+        setErrosConferencia(prev => ({ ...prev, [itemId]: 'Não foi possível preparar esta alteração. Recarregue a página antes de continuar.' })); return
+      }
+      if (c.pendente) {
+        setErrosConferencia(prev => ({ ...prev, [itemId]: 'Há uma conferência pendente de confirmação. Consulte o estado antes de continuar.' })); return
+      }
+      try { comando = c.iniciar(itemId, alteracao.volumeNumero, alteracao.delta as -1 | 1) }
+      catch { setErrosConferencia(prev => ({ ...prev, [itemId]: 'Não foi possível preparar esta alteração. Nenhum envio foi iniciado.' })); return }
+    }
     revisaoConferencia.current++
     pendentesRef.current.add(itemId)
     if (!alteracao) setConferindoTudo(prev => new Set(prev).add(itemId))
@@ -548,14 +592,19 @@ export default function ConferenciaPage() {
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        ...(alteracao ? { body: JSON.stringify({ delta: alteracao.delta }) } : {}),
+        ...(alteracao ? { body: JSON.stringify(comando ? { delta: comando.delta, commandId: comando.commandId, operationContextId: comando.operationContextId } : { delta: alteracao.delta }) } : {}),
       })
       const data = await res.json()
       if (!res.ok) {
-        consultarEstado = res.status >= 500
+        if (comando && data.status === 'recusado') controladorDelta.current!.recusar(comando)
+        consultarEstado = comando ? data.status !== 'recusado' : res.status >= 500
         setErrosConferencia(prev => ({ ...prev, [itemId]: data.error || 'Não foi possível salvar a conferência.' }))
       } else {
-        aplicarConferencia(itemId, data)
+        if (comando) {
+          if (!reciboConfirmaComando(data, comando)) throw Error('comando_nao_confirmado')
+          controladorDelta.current!.confirmar(comando)
+        }
+        aplicarConferencia(itemId, comando ? data.resultado : data)
         notificarPausaCriada(data.pausa_criada)
       }
     } catch (error) {

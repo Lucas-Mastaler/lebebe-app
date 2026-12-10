@@ -10,18 +10,32 @@ const TAGS = Object.fromEntries(Object.entries(SID).map(([label, value]) => [lab
 const TOKEN = { A: 'fixture-secret-token-A-never-persist', B: 'fixture-secret-token-B-never-persist' };
 const HASH = 'fixture-secret-magiclink-never-persist';
 const HASH_SCOPE = 'a'.repeat(64);
+const creationReceipt = (scope, own, checkedAt) => ({ ...own, checkedAt, email: scope.identity.email,
+  baselineHash: scope.preflight.baselineHash, schemaHash: scope.preflight.schemaHash,
+  authCollisions: 1, publicCollisions: 0, profileCollisions: 0, grantsCollisions: 0, sessionsCollisions: 0 });
 function fixture(options = {}) {
   const scope = prepararEscopoLogout('a'.repeat(40), 'b'.repeat(40), NOW);
-  scope.preflight = { scopeHash: HASH_SCOPE };
+  scope.preflight = { scopeHash: HASH_SCOPE, baselineHash: 'c'.repeat(64), schemaHash: 'd'.repeat(64) };
   const calls = [], saved = [], checkpoints = [];
   let createdInRam = false;
-  const user = { id: ID, email: scope.identity.email, created_at: new Date(NOW).toISOString() };
+  const user = { id: ID, email: scope.identity.email, created_at: new Date(NOW + (options.authClockOffset ?? 0)).toISOString() };
   const policy = {
     logoutAuthScopeValid: () => options.invalidScope !== true,
     logoutAuthPreflightValid: () => options.invalidPreflight !== true,
     logoutAuthScopeHash: () => HASH_SCOPE,
     iniciarExecucaoLogout(s) { assert.equal(s.executionStartedAt, null); s.executionStartedAt = NOW; },
-    confirmarIdentidadeLogout(s, u) { assert.equal(u.id, ID); s.identity.authId = u.id; s.identity.authCreated = true; createdInRam = true; },
+    confirmarIdentidadeLogout(s, u, receipt) {
+      assert.equal(u.id, ID);
+      if (s.phase === 'LINK_A') {
+        assert.ok(receipt); assert.equal(receipt.scopeHash, HASH_SCOPE); assert.equal(receipt.sourceCommit, s.sourceCommit); assert.equal(receipt.sourceTree, s.sourceTree);
+        assert.equal(receipt.preflightHash, createHash('sha256').update(JSON.stringify(s.preflight)).digest('hex'));
+        assert.equal(receipt.baselineHash, s.preflight.baselineHash); assert.equal(receipt.schemaHash, s.preflight.schemaHash);
+        assert.equal(receipt.authId, u.id); assert.equal(receipt.email, u.email); assert.equal(receipt.createdAt, u.created_at);
+        assert.ok(receipt.checkedAt >= s.executionStartedAt && receipt.checkedAt <= NOW && receipt.checkedAt > NOW - 300_000);
+        assert.equal(receipt.authCollisions, 1); for (const field of ['publicCollisions', 'profileCollisions', 'grantsCollisions', 'sessionsCollisions']) assert.equal(receipt[field], 0);
+      }
+      s.identity.authId = u.id; s.identity.authCreated = true; createdInRam = true;
+    },
     reservarHashLogout(s, label, hash) { assert.equal(hash, HASH); assert.equal(s.phase, `LINK_${label}`); },
     reservarSessaoLogout(s, label, u, token) { assert.equal(u.id, ID); assert.equal(token, TOKEN[label]); assert.equal(s.phase, `VERIFY_${label}`); },
     obterTagsSessoesLogout: () => ({ ...TAGS }),
@@ -48,6 +62,12 @@ function fixture(options = {}) {
   } }]));
   const checkpoint = async (name, own) => {
     checkpoints.push({ name, own });
+    if (name === 'creation') {
+      assert.equal(scope.identity.authId, null); assert.equal(createdInRam, false);
+      assert.equal(calls.some(call => call.kind === 'verify'), false);
+      assert.equal(own.createdAt, user.created_at); assert.equal('email' in own, false);
+      return options.missingCreationReceipt ? undefined : { ...creationReceipt(scope, own, NOW), ...(options.creationOverride ?? {}) };
+    }
     const counts = options.counts?.[name] ?? ({ baseline: { A: 1, B: 1 }, postBan: { A: 1, B: 1 }, postLocal: { A: 0, B: 1 }, postGlobal: { A: 0, B: 0 } })[name];
     return { ...own, checkedAt: NOW, counts, totalOwnSessions: counts.A + counts.B, ...(options.receiptOverride ?? {}), extraIgnored: TOKEN.A };
   };
@@ -80,7 +100,7 @@ test('sequência completa observa getUserA200 e comprova seletividade apenas por
   assert.equal(p.cleanup.apiConfirmed, true); assert.equal(p.cleanup.independentMcpConfirmed, false);
   assert.deepEqual(f.calls.filter(c => c.kind === 'logout').map(c => c.params), [{ label: 'A', mode: 'local' }, { label: 'B', mode: 'global' }]);
   assert.deepEqual(f.calls.filter(c => c.kind === 'ban').map(c => c.params.ban_duration), ['1s', 'none']);
-  assert.deepEqual(f.checkpoints.map(c => c.name), ['baseline', 'postBan', 'postLocal', 'postGlobal']);
+  assert.deepEqual(f.checkpoints.map(c => c.name), ['creation', 'baseline', 'postBan', 'postLocal', 'postGlobal']);
   assert.equal(f.calls.at(-1).kind, 'delete'); assert.equal(f.calls.at(-1).params.id, ID);
 });
 test('nenhum JWT/tokenhash/refresh/cookie/SIDcru persiste mesmo se stdin contém campos extras', async () => {
@@ -88,6 +108,26 @@ test('nenhum JWT/tokenhash/refresh/cookie/SIDcru persiste mesmo se stdin contém
   for (const secret of [...Object.values(TOKEN), HASH, 'fixture-refresh-secret', ...Object.values(SID)]) assert.equal(serialized.includes(secret), false);
   assert.equal(serialized.includes(TAGS.A), true); assert.equal(serialized.includes(ID), true);
 });
+for (const authClockOffset of [-60_000, 60_000]) test(`created_at factual${authClockOffset}ms não depende do relógio local`, async () => {
+  const f = fixture({ authClockOffset }), p = await f.run();
+  assert.equal(p.outcome, 'SELETIVIDADE_CONFIRMADA_POR_RECIBOS_ROOT');
+  assert.equal(p.creationReceipt.createdAt, new Date(NOW + authClockOffset).toISOString());
+  assert.equal(f.checkpoints.filter(c => c.name === 'creation').length, 1);
+});
+test('sem recibo de criação não promove ID nem verificaOTP/limpa placeholder/reprovisiona', async () => {
+  const f = fixture({ missingCreationReceipt: true }), p = await f.run();
+  assert.equal(p.outcome, 'FALHA_REQUER_RECONCILIACAO'); assert.equal(f.scope.phase, 'RECONCILIAR');
+  assert.equal(f.scope.identity.authId, null); assert.equal(p.cleanup.apiConfirmed, false);
+  assert.deepEqual(f.calls.map(call => call.kind), ['link']); assert.equal(p.creationResponsePending, 'A');
+});
+for (const creationOverride of [{ authCollisions: 0 }, { authId: SID.A }, { sourceTree: 'e'.repeat(40) }, { preflightHash: 'e'.repeat(64) }, { createdAt: new Date(NOW + 1).toISOString() }, { checkedAt: NOW + 1 }, { baselineHash: 'f'.repeat(64) }]) {
+  test(`recibo criação rejeitado${Object.keys(creationOverride)[0]} bloqueiaantesVERIFY`, async () => {
+    const f = fixture({ creationOverride }), p = await f.run();
+    assert.equal(p.outcome, 'FALHA_REQUER_RECONCILIACAO'); assert.equal(f.scope.identity.authId, null);
+    assert.deepEqual(f.calls.map(call => call.kind), ['link']); assert.equal(p.cleanup.apiConfirmed, false);
+    assert.equal(p.creationReceipt, undefined);
+  });
+}
 for (const counts of [{ A: 0, B: 0 }, { A: 1, B: 0 }, { A: 0, B: 1 }]) {
   test(`ban observado${JSON.stringify(counts)} não provoca relogin/logout/novas sessões`, async () => {
     const f = fixture({ counts: { postBan: counts } }), p = await f.run();
@@ -140,7 +180,7 @@ test('segunda resposta não pode trocar identidade; sóIDjáconfirmado é apagad
 test('SID de claims não correlacionado falha antesban', async () => {
   const f = fixture({ badClaimsSid: true }), p = await f.run();
   assert.equal(p.outcome, 'BASELINE_AUTH_NAO_CONFIRMADA'); assert.equal(f.calls.some(c => c.kind === 'ban'), false);
-  assert.deepEqual(f.checkpoints.map(c => c.name), ['baseline']);
+  assert.deepEqual(f.checkpoints.map(c => c.name), ['creation', 'baseline']);
 });
 test('single-session observado depois2verify não tenta3ªsessão ouban', async () => {
   const f = fixture({ counts: { baseline: { A: 0, B: 1 } }, userUnavailable: 'BASELINE_USER_A' }), p = await f.run();
@@ -157,7 +197,7 @@ test('claims válidas e2sessões não substituem getUser fresco inicial', async 
 for (const option of ['errorAt', 'throwAt']) test(`local indeterminado${option} consultaMCP mas não repete/nãoglobal`, async () => {
   const f = fixture({ [option]: 'LOCAL_A' }), p = await f.run();
   assert.equal(p.outcome, 'LOCAL_INDETERMINADO_SEM_REPETICAO'); assert.equal(p.logoutLocalApi.confirmed, false);
-  assert.deepEqual(f.checkpoints.map(c => c.name), ['baseline', 'postBan', 'postLocal']);
+  assert.deepEqual(f.checkpoints.map(c => c.name), ['creation', 'baseline', 'postBan', 'postLocal']);
   assert.equal(f.calls.filter(c => c.kind === 'logout').length, 1); assert.equal(p.cleanup.apiConfirmed, true);
 });
 test('erro ban sanitizado não dispara unban/retry/global e limpa ownAuth', async () => {
@@ -263,7 +303,7 @@ test('SDK instalado + policy real: transporte inteiramente fake e25requests exat
   const env = { NODE_ENV: 'development', LEBEBE_ENV: 'development', LEBEBE_EXTERNAL_MODE: 'blocked', LEBEBE_EXPECTED_SUPABASE_REF: policy.LOGOUT_AUTH_PROJECT,
     LEBEBE_LOGOUT_AUTH_ESCOPO: policy.LOGOUT_AUTH_FILE, NEXT_PUBLIC_SUPABASE_URL: policy.LOGOUT_AUTH_ORIGIN,
     NEXT_PUBLIC_SUPABASE_ANON_KEY: anon, SUPABASE_SERVICE_ROLE_KEY: service };
-  const user = { id: ID, email: scope.identity.email, aud: 'authenticated', created_at: new Date().toISOString() };
+  const user = { id: ID, email: scope.identity.email, aud: 'authenticated', created_at: new Date(Date.now() + 60_000).toISOString() };
   const nativeShapeTokens = Object.fromEntries(['A', 'B'].map(label => [label, jwt({ iss: policy.LOGOUT_AUTH_ORIGIN + '/auth/v1', sub: ID, role: 'authenticated', session_id: SID[label], exp: Math.floor(Date.now() / 1000) + 3600 })]));
   const transport = [];
   const fakeFetch = async (input, init = {}) => {
@@ -284,6 +324,7 @@ test('SDK instalado + policy real: transporte inteiramente fake e25requests exat
   const saved = [];
   const proof = await executarEnsaioLogout({ scope, policy, admin, clients, persist: (s, p) => saved.push(JSON.stringify({ s, p })),
     checkpoint: async (name, own) => {
+      if (name === 'creation') return creationReceipt(scope, own, Date.now());
       const counts = { baseline: { A: 1, B: 1 }, postBan: { A: 1, B: 1 }, postLocal: { A: 0, B: 1 }, postGlobal: { A: 0, B: 0 } }[name];
       return { ...own, checkedAt: Date.now(), counts, totalOwnSessions: counts.A + counts.B };
     } });

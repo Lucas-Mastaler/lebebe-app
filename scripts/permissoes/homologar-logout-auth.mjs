@@ -9,6 +9,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const MD5 = /^[0-9a-f]{32}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const CREATED_AT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$/;
+const CREATION_RECEIPT_KEYS = ['scopeHash', 'sourceCommit', 'sourceTree', 'preflightHash', 'checkedAt', 'authId', 'email', 'createdAt', 'baselineHash', 'schemaHash', 'authCollisions', 'publicCollisions', 'profileCollisions', 'grantsCollisions', 'sessionsCollisions'];
 export const LOGOUT_SCOPE_FILE = '.env.logout-auth-escopo.json';
 export const LOGOUT_PROOF_FILE = '.env.logout-auth-proof.json';
 export const LOGOUT_RECOVERY_PROOF_FILE = '.env.logout-auth-reconciliacao-proof.json';
@@ -96,9 +98,16 @@ export async function executarEnsaioLogout({ scope, policy, admin, clients, pers
       await phase(`LINK_${label}`);
       proof.creationResponsePending = label; await save();
       const link = await admin.auth.admin.generateLink({ type: 'magiclink', email: scope.identity.email });
-      // Registrar ID próprio conhecido ANTES de exigir hash/token da resposta.
+      // O ID só vira autoridade após Root confirmar a transição factual0→1.
+      // Timestamp do Auth não é comparado ao relógio local do runner.
       if (label === 'A' && link?.data?.user) {
-        policy.confirmarIdentidadeLogout(scope, link.data.user);
+        const candidate = link.data.user;
+        if (typeof candidate.id !== 'string' || !UUID.test(candidate.id) || typeof candidate.created_at !== 'string'
+          || !CREATED_AT.test(candidate.created_at) || !Number.isFinite(Date.parse(candidate.created_at))) fail('CRIACAO_CANDIDATO_INVALIDO');
+        const receipt = await checkpoint('creation', { scopeHash: policy.logoutAuthScopeHash(scope), sourceCommit: scope.sourceCommit, sourceTree: scope.sourceTree,
+          preflightHash: createHash('sha256').update(JSON.stringify(scope.preflight)).digest('hex'), authId: candidate.id, createdAt: candidate.created_at });
+        policy.confirmarIdentidadeLogout(scope, candidate, receipt);
+        proof.creationReceipt = Object.fromEntries(CREATION_RECEIPT_KEYS.map(key => [key, receipt[key]]));
         identityConfirmedInRam = true; proof.authId = scope.identity.authId; await save();
       }
       ok(link, 'LINK_NAO_CONFIRMADO');

@@ -17,6 +17,8 @@ Página aberta não caracteriza operação iniciada. Exceção amplia o horário
 
 ## Produção: sete pacotes independentes
 
+**A7 em publicação controlada:** PR#12 mesclada em52039856e980b9c802c59336bd0802935cf8a7ff, árvore4445f418d4be6e5837430e26c7826e15e2f5ecb8 idêntica ao candidato6c. Quinta migration PROD20261210093507 (fonte070104) aplicada individualmente, duas RPCs INVOKER/service-only e corpos/path/ACL conferidos; usuários/auditorias/triggers legados/SGI inalterados. Deployment dpl_3Rai1JMgpD8b37eKUPimi5VQHE7o estáBUILDING; app/aliases ainda precisam de confirmação e pós-check antes de contar A7 como publicado. Até essa troca, o app C abaixo continua a referência de produção e rollback. Saúde PROD foi reconfirmada via MCP/5serviços/DashboardHealthy, integraçãoGitHub desconectada; nenhum consumidor de matriz foi ativado. [Banco A7](verificacoes-role-status-prod-d026.json).
+
 | Pacote | PR / merge | Deployment |
 | --- | --- | --- |
 | A confiabilidade/runtime | #5 / b1a8dafc9e522513639d644bf4550bfab8079a2e | dpl_2zfQG8rVszd3bNZGza8TGawmcbMr |

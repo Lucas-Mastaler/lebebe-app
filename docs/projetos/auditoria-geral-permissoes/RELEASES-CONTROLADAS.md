@@ -4,6 +4,8 @@
 
 ## Publicação C — 10/12/2026
 
+Checkpoint posterior: PR#12/A7 mesclada52039856e; migration aditiva PROD20261210093507 aplicada e pós-DDL aprovado, sem DML ou alteração do trigger. Deployment dpl_3Rai1JMgpD8b37eKUPimi5VQHE7o embuild; publicação/pós-check A7 ainda não concluídos. C permanece o app anterior/rollback. [Evidência do banco](verificacoes-role-status-prod-d026.json).
+
 [PR #11](https://github.com/Lucas-Mastaler/lebebe-app/pull/11), candidato8c6160fa84d2607d1dc1d1386bc7af8ad794d1c4, árvore0599940126d78764c2e752bc36af038b563b19f5, base A5/bfeb7b1f4. Merge a0c904edc5b77d9d153fa5b46dc0af1e087a46b2 às06:07:38UTC/03:07:38SãoPaulo. Exatamente quatro SQL; nenhum consumidor HTTP/UI/Provider/fixture/isolamento DEV ou mudança de Auth/cron/dependências. D-026 resolveu lifecycle; as FKs RESTRICT e retenção de histórico são preservadas.
 
 Gates locais:4.731/0/8PG17.5,TS0/lint0erros60avisos/build0;60SQL/208decisões do guard A5 por fase/112dependências. GitLF canônico provado byte a byte após normalizar CRLF do working tree e60casos repetidos com os quatro blobs exatos, sem somar repetições. Metadata CAP047 SQL=TS; nenhuma concessão ou modo de aplicação. Integração GitHub PROD/DEV não conectada foi confirmada por leitura do Dashboard; nenhuma configuração alterada.

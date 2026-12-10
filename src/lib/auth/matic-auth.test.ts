@@ -4,7 +4,7 @@ import { validateMaticUser } from './matic-auth'
 const mocks = vi.hoisted(() => ({ createSSR: vi.fn(), getUser: vi.fn(), createService: vi.fn(), rpc: vi.fn(), from: vi.fn() }))
 vi.mock('@/lib/supabase/server', () => ({ createClient: mocks.createSSR }))
 vi.mock('@/lib/supabase/service', () => ({ createServiceClient: mocks.createService }))
-vi.mock('./matic-emails', () => ({ MATIC_ALLOWED_EMAILS: ['fixture-matic@example.invalid'] }))
+vi.mock('./matic-emails', () => ({ isMaticEmail: (value: string) => value === 'fixture-matic@example.invalid' }))
 const email = 'fixture-matic@example.invalid'
 const unavailable = { authorized: false, status: 503, message: 'Não foi possível confirmar o acesso. Tente novamente.' }
 

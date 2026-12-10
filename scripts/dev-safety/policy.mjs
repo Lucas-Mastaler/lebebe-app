@@ -1,4 +1,5 @@
 import { logoutAuthModePresent, logoutAuthRequestAllowed } from './logout-auth-policy.mjs';
+import { maticRequestAllowed } from './matic-homologacao-policy.mjs';
 import { syntheticRequestAllowed } from './synthetic-policy.mjs';
 import { con001RequestAllowed } from './con001-concorrencia-policy.mjs';
 import { roleStatusAuthModePresent, roleStatusAuthRequestAllowed } from './role-status-auth-policy.mjs';
@@ -24,6 +25,10 @@ export function assertDevDatabaseUrl(value) {
 }
 export function assertAllowedRequest(value,options={}) {
  let u;try{u=new URL(value)}catch{throw Error('DEV: requisicao invalida')}
+ if(process.env.LEBEBE_MATIC_HOMOLOGACAO_ESCOPO || options.maticScope !== undefined){
+  if(maticRequestAllowed(u,options,options.maticScope))return;
+  throw Error('DEV: requisicao fora do escopo Matic homologacao');
+ }
  if(logoutAuthModePresent()||options.logoutScope!==undefined){
   if(logoutAuthRequestAllowed(u,options))return;
   throw Error('DEV: requisicao fora do escopo Logout Auth');

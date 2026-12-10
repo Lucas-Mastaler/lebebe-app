@@ -1,5 +1,15 @@
 # Decisões — Evolução de permissões, desempenho e confiabilidade
 
+## D-030 — Conclusão delimitada R-01 a R-05 e identidade Matic DEV
+
+10/12/2026. **APROVADA pelo pedido expresso desta meta.** Retomar exclusivamente R-01 a R-05 após D-029, preservando implementações, D-026, PR #4 Draft e bloqueio de deployment da branch. Não reiniciar auditoria nem criar projeto novo. Integração central e aplicação de migrations remotas têm responsável único; frentes independentes usam worktrees próprias.
+
+Está autorizada a preparação autônoma de identidade Auth exclusiva de homologação Matic, cadastro operacional, perfil/módulos/permissões sintéticos, sessões reais, configurações locais seguras e fixtures DEV. Se necessária, a autorização de whitelist de teste será restrita ao DEV, identidade própria, expiração e limpeza verificáveis, com negativas de produção. Esta ampliação supera somente a limitação de preparação de identidade de D-027/D-029; não muda a whitelist operacional nem autoriza promover a conta técnica existente, copiar identidade/credencial de produção, usar funcionário ou introduzir bypass Auth/RLS. Sem serviços pagos ou alteração de plano.
+
+R-02 pode aplicar migration definitiva exclusivamente DEV após ensaios, revisão e pré/pós-MCP; LAB não é migration, histórico aplicado é imutável e SGI será preservado. R-01 inclui homologação técnica autônoma com operações sintéticas completas; não constitui aceite operacional humano. R-03 deve vincular continuidade à operação, usuário, sessão e entidade, sem skip global de cron/middleware. R-04 usa mocks/sandboxes exclusivos e reconcilia efeitos externos incertos antes de qualquer repetição.
+
+R-05 conserva autorização de releases independentes que cumpram integralmente os gates, compatibilidade, reversão e monitoramento. Não publicar PR #4 inteira, recursos exclusivos DEV, flags operacionais ou recorte dependente de aceite humano ausente. Ativação das 92 permissões em funcionários continua reservada ao responsável; preparação, comparação e checklist estão autorizados. Encerrar quando as cinco tarefas estiverem concluídas ou restarem dependências efetivas fora desta autorização, documentando evidências e limites sem alegar validação inexistente.
+
 ## D-029 — Fronteira objetiva de encerramento desta rodada
 
 10/12/2026. **APROVADA pelo pedido expresso do usuário.** Esta decisão limita a execução aberta de D-022 nesta rodada. Objetivo: concluir os recortes viáveis já em implementação de controles manuais de timer e pausas, proteção das gravações concorrentes do Recebimento e integração HTTP/banco dos horários e da continuidade; entregar versão consolidada, validada, documentada e retomável.

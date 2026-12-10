@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { createServiceClient } from '@/lib/supabase/service'
-import { MATIC_ALLOWED_EMAILS } from './matic-emails'
+import { isMaticEmail } from './matic-emails'
 
 export async function validateMaticUser(): Promise<{ authorized: boolean; userId?: string; email?: string; status?: 403 | 503; message?: string }> {
   const supabase = await createClient()
@@ -12,7 +12,7 @@ export async function validateMaticUser(): Promise<{ authorized: boolean; userId
 
   const email = user.email.toLowerCase()
 
-  if (!MATIC_ALLOWED_EMAILS.includes(email)) {
+  if (!isMaticEmail(email)) {
     return { authorized: false }
   }
 

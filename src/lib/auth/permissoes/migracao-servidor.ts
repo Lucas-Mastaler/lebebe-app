@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { MATIC_ALLOWED_EMAILS } from '../matic-emails'
+import { isMaticEmail } from '../matic-emails'
 import type { RequireAuthenticatedUserSuccess } from '../api-auth'
 import { obterPermissao, type ChavePermissao, type EntradaPermissao } from '../permissoes-app'
 import { CAPACIDADES_INTEGRADAS } from './capacidades-integradas'
@@ -80,7 +80,7 @@ export async function projetarCapacidades(auth: RequireAuthenticatedUserSuccess,
     const decisoes = []
     for (const entrada of entradas) {
       const gates = gatesConsulta()
-      if (entrada.modulo === 'recebimento') gates.whitelist = {aplica:true,permitido:MATIC_ALLOWED_EMAILS.includes(auth.email.toLowerCase())}
+      if (entrada.modulo === 'recebimento') gates.whitelist = {aplica:true,permitido:isMaticEmail(auth.email)}
       const legado = auth.allowedUser?.role === 'superadmin' || chavesPermitidas.includes(entrada.modulo)
       const decisao = await migracao.consultar(chave,gates,entrada,legado)
       if (!decisao) continue

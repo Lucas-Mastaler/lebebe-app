@@ -70,7 +70,7 @@
   "efeitosRemotos": 0,
   "AuthReal": 0,
   "HTTPReal": 0,
-  "DBReal": 0,
+  "DBReal": "DEV: DDLmetadata e negativasSQLsemDML; sempositivooperacional",
   "publicacao": 0,
   "mudancaTecnica": "Falha de INSERT da pendência antes ignorada agora aborta e reverte o fechamento, com500 controlado. Nenhuma integração após falha ou resultado incerto.",
   "garantias": [
@@ -124,7 +124,80 @@
     "metadataMcpFresh": true,
     "sqlBodyReviewed": true,
     "appFullQA": "RUNNING",
-    "nativeMigrationApplied": false,
+    "nativeMigrationApplied": true,
     "productionPublished": false
+  },
+  "nativeDEV": {
+    "project": "lwsahhiivxewvwlctppx",
+    "environment": "DEV",
+    "sourceLocalVersion": "20261210124444",
+    "sourceGitLFSHA256": "a84293cfd5aa0584ee63ef10955179a3c90c384bc282f2320dadc31af03eaae0",
+    "remoteHistory": [
+      {
+        "version": "20261210130223",
+        "name": "recebimento_fechamento_com_pendencia"
+      }
+    ],
+    "preflight": {
+      "data": {
+        "recebimentos": {
+          "hash": "d41d8cd98f00b204e9800998ecf8427e",
+          "rows": 0
+        },
+        "recebimento_problemas_pendentes": {
+          "hash": "d41d8cd98f00b204e9800998ecf8427e",
+          "rows": 0
+        }
+      },
+      "engine": "170012",
+      "schemaHash": "a25d62c499b81ff8fddb9d43b172ab73"
+    },
+    "postcheck": {
+      "rpc_fechamento": {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "bodyMd5": "b93613a96f3b022542624ce6084b9cf7",
+        "signature": "fechar_recebimento_com_pendencia(uuid,timestamp with time zone,integer,boolean,timestamp with time zone,timestamp with time zone,text)",
+        "returnType": "jsonb",
+        "anonExecute": false,
+        "definitionMd5": "d685b7a61629804881276db6b7c20928",
+        "serviceExecute": false,
+        "securityDefiner": false,
+        "authenticatedExecute": true
+      }
+    },
+    "afterNegative": {
+      "data": {
+        "recebimentos": {
+          "hash": "d41d8cd98f00b204e9800998ecf8427e",
+          "rows": 0
+        },
+        "recebimento_problemas_pendentes": {
+          "hash": "d41d8cd98f00b204e9800998ecf8427e",
+          "rows": 0
+        }
+      },
+      "engine": "170012",
+      "schemaHash": "a25d62c499b81ff8fddb9d43b172ab73"
+    },
+    "baselineEqual": true,
+    "negatives": {
+      "negativas_fechamento": {
+        "anon": "42501",
+        "commercialDML": false,
+        "nativePositiveMatic": false,
+        "authenticatedNaoMatic": "42501",
+        "authenticatedSemClaims": "42501"
+      }
+    },
+    "nativePositive": false,
+    "nativeConcurrency": false,
+    "commercialDML": false,
+    "authCreated": 0,
+    "rollback": "app anterior compativel; leave-additive semDROP/restore/reabertura",
+    "productionApplied": false
   }
 }

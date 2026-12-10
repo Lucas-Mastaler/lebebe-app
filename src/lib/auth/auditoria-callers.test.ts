@@ -6,6 +6,9 @@ import { requireAuthenticatedUser } from './api-auth'
 import { requireSuperadminUsersAccess } from './superadmin-users-access'
 import { exigirCapacidadeUsuarios } from '@/lib/superadmin/permissoes-usuarios'
 import { enviarEmail } from '@/lib/email/resend'
+import { checkRateLimit } from '@/lib/ratelimit'
+import { NextRequest } from 'next/server'
+import { POST as recuperar } from '@/app/api/auth/recuperar-senha/route'
 import { POST as logout } from '@/app/api/auth/logout/route'
 import { PATCH as role } from '@/app/api/superadmin/usuarios/[id]/role/route'
 import { PATCH as status } from '@/app/api/superadmin/usuarios/[id]/status/route'
@@ -19,14 +22,16 @@ vi.mock('@/lib/supabase/server', () => ({ createClient: vi.fn() }))
 vi.mock('./api-auth', () => ({ requireAuthenticatedUser: vi.fn() }))
 vi.mock('./superadmin-users-access', () => ({ requireSuperadminUsersAccess: vi.fn(), SUPERADMIN_USUARIOS_MODULE_KEY: 'superadmin_usuarios' }))
 vi.mock('@/lib/superadmin/permissoes-usuarios', () => ({ exigirCapacidadeUsuarios: vi.fn() }))
-vi.mock('@/lib/email/resend', () => ({ enviarEmail: vi.fn(), gerarHtmlConvite: () => '<p>fixture</p>' }))
+vi.mock('@/lib/email/resend', () => ({ enviarEmail: vi.fn(), gerarHtmlConvite: () => '<p>fixture</p>', gerarHtmlResetSenha: () => '<p>fixture reset</p>' }))
+vi.mock('@/lib/ratelimit', () => ({ checkRateLimit: vi.fn() }))
 vi.mock('@/lib/crypto/tokens', () => ({ gerarTokenConvite: () => 'fixture-sem-valor-real' }))
 const ator = 'ator-sintetico', alvo = { id: 'alvo-sintetico', email: 'alvo@example.invalid', role: 'user', ativo: true }
 const auth = () => ({ ok: true, allowedUser: { id: ator, role: 'superadmin' }, user: { email: 'ator@example.invalid' }, email: 'ator@example.invalid', acessoLimitadoUsuarios: false })
 const params = { params: Promise.resolve({ id: alvo.id }) }
 const req = (body: unknown) => new Request('http://localhost/api/fixture', { method: 'POST', body: JSON.stringify(body), headers: { origin: 'https://nao-confiavel.invalid', 'Content-Type': 'application/json' } })
+const reqRecuperacao = (body: unknown) => new NextRequest(req(body))
 const resultados: unknown[] = [], eventos: string[] = [], auditorias: Record<string, unknown>[] = []
-const getUser = vi.fn(), signOut = vi.fn(), fetchLocal = vi.fn(), rpc = vi.fn()
+const getUser = vi.fn(), signOut = vi.fn(), fetchLocal = vi.fn(), rpc = vi.fn(), generateLink = vi.fn()
 let erroAuditoria: { code: string; message: string } | null
 const from = vi.fn((tabela: string) => {
   if (tabela === 'auditoria_acessos') return { insert: vi.fn(async (linha: Record<string, unknown>) => { eventos.push('audit:' + linha.acao); auditorias.push(linha); return { error: erroAuditoria } }) }
@@ -41,9 +46,11 @@ beforeEach(() => {
   vi.spyOn(console, 'error').mockImplementation(() => {}); vi.spyOn(console, 'log').mockImplementation(() => {})
   vi.stubGlobal('fetch', fetchLocal); fetchLocal.mockRejectedValue(Error('HTTP interno proibido'))
   vi.stubEnv('AUDITORIA_INTERNAL_SECRET', 'fixture-sem-valor-real'); vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://redirect-sintetico.invalid')
+  vi.stubEnv('LEBEBE_APP_URL', 'https://reset-canonical-fixture.invalid')
   vi.mocked(headers).mockResolvedValue(new Headers({ origin: 'https://nao-confiavel.invalid', 'x-forwarded-for': '192.0.2.10', 'user-agent': 'fixture-UA' }) as never)
   rpc.mockImplementation(async (nome: string) => { eventos.push('rpc:' + nome); return { data: erroAuditoria ? null : { ok: true }, error: erroAuditoria } })
-  vi.mocked(createServiceClient).mockReturnValue({ from, rpc } as never)
+  generateLink.mockImplementation(async () => { eventos.push('generateLink'); return { data: { properties: { action_link: 'https://auth.invalid/fixture' } }, error: null } })
+  vi.mocked(createServiceClient).mockReturnValue({ from, rpc, auth: { admin: { generateLink } } } as never)
   getUser.mockResolvedValue({ data: { user: { email: 'sessao@example.invalid' } } })
   signOut.mockImplementation(async () => { eventos.push('signOut'); return { error: null } })
   vi.mocked(createClient).mockResolvedValue({ auth: { getUser, signOut } } as never)
@@ -51,6 +58,7 @@ beforeEach(() => {
   vi.mocked(requireSuperadminUsersAccess).mockResolvedValue(auth() as never)
   vi.mocked(exigirCapacidadeUsuarios).mockResolvedValue(null)
   vi.mocked(enviarEmail).mockImplementation(async () => { eventos.push('email'); return {} as never })
+  vi.mocked(checkRateLimit).mockResolvedValue({ success: true, limit: 60, remaining: 59, reset: 0 })
 })
 afterEach(() => { expect(fetchLocal).not.toHaveBeenCalled(); vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.unstubAllEnvs() })
 
@@ -65,6 +73,71 @@ describe('callers reais + writer real, persistência/Auth/provedor só em memór
     getUser.mockResolvedValue({ data: { user: null } })
     expect((await logout()).status).toBe(200)
     expect(eventos).toEqual(['signOut']); expect(auditorias).toEqual([])
+  })
+  it('CON009 mantém elegibilidade/email/auditorias e resposta pública uniforme sem transporte interno', async () => {
+    resultados.push({ data: { email: alvo.email, ativo: true }, error: null })
+    const response = await recuperar(reqRecuperacao({ email: 'ALVO@example.invalid' }))
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({ ok: true, message: 'Se o email estiver cadastrado, você receberá um link para redefinir sua senha.' })
+    expect(checkRateLimit).toHaveBeenCalledTimes(1)
+    expect(generateLink).toHaveBeenCalledWith({ type: 'recovery', email: alvo.email, options: { redirectTo: 'https://reset-canonical-fixture.invalid/resetar-senha' } })
+    expect(createClient).not.toHaveBeenCalled()
+    expect(eventos).toEqual(['generateLink', 'email', 'audit:RESET_EMAIL_SENT', 'audit:RESET_SOLICITADO'])
+    expect(auditorias.map(x => ({ acao: x.acao, email: x.email, metadata: x.metadata }))).toEqual([
+      { acao: 'RESET_EMAIL_SENT', email: alvo.email, metadata: { action: 'password_reset' } },
+      { acao: 'RESET_SOLICITADO', email: alvo.email, metadata: {} },
+    ])
+  })
+  it('CON009 inelegível conserva resposta uniforme sem link/email/auditoria', async () => {
+    resultados.push({ data: null, error: null })
+    const response = await recuperar(reqRecuperacao({ email: alvo.email }))
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({ ok: true, message: 'Se o email estiver cadastrado, você receberá um link para redefinir sua senha.' })
+    expect(eventos).toEqual([]); expect(auditorias).toEqual([])
+    expect(generateLink).not.toHaveBeenCalled(); expect(enviarEmail).not.toHaveBeenCalled(); expect(createClient).not.toHaveBeenCalled()
+  })
+  it('origem servidor inválida mantém resposta pública e writer real audita somente etapa config', async () => {
+    vi.stubEnv('LEBEBE_APP_URL', 'https://config-invalida.invalid/prefixo?privado=sensitive-fixture')
+    resultados.push({ data: { email: alvo.email, ativo: true }, error: null })
+    const response = await recuperar(reqRecuperacao({ email: alvo.email }))
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({ ok: true, message: 'Se o email estiver cadastrado, você receberá um link para redefinir sua senha.' })
+    expect(eventos).toEqual(['audit:RESET_EMAIL_FAILED'])
+    expect(auditorias).toEqual([{ acao: 'RESET_EMAIL_FAILED', email: alvo.email, metadata: { etapa: 'config' }, ip: '192.0.2.10', user_agent: 'fixture-UA' }])
+    expect(generateLink).not.toHaveBeenCalled(); expect(enviarEmail).not.toHaveBeenCalled()
+    expect(JSON.stringify(vi.mocked(console.error).mock.calls)).not.toContain('sensitive-fixture')
+    expect(console.error).toHaveBeenCalledWith('[RESET] Origem de recuperação não configurada', { etapa: 'config' })
+  })
+  it('falha no link de recuperação conserva resposta200 uniforme, sem email, com auditoria de etapa', async () => {
+    resultados.push({ data: { email: alvo.email, ativo: true }, error: null })
+    generateLink.mockImplementation(async () => { eventos.push('generateLink'); return { data: {}, error: { message: 'falha-link-sintetica' } } })
+    const response = await recuperar(reqRecuperacao({ email: alvo.email }))
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({ ok: true, message: 'Se o email estiver cadastrado, você receberá um link para redefinir sua senha.' })
+    expect(eventos).toEqual(['generateLink', 'audit:RESET_EMAIL_FAILED'])
+    expect(auditorias[0]).toMatchObject({ metadata: { etapa: 'generateLink' } })
+    expect(enviarEmail).not.toHaveBeenCalled()
+    expect(console.error).toHaveBeenCalledWith('[RESET] Link de recuperação não confirmado', { etapa: 'generateLink' })
+  })
+  it('falha de email na recuperação retorna200 uniforme e preserva ordem/falha observável sem detalhes privados', async () => {
+    resultados.push({ data: { email: alvo.email, ativo: true }, error: null })
+    vi.mocked(enviarEmail).mockImplementation(async () => { eventos.push('email'); throw Error('falha-envio-sintetica') })
+    const response = await recuperar(reqRecuperacao({ email: alvo.email }))
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({ ok: true, message: 'Se o email estiver cadastrado, você receberá um link para redefinir sua senha.' })
+    expect(eventos).toEqual(['generateLink', 'email', 'audit:RESET_EMAIL_FAILED'])
+    expect(auditorias[0]).toMatchObject({ metadata: { etapa: 'email' } })
+    expect(enviarEmail).toHaveBeenCalledTimes(1)
+    expect(console.error).toHaveBeenCalledWith('[RESET] Envio de recuperação não confirmado', { etapa: 'email' })
+    expect(JSON.stringify(vi.mocked(console.error).mock.calls)).not.toContain('falha-envio-sintetica')
+  })
+  it('falha best-effort na auditoria de recuperação não muda resposta públicaCON009', async () => {
+    resultados.push({ data: { email: alvo.email, ativo: true }, error: null })
+    erroAuditoria = { code: '23514', message: 'privado' }
+    const response = await recuperar(reqRecuperacao({ email: alvo.email }))
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({ ok: true, message: 'Se o email estiver cadastrado, você receberá um link para redefinir sua senha.' })
+    expect(console.error).toHaveBeenCalledWith('[AUDITORIA SERVIDOR] Registro não confirmado', { etapa: 'persistencia', codigo: '23514' })
   })
   it('role mantém guard superadmin e envia identidade/contexto à operação atômica', async () => {
     resultados.push({ data: alvo, error: null })

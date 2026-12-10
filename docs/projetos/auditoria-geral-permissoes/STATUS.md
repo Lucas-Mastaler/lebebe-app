@@ -51,11 +51,13 @@ Guard de acesso individual (`917cab879`) soma exceções completas à janela do 
 
 Piloto persistido integrado: consumidor `bf7fc7f0a`, script browser `e456188e9`, SQL `ea324b705`. SAMEJWT vincula ator/Auth/sessão, perfil, recebimento, etapa, origem temporal e epoch. Contexto nasce de efeito real aceito e admite continuidade após corte; recibo próprio reconcilia sem reaplicar, ausência conserva IDs. Corrigidos reload preso em Carregando e limite int4 antes de gerar IDs. Timer recebe atividade somente após novo efeito confirmado. SA/bulk/OS conservam protocolo legado.
 
-Consumidor324focais, núcleo54SQL, guard127 e browser18/18 desktop/mobile passaram nos recortes próprios; estes totais se sobrepõem à geral. Browser utiliza componente real e Auth/backend simulados; duas capturas Root inspecionadas. [Prova integrada](verificacoes-continuidade-consumidor-d026.json).
+Baseline consumidor324/núcleo54/browser18 preservada. Correção de recuperação integrada em055995f90/85130bb88: consumidor346focais, núcleo60SQL e browser30/30 desktop/mobile passaram nos recortes próprios; estes totais se sobrepõem à geral. Browser utiliza componente real e Auth/backend simulados; duas capturas novas Root inspecionadas. [Baseline](verificacoes-continuidade-consumidor-d026.json) / [recuperação](verificacoes-recuperacao-contexto-d027.json).
 
-**SQL do núcleo `20261210132852` ainda NÃO aplicado; flags e configuração default OFF.** Recuperação de contexto obsoleto após OFF/ON em revisão: a recusa definitiva limpa comando pendente mas preserva contexto inválido no cliente. Corrigir sem liberar comando incerto apenas porque GET não encontrou recibo, sem limpar contexto por qualquer4xx e sem novo envio automático. Só depois revisar/aplicar core DEV OFF e executar negativos/pós-DDL. Nenhuma homologação nativa positiva ou de concorrência desse piloto foi concluída. Preflight MCP somente leitura confirmou engine170012, ausência do schema/RPCs/triggers novos, canônica intacta, domínio vazio e grants Auth preservados; nenhum DDL/DML executado. [Preflight e produção](verificacoes-preflight-core-off-d027.json).
+**Núcleo instalado somente DEV como `20261210144441`, fonte `20261210132852`, configuração OFF/epoch1; flags continuam desabilitadas.** Pré/pós MCP confirmaram12funções/body/ACL,4tabelas privadas/RLS,2triggers novos e baseline anterior integralmente preservada. Quatro negativas reais: anon42501x2 e authenticated semclaimsPT403x2; privado vazio e pós-negativas idêntico. Não houve Auth, fixture comercial ou ON; PT503OFF viaRPC não foi ensaiado sem operador legítimo. [Prova nativa](verificacoes-core-continuidade-dev-d027.json).
 
 Cron19h e middleware ainda encerram sessões pelo comportamento legado; página e ações auxiliares exigem compatibilidade antes de ativar continuidade. Não pular globalmente o logout por existir qualquer contexto. Origem expirada naturalmente difere de revogação explícita. [Contrato completo](CONTRATO-JANELAS-D026.md).
+
+O reset local exige POST original com PT410+HTTP410 e marcador exato, depois de binding próprio confirmado e rollback daquela tentativa. GET410, ausência, resposta contraditória ou transporte incerto mantêm IDs/bloqueio. Recusa de quantidade mantém contexto válido; nova tentativa deliberada após410 cria contexto novo e reavalia horário/gates. Não há tombstone novo numa transação abortada nem reenvio automático. Geral85130:6.723/0/8 em408arquivos aprovada; lint/TypeScript/build ainda em execução. A última QA completa anterior é ea324/6.695, não atribuí-la à nova fonte.
 
 ## Recebimento: progresso e limites
 
@@ -69,7 +71,7 @@ CON-005 permanece PARCIAL: cache/SKU/timer anteriores, outros writers e efeitos 
 
 ## DEV: estado confirmado e D-027
 
-Destino **lwsahhiivxewvwlctppx**, PG17.12. Quatorze migrations controladas: OS20261209210532; admin211907; criação212121; conferência212815; perfillegado220536; vínculo20261210001428; unidades005105; role/status024906; ampliações044739; AUT002045111; metadataD013051230; pathrole/status071635; fechamento130223; whitelistD027135955. Treze aditivas e um alinhamento expressamente autorizado. Não realizar reset/repair/replay/sincronização automática. Estruturas individuais DEV14colunas e PROD9legadas ainda divergem; não presumir compatibilidade.
+Destino **lwsahhiivxewvwlctppx**, PG17.12. Quinze migrations controladas: OS20261209210532; admin211907; criação212121; conferência212815; perfillegado220536; vínculo20261210001428; unidades005105; role/status024906; ampliações044739; AUT002045111; metadataD013051230; pathrole/status071635; fechamento130223; whitelistD027135955; núcleoOFF144441. Quatorze aditivas e um alinhamento expressamente autorizado. Não realizar reset/repair/replay/sincronização automática. Estruturas individuais DEV14colunas e PROD9legadas ainda divergem; não presumir compatibilidade.
 
 D-027: fonte `20261210135422_alinhar_whitelist_matic_dev.sql` aplicada como `20261210135955`. Corpo operacional igual CODE=PROD; owner/config/ACL e metadata preservados. Primeira aplicação recusada e revertida integralmente, sem history: transporte Python duplicou CRLF (18CR contra9). Transporte JSON exato corrigiu, asserções inalteradas e segunda aplicação aprovada. SHAraw/GitLF e query exata preservados; não editar migration já aplicada. [Prova/reversão](proposta-alinhamento-whitelist-dev-d026.json).
 
@@ -79,10 +81,10 @@ Uma linha SA sintética herdada, semAuth/perfil/grants/reserva, permanece em qua
 
 ## Retomada segura
 
-1. Fechar recuperação do contexto obsoleto com contrato explícito e testes; manter incerto bloqueado. Coordenar cliente/HTTP/SAMEJWT/SQL sem alterar migrations já aplicadas.
-2. Revalidar candidato final e preflight core DEV defaultOFF; aplicação individual só após ensaio/revisão. Não ativar piloto ou funcionários por associação.
+1. Concluir lint/TypeScript/build da fonte85130 e salvar prova final com6.723testes e browser30. Não atribuir checks anteriores à nova fonte.
+2. Manter core DEV OFF e flags desabilitadas. SQL aplicado não deve ser editado; correção futura exige migration própria, sem replay. Não ativar piloto ou funcionários por associação.
 3. Completar Auth/cadastro operacional Matic legítimo e ensaios nativos de concorrência/recuperação, sem efeitos comerciais fictícios em PROD.
 4. Completar compatibilidade de cron/middleware/página/ações auxiliares antes de considerar continuidade operacional pronta; outros writers/finalização continuam gates reais.
 5. Salvar commits/evidências, atualizar esta PR Draft e relatório; preparar release independente somente quando todos os gates forem atendidos. Nenhuma decisão técnica rotineira exige nova aprovação humana.
 
-Commits até `02a883849` publicados na branch da PR#4; corpo da PR atualizado com geral6695 e D027. [Relatório consolidado](RELATORIO-EXECUTIVO.md) / [plano](PLANO.md) / [decisões](DECISOES.md). Log legado congelado preservado.
+Commits até `85130bb88` publicados na branch da PR#4; corpo da PR atualizado com geral6695 e D027. [Relatório consolidado](RELATORIO-EXECUTIVO.md) / [plano](PLANO.md) / [decisões](DECISOES.md). Log legado congelado preservado.

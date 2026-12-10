@@ -1,0 +1,648 @@
+{
+  "task": "R-02 base definitiva",
+  "dateUTC": "2026-12-10T21:47:20.800947+00:00",
+  "base": "e6093b6c3",
+  "migration": "supabase/migrations/20261210213858_recebimento_fronteira_transacional.sql",
+  "migrationSHA256": "572d86ca4eb39f543e16ca86a985fa9c279d307e76d2adcec201714ef301cbbe",
+  "remoteApplied": false,
+  "flagsChanged": false,
+  "prodChanged": false,
+  "MCP": {
+    "target": "lwsahhiivxewvwlctppx",
+    "version": "170012",
+    "core": {
+      "habilitado": false,
+      "epoch": 1
+    },
+    "validated": [
+      "four domain tables columns/types/defaults/RLS/ACL/constraints/policies/triggers",
+      "wrapper6/canonical4/actor ABI/body/ACL",
+      "Snapshot/closure/timer/manual pause function body/ACL"
+    ],
+    "functionMD5LF": {
+      "wrapper6": "403feb6e462ba7b4b344d744bcaaef3e",
+      "canonical4": "8f1deb18dcc24b6876a6eee2f3a3df4b",
+      "actor": "7ad9d06e7385955fad38bbd16da47977",
+      "snapshot": "9f0afd4dbafb826033c73ebf43512394",
+      "timer": "f73c751707816cd5b9b1348a2aab5d35",
+      "pause": "ebc28c71d45fc065b11aa0b1de40a8d1"
+    }
+  },
+  "tests": {
+    "PGlite": {
+      "engine": "17.5",
+      "pass": 102,
+      "fail": 0,
+      "skip": 0,
+      "command": "PRANCHETA_PGLITE_RUNTIME=<PG17.5> node --test scripts/permissoes/ensaiar-fronteira-definitiva-recebimento.test.mjs",
+      "logSHA256": "8e20c91920793202f71f075238323cb0eaff23d9f7f264b83549e0be5998db08"
+    },
+    "compatibility": {
+      "pass": 9,
+      "fail": 0,
+      "skip": 0,
+      "command": "PRANCHETA_PGLITE_RUNTIME=<PG17.5> node --test scripts/permissoes/ensaiar-fronteira-compatibilidade.test.mjs",
+      "logSHA256": "3e7a8adc9017378bd656b2d363e6caa4ae42e02411299cdba34c2d61304e61eb",
+      "coverage": [
+        "Snapshot + manual timer/pause OFF and ON inside window",
+        "no context inheritance timer/pause/Snapshot after cutoff",
+        "OFF recovery, old wrapper restoration and canonical4 after cutoff without data restore",
+        "installation preflight drift OFF/RLS/ACL rejection with no objects left"
+      ],
+      "fixtureCorrections": [
+        "first run incomplete FOR UPDATE ACL on links",
+        "second run missing nfe FOR UPDATE ACL",
+        "third run missing matic_sku timestamps; fixtures completed without changing assertions or runtime SQL"
+      ]
+    },
+    "native": {
+      "startedUTC": "2026-12-10T21:42:36.776803+00:00",
+      "sourceRoot": "e6093b6c3b4dcbb15148c887a0b0fb1aaa67871e",
+      "manifest": {
+        "generated": {
+          "01-init-real.sql": "6c67717845d34c9b6754b56cceb5c0cab2ffe19f484f71c11bed3a814d9dcd96",
+          "02-init-controlled.sql": "fec3ad4d7fd154864f5e85ae84b14634166747851ad59a8ce075fd7bb5161e15",
+          "03-real-clock-timer0-rollback.sql": "f5c44903779dcfdd138849235426504f327ff5c3f7e882fb364e4cc331506e22",
+          "04-commit-dois-deltas-pausas.sql": "c71e938f8a7ff98eeff371029c2eb1e8a9bafcaddaae7a819d61cacc1c307bba",
+          "05-commit-mais-menos.sql": "5ae6d3a0fd7f32368059807783f8dac3108f9225b59cafcf461b8067dd852355",
+          "06-replay-getter-resposta-perdida.sql": "0e616f739f1f2daabf5a2c502ef1bdc94111cb29ce46d0ddc14e623901c3c789",
+          "07-ordinary-forged-guc-oldreceipt.sql": "212f230eb9b9bcaf333c55106b69f0a8af433ed5fbd5fc2541e31ddb7b9e922e",
+          "08-session-row-deleted-fixture.sql": "b23d8ff425d79a7f8833b65ec4ae2c8a6937d1737e8b632ef4e679242b232ad4",
+          "09-zero-cache-commit.sql": "b3e3588d1c1341aaf023904f1dac13833195259e9dde4e106af9d0604e58e495",
+          "10-zero-parent-commit.sql": "c5f72e97f98afa6aff8807edab1d45069a75a2a275906efb76ee29c43095e3fa",
+          "11-not-after-micros-boundary.sql": "aa23d9cb6ee88a90dcb87dc03cd289389ba694805eb26db789629af86f9b2b0a",
+          "12-concorrencia-preparar.sql": "a9d12ab64c8307bd1ca1a5a9cb97061d055f64c96fa437d97bd7cb59ac08e430",
+          "13-worker-A.sql": "876a8ecc96c1725902a93d0f1fe1433a2f8b1481e3dfde45adfac3a200c938d0",
+          "14-worker-B-distinto.sql": "272533f47c6f22fa1c2301d749fcca07a4fd5da59b87682137e663b2e44aa157",
+          "15-worker-B-replay.sql": "d228a44478bda70a005e7fa95c7e92ca0207c73061149c21d1316af18bb3a22a",
+          "16-worker-B-admin-perfil.sql": "3856953dd52c380590612d5714c450cd5549cf57d1c462f9856ebe249011bf4d",
+          "17-worker-B-admin-modulo.sql": "d5340db672d387085333c40cf7fcb39a6b15d3275ebe5caeb5d8465ec3df9762",
+          "18-observar-bloqueios.sql": "068b4f4bc608965d1aff987bf1baaeaef8688c6139569392d6ec4057b69bdcba",
+          "19-pos-estado.sql": "d268c3f4353037f548c3956aa7dc77e46d001b43848af34057658fda5ca87ca6",
+          "20-pos-metadata-factual.sql": "58d3b287bdacbf1f5d6af164f7f7877f397ff94c7656e24828d742ae44b6ac5a"
+        },
+        "limits": [
+          "Auth/Matic/clock fixtures",
+          "Migration real executada; sem Supabase Auth/DEV/PROD"
+        ]
+      },
+      "cases": [
+        {
+          "name": "03-real-clock-timer0-rollback.sql",
+          "passed": true,
+          "database": "lebebe_r02_03",
+          "result": {
+            "exit": 0,
+            "stdout": "2026-12-09T20:59:59Z\ntrue\n{\"role\":\"authenticated\",\"sub\":\"00000000-0000-4000-8000-000000000002\",\"session_id\":\"00000000-0000-4000-8000-000000000003\",\"email\":\"ator@example.invalid\",\"exp\":2208988800}\n\n\n{\"recibo\": {\"delta\": 1, \"status\": \"confirmado\", \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}, \"comando_id\": \"00000000-0000-4000-8000-000000000009\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"efeito_novo\": true, \"fingerprint\": \"f5e2d69916f85840d732078c5d2fd468\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}, \"pausa_criada\": null}\n{\"public.recebimentos\": [{\"id\": \"00000000-0000-4000-8000-000000000006\", \"obs\": null, \"status\": \"aberto\", \"data_fim\": null, \"motorista\": null, \"created_at\": \"2026-12-10T21:42:39.756298+00:00\", \"criado_por\": \"00000000-0000-4000-8000-000000000090\", \"data_inicio\": \"2026-12-10T21:42:39.756298+00:00\", \"periodo_fim\": \"2026-12-09\", \"timer_rodando\": true, \"periodo_inicio\": \"2026-12-09\", \"quantos_chapas\": null, \"tempo_manual_fim\": null, \"timer_ultima_acao\": \"2026-12-10T21:42:41.079+00:00\", \"numero_recebimento\": 1, \"tempo_manual_inicio\": null, \"tempo_correcao_manual\": false, \"timer_segundos_totais\": 0, \"ultima_atividade_conferencia\": \"2026-12-10T21:42:41.079+00:00\"}], \"public.recebimento_itens\": [{\"id\": \"00000000-0000-4000-8000-000000000007\", \"created_at\": \"2026-12-10T21:42:39.756298+00:00\", \"nfe_item_id\": \"00000000-0000-4000-8000-000000000013\", \"nivel_final\": null, \"refs_display\": null, \"corredor_final\": null, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"avaria_foto_url\": null, \"divergencia_obs\": null, \"divergencia_tipo\": null, \"prateleira_final\": null, \"volumes_por_item\": 1, \"volumes_previstos_total\": 10, \"volumes_recebidos_total\": 1}], \"public.recebimento_pausas\": [], \"public.recebimento_item_volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1, \"recebimento_item_id\": \"00000000-0000-4000-8000-000000000007\"}], \"recebimento_fronteira_privado.intencoes\": [{\"tx\": \"766\", \"ator\": \"00000000-0000-4000-8000-000000000001\", \"item\": \"00000000-0000-4000-8000-000000000007\", \"delta\": 1, \"ordem\": 1, \"sessao\": \"00000000-0000-4000-8000-000000000003\", \"volume\": 1, \"comando\": \"00000000-0000-4000-8000-000000000009\", \"receipt\": {\"id\": \"00000000-0000-4000-8000-000000000009\", \"delta\": 1, \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"aceito_em\": \"2026-12-10T21:42:41.020879+00:00\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}, \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"fingerprint\": \"f5e2d69916f85840d732078c5d2fd468\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}, \"contexto\": \"00000000-0000-4000-8000-000000000008\", \"auth_user\": \"00000000-0000-4000-8000-000000000002\", \"pai_antes\": {\"id\": \"00000000-0000-4000-8000-000000000006\", \"obs\": null, \"status\": \"aberto\", \"data_fim\": null, \"motorista\": null, \"created_at\": \"2026-12-10T21:42:39.756298+00:00\", \"criado_por\": \"00000000-0000-4000-8000-000000000090\", \"data_inicio\": \"2026-12-10T21:42:39.756298+00:00\", \"periodo_fim\": \"2026-12-09\", \"timer_rodando\": false, \"periodo_inicio\": \"2026-12-09\", \"quantos_chapas\": null, \"tempo_manual_fim\": null, \"timer_ultima_acao\": null, \"numero_recebimento\": 1, \"tempo_manual_inicio\": null, \"tempo_correcao_manual\": false, \"timer_segundos_totais\": 0, \"ultima_atividade_conferencia\": null}, \"item_antes\": {\"id\": \"00000000-0000-4000-8000-000000000007\", \"created_at\": \"2026-12-10T21:42:39.756298+00:00\", \"nfe_item_id\": \"00000000-0000-4000-8000-000000000013\", \"nivel_final\": null, \"refs_display\": null, \"corredor_final\": null, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"avaria_foto_url\": null, \"divergencia_obs\": null, \"divergencia_tipo\": null, \"prateleira_final\": null, \"volumes_por_item\": 1, \"volumes_previstos_total\": 10, \"volumes_recebidos_total\": 0}, \"pai_depois\": {\"id\": \"00000000-0000-4000-8000-000000000006\", \"obs\": null, \"status\": \"aberto\", \"data_fim\": null, \"motorista\": null, \"created_at\": \"2026-12-10T21:42:39.756298+00:00\", \"criado_por\": \"00000000-0000-4000-8000-000000000090\", \"data_inicio\": \"2026-12-10T21:42:39.756298+00:00\", \"periodo_fim\": \"2026-12-09\", \"timer_rodando\": true, \"periodo_inicio\": \"2026-12-09\", \"quantos_chapas\": null, \"tempo_manual_fim\": null, \"timer_ultima_acao\": \"2026-12-10T21:42:41.079+00:00\", \"numero_recebimento\": 1, \"tempo_manual_inicio\": null, \"tempo_correcao_manual\": false, \"timer_segundos_totais\": 0, \"ultima_atividade_conferencia\": \"2026-12-10T21:42:41.079+00:00\"}, \"receipt_tx\": \"766\", \"referencia\": \"2026-12-10T21:42:41.079+00:00\", \"item_depois\": {\"id\": \"00000000-0000-4000-8000-000000000007\", \"created_at\": \"2026-12-10T21:42:39.756298+00:00\", \"nfe_item_id\": \"00000000-0000-4000-8000-000000000013\", \"nivel_final\": null, \"refs_display\": null, \"corredor_final\": null, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"avaria_foto_url\": null, \"divergencia_obs\": null, \"divergencia_tipo\": null, \"prateleira_final\": null, \"volumes_por_item\": 1, \"volumes_previstos_total\": 10, \"volumes_recebidos_total\": 1}, \"pai_tentado\": true, \"pausa_antes\": null, \"recebimento\": \"00000000-0000-4000-8000-000000000006\", \"pai_esperado\": {\"id\": \"00000000-0000-4000-8000-000000000006\", \"obs\": null, \"status\": \"aberto\", \"data_fim\": null, \"motorista\": null, \"created_at\": \"2026-12-10T21:42:39.756298+00:00\", \"criado_por\": \"00000000-0000-4000-8000-000000000090\", \"data_inicio\": \"2026-12-10T21:42:39.756298+00:00\", \"periodo_fim\": \"2026-12-09\", \"timer_rodando\": true, \"periodo_inicio\": \"2026-12-09\", \"quantos_chapas\": null, \"tempo_manual_fim\": null, \"timer_ultima_acao\": \"2026-12-10T21:42:41.079+00:00\", \"numero_recebimento\": 1, \"tempo_manual_inicio\": null, \"tempo_correcao_manual\": false, \"timer_segundos_totais\": 0, \"ultima_atividade_conferencia\": \"2026-12-10T21:42:41.079+00:00\"}, \"pausa_depois\": null, \"volume_antes\": {\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 0, \"volume_numero\": 1, \"recebimento_item_id\": \"00000000-0000-4000-8000-000000000007\"}, \"item_esperado\": {\"id\": \"00000000-0000-4000-8000-000000000007\", \"created_at\": \"2026-12-10T21:42:39.756298+00:00\", \"nfe_item_id\": \"00000000-0000-4000-8000-000000000013\", \"nivel_final\": null, \"refs_display\": null, \"corredor_final\": null, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"avaria_foto_url\": null, \"divergencia_obs\": null, \"divergencia_tipo\": null, \"prateleira_final\": null, \"volumes_por_item\": 1, \"volumes_previstos_total\": 10, \"volumes_recebidos_total\": 1}, \"volume_depois\": {\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1, \"recebimento_item_id\": \"00000000-0000-4000-8000-000000000007\"}, \"pausa_esperada\": null}], \"recebimento_continuidade_privado.comandos\": [{\"id\": \"00000000-0000-4000-8000-000000000009\", \"delta\": 1, \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"aceito_em\": \"2026-12-10T21:42:41.020879+00:00\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}, \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"fingerprint\": \"f5e2d69916f85840d732078c5d2fd468\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}], \"recebimento_continuidade_privado.auditoria\": [{\"id\": \"33643ba5-23a2-407a-8a59-0e9b5f9af819\", \"acao\": \"delta_aceito\", \"criado_em\": \"2026-12-10T21:42:41.020879+00:00\", \"comando_id\": \"00000000-0000-4000-8000-000000000009\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\"}], \"recebimento_continuidade_privado.operacoes\": [{\"id\": \"00000000-0000-4000-8000-000000000008\", \"epoch\": 2, \"etapa\": \"conferencia_delta_normal\", \"ator_id\": \"00000000-0000-4000-8000-000000000001\", \"data_brt\": \"2026-12-10\", \"hora_fim\": \"23:59:00\", \"timezone\": \"America/Sao_Paulo\", \"origem_id\": \"00000000-0000-4000-8000-000000000005\", \"perfil_id\": \"00000000-0000-4000-8000-000000000004\", \"sessao_id\": \"00000000-0000-4000-8000-000000000003\", \"hora_inicio\": \"00:00:00\", \"iniciado_em\": \"2026-12-10T21:42:41.020879+00:00\", \"origem_tipo\": \"perfil\", \"revogado_em\": null, \"auth_user_id\": \"00000000-0000-4000-8000-000000000002\", \"encerrado_em\": null, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"inicio_comando_id\": \"00000000-0000-4000-8000-000000000009\"}]}\n",
+            "stderr": ""
+          },
+          "metadata": {
+            "exit": 0,
+            "stdout": "170012\n2\n1\n1\n1\n0\nconferir_recebimento_item(uuid,uuid,integer,integer)|8f1deb18dcc24b6876a6eee2f3a3df4b|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\nrecebimento_continuidade_privado.agora()|0f07466da6eaa28778c1857bfdde383d|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres}\nrecebimento_continuidade_privado.ator_atual()|7ad9d06e7385955fad38bbd16da47977|t|{\"search_path=\\\"\\\"\",TimeZone=UTC}|{postgres=X/postgres,authenticated=X/postgres}\nconsultar_comando_delta_recebimento(uuid,uuid,uuid,uuid,integer,integer)|4cb699c6faef4089a03d4344167ee903|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "name": "04-commit-dois-deltas-pausas.sql",
+          "passed": true,
+          "database": "lebebe_r02_04",
+          "result": {
+            "exit": 0,
+            "stdout": "2026-12-09T20:59:59Z\ntrue\n{\"role\":\"authenticated\",\"sub\":\"00000000-0000-4000-8000-000000000002\",\"session_id\":\"00000000-0000-4000-8000-000000000003\",\"email\":\"ator@example.invalid\",\"exp\":2208988800}\n\n\n{\"recibo\": {\"delta\": 1, \"status\": \"confirmado\", \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}, \"comando_id\": \"00000000-0000-4000-8000-000000000009\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"efeito_novo\": true, \"fingerprint\": \"f5e2d69916f85840d732078c5d2fd468\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}, \"pausa_criada\": {\"id\": \"f615f984-88c0-484d-9461-f42136c97798\", \"status\": \"pendente\", \"decisao\": null, \"fim_pausa\": \"2026-12-09T20:59:59+00:00\", \"created_at\": \"2026-12-10T21:42:43.720541+00:00\", \"updated_at\": \"2026-12-10T21:42:43.720541+00:00\", \"inicio_pausa\": \"2026-12-09T20:04:59+00:00\", \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"ultima_atividade\": \"2026-12-09T19:59:59+00:00\", \"duracao_pausa_segundos\": 3300, \"periodo_trabalhado_fim\": null, \"periodo_trabalhado_inicio\": null}}\n2026-12-09T21:20:00Z\n{\"recibo\": {\"delta\": 1, \"status\": \"confirmado\", \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 2, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 2}, \"comando_id\": \"00000000-0000-4000-8000-000000000045\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"efeito_novo\": true, \"fingerprint\": \"f67ad748baf565bf128bc9446b47bfcd\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}, \"pausa_criada\": {\"id\": \"69f96da1-f514-41d3-819c-846a54cfb8de\", \"status\": \"pendente\", \"decisao\": null, \"fim_pausa\": \"2026-12-09T21:20:00+00:00\", \"created_at\": \"2026-12-10T21:42:43.720541+00:00\", \"updated_at\": \"2026-12-10T21:42:43.720541+00:00\", \"inicio_pausa\": \"2026-12-09T21:04:59+00:00\", \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"ultima_atividade\": \"2026-12-09T20:59:59+00:00\", \"duracao_pausa_segundos\": 901, \"periodo_trabalhado_fim\": null, \"periodo_trabalhado_inicio\": null}}\n",
+            "stderr": ""
+          },
+          "metadata": {
+            "exit": 0,
+            "stdout": "170012\n2\n1\n1\n1\n0\nconferir_recebimento_item(uuid,uuid,integer,integer)|8f1deb18dcc24b6876a6eee2f3a3df4b|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\nrecebimento_continuidade_privado.agora()|05c951ac4b121bdf556ab470e5ea0e3f|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres}\nrecebimento_continuidade_privado.ator_atual()|7ad9d06e7385955fad38bbd16da47977|t|{\"search_path=\\\"\\\"\",TimeZone=UTC}|{postgres=X/postgres,authenticated=X/postgres}\nconsultar_comando_delta_recebimento(uuid,uuid,uuid,uuid,integer,integer)|4cb699c6faef4089a03d4344167ee903|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "name": "05-commit-mais-menos.sql",
+          "passed": true,
+          "database": "lebebe_r02_05",
+          "result": {
+            "exit": 0,
+            "stdout": "2026-12-09T20:59:59Z\ntrue\n{\"role\":\"authenticated\",\"sub\":\"00000000-0000-4000-8000-000000000002\",\"session_id\":\"00000000-0000-4000-8000-000000000003\",\"email\":\"ator@example.invalid\",\"exp\":2208988800}\n\n\n{\"recibo\": {\"delta\": 1, \"status\": \"confirmado\", \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}, \"comando_id\": \"00000000-0000-4000-8000-000000000009\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"efeito_novo\": true, \"fingerprint\": \"f5e2d69916f85840d732078c5d2fd468\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}, \"pausa_criada\": null}\n2026-12-09T21:00:00Z\n{\"recibo\": {\"delta\": -1, \"status\": \"confirmado\", \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 0, \"volume_numero\": 1}], \"item_status\": \"pendente\", \"item_total_previsto\": 10, \"item_total_recebido\": 0}, \"comando_id\": \"00000000-0000-4000-8000-000000000081\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"efeito_novo\": true, \"fingerprint\": \"9be60dbf24740d8ac955c1a18907139a\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}, \"pausa_criada\": null}\n",
+            "stderr": ""
+          },
+          "metadata": {
+            "exit": 0,
+            "stdout": "170012\n2\n1\n1\n1\n0\nconferir_recebimento_item(uuid,uuid,integer,integer)|8f1deb18dcc24b6876a6eee2f3a3df4b|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\nrecebimento_continuidade_privado.agora()|05c951ac4b121bdf556ab470e5ea0e3f|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres}\nrecebimento_continuidade_privado.ator_atual()|7ad9d06e7385955fad38bbd16da47977|t|{\"search_path=\\\"\\\"\",TimeZone=UTC}|{postgres=X/postgres,authenticated=X/postgres}\nconsultar_comando_delta_recebimento(uuid,uuid,uuid,uuid,integer,integer)|4cb699c6faef4089a03d4344167ee903|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "name": "06-replay-getter-resposta-perdida.sql",
+          "passed": true,
+          "database": "lebebe_r02_06",
+          "result": {
+            "exit": 0,
+            "stdout": "2026-12-09T20:59:59Z\ntrue\n{\"role\":\"authenticated\",\"sub\":\"00000000-0000-4000-8000-000000000002\",\"session_id\":\"00000000-0000-4000-8000-000000000003\",\"email\":\"ator@example.invalid\",\"exp\":2208988800}\n\n\n{\"recibo\": {\"delta\": 1, \"status\": \"confirmado\", \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}, \"comando_id\": \"00000000-0000-4000-8000-000000000009\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"efeito_novo\": true, \"fingerprint\": \"f5e2d69916f85840d732078c5d2fd468\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}, \"pausa_criada\": {\"id\": \"15530874-f275-4ec8-b12e-3ec256ccb828\", \"status\": \"pendente\", \"decisao\": null, \"fim_pausa\": \"2026-12-09T20:59:59+00:00\", \"created_at\": \"2026-12-10T21:42:49.996819+00:00\", \"updated_at\": \"2026-12-10T21:42:49.996819+00:00\", \"inicio_pausa\": \"2026-12-09T20:04:59+00:00\", \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"ultima_atividade\": \"2026-12-09T19:59:59+00:00\", \"duracao_pausa_segundos\": 3300, \"periodo_trabalhado_fim\": null, \"periodo_trabalhado_inicio\": null}}\n2026-12-09T23:59:59Z\ntrue\n{\"role\":\"authenticated\",\"sub\":\"00000000-0000-4000-8000-000000000002\",\"session_id\":\"00000000-0000-4000-8000-000000000003\",\"email\":\"ator@example.invalid\",\"exp\":2208988800}\n\n\n{\"delta\": 1, \"status\": \"confirmado\", \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}, \"comando_id\": \"00000000-0000-4000-8000-000000000009\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"efeito_novo\": false, \"fingerprint\": \"f5e2d69916f85840d732078c5d2fd468\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}\n{\"recibo\": {\"delta\": 1, \"status\": \"confirmado\", \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}, \"comando_id\": \"00000000-0000-4000-8000-000000000009\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"efeito_novo\": false, \"fingerprint\": \"f5e2d69916f85840d732078c5d2fd468\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}, \"pausa_criada\": null}\n",
+            "stderr": ""
+          },
+          "metadata": {
+            "exit": 0,
+            "stdout": "170012\n2\n1\n1\n1\n0\nconferir_recebimento_item(uuid,uuid,integer,integer)|8f1deb18dcc24b6876a6eee2f3a3df4b|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\nrecebimento_continuidade_privado.agora()|05c951ac4b121bdf556ab470e5ea0e3f|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres}\nrecebimento_continuidade_privado.ator_atual()|7ad9d06e7385955fad38bbd16da47977|t|{\"search_path=\\\"\\\"\",TimeZone=UTC}|{postgres=X/postgres,authenticated=X/postgres}\nconsultar_comando_delta_recebimento(uuid,uuid,uuid,uuid,integer,integer)|4cb699c6faef4089a03d4344167ee903|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "name": "07-ordinary-forged-guc-oldreceipt.sql",
+          "passed": true,
+          "database": "lebebe_r02_07",
+          "result": {
+            "exit": 0,
+            "stdout": "2026-12-09T20:59:59Z\ntrue\n{\"role\":\"authenticated\",\"sub\":\"00000000-0000-4000-8000-000000000002\",\"session_id\":\"00000000-0000-4000-8000-000000000003\",\"email\":\"ator@example.invalid\",\"exp\":2208988800}\n\n\n{\"permitido\": true}\n{\"recibo\": {\"delta\": 1, \"status\": \"confirmado\", \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}, \"comando_id\": \"00000000-0000-4000-8000-000000000009\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"efeito_novo\": true, \"fingerprint\": \"f5e2d69916f85840d732078c5d2fd468\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}, \"pausa_criada\": null}\n2026-12-09T21:00:00Z\ntrue\n{\"role\":\"authenticated\",\"sub\":\"00000000-0000-4000-8000-000000000002\",\"session_id\":\"00000000-0000-4000-8000-000000000003\",\"email\":\"ator@example.invalid\",\"exp\":2208988800}\n\n\n{\"permitido\": false}\n00000000-0000-4000-8000-000000000009|00000000-0000-4000-8000-000000000008|2030-01-01\n\n\n\n\n{\"delta\": 1, \"status\": \"confirmado\", \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}, \"comando_id\": \"00000000-0000-4000-8000-000000000009\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"efeito_novo\": false, \"fingerprint\": \"f5e2d69916f85840d732078c5d2fd468\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}\n{\"public.recebimentos\": [{\"id\": \"00000000-0000-4000-8000-000000000006\", \"obs\": null, \"status\": \"aberto\", \"data_fim\": null, \"motorista\": null, \"created_at\": \"2026-12-10T21:42:51.670763+00:00\", \"criado_por\": \"00000000-0000-4000-8000-000000000090\", \"data_inicio\": \"2026-12-10T21:42:51.670763+00:00\", \"periodo_fim\": \"2026-12-09\", \"timer_rodando\": true, \"periodo_inicio\": \"2026-12-09\", \"quantos_chapas\": null, \"tempo_manual_fim\": null, \"timer_ultima_acao\": \"2026-12-09T20:59:59+00:00\", \"numero_recebimento\": 1, \"tempo_manual_inicio\": null, \"tempo_correcao_manual\": false, \"timer_segundos_totais\": 0, \"ultima_atividade_conferencia\": \"2026-12-09T20:59:59+00:00\"}], \"public.recebimento_itens\": [{\"id\": \"00000000-0000-4000-8000-000000000007\", \"created_at\": \"2026-12-10T21:42:51.670763+00:00\", \"nfe_item_id\": \"00000000-0000-4000-8000-000000000013\", \"nivel_final\": null, \"refs_display\": null, \"corredor_final\": null, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"avaria_foto_url\": null, \"divergencia_obs\": null, \"divergencia_tipo\": null, \"prateleira_final\": null, \"volumes_por_item\": 1, \"volumes_previstos_total\": 10, \"volumes_recebidos_total\": 1}], \"public.recebimento_pausas\": [], \"public.recebimento_item_volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1, \"recebimento_item_id\": \"00000000-0000-4000-8000-000000000007\"}], \"recebimento_fronteira_privado.intencoes\": [], \"recebimento_continuidade_privado.comandos\": [{\"id\": \"00000000-0000-4000-8000-000000000009\", \"delta\": 1, \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"aceito_em\": \"2026-12-09T20:59:59+00:00\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}, \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"fingerprint\": \"f5e2d69916f85840d732078c5d2fd468\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}], \"recebimento_continuidade_privado.auditoria\": [{\"id\": \"07ef1f47-8e9d-443a-aaf4-90f46d450360\", \"acao\": \"delta_aceito\", \"criado_em\": \"2026-12-09T20:59:59+00:00\", \"comando_id\": \"00000000-0000-4000-8000-000000000009\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\"}], \"recebimento_continuidade_privado.operacoes\": [{\"id\": \"00000000-0000-4000-8000-000000000008\", \"epoch\": 2, \"etapa\": \"conferencia_delta_normal\", \"ator_id\": \"00000000-0000-4000-8000-000000000001\", \"data_brt\": \"2026-12-09\", \"hora_fim\": \"18:00:00\", \"timezone\": \"America/Sao_Paulo\", \"origem_id\": \"00000000-0000-4000-8000-000000000005\", \"perfil_id\": \"00000000-0000-4000-8000-000000000004\", \"sessao_id\": \"00000000-0000-4000-8000-000000000003\", \"hora_inicio\": \"08:00:00\", \"iniciado_em\": \"2026-12-09T20:59:59+00:00\", \"origem_tipo\": \"perfil\", \"revogado_em\": null, \"auth_user_id\": \"00000000-0000-4000-8000-000000000002\", \"encerrado_em\": null, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"inicio_comando_id\": \"00000000-0000-4000-8000-000000000009\"}]}\n",
+            "stderr": ""
+          },
+          "metadata": {
+            "exit": 0,
+            "stdout": "170012\n2\n1\n1\n1\n0\nconferir_recebimento_item(uuid,uuid,integer,integer)|8f1deb18dcc24b6876a6eee2f3a3df4b|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\nrecebimento_continuidade_privado.agora()|05c951ac4b121bdf556ab470e5ea0e3f|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres}\nrecebimento_continuidade_privado.ator_atual()|7ad9d06e7385955fad38bbd16da47977|t|{\"search_path=\\\"\\\"\",TimeZone=UTC}|{postgres=X/postgres,authenticated=X/postgres}\nconsultar_comando_delta_recebimento(uuid,uuid,uuid,uuid,integer,integer)|4cb699c6faef4089a03d4344167ee903|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "name": "08-session-row-deleted-fixture.sql",
+          "passed": true,
+          "database": "lebebe_r02_08",
+          "result": {
+            "exit": 0,
+            "stdout": "2026-12-09T20:59:59Z\ntrue\n{\"role\":\"authenticated\",\"sub\":\"00000000-0000-4000-8000-000000000002\",\"session_id\":\"00000000-0000-4000-8000-000000000003\",\"email\":\"ator@example.invalid\",\"exp\":2208988800}\n\n\n{\"recibo\": {\"delta\": 1, \"status\": \"confirmado\", \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}, \"comando_id\": \"00000000-0000-4000-8000-000000000009\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"efeito_novo\": true, \"fingerprint\": \"f5e2d69916f85840d732078c5d2fd468\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}, \"pausa_criada\": null}\n\n\n{\"public.recebimentos\": [{\"id\": \"00000000-0000-4000-8000-000000000006\", \"obs\": null, \"status\": \"aberto\", \"data_fim\": null, \"motorista\": null, \"created_at\": \"2026-12-10T21:42:54.12964+00:00\", \"criado_por\": \"00000000-0000-4000-8000-000000000090\", \"data_inicio\": \"2026-12-10T21:42:54.12964+00:00\", \"periodo_fim\": \"2026-12-09\", \"timer_rodando\": true, \"periodo_inicio\": \"2026-12-09\", \"quantos_chapas\": null, \"tempo_manual_fim\": null, \"timer_ultima_acao\": \"2026-12-09T20:59:59+00:00\", \"numero_recebimento\": 1, \"tempo_manual_inicio\": null, \"tempo_correcao_manual\": false, \"timer_segundos_totais\": 0, \"ultima_atividade_conferencia\": \"2026-12-09T20:59:59+00:00\"}], \"public.recebimento_itens\": [{\"id\": \"00000000-0000-4000-8000-000000000007\", \"created_at\": \"2026-12-10T21:42:54.12964+00:00\", \"nfe_item_id\": \"00000000-0000-4000-8000-000000000013\", \"nivel_final\": null, \"refs_display\": null, \"corredor_final\": null, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"avaria_foto_url\": null, \"divergencia_obs\": null, \"divergencia_tipo\": null, \"prateleira_final\": null, \"volumes_por_item\": 1, \"volumes_previstos_total\": 10, \"volumes_recebidos_total\": 1}], \"public.recebimento_pausas\": [], \"public.recebimento_item_volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1, \"recebimento_item_id\": \"00000000-0000-4000-8000-000000000007\"}], \"recebimento_fronteira_privado.intencoes\": [{\"tx\": \"813\", \"ator\": \"00000000-0000-4000-8000-000000000001\", \"item\": \"00000000-0000-4000-8000-000000000007\", \"delta\": 1, \"ordem\": 1, \"sessao\": \"00000000-0000-4000-8000-000000000003\", \"volume\": 1, \"comando\": \"00000000-0000-4000-8000-000000000009\", \"receipt\": {\"id\": \"00000000-0000-4000-8000-000000000009\", \"delta\": 1, \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"aceito_em\": \"2026-12-09T20:59:59+00:00\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}, \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"fingerprint\": \"f5e2d69916f85840d732078c5d2fd468\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}, \"contexto\": \"00000000-0000-4000-8000-000000000008\", \"auth_user\": \"00000000-0000-4000-8000-000000000002\", \"pai_antes\": {\"id\": \"00000000-0000-4000-8000-000000000006\", \"obs\": null, \"status\": \"aberto\", \"data_fim\": null, \"motorista\": null, \"created_at\": \"2026-12-10T21:42:54.12964+00:00\", \"criado_por\": \"00000000-0000-4000-8000-000000000090\", \"data_inicio\": \"2026-12-10T21:42:54.12964+00:00\", \"periodo_fim\": \"2026-12-09\", \"timer_rodando\": false, \"periodo_inicio\": \"2026-12-09\", \"quantos_chapas\": null, \"tempo_manual_fim\": null, \"timer_ultima_acao\": null, \"numero_recebimento\": 1, \"tempo_manual_inicio\": null, \"tempo_correcao_manual\": false, \"timer_segundos_totais\": 0, \"ultima_atividade_conferencia\": null}, \"item_antes\": {\"id\": \"00000000-0000-4000-8000-000000000007\", \"created_at\": \"2026-12-10T21:42:54.12964+00:00\", \"nfe_item_id\": \"00000000-0000-4000-8000-000000000013\", \"nivel_final\": null, \"refs_display\": null, \"corredor_final\": null, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"avaria_foto_url\": null, \"divergencia_obs\": null, \"divergencia_tipo\": null, \"prateleira_final\": null, \"volumes_por_item\": 1, \"volumes_previstos_total\": 10, \"volumes_recebidos_total\": 0}, \"pai_depois\": {\"id\": \"00000000-0000-4000-8000-000000000006\", \"obs\": null, \"status\": \"aberto\", \"data_fim\": null, \"motorista\": null, \"created_at\": \"2026-12-10T21:42:54.12964+00:00\", \"criado_por\": \"00000000-0000-4000-8000-000000000090\", \"data_inicio\": \"2026-12-10T21:42:54.12964+00:00\", \"periodo_fim\": \"2026-12-09\", \"timer_rodando\": true, \"periodo_inicio\": \"2026-12-09\", \"quantos_chapas\": null, \"tempo_manual_fim\": null, \"timer_ultima_acao\": \"2026-12-09T20:59:59+00:00\", \"numero_recebimento\": 1, \"tempo_manual_inicio\": null, \"tempo_correcao_manual\": false, \"timer_segundos_totais\": 0, \"ultima_atividade_conferencia\": \"2026-12-09T20:59:59+00:00\"}, \"receipt_tx\": \"813\", \"referencia\": \"2026-12-09T20:59:59+00:00\", \"item_depois\": {\"id\": \"00000000-0000-4000-8000-000000000007\", \"created_at\": \"2026-12-10T21:42:54.12964+00:00\", \"nfe_item_id\": \"00000000-0000-4000-8000-000000000013\", \"nivel_final\": null, \"refs_display\": null, \"corredor_final\": null, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"avaria_foto_url\": null, \"divergencia_obs\": null, \"divergencia_tipo\": null, \"prateleira_final\": null, \"volumes_por_item\": 1, \"volumes_previstos_total\": 10, \"volumes_recebidos_total\": 1}, \"pai_tentado\": true, \"pausa_antes\": null, \"recebimento\": \"00000000-0000-4000-8000-000000000006\", \"pai_esperado\": {\"id\": \"00000000-0000-4000-8000-000000000006\", \"obs\": null, \"status\": \"aberto\", \"data_fim\": null, \"motorista\": null, \"created_at\": \"2026-12-10T21:42:54.12964+00:00\", \"criado_por\": \"00000000-0000-4000-8000-000000000090\", \"data_inicio\": \"2026-12-10T21:42:54.12964+00:00\", \"periodo_fim\": \"2026-12-09\", \"timer_rodando\": true, \"periodo_inicio\": \"2026-12-09\", \"quantos_chapas\": null, \"tempo_manual_fim\": null, \"timer_ultima_acao\": \"2026-12-09T20:59:59+00:00\", \"numero_recebimento\": 1, \"tempo_manual_inicio\": null, \"tempo_correcao_manual\": false, \"timer_segundos_totais\": 0, \"ultima_atividade_conferencia\": \"2026-12-09T20:59:59+00:00\"}, \"pausa_depois\": null, \"volume_antes\": {\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 0, \"volume_numero\": 1, \"recebimento_item_id\": \"00000000-0000-4000-8000-000000000007\"}, \"item_esperado\": {\"id\": \"00000000-0000-4000-8000-000000000007\", \"created_at\": \"2026-12-10T21:42:54.12964+00:00\", \"nfe_item_id\": \"00000000-0000-4000-8000-000000000013\", \"nivel_final\": null, \"refs_display\": null, \"corredor_final\": null, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"avaria_foto_url\": null, \"divergencia_obs\": null, \"divergencia_tipo\": null, \"prateleira_final\": null, \"volumes_por_item\": 1, \"volumes_previstos_total\": 10, \"volumes_recebidos_total\": 1}, \"volume_depois\": {\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1, \"recebimento_item_id\": \"00000000-0000-4000-8000-000000000007\"}, \"pausa_esperada\": null}], \"recebimento_continuidade_privado.comandos\": [{\"id\": \"00000000-0000-4000-8000-000000000009\", \"delta\": 1, \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"aceito_em\": \"2026-12-09T20:59:59+00:00\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}, \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"fingerprint\": \"f5e2d69916f85840d732078c5d2fd468\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}], \"recebimento_continuidade_privado.auditoria\": [{\"id\": \"32328843-4156-4f23-ba16-9f6f1d5a4d05\", \"acao\": \"delta_aceito\", \"criado_em\": \"2026-12-09T20:59:59+00:00\", \"comando_id\": \"00000000-0000-4000-8000-000000000009\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\"}], \"recebimento_continuidade_privado.operacoes\": [{\"id\": \"00000000-0000-4000-8000-000000000008\", \"epoch\": 2, \"etapa\": \"conferencia_delta_normal\", \"ator_id\": \"00000000-0000-4000-8000-000000000001\", \"data_brt\": \"2026-12-09\", \"hora_fim\": \"18:00:00\", \"timezone\": \"America/Sao_Paulo\", \"origem_id\": \"00000000-0000-4000-8000-000000000005\", \"perfil_id\": \"00000000-0000-4000-8000-000000000004\", \"sessao_id\": \"00000000-0000-4000-8000-000000000003\", \"hora_inicio\": \"08:00:00\", \"iniciado_em\": \"2026-12-09T20:59:59+00:00\", \"origem_tipo\": \"perfil\", \"revogado_em\": null, \"auth_user_id\": \"00000000-0000-4000-8000-000000000002\", \"encerrado_em\": null, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"inicio_comando_id\": \"00000000-0000-4000-8000-000000000009\"}]}\n",
+            "stderr": ""
+          },
+          "metadata": {
+            "exit": 0,
+            "stdout": "170012\n2\n1\n1\n1\n0\nconferir_recebimento_item(uuid,uuid,integer,integer)|8f1deb18dcc24b6876a6eee2f3a3df4b|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\nrecebimento_continuidade_privado.agora()|05c951ac4b121bdf556ab470e5ea0e3f|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres}\nrecebimento_continuidade_privado.ator_atual()|7ad9d06e7385955fad38bbd16da47977|t|{\"search_path=\\\"\\\"\",TimeZone=UTC}|{postgres=X/postgres,authenticated=X/postgres}\nconsultar_comando_delta_recebimento(uuid,uuid,uuid,uuid,integer,integer)|4cb699c6faef4089a03d4344167ee903|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "name": "09-zero-cache-commit.sql",
+          "passed": true,
+          "database": "lebebe_r02_09",
+          "result": {
+            "exit": 0,
+            "stdout": "2026-12-09T20:59:59Z\ntrue\n{\"role\":\"authenticated\",\"sub\":\"00000000-0000-4000-8000-000000000002\",\"session_id\":\"00000000-0000-4000-8000-000000000003\",\"email\":\"ator@example.invalid\",\"exp\":2208988800}\n\n\n\n00000000-0000-4000-8000-000000000009|00000000-0000-4000-8000-000000000008\n",
+            "stderr": "WARNING:  there is no transaction in progress\nERROR:  cadeia_incompleta\nCONTEXT:  PL/pgSQL function recebimento_fronteira_privado.validar_cadeia() line 13 at RAISE\n"
+          },
+          "metadata": {
+            "exit": 0,
+            "stdout": "170012\n2\n1\n1\n1\n0\nconferir_recebimento_item(uuid,uuid,integer,integer)|8f1deb18dcc24b6876a6eee2f3a3df4b|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\nrecebimento_continuidade_privado.agora()|05c951ac4b121bdf556ab470e5ea0e3f|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres}\nrecebimento_continuidade_privado.ator_atual()|7ad9d06e7385955fad38bbd16da47977|t|{\"search_path=\\\"\\\"\",TimeZone=UTC}|{postgres=X/postgres,authenticated=X/postgres}\nconsultar_comando_delta_recebimento(uuid,uuid,uuid,uuid,integer,integer)|4cb699c6faef4089a03d4344167ee903|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "name": "10-zero-parent-commit.sql",
+          "passed": true,
+          "database": "lebebe_r02_10",
+          "result": {
+            "exit": 0,
+            "stdout": "2026-12-09T20:59:59Z\ntrue\n{\"role\":\"authenticated\",\"sub\":\"00000000-0000-4000-8000-000000000002\",\"session_id\":\"00000000-0000-4000-8000-000000000003\",\"email\":\"ator@example.invalid\",\"exp\":2208988800}\n\n\n\n00000000-0000-4000-8000-000000000009|00000000-0000-4000-8000-000000000008\n00000000-0000-4000-8000-000000000007\n",
+            "stderr": "WARNING:  there is no transaction in progress\nERROR:  cadeia_incompleta\nCONTEXT:  PL/pgSQL function recebimento_fronteira_privado.validar_cadeia() line 13 at RAISE\n"
+          },
+          "metadata": {
+            "exit": 0,
+            "stdout": "170012\n2\n1\n1\n1\n0\nconferir_recebimento_item(uuid,uuid,integer,integer)|8f1deb18dcc24b6876a6eee2f3a3df4b|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\nrecebimento_continuidade_privado.agora()|05c951ac4b121bdf556ab470e5ea0e3f|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres}\nrecebimento_continuidade_privado.ator_atual()|7ad9d06e7385955fad38bbd16da47977|t|{\"search_path=\\\"\\\"\",TimeZone=UTC}|{postgres=X/postgres,authenticated=X/postgres}\nconsultar_comando_delta_recebimento(uuid,uuid,uuid,uuid,integer,integer)|4cb699c6faef4089a03d4344167ee903|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "name": "11-not-after-micros-boundary.sql",
+          "passed": true,
+          "database": "lebebe_r02_11",
+          "result": {
+            "exit": 0,
+            "stdout": "2026-12-09T20:59:59Z\ntrue\n{\"role\":\"authenticated\",\"sub\":\"00000000-0000-4000-8000-000000000002\",\"session_id\":\"00000000-0000-4000-8000-000000000003\",\"email\":\"ator@example.invalid\",\"exp\":2208988800}\n\n\n\n00000000-0000-4000-8000-000000000009|00000000-0000-4000-8000-000000000008\n{\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}\n\n{\"public.recebimentos\": [{\"id\": \"00000000-0000-4000-8000-000000000006\", \"obs\": null, \"status\": \"aberto\", \"data_fim\": null, \"motorista\": null, \"created_at\": \"2026-12-10T21:43:02.078243+00:00\", \"criado_por\": \"00000000-0000-4000-8000-000000000090\", \"data_inicio\": \"2026-12-10T21:43:02.078243+00:00\", \"periodo_fim\": \"2026-12-09\", \"timer_rodando\": false, \"periodo_inicio\": \"2026-12-09\", \"quantos_chapas\": null, \"tempo_manual_fim\": null, \"timer_ultima_acao\": null, \"numero_recebimento\": 1, \"tempo_manual_inicio\": null, \"tempo_correcao_manual\": false, \"timer_segundos_totais\": 0, \"ultima_atividade_conferencia\": null}], \"public.recebimento_itens\": [{\"id\": \"00000000-0000-4000-8000-000000000007\", \"created_at\": \"2026-12-10T21:43:02.078243+00:00\", \"nfe_item_id\": \"00000000-0000-4000-8000-000000000013\", \"nivel_final\": null, \"refs_display\": null, \"corredor_final\": null, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"avaria_foto_url\": null, \"divergencia_obs\": null, \"divergencia_tipo\": null, \"prateleira_final\": null, \"volumes_por_item\": 1, \"volumes_previstos_total\": 10, \"volumes_recebidos_total\": 1}], \"public.recebimento_pausas\": [], \"public.recebimento_item_volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1, \"recebimento_item_id\": \"00000000-0000-4000-8000-000000000007\"}], \"recebimento_fronteira_privado.intencoes\": [{\"tx\": \"848\", \"ator\": \"00000000-0000-4000-8000-000000000001\", \"item\": \"00000000-0000-4000-8000-000000000007\", \"delta\": 1, \"ordem\": 1, \"sessao\": \"00000000-0000-4000-8000-000000000003\", \"volume\": 1, \"comando\": \"00000000-0000-4000-8000-000000000009\", \"receipt\": {\"id\": \"00000000-0000-4000-8000-000000000009\", \"delta\": 1, \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"aceito_em\": \"2026-12-09T20:59:59+00:00\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}, \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"fingerprint\": \"f5e2d69916f85840d732078c5d2fd468\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}, \"contexto\": \"00000000-0000-4000-8000-000000000008\", \"auth_user\": \"00000000-0000-4000-8000-000000000002\", \"pai_antes\": {\"id\": \"00000000-0000-4000-8000-000000000006\", \"obs\": null, \"status\": \"aberto\", \"data_fim\": null, \"motorista\": null, \"created_at\": \"2026-12-10T21:43:02.078243+00:00\", \"criado_por\": \"00000000-0000-4000-8000-000000000090\", \"data_inicio\": \"2026-12-10T21:43:02.078243+00:00\", \"periodo_fim\": \"2026-12-09\", \"timer_rodando\": false, \"periodo_inicio\": \"2026-12-09\", \"quantos_chapas\": null, \"tempo_manual_fim\": null, \"timer_ultima_acao\": null, \"numero_recebimento\": 1, \"tempo_manual_inicio\": null, \"tempo_correcao_manual\": false, \"timer_segundos_totais\": 0, \"ultima_atividade_conferencia\": null}, \"item_antes\": {\"id\": \"00000000-0000-4000-8000-000000000007\", \"created_at\": \"2026-12-10T21:43:02.078243+00:00\", \"nfe_item_id\": \"00000000-0000-4000-8000-000000000013\", \"nivel_final\": null, \"refs_display\": null, \"corredor_final\": null, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"avaria_foto_url\": null, \"divergencia_obs\": null, \"divergencia_tipo\": null, \"prateleira_final\": null, \"volumes_por_item\": 1, \"volumes_previstos_total\": 10, \"volumes_recebidos_total\": 0}, \"pai_depois\": null, \"receipt_tx\": \"848\", \"referencia\": null, \"item_depois\": {\"id\": \"00000000-0000-4000-8000-000000000007\", \"created_at\": \"2026-12-10T21:43:02.078243+00:00\", \"nfe_item_id\": \"00000000-0000-4000-8000-000000000013\", \"nivel_final\": null, \"refs_display\": null, \"corredor_final\": null, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"avaria_foto_url\": null, \"divergencia_obs\": null, \"divergencia_tipo\": null, \"prateleira_final\": null, \"volumes_por_item\": 1, \"volumes_previstos_total\": 10, \"volumes_recebidos_total\": 1}, \"pai_tentado\": false, \"pausa_antes\": null, \"recebimento\": \"00000000-0000-4000-8000-000000000006\", \"pai_esperado\": null, \"pausa_depois\": null, \"volume_antes\": {\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 0, \"volume_numero\": 1, \"recebimento_item_id\": \"00000000-0000-4000-8000-000000000007\"}, \"item_esperado\": {\"id\": \"00000000-0000-4000-8000-000000000007\", \"created_at\": \"2026-12-10T21:43:02.078243+00:00\", \"nfe_item_id\": \"00000000-0000-4000-8000-000000000013\", \"nivel_final\": null, \"refs_display\": null, \"corredor_final\": null, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"avaria_foto_url\": null, \"divergencia_obs\": null, \"divergencia_tipo\": null, \"prateleira_final\": null, \"volumes_por_item\": 1, \"volumes_previstos_total\": 10, \"volumes_recebidos_total\": 1}, \"volume_depois\": {\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1, \"recebimento_item_id\": \"00000000-0000-4000-8000-000000000007\"}, \"pausa_esperada\": null}], \"recebimento_continuidade_privado.comandos\": [{\"id\": \"00000000-0000-4000-8000-000000000009\", \"delta\": 1, \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"aceito_em\": \"2026-12-09T20:59:59+00:00\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}, \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"fingerprint\": \"f5e2d69916f85840d732078c5d2fd468\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}], \"recebimento_continuidade_privado.auditoria\": [{\"id\": \"3cbec93a-f762-48b5-b4a9-f9cef87428fc\", \"acao\": \"delta_aceito\", \"criado_em\": \"2026-12-09T20:59:59+00:00\", \"comando_id\": \"00000000-0000-4000-8000-000000000009\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\"}], \"recebimento_continuidade_privado.operacoes\": [{\"id\": \"00000000-0000-4000-8000-000000000008\", \"epoch\": 2, \"etapa\": \"conferencia_delta_normal\", \"ator_id\": \"00000000-0000-4000-8000-000000000001\", \"data_brt\": \"2026-12-09\", \"hora_fim\": \"18:00:00\", \"timezone\": \"America/Sao_Paulo\", \"origem_id\": \"00000000-0000-4000-8000-000000000005\", \"perfil_id\": \"00000000-0000-4000-8000-000000000004\", \"sessao_id\": \"00000000-0000-4000-8000-000000000003\", \"hora_inicio\": \"08:00:00\", \"iniciado_em\": \"2026-12-09T20:59:59+00:00\", \"origem_tipo\": \"perfil\", \"revogado_em\": null, \"auth_user_id\": \"00000000-0000-4000-8000-000000000002\", \"encerrado_em\": null, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"inicio_comando_id\": \"00000000-0000-4000-8000-000000000009\"}]}\n",
+            "stderr": ""
+          },
+          "metadata": {
+            "exit": 0,
+            "stdout": "170012\n2\n1\n1\n1\n0\nconferir_recebimento_item(uuid,uuid,integer,integer)|8f1deb18dcc24b6876a6eee2f3a3df4b|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\nrecebimento_continuidade_privado.agora()|05c951ac4b121bdf556ab470e5ea0e3f|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres}\nrecebimento_continuidade_privado.ator_atual()|7ad9d06e7385955fad38bbd16da47977|t|{\"search_path=\\\"\\\"\",TimeZone=UTC}|{postgres=X/postgres,authenticated=X/postgres}\nconsultar_comando_delta_recebimento(uuid,uuid,uuid,uuid,integer,integer)|4cb699c6faef4089a03d4344167ee903|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "name": "distinct",
+          "passed": true,
+          "database": "lebebe_r02_distinct",
+          "blockingSamples": [
+            [
+              {
+                "at": "2026-12-10T21:43:06.177174+00:00",
+                "app": "lab_timer_A",
+                "pid": 502,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "at": "2026-12-10T21:43:06.177248+00:00",
+                "app": "lab_timer_B",
+                "pid": 524,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  502
+                ]
+              }
+            ],
+            [
+              {
+                "at": "2026-12-10T21:43:06.634537+00:00",
+                "app": "lab_timer_A",
+                "pid": 502,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "at": "2026-12-10T21:43:06.634617+00:00",
+                "app": "lab_timer_B",
+                "pid": 524,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  502
+                ]
+              }
+            ],
+            [
+              {
+                "at": "2026-12-10T21:43:07.074604+00:00",
+                "app": "lab_timer_A",
+                "pid": 502,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "at": "2026-12-10T21:43:07.074664+00:00",
+                "app": "lab_timer_B",
+                "pid": 524,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  502
+                ]
+              }
+            ]
+          ],
+          "workers": [
+            {
+              "exit": 0,
+              "stdout": "2026-12-09T20:59:59Z\ntrue\n{\"role\":\"authenticated\",\"sub\":\"00000000-0000-4000-8000-000000000002\",\"session_id\":\"00000000-0000-4000-8000-000000000003\",\"email\":\"ator@example.invalid\",\"exp\":2208988800}\n\n\n{\"recibo\": {\"delta\": 1, \"status\": \"confirmado\", \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}, \"comando_id\": \"00000000-0000-4000-8000-000000000009\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"efeito_novo\": true, \"fingerprint\": \"f5e2d69916f85840d732078c5d2fd468\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}, \"pausa_criada\": {\"id\": \"b40f90d5-b179-4933-881a-26b88f202b6f\", \"status\": \"pendente\", \"decisao\": null, \"fim_pausa\": \"2026-12-09T20:59:59+00:00\", \"created_at\": \"2026-12-10T21:43:05.285059+00:00\", \"updated_at\": \"2026-12-10T21:43:05.285059+00:00\", \"inicio_pausa\": \"2026-12-09T20:04:59+00:00\", \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"ultima_atividade\": \"2026-12-09T19:59:59+00:00\", \"duracao_pausa_segundos\": 3300, \"periodo_trabalhado_fim\": null, \"periodo_trabalhado_inicio\": null}}\nA_PRONTO\n",
+              "stderr": ""
+            },
+            {
+              "exit": 0,
+              "stdout": "2026-12-09T21:20:00Z\ntrue\n{\"role\":\"authenticated\",\"sub\":\"00000000-0000-4000-8000-000000000002\",\"session_id\":\"00000000-0000-4000-8000-000000000003\",\"email\":\"ator@example.invalid\",\"exp\":2208988800}\n\n\n{\"recibo\": {\"delta\": 1, \"status\": \"confirmado\", \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 2, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 2}, \"comando_id\": \"00000000-0000-4000-8000-000000000020\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"efeito_novo\": true, \"fingerprint\": \"3271d0714fae3c8e3f25d69a19942c3c\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}, \"pausa_criada\": {\"id\": \"7679d370-f641-4eb0-9d40-e65013af661f\", \"status\": \"pendente\", \"decisao\": null, \"fim_pausa\": \"2026-12-09T21:20:00+00:00\", \"created_at\": \"2026-12-10T21:43:06.123885+00:00\", \"updated_at\": \"2026-12-10T21:43:06.123885+00:00\", \"inicio_pausa\": \"2026-12-09T21:04:59+00:00\", \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"ultima_atividade\": \"2026-12-09T20:59:59+00:00\", \"duracao_pausa_segundos\": 901, \"periodo_trabalhado_fim\": null, \"periodo_trabalhado_inicio\": null}}\n",
+              "stderr": ""
+            }
+          ],
+          "counts": {
+            "qty": 2,
+            "caps": 0,
+            "cache": 2,
+            "receipts": 2,
+            "moduleActive": true,
+            "profileActive": true
+          },
+          "poststate": {
+            "exit": 0,
+            "stdout": "{\"public.recebimentos\": [{\"id\": \"00000000-0000-4000-8000-000000000006\", \"obs\": null, \"status\": \"aberto\", \"data_fim\": null, \"motorista\": null, \"created_at\": \"2026-12-10T21:43:04.197633+00:00\", \"criado_por\": \"00000000-0000-4000-8000-000000000090\", \"data_inicio\": \"2026-12-10T21:43:04.197633+00:00\", \"periodo_fim\": \"2026-12-09\", \"timer_rodando\": true, \"periodo_inicio\": \"2026-12-09\", \"quantos_chapas\": null, \"tempo_manual_fim\": null, \"timer_ultima_acao\": \"2026-12-09T21:20:00+00:00\", \"numero_recebimento\": 1, \"tempo_manual_inicio\": null, \"tempo_correcao_manual\": false, \"timer_segundos_totais\": 617, \"ultima_atividade_conferencia\": \"2026-12-09T21:20:00+00:00\"}], \"public.recebimento_itens\": [{\"id\": \"00000000-0000-4000-8000-000000000007\", \"created_at\": \"2026-12-10T21:43:04.197633+00:00\", \"nfe_item_id\": \"00000000-0000-4000-8000-000000000013\", \"nivel_final\": null, \"refs_display\": null, \"corredor_final\": null, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"avaria_foto_url\": null, \"divergencia_obs\": null, \"divergencia_tipo\": null, \"prateleira_final\": null, \"volumes_por_item\": 1, \"volumes_previstos_total\": 10, \"volumes_recebidos_total\": 2}], \"public.recebimento_pausas\": [{\"id\": \"7679d370-f641-4eb0-9d40-e65013af661f\", \"status\": \"pendente\", \"decisao\": null, \"fim_pausa\": \"2026-12-09T21:20:00+00:00\", \"created_at\": \"2026-12-10T21:43:06.123885+00:00\", \"updated_at\": \"2026-12-10T21:43:06.123885+00:00\", \"inicio_pausa\": \"2026-12-09T21:04:59+00:00\", \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"ultima_atividade\": \"2026-12-09T20:59:59+00:00\", \"duracao_pausa_segundos\": 901, \"periodo_trabalhado_fim\": null, \"periodo_trabalhado_inicio\": null}, {\"id\": \"b40f90d5-b179-4933-881a-26b88f202b6f\", \"status\": \"pendente\", \"decisao\": null, \"fim_pausa\": \"2026-12-09T20:59:59+00:00\", \"created_at\": \"2026-12-10T21:43:05.285059+00:00\", \"updated_at\": \"2026-12-10T21:43:05.285059+00:00\", \"inicio_pausa\": \"2026-12-09T20:04:59+00:00\", \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"ultima_atividade\": \"2026-12-09T19:59:59+00:00\", \"duracao_pausa_segundos\": 3300, \"periodo_trabalhado_fim\": null, \"periodo_trabalhado_inicio\": null}], \"public.recebimento_item_volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 2, \"volume_numero\": 1, \"recebimento_item_id\": \"00000000-0000-4000-8000-000000000007\"}], \"recebimento_fronteira_privado.intencoes\": [], \"recebimento_continuidade_privado.comandos\": [{\"id\": \"00000000-0000-4000-8000-000000000009\", \"delta\": 1, \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"aceito_em\": \"2026-12-09T20:59:59+00:00\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}, \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"fingerprint\": \"f5e2d69916f85840d732078c5d2fd468\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}, {\"id\": \"00000000-0000-4000-8000-000000000020\", \"delta\": 1, \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"aceito_em\": \"2026-12-09T21:20:00+00:00\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 2, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 2}, \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"fingerprint\": \"3271d0714fae3c8e3f25d69a19942c3c\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}], \"recebimento_continuidade_privado.auditoria\": [{\"id\": \"484baa53-df68-4b8c-8cdc-4c79c7e37e0a\", \"acao\": \"delta_aceito\", \"criado_em\": \"2026-12-09T21:20:00+00:00\", \"comando_id\": \"00000000-0000-4000-8000-000000000020\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\"}, {\"id\": \"63aa4ab3-2710-489e-8442-281ac19795e8\", \"acao\": \"delta_aceito\", \"criado_em\": \"2026-12-09T20:59:59+00:00\", \"comando_id\": \"00000000-0000-4000-8000-000000000009\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\"}], \"recebimento_continuidade_privado.operacoes\": [{\"id\": \"00000000-0000-4000-8000-000000000008\", \"epoch\": 2, \"etapa\": \"conferencia_delta_normal\", \"ator_id\": \"00000000-0000-4000-8000-000000000001\", \"data_brt\": \"2026-12-09\", \"hora_fim\": \"18:00:00\", \"timezone\": \"America/Sao_Paulo\", \"origem_id\": \"00000000-0000-4000-8000-000000000005\", \"perfil_id\": \"00000000-0000-4000-8000-000000000004\", \"sessao_id\": \"00000000-0000-4000-8000-000000000003\", \"hora_inicio\": \"08:00:00\", \"iniciado_em\": \"2026-12-09T20:59:59+00:00\", \"origem_tipo\": \"perfil\", \"revogado_em\": null, \"auth_user_id\": \"00000000-0000-4000-8000-000000000002\", \"encerrado_em\": null, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"inicio_comando_id\": \"00000000-0000-4000-8000-000000000009\"}]}\n0\n2\n",
+            "stderr": ""
+          },
+          "metadata": {
+            "exit": 0,
+            "stdout": "170012\n2\n1\n1\n1\n0\nconferir_recebimento_item(uuid,uuid,integer,integer)|8f1deb18dcc24b6876a6eee2f3a3df4b|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\nrecebimento_continuidade_privado.agora()|05c951ac4b121bdf556ab470e5ea0e3f|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres}\nrecebimento_continuidade_privado.ator_atual()|7ad9d06e7385955fad38bbd16da47977|t|{\"search_path=\\\"\\\"\",TimeZone=UTC}|{postgres=X/postgres,authenticated=X/postgres}\nconsultar_comando_delta_recebimento(uuid,uuid,uuid,uuid,integer,integer)|4cb699c6faef4089a03d4344167ee903|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "name": "replay",
+          "passed": true,
+          "database": "lebebe_r02_replay",
+          "blockingSamples": [
+            [
+              {
+                "at": "2026-12-10T21:43:12.735185+00:00",
+                "app": "lab_timer_A",
+                "pid": 611,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "at": "2026-12-10T21:43:12.735275+00:00",
+                "app": "lab_timer_B",
+                "pid": 640,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  611
+                ]
+              }
+            ],
+            [
+              {
+                "at": "2026-12-10T21:43:13.223911+00:00",
+                "app": "lab_timer_A",
+                "pid": 611,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "at": "2026-12-10T21:43:13.223997+00:00",
+                "app": "lab_timer_B",
+                "pid": 640,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  611
+                ]
+              }
+            ],
+            [
+              {
+                "at": "2026-12-10T21:43:13.761726+00:00",
+                "app": "lab_timer_A",
+                "pid": 611,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "at": "2026-12-10T21:43:13.761798+00:00",
+                "app": "lab_timer_B",
+                "pid": 640,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  611
+                ]
+              }
+            ]
+          ],
+          "workers": [
+            {
+              "exit": 0,
+              "stdout": "2026-12-09T20:59:59Z\ntrue\n{\"role\":\"authenticated\",\"sub\":\"00000000-0000-4000-8000-000000000002\",\"session_id\":\"00000000-0000-4000-8000-000000000003\",\"email\":\"ator@example.invalid\",\"exp\":2208988800}\n\n\n{\"recibo\": {\"delta\": 1, \"status\": \"confirmado\", \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}, \"comando_id\": \"00000000-0000-4000-8000-000000000009\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"efeito_novo\": true, \"fingerprint\": \"f5e2d69916f85840d732078c5d2fd468\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}, \"pausa_criada\": {\"id\": \"6127baf1-0e1e-4e0a-a0e6-fc818f31893e\", \"status\": \"pendente\", \"decisao\": null, \"fim_pausa\": \"2026-12-09T20:59:59+00:00\", \"created_at\": \"2026-12-10T21:43:11.660818+00:00\", \"updated_at\": \"2026-12-10T21:43:11.660818+00:00\", \"inicio_pausa\": \"2026-12-09T20:04:59+00:00\", \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"ultima_atividade\": \"2026-12-09T19:59:59+00:00\", \"duracao_pausa_segundos\": 3300, \"periodo_trabalhado_fim\": null, \"periodo_trabalhado_inicio\": null}}\nA_PRONTO\n",
+              "stderr": ""
+            },
+            {
+              "exit": 0,
+              "stdout": "2026-12-09T21:20:00Z\ntrue\n{\"role\":\"authenticated\",\"sub\":\"00000000-0000-4000-8000-000000000002\",\"session_id\":\"00000000-0000-4000-8000-000000000003\",\"email\":\"ator@example.invalid\",\"exp\":2208988800}\n\n\n{\"recibo\": {\"delta\": 1, \"status\": \"confirmado\", \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}, \"comando_id\": \"00000000-0000-4000-8000-000000000009\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"efeito_novo\": false, \"fingerprint\": \"f5e2d69916f85840d732078c5d2fd468\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}, \"pausa_criada\": null}\n",
+              "stderr": ""
+            }
+          ],
+          "counts": {
+            "qty": 1,
+            "caps": 0,
+            "cache": 1,
+            "receipts": 1,
+            "moduleActive": true,
+            "profileActive": true
+          },
+          "poststate": {
+            "exit": 0,
+            "stdout": "{\"public.recebimentos\": [{\"id\": \"00000000-0000-4000-8000-000000000006\", \"obs\": null, \"status\": \"aberto\", \"data_fim\": null, \"motorista\": null, \"created_at\": \"2026-12-10T21:43:10.10959+00:00\", \"criado_por\": \"00000000-0000-4000-8000-000000000090\", \"data_inicio\": \"2026-12-10T21:43:10.10959+00:00\", \"periodo_fim\": \"2026-12-09\", \"timer_rodando\": true, \"periodo_inicio\": \"2026-12-09\", \"quantos_chapas\": null, \"tempo_manual_fim\": null, \"timer_ultima_acao\": \"2026-12-09T20:59:59+00:00\", \"numero_recebimento\": 1, \"tempo_manual_inicio\": null, \"tempo_correcao_manual\": false, \"timer_segundos_totais\": 317, \"ultima_atividade_conferencia\": \"2026-12-09T20:59:59+00:00\"}], \"public.recebimento_itens\": [{\"id\": \"00000000-0000-4000-8000-000000000007\", \"created_at\": \"2026-12-10T21:43:10.10959+00:00\", \"nfe_item_id\": \"00000000-0000-4000-8000-000000000013\", \"nivel_final\": null, \"refs_display\": null, \"corredor_final\": null, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"avaria_foto_url\": null, \"divergencia_obs\": null, \"divergencia_tipo\": null, \"prateleira_final\": null, \"volumes_por_item\": 1, \"volumes_previstos_total\": 10, \"volumes_recebidos_total\": 1}], \"public.recebimento_pausas\": [{\"id\": \"6127baf1-0e1e-4e0a-a0e6-fc818f31893e\", \"status\": \"pendente\", \"decisao\": null, \"fim_pausa\": \"2026-12-09T20:59:59+00:00\", \"created_at\": \"2026-12-10T21:43:11.660818+00:00\", \"updated_at\": \"2026-12-10T21:43:11.660818+00:00\", \"inicio_pausa\": \"2026-12-09T20:04:59+00:00\", \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"ultima_atividade\": \"2026-12-09T19:59:59+00:00\", \"duracao_pausa_segundos\": 3300, \"periodo_trabalhado_fim\": null, \"periodo_trabalhado_inicio\": null}], \"public.recebimento_item_volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1, \"recebimento_item_id\": \"00000000-0000-4000-8000-000000000007\"}], \"recebimento_fronteira_privado.intencoes\": [], \"recebimento_continuidade_privado.comandos\": [{\"id\": \"00000000-0000-4000-8000-000000000009\", \"delta\": 1, \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"aceito_em\": \"2026-12-09T20:59:59+00:00\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}, \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"fingerprint\": \"f5e2d69916f85840d732078c5d2fd468\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}], \"recebimento_continuidade_privado.auditoria\": [{\"id\": \"b4a780a1-5200-4e7f-9a05-267633bb0cc3\", \"acao\": \"delta_aceito\", \"criado_em\": \"2026-12-09T20:59:59+00:00\", \"comando_id\": \"00000000-0000-4000-8000-000000000009\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\"}], \"recebimento_continuidade_privado.operacoes\": [{\"id\": \"00000000-0000-4000-8000-000000000008\", \"epoch\": 2, \"etapa\": \"conferencia_delta_normal\", \"ator_id\": \"00000000-0000-4000-8000-000000000001\", \"data_brt\": \"2026-12-09\", \"hora_fim\": \"18:00:00\", \"timezone\": \"America/Sao_Paulo\", \"origem_id\": \"00000000-0000-4000-8000-000000000005\", \"perfil_id\": \"00000000-0000-4000-8000-000000000004\", \"sessao_id\": \"00000000-0000-4000-8000-000000000003\", \"hora_inicio\": \"08:00:00\", \"iniciado_em\": \"2026-12-09T20:59:59+00:00\", \"origem_tipo\": \"perfil\", \"revogado_em\": null, \"auth_user_id\": \"00000000-0000-4000-8000-000000000002\", \"encerrado_em\": null, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"inicio_comando_id\": \"00000000-0000-4000-8000-000000000009\"}]}\n0\n1\n",
+            "stderr": ""
+          },
+          "metadata": {
+            "exit": 0,
+            "stdout": "170012\n2\n1\n1\n1\n0\nconferir_recebimento_item(uuid,uuid,integer,integer)|8f1deb18dcc24b6876a6eee2f3a3df4b|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\nrecebimento_continuidade_privado.agora()|05c951ac4b121bdf556ab470e5ea0e3f|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres}\nrecebimento_continuidade_privado.ator_atual()|7ad9d06e7385955fad38bbd16da47977|t|{\"search_path=\\\"\\\"\",TimeZone=UTC}|{postgres=X/postgres,authenticated=X/postgres}\nconsultar_comando_delta_recebimento(uuid,uuid,uuid,uuid,integer,integer)|4cb699c6faef4089a03d4344167ee903|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "name": "profile",
+          "passed": true,
+          "database": "lebebe_r02_profile",
+          "blockingSamples": [
+            [
+              {
+                "at": "2026-12-10T21:43:18.795021+00:00",
+                "app": "lab_timer_A",
+                "pid": 726,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "at": "2026-12-10T21:43:18.79508+00:00",
+                "app": "lab_timer_ADMIN",
+                "pid": 748,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  726
+                ]
+              }
+            ],
+            [
+              {
+                "at": "2026-12-10T21:43:19.223342+00:00",
+                "app": "lab_timer_A",
+                "pid": 726,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "at": "2026-12-10T21:43:19.223393+00:00",
+                "app": "lab_timer_ADMIN",
+                "pid": 748,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  726
+                ]
+              }
+            ],
+            [
+              {
+                "at": "2026-12-10T21:43:19.638545+00:00",
+                "app": "lab_timer_A",
+                "pid": 726,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "at": "2026-12-10T21:43:19.638606+00:00",
+                "app": "lab_timer_ADMIN",
+                "pid": 748,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  726
+                ]
+              }
+            ]
+          ],
+          "workers": [
+            {
+              "exit": 0,
+              "stdout": "2026-12-09T20:59:59Z\ntrue\n{\"role\":\"authenticated\",\"sub\":\"00000000-0000-4000-8000-000000000002\",\"session_id\":\"00000000-0000-4000-8000-000000000003\",\"email\":\"ator@example.invalid\",\"exp\":2208988800}\n\n\n{\"recibo\": {\"delta\": 1, \"status\": \"confirmado\", \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}, \"comando_id\": \"00000000-0000-4000-8000-000000000009\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"efeito_novo\": true, \"fingerprint\": \"f5e2d69916f85840d732078c5d2fd468\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}, \"pausa_criada\": {\"id\": \"41ef6b3b-fd00-4585-b7b8-f0c27faf4c54\", \"status\": \"pendente\", \"decisao\": null, \"fim_pausa\": \"2026-12-09T20:59:59+00:00\", \"created_at\": \"2026-12-10T21:43:18.308778+00:00\", \"updated_at\": \"2026-12-10T21:43:18.308778+00:00\", \"inicio_pausa\": \"2026-12-09T20:04:59+00:00\", \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"ultima_atividade\": \"2026-12-09T19:59:59+00:00\", \"duracao_pausa_segundos\": 3300, \"periodo_trabalhado_fim\": null, \"periodo_trabalhado_inicio\": null}}\nA_PRONTO\n",
+              "stderr": ""
+            },
+            {
+              "exit": 0,
+              "stdout": "f\n",
+              "stderr": ""
+            }
+          ],
+          "counts": {
+            "qty": 1,
+            "caps": 0,
+            "cache": 1,
+            "receipts": 1,
+            "moduleActive": true,
+            "profileActive": true
+          },
+          "poststate": {
+            "exit": 0,
+            "stdout": "{\"public.recebimentos\": [{\"id\": \"00000000-0000-4000-8000-000000000006\", \"obs\": null, \"status\": \"aberto\", \"data_fim\": null, \"motorista\": null, \"created_at\": \"2026-12-10T21:43:17.021118+00:00\", \"criado_por\": \"00000000-0000-4000-8000-000000000090\", \"data_inicio\": \"2026-12-10T21:43:17.021118+00:00\", \"periodo_fim\": \"2026-12-09\", \"timer_rodando\": true, \"periodo_inicio\": \"2026-12-09\", \"quantos_chapas\": null, \"tempo_manual_fim\": null, \"timer_ultima_acao\": \"2026-12-09T20:59:59+00:00\", \"numero_recebimento\": 1, \"tempo_manual_inicio\": null, \"tempo_correcao_manual\": false, \"timer_segundos_totais\": 317, \"ultima_atividade_conferencia\": \"2026-12-09T20:59:59+00:00\"}], \"public.recebimento_itens\": [{\"id\": \"00000000-0000-4000-8000-000000000007\", \"created_at\": \"2026-12-10T21:43:17.021118+00:00\", \"nfe_item_id\": \"00000000-0000-4000-8000-000000000013\", \"nivel_final\": null, \"refs_display\": null, \"corredor_final\": null, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"avaria_foto_url\": null, \"divergencia_obs\": null, \"divergencia_tipo\": null, \"prateleira_final\": null, \"volumes_por_item\": 1, \"volumes_previstos_total\": 10, \"volumes_recebidos_total\": 1}], \"public.recebimento_pausas\": [{\"id\": \"41ef6b3b-fd00-4585-b7b8-f0c27faf4c54\", \"status\": \"pendente\", \"decisao\": null, \"fim_pausa\": \"2026-12-09T20:59:59+00:00\", \"created_at\": \"2026-12-10T21:43:18.308778+00:00\", \"updated_at\": \"2026-12-10T21:43:18.308778+00:00\", \"inicio_pausa\": \"2026-12-09T20:04:59+00:00\", \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"ultima_atividade\": \"2026-12-09T19:59:59+00:00\", \"duracao_pausa_segundos\": 3300, \"periodo_trabalhado_fim\": null, \"periodo_trabalhado_inicio\": null}], \"public.recebimento_item_volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1, \"recebimento_item_id\": \"00000000-0000-4000-8000-000000000007\"}], \"recebimento_fronteira_privado.intencoes\": [], \"recebimento_continuidade_privado.comandos\": [{\"id\": \"00000000-0000-4000-8000-000000000009\", \"delta\": 1, \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"aceito_em\": \"2026-12-09T20:59:59+00:00\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}, \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"fingerprint\": \"f5e2d69916f85840d732078c5d2fd468\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}], \"recebimento_continuidade_privado.auditoria\": [{\"id\": \"4e0b0a2c-02b7-4799-a61a-9930c0b6ff54\", \"acao\": \"delta_aceito\", \"criado_em\": \"2026-12-09T20:59:59+00:00\", \"comando_id\": \"00000000-0000-4000-8000-000000000009\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\"}], \"recebimento_continuidade_privado.operacoes\": [{\"id\": \"00000000-0000-4000-8000-000000000008\", \"epoch\": 2, \"etapa\": \"conferencia_delta_normal\", \"ator_id\": \"00000000-0000-4000-8000-000000000001\", \"data_brt\": \"2026-12-09\", \"hora_fim\": \"18:00:00\", \"timezone\": \"America/Sao_Paulo\", \"origem_id\": \"00000000-0000-4000-8000-000000000005\", \"perfil_id\": \"00000000-0000-4000-8000-000000000004\", \"sessao_id\": \"00000000-0000-4000-8000-000000000003\", \"hora_inicio\": \"08:00:00\", \"iniciado_em\": \"2026-12-09T20:59:59+00:00\", \"origem_tipo\": \"perfil\", \"revogado_em\": null, \"auth_user_id\": \"00000000-0000-4000-8000-000000000002\", \"encerrado_em\": null, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"inicio_comando_id\": \"00000000-0000-4000-8000-000000000009\"}]}\n0\n1\n",
+            "stderr": ""
+          },
+          "metadata": {
+            "exit": 0,
+            "stdout": "170012\n2\n1\n1\n1\n0\nconferir_recebimento_item(uuid,uuid,integer,integer)|8f1deb18dcc24b6876a6eee2f3a3df4b|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\nrecebimento_continuidade_privado.agora()|05c951ac4b121bdf556ab470e5ea0e3f|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres}\nrecebimento_continuidade_privado.ator_atual()|7ad9d06e7385955fad38bbd16da47977|t|{\"search_path=\\\"\\\"\",TimeZone=UTC}|{postgres=X/postgres,authenticated=X/postgres}\nconsultar_comando_delta_recebimento(uuid,uuid,uuid,uuid,integer,integer)|4cb699c6faef4089a03d4344167ee903|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "name": "module",
+          "passed": true,
+          "database": "lebebe_r02_module",
+          "blockingSamples": [
+            [
+              {
+                "at": "2026-12-10T21:43:24.868684+00:00",
+                "app": "lab_timer_A",
+                "pid": 834,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "at": "2026-12-10T21:43:24.868776+00:00",
+                "app": "lab_timer_ADMIN",
+                "pid": 856,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  834
+                ]
+              }
+            ],
+            [
+              {
+                "at": "2026-12-10T21:43:25.578653+00:00",
+                "app": "lab_timer_A",
+                "pid": 834,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "at": "2026-12-10T21:43:25.578745+00:00",
+                "app": "lab_timer_ADMIN",
+                "pid": 856,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  834
+                ]
+              }
+            ],
+            [
+              {
+                "at": "2026-12-10T21:43:26.19346+00:00",
+                "app": "lab_timer_A",
+                "pid": 834,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "at": "2026-12-10T21:43:26.193517+00:00",
+                "app": "lab_timer_ADMIN",
+                "pid": 856,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  834
+                ]
+              }
+            ]
+          ],
+          "workers": [
+            {
+              "exit": 0,
+              "stdout": "2026-12-09T20:59:59Z\ntrue\n{\"role\":\"authenticated\",\"sub\":\"00000000-0000-4000-8000-000000000002\",\"session_id\":\"00000000-0000-4000-8000-000000000003\",\"email\":\"ator@example.invalid\",\"exp\":2208988800}\n\n\n{\"recibo\": {\"delta\": 1, \"status\": \"confirmado\", \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}, \"comando_id\": \"00000000-0000-4000-8000-000000000009\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"efeito_novo\": true, \"fingerprint\": \"f5e2d69916f85840d732078c5d2fd468\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}, \"pausa_criada\": {\"id\": \"d94861cb-e461-475a-b830-b4d7dc00640e\", \"status\": \"pendente\", \"decisao\": null, \"fim_pausa\": \"2026-12-09T20:59:59+00:00\", \"created_at\": \"2026-12-10T21:43:23.625057+00:00\", \"updated_at\": \"2026-12-10T21:43:23.625057+00:00\", \"inicio_pausa\": \"2026-12-09T20:04:59+00:00\", \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"ultima_atividade\": \"2026-12-09T19:59:59+00:00\", \"duracao_pausa_segundos\": 3300, \"periodo_trabalhado_fim\": null, \"periodo_trabalhado_inicio\": null}}\nA_PRONTO\n",
+              "stderr": ""
+            },
+            {
+              "exit": 0,
+              "stdout": "f\n",
+              "stderr": ""
+            }
+          ],
+          "counts": {
+            "qty": 1,
+            "caps": 0,
+            "cache": 1,
+            "receipts": 1,
+            "moduleActive": true,
+            "profileActive": true
+          },
+          "poststate": {
+            "exit": 0,
+            "stdout": "{\"public.recebimentos\": [{\"id\": \"00000000-0000-4000-8000-000000000006\", \"obs\": null, \"status\": \"aberto\", \"data_fim\": null, \"motorista\": null, \"created_at\": \"2026-12-10T21:43:22.11014+00:00\", \"criado_por\": \"00000000-0000-4000-8000-000000000090\", \"data_inicio\": \"2026-12-10T21:43:22.11014+00:00\", \"periodo_fim\": \"2026-12-09\", \"timer_rodando\": true, \"periodo_inicio\": \"2026-12-09\", \"quantos_chapas\": null, \"tempo_manual_fim\": null, \"timer_ultima_acao\": \"2026-12-09T20:59:59+00:00\", \"numero_recebimento\": 1, \"tempo_manual_inicio\": null, \"tempo_correcao_manual\": false, \"timer_segundos_totais\": 317, \"ultima_atividade_conferencia\": \"2026-12-09T20:59:59+00:00\"}], \"public.recebimento_itens\": [{\"id\": \"00000000-0000-4000-8000-000000000007\", \"created_at\": \"2026-12-10T21:43:22.11014+00:00\", \"nfe_item_id\": \"00000000-0000-4000-8000-000000000013\", \"nivel_final\": null, \"refs_display\": null, \"corredor_final\": null, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"avaria_foto_url\": null, \"divergencia_obs\": null, \"divergencia_tipo\": null, \"prateleira_final\": null, \"volumes_por_item\": 1, \"volumes_previstos_total\": 10, \"volumes_recebidos_total\": 1}], \"public.recebimento_pausas\": [{\"id\": \"d94861cb-e461-475a-b830-b4d7dc00640e\", \"status\": \"pendente\", \"decisao\": null, \"fim_pausa\": \"2026-12-09T20:59:59+00:00\", \"created_at\": \"2026-12-10T21:43:23.625057+00:00\", \"updated_at\": \"2026-12-10T21:43:23.625057+00:00\", \"inicio_pausa\": \"2026-12-09T20:04:59+00:00\", \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"ultima_atividade\": \"2026-12-09T19:59:59+00:00\", \"duracao_pausa_segundos\": 3300, \"periodo_trabalhado_fim\": null, \"periodo_trabalhado_inicio\": null}], \"public.recebimento_item_volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1, \"recebimento_item_id\": \"00000000-0000-4000-8000-000000000007\"}], \"recebimento_fronteira_privado.intencoes\": [], \"recebimento_continuidade_privado.comandos\": [{\"id\": \"00000000-0000-4000-8000-000000000009\", \"delta\": 1, \"item_id\": \"00000000-0000-4000-8000-000000000007\", \"aceito_em\": \"2026-12-09T20:59:59+00:00\", \"resultado\": {\"volumes\": [{\"id\": \"00000000-0000-4000-8000-000000000014\", \"qtd_prevista\": 10, \"qtd_recebida\": 1, \"volume_numero\": 1}], \"item_status\": \"parcial\", \"item_total_previsto\": 10, \"item_total_recebido\": 1}, \"contexto_id\": \"00000000-0000-4000-8000-000000000008\", \"fingerprint\": \"f5e2d69916f85840d732078c5d2fd468\", \"volume_numero\": 1, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}], \"recebimento_continuidade_privado.auditoria\": [{\"id\": \"6cc0f881-2ee7-40dc-80ea-8acbbd8cc140\", \"acao\": \"delta_aceito\", \"criado_em\": \"2026-12-09T20:59:59+00:00\", \"comando_id\": \"00000000-0000-4000-8000-000000000009\", \"contexto_id\": \"00000000-0000-4000-8000-000000000008\"}], \"recebimento_continuidade_privado.operacoes\": [{\"id\": \"00000000-0000-4000-8000-000000000008\", \"epoch\": 2, \"etapa\": \"conferencia_delta_normal\", \"ator_id\": \"00000000-0000-4000-8000-000000000001\", \"data_brt\": \"2026-12-09\", \"hora_fim\": \"18:00:00\", \"timezone\": \"America/Sao_Paulo\", \"origem_id\": \"00000000-0000-4000-8000-000000000005\", \"perfil_id\": \"00000000-0000-4000-8000-000000000004\", \"sessao_id\": \"00000000-0000-4000-8000-000000000003\", \"hora_inicio\": \"08:00:00\", \"iniciado_em\": \"2026-12-09T20:59:59+00:00\", \"origem_tipo\": \"perfil\", \"revogado_em\": null, \"auth_user_id\": \"00000000-0000-4000-8000-000000000002\", \"encerrado_em\": null, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\", \"inicio_comando_id\": \"00000000-0000-4000-8000-000000000009\"}]}\n0\n1\n",
+            "stderr": ""
+          },
+          "metadata": {
+            "exit": 0,
+            "stdout": "170012\n2\n1\n1\n1\n0\nconferir_recebimento_item(uuid,uuid,integer,integer)|8f1deb18dcc24b6876a6eee2f3a3df4b|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\nrecebimento_continuidade_privado.agora()|05c951ac4b121bdf556ab470e5ea0e3f|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres}\nrecebimento_continuidade_privado.ator_atual()|7ad9d06e7385955fad38bbd16da47977|t|{\"search_path=\\\"\\\"\",TimeZone=UTC}|{postgres=X/postgres,authenticated=X/postgres}\nconsultar_comando_delta_recebimento(uuid,uuid,uuid,uuid,integer,integer)|4cb699c6faef4089a03d4344167ee903|f|{\"search_path=\\\"\\\"\"}|{postgres=X/postgres,authenticated=X/postgres}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "limits": [
+        "Auth/Matic/clock fixtures",
+        "Migration real executada; sem Supabase Auth/DEV/PROD"
+      ],
+      "remoteWrites": false,
+      "summary": {
+        "passed": 13,
+        "failed": 0,
+        "actualBlockingSamples": 12,
+        "allWorkersClosed": true
+      }
+    }
+  },
+  "nativeReproducer": {
+    "reference": "verificacoes-fronteira-timer-lab-d028.json native.files and native.reproducers",
+    "generation": "For init01/02 replace exact LAB SQL with definitive migration; all SQL references recebimento_fronteira_lab -> recebimento_fronteira_privado. Run immutable remaining13 scenarios in fresh databases of own network-none PG17.12 container. Observer includes lab_timer_ADMIN correction documented D029.",
+    "runnerText": "import pathlib,json,subprocess,hashlib,time,re,datetime\nr=pathlib.Path.cwd();src=r/'.env.r02-native'\ns=json.loads((src/'container.json').read_text(encoding='utf8'));cid=s['containerId'];c=json.loads(subprocess.check_output(['docker','inspect',cid]))[0]\nassert c['Id']==cid and c['HostConfig']['NetworkMode']=='none' and c['State']['Running']\nm={'generated':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in src.glob('*.sql')},'limits':['Auth/Matic/clock fixtures','Migration real executada; sem Supabase Auth/DEV/PROD']}\nout=r/'.env.r02-native-proof.json';assert not out.exists()\nproof={'startedUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sourceRoot':subprocess.check_output(['git','rev-parse','HEAD']).decode().strip(),'manifest':m,'cases':[],'limits':m['limits'],'remoteWrites':False}\ndef save():out.write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\\n',encoding='utf8')\ndef base(db):return ['docker','exec','-i',cid,'psql','-X','-q','-h','/run/postgresql','-U','postgres','-d',db,'-At','-v','ON_ERROR_STOP=1']\ndef sql(db,t):\n p=subprocess.run(base(db),input=t.encode('utf8'),capture_output=True,timeout=45);v={'exit':p.returncode,'stdout':p.stdout.decode('utf8'),'stderr':p.stderr.decode('utf8')};assert p.returncode==0,v;return v\ndef read(n):return(src/n).read_text(encoding='utf8')\ndef init(suffix,real=False):\n db='lebebe_r02_'+suffix;sql('postgres','create database '+db+';');sql(db,read('01-init-real.sql' if real else '02-init-controlled.sql'));return db\nassert sql('postgres','show server_version_num')['stdout'].strip()=='170012'\nassert sql('postgres',\"select rolname,rolsuper,rolcanlogin,rolbypassrls from pg_roles where rolname in('anon','authenticated','service_role') order by rolname\")['stdout'].strip()=='anon|f|f|f\\nauthenticated|f|f|f\\nservice_role|f|f|t'\nsave()\nfor n in sorted(m['generated']):\n if not 3<=int(n[:2])<=11:continue\n case={'name':n,'passed':False};proof['cases'].append(case);save()\n try:\n  db=init(n[:2],n.startswith('03'));case['database']=db;case['result']=sql(db,read(n));case['metadata']=sql(db,read('20-pos-metadata-factual.sql'));case['passed']=True;save();print(n,'PASS',flush=True)\n except Exception as e:case['error']=str(e);save();raise\ndef activity(db):return json.loads(sql(db,\"select coalesce(jsonb_agg(jsonb_build_object('pid',pid,'app',application_name,'state',state,'wait',wait_event_type,'blockers',pg_blocking_pids(pid),'at',clock_timestamp())),'[]'::jsonb) from pg_stat_activity where datname='\"+db+\"' and application_name in('lab_timer_A','lab_timer_B','lab_timer_ADMIN')\")['stdout'])\ndef start(db,txt):\n p=subprocess.Popen(base(db),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE);p.stdin.write(txt.encode());p.stdin.flush();return p\nfor bf,kind,want in [('14-worker-B-distinto.sql','distinct',2),('15-worker-B-replay.sql','replay',1),('16-worker-B-admin-perfil.sql','profile',1),('17-worker-B-admin-modulo.sql','module',1)]:\n case={'name':kind,'passed':False};proof['cases'].append(case);save();workers=[]\n try:\n  db=init(kind);case['database']=db;sql(db,read('12-concorrencia-preparar.sql'))\n  at=read('13-worker-A.sql');assert at.count(\"SELECT pg_sleep(3);COMMIT;\")==1;at=at.replace('SELECT pg_sleep(3);COMMIT;','')\n  a=start(db,at+'\\n');workers.append(a)\n  for _ in range(40):\n   assert a.poll() is None\n   if any(x['app']=='lab_timer_A' and x['state']=='idle in transaction' for x in activity(db)):break\n   time.sleep(.05)\n  else:raise RuntimeError('A_not_ready')\n  b=start(db,read(bf));workers.append(b);b.stdin.close();b.stdin=None;obs=[]\n  for _ in range(40):\n   rows=activity(db);aa=next((x for x in rows if x['app']=='lab_timer_A'),None);bb=next((x for x in rows if x['app'] in('lab_timer_B','lab_timer_ADMIN')),None)\n   if aa and bb and bb['wait']=='Lock' and aa['pid'] in bb['blockers']:\n    obs.append(rows)\n    if len(obs)==3:break\n   assert a.poll() is None and b.poll() is None;time.sleep(.05)\n  assert len(obs)==3;case['blockingSamples']=obs;save()\n  a.stdin.write(b'COMMIT;\\n\\\\q\\n');a.stdin.flush();a.stdin.close();a.stdin=None;ao,ae=a.communicate(timeout=25);bo,be=b.communicate(timeout=25)\n  case['workers']=[{'exit':a.returncode,'stdout':ao.decode(),'stderr':ae.decode()},{'exit':b.returncode,'stdout':bo.decode(),'stderr':be.decode()}];save();assert a.returncode==b.returncode==0,case['workers']\n  counts=json.loads(sql(db,\"select jsonb_build_object('qty',(select qtd_recebida from public.recebimento_item_volumes),'cache',(select volumes_recebidos_total from public.recebimento_itens),'receipts',(select count(*) from recebimento_continuidade_privado.comandos),'caps',(select count(*) from recebimento_fronteira_privado.intencoes),'profileActive',(select ativo from public.app_perfis_acesso),'moduleActive',(select ativo from public.app_modulos));\")['stdout'])\n  assert counts=={'qty':want,'cache':want,'receipts':want,'caps':0,'profileActive':True,'moduleActive':True},counts\n  case['counts']=counts;case['poststate']=sql(db,read('19-pos-estado.sql'));case['metadata']=sql(db,read('20-pos-metadata-factual.sql'));case['passed']=True;save();print(kind,'PASS',flush=True)\n except Exception as e:case['error']=str(e);save();raise\n finally:\n  for p in workers:\n   if p.poll() is None:p.terminate();p.wait(timeout=10)\nproof['summary']={'passed':len(proof['cases']),'failed':0,'actualBlockingSamples':12,'allWorkersClosed':True};save();print(proof['summary'],flush=True)\n",
+    "initialSetupFailures": [
+      "Default image init raced early role creation; init aborted, no test executed. Restart same own container preserved PG cluster.",
+      "Runner used /tmp socket while default image listens /run/postgresql; corrected runner socket before any scenario."
+    ]
+  },
+  "rollback": {
+    "preferred": "Disable core and HTTP consumer flags; retain schema/history/data. Existing wrappers4/Snapshot/timer/pause remain usable legacy.",
+    "optionalSQL": "Under OFF and approved lock window restore only original wrapper6 from 20261210184430 source; new private schema/triggers inert. No DROP/reset/data restore.",
+    "tested": true
+  },
+  "limits": [
+    "Auth/Matic/clock fixture except one real-clock native case; no Supabase Auth real/HTTP E2E evidence here",
+    "No migration applied remotely by this agent",
+    "No activation; outside window only delta chain has transactional capability. Snapshot/manual controls require later explicit command extension.",
+    "Native Snapshot joint concurrency not yet covered by this base; compatibility is single-connection PGlite full function bodies.",
+    "R04 other writers/external effects remain independent gates"
+  ]
+}

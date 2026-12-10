@@ -1,17 +1,15 @@
 import { createClient } from '@/lib/supabase/server'
-import { registrarAuditoria } from '@/lib/auth/helpers'
+import { registrarAuditoria } from '@/lib/auth/auditoria-servidor'
 import { NextResponse } from 'next/server'
 
-export async function POST(request: Request) {
+export async function POST() {
   try {
     const supabase = await createClient()
     
     const { data: { user } } = await supabase.auth.getUser()
     
     if (user?.email) {
-      await registrarAuditoria('LOGOUT', user.email, undefined, {
-        baseUrl: request.headers.get('origin') || undefined,
-      })
+      await registrarAuditoria('LOGOUT', user.email, undefined)
     }
 
     await supabase.auth.signOut()

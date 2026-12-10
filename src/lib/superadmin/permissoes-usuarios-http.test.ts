@@ -15,7 +15,7 @@ import { validarPerfilAtribuivel } from './usuarios'
 vi.mock('@/lib/auth/superadmin-users-access', () => ({ requireSuperadminUsersAccess: vi.fn(), SUPERADMIN_USUARIOS_MODULE_KEY: 'superadmin_usuarios' }))
 vi.mock('@/lib/auth/permissoes/migracao-servidor', () => ({ exigirCapacidade: vi.fn(), gatesConsulta: () => ({ adicional: { aplica: false } }) }))
 vi.mock('@/lib/supabase/service', () => ({ createServiceClient: vi.fn() }))
-vi.mock('@/lib/auth/helpers', () => ({ registrarAuditoria: vi.fn() }))
+vi.mock('@/lib/auth/auditoria-servidor', () => ({ registrarAuditoria: vi.fn() }))
 vi.mock('@/lib/email/resend', () => ({ enviarEmail: vi.fn(), gerarHtmlConvite: () => '<p>fixture</p>' }))
 vi.mock('@/lib/crypto/tokens', () => ({ gerarTokenConvite: () => 'fixture-local-sem-valor' }))
 vi.mock('./usuarios', async importar => ({ ...await importar<typeof import('./usuarios')>(), validarPerfilAtribuivel: vi.fn() }))

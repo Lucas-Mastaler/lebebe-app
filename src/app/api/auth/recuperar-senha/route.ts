@@ -1,5 +1,5 @@
 import { createServiceClient } from '@/lib/supabase/service'
-import { registrarAuditoria } from '@/lib/auth/helpers'
+import { registrarAuditoria } from '@/lib/auth/auditoria-servidor'
 import { enviarEmail, gerarHtmlResetSenha } from '@/lib/email/resend'
 import { checkRateLimit } from '@/lib/ratelimit'
 import { NextRequest, NextResponse } from 'next/server'

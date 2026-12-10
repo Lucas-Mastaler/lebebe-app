@@ -4,12 +4,12 @@ import { POST } from './route'
 import { createServiceClient } from '@/lib/supabase/service'
 import { enviarEmail } from '@/lib/email/resend'
 import { checkRateLimit } from '@/lib/ratelimit'
-import { registrarAuditoria } from '@/lib/auth/helpers'
+import { registrarAuditoria } from '@/lib/auth/auditoria-servidor'
 vi.mock('@/lib/supabase/service',()=>({createServiceClient:vi.fn()}))
 vi.mock('@/lib/supabase/server',()=>({createClient:vi.fn(()=>{throw Error('cliente_anon_proibido')})}))
 vi.mock('@/lib/email/resend',()=>({enviarEmail:vi.fn(),gerarHtmlResetSenha:vi.fn(()=>'<html>sintético</html>')}))
 vi.mock('@/lib/ratelimit',()=>({checkRateLimit:vi.fn()}))
-vi.mock('@/lib/auth/helpers',()=>({registrarAuditoria:vi.fn()}))
+vi.mock('@/lib/auth/auditoria-servidor',()=>({registrarAuditoria:vi.fn()}))
 const maybeSingle=vi.fn(),generateLink=vi.fn(),eq=vi.fn(),from=vi.fn()
 const request=(email:unknown='FIXTURE@example.invalid')=>new NextRequest('http://localhost/api/auth/recuperar-senha',{method:'POST',headers:{origin:'https://nao-confiavel.invalid','Content-Type':'application/json'},body:JSON.stringify({email})})
 beforeEach(()=>{

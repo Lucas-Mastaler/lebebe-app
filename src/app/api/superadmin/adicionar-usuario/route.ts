@@ -1,6 +1,6 @@
 import { exigirCapacidadeUsuarios } from '@/lib/superadmin/permissoes-usuarios'
 import { createServiceClient } from '@/lib/supabase/service'
-import { registrarAuditoria } from '@/lib/auth/helpers'
+import { registrarAuditoria } from '@/lib/auth/auditoria-servidor'
 import { requireSuperadminUsersAccess } from '@/lib/auth/superadmin-users-access'
 import { isUuidList, validarPerfilAtribuivel } from '@/lib/superadmin/usuarios'
 import { enviarEmail, gerarHtmlConvite } from '@/lib/email/resend'
@@ -273,8 +273,6 @@ export async function POST(request: Request) {
         novo_usuario: emailNormalizado,
         role: roleEfetiva,
         action: 'reactivated_and_sent',
-      }, {
-        baseUrl: request.headers.get('origin') || undefined,
       })
 
       await salvarVinculosUsuario({
@@ -305,8 +303,6 @@ export async function POST(request: Request) {
         await registrarAuditoria('INVITE_EMAIL_SENT', auth.user.email, {
           target_email: emailNormalizado,
           role: roleEfetiva,
-        }, {
-          baseUrl: request.headers.get('origin') || undefined,
         })
       } catch (emailError: unknown) {
         console.error('[RESEND ERROR]', emailError)
@@ -320,8 +316,6 @@ export async function POST(request: Request) {
         await registrarAuditoria('INVITE_EMAIL_FAILED', auth.user.email, {
           target_email: emailNormalizado,
           error: errorMessage,
-        }, {
-          baseUrl: request.headers.get('origin') || undefined,
         })
 
         return NextResponse.json(
@@ -420,8 +414,6 @@ export async function POST(request: Request) {
       await registrarAuditoria('INVITE_EMAIL_SENT', auth.user.email, {
         target_email: emailNormalizado,
         role: roleEfetiva,
-      }, {
-        baseUrl: request.headers.get('origin') || undefined,
       })
     } catch (emailError: unknown) {
       console.error('[RESEND ERROR]', emailError)
@@ -435,8 +427,6 @@ export async function POST(request: Request) {
       await registrarAuditoria('INVITE_EMAIL_FAILED', auth.user.email, {
         target_email: emailNormalizado,
         error: errorMessage,
-      }, {
-        baseUrl: request.headers.get('origin') || undefined,
       })
 
       return NextResponse.json(
@@ -448,8 +438,6 @@ export async function POST(request: Request) {
     await registrarAuditoria('USUARIO_PERMITIDO_CRIADO', auth.user.email, {
       novo_usuario: emailNormalizado,
       role: roleEfetiva,
-    }, {
-      baseUrl: request.headers.get('origin') || undefined,
     })
 
     return NextResponse.json({

@@ -1,3 +1,4 @@
+import type { PausaRevisavel } from '@/lib/recebimento/pausas-revisao'
 import 'server-only'
 import { createClient as criarClienteRpc, isAuthError } from '@supabase/supabase-js'
 import { createClient } from '@/lib/supabase/server'
@@ -286,7 +287,7 @@ type FalhaDelta = FalhaSessao | FalhaLab
   | Readonly<{ ok: false; status: 410; motivo: 'contexto_encerrado' }>
   | Readonly<{ ok: false; status: 400 | 403 | 404 | 409 | 422 | 503; motivo: 'comando_recusado' }>
   | Readonly<{ ok: false; motivo: 'reconciliar'; comandoId: string; contextoOperacaoId: string }>
-export type ResultadoDeltaContinuidade = Readonly<{ ok: true; recibo: ReciboDeltaContinuidade | null }> | FalhaDelta
+export type ResultadoDeltaContinuidade = Readonly<{ ok: true; recibo: ReciboDeltaContinuidade | null; pausaCriada: PausaRevisavel | null }> | FalhaDelta
 export type CapacidadeDeltaContinuidade = Readonly<{
   identidade: Extract<ResultadoSessaoConfiavel, { ok: true }>; executar: () => Promise<ResultadoDeltaContinuidade>
 }>
@@ -304,6 +305,26 @@ function projetarReciboDelta(v: unknown, c: ComandoDeltaContinuidade): ReciboDel
   const resultado = projetarConferencia(v.resultado)
   return resultado ? Object.freeze({ status: 'confirmado', efeito_novo: v.efeito_novo as boolean, contexto_id: c.contextoOperacaoId, comando_id: c.comandoId, recebimento_id: c.recebimentoId,
     item_id: c.itemId, volume_numero: c.volumeNumero, delta: c.delta, fingerprint: v.fingerprint, resultado }) : null
+}
+// Projeção fechada do metadado transitório; nunca integrar ao recibo imutável.
+function projetarPausaDelta(v: unknown, recebimentoId: string): PausaRevisavel | null {
+  if (!registro(v) || !chaves(v, ['id','recebimento_id','ultima_atividade','inicio_pausa','fim_pausa','duracao_pausa_segundos',
+    'status','decisao','periodo_trabalhado_inicio','periodo_trabalhado_fim','created_at','updated_at'])
+    || !uuidValido(v.id) || v.recebimento_id !== recebimentoId
+    || !Number.isSafeInteger(v.duracao_pausa_segundos) || (v.duracao_pausa_segundos as number) < 1 || (v.duracao_pausa_segundos as number) > 2147483647
+    || !['pendente','revisado'].includes(v.status as string) || ![null,'trabalhando','pausado','editado'].includes(v.decisao as null | string)) return null
+  const datas = ['ultima_atividade','inicio_pausa','fim_pausa','created_at','updated_at'] as const
+  for (const k of datas) if (typeof v[k] !== 'string' || !Number.isFinite(Date.parse(v[k] as string))) return null
+  for (const k of ['periodo_trabalhado_inicio','periodo_trabalhado_fim']) {
+    if (v[k] !== null && (typeof v[k] !== 'string' || !Number.isFinite(Date.parse(v[k] as string)))) return null
+  }
+  if ((v.status === 'pendente') !== (v.decisao === null) || Date.parse(v.fim_pausa as string) <= Date.parse(v.inicio_pausa as string)
+    || Date.parse(v.inicio_pausa as string) < Date.parse(v.ultima_atividade as string)) return null
+  if (v.decisao === 'editado' && (v.periodo_trabalhado_inicio === null || v.periodo_trabalhado_fim === null
+    || Date.parse(v.periodo_trabalhado_fim as string) <= Date.parse(v.periodo_trabalhado_inicio as string)
+    || Date.parse(v.periodo_trabalhado_inicio as string) < Date.parse(v.inicio_pausa as string)
+    || Date.parse(v.periodo_trabalhado_fim as string) > Date.parse(v.fim_pausa as string))) return null
+  return Object.freeze({ ...v }) as unknown as PausaRevisavel
 }
 async function enviarDeltaContinuidade(token: string, exp: number, config: ConfigLab, comando: ComandoDeltaContinuidade, consulta: boolean): Promise<ResultadoDeltaContinuidade> {
   if (!configurarLab()) return falhaLab('laboratorio_indisponivel')
@@ -328,9 +349,16 @@ async function enviarDeltaContinuidade(token: string, exp: number, config: Confi
       const status = codigos[error.code]
       return status ? Object.freeze({ ok: false, status, motivo: 'comando_recusado' }) : reconciliarDelta(comando)
     }
-    if (consulta && registro(data) && chaves(data, ['status']) && data.status === 'nao_confirmado') return Object.freeze({ ok: true, recibo: null })
-    const recibo = projetarReciboDelta(data, comando)
-    return recibo && (!consulta || recibo.efeito_novo === false) ? Object.freeze({ ok: true, recibo }) : reconciliarDelta(comando)
+    if (consulta && registro(data) && chaves(data, ['status']) && data.status === 'nao_confirmado') return Object.freeze({ ok: true, recibo: null, pausaCriada: null })
+    // Getter preserva os dez campos. Mutador exige o envelope NOVO: nenhum
+    // wire flat antigo é aceito silenciosamente durante rollout DB/app.
+    if (!consulta && (!registro(data) || !chaves(data, ['recibo','pausa_criada']))) return reconciliarDelta(comando)
+    const recibo = projetarReciboDelta(consulta ? data : data.recibo, comando)
+    const pausaCriada = consulta || data.pausa_criada === null ? null : projetarPausaDelta(data.pausa_criada, comando.recebimentoId)
+    if (!recibo || (consulta && recibo.efeito_novo !== false)
+      || (!consulta && data.pausa_criada !== null && !pausaCriada)
+      || (!recibo.efeito_novo && pausaCriada !== null)) return reconciliarDelta(comando)
+    return Object.freeze({ ok: true, recibo, pausaCriada })
   } catch { return reconciliarDelta(comando) }
 }
 

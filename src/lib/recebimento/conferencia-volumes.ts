@@ -86,15 +86,8 @@ export async function conferirDeltaPiloto(comando: ComandoDeltaContinuidade, con
     const r = await capacidade.executar()
     if (!r.ok) return null // O resultado externo preserva a falha da capacidade.
     if (!r.recibo) return NextResponse.json({ status: 'nao_confirmado' })
-    let pausaCriada: PausaRevisavel | null = null
-    if (!consulta && r.recibo.efeito_novo) {
-      try {
-        // Somente timer best-effort após NOVO commit. Comando/getter usam SAMEJWT.
-        const atividade = await registrarAtividadeConferencia(await createClient(), comando.recebimentoId)
-        pausaCriada = atividade.pausaCriada
-      } catch { console.error('[RECEBIMENTO] Conferência piloto salva; atividade não confirmada') }
-    }
-    return NextResponse.json({ ...r.recibo, pausa_criada: pausaCriada })
+    // Atividade/pausa pertencem à TX do novo efeito. Replay/getter são factuais.
+    return NextResponse.json({ ...r.recibo, pausa_criada: r.pausaCriada })
   })
   if (retorno.ok && retorno.valor) return retorno.valor
   if (!retorno.ok && retorno.motivo === 'contexto_encerrado') {

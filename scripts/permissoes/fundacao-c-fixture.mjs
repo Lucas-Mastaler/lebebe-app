@@ -132,10 +132,10 @@ export function carregarGuardLegado(ts, source, db) {
     'next/server': { NextResponse: { json: (body, options) => ({ body, status: options.status }) } },
     '@/lib/auth/access-window': { checkAccessWindowForUser: () => { throw new Error('janela_fora_do_ensaio') } },
   }
-  const module = { exports: {} }
+  const loadedModule = { exports: {} }
   const js = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } }).outputText
-  new Function('require', 'module', 'exports', js)(name => { assert.ok(mocks[name], `import não isolado: ${name}`); return mocks[name] }, module, module.exports)
-  return { ...module.exports, definirUsuario(id) { identidade = id }, contagem: () => consultas }
+  new Function('require', 'module', 'exports', js)(name => { assert.ok(mocks[name], `import não isolado: ${name}`); return mocks[name] }, loadedModule, loadedModule.exports)
+  return { ...loadedModule.exports, definirUsuario(id) { identidade = id }, contagem: () => consultas }
 }
 
 /** Núcleo futuro REAL executado somente por esta fixture, fora do app antigo. */

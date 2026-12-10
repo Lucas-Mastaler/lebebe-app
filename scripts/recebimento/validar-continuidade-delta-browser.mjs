@@ -1,5 +1,5 @@
 // PageClient, Provider e controlador reais; Auth/backend inteiramente simulados.
-// node scripts/recebimento/validar-continuidade-delta-browser.mjs CHECKOUT [--case=reload]
+// node scripts/recebimento/validar-continuidade-delta-browser.mjs CHECKOUT [--pt410] [--case=reload]
 // Nunca abre Next, Supabase, Auth real, SQL ou provedores. Saída somente ignorada.
 // CHECKOUT deve conter o manifesto ignorado .env.consumer-source-hashes.json do freeze.
 import assert from 'node:assert/strict';
@@ -13,7 +13,8 @@ import { execFileSync } from 'node:child_process';
 const owner = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const source = resolve(process.argv[2] ?? owner);
 const only = process.argv.find(a => a.startsWith('--case='))?.slice(7);
-const output = resolve(owner, 'node_modules/.cache/continuidade-delta-browser');
+const pt410 = process.argv.includes('--pt410');
+const output = resolve(owner, 'node_modules/.cache/continuidade-delta-browser', pt410 ? 'pt410' : '');
 await mkdir(output, { recursive: true });
 const requireSource = createRequire(resolve(source, 'package.json'));
 const { createServer } = await import(pathToFileURL(requireSource.resolve('vite')).href);
@@ -69,7 +70,9 @@ await server.listen();
 try {
   browser = await chromium.launch({ channel: 'msedge', headless: true });
   for (const viewport of [{ width: 1365, height: 900 }, { width: 390, height: 844 }]) {
-    for (const name of ['mount', 'legado', 'ids', 'double', 'lost-confirmado', 'lost-ausente', 'lost-erro', 'reload', 'bulk-os'].filter(n => !only || n === only)) {
+    const cases = ['mount', 'legado', 'ids', 'double', 'lost-confirmado', 'lost-ausente', 'lost-erro', 'reload', 'bulk-os'];
+    if (pt410) cases.push('post410-legitimo', 'post410-recusado', 'post410-marker', 'post410-vazio', 'get410', 'foreign403');
+    for (const name of cases.filter(n => !only || n === only)) {
       const context = await browser.newContext({ viewport, isMobile: viewport.width < 500, hasTouch: viewport.width < 500 });
       const state = detail(), requests = [], blocked = [], errors = [], receipts = new Map();
       let mode = 'normal', receiptMode = 'confirmado';
@@ -91,17 +94,25 @@ try {
         if (u.pathname.endsWith('/check-inactivity')) return json({ auto_paused: false });
         if (u.pathname.endsWith('/volume/1')) {
           if (req.method() === 'GET') {
+            if (receiptMode === '410') return json({ status: 'contexto_encerrado', error: 'Resposta sintética contraditória do getter' }, 410);
             if (receiptMode === 'erro') return json({ error: 'Falha sintética' }, 503);
             if (receiptMode === 'ausente') return json({ status: 'nao_confirmado' });
             const saved = receipts.get(u.searchParams.get('commandId'));
             return json(saved ?? { status: 'nao_confirmado' });
           }
           assert.equal(req.method(), 'POST');
+          if (mode === 'terminal410') return json({ status: 'contexto_encerrado', error: 'Esta alteração não foi salva. Uma nova tentativa precisa estar dentro do horário permitido.' }, 410);
+          if (mode === 'foreign403') return json({ status: 'recusado', error: 'Acesso negado sintético' }, 403);
           atualizar(body.delta);
           if (!body.commandId) return json(resultado());
           const receipt = { status: 'confirmado', efeito_novo: true, contexto_id: body.operationContextId, comando_id: body.commandId,
             recebimento_id: rec, item_id: item, volume_numero: 1, delta: body.delta, fingerprint: 'a'.repeat(32), resultado: resultado(), pausa_criada: null };
           receipts.set(body.commandId, { ...receipt, efeito_novo: false });
+          // Pareamentos inválidos não comprovam rollback: simular efeito antes
+          // da resposta contraditória e exigir recibo factual para reconciliar.
+          if (mode === 'mismatch-recusado') return json({ status: 'recusado' }, 410);
+          if (mode === 'mismatch-marker') return json({ status: 'contexto_encerrado_extra', error: { interno: 'objeto sintético' } }, 410);
+          if (mode === 'mismatch-vazio') return route.fulfill({ status: 410, contentType: 'application/json', body: '' });
           if (mode === 'lost') return route.abort('failed');
           if (mode === 'delay') await new Promise(r => setTimeout(r, 250));
           return json(receipt);
@@ -146,6 +157,49 @@ try {
             await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
           } else await plus().dblclick();
           await settled(); assert.equal(deltaPosts().length, 1); assert.equal(await ids(), 2);
+        } else if (name.startsWith('post410-') || name === 'get410' || name === 'foreign403') {
+          await physicalClick(plus()); await confirmed();
+          const first = deltaPosts()[0].body, contexto = (await storage()).contexto;
+          assert.equal(contexto, first.operationContextId); assert.equal(await ids(), 2);
+          if (name === 'post410-legitimo') mode = 'terminal410';
+          else if (name === 'foreign403') mode = 'foreign403';
+          else if (name === 'get410') { mode = 'lost'; receiptMode = '410'; }
+          else { mode = 'mismatch-' + name.slice('post410-'.length); receiptMode = 'ausente'; }
+          await physicalClick(plus());
+          if (name === 'post410-legitimo' || name === 'foreign403') {
+            await confirmed();
+            assert.equal(deltaPosts().length, 2); assert.equal(await ids(), 3); assert.equal(receiptGets().length, 0);
+            assert.equal(state.total_recebido, 1, 'Recusa definitiva não cria efeito');
+            assert.equal((await storage()).contexto, name === 'post410-legitimo' ? null : contexto);
+            if (name === 'post410-legitimo') {
+              await page.getByText('Esta alteração não foi salva. Uma nova tentativa precisa estar dentro do horário permitido.', { exact: true }).waitFor();
+              await page.screenshot({ path: resolve(output, `post410-legitimo-erro-${viewport.width}.png`), fullPage: true });
+            }
+            // Só este outro evento deliberado pode iniciar nova tentativa.
+            mode = 'normal'; await physicalClick(plus()); await confirmed();
+            const next = deltaPosts()[2].body;
+            assert.equal(deltaPosts().length, 3); assert.notEqual(next.commandId, deltaPosts()[1].body.commandId);
+            assert.equal(await ids(), name === 'post410-legitimo' ? 5 : 4);
+            if (name === 'post410-legitimo') assert.notEqual(next.operationContextId, contexto);
+            else assert.equal(next.operationContextId, contexto);
+          } else {
+            await page.getByRole('button', { name: 'Consultar novamente', exact: true }).waitFor();
+            await settled();
+            assert.equal(deltaPosts().length, 2); assert.equal(receiptGets().length, 1); assert.equal(await ids(), 3);
+            const pending = (await storage()).pendente;
+            assert.equal(pending.commandId, deltaPosts()[1].body.commandId);
+            assert.equal((await storage()).contexto, contexto); assert.equal(await plus().isDisabled(), true);
+            assert.equal(state.total_recebido, 2, 'Aggregate pode ter mudado antes da resposta incerta');
+            if (name === 'get410') {
+              await page.reload({ waitUntil: 'domcontentloaded' }); await ready();
+              assert.equal(await ids(), 3); assert.equal(deltaPosts().length, 2); assert.deepEqual((await storage()).pendente, pending);
+              assert.equal((await storage()).contexto, contexto); assert.equal(await plus().isDisabled(), true);
+            }
+            receiptMode = 'confirmado';
+            await physicalClick(page.getByRole('button', { name: 'Consultar novamente', exact: true })); await confirmed();
+            assert.equal(deltaPosts().length, 2); assert.equal(receiptGets().length, 2); assert.equal(await ids(), 3);
+            assert.equal((await storage()).contexto, contexto);
+          }
         } else if (name.startsWith('lost-') || name === 'reload') {
           mode = 'lost'; receiptMode = name === 'lost-confirmado' ? 'confirmado' : name === 'lost-erro' ? 'erro' : 'ausente';
           await physicalClick(plus());
@@ -196,7 +250,7 @@ try {
 } finally { if (browser) await browser.close(); await server.close(); }
 const hashes = await hashSources();
 assert.deepEqual(hashes, frozen, 'Fonte mudou durante execução; resultados não representam um freeze');
-const proof = { source, sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: source, encoding: 'utf8', windowsHide: true }).trim(), hashes,
+const proof = { suite: pt410 ? 'pt410-30' : 'baseline-18', source, sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: source, encoding: 'utf8', windowsHide: true }).trim(), hashes,
   harnessSha256: createHash('sha256').update(await readFile(fileURLToPath(import.meta.url))).digest('hex'), sourceHashesUnchanged: true,
   real: ['PageClient React', 'ProviderPermissoes', 'usePermissoes', 'controlador delta', 'DOM/eventos browser/sessionStorage'], simulated: ['Auth/whitelist/transporte/backend/recibos'],
   limits: ['Sem Next SSR/Page server/API handlers/SQL/Auth reais', 'Props piloto são fixture; flagoff cobre propsnull, não homologação env servidor', 'Mount dispara check-inactivity legado; 0POST refere-se a comandos delta, discriminados', 'UUID wrapper só observa crypto.randomUUID real na fixture'], results };

@@ -25,6 +25,8 @@ export function sqlFixture() {
   create table public.recebimento_itens(id uuid primary key default gen_random_uuid(),recebimento_id uuid not null references public.recebimentos(id) on delete cascade,nfe_item_id uuid not null references public.nfe_itens(id) on delete cascade,volumes_previstos_total integer not null default 0,volumes_recebidos_total integer not null default 0,corredor_final text,nivel_final text,divergencia_tipo text,divergencia_obs text,avaria_foto_url text,created_at timestamptz not null default now(),volumes_por_item integer not null default 1,prateleira_final text,refs_display text,
    check(divergencia_tipo is null or divergencia_tipo in('faltou','sobrou','avaria')));
   create table public.recebimento_item_volumes(id uuid primary key default gen_random_uuid(),recebimento_item_id uuid not null references public.recebimento_itens(id) on delete cascade,volume_numero integer not null,qtd_prevista integer not null default 0,qtd_recebida integer not null default 0,unique(recebimento_item_id,volume_numero));
+  create table public.recebimento_pausas(id uuid primary key default gen_random_uuid(),recebimento_id uuid not null references public.recebimentos(id),ultima_atividade timestamptz not null,inicio_pausa timestamptz not null,fim_pausa timestamptz not null,duracao_pausa_segundos integer not null,status text not null default 'pendente',decisao text,periodo_trabalhado_inicio timestamptz,periodo_trabalhado_fim timestamptz,created_at timestamptz not null default now(),updated_at timestamptz not null default now(),
+   constraint recebimento_pausas_gap_unico unique(recebimento_id,ultima_atividade),check(duracao_pausa_segundos>0),check(fim_pausa>inicio_pausa and inicio_pausa>=ultima_atividade),check(status in('pendente','revisado')),check(decisao is null or decisao in('trabalhando','pausado','editado')),check((status='pendente' and decisao is null)or(status='revisado' and decisao is not null)),check(decisao is distinct from 'editado' or(periodo_trabalhado_inicio is not null and periodo_trabalhado_fim is not null and periodo_trabalhado_fim>periodo_trabalhado_inicio and periodo_trabalhado_inicio>=inicio_pausa and periodo_trabalhado_fim<=fim_pausa)));
   create table public.recebimento_nfes(recebimento_id uuid references public.recebimentos(id),nfe_id uuid references public.nfe(id));
   create table public.matic_sku(codigo_produto text primary key,ref_meia text,ref_inteira text);
   create function public.is_matic_user() returns boolean language sql stable security definer set search_path='' as $$select coalesce(current_setting('laboratorio.matic',true),'')='true'$$;
@@ -32,8 +34,8 @@ export function sqlFixture() {
   create function recebimento_autorizacao_privado.usuario_matic_nao_desativado() returns boolean language sql stable security definer set search_path='' as $$select not exists(select 1 from public.usuarios_permitidos where lower(email)=lower(auth.jwt()->>'email') and not ativo)$$;
   grant usage on schema public,recebimento_autorizacao_privado to authenticated;
   grant execute on function recebimento_autorizacao_privado.usuario_matic_nao_desativado() to authenticated;
-  grant select,insert,update,delete on public.recebimentos,public.recebimento_itens,public.recebimento_item_volumes to authenticated;
-  ${['recebimentos','recebimento_itens','recebimento_item_volumes'].map(t => `alter table public.${t} enable row level security;
+  grant select,insert,update,delete on public.recebimentos,public.recebimento_itens,public.recebimento_item_volumes,public.recebimento_pausas to authenticated;
+  ${['recebimentos','recebimento_itens','recebimento_item_volumes','recebimento_pausas'].map(t => `alter table public.${t} enable row level security;
    create policy ${t}_select on public.${t} for select using(public.is_matic_user());
    create policy ${t}_insert on public.${t} for insert with check(public.is_matic_user());
    create policy ${t}_update on public.${t} for update using(public.is_matic_user());
@@ -69,6 +71,7 @@ export function sqlFixture() {
     + read('supabase/migrations/20261210132852_continuidade_delta_normal_recebimento.sql') + '\n'
     + read('supabase/migrations/20261210150938_leitura_factual_retomada_recebimento.sql') + '\n'
     + read('supabase/migrations/20261210170641_continuidade_locks_compartilhados_contexto.sql') + '\n'
+    + read('supabase/migrations/20261210184430_recebimento_timer_pausa_delta_atomicos.sql') + '\n'
     + "select set_config('lebebe.laboratorio_descartavel','fronteira-d028',false);\n" + lab + '\n'
     + "create or replace function recebimento_continuidade_privado.agora() returns timestamptz language sql volatile set search_path='' as $$select current_setting('fixture.agora')::timestamptz$$;\n";
 }
@@ -87,7 +90,7 @@ if (process.argv.includes('--emit-fixture')) {
   const state = async () => {
     await db.exec('reset role');
     const result = {};
-    for (const table of ['public.recebimentos','public.recebimento_itens','public.recebimento_item_volumes','recebimento_continuidade_privado.operacoes','recebimento_continuidade_privado.comandos','recebimento_continuidade_privado.auditoria','recebimento_fronteira_lab.intencoes']) result[table] = await rows(`select to_jsonb(x) r from ${table} x order by to_jsonb(x)::text`);
+    for (const table of ['public.recebimentos','public.recebimento_itens','public.recebimento_item_volumes','public.recebimento_pausas','recebimento_continuidade_privado.operacoes','recebimento_continuidade_privado.comandos','recebimento_continuidade_privado.auditoria','recebimento_fronteira_lab.intencoes']) result[table] = await rows(`select to_jsonb(x) r from ${table} x order by to_jsonb(x)::text`);
     await db.exec('set role authenticated'); return result;
   };
   const deny = async (operation, code = 'PT403') => {
@@ -127,7 +130,7 @@ if (process.argv.includes('--emit-fixture')) {
       const fixture = sqlFixture(), inicioLab = fixture.indexOf("select set_config('lebebe.laboratorio_descartavel','fronteira-d028',false);");
       assert.ok(inicioLab > 0);
       await isolado.exec(fixture.slice(0, inicioLab));
-      assert.equal((await isolado.query('select md5(replace(prosrc,chr(13),\'\')) h from pg_proc where oid=$1::regprocedure', [assinatura])).rows[0].h, '7dd908dbc283279e22226fddc7430018');
+      assert.equal((await isolado.query('select md5(replace(prosrc,chr(13),\'\')) h from pg_proc where oid=$1::regprocedure', [assinatura])).rows[0].h, '403feb6e462ba7b4b344d744bcaaef3e');
       await isolado.exec(`create or replace function ${assinatura.replace('(uuid,uuid,uuid,uuid,integer,integer)', '(p_contexto uuid,p_comando uuid,p_recebimento uuid,p_item uuid,p_volume integer,p_delta integer)')}
         returns jsonb language plpgsql security invoker set search_path='' as $$begin return '{"status":"fixture_outra_versao"}'::jsonb;end$$;`);
       const antes = (await isolado.query(catalogo)).rows[0].estado;
@@ -138,12 +141,13 @@ if (process.argv.includes('--emit-fixture')) {
       assert.equal((await isolado.query("select to_regnamespace('recebimento_fronteira_lab') n")).rows[0].n, null);
     } finally { await isolado.close(); }
   });
-  it('wrapper6 bodyso1PERFORMextra; reader/ator/fontes historicas preservados', async () => {
-    const source = read('supabase/migrations/20261210132852_continuidade_delta_normal_recebimento.sql');
+  it('wrapperA literal, apenasprepare+capturaRef; reader/ator/fontes historicas preservados', async () => {
+    const source = read('supabase/migrations/20261210184430_recebimento_timer_pausa_delta_atomicos.sql');
     const at = source.indexOf('function public.conferir_delta_recebimento_com_continuidade('), start = source.indexOf('as $$', at) + 5;
     const original = source.slice(start, source.indexOf('$$;', start));
     const body = (await rows("select prosrc from pg_proc where oid='public.conferir_delta_recebimento_com_continuidade(uuid,uuid,uuid,uuid,integer,integer)'::regprocedure"))[0].prosrc;
-    assert.equal(body.replace(' perform recebimento_fronteira_lab.preparar_delta(p_contexto,p_comando,p_recebimento,p_item,p_volume,p_delta);\n', ''), original);
+    assert.equal(body.replace(' perform recebimento_fronteira_lab.preparar_delta(p_contexto,p_comando,p_recebimento,p_item,p_volume,p_delta);\n', '').replace('instante:=recebimento_fronteira_lab.capturar_referencia(p_contexto,p_comando,p_recebimento,p_item,p_volume,p_delta);',
+      "instante:=pg_catalog.date_trunc('milliseconds',pg_catalog.clock_timestamp());"), original);
     assert.equal((await rows("select md5(replace(prosrc,chr(13),'')) h from pg_proc where oid='recebimento_continuidade_privado.ator_atual()'::regprocedure"))[0].h, '7ad9d06e7385955fad38bbd16da47977');
     assert.equal((await rows("select count(*)::integer n from pg_constraint where conrelid='recebimento_fronteira_lab.intencoes'::regclass and confrelid in('auth.users'::regclass,'auth.sessions'::regclass)"))[0].n, 0);
   });
@@ -167,7 +171,7 @@ if (process.argv.includes('--emit-fixture')) {
     await deny(() => rows('select public.conferir_recebimento_item($1,$2,1,1)', [ids.rec, ids.item]));
   });
   it('6args cria/continua e cadeia2deltas mesmatransacao passaDEFERRED', async () => {
-    assert.equal((await rpc()).efeito_novo, true); await clock(corte); assert.equal((await rpc(id(20))).efeito_novo, true);
+    assert.equal((await rpc()).recibo.efeito_novo, true); await clock(corte); assert.equal((await rpc(id(20))).recibo.efeito_novo, true);
     await db.exec('set constraints all immediate'); const s = await state(); assert.equal(s['recebimento_fronteira_lab.intencoes'].length, 0);
     assert.equal(s['recebimento_continuidade_privado.comandos'].length, 2);
   });
@@ -176,7 +180,7 @@ if (process.argv.includes('--emit-fixture')) {
     await db.exec('set constraints all immediate');
   });
   it('getter/replay preservam fato semnovoTicket', async () => {
-    await rpc(); await clock(corte); const before = await state(); assert.equal((await rpc()).efeito_novo, false);
+    await rpc(); await clock(corte); const before = await state(); assert.equal((await rpc()).recibo.efeito_novo, false);
     assert.deepEqual(await state(), before);
   });
   it('receiptdeTXanteriornaoautorizaDMLcacheouvolume e replaycontinuafactual', async () => {
@@ -186,7 +190,7 @@ if (process.argv.includes('--emit-fixture')) {
       await marker();
       await deny(() => rows('update public.recebimento_itens set volumes_recebidos_total=1 where id=$1', [ids.item]));
       await deny(() => rows('update public.recebimento_item_volumes set qtd_recebida=qtd_recebida+1 where id=$1', [ids.vol]));
-      assert.equal((await rpc()).efeito_novo, false);
+      assert.equal((await rpc()).recibo.efeito_novo, false);
     } finally {
       await db.exec('rollback;reset role'); await db.close(); db = new Factory(); await db.exec(sqlFixture()); await db.exec('begin');
     }
@@ -216,8 +220,10 @@ if (process.argv.includes('--emit-fixture')) {
     await owner(`create function recebimento_fronteira_lab.fixture_dto() returns trigger language plpgsql as $$begin new.resultado:=jsonb_set(new.resultado,'{item_status}','"concluido"'::jsonb);return new;end$$;create trigger fixture_dto before insert on recebimento_continuidade_privado.comandos for each row execute function recebimento_fronteira_lab.fixture_dto()`);
     await deny(async () => { await prepare(); await marker(); await rows('select public.conferir_recebimento_item($1,$2,1,1)', [ids.rec, ids.item]); }, 'PT409');
   });
-  it('preparacaochamadadiretamentenaoprovaWrapper: efeito+cachevalidosaceitam', async () => {
+  it('preparacao direta nao prova wrapper: cadeia completa com atividade valida aceita', async () => {
     await prepare(); await marker(); await rows('select public.conferir_recebimento_item($1,$2,1,1)', [ids.rec, ids.item]);
+    const ref=(await rows('select recebimento_fronteira_lab.capturar_referencia($1,$2,$3,$4,1,1) r',[ids.ctx,ids.cmd,ids.rec,ids.item]))[0].r;
+    await rows('update public.recebimentos set timer_rodando=true,timer_ultima_acao=$1,ultima_atividade_conferencia=$1 where id=$2',[ref,ids.rec]);
     await db.exec('set constraints all immediate'); assert.equal((await state())['recebimento_continuidade_privado.comandos'].length, 1);
   });
   for (const column of ['qtd_prevista','volume_numero']) it(`OLD/NEWvolume protege${column}`, async () => {
@@ -272,4 +278,102 @@ if (process.argv.includes('--emit-fixture')) {
   });
   it('modoaplicar503naoignoraresolvedor', async () => { await owner("select set_config('fixture.modo','aplicar',true)"); await deny(ordinary, 'PT503'); });
   it('novoctxforaCorte naominta nemcomcap', async () => { await clock(corte); await deny(rpc); });
+  const reference=async(cmd=ids.cmd,ctx=ids.ctx,delta=1)=>(await rows('select recebimento_fronteira_lab.capturar_referencia($1,$2,$3,$4,1,$5) r',[ctx,cmd,ids.rec,ids.item,delta]))[0].r;
+  const directEffect=async()=>{await prepare();await marker();await rows('select public.conferir_recebimento_item($1,$2,1,1)',[ids.rec,ids.item]);};
+  const applySimpleActivity=ref=>rows('update public.recebimentos set timer_rodando=true,timer_ultima_acao=$1,ultima_atividade_conferencia=$1 where id=$2',[ref,ids.rec]);
+  it('capturaRef sem intent/sem efeito/cache/novo receipt nao autoriza',async()=>{
+    await deny(reference);await prepare();await deny(reference);
+    await owner('delete from recebimento_fronteira_lab.intencoes');await directEffect();const ref=await reference();await deny(reference);
+    await applySimpleActivity(ref);await db.exec('set constraints all immediate');
+  });
+  it('oldreceipt apos clearcaps nao reabre uma referencia',async()=>{
+    await rpc();await db.exec('set constraints all immediate;set constraints all deferred');await prepare();await deny(reference);await owner('delete from recebimento_fronteira_lab.intencoes');
+  });
+  it('GUCforjado de horario nao troca referencia privada nem novo envelope A',async()=>{
+    await owner("select set_config('recebimento_fronteira.referencia','2030-01-01T00:00:00Z',true);select set_config('recebimento_continuidade.instante','2030-01-01T00:00:00Z',true)");
+    const r=await rpc();assert.deepEqual(Object.keys(r).sort(),['pausa_criada','recibo']);assert.equal(Object.keys(r.recibo).length,10);assert.equal(Object.keys(r.recibo.resultado).length,4);
+    const p=(await state())['public.recebimentos'][0].r;assert.equal(Date.parse(p.ultima_atividade_conferencia),Date.parse(antes));assert.equal(r.pausa_criada,null);
+  });
+  it('ref nao aceita outra identidade/AuthSID ou parametros de outro comando',async()=>{
+    await directEffect();await deny(()=>reference(id(99)));await owner(`select set_config('request.jwt.claims','${claims({session_id:id(99)})}',true)`);await deny(reference);
+  });
+  it('pai fullOLD alterado depois do receipt invalida capturaRef e rollback',async()=>{
+    await directEffect();await rows("update public.recebimentos set obs='alterado' where id=$1",[ids.rec]);await deny(reference);
+  });
+  it('ref sem atividade completa nao passa DEFERRED',async()=>{await deny(async()=>{await directEffect();await reference();await db.exec('set constraints all immediate');},'PT409');});
+  it('ref com atividade errada nao passa NEW exato mesmo dentro da janela',async()=>{
+    await directEffect();const ref=await reference();await deny(()=>rows('update public.recebimentos set timer_rodando=true,timer_ultima_acao=$1,ultima_atividade_conferencia=$1,timer_segundos_totais=1 where id=$2',[ref,ids.rec]));await applySimpleActivity(ref);await db.exec('set constraints all immediate');
+  });
+  it('referencia nao reutilizavel apos atividade; novo comando usa nova cap',async()=>{
+    await directEffect();const ref=await reference();await applySimpleActivity(ref);await deny(reference);await clock(corte);await rpc(id(44));await db.exec('set constraints all immediate');assert.equal((await state())['recebimento_fronteira_lab.intencoes'].length,0);
+  });
+  const setOldActivity=()=>owner(`update public.recebimentos set timer_rodando=true,timer_segundos_totais=17,timer_ultima_acao='2026-12-09T19:59:59Z',ultima_atividade_conferencia='2026-12-09T19:59:59Z'`);
+  it('A valid6 com timer/pausa foraCorte preserva2DTO e replay/getter sematividade',async()=>{
+    await setOldActivity();await rpc();await clock('2026-12-09T21:20:00Z');const r=await rpc(id(45));assert.equal(Object.keys(r.pausa_criada).length,12);assert.equal(r.pausa_criada.status,'pendente');assert.equal(r.pausa_criada.duracao_pausa_segundos,901);
+    const before=await state();await clock('2026-12-09T23:59:59Z');assert.deepEqual(await rpc(id(45)),{recibo:{...r.recibo,efeito_novo:false},pausa_criada:null});
+    const getter=(await rows('select public.consultar_comando_delta_recebimento($1,$2,$3,$4,1,1) r',[ids.ctx,id(45),ids.rec,ids.item]))[0].r;assert.deepEqual(getter,{...r.recibo,efeito_novo:false});assert.deepEqual(await state(),before);await db.exec('set constraints all immediate');
+  });
+  it('resposta perdida reconcilia somente receipt: nao cria referencia/atividade nova',async()=>{
+    const r=await rpc();const before=await state();await clock(corte);const getter=(await rows('select public.consultar_comando_delta_recebimento($1,$2,$3,$4,1,1) r',[ids.ctx,ids.cmd,ids.rec,ids.item]))[0].r;assert.deepEqual(getter,{...r.recibo,efeito_novo:false});assert.deepEqual(await state(),before);
+  });
+  it('pausa conflitante ja revisada nao duplica nem reabre decisao',async()=>{
+    await setOldActivity();await owner(`insert into public.recebimento_pausas(recebimento_id,ultima_atividade,inicio_pausa,fim_pausa,duracao_pausa_segundos,status,decisao) values('${ids.rec}','2026-12-09T19:59:59Z','2026-12-09T20:04:59Z','2026-12-09T20:05:59Z',60,'revisado','trabalhando')`);const r=await rpc();assert.equal(r.pausa_criada.status,'revisado');assert.equal(r.pausa_criada.decisao,'trabalhando');await db.exec('set constraints all immediate');
+  });
+  for(const [kind,code] of [['pausa_null','P0001'],['timer_null','P0001'],['pausa_tamper','PT403'],['timer_tamper','PT409']])it(`falha ${kind} rollback de TODA cadeia A`,async()=>{
+    await setOldActivity();const table=kind.startsWith('timer')?'recebimentos':'recebimento_pausas',op=table==='recebimentos'?'update':'insert';
+    const body=kind.endsWith('null')?'return null;':kind==='pausa_tamper'?"new.status:='revisado';new.decisao:='trabalhando';return new;":"new.obs:='alterado';return new;";
+    await owner(`create function recebimento_fronteira_lab.fixture_falha_a() returns trigger language plpgsql as $$begin ${body}end$$;create trigger z_fixture_falha_a before ${op} on public.${table} for each row execute function recebimento_fronteira_lab.fixture_falha_a()`);
+    await deny(async()=>{await rpc();await db.exec('set constraints all immediate');},code);
+  });
+  it('pausa ou timer RLS negado nao deixam delta/receipt/cache parcial',async()=>{
+    await setOldActivity();await owner("create policy fixture_pausa_deny on public.recebimento_pausas as restrictive for insert to authenticated with check(false)");await deny(rpc,'42501');
+  });
+  for(const op of ['insert','update','delete'])it(`pausa ${op} foraCorte nao herda ctx/GUC`,async()=>{
+    await setOldActivity();await rpc();await clock(corte);await marker();
+    if(op==='insert')await deny(()=>rows("insert into public.recebimento_pausas(recebimento_id,ultima_atividade,inicio_pausa,fim_pausa,duracao_pausa_segundos) values($1,'2026-12-09T10:00Z','2026-12-09T10:05Z','2026-12-09T10:20Z',900)",[ids.rec]));
+    else if(op==='update')await deny(()=>rows("update public.recebimento_pausas set status='revisado',decisao='trabalhando' where recebimento_id=$1",[ids.rec]));
+    else {await owner('create policy fixture_delete_permissive on public.recebimento_pausas for delete to authenticated using(true)');await deny(()=>rows('delete from public.recebimento_pausas where recebimento_id=$1',[ids.rec]));}
+  });
+  for(const patch of [{duracao_pausa_segundos:1},{status:'revisado',decisao:'trabalhando'},{created_at:'2000-01-01T00:00:00Z'},{periodo_trabalhado_inicio:'2026-12-09T20:10:00Z'}])it(`INSERT pausa fora cap: ${Object.keys(patch)}`,async()=>{
+    await setOldActivity();await directEffect();const ref=await reference();const fields={recebimento_id:ids.rec,ultima_atividade:'2026-12-09T19:59:59Z',inicio_pausa:'2026-12-09T20:04:59Z',fim_pausa:ref,duracao_pausa_segundos:3300,...patch};
+    await deny(()=>rows(`insert into public.recebimento_pausas(${Object.keys(fields).join(',')})values(${Object.keys(fields).map((_,i)=>'$'+(i+1)).join(',')})`,Object.values(fields)));
+  });
+  it('timer RLS0rows depois do receipt reverte toda cadeia A',async()=>{
+    await setOldActivity();await owner("create function public.fixture_timer_rls() returns boolean language sql security definer set search_path='' as $$select not exists(select 1 from recebimento_continuidade_privado.comandos)$$;create policy fixture_timer_deny on public.recebimentos as restrictive for update to authenticated using(public.fixture_timer_rls())");await deny(rpc,'P0001');
+  });
+
+  for(const change of ["timer_rodando=false","timer_segundos_totais=1","ultima_atividade_conferencia='2030-01-01'","timer_ultima_acao='2030-01-01'","obs='x'","status='fechado'"])it(`fullNEWparent exige somente atividade A: ${change}`,async()=>{
+    await directEffect();const ref=await reference();const fields=['timer_rodando=true','timer_ultima_acao=$1','ultima_atividade_conferencia=$1'].filter(x=>x.split('=')[0]!==change.split('=')[0]);fields.push(change);await deny(()=>rows(`update public.recebimentos set ${fields.join(',')} where id=$2`,[ref,ids.rec]));
+  });
+  it('atividade do primeiro comando precisa concluir antes de capturarRef do segundo',async()=>{
+    await directEffect();await reference();await prepare(id(70));await marker(id(70));await rows('select public.conferir_recebimento_item($1,$2,1,1)',[ids.rec,ids.item]);await deny(()=>reference(id(70)));
+  });
+  it('sem overload hora caller e sem EXECcalc/checks/privatetables',async()=>{
+    await deny(()=>rows('select recebimento_fronteira_lab.capturar_referencia($1,$2,$3,$4,1,1,now())',[ids.ctx,ids.cmd,ids.rec,ids.item]),'42883');
+    await deny(()=>rows("select recebimento_fronteira_lab.calcular_atividade('{}',now())"),'42501');await deny(()=>rows('update recebimento_fronteira_lab.intencoes set referencia=now()'),'42501');
+  });
+  const clockMs='2026-12-09T20:59:59.789Z',backMs=ms=>new Date(Date.parse(clockMs)-ms).toISOString();
+  const timerCases=[
+    ...[0,299999,300000,300001,899999,900000,900001,3600000].map(gap=>({name:'gap'+gap,run:true,total:17,start:backMs(gap+13123),last:backMs(gap)})),
+    ...[{name:'pausado',run:false,total:17,start:backMs(3600000),last:backMs(3600000)},
+      {name:'semMarcas',run:false,total:null,start:null,last:null},{name:'rodandoSemInicio',run:true,total:null,start:null,last:backMs(3600000)},
+      {name:'semUltima',run:true,total:0,start:backMs(3600000),last:null},{name:'inicioPosLimite',run:true,total:7,start:backMs(0),last:backMs(3600000)},
+      {name:'futuro',run:true,total:7,start:backMs(-2000),last:backMs(-1000)},{name:'totalNull',run:true,total:null,start:backMs(3600000),last:backMs(3600000)},
+      {name:'booleanNull',run:null,total:null,start:backMs(3600000),last:backMs(3600000)}],
+    ...['790999','789999','788999'].flatMap(micro=>[5,15].map(min=>({name:`micro${min}-${micro}`,run:true,total:9,start:`2026-12-09T20:${min===5?'54':'44'}:59.${micro}Z`,last:`2026-12-09T20:${min===5?'54':'44'}:59.${micro}Z`}))),
+  ];
+  for(const e of timerCases)it(`A+checador privado paridade5/15/ms: ${e.name}`,async()=>{
+    await db.exec('reset role');await rows('update public.recebimentos set timer_rodando=$1,timer_segundos_totais=$2,timer_ultima_acao=$3,ultima_atividade_conferencia=$4',[e.run,e.total,e.start,e.last]);await db.exec('set role authenticated');await clock(clockMs);
+    const r=await rpc();assert.equal(r.recibo.efeito_novo,true);await db.exec('set constraints all immediate');const s=await state();assert.equal(s['recebimento_fronteira_lab.intencoes'].length,0);const p=s['public.recebimentos'][0].r;assert.equal(Date.parse(p.ultima_atividade_conferencia),Date.parse(clockMs));
+    assert.equal(r.pausa_criada!==null,e.last!==null&&Date.parse(clockMs)-Date.parse(e.last)>900000);
+  });
+
+  for(const phase of ['unusedcap','receipt_cache_ref_sem_atividade'])it(`COMMIT real nega ${phase} e rollback integral`,async()=>{
+    const before=await state();
+    try {
+      if(phase==='unusedcap')await prepare();else{await directEffect();await reference();}
+      await assert.rejects(()=>db.exec('commit'),e=>e.code==='PT409');assert.deepEqual(await state(),before);
+    } finally {await db.exec('rollback;reset role');await db.close();db=new Factory();await db.exec(sqlFixture());await db.exec('begin');}
+  });
+
 });

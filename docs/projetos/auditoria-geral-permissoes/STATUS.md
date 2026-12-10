@@ -91,7 +91,17 @@ CON005continuaPARCIAL: timer/cache/SKU prévios e writerslegados fora da transa�
 
 ## Disputa cancelar/finalizar
 
-CAScancelar974739d96/origem920d173a6 integrado, doisarquivos. UPDATE exige estadoaberto e retornoid; se finalização vencer,0row retorna400legado sem sobrescrever status/datafim ou declarar sucesso. Auth/cap/client/preflight/500escrita intactos. Executor106/0incluindo13novos,TSescopado/lint0 e peerRO0; Rootvalidafocais/TS/lint/build nafontefinal. SemSQLouPRODnovo. Concorrência demonstrada por fixturePostgREST, não duas sessões nativas; demaiswriterspermanecemfora. [Prova](verificacoes-cancelar-cas-d026.json).
+CAScancelar974739d96/origem920d173a6 integrado, doisarquivos. UPDATE exige estadoaberto e retornoid; se finalização vencer,0row retorna400legado sem sobrescrever status/datafim ou declarar sucesso. Auth/cap/client/preflight/500escrita intactos. Executor106/0incluindo13novos,TSescopado/lint0 e peerRO0; Rootaprovou208focais/0/0em4arquivos,TypeScript0/lint0erros0avisosdoisarquivos/buildcompleto0 nafonte974739d96. Geral anteriora78/6.498 cobre o restante; não chamar isso de nova geral6498 nafonte974. SemSQLouPRODnovo. Concorrência demonstrada por fixturePostgREST, não duas sessões nativas; demaiswriterspermanecemfora. [Prova](verificacoes-cancelar-cas-d026.json).
+
+## Retomada segura da rodada
+
+Tudo integrado foi commitado e enviado à branch da PR#4, mantida Draft/deploymentbloqueado. Produção continua main51b41f142/A3 e novepacotes; nenhuma publicação crítica adicional. DEV recebeu somente a13ªmigrationcontrolada20261210130223, sem dados comerciais. Ensaios Auth encerrados/identidades removidas/servidor3251próprioparado e limpezaindependente0. As fontes QA são explícitas: geral a78/6.498/0/8 e incremento974/208focais+TS/lint/build; não somar nem atribuir uma bateria a outroSHA.
+
+Ordem de retomada autorizada:
+1. Consumidor operacional de horários: ligar aceite persistido de comando real/ator/sessão/entidade/etapa/revisão às janelas de perfil OU ampliação, com conclusão após corte, invalidações e cron/guard compatíveis. Não considerar GET, página ou objeto cliente como início. O protótipo SQL/adapter SAMEJWT não são consumidores publicados.
+2. Recebimento: homologação positiva com operador DEV legitimamente autorizado e concorrência nativa de finalização/cancelamento; manter A6whitelist e constraint manual divergente intactas. Coordenar writers de timer/item/reset/inatividade e recuperação de resposta perdida/efeitos externos; não transformar best-effort ou repetir Sheets sem contrato.
+3. Somente então preparar pacote independente com basePRODfresh, SQLrevisado/ensaio, compatibilidade, rollback e pós-monitoramento próprios. Nenhum pacote crítico deste checkpoint aprovado para PROD.
+4. Conservar revisão da ativação funcional dos funcionários com o responsável. As decisõesD026járesolvidas não devem ser reabertas como aprovação técnica.
 
 ## Próximos passos
 

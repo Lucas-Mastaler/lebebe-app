@@ -42,6 +42,12 @@ Recorte integrado a78c144d9/origem0e6639070: quatroarquivos, INVOKER/ACLauthenti
 
 CON005continuaPARCIAL: timer/cache/SKU prévios e writerslegados fora da transação, sem outbox/idempotência global. Concorrência nativa/recuperação de resposta perdida e positivo Matic legítimo seguem gates; não ampliarwhitelist nem alterarconta real. Reversãoapp mantém função aditiva semuso, semreabrir recebimentos/restaurar dados.
 
+## Último incremento e estado de retomada
+
+CAScancelar974739d96 impede sobrescrever fechamento que venceu a disputa;13casosnovos, peer0 e Root208focais/0/0,TS0/lint0/buildcompleto0 aprovados. Geral6.498 é dafontea78 anterioraestesdoisarquivos; não somar baterias. [ProvaCAS](verificacoes-cancelar-cas-d026.json).
+
+PermaneceEMEXECUÇÃO, com commits enviados àPR#4Draft. HoráriosAPI homologado14HTTP/4audits/cleanup0; falta consumidor operacional com continuidade real. Fechamento+pendência eCAScancelar implementados/testados, SQLpreparadoDEV; faltam positivoMaticlegítimo, concorrêncianativa e coordenação doswriters/recuperação. Semativaçãofuncionários ou nova publicaçãoPROD; aplicaçãoantiga compatívelcom funçãoDEVaditiva, sem restauração/reabertura.
+
 ## Pendências reais e próximos passos
 
 - Integrar e homologar consumidores de horário/sessão e seu início persistido por comando real. A UI preparatória já passou QA local, mas fixtures não homologam sessão/ator/RPC reais nem continuidade fora do horário. Preservar conclusões legítimas e impedir novos inícios fora da janela.

@@ -62,6 +62,56 @@
   },
   "primaryIntegration": "974739d96",
   "originProofSHA256": "2074b362c875168fdbb1c1c6d028e6b45f2d0ef5fd25d4e71810a0e43b8edcdf",
-  "rootChecks": "focais/typecheck/lint/build em execucao",
+  "rootChecks": {
+    "source": "974739d960f2923623124d662633127196b6148b",
+    "checks": [
+      {
+        "name": "focal",
+        "exit": 0,
+        "log": ".env.d026-cancelar-cas-focal.log"
+      },
+      {
+        "name": "lint",
+        "exit": 0,
+        "log": ".env.d026-cancelar-cas-lint.log"
+      },
+      {
+        "name": "typecheck",
+        "exit": 0,
+        "log": ".env.d026-cancelar-cas-typecheck.log"
+      },
+      {
+        "name": "build",
+        "exit": 0,
+        "log": ".env.d026-cancelar-cas-build.log"
+      }
+    ],
+    "focal": {
+      "passed": 208,
+      "failed": 0,
+      "skipped": 0,
+      "files": 4,
+      "includes": [
+        "cancelar13",
+        "finalizar53",
+        "SQL49",
+        "maticAuthCallers93"
+      ]
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 0,
+      "files": 2
+    },
+    "evidenceHashes": {
+      ".env.d026-cancelar-cas-qa.json": "34aa80965bbfae1d5423f77230dc1f9e5bc47e9605b8eca6a65e5a2a39238f15",
+      ".env.d026-cancelar-cas-geral.json": "454edd0b808739d907a707e027d0c5e8fabd36ac3bc9b56d2b77494f4f74dfd5",
+      ".env.d026-cancelar-cas-lint.json": "2ff74a9fdfe536f59b2c8b27f9214a6f14cc57be88083f1d8d3315a4c9b7ef39",
+      ".env.d026-cancelar-cas-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      ".env.d026-cancelar-cas-build.log": "d55050853bdbc838a5115381864489c30a0316aeba6363b0c2fdf6789e54fc5c"
+    },
+    "fullGeneralReference": "a78c144d90b0045a3f31c2195b69243016ec61d9:6498/0/8; current diff onlycancelar2paths",
+    "nativeConcurrency": false
+  },
   "productionPublished": false
 }

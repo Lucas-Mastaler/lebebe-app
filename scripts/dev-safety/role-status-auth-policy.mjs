@@ -13,7 +13,7 @@ export const A7_PROJECT = 'lwsahhiivxewvwlctppx';
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const object = v => v && typeof v === 'object' && !Array.isArray(v);
 const keys = (v, expected) => object(v) && Object.keys(v).sort().join(',') === expected;
-const stages = ['PREPARADO', 'AUTH_PENDENTE', 'AUTH_PRONTO', 'HTTP_EM_CURSO', 'RECONCILIAR', 'HTTP_CONFIRMADO', 'CLEANUP_ONLY', 'AUTH_LIMPO'];
+const stages = ['PREPARADO', 'AUTH_PENDENTE', 'AUTH_PRONTO', 'HTTP_EM_CURSO', 'RECONCILIAR', 'HTTP_CONFIRMADO', 'CLEANUP_ONLY', 'AUTH_LIMPO', 'ANON_DIAGNOSTICO'];
 export const roleStatusAuthModePresent = (env = process.env) => Object.hasOwn(env, ROLE_STATUS_AUTH_FLAG);
 export function roleStatusAuthEnvironmentValid(env = process.env) {
   return env[ROLE_STATUS_AUTH_FLAG] === ROLE_STATUS_AUTH_FILE && env.NODE_ENV === 'development'
@@ -45,6 +45,17 @@ export function roleStatusAuthScopeValid(scope, now = Date.now(), cleanup = fals
     && typeof a.authDeleted === 'boolean' && ['reservado', 'pendente', 'confirmado', 'incerto', 'limpo'].includes(a.generation)
     && (!a.authDeleted || a.authCreated) && (!a.authCreated || ['confirmado', 'limpo'].includes(a.generation))
     && (a.kind !== 'alvo' || (!a.authCreated && !a.authDeleted && a.generation === 'reservado')))) return false;
+  // Escopo consumido pelo diagnóstico nunca volta a autorizar Auth, RPC ou cleanup.
+  if (Object.hasOwn(scope, 'anonDiagnostic') && scope.stage !== 'ANON_DIAGNOSTICO') return false;
+  if (scope.stage === 'ANON_DIAGNOSTICO') {
+    const d = scope.anonDiagnostic;
+    if (!roleStatusAnonPrerequisitesValid(scope, now) || !keys(d, 'completed,pendingStep,results,startedAt')
+      || !Number.isSafeInteger(d.startedAt) || d.startedAt < scope.createdAt || d.startedAt > now
+      || typeof d.completed !== 'boolean' || ![null, 'anon_role', 'anon_status'].includes(d.pendingStep)
+      || !Array.isArray(d.results) || d.results.length > 2
+      || !d.results.every(r => keys(r, 'accepted,expected,status,step') && ['anon_role', 'anon_status'].includes(r.step)
+        && Number.isInteger(r.status) && r.status >= 100 && r.status <= 599 && r.expected === 401 && r.accepted === (r.status === 401))) return false;
+  }
   return ['kind', 'operationalId', 'authId', 'email'].every(k => new Set(scope.actors.map(a => a[k])).size === 3)
     && !scope.actors.some(a => scope.actors.some(b => a.operationalId === b.authId));
 }
@@ -54,6 +65,12 @@ export function roleStatusPreflightValid(scope, now = Date.now()) {
     && typeof p.baselineUsersHash === 'string' && /^[a-f0-9]{32}$/.test(p.baselineUsersHash)
     && Number.isSafeInteger(p.otherActiveSuperadmins) && p.otherActiveSuperadmins > 0 && p.moduleId === A7_MODULE
     && Number.isSafeInteger(p.checkedAt) && p.checkedAt <= now && p.checkedAt > now - 300_000;
+}
+export function roleStatusAnonPrerequisitesValid(scope, now = Date.now()) {
+  return scope?.setupConfirmed === false && roleStatusPreflightValid(scope, now)
+    && scope.preflight.publicCollisions === 0 && scope.preflight.authCollisions === 0 && scope.preflight.auditCollisions === 0
+    && Array.isArray(scope.httpResults) && scope.httpResults.length === 0 && scope.httpOutcome === 'nao_executado'
+    && Array.isArray(scope.actors) && scope.actors.every(a => a.authCreated === false && a.authDeleted === false && a.generation === 'reservado');
 }
 function headersFor(url, options, env, user = false) {
   const h = new Headers(options.headers ?? {}), allowed = ['apikey', 'authorization', 'content-type', 'accept', 'x-client-info', 'content-profile', 'accept-profile', 'x-supabase-api-version'];
@@ -80,6 +97,20 @@ export function roleStatusAuthRequestAllowed(url, options, env = process.env, no
     || url.username || url.password || url.hash) return false;
   const method = String(options.method ?? 'GET').toUpperCase();
   const sa = s.actors.find(a => a.kind === 'sa'), common = s.actors.find(a => a.kind === 'comum'), target = s.actors.find(a => a.kind === 'alvo');
+  // Branch terminal: jamais chega às permissões remotas/SDK do ensaio autenticado.
+  if (s.stage === 'ANON_DIAGNOSTICO') {
+    const d = s.anonDiagnostic;
+    if (d.completed || url.origin !== A7_ORIGIN || method !== 'PATCH' || url.search) return false;
+    const h = new Headers(options.headers ?? {});
+    if ([...h.keys()].sort().join(',') !== 'content-type,user-agent,x-forwarded-for'
+      || h.get('content-type') !== 'application/json' || h.get('user-agent') !== A7_UA || h.get('x-forwarded-for') !== A7_IP) return false;
+    try {
+      const b = JSON.parse(options.body);
+      if (d.pendingStep === 'anon_role' && d.results.length === 0) return url.pathname === `/api/superadmin/usuarios/${target.operationalId}/role` && keys(b, 'role') && b.role === 'superadmin';
+      return d.pendingStep === 'anon_status' && d.results.length === 1 && d.results[0].step === 'anon_role' && d.results[0].accepted
+        && url.pathname === `/api/superadmin/usuarios/${target.operationalId}/status` && keys(b, 'ativo') && b.ativo === false;
+    } catch { return false; }
+  }
   if (!cleanup && (!roleStatusPreflightValid(s, now) || !s.setupConfirmed)) return false;
   if (url.origin === A7_ORIGIN && !cleanup) {
     if (s.stage !== 'HTTP_EM_CURSO' || method !== 'PATCH' || url.search

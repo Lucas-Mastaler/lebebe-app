@@ -8,7 +8,7 @@ import { randomUUID } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import {
   A7_COMMIT, A7_TREE, A7_MODULE, A7_ORIGIN, A7_PROJECT, A7_IP, A7_UA,
-  ROLE_STATUS_AUTH_FILE, ROLE_STATUS_AUTH_FLAG, roleStatusAuthScopeValid, roleStatusPreflightValid, roleStatusScopeHash,
+  ROLE_STATUS_AUTH_FILE, ROLE_STATUS_AUTH_FLAG, roleStatusAuthScopeValid, roleStatusPreflightValid, roleStatusScopeHash, roleStatusAnonPrerequisitesValid,
 } from '../dev-safety/role-status-auth-policy.mjs';
 
 const sourceRoot = fileURLToPath(new URL('../../', import.meta.url));
@@ -107,6 +107,36 @@ async function carregarGuard(candidate) {
   await import(registerUrl);
   if (globalThis.__lebebeA7GuardModule !== registerUrl) throw Error('guard_esm_nao_confirmado');
   return import(pathToFileURL(path.join(dir, 'synthetic-policy.mjs')).href);
+}
+export async function diagnosticarAnonimo(scope, persistir, request = globalThis.fetch) {
+  if (typeof persistir !== 'function' || scope.stage !== 'PREPARADO' || Object.hasOwn(scope, 'anonDiagnostic')
+    || !roleStatusAuthScopeValid(scope) || !roleStatusAnonPrerequisitesValid(scope)) throw Error('anon_preflight_ou_estado_nao_confirmado');
+  scope.stage = 'ANON_DIAGNOSTICO';
+  scope.anonDiagnostic = { startedAt: Date.now(), completed: false, pendingStep: 'anon_role', results: [] };
+  // Consumir ANTES do transporte; interrupção/timeout não permite invocar a fase novamente.
+  persistir(scope);
+  const target = scope.actors.find(a => a.kind === 'alvo');
+  let fase = 'http_fetch', falha = null;
+  try {
+    for (const [step, kind, body] of [['anon_role', 'role', { role: 'superadmin' }], ['anon_status', 'status', { ativo: false }]]) {
+      scope.anonDiagnostic.pendingStep = step; persistir(scope);
+      fase = 'http_fetch';
+      const response = await request(`${A7_ORIGIN}/api/superadmin/usuarios/${target.operationalId}/${kind}`, {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json', 'user-agent': A7_UA, 'x-forwarded-for': A7_IP },
+        body: JSON.stringify(body), signal: AbortSignal.timeout(30_000),
+      });
+      fase = 'http_json'; await response.json();
+      scope.anonDiagnostic.results.push({ step, status: response.status, expected: 401, accepted: response.status === 401 });
+      persistir(scope);
+      fase = 'http_result';
+      if (response.status !== 401) throw Error('http_resultado_divergente');
+    }
+  } catch (error) { falha = diagnosticoFalhaControlado(error, fase); }
+  finally {
+    scope.anonDiagnostic.pendingStep = null; scope.anonDiagnostic.completed = true; persistir(scope);
+  }
+  return { etapa: scope.stage, resultados: scope.anonDiagnostic.results, diagnosticoFalha: falha,
+    confirmado: !falha && scope.anonDiagnostic.results.length === 2, authCriados: 0, setupExecutado: false, escopoConsumido: true };
 }
 async function executar(candidate, scope, file, cleanupOnly) {
   if (process.env[ROLE_STATUS_AUTH_FLAG] !== ROLE_STATUS_AUTH_FILE) throw Error('flag_exclusiva_ausente');
@@ -216,10 +246,10 @@ async function executar(candidate, scope, file, cleanupOnly) {
 export async function main(args = process.argv.slice(2)) {
   const [phase, candidateArg] = args;
   if (phase === '--help') {
-    console.log('Root: --preparar|--confirmar-preflight|--confirmar-setup|--render-sql|--executar|--cleanup-only CHECKOUT_A7. Sem servidor automatico. Copiar guardFiles para node_modules/.cache/a7-role-status-auth/scripts/dev-safety; mesmo modulo ESM runner/preload. Preflight/setup/cleanup SQL exclusivos DEV via Root. Resposta perdida: reconciliar, nunca replay.');
+    console.log('Root: --preparar|--confirmar-preflight|--diagnosticar-anonimo|--confirmar-setup|--render-sql|--executar|--cleanup-only CHECKOUT_A7. Diagnostico anonimo exige preflight RO, sem setup/Auth, e consome o escopo. Sem servidor automatico. Copiar guardFiles para node_modules/.cache/a7-role-status-auth/scripts/dev-safety; mesmo modulo ESM runner/preload. Preflight/setup/cleanup SQL exclusivos DEV via Root. Resposta perdida: reconciliar, nunca replay.');
     return;
   }
-  if (!['--preparar', '--confirmar-preflight', '--confirmar-setup', '--render-sql', '--executar', '--cleanup-only'].includes(phase) || args.length !== 2) throw Error('fase_ou_argumentos_invalidos');
+  if (!['--preparar', '--confirmar-preflight', '--diagnosticar-anonimo', '--confirmar-setup', '--render-sql', '--executar', '--cleanup-only'].includes(phase) || args.length !== 2) throw Error('fase_ou_argumentos_invalidos');
   const candidate = confirmarCandidato(candidateArg), file = path.join(candidate, ROLE_STATUS_AUTH_FILE);
   if (phase === '--preparar') {
     if (fs.existsSync(file)) throw Error('manifesto_ja_existe_nao_sobrescrever');
@@ -239,6 +269,16 @@ export async function main(args = process.argv.slice(2)) {
     scope.preflight = receipt;
     if (!roleStatusPreflightValid(scope) || receipt.publicUsersCreated !== 3 || receipt.authUsers !== 0 || scope.stage !== 'PREPARADO') throw Error('recibo_setup_invalido');
     scope.setupConfirmed = true; salvar(file, scope); console.log(JSON.stringify({ etapa: 'SETUP_CONFIRMADO', scopeHash: roleStatusScopeHash(scope) })); return;
+  }
+  if (phase === '--diagnosticar-anonimo') {
+    const receipt = JSON.parse(fs.readFileSync(path.join(candidate, '.env.role-status-auth-preflight.json'), 'utf8'));
+    if (!isDeepStrictEqual(scope.preflight, receipt) || scope.stage !== 'PREPARADO'
+      || !roleStatusAnonPrerequisitesValid(scope)) throw Error('anon_preflight_ou_estado_nao_confirmado');
+    await carregarGuard(candidate);
+    const output = await diagnosticarAnonimo(scope, value => salvar(file, value));
+    fs.writeFileSync(path.join(candidate, '.env.role-status-auth-anon-result.json'), JSON.stringify(output, null, 2) + '\n');
+    console.log(JSON.stringify(output)); if (!output.confirmado) process.exitCode = 1;
+    return;
   }
   if (phase === '--render-sql') {
     const dir = path.join(candidate, '.env.role-status-auth-sql'); fs.mkdirSync(dir, { recursive: true });

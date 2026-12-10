@@ -2,6 +2,16 @@ import { exigirPermissaoRecebimento } from '@/lib/recebimento/permissoes-servido
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
+// UUID input/output equivalentes ao tipo PG: caixa, braces e hífens opcionais.
+// Inválido vira NULL para manter a prioridade de erros dentro da RPC sob lock.
+function uuidParaRpc(valor: unknown): string | null {
+  if (typeof valor !== 'string') return null
+  const raw = valor.startsWith('{') && valor.endsWith('}') ? valor.slice(1,-1) : valor
+  if (!/^[a-f0-9]{4}(?:-?[a-f0-9]{4}){7}$/i.test(raw)) return null
+  const hex = raw.replaceAll('-','').toLowerCase()
+  return hex.slice(0,8)+'-'+hex.slice(8,12)+'-'+hex.slice(12,16)+'-'+hex.slice(16,20)+'-'+hex.slice(20)
+}
+
 // Normalização de Date mantém os formatos aceitos pelo helper legado.
 // É período editado, nunca fonte do relógio de atualização do banco.
 function periodoParaRpc(valor: unknown): string | null {
@@ -23,11 +33,12 @@ export async function PATCH(
   if (negativa) return negativa
 
   const { id, pausaId } = await params
+  const recebimentoUuid = uuidParaRpc(id), pausaUuid = uuidParaRpc(pausaId)
   const body = await request.json().catch(() => ({}))
   const supabase = await createClient()
 
   const { data, error } = await supabase.rpc('revisar_pausa_recebimento', {
-    p_recebimento:id, p_pausa:pausaId, p_decisao:typeof body.decisao === 'string' ? body.decisao : null,
+    p_recebimento:recebimentoUuid, p_pausa:pausaUuid, p_decisao:typeof body.decisao === 'string' ? body.decisao : null,
     p_inicio:periodoParaRpc(body.periodo_trabalhado_inicio), p_fim:periodoParaRpc(body.periodo_trabalhado_fim),
   })
   if (error) {
@@ -43,7 +54,7 @@ export async function PATCH(
     console.error('[RECEBIMENTO PAUSA] Decisão não confirmada', { code: /^[A-Z0-9]{5}$/.test(error.code ?? '') ? error.code : 'RPC_ERRO' })
     return NextResponse.json({ error:'Erro ao salvar a decisão.' }, { status:400 })
   }
-  if (!data || typeof data !== 'object' || Array.isArray(data) || data.id !== pausaId || data.recebimento_id !== id || data.status !== 'revisado') {
+  if (!recebimentoUuid || !pausaUuid || !data || typeof data !== 'object' || Array.isArray(data) || uuidParaRpc(data.id) !== pausaUuid || uuidParaRpc(data.recebimento_id) !== recebimentoUuid || data.status !== 'revisado') {
     return NextResponse.json({ error:'Erro ao salvar a decisão.' }, { status:400 })
   }
 

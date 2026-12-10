@@ -21,3 +21,8 @@ describe('controle manual atômico: só RPC INVOKER, Auth/cap antes',()=>{
  it.each([403,503])('Matic nega%d antescap/cliente/RPC',async status=>{vi.mocked(validateMaticUser).mockResolvedValue({authorized:false,status:status as 403|503,message:'indisponivel'});expect((await call({timer_rodando:true})).status).toBe(status);expect(exigirPermissaoRecebimento).not.toHaveBeenCalled();expect(createClient).not.toHaveBeenCalled();expect(rpc).not.toHaveBeenCalled()})
  it.each([403,503])('cap nega%d antesRPC',async status=>{vi.mocked(exigirPermissaoRecebimento).mockResolvedValue(Response.json({message:'negado'},{status}) as never);expect((await call({timer_rodando:true})).status).toBe(status);expect(createClient).not.toHaveBeenCalled();expect(rpc).not.toHaveBeenCalled()})
 })
+
+it.each(['ABCDEFAB-ABCD-4ABC-8DEF-ABCDEFABCDEA','{abcdefab-abcd-4abc-8def-abcdefabcdea}','abcdefababcd4abc8defabcdefabcdea','abcd-efab-abcd-4abc-8def-abcd-efab-cdea'])('UUID válidoPG %s conserva o mesmo alvo canonical',async pathId=>{
+ const r=await PATCH(new Request('https://example.invalid',{method:'PATCH',body:JSON.stringify({timer_rodando:true})}) as never,{params:Promise.resolve({id:pathId})});expect(r.status).toBe(200);expect(rpc).toHaveBeenCalledWith('controlar_timer_recebimento',{p_recebimento:'abcdefab-abcd-4abc-8def-abcdefabcdea',p_rodando:true})
+})
+it('UUIDparent inválido viraNULL e mantém404 antes campoausente',async()=>{rpc.mockResolvedValue({data:null,error:{code:'PT404',message:'recebimento_ausente'}});const r=await PATCH(new Request('https://example.invalid',{method:'PATCH',body:'{}'}) as never,{params:Promise.resolve({id:'bad'})});expect(r.status).toBe(404);expect(rpc).toHaveBeenCalledWith('controlar_timer_recebimento',{p_recebimento:null,p_rodando:null})})

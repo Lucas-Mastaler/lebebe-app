@@ -3,6 +3,16 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
 
+// UUID input/output equivalentes ao tipo PG: caixa, braces e hífens opcionais.
+// Inválido vira NULL para manter a prioridade de erros dentro da RPC sob lock.
+function uuidParaRpc(valor: unknown): string | null {
+  if (typeof valor !== 'string') return null
+  const raw = valor.startsWith('{') && valor.endsWith('}') ? valor.slice(1,-1) : valor
+  if (!/^[a-f0-9]{4}(?:-?[a-f0-9]{4}){7}$/i.test(raw)) return null
+  const hex = raw.replaceAll('-','').toLowerCase()
+  return hex.slice(0,8)+'-'+hex.slice(8,12)+'-'+hex.slice(12,16)+'-'+hex.slice(16,20)+'-'+hex.slice(20)
+}
+
 // PATCH /api/recebimento/[id]/timer - update timer state
 export async function PATCH(
   request: NextRequest,
@@ -16,12 +26,13 @@ export async function PATCH(
   if (negativa) return negativa
 
   const { id } = await params
+  const recebimentoUuid = uuidParaRpc(id)
   const body = await request.json()
   const supabase = await createClient()
 
   // Uma TX: pai aberto sob lock, clock do banco e fórmula legada.
   const { data, error } = await supabase.rpc('controlar_timer_recebimento', {
-    p_recebimento: id, p_rodando: body.timer_rodando === undefined ? null : body.timer_rodando === true,
+    p_recebimento: recebimentoUuid, p_rodando: body.timer_rodando === undefined ? null : body.timer_rodando === true,
   })
   if (error) {
     const mensagens: Record<string, string> = { recebimento_fechado:'Recebimento já está fechado', campo_ausente:'Nenhum campo para atualizar' }
@@ -31,7 +42,7 @@ export async function PATCH(
     console.error('[RECEBIMENTO TIMER] Controle não confirmado', { code: /^[A-Z0-9]{5}$/.test(error.code ?? '') ? error.code : 'RPC_ERRO' })
     return NextResponse.json({ error:'Não foi possível confirmar o timer. Consulte o estado salvo antes de tentar novamente.' }, { status:503 })
   }
-  if (!data || typeof data !== 'object' || Array.isArray(data) || !Object.hasOwn(data,'timer_rodando') || !Number.isInteger(data.timer_segundos_totais)) {
+  if (!recebimentoUuid || !data || typeof data !== 'object' || Array.isArray(data) || !Object.hasOwn(data,'timer_rodando') || !Number.isInteger(data.timer_segundos_totais)) {
     return NextResponse.json({ error:'Não foi possível confirmar o timer. Consulte o estado salvo antes de tentar novamente.' }, { status:503 })
   }
 

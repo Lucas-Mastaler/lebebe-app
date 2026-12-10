@@ -1,0 +1,65 @@
+{
+  "decision": "D-030",
+  "state": "EM_EXECUCAO",
+  "environment": "DEV lwsahhiivxewvwlctppx PG17.12 + Next local127.0.0.1:3104",
+  "humanOperationalAcceptance": false,
+  "identity": {
+    "purpose": "HOMOLOGACAO MATIC DEV D030",
+    "authId": "fcfb931c-b0ee-4b2d-8c88-f453cbb00624",
+    "operationalId": "61c5cddd-664c-4604-87b4-c2bfa82fe506",
+    "profileId": "c722028d-039e-4e3a-9be0-e7aa1b986068",
+    "role": "user",
+    "modules": ["recebimento"],
+    "authMechanism": "admin.generateLink sem envio de email + verifyOtp + getUser reais; cookies e OTP somente RAM",
+    "createdExclusivelyForDev": true,
+    "employeeOrExistingTechnicalIdentityUsed": false,
+    "whitelistExpiresAt": "2026-12-11T03:42:09.078Z",
+    "cleanup": "PENDENTE ao finalizar homologacao"
+  },
+  "preflightMcp": {
+    "ownAuth": 0,
+    "ownOperational": 0,
+    "ownProfile": 0,
+    "otherAuthBaseline": 3,
+    "otherOperationalBaseline": 4,
+    "productionIdentityAbsent": true,
+    "productionWhitelistHash": "c9f4a3918604b6c7fb76fa7592b8973c"
+  },
+  "devWhitelist": {
+    "migration": "20261210214754_homologacao_matic_dev_d030_temporaria",
+    "source": "scripts/permissoes/sql/matic-homologacao-dev.sql",
+    "hash": "7daa0766c3c29d7880c8d5a7d78ff100",
+    "ownerAclSearchPathPreserved": true,
+    "privateReservationRls": true,
+    "authenticatedDirectSelect": false,
+    "gates": ["issuer DEV assinado", "Auth UID + email confirmados", "sessao propria presente e vigente", "ban", "cadastro ativo user", "perfil proprio ativo", "vinculo atual", "modulo ativo permitido", "expiracao da reserva"],
+    "operationalWhitelistPreserved": true,
+    "productionWrites": 0,
+    "firstReservationAttempt": "app_permissoes_homologacao recusou42501/alvo_homologacao_invalido; transacao revertida. Regra existente preservada; reserva Matic privada separada."
+  },
+  "localTests": {
+    "vitestWhitelistAndAuthAndProjection": {"passed":50,"failed":0},
+    "nodeSafetyAndPolicy": {"passed":10,"failed":0},
+    "sqlWhitelistPg175": {"tests":1,"assertedGateVariants":20,"failed":0,"fullDdlSourceExecuted":true},
+    "peerReview": "R03 independente: sem bloqueio material PROD; ajustes de RPC getter, wrappers e nfe_item_id incorporados."
+  },
+  "realAuthenticatedHttp": [
+    {"scenario":"login verifyOtp + getUser", "result":"OK"},
+    {"path":"/api/me/permissoes","status":200,"assertion":"perfil proprio, role user, apenas recebimento"},
+    {"path":"/api/recebimento","status":200,"assertion":"lista inicial vazia"},
+    {"path":"/recebimento","status":200,"assertion":"SSR autenticado; nao e QA visual"},
+    {"path":"/api/recebimento","method":"POST","status":201,"assertion":"criacao atomica com NF normal2x2volumes e NF OS"},
+    {"path":"/api/recebimento/2c7b39bb-f91a-4684-93a0-9477f01f2b16","status":200,"assertion":"notas, itens, SKU, localizacao, OS, total previsto6, recebido0"},
+    {"scenario":"timer iniciar","status":200,"assertion":"rodando true, instante do banco"},
+    {"scenario":"volume1 delta+1","status":200,"assertion":"recebido1/previsto4, cache e volume conferidos no retorno"},
+    {"scenario":"divergencia invalida falta","statuses":[400,500],"assertion":"fixture invalida recusada pelas constraints atuais; banco confirmou valores faltou/sobrou/avaria; nenhuma regra relaxada"}
+  ],
+  "fixtures": {
+    "marker":"homologacao-d030-cc0e59fe-e969-430a-9baf-e6ca1bc0d3dd",
+    "recebimentoId":"2c7b39bb-f91a-4684-93a0-9477f01f2b16",
+    "nfeIds":["9b413d75-c192-4111-9094-4f9d5ef0f8ff","6455ea20-6bce-46e2-aba1-161beec11fab"],
+    "itemId":"4cf4e5d3-76fd-4d03-88df-320c1d0023ad",
+    "sku":"HOMD030cc0e59fe"
+  },
+  "limits": ["Sem aceite humano", "Sem browser visual", "Sem efeitos comerciais em PROD", "Sem integrações externas reais", "Cenarios restantes ainda em execucao"]
+}

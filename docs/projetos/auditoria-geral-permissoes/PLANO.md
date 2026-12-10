@@ -2,6 +2,18 @@
 
 **Estado do planejamento:** DEFINIDO — D-021/D-022 em execução; publicação condicionada por pacote, permissões reais em legado.
 
+## Meta atual D-030 — R-01 a R-05
+
+- [x] Registrar autorização adicional DEV, conferir Git/worktrees/PR e PROD atual, reservar frentes independentes.
+- [x] Preparar identidade Auth Matic exclusiva, cadastro/perfil/módulo próprios, whitelist DEV temporária isolada e sessão normal real.
+- [ ] R-01: completar matriz autenticada (conferência, timer/pausas/revisão/reload/fecho/cancelamento, negações/revogação/corte/concorrência/resposta perdida), cleanup e limites de integrações/aceite humano.
+- [x] R-02 base: extrair LAB+A para migration definitiva, ensaiar111casosRoot, compatibilidade/reversão/nativo, aplicar DEV15106OFF e conferir pré/pós/negativas.
+- [ ] R-02 integração: capabilities próprias para controles/finalização e compatibilidade com outbox/writers; ensaiar e homologar DEV sem ativação operacional.
+- [ ] R-03: concluir consumidores HTTP/SQL/SSR/middleware/cron por ator/sessão/entidade e ampliar horários vigentes; manter revogação e impedir novos inícios após corte.
+- [ ] R-04: concluir writers concorrentes, outbox/recuperação/idempotência, falhas intermediárias e ordem externa sem replay incerto; mocks/sandboxes separados.
+- [ ] R-05: consolidar matriz92/revisão/checklist/ativação progressiva/reversão sem concessões reais; avaliar pacotes, executar gates finais e publicar somente os elegíveis.
+- [ ] Consolidar regressão pertinente/TS/lint/build, evidências por ambiente, limpeza, commits por finalidade e PR#4Draft/deploymentbloqueado.
+
 ## Encerramento desta rodada — D-029
 
 - [x] Registrar a fronteira aprovada: somente timer/pausas manuais, concorrência do Recebimento e horários/continuidade HTTP+banco já em implementação.

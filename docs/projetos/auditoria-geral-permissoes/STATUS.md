@@ -1,11 +1,23 @@
 # Status — Permissões, confiabilidade e desempenho
 
 Projeto: auditoria-geral-permissoes
-Estado: EM_EXECUCAO (projeto) — rodada D-029 ENCERRADA; piloto de continuidade desativado
+Estado: EM_EXECUCAO — meta delimitada R-01 a R-05 autorizada em D-030
 Atualizado: 10/12/2026 (São Paulo)
 PR: https://github.com/Lucas-Mastaler/lebebe-app/pull/4 — Draft
 Branch: codex/auditoria-geral-permissoes
 Worktree: C:/Users/lebeb/.codex/worktrees/lebebe-auditoria-documentacao
+
+## Retomada vigente D-030
+
+Pedido atual autoriza preparação autônoma da identidade Matic e homologação técnica exclusivamente DEV; aceite operacional humano e ativação de funcionários continuam reservados. D-029 é checkpoint encerrado, não bloqueio à meta atual. Três frentes em worktrees próprias (fronteira SQL, consumidores de continuidade, consistência/outbox), com integração e DDL remotos centralizados.
+
+- R-01 em execução: identidade Auth exclusiva, cadastro user, perfil próprio e somente Recebimento preparados; login normal Supabase, me/lista/SSR/detalhe200, criação201 e timer/delta200 reais. Reserva privada DEV com vigência e gates Auth/sessão/ativo/perfil/módulo, migration temporária14754; whitelist PROD preservada. Fixtures e identidade permanecem ativas somente durante ensaio e têm limpeza dirigida pendente. [Evidência](verificacoes-matic-dev-r01-d030.json).
+- R-02 base definitiva integrada e aplicada só DEV15106, OFFepoch1:111testes RootPG17.5/0,13cenários nativos prévios/12observações; pré/pós e três negativas MCP aprovados, outras funções preservadas. Extensões para controles/finalização ainda em implementação; não declarar aceite completo. [DEV](verificacoes-fronteira-dev-r02-d030.json).
+- R-03 middleware por GET/entidade e transporte SAMEJWT timer/pausa integrados;340dirigidos do recorte/TS/lint0, aguardando extensão SQL e homologação real. Cron permanece legado, sem skip global ou alegação de revogação por ban/unban.
+- R-04 outbox transacional integrada sob flag local DEV OFF;223dirigidos Root/0, testes nativos próprios e SQL revisado; migration ainda não aplicada. Demais writers em implementação coordenada.
+- R-05 sem nova publicação. PROD reconfirmado READY/A3/main51b41f142; PR#4 Draft/e609 remoto no início, deployment automático bloqueado. Preparação dos92direitos permanece sem aplicação a funcionários. Regressão consolidada D030 pendente;7199é o checkpoint D029, não o total do candidato em evolução.
+
+Próximo passo: concluir os recortes transacionais, aplicar somente DEV após gates, homologar os cenários restantes, limpar recursos próprios, consolidar QA/commits/PR e avaliar releases individuais elegíveis. Não publicar recortes dependentes de aceite humano ausente.
 
 ## Contrato vigente e prioridade
 

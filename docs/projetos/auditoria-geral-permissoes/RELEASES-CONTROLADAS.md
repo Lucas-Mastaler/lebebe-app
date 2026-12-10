@@ -1,6 +1,10 @@
 # Releases controladas — D-022/D-023
 
-10/12/2026. Estado: **nove pacotes A/B1/A2/B2–B5/A4/A5/C/A7/A3 publicados e pós-checados nas amostras registradas**. Produção atual51b41f142/A3 READY; cinco migrations PROD (quatroC e umaA7) aplicadas/conferidas, trezeDEV. Zero grants/modo aplicado/rollback executado. A PR#4 permanece Draft com deployment automático bloqueado.
+10/12/2026. Estado: **nove pacotes A/B1/A2/B2–B5/A4/A5/C/A7/A3 publicados e pós-checados nas amostras registradas**. Última base confirmada51b41f142/A3 READY; cinco migrations PROD (quatroC e umaA7) aplicadas/conferidas; fechamentoD029com20DEVcontroladas. Zero grants/modo aplicado/rollback executado. A PR#4 permanece Draft com deployment automático bloqueado.
+
+## Consolidação D-029
+
+Permanecem nove pacotes publicados, listados com SHAs/deployments no [relatório](RELATORIO-EXECUTIVO.md). Nenhum décimo pacote, nova migration PROD ou rollback nesta etapa. Leitura final por MCP confirmou domínio lebebe.cloud→A3/PR13 READY/production, mesmo SHA main remoto51b41f142; consulta agregada de erros15min sem ocorrências. Trata-se de amostra, sem novo fluxo autenticado/comercial ou monitoramento contínuo. [Conferência final](verificacoes-producao-fechamento-d029.json). Timer/pausas B e LAB+A não foram publicados; DEV20/coreOFF, PRODlegado. Os pós-checks e estratégias de reversão de cada pacote permanecem registrados nas seções próprias abaixo.
 
 ## Publicação A3 — recuperação de senha
 

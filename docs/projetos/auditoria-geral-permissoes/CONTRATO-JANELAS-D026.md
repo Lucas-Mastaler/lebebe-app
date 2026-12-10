@@ -7,6 +7,18 @@ primário: D-026 resolve D-004. Esses registros atualizados ainda não pertencem
 ao commit-base desta worktree; suas versões históricas aqui não reabrem a decisão.
 Este contrato complementa o projeto existente, sem substituir seu PLANO/STATUS.
 
+## Checkpoint D-029 — integração técnica sem ativação
+
+B manual integrado em023edf6ba/59c4a36c1: duas RPCs INVOKER serializam timer/pausa com o pai, preservando cálculos legados e rollback de zero-row.188dirigidos/peer0 e cinco cenários PG17.12 com12amostras de bloqueio; fechamento nesses cenários é modelo, não Snapshot completo. Aditivo aplicado somenteDEVcomo20261210205345 apósQA final: duasfunções novas,137anteriores/dados/metadados/histórico preservados, seisnegativas42501/PT403 e pós-negativas idêntico. DEV20controladas/history61/coreOFFepoch1. [B](verificacoes-controles-timer-pausa-d028.json) / [DEV](verificacoes-controles-timer-pausa-dev-d029.json).
+
+LAB+A integrado emc2dddd5e9/e90fc0e35/66d94143f: capacidade efêmera ligada à TX/comando/recibo novo; comprovação AFTER dos efeitos reais de cache, atividade e pausa; sessão/expiração no instante bruto único, sem tolerância.102SQLPG17.5/peer0 e13cenários nativos PG17.12 aprovados,12amostras reais de bloqueio. Incluem um relógio real, COMMITPT409/rollback integral, replay e concorrência de comandos/perfil/módulo. O observador inicial omitia a conexão ADMIN; corrigido somente o driver e executados os dois casos afetados em bancos novos, sem repetir os11já aprovados. Auth/Matic/clock dos demais casos são fixtures; um ator/mesma entidade/sessão, sem Snapshotjoint ou fluxo operacional remoto. **LAB não é migration e não foi aplicado em DEV/PROD.** [Prova e reprodutores](verificacoes-fronteira-timer-lab-d028.json).
+
+HTTP894a distingue operação ordinária (janela atual), detalhe próprio (retomada factual), recibo (histórico factual) e delta_sql (decisão temporal autoritativa no SQL). O delta não afirma horário aprovado: apenas delega ao mutator exato, preservando SAMEJWT/freshAuth/capacidade/módulo/whitelist e PT410. Não é permissão genérica para gatesConsulta(false). Timer/atividade/pausa do novo delta6 pertencem à mesma transação; caminhos legados4/bulk/OS/item não recebem continuidade por arrasto.
+
+**Fonte funcional consolidada `66d94143f9df4325d23d5e23a4054603f791e2df`: 7.199 testes aprovados, zero falhas, oito skips conhecidos em415arquivos; TypeScript0, lint0erros/59avisos da base e build0.** [QA final](verificacoes-integrado-final-d029.json). Node563/0/0 é bateria separada, inclui LAB102; não somar com a geral. A tentativa anterior da mesma fonte teve uma suite sem inicialização (37casos), sem assertion falhada; isolada37/0 e geral final aprovadas, sem alterar hooks/asserts/skips. Causa da inicialização não confirmada. Commits posteriores de fechamento mudam apenas Harness/evidências; nenhuma mudança funcional após esta QA.
+
+Limites antes de ativação: R-01/R-02/R-03 do [relatório](RELATORIO-EXECUTIVO.md), identidade operacional legítima, migration própria do LAB, cron/middleware e ações auxiliares. Textos investigativos/históricos abaixo não substituem este checkpoint.
+
 ## D-028: consulta factual e retomada SSR
 
 A RPC consultar_retomada_recebimento(p_recebimento uuid) tem DTO exato {recebimento_id,permitido}. Só contexto próprio da mesma sessão/perfil/entidade/etapa/epoch, ainda válido e com primeirocomando+recibo+auditoria correlacionados pode permitir retomada. Parentdeve estaraberto; origem revogada não autoriza, expiração natural conserva aceite. Authexp/not_after são revalidados no mesmo instante da decisão, após bridge. O GET não minta/renova contexto e não reserva direito para DML futuro; mutadores mantêm validação independente.
@@ -17,7 +29,7 @@ Fonte0fe2:400SDK/SSRfixtures e93SQL17.5, geral6.834/0/8/TS0/lint0erros59avisos/b
 
 Cron e middleware continuam inalterados; não há exceção global por existir contexto. Ensaio real DEV em reserva própria confirmou MCP A1/B1 antes e após ban1s/unban, A0/B1 após localA e A0/B0 após globalB. getUser negou400 após remover sessão; getClaims continuou verificado. Portanto claims isoladas não provam sessão viva. DELETE próprio e MCP independente Auth0/sessões0, demais baselines preservadas. Recibo factual de criação substitui comparação entre relógios, sem tolerância/replay;447Node/zero falhas e peer sem achados. Não extrapolar para Auth PROD ou considerar cron/SSR/Matic homologados. Antes de preservar uma sessão, fechar fronteiras por request/sessão/entidade e RPC/RLS diretos; signOut exige JWT, sem API por SID demonstrada. [Ensaio atual](verificacoes-logout-duas-sessoes-dev-d028.json) / [tentativa1 e recuperação](verificacoes-logout-auth-dev-d028.json).
 
-## Piloto consumido de delta — checkpoint vigente
+## Piloto consumido de delta — checkpoint histórico anterior ao timer atômico
 
 917cab879/bf7fc7f0a/ea324b705 integram o guard de ampliações sob flag DEV, cliente/HTTP/SAMEJWT e núcleo SQL aditivo desligado. Cada intenção deliberada recebe novo commandId; operationContextId permanece estável por ator, sessão Auth, recebimento e etapa conferencia_delta_normal. IDs do cliente são referências. GET, montagem e polling não criam nem renovam contexto.
 
@@ -27,7 +39,7 @@ Origem: perfil OU ampliação; mesma sessão, perfil, entidade e etapa. Novos co
 
 O snapshot canônico precisa estar em legado: comparação/aplicação retornam PT503 no piloto, sem duplicar o resolvedor SQL nem ignorar capacidade. O guard TS mantém whitelist e recebimento.conferir. Superadmin conserva o protocolo antigo e seu bypass de horário. Bulk e OS permanecem legados. A classificação preserva VOLUME com/sem SKU, associação OS e normalização JS.
 
-O DTO correlaciona seis referências, fingerprint, resultado e efeito_novo. Novo efeito é true; replay/getter são false. Timer best-effort somente após novo COMMIT, fora da transação. Recibo comprova execução, mas não é o estado atual: após confirmá-lo, a UI consulta o agregado atual. Ausência/erro preserva IDs pendentes e bloqueio. Reload carrega metadados sem inferir commit; storage inválido não dispara envio.
+O DTO correlaciona seis referências, fingerprint, resultado e efeito_novo. Novo efeito é true; replay/getter são false. Naquela fonte, timer best-effort após COMMIT ficava fora da transação; A28f/4af substituiu esse comportamento no delta6 por atividade/pausa atômicas. Caminhos legados continuam delimitados. Recibo comprova execução, mas não é o estado atual: após confirmá-lo, a UI consulta o agregado atual. Ausência/erro preserva IDs pendentes e bloqueio. Reload carrega metadados sem inferir commit; storage inválido não dispara envio.
 
 Validações dos recortes: guard 127 focais Root, consumidor 324, núcleo 54 SQL PG17.5 e browser 18 desktop/mobile, com revisões sem pendências. Root inspecionou duas capturas. Geral/build da fonte ea324 aprovados:6.695/0/8 em408arquivos,TS0/lint0erros59avisos/build0. Backend/Auth do browser são simulados. Nenhuma flag foi habilitada naquele checkpoint. Depois, core corrigido055995f90 foi aplicado exclusivamenteDEV/OFF como20261210144441, sem Auth ou fixture comercial, com baseline/ACL preservadas e quatro negativas reais. Não é homologação positiva ou concorrência nativa. [Prova](verificacoes-continuidade-consumidor-d026.json).
 
@@ -64,7 +76,7 @@ Não há cruzamento de meia-noite nas constraints atuais de horário. Preservar
 BRT e essa restrição no recorte inicial; não introduzir suporte a outros fusos
 ou intervalos noturnos apenas porque existe coluna `timezone`.
 
-## Controles atuais e pontos de integração
+## Controles na base investigada e pontos de integração históricos
 
 | Fonte na base | Comportamento confirmado |
 | --- | --- |

@@ -5,10 +5,10 @@
 ## Encerramento desta rodada — D-029
 
 - [x] Registrar a fronteira aprovada: somente timer/pausas manuais, concorrência do Recebimento e horários/continuidade HTTP+banco já em implementação.
-- [ ] Concluir e integrar os recortes viáveis; corrigir somente bloqueadores do funcionamento/aceite atual. Demais achados serão tarefas posteriores.
-- [ ] Executar testes dirigidos necessários e regressão geral final sobre a versão consolidada, com evidências e limites explícitos.
+- [x] Concluir e integrar os recortes viáveis; corrigir somente bloqueadores do funcionamento/aceite atual. Demais achados serão tarefas posteriores.
+- [x] Executar testes dirigidos necessários e regressão geral final sobre a versão consolidada, com evidências e limites explícitos.
 - [ ] Atualizar Harness, publicar commits e atualizar PR #4, preservando bloqueio de deployment automático.
-- [ ] Consolidar os nove pacotes publicados e as pendências específicas, distinguindo dependências do usuário, identidade operacional, integração externa e homologação humana.
+- [x] Consolidar os nove pacotes publicados e as pendências específicas, distinguindo dependências do usuário, identidade operacional, integração externa e homologação humana.
 - [ ] Encerrar esta rodada em estado seguro e retomável, sem exigir conclusão integral do projeto, publicação crítica ou ativação das permissões reais.
 
 ## Lote técnico D-028 em execução
@@ -19,16 +19,16 @@
 - [x] Preparar/revisar guard+runner fechado de logout Auth isolado: sete arquivos, peer sem achados, 447 testes Node integrados/zero falhas/skips após recibo factual; sintaxe/lint aprovados e oito módulos de cache iguais byte a byte. Modos antigos preservados.
 - [x] Concluir ensaio nativo de duas sessões DEV em reserva independente: MCP A1/B1 antes e após ban/unban, A0/B1 após localA, A0/B0 após globalB; DELETE próprio e cleanup independente Auth0/sessões0, baselines intactas. Tentativa1 inconclusiva e recuperação preservadas; falsa negativa de relógio corrigida por recibo factual, sem tolerância/replay.
 - [x] Comprovar concorrência em PostgreSQL17.12 local:3casosbaseline/5apóscorreção de locks/3checksrollback; preservar Auth simulado separado do nativoDEV. Migration170641 aplicada DEV171546/OFFepoch1,93SQL/TS/lint/peer aprovados e3negativas reais.
-- [x] Integrar snapshot7be1/78a: cache/SKU/timer/fecho/pendência na mesmaTX,234focais/0/0, peer0 e cinco cenários PG17.12/0 com nove bloqueios reais. Migration pendente; CON005 global não encerrado.
+- [x] Integrar snapshot7be1/78a: cache/SKU/timer/fecho/pendência na mesmaTX,234focais/0/0, peer0 e cinco cenários PG17.12/0 com nove bloqueios reais. Migration posteriormente aplicada sóDEV184811; CON005 global não encerrado.
 - [x] Ensaiar fronteira SQL LAB4b174:41SQL17.5/0, oito dirigidos e cinco concorrentes PG17.12/0, sem remoto. LAB não é migration, flagsOFF.
 - [x] QA snapshotdd505:6.960/0/8,TS/lint/build0; aditivo aplicado sóDEV184811,135anteriores/dados/metadados preservados,6negativas42501 e coreOFFepoch1.
 - [x] Integrar HTTP894a:10paths/peer0/394Rootfocais; decisão delta6 autoritativaSQL/PT410 preservada.
 - [x] QA conjunta5ffd:7.096/0/8 em414arquivos,TS/lint/build0;59avisos da base.
-- [ ] Integrar fronteira DB LAB ao timerA e validar conjunto horário, sem ativação.
+- [x] Integrar LAB+A66d e ensaiar conjunto local:102SQL17.5/13cenáriosPG17.12/12amostras;QA7199/0/8+TS/lint/build,Node563. Não é migration nem homologação remota, flagsOFF.
 - [x] Integrar A28f/4af delta6+timer/pausa na mesmaTX:320owner/412Rootfocais/peer0;15cenários PG17.12 e quatro checksrollback/compat. LAB agora aborta em6diferente, sem adaptação automática.
 - [x] QA5ffd e revisãoABI6 aplicada sóDEV192923/OFFepoch1:136outrasfunções/dados/metadados/histórico preservados,3negativas e pósidêntico. Não é aditivoPRODgenérico. Falha4af de teste preservada/corrigida.
-- [ ] Concluir B isolado controles manuais timer/pausa e demais writers tardios sem proibir manutenção fresca por inferência; outbox/idempotência externa continuam lote próprio.
-- [ ] Concluir fronteiras API/DB diretas e contrato de logout seletivo antes de qualquer exceção cron/middleware; sem skip global ou APIinventada.
+- [x] Concluir Bmanual023edf/59c4,188dirigidos/Native5/12amostras;aplicado sóDEV205345 com pré/pós/6negativas/coreOFF. Demais writers/outbox/idempotência externa separados em R-04, sem proibir manutenção fresca por inferência.
+- [ ] R-01/R-02/R-03 posteriores: homologação operacional, migration implantável e logout/auxiliares antes de qualquer ativação; fora do fechamento D-029, sem skip global ou APIinventada.
 
 ## Marco vigente D-021/D-022
 

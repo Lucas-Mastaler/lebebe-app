@@ -124,7 +124,7 @@
       "compatibility": "Migration-before-app, ENV/DB flags OFF; app antigo wire flat não é aceito silenciosamente; canônica4/getter/agora ACL intactos; LAB precisa adaptação futura antes de aplicar sobre este wrapper"
     },
     "limits": [
-      "Auth/Matic/clock das fixtures não são identidade real nem prova Supabase; sem DB/HTTP remoto, ON, provedor ou publicação",
+      "Auth/Matic/clock das fixtures não são identidade real nem prova Supabase; catálogo DEV consultado exclusivamente via MCP RO, sem DML/DDL remoto, HTTP operacional, ON, provedor ou publicação",
       "PG17.5 PGlite é isolado, sem multiconexão/native17.12; Root fará ensaio nativo",
       "B/pause decisions/poll/recalcular/legado4/bulk/OS/item/outbox permanecem fora; CON005 não globalmente resolvido",
       "Testes diferenciais substituem SOMENTE clock_timestamp na cópia descartável; caso adicional executa o corpo original com builtin real e prova instante compartilhado",
@@ -143,9 +143,35 @@
       ".env.timer-delta-lint-sql-final.log": {
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
+    },
+    "peerReviews": [
+      {
+        "agent": "Comercial",
+        "sourceCommit": "cd787ff4d211798dd07018ac60828fff33347dfd",
+        "scope": "2 SQL paths",
+        "concreteFindings": 0,
+        "executedByPeer": false
+      },
+      {
+        "agent": "Pedidos",
+        "sourceCommit": "cd787ff4d211798dd07018ac60828fff33347dfd",
+        "scope": "4 ABI/HTTP paths",
+        "runtimeFindings": 0,
+        "executedByPeer": false,
+        "nonBlockingNotes": [
+          "Falta assert HTTPpositivo pausa não nula; SDKpositivo12 está coberto",
+          "Labels de testes com mojibake em algumas linhas; Root fará followup somente testes"
+        ]
+      }
+    ],
+    "nativeExtractor": {
+      "path": ".env.timer-delta-native/manifest.json",
+      "sha256": "3f31c63afe7efc122c4964931e34319ccfef26299c93d34feaa36f5fadb86cbd",
+      "sqlExecuted": false,
+      "dockerExecuted": false
     }
   },
-  "ownerProofSha256": "06a727548f4a02905de6d5069bef1caed32142b31f5f010bbb2b3375ac5521fd",
+  "ownerProofSha256": "deaf0405a5ebe5edc871631df5af48d564e9fea7e4d3c0153894af0310a3de86",
   "rootFocal": {
     "files": [
       "src/lib/auth/sessao-confiavel-transporte.test.ts",
@@ -231,5 +257,7 @@
     "build": 0,
     "proof": "verificacoes-integrado-timer-d028.json"
   },
-  "devProof": "verificacoes-timer-delta-dev-d028.json"
+  "devProof": "verificacoes-timer-delta-dev-d028.json",
+  "ownerProofHistoricalSha256": "06a727548f4a02905de6d5069bef1caed32142b31f5f010bbb2b3375ac5521fd",
+  "ownerProofUpdateNote": "Somenteevidencia: catalogoMCPROexplicitado,doispeers eNativeextratorreferenciado;320/sourcecdinalterados. Nativeinitcorrigidoposteriormenteestanaoutraprova."
 }

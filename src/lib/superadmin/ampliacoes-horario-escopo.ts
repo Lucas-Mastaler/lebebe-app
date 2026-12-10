@@ -16,9 +16,11 @@ export function ambienteAmpliacoesHabilitado() {
 }
 
 function lerAtores(v: unknown): AtorSintetico[] {
-  if (!objetoAmpliacao(v) || v.version !== 1 || v.project !== refDev || typeof v.expires !== 'number' || !Number.isFinite(v.expires)
-    || v.expires <= Date.now() || !uuidAmpliacaoValido(v.profile) || typeof v.profileKey !== 'string' || !v.profileKey.startsWith('teste_permissoes_')
-    || !Array.isArray(v.actors) || v.actors.length === 0) throw Error('escopo_invalido')
+  const agora = Date.now()
+  if (!objetoAmpliacao(v) || v.version !== 1 || v.project !== refDev || typeof v.expires !== 'number' || !Number.isSafeInteger(v.expires)
+    || v.expires <= agora || v.expires > agora + 3_600_000 || !uuidAmpliacaoValido(v.profile)
+    || typeof v.profileKey !== 'string' || !/^teste_permissoes_[0-9a-f_]+$/.test(v.profileKey)
+    || !Array.isArray(v.actors) || v.actors.length === 0 || v.actors.length > 4) throw Error('escopo_invalido')
   const atores: AtorSintetico[] = v.actors.map(a => {
     if (!objetoAmpliacao(a) || !uuidAmpliacaoValido(a.operationalId) || !uuidAmpliacaoValido(a.authId)
       || typeof a.email !== 'string' || !/^permissoes-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}@example\.invalid$/.test(a.email)) throw Error('escopo_invalido')

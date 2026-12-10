@@ -23,7 +23,7 @@ beforeEach(() => {
     LEBEBE_PERFIS_EDITOR: 'true', NEXT_PUBLIC_SUPABASE_URL: 'https://lwsahhiivxewvwlctppx.supabase.co', LEBEBE_PERMISSOES_ESCOPO: '.env.permissoes-escopo.json' })) vi.stubEnv(k, v)
   vi.mocked(requireAuthenticatedUser).mockResolvedValue(auth() as never)
   vi.mocked(readFile).mockResolvedValue(JSON.stringify({ version: 1, project: 'lwsahhiivxewvwlctppx', expires: Date.now() + 60000,
-    profile: '00000000-0000-4000-8000-000000000010', profileKey: 'teste_permissoes_fixture', actors: [{ operationalId: alvo, authId, email }] }))
+    profile: '00000000-0000-4000-8000-000000000010', profileKey: 'teste_permissoes_abcd_1234', actors: [{ operationalId: alvo, authId, email }] }))
   from.mockReturnValue({ select }); select.mockReturnValue({ eq }); eq.mockReturnValue({ maybeSingle: single })
   single.mockResolvedValue({ data: { id: alvo, email }, error: null })
   rpc.mockResolvedValue({ data: { usuario_id: alvo, usuario_ativo: true, perfil_ativo: true, referencia: '2026-12-09T22:00:00Z', revisao: revisaoEsperada, janelas: [] }, error: null })

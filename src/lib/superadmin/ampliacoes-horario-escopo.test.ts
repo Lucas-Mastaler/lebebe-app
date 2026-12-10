@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { readFile } from 'node:fs/promises'
 import { createServiceClient } from '@/lib/supabase/service'
 import { ambienteAmpliacoesHabilitado, exigirAlvoSinteticoAmpliacoes } from './ampliacoes-horario-escopo'
@@ -7,7 +7,11 @@ vi.mock('node:fs/promises', () => ({ readFile: vi.fn() }))
 vi.mock('@/lib/supabase/service', () => ({ createServiceClient: vi.fn() }))
 const id = '00000000-0000-4000-8000-000000000002', authId = '00000000-0000-4000-8000-000000000099'
 const email = 'permissoes-00000000-0000-4000-8000-000000000002@example.invalid'
-const scope = () => ({ version: 1, project: 'lwsahhiivxewvwlctppx', expires: Date.now() + 60000, profile: '00000000-0000-4000-8000-000000000010', profileKey: 'teste_permissoes_fixture', actors: [{ operationalId: id, authId, email }] })
+const scope = () => ({ version: 1, project: 'lwsahhiivxewvwlctppx', expires: Date.now() + 60000, profile: '00000000-0000-4000-8000-000000000010', profileKey: 'teste_permissoes_abcd_1234', actors: [{ operationalId: id, authId, email }] })
+const atoresExtras = (quantidade: number) => Array.from({ length: quantidade }, (_, i) => {
+  const operationalId = `00000000-0000-4000-8000-${String(i + 20).padStart(12, '0')}`
+  return { operationalId, authId: `00000000-0000-4000-8000-${String(i + 120).padStart(12, '0')}`, email: `permissoes-${operationalId}@example.invalid` }
+})
 const single = vi.fn()
 const select = vi.fn(), eq = vi.fn(), from = vi.fn()
 beforeEach(() => {
@@ -21,6 +25,7 @@ beforeEach(() => {
   vi.mocked(createServiceClient).mockReturnValue({ from } as never)
   vi.spyOn(console, 'error').mockImplementation(() => {})
 })
+afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs() })
 describe('D026 alvo reservado: ambiente real + manifesto servidor, mocks explícitos', () => {
   it.each([
     { NODE_ENV: 'production' }, { VERCEL_ENV: 'production' }, { VERCEL: '1', VERCEL_ENV: 'preview' }, { VERCEL_ENV: 'preview' },
@@ -76,5 +81,41 @@ describe('D026 alvo reservado: ambiente real + manifesto servidor, mocks explíc
     if (!r.ok) expect(r.response.status).toBe(503)
     expect(createServiceClient).not.toHaveBeenCalled()
     expect(JSON.stringify(vi.mocked(console.error).mock.calls)).not.toContain('segredo-fixture')
+  })
+  it.each(['fracao', 'mais_de_uma_hora', 'inteiro_inseguro', 'expirado_no_limite'])('expiração fora do contrato canônico nega antes do DB: %s', async caso => {
+    const manifesto = scope()
+    const agora = Date.now()
+    vi.spyOn(Date, 'now').mockReturnValue(agora)
+    manifesto.expires = caso === 'fracao' ? agora + 60_000.5 : caso === 'mais_de_uma_hora' ? agora + 3_600_001
+      : caso === 'inteiro_inseguro' ? Number.MAX_SAFE_INTEGER + 1 : agora
+    vi.mocked(readFile).mockResolvedValue(JSON.stringify(manifesto))
+    const r = await exigirAlvoSinteticoAmpliacoes(id)
+    expect(r.ok).toBe(false)
+    if (!r.ok) expect(r.response.status).toBe(503)
+    expect(createServiceClient).not.toHaveBeenCalled()
+  })
+  it.each(['teste_permissoes_fixture', 'teste_permissoes_', 'teste_permissoes_ABC', 'teste_permissoes_ab-cd'])('sufixo de profileKey inválido nega antes do DB: %s', async profileKey => {
+    vi.mocked(readFile).mockResolvedValue(JSON.stringify({ ...scope(), profileKey }))
+    const r = await exigirAlvoSinteticoAmpliacoes(id)
+    expect(r.ok).toBe(false)
+    if (!r.ok) expect(r.response.status).toBe(503)
+    expect(createServiceClient).not.toHaveBeenCalled()
+  })
+  it('cinco atores distintos são recusados mesmo com alvo reservado válido', async () => {
+    const manifesto = scope()
+    manifesto.actors.push(...atoresExtras(4))
+    vi.mocked(readFile).mockResolvedValue(JSON.stringify(manifesto))
+    const r = await exigirAlvoSinteticoAmpliacoes(id)
+    expect(r.ok).toBe(false)
+    if (!r.ok) expect(r.response.status).toBe(503)
+    expect(createServiceClient).not.toHaveBeenCalled()
+  })
+  it('aceita exatamente quatro atores e uma hora usando um único snapshot do relógio', async () => {
+    const manifesto = scope(), agora = Date.now()
+    manifesto.actors.push(...atoresExtras(3)); manifesto.expires = agora + 3_600_000
+    vi.mocked(readFile).mockResolvedValue(JSON.stringify(manifesto))
+    const relogio = vi.spyOn(Date, 'now').mockReturnValueOnce(agora).mockReturnValue(agora + 3_600_001)
+    expect((await exigirAlvoSinteticoAmpliacoes(id)).ok).toBe(true)
+    expect(relogio).toHaveBeenCalledTimes(1)
   })
 })

@@ -48,12 +48,27 @@ function builder(result: unknown, onUpdate?: (payload: Record<string, unknown>) 
 
 function mockSupabase(queues: Record<string, unknown[]>, updatePayloads: Array<{ tabela: string } & Record<string, unknown>>) {
   vi.mocked(createClient).mockResolvedValue({
+    rpc: vi.fn(async (nome: string, args: Record<string, unknown>) => {
+      expect(nome).toBe('fechar_recebimento_com_pendencia')
+      updatePayloads.push({ tabela: 'recebimentos', ...estadoFinalRPC(args) })
+      const resultado = queues.recebimentos.shift() as { error?: unknown } | undefined
+      return { data: resultado?.error ? null : { status: 'fechado' }, error: resultado?.error ?? null }
+    }),
     from: vi.fn((table: string) => {
       const queue = queues[table]
       if (!queue || queue.length === 0) throw new Error(`Sem mock para tabela ${table}`)
       return builder(queue.shift(), (payload) => updatePayloads.push({ tabela: table, ...payload }))
     }),
   } as never)
+}
+
+// Captura semântica do estado enviado à RPC, sem simular sua transação.
+// Rollback/RLS são exercitados separadamente no ensaio SQL real em PGlite.
+function estadoFinalRPC(args: Record<string, unknown>) {
+  return { status: 'fechado', data_fim: args.p_data_fim, timer_rodando: false,
+    timer_segundos_totais: args.p_duracao_segundos, timer_ultima_acao: args.p_data_fim,
+    tempo_correcao_manual: args.p_correcao_manual, tempo_manual_inicio: args.p_manual_inicio,
+    tempo_manual_fim: args.p_manual_fim }
 }
 
 // Cenário mínimo: recebimento sem itens/OS/NFes pendentes, só para exercitar
@@ -533,6 +548,12 @@ describe('CON-005-A: pré-validação com itens reais antes de qualquer escrita'
   }
 
   function usarFilas(filas: Record<string, unknown[]>) {
+    rpc.mockImplementation(async (nome: string, args: Record<string, unknown>) => {
+      expect(nome).toBe('fechar_recebimento_com_pendencia')
+      efeitos.push({ tabela: 'recebimentos', operacao: 'rpc', payload: estadoFinalRPC(args), filtros: [] })
+      ordem.push('rpc:fechar_recebimento_com_pendencia')
+      return { data: { status: 'fechado' }, error: null }
+    })
     vi.mocked(createClient).mockResolvedValue({
       from: vi.fn((tabela: string) => {
         const fila = filas[tabela]
@@ -672,7 +693,7 @@ describe('CON-005-A: pré-validação com itens reais antes de qualquer escrita'
       corredor_sugerido: `C${index + 1}`, nivel_sugerido: `N${index + 1}`, prateleira_sugerida: `P${index + 1}`,
     } })
     expect(ordem.filter(e => !e.startsWith('ler:'))).toEqual([
-      'update:recebimento_itens', 'update:recebimento_itens', 'upsert:matic_sku', 'upsert:matic_sku', 'timer', 'update:recebimentos', 'Sheets', 'VPS', 'Calendar',
+      'update:recebimento_itens', 'update:recebimento_itens', 'upsert:matic_sku', 'upsert:matic_sku', 'timer', 'rpc:fechar_recebimento_com_pendencia', 'Sheets', 'VPS', 'Calendar',
     ])
     expect(ordem.indexOf('ler:recebimento_pausas')).toBeLessThan(ordem.indexOf('update:recebimento_itens'))
     const primeiroSku = ordem.indexOf('upsert:matic_sku')
@@ -682,6 +703,79 @@ describe('CON-005-A: pré-validação com itens reais antes de qualquer escrita'
       tempo_manual_inicio: null, tempo_manual_fim: null,
     } })
     expect(enviarRecebimentoParaPlanilha).toHaveBeenCalledWith(expect.objectContaining({ quantos_volumes: 4, tempo_total_formatado: manual ? '01:30:00' : '01:00:00' }))
-    expect(rpc).not.toHaveBeenCalled()
+    expect(rpc).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('CON-005 parcial: consumidor de fechamento e pendência atômicos', () => {
+  const rpc = vi.fn()
+  const efeitos: Array<{ tabela: string } & Record<string, unknown>> = []
+  beforeEach(async () => {
+    vi.clearAllMocks()
+    efeitos.length = 0
+    vi.mocked(validateMaticUser).mockResolvedValue({ authorized: true, email: 'matic@example.invalid' })
+    vi.mocked(encerrarTimerParaFinalizacao).mockResolvedValue(3600)
+    vi.mocked(enviarRecebimentoParaPlanilha).mockResolvedValue({ sucesso: true })
+    mockSupabase(queuesBase(), efeitos)
+    const client = await createClient()
+    client.rpc = rpc as never
+    rpc.mockResolvedValue({ data: { status: 'fechado' }, error: null })
+  })
+  afterEach(() => vi.restoreAllMocks())
+
+  function semExternos() {
+    expect(enviarRecebimentoParaPlanilha).not.toHaveBeenCalled()
+    expect(dispararAutomacaoBaixaEncomendas).not.toHaveBeenCalled()
+    expect(sincronizarAgendaRecebimento).not.toHaveBeenCalled()
+  }
+  it.each([undefined, '', '  ', '\u2003 problema futuro \u2003'])('envia uma RPC e trim JS preservado (%s)', async problema => {
+    const res = await POST(requestBody({ problema_proximos_carregamentos: problema }), { params: Promise.resolve({ id: recebimentoId }) })
+    expect(res.status).toBe(200)
+    expect(rpc).toHaveBeenCalledTimes(1)
+    expect(rpc).toHaveBeenCalledWith('fechar_recebimento_com_pendencia', {
+      p_recebimento: recebimentoId, p_data_fim: expect.any(String), p_duracao_segundos: 3600,
+      p_correcao_manual: false, p_manual_inicio: null, p_manual_fim: null,
+      p_problema: problema ? problema.trim() : null,
+    })
+    expect(efeitos).toEqual([]) // nenhum UPDATE/INSERT direto do fechamento
+    expect(rpc.mock.invocationCallOrder[0]).toBeLessThan(vi.mocked(enviarRecebimentoParaPlanilha).mock.invocationCallOrder[0])
+  })
+  it.each([
+    ['ausente', 404, 'Recebimento não encontrado'],
+    ['ja_fechado', 400, 'Recebimento já está fechado'],
+  ])('mudança concorrente %s mantém resposta e não envia integrações', async (status, http, error) => {
+    rpc.mockResolvedValue({ data: { status }, error: null })
+    const res = await POST(requestBody(), { params: Promise.resolve({ id: recebimentoId }) })
+    expect(res.status).toBe(http)
+    expect(await res.json()).toEqual({ error })
+    semExternos()
+  })
+  it.each([
+    { data: null, error: { code: '42501', message: 'dado sigiloso', details: 'payload' } },
+    { data: { status: 'fechado' }, error: { code: 'PGRST202', message: 'dado sigiloso' } },
+    { data: null, error: { code: 'mensagem interna livre', message: 'dado sigiloso' } },
+    { data: null, error: null },
+    { data: [], error: null },
+    { data: { status: 'fechado', payload: 'dado sigiloso' }, error: null },
+    { data: { status: 'outro' }, error: null },
+  ])('resultado não confirmado falha fechado sem expor detalhes (%j)', async resultado => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    rpc.mockResolvedValue(resultado)
+    const res = await POST(requestBody({ problema_proximos_carregamentos: 'problema futuro' }), { params: Promise.resolve({ id: recebimentoId }) })
+    expect(res.status).toBe(500)
+    expect(await res.json()).toEqual({ error: 'Não foi possível finalizar o recebimento.' })
+    expect(rpc).toHaveBeenCalledTimes(1)
+    const code = resultado.error?.code && /^(?:[A-Z0-9]{5}|PGRST\d{3})$/.test(resultado.error.code) ? resultado.error.code : 'FECHAMENTO_NAO_CONFIRMADO'
+    expect(console.error).toHaveBeenCalledWith('[LOG][FINALIZAR] Fechamento local não confirmado; não enviar integrações', { recebimentoId, code })
+    semExternos()
+  })
+  it('resposta perdida não reenvia RPC nem efeitos externos e não registra erro bruto', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    rpc.mockRejectedValue(new Error('credencial-fixture-nao-logar'))
+    const res = await POST(requestBody(), { params: Promise.resolve({ id: recebimentoId }) })
+    expect(res.status).toBe(500)
+    expect(rpc).toHaveBeenCalledTimes(1)
+    expect(console.error).toHaveBeenCalledWith('[LOG][FINALIZAR] Fechamento local não confirmado; não enviar integrações', { recebimentoId, code: 'FECHAMENTO_NAO_CONFIRMADO' })
+    semExternos()
   })
 })

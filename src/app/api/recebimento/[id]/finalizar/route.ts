@@ -444,35 +444,35 @@ export async function POST(
     manualFimIso = validacao.fimIso
   }
 
-  // Finalize — uma única escrita com todo o estado final (timer + correção
-  // manual, se houver) para nunca deixar a correção salva pela metade.
-  const { error } = await supabase
-    .from('recebimentos')
-    .update({
-      status: 'fechado',
-      data_fim: dataFim.toISOString(),
-      timer_rodando: false,
-      timer_segundos_totais: duracaoOficialSegundos,
-      timer_ultima_acao: dataFim.toISOString(),
-      tempo_correcao_manual: correcaoManualAplicada,
-      tempo_manual_inicio: manualInicioIso,
-      tempo_manual_fim: manualFimIso,
-    })
-    .eq('id', id)
-
-  if (error) {
-    console.error('[LOG] Erro ao finalizar recebimento:', error)
-    return NextResponse.json({ error: error.message }, { status: 500 })
+  // Migration-before-app: fechamento e pendência são uma transação INVOKER.
+  // Cache/SKU e reconciliação do timer acima ainda estão fora desta unidade.
+  const argumentosFechamento = {
+    p_recebimento: id, p_data_fim: dataFim.toISOString(), p_duracao_segundos: duracaoOficialSegundos,
+    p_correcao_manual: correcaoManualAplicada, p_manual_inicio: manualInicioIso, p_manual_fim: manualFimIso,
+    p_problema: body.problema_proximos_carregamentos ? body.problema_proximos_carregamentos.trim() : null,
   }
-
-  // Salvar problema pendente se informado
-  if (body.problema_proximos_carregamentos && body.problema_proximos_carregamentos.trim()) {
-    await supabase
-      .from('recebimento_problemas_pendentes')
-      .insert({
-        recebimento_id: id,
-        descricao: body.problema_proximos_carregamentos.trim(),
-      })
+  let resultadoFechamento: { data: unknown; error: { code?: string } | null }
+  try {
+    resultadoFechamento = await supabase.rpc('fechar_recebimento_com_pendencia', argumentosFechamento)
+  } catch {
+    // O envio pode ter sido aceito antes da falha de transporte. Sem replay.
+    resultadoFechamento = { data: null, error: null }
+  }
+  const { data: fechamento, error } = resultadoFechamento
+  const statusFechamento = fechamento && typeof fechamento === 'object' && !Array.isArray(fechamento)
+    && Object.keys(fechamento).length === 1 && 'status' in fechamento ? fechamento.status : null
+  if (error || typeof statusFechamento !== 'string' || !['fechado', 'ausente', 'ja_fechado'].includes(statusFechamento)) {
+    const code = error?.code && /^(?:[A-Z0-9]{5}|PGRST\d{3})$/.test(error.code) ? error.code : 'FECHAMENTO_NAO_CONFIRMADO'
+    console.error('[LOG][FINALIZAR] Fechamento local não confirmado; não enviar integrações', { recebimentoId: id, code })
+    // Falha de INSERT agora reverte o fechamento. Resultado incerto exige
+    // reconciliar estado persistido; não repetir efeitos externos aqui.
+    return NextResponse.json({ error: 'Não foi possível finalizar o recebimento.' }, { status: 500 })
+  }
+  if (statusFechamento === 'ausente') {
+    return NextResponse.json({ error: 'Recebimento não encontrado' }, { status: 404 })
+  }
+  if (statusFechamento === 'ja_fechado') {
+    return NextResponse.json({ error: 'Recebimento já está fechado' }, { status: 400 })
   }
 
   // Send to Google Sheets via OAuth (usando mesma auth do app)

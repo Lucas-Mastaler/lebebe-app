@@ -169,5 +169,21 @@
     "Sem alteracaoSQL/cron/webhook/whitelist/matriz",
     "Logs brutos legados dohelperResend nao alterados porA3"
   ],
-  "qaProof": "verificacoes-release-a3-d026.json"
+  "qaProof": "verificacoes-release-a3-d026.json",
+  "extendedMonitor": {
+    "observedUTC": "2026-12-10 12:51:16 UTC",
+    "deploymentState": "READY",
+    "source": "51b41f142fcc04633a2c56b076c202784bffe96a",
+    "canonicalAliasConfirmed": true,
+    "deploymentAgeOverMinutes": 50,
+    "levels": [
+      "error",
+      "fatal"
+    ],
+    "since": "15m",
+    "group_by": "requestPath",
+    "limit": 25,
+    "result": "zero grupos retornados",
+    "continuousObservation": false
+  }
 }

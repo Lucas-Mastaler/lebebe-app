@@ -24,7 +24,7 @@ As restrições históricas abaixo são lidas à luz da autorização mais recen
 - [x] Checkpoint3fb: geral6.395/0/8 em399arquivosPG17.5,176Node separados, TS0/lint0erros59avisos/build0. Plano puro de finalização3fb sem consumidor,31novos/66focais e peerRO0; não encerra atomicidade ou homologa Auth/provedor de Recebimento.
 - [x] Integrar SAMEJWT preparatório e9a885778 e ensaioAuthce3b00f66;249NodeRoot/0 e peerRO, sem consumidor/ativação.
 - [ ] Concluir14passos AuthHTTP de ampliações: tentativa1 confirmou11, expiração/conflito, limpezaMCPindependente0 e baseline/schema inalterados; revogação pendente, falha histórica ainda não atribuída.
-- [ ] Fechar lint/TS/build da geralce3 (6.435/0/8 já aprovados) e consolidar evidência final.
+- [x] Fechar QA integrada da fontece3:6.435/0/8 em400arquivos,249Node separados, TS0/lint0erros59avisos/build0; evidência versionada.
 
 - [x] Integrar os recortes confirmados 4D/4E/4F/4G ao mesmo resolvedor, com entrada explícita, whitelists e regras operacionais preservadas.
 - [x] Ensaiar/aplicar individualmente em DEV OS com versão, criação atômica/idempotente e controle administrativo transacional; preparar a conferência canônica ausente sem replay.

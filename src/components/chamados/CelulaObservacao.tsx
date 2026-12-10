@@ -51,6 +51,7 @@ export function CelulaObservacao({ contactId, valor, onSalvar }: Props) {
   if (!editando) {
     return (
       <div
+        data-no-drag=""
         className="flex items-center gap-1 cursor-pointer group min-w-[160px] max-w-[220px]"
         onClick={() => setEditando(true)}
         title="Clique para editar"

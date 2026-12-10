@@ -135,6 +135,10 @@ test('recovery TTL não renova e receipt selado não pode trocar candidato',()=>
 test('recovery não aceita scope nunca executado/outra fase/identidade conhecida diferente',()=>{
  for(const mutate of [s=>s.executionStartedAt=null,s=>s.phase='PREPARADO',s=>{s.identity.authId=id(99);s.identity.authCreated=true;}]){const f=recoveryFixture();mutate(f.s);assert.throws(()=>prepararLimpezaReconciliadaLogout(f.s,f.receipt));}
 });
+test('recovery já persistida não rearma em novo processo nem renova prazo',()=>{
+ const f=recoveryFixture();f.s.recoveryReceipt=structuredClone(f.receipt);f.s.cleanupStartedAt=Date.now()-1000;f.s.cleanupExpiresAt=f.s.cleanupStartedAt+600000;
+ const prazo=f.s.cleanupExpiresAt;assert.throws(()=>prepararLimpezaReconciliadaLogout(f.s,f.receipt));assert.equal(f.s.cleanupExpiresAt,prazo);assert.equal(allowed(recoveryGet(f)),false);
+});
 
 test('register REAL em recovery expirado: armar antesboot permite apenas GET1 e DELETE1 fake',()=>{
  const sandbox=mkdtempSync(path.join(tmpdir(),'lebebe-logout-guard-'));

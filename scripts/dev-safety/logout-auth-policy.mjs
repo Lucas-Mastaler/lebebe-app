@@ -108,7 +108,7 @@ function recoveryReceiptValid(s,p,now){
 export function prepararLimpezaReconciliadaLogout(s,p,now=Date.now()){
  if(!logoutAuthScopeValid(s,now,true)&&!logoutAuthScopeValid(s,now)&&!logoutAuthScopeValid(s,s.expires-1))throw Error('DEV: reconciliacao logout recusada');
  const prior=registro(s);
- if(!['RECONCILIAR','CLEANUP'].includes(s.phase)||s.executionStartedAt===null||s.executionStartedAt>s.expires||!logoutAuthPreflightValid(s,s.executionStartedAt)||s.identity.authDeleted
+ if(!['RECONCILIAR','CLEANUP'].includes(s.phase)||Object.hasOwn(s,'recoveryReceipt')||s.executionStartedAt===null||s.executionStartedAt>s.expires||!logoutAuthPreflightValid(s,s.executionStartedAt)||s.identity.authDeleted
   ||prior?.recovery||prior?.used.has('CLEANUP')||!recoveryReceiptValid(s,p,now))throw Error('DEV: reconciliacao logout recusada');
  s.recoveryReceipt=structuredClone(p);s.phase='RECONCILIAR';s.cleanupStartedAt=now;s.cleanupExpiresAt=now+600000;
  registros.set(logoutAuthScopeHash(s),{started:s.executionStartedAt,id:null,used:new Set(),rank:-1,cleanup:true,

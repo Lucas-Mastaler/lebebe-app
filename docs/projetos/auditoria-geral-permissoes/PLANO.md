@@ -15,7 +15,9 @@
 - [x] QA snapshotdd505:6.960/0/8,TS/lint/build0; aditivo aplicado sóDEV184811,135anteriores/dados/metadados preservados,6negativas42501 e coreOFFepoch1.
 - [x] Integrar HTTP894a:10paths/peer0/394Rootfocais; decisão delta6 autoritativaSQL/PT410 preservada.
 - [ ] QA final integrada após timer/pausa atômicos; fronteira DB ainda LAB, sem ativação.
-- [ ] Delta6+timer/pausa na mesmaTX e writers tardios protegidos sem proibir manutenção pós-fecho por inferência; outbox/idempotência externa continuam lote próprio.
+- [x] Integrar A28f/4af delta6+timer/pausa na mesmaTX:320owner/412Rootfocais/peer0;15cenários PG17.12 e quatro checksrollback/compat. LAB agora aborta em6diferente, sem adaptação automática.
+- [ ] Concluir QA5ffd e revisar/aplicar revisãoABI6 sóDEV sobOFF, não aditivoPRODgenérico. Falha4af era expectativa antiga, fix validado26focais.
+- [ ] Concluir B isolado controles manuais timer/pausa e demais writers tardios sem proibir manutenção fresca por inferência; outbox/idempotência externa continuam lote próprio.
 - [ ] Concluir fronteiras API/DB diretas e contrato de logout seletivo antes de qualquer exceção cron/middleware; sem skip global ou APIinventada.
 
 ## Marco vigente D-021/D-022

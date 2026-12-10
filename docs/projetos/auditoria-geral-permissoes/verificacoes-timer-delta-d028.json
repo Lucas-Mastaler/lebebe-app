@@ -1,5 +1,5 @@
 {
-  "status": "INTEGRADO_OFF_NATIVE_GERAL_PENDENTES",
+  "status": "INTEGRADO_OFF_NATIVE15_APROVADO_QA_FINAL_PENDENTE",
   "sourceOwner": "cd787ff4d211798dd07018ac60828fff33347dfd",
   "integratedBase": "28f167fac",
   "ownerProof": {
@@ -191,5 +191,32 @@
     "Migration184430aindanaoaplicadaDEV/PROD.",
     "LABc28fepropositadamenterecusaessewrapper6ateintegracaopropria;naoaplicarLABporcimadoA.",
     "Outroswriters/cron/middleware/SELECT/operadorMaticreal/outboxcontinuamgates."
-  ]
+  ],
+  "native": {
+    "proof": "verificacoes-timer-delta-nativo-d028.json",
+    "casesPassed": 15,
+    "failed": 0,
+    "blockingSamplesRetained": 9,
+    "parentIsSimulation": true
+  },
+  "generalInitial": {
+    "source": "4afefdbdc135710c6957825f2856d61f512467fd",
+    "pass": 7095,
+    "fail": 1,
+    "skip": 8,
+    "cause": "Unica falha eraexpectativa2args no teste de detalhe, agora contrato tem3args/escopoexato. Nenhuma verificacao desabilitada.",
+    "fixCommit": "5ffd9b9c0",
+    "correctedFocal": {
+      "passed": 26,
+      "failed": 0,
+      "log": "\n RUN  v4.1.8 C:/Users/lebeb/.codex/worktrees/lebebe-auditoria-documentacao\n\n\n Test Files  1 passed (1)\n      Tests  26 passed (26)\n   Start at  16:14:43\n   Duration  3.87s (transform 1.52s, setup 0ms, import 381ms, tests 2.52s, environment 0ms)\n\n"
+    },
+    "finalGeneral": "Emexecucao5ffd;naoatribuiraprovacaoantesconcluir"
+  },
+  "rollbackAndCompatibility": {
+    "passed": 4,
+    "failed": 0,
+    "strategy": "OFFobrigatorio,restaurarfuncao6originalpontual,caller4funcionalemTXrollback,reaplicarAequivdados/ACL/config. Naoe leave-additive generico deABInova.",
+    "proof": "verificacoes-timer-delta-nativo-d028.json"
+  }
 }

@@ -12,6 +12,8 @@ CON005: erro/null/formato não-array em leituras de NFe/itens/OS/classificação
 
 ### D-028 — Snapshot e sequência técnica de writers
 
+A integrado28f/4af: mutator6 retorna envelope{recibo10,pausa_criada12|null}, getter10/resultado4 preservados; timer/pausa na mesmaTX e sem SSR posterior do piloto. Dois peers0runtime,320owner/412Rootfocais;15cenários NativePG17.12/nove amostras retidas e quatro checksrollback/compat. Parentstatus é modelado, não Snapshotjoint; Auth/Matic/origem são fixtures. RevisãoABI6 NÃO é migration estritamente aditiva de produção: aplicação/reversão exigem flags/coreOFF e versões DB/app compatíveis, restauração pontual só da função6 se necessária, nunca dados. Native verificou caller4OFF e reaplicaçãoA idêntica. Ainda não aplicada remotamente; QA5ffd em execução após corrigir expectativa antiga de teste. LABc28fe nega nova6 antesDDL; não reaplicar LAB por cimaA. Bmanual em preparação isolada. Provas:verificacoes-timer-delta-d028.json e verificacoes-timer-delta-nativo-d028.json.
+
 Checkpoint de execução: QA snapshotdd505 completou6.960/0/8,TS/lint/build0;502Node separados/0. Migration snapshot aplicada sóDEV184811 após revisão leave-additive; duasRPCs novas,135anteriores e todos os metadados/dados/histórico anteriores preservados,6negativas42501/pósidêntico. DEV18controladas/OFFepoch1; nenhumPROD. HTTP894a integrado, peer0/394Rootfocais em recorte distinto dos345owner. LoteA timer/pausa em preparação isolada; não confundir com publicação ou ativação. Provas:verificacoes-integrado-snapshot-d028.json,verificacoes-snapshot-dev-d028.json,verificacoes-fronteira-http-d028.json.
 
 

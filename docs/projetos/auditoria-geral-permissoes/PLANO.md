@@ -11,11 +11,12 @@ As restrições históricas abaixo são lidas à luz da autorização mais recen
 - [x] Registrar as decisões humanas sobre continuidade, exceções de horário, Pedidos, laboratórios, desativação e concessões iniciais editáveis; ativação real permanece posterior.
 - [x] Atualizar contratos/matriz/proposta/aceite D-026;460células preservadas, proposta92/88valores+4Ptécnicos porperfil/zerodependênciasinválidas, gerador seminferência de direitos. Nenhuma carga real.
 - [ ] Implementar evidência de operação iniciada/continuidade delimitada e ampliação individual com vigência, autorizador, auditoria e expiração; nenhuma liberação geral por página aberta.
-- [x] Implementar localmente avanço por etapa D-013/cba6cfce4,282dirigidos/TS/lint aprovados, rascunho/Decorisi/cancelamento/custos/polling preservados; geral/build/publicação próprios ainda necessários.
-- [x] Integrar seiscontroles aprovados, consulta ConfigDatas e capacidade de custos ao mesmo resolvedor UI/API, fechando92registros no candidato; grants iniciais em configuração editável, sigilo/whitelist/gates preservados. QA composto em andamento.
+- [x] Implementar localmente avanço por etapa D-013/cba6cfce4,282dirigidos/TS/lint aprovados, rascunho/Decorisi/cancelamento/custos/polling preservados; geral/build do integrado cobertos pelo QA6029, publicação funcional própria continua pendente.
+- [x] Integrar seiscontroles aprovados, consulta ConfigDatas e custos no mesmo resolvedor UI/API, fechando92registros candidatos; configuração editável e sigilo/whitelist/gates preservados. QA602907e4b:6.254/0/8 em396arquivosPG17.5,42Node,TS0/lint0erros59avisos/build0; sem ativação real.
 - [x] Implementar bloqueios dos quatro laboratórios no servidor, inclusive middleware exato Datas:44dirigidos/peerRO/lint semerros, componentes operacionais intactos. A4 publicado emPR9/mainf564/deploymentREADY, pós-check4labs404/Auth200/logs0; semDDL/rollback.
-- [ ] Revalidar desativação/reativação e elegibilidade do candidato C no contrato aprovado, com compatibilidade/recuperação próprias.
-- [ ] Regredir e preparar pacotes independentes sem ativar automaticamente a matriz em usuários reais.
+- [x] Revalidar lifecycle/compatibilidade/ACL/recuperação de C:60SQLPG17.5,208decisõesporfase/112deps,4blobsGitLF e QA4.731/0/8+TS/lint/build. Publicado PR11/maina0c904edc/READY,4PRODmigrations conferidas e pós-check amostral aprovado; zero grants/modoaplicado.
+- [x] Regredir/preparar/publicar sete pacotes A/B1/A2/B2–B5/A4/A5/C sob gates próprios, sem ativação automática da matriz. Onze migrations DEV da continuidade e quatro PROD exclusivamenteC, sem rollback executado.
+- [ ] Fechar positivos nativos/aceite próprio A6 e URL efetiva A3; manter role/status bloqueado pelo trigger PROD e consumidores de horário/sessão em homologação DEV.
 
 - [x] Integrar os recortes confirmados 4D/4E/4F/4G ao mesmo resolvedor, com entrada explícita, whitelists e regras operacionais preservadas.
 - [x] Ensaiar/aplicar individualmente em DEV OS com versão, criação atômica/idempotente e controle administrativo transacional; preparar a conferência canônica ausente sem replay.
@@ -26,7 +27,7 @@ As restrições históricas abaixo são lidas à luz da autorização mais recen
 - [x] Implementar recortes CON-003/004/008/011/012 e DES-001/003/004/005/007 com limites registrados no relatório.
 - [x] Preparar proposta local de carga das 75 capacidades integradas e ensaio puro de canário/comparação/reversão; nenhuma conexão de ativação operacional.
 - [x] Concluir regressão geral/build do candidato integrado, evidência sanitizada e commits por finalidade; publicação documental na PR #4 em fechamento.
-- [ ] Encerrar avaliação independente dos candidatos A/B/C e publicar somente se todos os gates D-022 forem atendidos.
+- [x] Encerrar avaliação/publicação dos sete pacotes já entregues sob D-022, incluindo C/PR11. Isso não encerra as fases inteiras nem libera A3/A6 ou consumidores futuros.
 - [x] Publicar A e B por PRs5/6 e deployments separados, sem migration PROD; pós-check A aprovado.
 - [x] Concluir consulta autenticada pós-B após login normal/devolução do navegador pelo usuário: Filtrar e paginação200,142 resultados/20 linhas, console0 e MCPerror/fatal15min sem linhas; C e próximos pacotes seguem com gates próprios.
 - [x] Extrair candidatos locais B2 e B3 sobre a produçãoad7ea5442, sem gates4F ou estruturas DEV, com testes de paridade/contagem e QA completo próprios; sem publicação.
@@ -67,7 +68,7 @@ Dependências: F0→F1→F2; F2 permite F3 e lotes F4. F5 deve anteceder otimiza
 - [x] Identificar DEV e registrar a indisponibilidade SQL após três tentativas, sem intervir no ambiente.
 - [x] Executar verificações locais seguras e 25 testes SQL em memória; documentar falhas e limitações.
 - [x] Produzir matriz, arquitetura, proposta administrativa, achados, cobertura e plano para revisão.
-- [x] Registrar aprovação da direção arquitetural e recorte técnico em D-014; D-004/D-007/D-013 continuam pendentes.
+- [x] Registrar aprovação da direção arquitetural/recorte em D-014; naquele checkpoint D-004/D-007/D-013 estavam pendentes e foram resolvidos posteriormente em D-026.
 - [ ] Cumprir a preparação específica de AMBIENTES: disponibilidade/reserva DEV, catálogo atual, manifesto aditivo, configuração isolada e validação de recuperação.
 - [x] Confirmar SHA main/PROD 9ea091ef7, já contendo Promoções/Recebimento/Upstash; preservar branches/diffs sem integrar projetos alheios.
 - [x] Recuperar SQL/health DEV, capturar metadados comparáveis e confirmar intenção SGI.
@@ -356,8 +357,8 @@ Os checkboxes gerais F4–F7 não são encerrados pelos recortes acima. D-020 au
 - [x] Fixar SHA e manifesto do candidato D-020, migrations DEV e compatibilidade legada ensaiada; manifesto PROD depende de revisão própria do destino.
 - [ ] Validar backup/restauração e sequência banco→app→ativação por módulo sem remover legado prematuramente.
 - [ ] Definir canário aprovado e contadores de 403/500, auditoria, versão, integrações incertas e latência sem conteúdo pessoal.
-- [ ] Preparar reversão de app/flag/concessão com objetos alvo; não desfazer schema aditivo nem restaurar dados comerciais globalmente.
-- [x] Apresentar candidato e evidências na PR #4 Draft, com commits/push autorizados em D-020. Migration PROD, merge, deploy e ativação operacional continuam proibidos.
+- [ ] Homologar reversão futura de flags/concessões e canário operacional. Para os pacotes publicados há deployments-alvo identificados; C validou leave-additive com app antiga, sem reverter RESTRICT/histórico. Nenhum rollback PROD executado, DROP ou restauração comercial global.
+- [x] Apresentar candidato e evidências na PR #4 Draft sob D-020. D-022 autorizou releases independentes condicionadas:sete pacotes publicados e quatro SQLC aplicadas em PROD. A PR4 integral e a ativação em funcionários continuam sem publicação/ativação autorizadas por mera integração.
 
 **Arquivos envolvidos:** Pacote e runbook deste projeto; arquivos funcionais aprovados nominalmente no candidato.
 

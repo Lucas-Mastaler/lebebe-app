@@ -1,6 +1,22 @@
 # Releases controladas — D-022/D-023
 
-09/12/2026. Estado: **A/B1/A2/B2–B5/A4 publicados e pós-checados nas amostras registradas**. Produção atualf564724aa/A4, READY. C pendente de compatibilidade técnica; contrato humano de desativação aprovado emD-026. Nenhuma migration PROD executada. Autorização do usuário é condicional a todos os gates. O bloqueio de deploy da branch da PR #4 continua obrigatório.
+10/12/2026. Estado: **sete pacotes A/B1/A2/B2–B5/A4/A5/C publicados e pós-checados nas amostras registradas**. Produção atual a0c904edc/C, READY; quatro migrations PROD C aplicadas/conferidas,11migrations DEV nesta continuidade. Zero grants/modo aplicado/rollback executado. A autorização D-022 exige gates próprios por pacote; a PR #4 permanece Draft com deployment automático bloqueado.
+
+## Publicação C — 10/12/2026
+
+[PR #11](https://github.com/Lucas-Mastaler/lebebe-app/pull/11), candidato8c6160fa84d2607d1dc1d1386bc7af8ad794d1c4, árvore0599940126d78764c2e752bc36af038b563b19f5, base A5/bfeb7b1f4. Merge a0c904edc5b77d9d153fa5b46dc0af1e087a46b2 às06:07:38UTC/03:07:38SãoPaulo. Exatamente quatro SQL; nenhum consumidor HTTP/UI/Provider/fixture/isolamento DEV ou mudança de Auth/cron/dependências. D-026 resolveu lifecycle; as FKs RESTRICT e retenção de histórico são preservadas.
+
+Gates locais:4.731/0/8PG17.5,TS0/lint0erros60avisos/build0;60SQL/208decisões do guard A5 por fase/112dependências. GitLF canônico provado byte a byte após normalizar CRLF do working tree e60casos repetidos com os quatro blobs exatos, sem somar repetições. Metadata CAP047 SQL=TS; nenhuma concessão ou modo de aplicação. Integração GitHub PROD/DEV não conectada foi confirmada por leitura do Dashboard; nenhuma configuração alterada.
+
+Quatro aplicações PROD via MCP, com pós-check imediato individual:20261210055940/20261210060216/20261210060240/20261210060308. Estado final92metadados/112entradas,26modos legado versão0;zero concessões/versões/auditorias funcionais. RLS/ACL/owner/search_path e constraint sem aplicação confirmados; fingerprints legados e seis funções SGI preservados. Não houve reset/repair/replay nem DML comercial de teste.
+
+Deployment dpl_7gNp2gWwFXuz3ZLqEvntMJJi2g5S, lebebe-jubmd81e5-lebebes-projects.vercel.app, READY/production/maina0c904edc/aliaseslebebe.cloud. Pós-check canônico login200/anon401/quatro laboratórios404; sessão legítima Início/me200 duas leituras/RecebimentoGET200/console0. Consulta error/fatal com janela15min sem linhas, incluindo leitura posterior06:39:18UTC, é amostral e não observação contínua15min. Compatibilidade operacional confirmada nessa sessão; não representa todos usuários ou Auth/UI nova de C, que não existe no pacote.
+
+Rollback identificável: retornar ao app A5 dpl_CqCiPt4UDuaDdyapxwaHautf5yRi e deixar estruturas aditivas inertes, sem DROP/restaurar dados ou retirar RESTRICT. Não executado. [Candidato](CANDIDATO-C.md), [manifesto](manifesto-release-c-d026.json), [banco PROD](verificacoes-fundacao-c-prod-d026.json) e [pós-check](verificacoes-pos-publicacao-c-d026.json).
+
+## Publicação A5 — 10/12/2026
+
+[PR #10](https://github.com/Lucas-Mastaler/lebebe-app/pull/10), merge bfeb7b1f4023280f9b87aece2e10e43bd50cfb64, deployment dpl_CqCiPt4UDuaDdyapxwaHautf5yRi READY. Uma linha data-no-drag no wrapper interativo da célula legada, sem hooks/gates funcionais DEV ou mudança do Design System. QA4.731/0/8,TS0/lint0erros60avisos/build0 e29smokes; browser real desktop/mobile em fixture com callbacks somenteRAM. Pós-check legítimo de consulta/célula/editor/Escape,40células com atributo, console0 e logs amostrais sem linhas; nenhuma observação salva em PROD. Sem DDL/rollback naquele pacote. [Manifesto](manifesto-release-a5-d026.json) / [pós-check](verificacoes-pos-publicacao-a5-d026.json).
 
 ## Publicação A4 — 10/12/2026
 
@@ -83,9 +99,9 @@ B1 DES-003 foi publicado na PR #6: consulta de histórico restrita aos telefones
 
 Nenhum destes recortes requer migration. Contagens locais de requests não demonstram ganho de latência em PROD. B1 e a composição B2–B5 foram publicadas separadamente, sob os próprios gates documentados acima. Novas publicações dependem de base atual, regressões e todos os gates pertinentes.
 
-## Pacote C — não publicado, estrutura sem ativação
+## Limite do pacote C publicado — estrutura sem ativação
 
-A fundação e a interface estão implementadas na PR #4. O candidato integrado preserva o gate DEV e retorna ao legado fora dele. A proposta de carga e o ensaiador de ativação não têm SDK/env/transportes e não concedem direitos. Publicação C exige manifesto novo por objeto PROD, extração sem isolamento/reservas/fixtures DEV, ensaio com schema real, recuperação verificável e todos os gates D-022. Nenhuma migration da PR #4 é automaticamente uma migration PROD. Nenhum grant/matriz/modo operacional foi aplicado a usuário real.
+A PR #4 mantém a interface e integrações candidatas sob gate DEV. C publicou somente quatro SQL de fundação/catalogo/dependências/metadata, não o editor ou consumidores. Proposta de carga/ensaio de ativação seguem puros e sem transporte; nenhuma matriz/grant/modo operacional foi aplicado a funcionário. Nenhuma outra migration da PR4 vira migration PROD por associação. A3/A6 e próximos pacotes mantêm os próprios gates.
 
 ## Gate de dependências
 

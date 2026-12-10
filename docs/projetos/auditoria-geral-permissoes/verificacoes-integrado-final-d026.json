@@ -1,0 +1,68 @@
+{
+  "source": "602907e4b89875998ac82b4eef0bb47b44084946",
+  "geral": {
+    "numPassedTests": 6254,
+    "numFailedTests": 0,
+    "numPendingTests": 8,
+    "numTotalTests": 6262,
+    "numPassedTestSuites": 1070,
+    "numFailedTestSuites": 0,
+    "files": 396
+  },
+  "engine": "PostgreSQL17.5/PGlite isolado",
+  "lint": {
+    "errors": 0,
+    "warnings": 59
+  },
+  "buildETypeScript": {
+    "exitCode": 0,
+    "log": ".env.d026-final-integrado-build.log"
+  },
+  "node": {
+    "passed": 42,
+    "log": ".env.d026-final-node.log"
+  },
+  "artifacts": [
+    {
+      "file": ".env.d026-final-geral-pg17.json",
+      "sha256": "49b0fad151917e4ce7284c85d22633424bd7c9d9cabb7bfb606ec426a8942c37",
+      "bytes": 2275391
+    },
+    {
+      "file": ".env.d026-final-geral-pg17.log",
+      "sha256": "5556d78646b78749f48d3209e7197fc97a6b94a2e6b43f41bccfdc315e7ea478",
+      "bytes": 274
+    },
+    {
+      "file": ".env.d026-final-lint.json",
+      "sha256": "64160600cd97de7195e9cfe07040566ed61d977bfb4e91ca989f5eaef062dcd1",
+      "bytes": 1296363
+    },
+    {
+      "file": ".env.d026-final-integrado-build.log",
+      "sha256": "f5d0296b0620049955a32d98cad1aea57ce890769d29c28e2e2a593a7894720f",
+      "bytes": 27589
+    },
+    {
+      "file": ".env.d026-final-node.log",
+      "sha256": "6d439169778b5b65450545ffb4e3d847208afce282c6c90084442d867c5d4dac",
+      "bytes": 3774
+    }
+  ],
+  "limites": [
+    "Oito skips: seis preexistentes geocache e dois opt-in Drive/Redis.",
+    "Geral anterior PG18 tinha uma falha somente na assercao de engine17 do novo ensaio AUT002; execucao preservada.",
+    "Sem homologacao global/Auth/operacoes comerciais reais por esses testes.",
+    "Merge main C d59140f98 preservou src/scripts/supabase/config byte a byte; nao exige somar/repetir esta geral."
+  ],
+  "runnerCPosterior": {
+    "origin": "41ebe70bb276cf265dd18954de1a2892d5adb911",
+    "integracao": "1f4c2a40a",
+    "somenteScriptOptIn": true,
+    "nodeCheckExit": 0,
+    "lintErrors": 0,
+    "lintWarnings": 0,
+    "peer": "Comercial RO sem achado concreto; sem repetir 60casos ou QA app",
+    "sourceAppUnchanged": true
+  }
+}

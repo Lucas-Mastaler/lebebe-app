@@ -1,191 +1,53 @@
-# Candidato C — estrutura de permissões sem ativação
+# Candidato C — fundação de permissões, legado preservado
 
-09/12/2026. **PREPARADO / PENDENTE. Não liberado para aplicação ou publicação.**
-Recorte de D-022: somente fundação, catálogo e validação de dependências; nenhuma
-interface/rota/consumidor operacional migrado. Este manifesto não autoriza DDL.
-Contrato humano de ciclo de vida resolvido emD-026: usuários/perfis/módulos usam desativação e reativação controlada, preservando histórico/vínculos/auditoria e último superadmin; desativados não concedem acesso. Exclusão definitiva excepcional exige procedimento próprio. Permanecem gates técnicos de compatibilidade/ensaio/recuperação com as FKs `ON DELETE RESTRICT`. Não alterar essas FKs para liberar a publicação.
+Estado: PUBLICADO_READY_POS_CHECK_APROVADO_AMOSTRAL — PR #11, merge a0c904edc5b77d9d153fa5b46dc0af1e087a46b2 em10/12/2026 às06:07:38UTC. Deployment production dpl_7gNp2gWwFXuz3ZLqEvntMJJi2g5S, lebebe-jubmd81e5-lebebes-projects.vercel.app, aliases lebebe.cloud.
+A autorização é D-022 e o lifecycle humano foi resolvido em D-026. Quatro migrations PROD aplicadas e verificadas; nenhuma concessão funcional, modo de aplicação ou API/UI consumidora de C publicada. A ativação em funcionários permanece reservada para revisão posterior.
 
-## Gate técnico de versão — 10/12/2026
+## Pacote isolado
 
-O runtime local atual C:/workspace/pglite-runtime/package/dist/index.js foi confirmado por SELECT current_setting como PostgreSQL18.3 (PGlite0.5.8). Os casos isolados executados nele são evidência nessa versão, não prova de equivalência17.6PROD. A frenteC prepara runtime17isolado, sem alterar dependências do aplicativo. DEVreal17.12 teve ensaios MCP próprios nas migrations aplicadas; isso não substitui o ensaioC de appantiga/banco novo. Nenhum DDL C emPROD.
+Branch codex/release-c-fundacao, base main A5 bfeb7b1f4023280f9b87aece2e10e43bd50cfb64. Commit8c6160fa84d2607d1dc1d1386bc7af8ad794d1c4 / árvore0599940126d78764c2e752bc36af038b563b19f5. Exatamente quatro arquivos SQL; src, package/lock, scripts, .agents, UI, Provider, crons, Auth e configuração não têm alterações. Sem infraestrutura DEV, identidade, fixture, reserva, matriz ou concessão funcional no pacote.
 
-## Evidência do destino — MCP somente leitura
+| Ordem | Migration | SHA256 canônico do blob Git-LF |
+| --- | --- | --- |
+| 1 | 20261209120740_fundacao_permissoes_funcionais.sql | 5cc452fdfce7b404b48b89d86b73d3c8b9ba4c15d63abd7d7e5eb5af8ea7b8db |
+| 2 | 20261209120741_catalogo_permissoes_funcionais.sql | 3e648b044cb45ec900d4936164af9450740c32b6e3c7a3340fbfc40e9d7c4ae9 |
+| 3 | 20261209142619_validar_dependencias_permissoes_funcionais.sql | 6959a3dfd4f9c9de2a68b80bd0a82d0e555cc6a60ca454682796c2ef619a7483 |
+| 4 | 20261210050800_atualizar_metadados_d013_catalogo_permissoes.sql | 02bb8a0576ea540fbf4815347c81a9f2461d8419618369b4cdd947d5b7f34d7f |
 
-PROD Le Bébé `phsoawbdvhurroryfnok`, PostgreSQL **17.6**. Consulta dirigida aos
-objetos destas três migrations, sem ler identidades ou dados comerciais:
+As três canônicas aplicadas anteriormente no DEV estão intactas. Seus arquivos Windows têm CRLF, enquanto os blobs Git são LF; a equivalência normalizada foi provada byte a byte e os mesmos60casos repetidos com os quatro blobs Git exatos, sem somar baterias. Os hashes acima são Git-LF; raw/CRLF estão separados no manifesto. A quarta atualiza exclusivamente o texto regrasPreservadas de CAP-047 para D-013/D-026; valida cardinalidade, entrada, módulo, rota, dependência e texto anterior/atual. Não altera versão, estado ativo, concessões ou modos. Revisões Root/peer sem achado concreto. Aplicada primeiro DEV20261210051230 e depois PROD20261210060308, com pós-check dos demais campos,92registros/26legados/zero grants e hashSGI preservados.
 
-- Schema `permissoes_privado`, seis tabelas abaixo e quatro funções finais:
-  **ausentes**. As três versões também estão ausentes de
-  `supabase_migrations.schema_migrations`.
-- **26 módulos** existentes; todas as **23 chaves de módulo usadas nas entradas**
-  do catálogo estão presentes. O catálogo fonte tem **92 capacidades / 112
-  entradas**, sem concessões a pessoas ou perfis.
-- Pré-requisitos confirmados: UUIDs e unicidades dos módulos/perfis/usuários;
-  usuário ativo/role; perfil ativo/chave; um perfil por usuário; pares únicos de
-  concessão legada por perfil/usuário; campos booleanos de autorização. A versão
-  PostgreSQL suporta `UNIQUE NULLS NOT DISTINCT` da fundação.
-- Baseline agregado: **88 concessões legadas por perfil / 0 individuais**.
-  Essas concessões existentes devem ser preservadas; não são a matriz nova.
-  RLS está ativo nas seis tabelas legadas consultadas. ACLs antigas não fazem
-  parte desta mudança.
+## Estrutura e acesso confirmados
 
-Objetos ainda ausentes não permitem atestar ACL/RLS ou contagens pós-aplicação.
-Repetir o preflight imediatamente antes de qualquer execução aprovada.
+Schema privado permissoes_privado e seis tabelas novas: app_permissoes(92metadados/112entradas), app_permissoes_migracao(26legado, versão0) e tabelas de concessões por perfil/usuário, versões e auditoria vazias. A constraint app_permissoes_fundacao_sem_aplicacao continua bloqueando aplicação. Não chamar RPC de concessão para pessoas/perfis reais nem mudar modos.
 
-## Allowlist SQL potencial — nesta ordem, sem modificar os arquivos
+Todas as tabelas com RLS; clientes PUBLIC/anon/authenticated sem acesso; serviço somente SELECT. Escrita exclusiva pelo wrapper público INVOKER alterar_permissoes_funcionais e definer mínimo privado, ambos service-only, ator superadmin ativo confirmado, CAS, dependências e auditoria no mesmo commit. consultar_contexto_permissoes e helper privado de dependências INVOKER/service-only. Quatro funções finais com search_path vazio, proprietário/ACLs conferidos via MCP após as aplicações.
 
-| Fonte | Conteúdo estritamente necessário |
-| --- | --- |
-| `supabase/migrations/20261209120740_fundacao_permissoes_funcionais.sql` | Schema privado; seis tabelas, índices/constraints/RLS; RPC de contexto e escrita transacional; modos iniciais legados. |
-| `supabase/migrations/20261209120741_catalogo_permissoes_funcionais.sql` | 92 registros de metadados em `app_permissoes`; não atribui direitos. |
-| `supabase/migrations/20261209142619_validar_dependencias_permissoes_funcionais.sql` | Helper privado de dependências e substituição da função privada de escrita; nenhuma concessão. |
+Nenhuma coluna, policy ou concessão legada é substituída. Auth, sessão, menus, gates e módulos operacionais continuam com o código A5. Os scripts de ensaio de C, novos adapters e mecanismos DEV do primário não fazem parte desta release.
 
-SHA-256 dos arquivos revisados, respectivamente:
+## Compatibilidade e recuperação demonstradas em isolamento
 
-```text
-f5b44610ebb45ec0de16af32e22b03b23b39cfe3542e60604651f9af4b8f1fe6
-7de725d878a78f0c86bd4aa5e4bdfb9eaf30f0fb017bc493affb129408b082ff
-c273298a7bb126bfb05615245c964845f3a77ff93ff3152de2d231b2dbc46d95
-```
+60cenários/zero falhas/zero skips em PostgreSQL17.5/PGlite0.3.16:49de fundação/compatibilidade e11de metadata/negativos. Os quatro SQL foram relidos do candidato congelado. Foram comparadas208decisões do guard TypeScript real A5 por fase (antes/depois/leave-additive),112dependências e catálogo completo SQL/TS. Sem drift dos dados/schema legados; RLS/ACL/CAS/auditoria/rollback e lifecycle cobertos. Não somar fases repetidas como casos novos.
 
-Estado esperado após o bloco completo, caso venha a ser aprovado:
+D-026 exige desativação/reativação de usuários, perfis e módulos, preservando histórico. As FKs RESTRICT bloqueiam exclusão física dos pais; esse efeito intencional permanece mesmo em leave-additive. Os callers legados mapeados removem vínculos ou atualizam ativo; não oferecem exclusão física desses pais. Não trocar RESTRICT por CASCADE/SET NULL para liberar o pacote. Procedimentos excepcionais de eliminação continuam próprios/controlados.
 
-| Tabela nova | Estado esperado |
-| --- | --- |
-| `app_permissoes` | 92 metadados; referências a módulos existentes. |
-| `app_permissoes_funcionais_perfil` | 0 linhas. |
-| `app_permissoes_funcionais_usuario` | 0 linhas. |
-| `app_permissoes_versoes` | 0 linhas. |
-| `app_permissoes_auditoria` | 0 linhas. |
-| `app_permissoes_migracao` | 26 linhas se o catálogo de módulos não mudar; todas `legado`, versão 0. |
+Recuperação preferencial: retornar ao deployment anterior e deixar estruturas aditivas inertes,26modos legados/zero concessões, sem drop/restore/replay. Rollback SQL local confirmou ausência de estruturas após falha transacional; leave-additive com aplicação antiga também passou. Não promete recuperar semântica de exclusão física, nem apagar auditoria/identidades históricas.
 
-As seis tabelas terão RLS ativo, sem policies de cliente. `PUBLIC`, `anon` e
-`authenticated` sem acesso; `service_role` somente `SELECT`, sem escrita direta.
-Escrita passa exclusivamente pela RPC transacional: wrapper público
-`alterar_permissoes_funcionais(uuid,text,uuid,bigint,jsonb)` **INVOKER** → função
-privada homônima **DEFINER**, ator superadmin ativo validado no banco, versão
-esperada e auditoria no mesmo commit. `consultar_contexto_permissoes(uuid)` e
-`permissoes_privado.dependencias_satisfeitas(text,jsonb,text,text,text[])` são
-**INVOKER**. As quatro funções têm `search_path=''` e execução somente pelo
-serviço. Confirmar proprietário confiável e ACLs após a aplicação; não presumir
-que a configuração esperada já existe em PROD.
+Transporte MCP DEV também foi ensaiado sem DDL/DML persistente: SET LOCAL+txid concordaram entre instruções e a sentinela intencional P0267 abortou a migration; pós-check independente confirmou GUC/histórico ausentes e grants0. Não houve repair/replay. [Prova DEV de metadata e transporte](verificacoes-metadados-c-dev-d026.json).
 
-A constraint `app_permissoes_fundacao_sem_aplicacao` continua presente. Não mudar
-modo para comparação/aplicação, remover constraint, carregar matriz ou chamar
-RPC de concessão contra perfil/usuário real. A terceira migration é parte do
-recorte: não liberar escrita com a versão intermediária sem dependências.
+PGlite é WASM/um backend, sem Auth/JWT/cookies reais, concorrência nativa ou equivalência integral a PROD17.6. Os ensaios não homologam consumidores futuros nem revogação global atômica de todos os writers.
 
-## Compatibilidade e limite material
+## Aplicação e pós-check PROD
 
-As fontes não alteram colunas, policies ou concessões das tabelas antigas.
-Também não substituem Auth, gates, janelas, Sidebar ou resposta de API antiga.
-Isso **não prova compatibilidade total**: as novas FKs de `app_permissoes` e
-`app_permissoes_migracao` para `app_modulos` são `ON DELETE RESTRICT`. A população
-dos modos passa a impedir a remoção dos 26 módulos, mesmo sem concessões novas.
-Hoje as duas referências legadas a módulos são `ON DELETE CASCADE` (MCP PROD).
-A revisão dirigida dos callers legados em `origin/main`, commit
-`ad7ea5442574cb9f450aa64b9a6202e059e4637e`, distingue esse efeito de uma
-regressão de interface: **não foi demonstrada exclusão dos pais por esses callers**.
+O preflight histórico confirmou PROD phsoawbdvhurroryfnok/PostgreSQL17.6, objetos C ausentes,26módulos/88concessões legadas por perfil/zero individuais,22lookups modulo_id e a23ªchave de entrada(Clientes) presentes. As seis tabelas legadas tinham RLS/SELECT de serviço e owner postgres/BYPASSRLS. Esses fatos de pré-aplicação não são o estado atual dos objetos C.
 
-| Fonte legada e linhas nesse commit | Operação real |
-| --- | --- |
-| `src/app/api/superadmin/modulos/route.ts:8,23` | Somente GET de `app_modulos`; não oferece DELETE de módulo. |
-| `src/app/api/superadmin/usuarios/[id]/perfil/route.ts:202–204` | DELETE de `app_usuarios_perfis`, removendo vínculo; não exclui perfil nem usuário. |
-| `src/app/api/superadmin/usuarios/[id]/unidades/route.ts:106–108` | DELETE de `app_usuarios_unidades`, substituindo vínculos; não exclui usuário. |
-| `src/app/api/superadmin/usuarios/[id]/status/route.ts:104–106` | UPDATE de `usuarios_permitidos.ativo`; não exclui usuário. |
+As quatro aplicações reais constam de [verificacoes-fundacao-c-prod-d026.json](verificacoes-fundacao-c-prod-d026.json), nesta ordem:20261210055940,20261210060216,20261210060240,20261210060308. Contagens, fingerprints legados, seis funções SGI, ACL/RLS/owner/search_path e bloqueio de aplicação foram conferidos imediatamente. Estado final:92metadados/112entradas,26modos legado versão0;zero concessões funcionais,versões e auditorias funcionais. Nenhum rollback executado.
 
-Essas operações não são os DELETEs de pais afetados pelas novas FKs. O ciclo de
-manutenção SQL/administrativo fora dessas rotas não foi homologado. O bloqueio
-de DELETE de módulo é concreto nas fontes; uma quebra de operação de UI legada
-não foi demonstrada. A compatibilidade ainda exige ensaio da aplicação antiga
-com banco novo e revisão explícita do lifecycle/recuperação, sem mudança de FK
-ou regra nesta preparação.
+QA próprio do candidato fechado:4.731/0/8 em327arquivos comPG17.5,TS0,lint0erros60avisos existentes e build0.60SQL já incluem11metadata; rawCRLF normalizado é byteidêntico a GitLF e os mesmos casos passaram com os quatro blobs Git exatos. A reprodução versionada fica na PR4, separada da allowlist SQL desta release.
 
-Há também um limite futuro de retenção: a fundação referencia perfil/usuário nas
-concessões e versões (`20261209120740_fundacao_permissoes_funcionais.sql:21,28,37–38`),
-e configuração/ator na auditoria (`:47–48`), todos com RESTRICT. O writer final
-cria versão e auditoria mesmo ao salvar `{}`
-(`20261209142619_validar_dependencias_permissoes_funcionais.sql:71–100`). Assim,
-uma escrita futura pode impedir DELETE físico do alvo ou do ator mesmo depois
-de remover suas concessões. Isso não ocorre por dados funcionais iniciais, que
-devem estar vazios, nem demonstra uma exclusão de pai oferecida pela UI antiga.
-Os snapshots JSON da auditoria preservam chaves/valores, mas não substituem por
-si só um contrato de retenção e identidade histórica dos alvos. Não foi
-demonstrada recuperação por exclusão de catálogo, versões, ator ou alvo; não
-presumir que trocar RESTRICT por CASCADE/SET NULL preserve a auditoria durável.
+A integração GitHub foi conferida somente por leitura no Dashboard PROD/DEV: não conectada, sem toggles/configuração alterada. Isso encerrou a incerteza do MCP que não expunha as opções; não foi inferido da lista de branches ou da ausência de Actions.
 
-Rollback preferencial de aplicação: voltar ao deployment anterior e deixar
-estruturas aditivas inertes, modos legados e concessões funcionais vazias. Sem
-drop, restore, reset ou replay automático. **Leave-additive não restaura a
-semântica anterior de DELETE de módulo**; essa recuperação também não está
-demonstrada enquanto o gate de lifecycle permanecer aberto.
+Pós-check canônico:login200/anon401/quatro laboratórios404; sessão legítima Início/me200 em duas leituras,RecebimentoGET200 e console0. Consulta filtrada error/fatal com janela15min sem linhas, reconfirmada às06:39:18UTC, é amostral e não observação contínua15min. Não houve DML comercial de teste. [Manifesto](manifesto-release-c-d026.json) / [pós-publicação](verificacoes-pos-publicacao-c-d026.json).
 
-### Limites de um bootstrap estrutural vazio
+## Limites que permanecem
 
-Retirar somente o seed dos modos não elimina o efeito: a fundação os popula em
-`20261209120740_fundacao_permissoes_funcionais.sql:147`, mas a carga do catálogo
-também preenche `app_permissoes.modulo_id` (`20261209120741_catalogo_permissoes_funcionais.sql:3`
-em diante), cuja FK é RESTRICT (`fundacao:10`). Retirar ambas as cargas deixaria
-essas relações inicialmente vazias; o snapshot já usa `coalesce(mig.modo,'legado')`
-(`fundacao:166`). Porém não haveria capacidades registradas nem benefício ativo
-demonstrado para o aplicativo antigo.
-
-Manter o writer executável nesse bootstrap ainda permitiria criar os vínculos
-futuros de versão/auditoria descritos acima. Um bootstrap estritamente inerte,
-sem cargas e sem writer executável, exigiria **outro artefato SQL, manifesto,
-hashes e ensaios próprios**; não é um subconjunto pronto dos três arquivos
-manifestados. Nenhum SQL vazio foi criado para publicação. O código puro sem
-consumidores abaixo também tem valor preparatório, sem benefício operacional
-imediato demonstrado. Nenhuma dessas possibilidades libera C ou decide o
-lifecycle das entidades.
-
-## Allowlist potencial de código, sem ativação
-
-Somente arquivos novos/isolados, após comparação de imports com a base efetiva
-de release: `src/lib/auth/permissoes-app.ts` e, em
-`src/lib/auth/permissoes/`, `catalogo-dados.ts`, `resolvedor.ts`, `contexto.ts` e
-`compatibilidade.ts`. Dependências `modulos-app.ts` e `custo-interno.ts` já existem
-na base 9ea; não copiar seus diffs integrados por arrasto. `servidor.ts` é adapter
-isolado opt-in e só pode entrar após ensaio dos contratos RPC acima, sem chamar
-ou importar o adapter em fluxo ativo. A extração ainda precisa SHA próprio e
-testes/build na base final; esta lista não é um commit pronto.
-
-Não incluir `migracao-servidor.ts`, Provider/hook, menu, DTO/rotas de capacidades,
-EditorCapacidades/PerfilEditor, chamadas de módulos operacionais, laboratórios,
-Auth/identidades/reservas sintéticas, base de homologação, scripts/transportes ou
-flags DEV, bucket/Storage, preparação de ambiente, schemas SGI/Mère ou migrations
-posteriores. `planejar-ativacao.ts` é proposta pura futura, sem benefício de
-deploy isolado demonstrado: permanece fora deste mínimo.
-
-Código sem consumidores não produz benefício operacional imediato. O benefício
-preparatório potencial é disponibilizar contrato/catalogação/RPC revisados para
-uma próxima fase; não justifica publicar arquivos inertes ou DDL sem seus gates.
-**C permanece pendente**, independentemente do avanço de A/B.
-
-## Validação existente e mínimo ainda necessário
-
-Na preparação anterior documentada, **88 testes passaram** (`fundacao.test.ts`, `persistencia.test.ts`
-com PGlite explícito e `servidor.test.ts`, `--maxWorkers=1`). Cobrem catálogo,
-resolvedor/adapters, três migrations, ACL, auditoria, versão/dependências e
-rollback em base sintética isolada. Nenhuma fonte produtiva/SQL foi alterada.
-Isso não substitui ensaio representativo de PROD nem validação de release.
-A revisão dirigida de lifecycle acima foi estática: conferência dos três hashes
-e leitura das fontes/callers; sem repetir os testes, consultar novamente PROD,
-alterar SQL ou executar DDL.
-
-Antes de liberar C:
-
-1. Reconfirmar destino/objetos/ACL/módulos e hashes; se o schema privado passar
-   a existir, revisar o `REVOKE` sobre ele, sem retirar acesso de outro recorte.
-2. Em PostgreSQL isolado compatível com PROD, reproduzir só metadados/constraints,
-   ACL/RLS e nomes de módulo necessários, sem dados/identidades operacionais.
-   Ensaiar exatamente as três fontes e a aplicação antiga com banco novo.
-3. Comprovar contagens esperadas, preservação dos contratos antigos, negação de
-   cliente direto e escrita direta do serviço, RPC autorizada, conflito de versão,
-   dependências inválidas e rollback de falha da auditoria. Fixtures ficam no ensaio.
-4. Comparar DELETE de módulo antes/depois, registrar RESTRICT e comprovar tecnicamente desativação/reativação e recuperação conformeD-026; a decisão humana já foi aprovada. Não resolver alterando a FK por conta própria.
-5. Extrair candidato mínimo com SHA imutável; cumprir checks D-022/D-023 na base
-   final e demonstrar rollback de aplicação sem depender de DROP. Só depois avaliar
-   migrations individuais/pós-check e monitoramento pelo agente principal.
-
-Nenhum DDL DEV/PROD, grant real, modo, commit ou deployment foi executado nesta preparação.
+A release C não ativa capacidades, grants, modo de aplicação, UI ou API funcional. PGlite17.5 não demonstra concorrência/Auth nativos; o pós-check legítimo é uma amostra e não homologação de todos funcionários/consumidores futuros. Exclusão física excepcional requer procedimento próprio por causa de RESTRICT. Em regressão relevante, reverter o app para A5 dpl_CqCiPt4UDuaDdyapxwaHautf5yRi e deixar os objetos aditivos inertes; não executar DROP/reset/replay/restore indiscriminado. Reversão de tráfego não foi executada nesta rodada.

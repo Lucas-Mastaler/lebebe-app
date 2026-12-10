@@ -1,0 +1,532 @@
+{
+  "tipo": "Pacote C publicado independentemente; fundacao inerte mantendo legado",
+  "branch": "codex/release-c-fundacao",
+  "checkout": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-release-c-fundacao\\le-bebe",
+  "baseA5": "bfeb7b1f4023280f9b87aece2e10e43bd50cfb64",
+  "commit": "8c6160fa84d2607d1dc1d1386bc7af8ad794d1c4",
+  "tree": "0599940126d78764c2e752bc36af038b563b19f5",
+  "allowlist": [
+    {
+      "file": "supabase/migrations/20261209120740_fundacao_permissoes_funcionais.sql",
+      "gitCommit": "8c6160fa84d2607d1dc1d1386bc7af8ad794d1c4",
+      "gitBlobOid": "09d03d35e269567eb66a097aaec84a15733c8f2e",
+      "sha256GitBlobLF": "5cc452fdfce7b404b48b89d86b73d3c8b9ba4c15d63abd7d7e5eb5af8ea7b8db",
+      "sha256WorkingRaw": "f5b44610ebb45ec0de16af32e22b03b23b39cfe3542e60604651f9af4b8f1fe6",
+      "workingLineEndings": "CRLF",
+      "rawNormalizedLFSHA256": "5cc452fdfce7b404b48b89d86b73d3c8b9ba4c15d63abd7d7e5eb5af8ea7b8db",
+      "rawReplaceCRLFEqualsGitBlob": true
+    },
+    {
+      "file": "supabase/migrations/20261209120741_catalogo_permissoes_funcionais.sql",
+      "gitCommit": "8c6160fa84d2607d1dc1d1386bc7af8ad794d1c4",
+      "gitBlobOid": "f36bbf6038553b5cfa2e0b2c9bdc4595f003da7f",
+      "sha256GitBlobLF": "3e648b044cb45ec900d4936164af9450740c32b6e3c7a3340fbfc40e9d7c4ae9",
+      "sha256WorkingRaw": "7de725d878a78f0c86bd4aa5e4bdfb9eaf30f0fb017bc493affb129408b082ff",
+      "workingLineEndings": "CRLF",
+      "rawNormalizedLFSHA256": "3e648b044cb45ec900d4936164af9450740c32b6e3c7a3340fbfc40e9d7c4ae9",
+      "rawReplaceCRLFEqualsGitBlob": true
+    },
+    {
+      "file": "supabase/migrations/20261209142619_validar_dependencias_permissoes_funcionais.sql",
+      "gitCommit": "8c6160fa84d2607d1dc1d1386bc7af8ad794d1c4",
+      "gitBlobOid": "bab62aeae84db623098918a51a84d234882b4f10",
+      "sha256GitBlobLF": "6959a3dfd4f9c9de2a68b80bd0a82d0e555cc6a60ca454682796c2ef619a7483",
+      "sha256WorkingRaw": "c273298a7bb126bfb05615245c964845f3a77ff93ff3152de2d231b2dbc46d95",
+      "workingLineEndings": "CRLF",
+      "rawNormalizedLFSHA256": "6959a3dfd4f9c9de2a68b80bd0a82d0e555cc6a60ca454682796c2ef619a7483",
+      "rawReplaceCRLFEqualsGitBlob": true
+    },
+    {
+      "file": "supabase/migrations/20261210050800_atualizar_metadados_d013_catalogo_permissoes.sql",
+      "gitCommit": "8c6160fa84d2607d1dc1d1386bc7af8ad794d1c4",
+      "gitBlobOid": "a69a8bdbfd45d8988270a2799a805f326a5dd8c6",
+      "sha256GitBlobLF": "02bb8a0576ea540fbf4815347c81a9f2461d8419618369b4cdd947d5b7f34d7f",
+      "sha256WorkingRaw": "02bb8a0576ea540fbf4815347c81a9f2461d8419618369b4cdd947d5b7f34d7f",
+      "workingLineEndings": "LF",
+      "rawNormalizedLFSHA256": "02bb8a0576ea540fbf4815347c81a9f2461d8419618369b4cdd947d5b7f34d7f",
+      "rawReplaceCRLFEqualsGitBlob": true
+    }
+  ],
+  "diff": {
+    "arquivos": 4,
+    "insercoes": 411,
+    "appRuntimeDelta": 0,
+    "trees": {
+      "src": {
+        "base": "1ffc88ed3e4a589959bb24eeee8f5026e7de28f6",
+        "candidato": "1ffc88ed3e4a589959bb24eeee8f5026e7de28f6",
+        "identico": true
+      },
+      "scripts": {
+        "base": "767a683fbc6ca29e9afc21a747ec312c3215d6a6",
+        "candidato": "767a683fbc6ca29e9afc21a747ec312c3215d6a6",
+        "identico": true
+      },
+      ".agents": {
+        "base": "055da70f181f0f3c30cc92d1009afcbcf4b07413",
+        "candidato": "055da70f181f0f3c30cc92d1009afcbcf4b07413",
+        "identico": true
+      },
+      "package.json": {
+        "base": "32618ea2b8ce04e81d4619f9bb19ab4dfa7e2276",
+        "candidato": "32618ea2b8ce04e81d4619f9bb19ab4dfa7e2276",
+        "identico": true
+      },
+      "package-lock.json": {
+        "base": "b8923cd14ae28b332c46ee36ebcab45aaa826c4d",
+        "candidato": "b8923cd14ae28b332c46ee36ebcab45aaa826c4d",
+        "identico": true
+      }
+    }
+  },
+  "qa": {
+    "resumo": {
+      "pass": 60,
+      "fail": 0,
+      "skip": 0
+    },
+    "engine": {
+      "engine": "PostgreSQL 17.5 on aarch64-unknown-linux-gnu, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.74 (1092ec30a3fb1d46b1782ff1b4db5094d3d06ae5), 32-bit",
+      "numero": "170005"
+    },
+    "guardReal": {
+      "path": "src/lib/auth/module-access.ts",
+      "sha256": "3e16322fbeda3d038d1393a4da6ed081ba54d8dcb3940136b2c9d564ce04b052",
+      "camada": "funções TS reais transpileModule; adaptador SQL PGlite; Auth/NextResponse/transporte sintéticos; NÃO HTTP/Next SSR/JWT/cookies reais",
+      "avaliacoesPorFase": 208,
+      "antes": "2ad38a5442d4198b374db51155c823a8c5614309556f4f68afe7193d7ae07077",
+      "depois": "2ad38a5442d4198b374db51155c823a8c5614309556f4f68afe7193d7ae07077",
+      "leaveAdditive": "2ad38a5442d4198b374db51155c823a8c5614309556f4f68afe7193d7ae07077",
+      "consultasSQL": 1649
+    },
+    "catalogo": {
+      "pathTS": "src/lib/auth/permissoes/catalogo-dados.ts",
+      "sha256TS": "6aa3ebf4f6f3363fe384d739da13bd67547cecb8cb326a5e5560977add726928",
+      "divergenciasMetadata": [],
+      "estruturaDepsIguais": true,
+      "pendenciasControles": "campos somente TS; não persistidos por estas três migrations; nenhum grant implícito"
+    },
+    "dependenciasEntradas": 112,
+    "legadoFingerprint": {
+      "antes": "c1638b505102edba0c6eb80b9612538109e79e352aa86733d3c5f2cfbf4f6692",
+      "final": "c1638b505102edba0c6eb80b9612538109e79e352aa86733d3c5f2cfbf4f6692"
+    },
+    "estruturaLegadaFingerprint": {
+      "antes": "a1b7ee22092ba0cdd2e714a930bd5f750e47c7a5ab87fab7aba6137bb3f23c9f",
+      "final": "a1b7ee22092ba0cdd2e714a930bd5f750e47c7a5ab87fab7aba6137bb3f23c9f",
+      "escopo": "colunas, constraints, ACL/RLS, policies, triggers/corpos de fixture, defaultACL; não é cópia de funções Auth reais"
+    },
+    "diffCheck": "PASS",
+    "checkoutLimpo": true,
+    "sqlPosCommit": {
+      "resumo": {
+        "pass": 60,
+        "fail": 0,
+        "skip": 0
+      },
+      "commit": "8c6160fa84d2607d1dc1d1386bc7af8ad794d1c4",
+      "sourceFutureCommit": "12d043a1aaf2ed5819d8d130b0056d6ff8daf864",
+      "engine": {
+        "engine": "PostgreSQL 17.5 on aarch64-unknown-linux-gnu, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.74 (1092ec30a3fb1d46b1782ff1b4db5094d3d06ae5), 32-bit",
+        "numero": "170005"
+      },
+      "catalogo": {
+        "pathTS": "src/lib/auth/permissoes/catalogo-dados.ts",
+        "sha256TS": "6aa3ebf4f6f3363fe384d739da13bd67547cecb8cb326a5e5560977add726928",
+        "divergenciasMetadata": [],
+        "estruturaDepsIguais": true,
+        "pendenciasControles": "campos somente TS; não persistidos por estas três migrations; nenhum grant implícito"
+      },
+      "sqlBytes": "WORKING_RAW: CRLF nas3canônicas, LF na4a; histórico anterior à confirmação Git-LF."
+    },
+    "typecheck": {
+      "phase": "typecheck",
+      "startUTC": "2026-12-10T05:14:29.935Z",
+      "endUTC": "2026-12-10T05:16:04.776Z",
+      "durationSeconds": 94.84,
+      "exit": 0,
+      "command": [
+        "node",
+        "node_modules/.cache/d022-runtime/scripts/dev-safety/run.mjs",
+        "typecheck"
+      ],
+      "runtime": "C:/workspace/permissoes-pg17-d026/runtime/package/dist/index.js"
+    },
+    "lint": {
+      "phase": "lint",
+      "startUTC": "2026-12-10T05:16:04.783Z",
+      "endUTC": "2026-12-10T05:17:38.333Z",
+      "durationSeconds": 93.55,
+      "exit": 0,
+      "command": [
+        "node",
+        "node_modules/.cache/d022-runtime/scripts/dev-safety/run.mjs",
+        "lint",
+        ".",
+        "--format",
+        "json",
+        "--output-file",
+        ".env.c-qa/lint.json"
+      ],
+      "runtime": "C:/workspace/permissoes-pg17-d026/runtime/package/dist/index.js",
+      "errors": 0,
+      "warnings": 60,
+      "files": 1116,
+      "baseline": {
+        "baseline": "A2 lint-geral.json",
+        "warnings": 60,
+        "baselineWarnings": 60,
+        "sameWarningSetIgnoringLinePositions": true,
+        "locationsChanged": 3,
+        "reason": "B2/B3/B4 já publicados mudaram posições; conteúdo/path/rule/severity e multiplicidade idênticos. C altera somente SQL.",
+        "hash": "d4f103c4b5259c6406bb8b2281444b930ffe50807f2258acbfb45ba4ad136a4d"
+      }
+    },
+    "suite": {
+      "phase": "suite",
+      "startUTC": "2026-12-10T05:17:38.336Z",
+      "endUTC": "2026-12-10T05:23:02.668Z",
+      "durationSeconds": 324.33,
+      "exit": 0,
+      "command": [
+        "node",
+        "node_modules/.cache/d022-runtime/scripts/dev-safety/run.mjs",
+        "test",
+        "--maxWorkers=1",
+        "--reporter=json",
+        "--outputFile=.env.c-qa/suite.json"
+      ],
+      "runtime": "PostgreSQL17.5 oficial PGlite0.3.16, runtime externo explícito",
+      "pass": 4731,
+      "fail": 0,
+      "skip": 8,
+      "total": 4739,
+      "files": 327,
+      "failedFiles": 0,
+      "skips": [
+        {
+          "file": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "test": "consulta-datas-mere resolve coordenadas por CEP + numero e nao tenta outras estrategias",
+          "status": "skipped"
+        },
+        {
+          "file": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "test": "consulta-datas-mere usa endereco completo quando CEP + numero nao encontra",
+          "status": "skipped"
+        },
+        {
+          "file": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "test": "consulta-datas-mere usa logradouro + numero + cidade + UF quando endereco completo nao encontra",
+          "status": "skipped"
+        },
+        {
+          "file": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "test": "consulta-datas-mere nao escolhe aleatoriamente quando CEP retorna multiplos candidatos",
+          "status": "skipped"
+        },
+        {
+          "file": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "test": "consulta-datas-mere rejeita lat/lng invalidos do geo_cache",
+          "status": "skipped"
+        },
+        {
+          "file": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "test": "consulta-datas-mere retorna geo_cache_nao_resolvido quando nenhuma estrategia encontra",
+          "status": "skipped"
+        },
+        {
+          "file": "src/lib/google/drive-xml.integration.test.ts",
+          "test": "Drive real: grava, verifica bytes, repete e reconhece FEITO sem duplicar",
+          "status": "skipped"
+        },
+        {
+          "file": "src/lib/recebimento/dfe-limites.integration.test.ts",
+          "test": "Lua em Redis real isolado bloqueia concorrência, repetições, 21ª consulta e CNPJ bloqueado",
+          "status": "skipped"
+        }
+      ]
+    },
+    "build": {
+      "phase": "build",
+      "startUTC": "2026-12-10T05:23:15.804Z",
+      "endUTC": "2026-12-10T05:25:43.091Z",
+      "durationSeconds": 147.29,
+      "exit": 0,
+      "command": [
+        "node",
+        "node_modules/.cache/d022-runtime/scripts/dev-safety/run.mjs",
+        "build"
+      ],
+      "runtime": "C:/workspace/permissoes-pg17-d026/runtime/package/dist/index.js",
+      "compileSeconds": 38.6,
+      "typeScriptSeconds": 87,
+      "pages": 128,
+      "baselineWarning": "Convenção middleware depreciada já existente; sem alteração de arquitetura."
+    },
+    "runtimeSetup": {
+      "path": ".env.c-qa/setup.json",
+      "sha256": "4efcc5a692fdf34bd5de2f673af02f2c65714571aec41267411e10a28a2095e0"
+    },
+    "auditoriaDependencias": "Não repetida nesta frente: package.json/package-lock e dependências físicas idênticos à base A5; nenhum install/update.",
+    "smokeHTTPAuth": "Não executado para C; nenhum consumidor ou código operacional mudou. Ensaios reais/Auth/PROD pertencem aos gates Root.",
+    "sqlGitBlobs": {
+      "resumo": {
+        "pass": 60,
+        "fail": 0,
+        "skip": 0
+      },
+      "engine": {
+        "engine": "PostgreSQL 17.5 on aarch64-unknown-linux-gnu, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.74 (1092ec30a3fb1d46b1782ff1b4db5094d3d06ae5), 32-bit",
+        "numero": "170005"
+      },
+      "commit": "8c6160fa84d2607d1dc1d1386bc7af8ad794d1c4",
+      "sqlBytes": "4 SQL GIT_BLOB_EXACT_LF, hashes selados e comparados com git show HEAD:path",
+      "proveniencia": {
+        "tipo": "Paridade byte-exata working CRLF normalizado vs Git LF; nenhuma fonte alterada",
+        "commit": "8c6160fa84d2607d1dc1d1386bc7af8ad794d1c4",
+        "sql": [
+          {
+            "file": "supabase/migrations/20261209120740_fundacao_permissoes_funcionais.sql",
+            "gitCommit": "8c6160fa84d2607d1dc1d1386bc7af8ad794d1c4",
+            "gitBlobOid": "09d03d35e269567eb66a097aaec84a15733c8f2e",
+            "rawWorkingSHA256": "f5b44610ebb45ec0de16af32e22b03b23b39cfe3542e60604651f9af4b8f1fe6",
+            "gitBlobSHA256": "5cc452fdfce7b404b48b89d86b73d3c8b9ba4c15d63abd7d7e5eb5af8ea7b8db",
+            "rawNormalizedLFSHA256": "5cc452fdfce7b404b48b89d86b73d3c8b9ba4c15d63abd7d7e5eb5af8ea7b8db",
+            "rawReplaceCRLFEqualsGitBlob": true,
+            "rawBytes": 11488,
+            "gitBlobBytes": 11308,
+            "crlfOccurrences": 180,
+            "executedBytes": "GIT_BLOB_EXACT_LF"
+          },
+          {
+            "file": "supabase/migrations/20261209120741_catalogo_permissoes_funcionais.sql",
+            "gitCommit": "8c6160fa84d2607d1dc1d1386bc7af8ad794d1c4",
+            "gitBlobOid": "f36bbf6038553b5cfa2e0b2c9bdc4595f003da7f",
+            "rawWorkingSHA256": "7de725d878a78f0c86bd4aa5e4bdfb9eaf30f0fb017bc493affb129408b082ff",
+            "gitBlobSHA256": "3e648b044cb45ec900d4936164af9450740c32b6e3c7a3340fbfc40e9d7c4ae9",
+            "rawNormalizedLFSHA256": "3e648b044cb45ec900d4936164af9450740c32b6e3c7a3340fbfc40e9d7c4ae9",
+            "rawReplaceCRLFEqualsGitBlob": true,
+            "rawBytes": 52746,
+            "gitBlobBytes": 52651,
+            "crlfOccurrences": 95,
+            "executedBytes": "GIT_BLOB_EXACT_LF"
+          },
+          {
+            "file": "supabase/migrations/20261209142619_validar_dependencias_permissoes_funcionais.sql",
+            "gitCommit": "8c6160fa84d2607d1dc1d1386bc7af8ad794d1c4",
+            "gitBlobOid": "bab62aeae84db623098918a51a84d234882b4f10",
+            "rawWorkingSHA256": "c273298a7bb126bfb05615245c964845f3a77ff93ff3152de2d231b2dbc46d95",
+            "gitBlobSHA256": "6959a3dfd4f9c9de2a68b80bd0a82d0e555cc6a60ca454682796c2ef619a7483",
+            "rawNormalizedLFSHA256": "6959a3dfd4f9c9de2a68b80bd0a82d0e555cc6a60ca454682796c2ef619a7483",
+            "rawReplaceCRLFEqualsGitBlob": true,
+            "rawBytes": 6480,
+            "gitBlobBytes": 6379,
+            "crlfOccurrences": 101,
+            "executedBytes": "GIT_BLOB_EXACT_LF"
+          },
+          {
+            "file": "supabase/migrations/20261210050800_atualizar_metadados_d013_catalogo_permissoes.sql",
+            "gitCommit": "8c6160fa84d2607d1dc1d1386bc7af8ad794d1c4",
+            "gitBlobOid": "a69a8bdbfd45d8988270a2799a805f326a5dd8c6",
+            "rawWorkingSHA256": "02bb8a0576ea540fbf4815347c81a9f2461d8419618369b4cdd947d5b7f34d7f",
+            "gitBlobSHA256": "02bb8a0576ea540fbf4815347c81a9f2461d8419618369b4cdd947d5b7f34d7f",
+            "rawNormalizedLFSHA256": "02bb8a0576ea540fbf4815347c81a9f2461d8419618369b4cdd947d5b7f34d7f",
+            "rawReplaceCRLFEqualsGitBlob": true,
+            "rawBytes": 2240,
+            "gitBlobBytes": 2240,
+            "crlfOccurrences": 0,
+            "executedBytes": "GIT_BLOB_EXACT_LF"
+          }
+        ],
+        "futureSourcesUnchangedVsPrior60": true,
+        "runner": {
+          "path": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-aut002-d026\\le-bebe/node_modules/.cache/c-fundacao/ensaiar-fundacao-c-git.mjs",
+          "sha256": "15f0798ed15f468ac80ee1205d31887b142b4ff2ef49ea6ae1638e06e06cfbd9",
+          "adaptacao": "Apenas leitura SQL do cache de git show HEAD:path e hashes esperados Git-LF; mesmos60casos, fixture, appA5 e fontes futuras byteidênticas ao ensaio anterior."
+        },
+        "createdUTC": "2026-12-10T05:44:13.829Z"
+      },
+      "guardReal": {
+        "path": "src/lib/auth/module-access.ts",
+        "sha256": "3e16322fbeda3d038d1393a4da6ed081ba54d8dcb3940136b2c9d564ce04b052",
+        "camada": "funções TS reais transpileModule; adaptador SQL PGlite; Auth/NextResponse/transporte sintéticos; NÃO HTTP/Next SSR/JWT/cookies reais",
+        "avaliacoesPorFase": 208,
+        "antes": "2ad38a5442d4198b374db51155c823a8c5614309556f4f68afe7193d7ae07077",
+        "depois": "2ad38a5442d4198b374db51155c823a8c5614309556f4f68afe7193d7ae07077",
+        "leaveAdditive": "2ad38a5442d4198b374db51155c823a8c5614309556f4f68afe7193d7ae07077",
+        "consultasSQL": 1649
+      },
+      "catalogo": {
+        "pathTS": "src/lib/auth/permissoes/catalogo-dados.ts",
+        "sha256TS": "6aa3ebf4f6f3363fe384d739da13bd67547cecb8cb326a5e5560977add726928",
+        "divergenciasMetadata": [],
+        "estruturaDepsIguais": true,
+        "pendenciasControles": "campos somente TS; não persistidos por estas três migrations; nenhum grant implícito"
+      },
+      "repeatNotAdditionalUniqueCases": "Mesmos60casos anteriores repetidos com Git-LF; não somar como120.",
+      "appChecksRepeated": false
+    }
+  },
+  "revisaoIndependente": {
+    "agente": "comercial_datas",
+    "escopo": "quarta migration completa",
+    "resultado": "0 achados concretos; cardinalidade/estrutura/textos/lock/idempotência/ausência grants/modos/versões confirmados por leitura",
+    "naoExecutou": true
+  },
+  "preflight": {
+    "tipo": "MCP PROD READ ONLY dirigido; sem identidades ou dados comerciais",
+    "coletadoUTC": "2026-12-10T05:11:26.259Z",
+    "projeto": "phsoawbdvhurroryfnok",
+    "versao": "17.6",
+    "modulos": 26,
+    "schema_novo": false,
+    "funcoes_novas": 0,
+    "tabelas_novas": 0,
+    "migrations_allowlist": 0,
+    "concessoes_legadas_perfil": 88,
+    "concessoes_legadas_individuais": 0,
+    "limite": "snapshot anterior a qualquer aplicação; Root deve repetir imediatamente antes de aplicar"
+  },
+  "artefatos": {
+    "ensaio": {
+      "path": ".env.c-qa/ensaio-pg17.json",
+      "sha256": "45e7543372ff5a1b9a06ff118a75573dfb8ba6cc1425e7482e822352bc6035ca"
+    },
+    "harness": {
+      "path": ".env.c-qa/harness.json",
+      "sha256": "decb02454fcf7712c56575a04c66c01a7762b7a01c08fbe3684dca32ce58457b"
+    },
+    "runnerExterno": "C:/Users/lebeb/.codex/worktrees/lebebe-aut002-d026/le-bebe/node_modules/.cache/c-fundacao/ensaiar-fundacao-c.mjs",
+    "ensaio-pg17-poscommit.json": {
+      "path": ".env.c-qa/ensaio-pg17-poscommit.json",
+      "sha256": "082243a0dfac667ce6c51913a25e986366182248ef2c1eb0be0340cd3cfaa172"
+    },
+    "typecheck-result.json": {
+      "path": ".env.c-qa/typecheck-result.json",
+      "sha256": "3305298736714df40dc5d90439ac6d18d3dbf7aac7c2c66a936627aa9ddc2caa"
+    },
+    "lint-summary.json": {
+      "path": ".env.c-qa/lint-summary.json",
+      "sha256": "d5704362f3caa6e32a87ca4dd1c01d5c6245a1af942db02a7b6094d51fa7acf5"
+    },
+    "lint-baseline.json": {
+      "path": ".env.c-qa/lint-baseline.json",
+      "sha256": "efbdc6030eac669c21792b39b0f4a8b951317ab3a93323f9b4949632d42fad07"
+    },
+    "suite-summary.json": {
+      "path": ".env.c-qa/suite-summary.json",
+      "sha256": "258598f425eb602e211c8274a4a285260f04794166c40fe8ccce147885086c72"
+    },
+    "build-result.json": {
+      "path": ".env.c-qa/build-result.json",
+      "sha256": "4bb52fabde030fc7fc9f98e0d42d6fca5a9c1f78d6b01f456e1c286a2ec7ec71"
+    },
+    "reproducao.json": {
+      "path": ".env.c-qa/reproducao.json",
+      "sha256": "cbc5bc2e089f347cc074d7770431d4ca8059a9abc97a2d5a8c96dc244c476675"
+    },
+    "setup.json": {
+      "path": ".env.c-qa/setup.json",
+      "sha256": "4efcc5a692fdf34bd5de2f673af02f2c65714571aec41267411e10a28a2095e0"
+    },
+    "git-sql-byte-parity.json": {
+      "path": ".env.c-qa/git-sql-byte-parity.json",
+      "sha256": "b7e2748ca202e9a92394be5aeedde5b915e8cff30fe7580d31eaf414f0e8a06d"
+    },
+    "ensaio-pg17-git-blobs.json": {
+      "path": ".env.c-qa/ensaio-pg17-git-blobs.json",
+      "sha256": "aa38a52570588a415f530d91c09eea87da76f270889882a416af6a7562cdf8bd"
+    },
+    "reproducao-git-blobs.json": {
+      "path": ".env.c-qa/reproducao-git-blobs.json",
+      "sha256": "4d0ac60e1e47210386c2e07819e63628d423bbfed8e94fc51a0241f1f4ee9a4a"
+    }
+  },
+  "estadoEsperado": {
+    "catalogo": 92,
+    "entradas": 112,
+    "concessoesFuncionais": 0,
+    "versoes": 0,
+    "auditoriaFuncional": 0,
+    "modosLegado": 26,
+    "modosAplicacao": 0
+  },
+  "recuperacao": {
+    "falhaAntesCommit": "Transação integral deve reverter todos objetos/dados novos, demonstrado localmente; sem DROP remoto.",
+    "appRevertida": "Leave-additive mantém app A5, guard208 decisões e zero concessões; retenção FK RESTRICT permanece e não reverte para CASCADE.",
+    "deleteFisico": "RESTRICT intencional de lifecycle D026; exclusão definitiva exige procedimento próprio e não foi homologada operacionalmente."
+  },
+  "limites": [
+    "PGlite PostgreSQL17.5 WASM single-backend; não equivale ao cluster nativo PROD17.6/DEV17.12.",
+    "Não cobre sessões concorrentes, ordem real de locks/deadlocks, PostgREST/JWT/NextSSR/HTTP/Auth real ou produção.",
+    "88 concessões legadas e todas as identidades são sintéticas; não reproduzem distribuição real nem lista protegida.",
+    "RLS usa corpos de identidade/últimoSA de fixture; nomes/eventos/constraints/ACL/defaultACL vêm de metadados reais RO.",
+    "Operações administrativas antigas são SQL equivalentes, não execução de handlers HTTP.",
+    "Runtime sintético anterior PGlite0.5.8 era PG18.3; os resultados anteriores continuam casos próprios, sem claim PG17.",
+    "Três canônicas intactas; quarta migration corrige somente metadata CAP047; guard app A5 real, núcleo futuro só fixture externa.",
+    "Scripts/fixtures futuros ficaram no cache ignorado externo, não no release; nenhum consumidor/UI/Provider/core/matriz/DEV enviado.",
+    "Ensaio não cria direito real nem exercita operação comercial. Snapshot metadados anterior à execução não substitui preflight/pós-check Root.",
+    "Bloqueio de aplicação da matriz pela constraint permanece; somente estrutura preparatória.",
+    "QA nativa real DEV/PROD e locks reais não demonstrados neste candidato; decisão/aplicação exclusivamente Root.",
+    "Texto CAP047 documenta a regra D013 aprovada; esta release SQL não altera endpoints ou enforcement de status em PROD."
+  ],
+  "criadoUTC": "2026-12-10T05:11:26.504Z",
+  "estado": "PUBLICADO_READY_POS_CHECK_APROVADO_AMOSTRAL",
+  "operacoesRemotasDaFrente": {
+    "ddl": 0,
+    "dml": 0,
+    "auth": 0,
+    "provedores": 0,
+    "push": 0,
+    "pr": 0,
+    "deploy": 0,
+    "metadataMCP": "somente leitura",
+    "escopo": "Somente subagente preparador ate entrega original; operacoes Root posteriores documentadas separadamente em publicacao e verificacoes-fundacao-c-prod-d026.json."
+  },
+  "evidenciaExternaRoot": {
+    "tipo": "Relato do coordenador, separado da execução desta frente",
+    "devMetadata4": "Root informou aplicação DEV registro20261210051230,26legado/92cat/grants0/hashSGI45cc preservado.",
+    "devTransport": "Root informou probe SET LOCAL+txid e RAISE P0267 intencional demonstrando rollback multi-instrução via MCP; história probe0/GUCnull/grants0.",
+    "prodC": "Checkpoint historico da entrega do subagente anterior a publicacao. Root publicou depois: quatro migrations PROD, PR11/a0c904, deployment READY e pos-check, conforme publicacao/rootNativeProof."
+  },
+  "finalUTC": "2026-12-10T05:45:05.657Z",
+  "sqlCanonicalReference": "git show 8c6160fa84d2607d1dc1d1386bc7af8ad794d1c4:<path> (bytes UTF-8 LF). Hash working raw das três canônicas é CRLF; equivalência exata após replace CRLF→LF comprovada, sem alterar arquivos.",
+  "manifestoOrigemSha256": "97a1ab9e1d377758ad11bbeda5bf8c1e14af68306e3a839f419f2c884598ff6e",
+  "pr": "https://github.com/Lucas-Mastaler/lebebe-app/pull/11",
+  "rootNativeProof": "verificacoes-fundacao-c-prod-d026.json",
+  "preview": {
+    "id": "dpl_fHhrYAocC8de6guq5tpoJxNNoUka",
+    "state": "READY",
+    "checks": "SUCCESS",
+    "http": {
+      "login": 200,
+      "apiAnon": 401,
+      "labs": [
+        404,
+        404,
+        404,
+        404
+      ]
+    }
+  },
+  "appAntigoBancoNovo": {
+    "inicio": true,
+    "menu": true,
+    "mePermissoes": [
+      200,
+      200
+    ],
+    "consoleErros": 0,
+    "browser": "sessao legitima existente Chrome4",
+    "semEscritasDeTeste": true
+  },
+  "publicacao": {
+    "merge": "a0c904edc5b77d9d153fa5b46dc0af1e087a46b2",
+    "mergeUTC": "2026-12-10T06:07:38Z",
+    "deployment": "dpl_7gNp2gWwFXuz3ZLqEvntMJJi2g5S",
+    "postCheck": "verificacoes-pos-publicacao-c-d026.json",
+    "migrationsProd": 4,
+    "ativacaoReal": false,
+    "rollbackExecutado": false
+  }
+}

@@ -1,0 +1,703 @@
+{
+  "target": "PROD phsoawbdvhurroryfnok",
+  "candidate": "8c6160fa84d2607d1dc1d1386bc7af8ad794d1c4",
+  "pr": 11,
+  "state": "PUBLICADO_READY_POS_CHECK_APROVADO_AMOSTRAL",
+  "applied": [
+    {
+      "stage": 1,
+      "file": "20261209120740_fundacao_permissoes_funcionais.sql",
+      "name": "fundacao_permissoes_funcionais",
+      "sourceSha256": "5cc452fdfce7b404b48b89d86b73d3c8b9ba4c15d63abd7d7e5eb5af8ea7b8db",
+      "querySha256": "3e6a5d677c43065ce0ed6a5329aee8dbe907d42883fd813be2e3d6c850933ff6",
+      "expectedFunctionsAfter": {
+        "permissoes_privado.alterar_permissoes_funcionais": {
+          "md5Prosrc": "f869b7751a505e9666096943a233cc14",
+          "definer": true,
+          "volatility": "v"
+        },
+        "public.alterar_permissoes_funcionais": {
+          "md5Prosrc": "b3f507ad8458d5691e6dad8e3bd48ddc",
+          "definer": false,
+          "volatility": "v"
+        },
+        "public.consultar_contexto_permissoes": {
+          "md5Prosrc": "27323851f11943384f93a57c8b2c4b9b",
+          "definer": false,
+          "volatility": "s"
+        }
+      },
+      "post": {
+        "current_user": "postgres",
+        "legacy_fingerprints": {
+          "links": "571937b60c9c9bd4b74083d5595abced",
+          "users": "4b2121b78b66b5254fbaa44e6d6d82c6",
+          "modules": "571f5ccbb2700f134b0299f19fa29a9f",
+          "profiles": "e04c964429279ea179abad416f703b66",
+          "userGrants": "d751713988987e9331980363e24189ce",
+          "profileGrants": "3626e5f99784f41725eb14e09276468f"
+        },
+        "counts": {
+          "modes": 26,
+          "audits": 0,
+          "catalog": 0,
+          "versions": 0,
+          "userGrants": 0,
+          "profileGrants": 0,
+          "nonLegacyModes": 0
+        },
+        "table_acl": [
+          {
+            "rls": true,
+            "owner": "postgres",
+            "table": "app_permissoes",
+            "anonAny": false,
+            "authAny": false,
+            "serviceDml": false,
+            "serviceSelect": true
+          },
+          {
+            "rls": true,
+            "owner": "postgres",
+            "table": "app_permissoes_auditoria",
+            "anonAny": false,
+            "authAny": false,
+            "serviceDml": false,
+            "serviceSelect": true
+          },
+          {
+            "rls": true,
+            "owner": "postgres",
+            "table": "app_permissoes_funcionais_perfil",
+            "anonAny": false,
+            "authAny": false,
+            "serviceDml": false,
+            "serviceSelect": true
+          },
+          {
+            "rls": true,
+            "owner": "postgres",
+            "table": "app_permissoes_funcionais_usuario",
+            "anonAny": false,
+            "authAny": false,
+            "serviceDml": false,
+            "serviceSelect": true
+          },
+          {
+            "rls": true,
+            "owner": "postgres",
+            "table": "app_permissoes_migracao",
+            "anonAny": false,
+            "authAny": false,
+            "serviceDml": false,
+            "serviceSelect": true
+          },
+          {
+            "rls": true,
+            "owner": "postgres",
+            "table": "app_permissoes_versoes",
+            "anonAny": false,
+            "authAny": false,
+            "serviceDml": false,
+            "serviceSelect": true
+          }
+        ],
+        "functions": [
+          {
+            "anon": false,
+            "auth": false,
+            "name": "permissoes_privado.alterar_permissoes_funcionais",
+            "owner": "postgres",
+            "config": [
+              "search_path=\"\""
+            ],
+            "definer": true,
+            "service": true,
+            "md5Prosrc": "f869b7751a505e9666096943a233cc14",
+            "volatility": "v"
+          },
+          {
+            "anon": false,
+            "auth": false,
+            "name": "public.alterar_permissoes_funcionais",
+            "owner": "postgres",
+            "config": [
+              "search_path=\"\""
+            ],
+            "definer": false,
+            "service": true,
+            "md5Prosrc": "b3f507ad8458d5691e6dad8e3bd48ddc",
+            "volatility": "v"
+          },
+          {
+            "anon": false,
+            "auth": false,
+            "name": "public.consultar_contexto_permissoes",
+            "owner": "postgres",
+            "config": [
+              "search_path=\"\""
+            ],
+            "definer": false,
+            "service": true,
+            "md5Prosrc": "27323851f11943384f93a57c8b2c4b9b",
+            "volatility": "s"
+          }
+        ],
+        "private_acl": {
+          "anonUsage": false,
+          "authUsage": false,
+          "serviceUsage": true
+        },
+        "application_blocked": true,
+        "d013_metadata": false,
+        "history": [
+          {
+            "name": "fundacao_permissoes_funcionais",
+            "version": "20261210055940"
+          }
+        ],
+        "sgi_hash": "e4d26e53e576e0e94b6fa94836c68db4"
+      }
+    },
+    {
+      "stage": 2,
+      "file": "20261209120741_catalogo_permissoes_funcionais.sql",
+      "name": "catalogo_permissoes_funcionais",
+      "sourceSha256": "3e648b044cb45ec900d4936164af9450740c32b6e3c7a3340fbfc40e9d7c4ae9",
+      "querySha256": "e2481263d77dc2e8eda14010329b03379b00264a103487828a1ffbafac7429dd",
+      "expectedFunctionsAfter": {
+        "permissoes_privado.alterar_permissoes_funcionais": {
+          "md5Prosrc": "f869b7751a505e9666096943a233cc14",
+          "definer": true,
+          "volatility": "v"
+        },
+        "public.alterar_permissoes_funcionais": {
+          "md5Prosrc": "b3f507ad8458d5691e6dad8e3bd48ddc",
+          "definer": false,
+          "volatility": "v"
+        },
+        "public.consultar_contexto_permissoes": {
+          "md5Prosrc": "27323851f11943384f93a57c8b2c4b9b",
+          "definer": false,
+          "volatility": "s"
+        }
+      },
+      "post": {
+        "current_user": "postgres",
+        "catalog_entries": 112,
+        "legacy_fingerprints": {
+          "links": "571937b60c9c9bd4b74083d5595abced",
+          "users": "4b2121b78b66b5254fbaa44e6d6d82c6",
+          "modules": "571f5ccbb2700f134b0299f19fa29a9f",
+          "profiles": "e04c964429279ea179abad416f703b66",
+          "userGrants": "d751713988987e9331980363e24189ce",
+          "profileGrants": "3626e5f99784f41725eb14e09276468f"
+        },
+        "counts": {
+          "modes": 26,
+          "audits": 0,
+          "catalog": 92,
+          "versions": 0,
+          "userGrants": 0,
+          "profileGrants": 0,
+          "nonLegacyModes": 0
+        },
+        "table_acl": [
+          {
+            "rls": true,
+            "owner": "postgres",
+            "table": "app_permissoes",
+            "anonAny": false,
+            "authAny": false,
+            "serviceDml": false,
+            "serviceSelect": true
+          },
+          {
+            "rls": true,
+            "owner": "postgres",
+            "table": "app_permissoes_auditoria",
+            "anonAny": false,
+            "authAny": false,
+            "serviceDml": false,
+            "serviceSelect": true
+          },
+          {
+            "rls": true,
+            "owner": "postgres",
+            "table": "app_permissoes_funcionais_perfil",
+            "anonAny": false,
+            "authAny": false,
+            "serviceDml": false,
+            "serviceSelect": true
+          },
+          {
+            "rls": true,
+            "owner": "postgres",
+            "table": "app_permissoes_funcionais_usuario",
+            "anonAny": false,
+            "authAny": false,
+            "serviceDml": false,
+            "serviceSelect": true
+          },
+          {
+            "rls": true,
+            "owner": "postgres",
+            "table": "app_permissoes_migracao",
+            "anonAny": false,
+            "authAny": false,
+            "serviceDml": false,
+            "serviceSelect": true
+          },
+          {
+            "rls": true,
+            "owner": "postgres",
+            "table": "app_permissoes_versoes",
+            "anonAny": false,
+            "authAny": false,
+            "serviceDml": false,
+            "serviceSelect": true
+          }
+        ],
+        "functions": [
+          {
+            "anon": false,
+            "auth": false,
+            "name": "permissoes_privado.alterar_permissoes_funcionais",
+            "owner": "postgres",
+            "config": [
+              "search_path=\"\""
+            ],
+            "definer": true,
+            "service": true,
+            "md5Prosrc": "f869b7751a505e9666096943a233cc14",
+            "volatility": "v"
+          },
+          {
+            "anon": false,
+            "auth": false,
+            "name": "public.alterar_permissoes_funcionais",
+            "owner": "postgres",
+            "config": [
+              "search_path=\"\""
+            ],
+            "definer": false,
+            "service": true,
+            "md5Prosrc": "b3f507ad8458d5691e6dad8e3bd48ddc",
+            "volatility": "v"
+          },
+          {
+            "anon": false,
+            "auth": false,
+            "name": "public.consultar_contexto_permissoes",
+            "owner": "postgres",
+            "config": [
+              "search_path=\"\""
+            ],
+            "definer": false,
+            "service": true,
+            "md5Prosrc": "27323851f11943384f93a57c8b2c4b9b",
+            "volatility": "s"
+          }
+        ],
+        "private_acl": {
+          "anonUsage": false,
+          "authUsage": false,
+          "serviceUsage": true
+        },
+        "application_blocked": true,
+        "d013_metadata": false,
+        "history": [
+          {
+            "name": "fundacao_permissoes_funcionais",
+            "version": "20261210055940"
+          },
+          {
+            "name": "catalogo_permissoes_funcionais",
+            "version": "20261210060216"
+          }
+        ],
+        "sgi_hash": "e4d26e53e576e0e94b6fa94836c68db4"
+      }
+    },
+    {
+      "stage": 3,
+      "file": "20261209142619_validar_dependencias_permissoes_funcionais.sql",
+      "name": "validar_dependencias_permissoes_funcionais",
+      "sourceSha256": "6959a3dfd4f9c9de2a68b80bd0a82d0e555cc6a60ca454682796c2ef619a7483",
+      "querySha256": "7158f3543f307674f430572ea6a66ceeb6c3a50d984e727aa3b424b9c8ea52bc",
+      "expectedFunctionsAfter": {
+        "permissoes_privado.alterar_permissoes_funcionais": {
+          "md5Prosrc": "17f4d6865a78a7ffe4dbd664086d1ae6",
+          "definer": true,
+          "volatility": "v"
+        },
+        "public.alterar_permissoes_funcionais": {
+          "md5Prosrc": "b3f507ad8458d5691e6dad8e3bd48ddc",
+          "definer": false,
+          "volatility": "v"
+        },
+        "public.consultar_contexto_permissoes": {
+          "md5Prosrc": "27323851f11943384f93a57c8b2c4b9b",
+          "definer": false,
+          "volatility": "s"
+        },
+        "permissoes_privado.dependencias_satisfeitas": {
+          "md5Prosrc": "537dae8674016774ee6a10bd921ce0b1",
+          "definer": false,
+          "volatility": "s"
+        }
+      },
+      "post": {
+        "current_user": "postgres",
+        "catalog_entries": 112,
+        "legacy_fingerprints": {
+          "links": "571937b60c9c9bd4b74083d5595abced",
+          "users": "4b2121b78b66b5254fbaa44e6d6d82c6",
+          "modules": "571f5ccbb2700f134b0299f19fa29a9f",
+          "profiles": "e04c964429279ea179abad416f703b66",
+          "userGrants": "d751713988987e9331980363e24189ce",
+          "profileGrants": "3626e5f99784f41725eb14e09276468f"
+        },
+        "counts": {
+          "modes": 26,
+          "audits": 0,
+          "catalog": 92,
+          "versions": 0,
+          "userGrants": 0,
+          "profileGrants": 0,
+          "nonLegacyModes": 0
+        },
+        "table_acl": [
+          {
+            "rls": true,
+            "owner": "postgres",
+            "table": "app_permissoes",
+            "anonAny": false,
+            "authAny": false,
+            "serviceDml": false,
+            "serviceSelect": true
+          },
+          {
+            "rls": true,
+            "owner": "postgres",
+            "table": "app_permissoes_auditoria",
+            "anonAny": false,
+            "authAny": false,
+            "serviceDml": false,
+            "serviceSelect": true
+          },
+          {
+            "rls": true,
+            "owner": "postgres",
+            "table": "app_permissoes_funcionais_perfil",
+            "anonAny": false,
+            "authAny": false,
+            "serviceDml": false,
+            "serviceSelect": true
+          },
+          {
+            "rls": true,
+            "owner": "postgres",
+            "table": "app_permissoes_funcionais_usuario",
+            "anonAny": false,
+            "authAny": false,
+            "serviceDml": false,
+            "serviceSelect": true
+          },
+          {
+            "rls": true,
+            "owner": "postgres",
+            "table": "app_permissoes_migracao",
+            "anonAny": false,
+            "authAny": false,
+            "serviceDml": false,
+            "serviceSelect": true
+          },
+          {
+            "rls": true,
+            "owner": "postgres",
+            "table": "app_permissoes_versoes",
+            "anonAny": false,
+            "authAny": false,
+            "serviceDml": false,
+            "serviceSelect": true
+          }
+        ],
+        "functions": [
+          {
+            "anon": false,
+            "auth": false,
+            "name": "permissoes_privado.alterar_permissoes_funcionais",
+            "owner": "postgres",
+            "config": [
+              "search_path=\"\""
+            ],
+            "definer": true,
+            "service": true,
+            "md5Prosrc": "17f4d6865a78a7ffe4dbd664086d1ae6",
+            "volatility": "v"
+          },
+          {
+            "anon": false,
+            "auth": false,
+            "name": "permissoes_privado.dependencias_satisfeitas",
+            "owner": "postgres",
+            "config": [
+              "search_path=\"\""
+            ],
+            "definer": false,
+            "service": true,
+            "md5Prosrc": "537dae8674016774ee6a10bd921ce0b1",
+            "volatility": "s"
+          },
+          {
+            "anon": false,
+            "auth": false,
+            "name": "public.alterar_permissoes_funcionais",
+            "owner": "postgres",
+            "config": [
+              "search_path=\"\""
+            ],
+            "definer": false,
+            "service": true,
+            "md5Prosrc": "b3f507ad8458d5691e6dad8e3bd48ddc",
+            "volatility": "v"
+          },
+          {
+            "anon": false,
+            "auth": false,
+            "name": "public.consultar_contexto_permissoes",
+            "owner": "postgres",
+            "config": [
+              "search_path=\"\""
+            ],
+            "definer": false,
+            "service": true,
+            "md5Prosrc": "27323851f11943384f93a57c8b2c4b9b",
+            "volatility": "s"
+          }
+        ],
+        "private_acl": {
+          "anonUsage": false,
+          "authUsage": false,
+          "serviceUsage": true
+        },
+        "application_blocked": true,
+        "d013_metadata": false,
+        "history": [
+          {
+            "name": "fundacao_permissoes_funcionais",
+            "version": "20261210055940"
+          },
+          {
+            "name": "catalogo_permissoes_funcionais",
+            "version": "20261210060216"
+          },
+          {
+            "name": "validar_dependencias_permissoes_funcionais",
+            "version": "20261210060240"
+          }
+        ],
+        "sgi_hash": "e4d26e53e576e0e94b6fa94836c68db4"
+      }
+    },
+    {
+      "stage": 4,
+      "file": "20261210050800_atualizar_metadados_d013_catalogo_permissoes.sql",
+      "name": "atualizar_metadados_d013_catalogo_permissoes",
+      "sourceSha256": "02bb8a0576ea540fbf4815347c81a9f2461d8419618369b4cdd947d5b7f34d7f",
+      "querySha256": "1b7ac3c464b2983305647ee321912200c19d74cbc77ceff8df795c5e50ede829",
+      "expectedFunctionsAfter": {
+        "permissoes_privado.alterar_permissoes_funcionais": {
+          "md5Prosrc": "17f4d6865a78a7ffe4dbd664086d1ae6",
+          "definer": true,
+          "volatility": "v"
+        },
+        "public.alterar_permissoes_funcionais": {
+          "md5Prosrc": "b3f507ad8458d5691e6dad8e3bd48ddc",
+          "definer": false,
+          "volatility": "v"
+        },
+        "public.consultar_contexto_permissoes": {
+          "md5Prosrc": "27323851f11943384f93a57c8b2c4b9b",
+          "definer": false,
+          "volatility": "s"
+        },
+        "permissoes_privado.dependencias_satisfeitas": {
+          "md5Prosrc": "537dae8674016774ee6a10bd921ce0b1",
+          "definer": false,
+          "volatility": "s"
+        }
+      },
+      "post": {
+        "current_user": "postgres",
+        "catalog_entries": 112,
+        "legacy_fingerprints": {
+          "links": "571937b60c9c9bd4b74083d5595abced",
+          "users": "4b2121b78b66b5254fbaa44e6d6d82c6",
+          "modules": "571f5ccbb2700f134b0299f19fa29a9f",
+          "profiles": "e04c964429279ea179abad416f703b66",
+          "userGrants": "d751713988987e9331980363e24189ce",
+          "profileGrants": "3626e5f99784f41725eb14e09276468f"
+        },
+        "counts": {
+          "modes": 26,
+          "audits": 0,
+          "catalog": 92,
+          "versions": 0,
+          "userGrants": 0,
+          "profileGrants": 0,
+          "nonLegacyModes": 0
+        },
+        "table_acl": [
+          {
+            "rls": true,
+            "owner": "postgres",
+            "table": "app_permissoes",
+            "anonAny": false,
+            "authAny": false,
+            "serviceDml": false,
+            "serviceSelect": true
+          },
+          {
+            "rls": true,
+            "owner": "postgres",
+            "table": "app_permissoes_auditoria",
+            "anonAny": false,
+            "authAny": false,
+            "serviceDml": false,
+            "serviceSelect": true
+          },
+          {
+            "rls": true,
+            "owner": "postgres",
+            "table": "app_permissoes_funcionais_perfil",
+            "anonAny": false,
+            "authAny": false,
+            "serviceDml": false,
+            "serviceSelect": true
+          },
+          {
+            "rls": true,
+            "owner": "postgres",
+            "table": "app_permissoes_funcionais_usuario",
+            "anonAny": false,
+            "authAny": false,
+            "serviceDml": false,
+            "serviceSelect": true
+          },
+          {
+            "rls": true,
+            "owner": "postgres",
+            "table": "app_permissoes_migracao",
+            "anonAny": false,
+            "authAny": false,
+            "serviceDml": false,
+            "serviceSelect": true
+          },
+          {
+            "rls": true,
+            "owner": "postgres",
+            "table": "app_permissoes_versoes",
+            "anonAny": false,
+            "authAny": false,
+            "serviceDml": false,
+            "serviceSelect": true
+          }
+        ],
+        "functions": [
+          {
+            "anon": false,
+            "auth": false,
+            "name": "permissoes_privado.alterar_permissoes_funcionais",
+            "owner": "postgres",
+            "config": [
+              "search_path=\"\""
+            ],
+            "definer": true,
+            "service": true,
+            "md5Prosrc": "17f4d6865a78a7ffe4dbd664086d1ae6",
+            "volatility": "v"
+          },
+          {
+            "anon": false,
+            "auth": false,
+            "name": "permissoes_privado.dependencias_satisfeitas",
+            "owner": "postgres",
+            "config": [
+              "search_path=\"\""
+            ],
+            "definer": false,
+            "service": true,
+            "md5Prosrc": "537dae8674016774ee6a10bd921ce0b1",
+            "volatility": "s"
+          },
+          {
+            "anon": false,
+            "auth": false,
+            "name": "public.alterar_permissoes_funcionais",
+            "owner": "postgres",
+            "config": [
+              "search_path=\"\""
+            ],
+            "definer": false,
+            "service": true,
+            "md5Prosrc": "b3f507ad8458d5691e6dad8e3bd48ddc",
+            "volatility": "v"
+          },
+          {
+            "anon": false,
+            "auth": false,
+            "name": "public.consultar_contexto_permissoes",
+            "owner": "postgres",
+            "config": [
+              "search_path=\"\""
+            ],
+            "definer": false,
+            "service": true,
+            "md5Prosrc": "27323851f11943384f93a57c8b2c4b9b",
+            "volatility": "s"
+          }
+        ],
+        "private_acl": {
+          "anonUsage": false,
+          "authUsage": false,
+          "serviceUsage": true
+        },
+        "application_blocked": true,
+        "d013_metadata": true,
+        "history": [
+          {
+            "name": "fundacao_permissoes_funcionais",
+            "version": "20261210055940"
+          },
+          {
+            "name": "catalogo_permissoes_funcionais",
+            "version": "20261210060216"
+          },
+          {
+            "name": "validar_dependencias_permissoes_funcionais",
+            "version": "20261210060240"
+          },
+          {
+            "name": "atualizar_metadados_d013_catalogo_permissoes",
+            "version": "20261210060308"
+          }
+        ],
+        "sgi_hash": "e4d26e53e576e0e94b6fa94836c68db4"
+      }
+    }
+  ],
+  "rollback": "leave-additive, app A5 dpl_CqCiPt4UDuaDdyapxwaHautf5yRi",
+  "legacyBefore": {
+    "links": "571937b60c9c9bd4b74083d5595abced",
+    "users": "4b2121b78b66b5254fbaa44e6d6d82c6",
+    "modules": "571f5ccbb2700f134b0299f19fa29a9f",
+    "profiles": "e04c964429279ea179abad416f703b66",
+    "userGrants": "d751713988987e9331980363e24189ce",
+    "profileGrants": "3626e5f99784f41725eb14e09276468f"
+  },
+  "postCheck": "verificacoes-pos-publicacao-c-d026.json",
+  "merge": "a0c904edc5b77d9d153fa5b46dc0af1e087a46b2",
+  "deployment": "dpl_7gNp2gWwFXuz3ZLqEvntMJJi2g5S"
+}

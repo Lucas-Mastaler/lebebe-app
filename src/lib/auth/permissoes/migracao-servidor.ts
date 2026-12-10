@@ -59,6 +59,7 @@ export function criarMigracaoServidor(auth: RequireAuthenticatedUserSuccess) {
 // Apenas a consulta que abre a página pode removê-la do menu. Negar uma
 // consulta complementar (IA, métricas, anexos) não bloqueia o módulo inteiro.
 const CONSULTA_PAGINA: Partial<Record<ContextoEntrada['modulo'], ChavePermissao>> = {
+  configuracoes_procurar_datas:'configuracoes_procurar_datas.visualizar',
   pos_venda:'pos_venda.visualizar', pos_venda_atendimento_automatico:'pos_venda_atendimento_automatico.visualizar', superadmin_usuarios:'superadmin_usuarios.visualizar',
   agendamentos:'agendamentos.visualizar', horarios_agendamentos:'horarios_agendamentos.visualizar', dashboard:'dashboard.visualizar', chamados_finalizados:'chamados_finalizados.visualizar',
   promocoes_mes:'promocoes_mes.visualizar',promocoes_mes_view:'promocoes_mes.vigentes_visualizar',hub_vendas_recuperacao:'hub_vendas_recuperacao.visualizar',digisac_finalizacoes_automaticas:'digisac_finalizacoes_automaticas.visualizar',

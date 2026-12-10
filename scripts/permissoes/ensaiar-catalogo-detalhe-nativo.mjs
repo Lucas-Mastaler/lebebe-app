@@ -6,7 +6,7 @@ const image='public.ecr.aws/supabase/postgres:17.12.0.002';
 const nonce=randomUUID(),name='lebebe-r03-read-'+nonce.slice(0,8);
 const fixture=execFileSync(process.execPath,['scripts/permissoes/ensaiar-catalogo-detalhe-entidade.test.mjs','--emit-fixture'],{encoding:'utf8',maxBuffer:5_000_000});
 const id=n=>`00000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
-const rec=id(6),item=id(7),before='2026-12-09T20:59:59Z',after='2026-12-09T21:00:00Z';
+const rec=id(6),after='2026-12-09T21:00:00Z';
 const claims=JSON.stringify({role:'authenticated',sub:id(2),session_id:id(3),email:'ator@example.invalid',exp:2208988800});
 const setting=t=>`select set_config('fixture.agora','${t}',false);select set_config('laboratorio.matic','true',false);select set_config('request.jwt.claims','${claims}',false);set role authenticated;`;
 let container;

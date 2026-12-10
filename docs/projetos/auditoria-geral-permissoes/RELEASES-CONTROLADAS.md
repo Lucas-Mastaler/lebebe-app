@@ -1,6 +1,6 @@
 # Releases controladas — D-022/D-023
 
-10/12/2026. Estado: **nove pacotes A/B1/A2/B2–B5/A4/A5/C/A7/A3 publicados e pós-checados nas amostras registradas**. Produção atual51b41f142/A3 READY; cinco migrations PROD (quatroC e umaA7) aplicadas/conferidas, dozeDEV. Zero grants/modo aplicado/rollback executado. A PR#4 permanece Draft com deployment automático bloqueado.
+10/12/2026. Estado: **nove pacotes A/B1/A2/B2–B5/A4/A5/C/A7/A3 publicados e pós-checados nas amostras registradas**. Produção atual51b41f142/A3 READY; cinco migrations PROD (quatroC e umaA7) aplicadas/conferidas, trezeDEV. Zero grants/modo aplicado/rollback executado. A PR#4 permanece Draft com deployment automático bloqueado.
 
 ## Publicação A3 — recuperação de senha
 

@@ -123,7 +123,7 @@
     "concreteFindings": 0,
     "metadataMcpFresh": true,
     "sqlBodyReviewed": true,
-    "appFullQA": "RUNNING",
+    "appFullQA": "APROVADA6498/0/8_TS0_LINT0_BUILD0",
     "nativeMigrationApplied": true,
     "productionPublished": false
   },
@@ -199,5 +199,6 @@
     "authCreated": 0,
     "rollback": "app anterior compativel; leave-additive semDROP/restore/reabertura",
     "productionApplied": false
-  }
+  },
+  "rootGeneralProof": "verificacoes-integrado-fechamento-local-d026.json"
 }

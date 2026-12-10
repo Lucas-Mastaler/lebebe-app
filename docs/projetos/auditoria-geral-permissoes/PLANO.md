@@ -15,7 +15,7 @@ As restrições históricas abaixo são lidas à luz da autorização mais recen
 - [x] Integrar seiscontroles, consulta ConfigDatas e custos no mesmo resolvedor UI/API,92registros candidatos. Última geral3fb:6.395/0/8 em399arquivosPG17.5,TS0/lint0erros59avisos/build0;6029=6.254 e062=5.869 são históricos separados, sem ativação real.
 - [x] Implementar bloqueios dos quatro laboratórios no servidor, inclusive middleware exato Datas:44dirigidos/peerRO/lint semerros, componentes operacionais intactos. A4 publicado emPR9/mainf564/deploymentREADY, pós-check4labs404/Auth200/logs0; semDDL/rollback.
 - [x] Revalidar lifecycle/compatibilidade/ACL/recuperação de C:60SQLPG17.5,208decisõesporfase/112deps,4blobsGitLF e QA4.731/0/8+TS/lint/build. Publicado PR11/maina0c904edc/READY,4PRODmigrations conferidas e pós-check amostral aprovado; zero grants/modoaplicado.
-- [x] Regredir/preparar/publicar nove pacotes A/B1/A2/B2–B5/A4/A5/C/A7/A3 sob gates próprios, sem ativação automática da matriz. Doze migrations DEV e cinco PROD (quatroC e umaA7), sem rollback de publicação executado.
+- [x] Regredir/preparar/publicar nove pacotes A/B1/A2/B2–B5/A4/A5/C/A7/A3 sob gates próprios, sem ativação automática da matriz. Treze migrations DEV e cinco PROD (quatroC e umaA7), sem rollback de publicação executado.
 - [x] Preparar UI individual de ampliações em DEV local/SA/alvos sintéticos, mesmo parser, sem consumidores:7arquivos/6fce5d146 integrados941c340f5;152focais/58browser mocks desktop/mobile, duas capturas inspecionadas, zero chamadas reais.
 - [x] Canonizar A3 em3bf e integrar3fc:66focais/4.779isolados/TS/lint/build aprovados; não publicar nem enviar email até confirmar URL pública e gates próprios.
 - [x] Preparar/revisar SQL role/status609c2f671:37SQLPG17.5/TSescopado/lint0/peer; aplicar exclusivamenteDEV20261210071635 com pós-DDL, sem alterar trigger/corpos do app. Ensaio nativo rollback aprovado/limpo, A7/PROD ainda sujeitos a QA/preflight de release.
@@ -25,7 +25,8 @@ As restrições históricas abaixo são lidas à luz da autorização mais recen
 - [x] Integrar SAMEJWT preparatório e9a885778 e ensaioAuthce3b00f66;249NodeRoot/0 e peerRO, sem consumidor/ativação.
 - [x] Integrar fechamento+pendênciaa78c144d9,195focais49SQL17.5incluídos/peer0/TSescopado-lint0;CON005parcial,SQLantesapp obrigatório.
 - [x] Aplicar sóDEV20261210130223/fechamento+pendência; pré/pós/ACL/3negativas42501/rollbacksemDML aprovados, baseline/schema/helperiguais.
-- [ ] ConcluirQAgeral a78, positivoMaticlegítimo/concorrêncianativa/recuperação; sem publicaçãoPRODaté gates próprios.
+- [x] ConcluirQAgerala78:6.498/0/8PG17.5,TS0/lint0erros59avisos/build0; provas registradas.
+- [ ] FecharpositivoMaticlegítimo/concorrêncianativa/recuperação; sem publicaçãoPRODaté gates próprios.
 - [x] Concluir AuthHTTPDEV de ampliações14/14,4auditorias,expiração/revogação/409/422 e cleanupindependente0/baseline-schema inalterados. Tentativa1 incompleta e causa indeterminada preservadas; não homologa consumidor operacional.
 - [x] Fechar QA integrada da fontece3:6.435/0/8 em400arquivos,249Node separados, TS0/lint0erros59avisos/build0; evidência versionada.
 

@@ -1,0 +1,61 @@
+{
+  "source": "a78c144d90b0045a3f31c2195b69243016ec61d9",
+  "checks": [
+    {
+      "name": "geral",
+      "exit": 0,
+      "log": ".env.d026-fechamento-local-geral.log"
+    },
+    {
+      "name": "lint",
+      "exit": 0,
+      "log": ".env.d026-fechamento-local-lint.log"
+    },
+    {
+      "name": "typecheck",
+      "exit": 0,
+      "log": ".env.d026-fechamento-local-typecheck.log"
+    },
+    {
+      "name": "build",
+      "exit": 0,
+      "log": ".env.d026-fechamento-local-build.log"
+    }
+  ],
+  "tests": {
+    "passed": 6498,
+    "failed": 0,
+    "skipped": 8,
+    "files": 401,
+    "skips": [
+      "consulta-datas-mere resolve coordenadas por CEP + numero e nao tenta outras estrategias",
+      "consulta-datas-mere usa endereco completo quando CEP + numero nao encontra",
+      "consulta-datas-mere usa logradouro + numero + cidade + UF quando endereco completo nao encontra",
+      "consulta-datas-mere nao escolhe aleatoriamente quando CEP retorna multiplos candidatos",
+      "consulta-datas-mere rejeita lat/lng invalidos do geo_cache",
+      "consulta-datas-mere retorna geo_cache_nao_resolvido quando nenhuma estrategia encontra",
+      "Drive real: grava, verifica bytes, repete e reconhece FEITO sem duplicar",
+      "Lua em Redis real isolado bloqueia concorrência, repetições, 21ª consulta e CNPJ bloqueado"
+    ]
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 59
+  },
+  "sqlEngine": "PostgreSQL17.5 WASM/isolated singlebackend",
+  "nativeDEV": "17.12; migration20261210130223 metadata/3negativas, sempositivooperacional",
+  "nativePROD": "17.6; nenhuma alteração de finalização",
+  "nativeHours": "14HTTP/4audits/cleanupindependente0, separado em verificacoes-ampliacoes-auth-dev-d026.json",
+  "evidenceHashes": {
+    ".env.d026-fechamento-local-qa.json": "c60187f488b88f7ba33953334655e66257f3ff83d80c10354dbc1dc60cc8ee68",
+    ".env.d026-fechamento-local-geral.json": "2e9dce7e34633a99d764977715786f38078dd5aa2e38586b4ed52ab20f7d95e8",
+    ".env.d026-fechamento-local-lint.json": "8de04f3af07b56ab7ea5e1f2429b81df91f0a5b0b0fdf101413ac028058ae968",
+    ".env.d026-fechamento-local-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".env.d026-fechamento-local-build.log": "3c938891135ccddb02f3223e14a0bd73f0cddcb5e20054f51fded80ea2dfb82b"
+  },
+  "limits": [
+    "CON005 parcial: cache/SKU/timer anteriores e writers legados fora da transação",
+    "Positivo Matic autorizado e concorrência nativa pendentes",
+    "Sem publicação ou ativação de usuários reais; oito skips explícitos"
+  ]
+}

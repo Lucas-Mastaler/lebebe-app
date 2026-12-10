@@ -31,6 +31,128 @@ Levantamento estático do estado local e comparação de metadados PROD em 08/12
 
 Schema de recebimentos, itens/volumes/OS/NFes/SKU/pausas e suas constraints/índices/policies/RPCs estão no JSON MCP. As regras acima foram lidas no código atual; nenhum cálculo foi revalidado com carga real da empresa nesta etapa.
 
+### R-04 / D-030 — recuperação dirigida de Sheets, VPS e Calendar
+
+Este runbook acompanha a outbox transacional `20261210214022`: o fechamento
+continua INVOKER/RLS; a transição real aberto→fechado cria três intenções no
+mesmo commit. O payload só é preenchido pelo mesmo ator/TX. Falha antes desse
+commit reverte fechamento e intenções; resposta HTTP perdida depois dele exige
+consultar o estado, nunca reenviar a finalização para tentar completar integrações.
+Os registros privados não contêm tokens, cookies ou credenciais.
+
+**Autorização e consulta.** Usar uma ferramenta administrativa legítima no
+ambiente explicitamente selecionado. Os comandos de entrega/reconciliação são
+exclusivos de `service_role`; isso não promove operador nem concede essa chave
+ao navegador. Tabelas privadas têm RLS, owner-only e nenhum acesso direto de
+`anon`, `authenticated` ou `service_role`. Consultar um recebimento por vez:
+
+```sql
+select public.consultar_entregas_recebimento(p_recebimento := '<uuid>'::uuid);
+```
+
+O retorno inclui destino, instante original da finalização, payload persistido,
+estado, tentativa e referência. Tratar o payload como dado restrito: revisar
+somente o recurso necessário, sem copiar conteúdo comercial/pessoal para logs,
+Git ou Harness. A referência de reconciliação deve ser um identificador sanitizado
+da evidência administrativa, sem headers, URLs assinadas, secrets ou payload.
+
+| Estado | Interpretação e próxima ação |
+| --- | --- |
+| `pendente`, com payload | Nenhuma tentativa dessa revisão foi iniciada. O executor pode solicitar claim respeitando a ordem. |
+| `pendente`, sem payload | Não reconstruir dados de memória nem usar o request atual. Pode ser fechamento pelo caller legado. Localizar a evidência original; manter suspenso se ela não existir. |
+| `processando` | Claim persistiu antes da chamada externa. Pode haver chamada em andamento, crash ou resposta perdida. Não há lease/retry automático. Reconciliar no provedor antes de liberar nova tentativa. |
+| `incerto` | Não existe confirmação suficiente do resultado externo. Um erro de transporte/timeout não prova ausência do efeito. Não repetir automaticamente. |
+| `confirmado` | O executor recebeu sucesso e confirmou o journal, ou houve reconciliação administrativa positiva. Não chamar novamente para “garantir”. Não significa homologação comercial humana. |
+
+**Ordem e independência.** As primeiras tentativas seguem Sheets→VPS→Calendar.
+Uma entrega incerta não desfaz o fechamento e não transforma o sucesso de outro
+destino em prova dela. O SQL impede avançar enquanto um destino anterior ainda
+estiver `pendente`/`processando`; depois de uma falha registrada como `incerto`,
+os destinos seguintes conservam o comportamento best-effort aprovado. Recuperar
+um destino posteriormente não reexecuta os já confirmados nem reabre recebimento.
+
+**Reconciliação por destino, sempre antes de qualquer novo envio.**
+
+| Destino | Evidência mínima de presença | Evidência de ausência / quando continuar suspenso |
+| --- | --- | --- |
+| Sheets | Confirmar o documento/aba autorizados para aquele ambiente e comparar a linha com **todos os 13 campos do payload persistido**, incluindo carimbo, NFs e horário original. Registrar referência da linha/range e do documento no controle administrativo restrito. Uma linha inequívoca confirma o efeito; várias correspondências exigem investigação de duplicidade, não novo append. | Leitura parcial, busca só por NF, documento/aba incorretos, planilha indisponível ou request ainda potencialmente em andamento não provam ausência. Só liberar após verificar o intervalo completo aplicável e excluir execução ainda em curso. Sem identificação inequívoca da tentativa original, manter `incerto`. O protocolo atual de append não fornece chave externa única garantida. |
+| VPS | No serviço legítimo de homologação, localizar execução pelo par `recebimentoId` + `finalizadoEm` persistidos, conferir o evento `recebimento_finalizado` e o resultado/recibo do consumidor. ACK HTTP não deve ser confundido com conclusão de efeitos comerciais posteriores. Registrar somente o ID sanitizado da execução/evidência. | Timeout, falha HTTP e ausência numa amostra de logs não provam que a fila/worker não recebeu. Consultar fila, execução e destino do efeito; aguardar conclusão/reconciliação do consumidor. Sem consulta legítima ou correlação suficiente, suspender. Não deduzir idempotência do worker pelo nome do endpoint. |
+| Calendar | Recuperar as OS da finalização confirmada e identificar o calendário/evento originais usando resultado/trace sanitizado quando disponível. Consultar o evento pelo ID e conferir marcador `(chegou)`, cancelamento, versão e os demais critérios de seleção aprovados. Reconciliar cada OS; um agregado `partial` não autoriza repetir tudo. | O helper já faz leitura fresca, comparação de ETag e patch `If-Match`, sem retry de patch. Isso não resolve evento original desconhecido, múltiplos candidatos, calendário inacessível ou janela de seleção que mudou. Não selecionar um novo evento apenas porque o anterior ficou incerto. Confirmar o evento original e seu estado antes de liberar; se ele não puder ser identificado, manter a pendência. |
+
+O journal armazena o payload de entrada e o estado agregado. Não é um recibo
+universal de conclusão dos três provedores e não registra automaticamente todos
+os IDs/resultados externos por OS/worker/linha. Quando existir recibo de
+finalização continuada, seu snapshot privado é a referência original; não
+substituí-lo silenciosamente por consultas atuais de uma entidade já mantida.
+Se não houver evidência original suficiente, o procedimento seguro é suspensão
+dirigida, não reconstrução presumida nem busca que dispare efeitos.
+
+No helper Sheets, criação da aba, cabeçalhos e append agora usam `retry:false`
+explícito. Sucesso exige ACK do documento esperado, uma linha atualizada e um
+range válido na aba Recebimentos. Resposta vazia/incompatível continua incerta;
+o app não tenta um segundo append para obter confirmação. Esse ACK não fornece
+chave externa idempotente nem comprova conteúdo por uma leitura independente.
+Contrato do provedor: [API oficial de append](https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets.values/append).
+Falhas OAuth/Sheets/VPS não serializam corpo ou erro bruto do provedor nos logs.
+
+**Registrar a decisão somente depois da conferência externa.** A tentativa deve
+ser exatamente a retornada na consulta. Presença comprovada marca confirmado;
+ausência comprovada, sem operação ainda em andamento, libera uma nova tentativa.
+Ambiguidade conserva `processando`/`incerto` e fica documentada como pendência.
+
+```sql
+select public.reconciliar_entrega_recebimento(
+  p_recebimento := '<uuid>'::uuid,
+  p_destino := 'sheets', -- ou vps/calendar, um destino por decisão
+  p_tentativa := '<uuid-da-tentativa-consultada>'::uuid,
+  p_presente := true, -- false APENAS após ausência efetivamente comprovada
+  p_evidencia := '<referencia-sanitizada-da-conferencia>'
+);
+```
+
+Retorno `false` significa estado/tentativa divergentes: reler e interromper a
+mutação, sem trocar IDs ou renovar versão para forçar o comando. O histórico
+privado de reconciliações preserva a decisão anterior/nova e sua evidência.
+Não apagar a linha para “liberar retry”. A RPC administrativa recebe a declaração
+do responsável técnico: ela não acessa o provedor nem prova a evidência por si.
+
+**Executar uma tentativa liberada.** Usar o executor de aplicação já revisado,
+sempre com o payload devolvido por `iniciar_entrega_recebimento`, nunca com dados
+de um novo request. O claim persiste antes da rede e fornece `tentativa`; somente
+esse ID pode confirmar o resultado em `concluir_entrega_recebimento`. Falha da
+confirmação mantém o resultado incerto. Não existe endpoint público genérico,
+cron de reenvio ou ativação automática por esta entrega; não chamar RPC de claim
+manualmente se não houver executor controlado pronto para concluir aquela tentativa.
+
+**Monitorar e reverter.** Observar contagens por estado/destino, idade das
+pendências, tentativas sem confirmação e decisões de reconciliação. Não produzir
+alertas contendo payload. Aumento inesperado de `incerto` ou divergência entre
+provedor/journal interrompe novas tentativas do recorte afetado. Desligar flags
+DEV/consumidor e conservar schema/journal/histórico; reverter o app não desfaz
+efeitos externos, não restaura dados comerciais e não autoriza reenvio. Jobs já
+em voo precisam da mesma reconciliação, inclusive durante rollback.
+
+O administrador com acesso owner legítimo pode consultar somente agregados:
+
+```sql
+select destino, estado, count(*) as quantidade, min(atualizado_em) as mais_antigo
+from recebimento_integracoes_privado.entregas
+group by destino, estado
+order by destino, estado;
+```
+
+Isso não concede acesso direto ao serviço nem define um prazo operacional novo.
+
+**Evidência e limite desta rodada.** Mocks locais aprovados cobrem claim,
+resposta perdida, ausência de replay e ordem; PostgreSQL isolado cobre locks e
+rollback. Root informou homologação Auth real DEV com fechamento, três intenções,
+Sheets/VPS `incerto` por configuração DEV sem credenciais operacionais e Calendar
+confirmado sem OS/eventos; retry factual preservou o hash do journal. Isso é
+integração aplicação→banco DEV, não envio positivo a Sheets/VPS/Calendar, teste
+de efeito comercial nem aceite humano. Nenhum dado fictício deve ser enviado a
+recursos operacionais para suprir esse limite. Sandbox externo só pode ser
+usado com recurso exclusivo, acesso legítimo e sem cobrança adicional.
+
 ## Pedidos Personalizados
 
 - `status-fluxo.ts:7` define transições e diferenças de fornecedor; Decorisi fecha rascunho pela cotação autoritativa, não pelo avanço genérico (`server/status-handlers.ts:56`). Campos de compra/comprador/previsão/recebimento, layout, produto SGI e justificativa de cancelamento têm validação própria. Não usar uma permissão para remover esses requisitos.

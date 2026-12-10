@@ -112,7 +112,10 @@ export async function POST(
       .eq('recebimento_item_id', item.id)
 
     if (erroVolumes || !Array.isArray(volumes)) {
-      console.error('[LOG][FINALIZAR] Falha na leitura de volumes para pré-validação')
+      console.error('[LOG][FINALIZAR] Falha na leitura de volumes para pré-validação', {
+        recebimentoId: id, itemId: item.id,
+        code: /^(?:[A-Z0-9]{5}|PGRST[0-9]{3})$/.test(erroVolumes?.code ?? '') ? erroVolumes!.code : 'DADOS_VOLUMES_INVALIDOS',
+      })
       return NextResponse.json({ error: 'Não foi possível validar os volumes do recebimento. Tente novamente.' }, { status: 503 })
     }
     const realTotal = volumes.reduce((sum, v) => sum + (v.qtd_recebida || 0), 0)
@@ -228,7 +231,10 @@ export async function POST(
     .eq('recebimento_id', id)
     .order('inicio_pausa', { ascending: true })
   if (erroPausas || !Array.isArray(pausasLidas)) {
-    console.error('[LOG][FINALIZAR] Falha na leitura de pausas para pré-validação')
+    console.error('[LOG][FINALIZAR] Falha na leitura de pausas para pré-validação', {
+      recebimentoId: id,
+      code: /^(?:[A-Z0-9]{5}|PGRST[0-9]{3})$/.test(erroPausas?.code ?? '') ? erroPausas!.code : 'DADOS_PAUSAS_INVALIDOS',
+    })
     return NextResponse.json({ error: 'Não foi possível validar os períodos de pausa do recebimento. Tente novamente.' }, { status: 503 })
   }
   const pausas = pausasLidas as PausaRevisavel[]

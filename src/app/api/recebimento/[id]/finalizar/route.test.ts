@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { POST } from './route'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
 import { createClient } from '@/lib/supabase/server'
@@ -567,8 +567,11 @@ describe('CON-005-A: pré-validação com itens reais antes de qualquer escrita'
     expect(sincronizarAgendaRecebimento).not.toHaveBeenCalled()
   }
 
+  afterEach(() => vi.restoreAllMocks())
+
   beforeEach(() => {
     vi.clearAllMocks()
+    vi.spyOn(console, 'error').mockImplementation(() => {})
     efeitos.length = 0
     ordem.length = 0
     vi.mocked(validateMaticUser).mockResolvedValue({ authorized: true, email: 'matic@example.invalid' })
@@ -624,11 +627,14 @@ describe('CON-005-A: pré-validação com itens reais antes de qualquer escrita'
     const res = await POST(requestBody(), { params: Promise.resolve({ id: recebimentoId }) })
     expect(res.status).toBe(503)
     expect(await res.json()).toEqual({ error: 'Não foi possível validar os volumes do recebimento. Tente novamente.' })
+    expect(console.error).toHaveBeenCalledWith('[LOG][FINALIZAR] Falha na leitura de volumes para pré-validação', {
+      recebimentoId, itemId: `item-${indice + 1}`, code: resultado.error?.code ?? 'DADOS_VOLUMES_INVALIDOS',
+    })
     semEfeitos()
   })
 
   it.each([
-    { data: [], error: { code: '42501', message: 'detalhe interno sintético' } },
+    { data: [], error: { code: 'detalhe interno não padronizado', message: 'detalhe interno sintético' } },
     { data: null, error: null },
   ])('leitura de pausas desconhecida/negada: 503 sem converter para lista vazia', async resultado => {
     const filas = filasComItens()
@@ -637,6 +643,7 @@ describe('CON-005-A: pré-validação com itens reais antes de qualquer escrita'
     const res = await POST(requestBody(), { params: Promise.resolve({ id: recebimentoId }) })
     expect(res.status).toBe(503)
     expect(await res.json()).toEqual({ error: 'Não foi possível validar os períodos de pausa do recebimento. Tente novamente.' })
+    expect(console.error).toHaveBeenCalledWith('[LOG][FINALIZAR] Falha na leitura de pausas para pré-validação', { recebimentoId, code: 'DADOS_PAUSAS_INVALIDOS' })
     semEfeitos()
   })
 

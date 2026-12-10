@@ -1,6 +1,6 @@
 {
   "integratedSource": "ea324b7059107155543356fbff2570276ccfc120",
-  "state": "INTEGRADO_QA_GERAL_EM_CURSO_DESLIGADO",
+  "state": "INTEGRADO_QA_APROVADA_DESLIGADO",
   "consumerOrigin": "5097417961a189d064ea31f0d579250fb7bdbc3b",
   "consumerIntegration": "bf7fc7f0a",
   "coreOrigin": "6d0e21278c476a0ed72d615642f2716fdacd6b66",
@@ -403,9 +403,31 @@
     "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\proof.json": "c38f014b3643da1250afc56c62a893a15ddc7740c4e433c3aa4349451c5cf8b4"
   },
   "rootGlobalQA": {
-    "state": "RUNNING",
+    "state": "PASS",
     "source": "ea324b7059107155543356fbff2570276ccfc120",
-    "pipeline": ".env.d027-continuidade-piloto-qa.json"
+    "tests": {
+      "passed": 6695,
+      "failed": 0,
+      "skipped": 8,
+      "files": 408,
+      "skips": [
+        "consulta-datas-mere resolve coordenadas por CEP + numero e nao tenta outras estrategias",
+        "consulta-datas-mere usa endereco completo quando CEP + numero nao encontra",
+        "consulta-datas-mere usa logradouro + numero + cidade + UF quando endereco completo nao encontra",
+        "consulta-datas-mere nao escolhe aleatoriamente quando CEP retorna multiplos candidatos",
+        "consulta-datas-mere rejeita lat/lng invalidos do geo_cache",
+        "consulta-datas-mere retorna geo_cache_nao_resolvido quando nenhuma estrategia encontra",
+        "Drive real: grava, verifica bytes, repete e reconhece FEITO sem duplicar",
+        "Lua em Redis real isolado bloqueia concorrência, repetições, 21ª consulta e CNPJ bloqueado"
+      ]
+    },
+    "typecheck": 0,
+    "lint": {
+      "errors": 0,
+      "warnings": 59
+    },
+    "build": 0,
+    "proof": "verificacoes-integrado-continuidade-d027.json"
   },
   "currentEffects": {
     "envFlagsEnabled": false,

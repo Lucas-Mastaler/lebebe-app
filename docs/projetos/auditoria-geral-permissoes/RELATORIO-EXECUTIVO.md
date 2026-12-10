@@ -6,7 +6,7 @@ As decisões humanas D-026 estão registradas. As 92 capacidades do catálogo fo
 
 Pedidos preserva o fechamento de rascunho pelos vendedores autorizados; etapas posteriores exigem Gestão/Pós-venda/Superadmin, com os demais controles. Custos exigem o sigilo fixo e a capacidade: Consultora/Supervisora continuam sem receber campos internos, enquanto preço e total da venda permanecem. As concessões iniciais aprovadas são dados editáveis, sem listas fixas de perfis nos seis novos controles.
 
-Última geral integrada comprovada: **a78c144d90b0045a3f31c2195b69243016ec61d9:6.498 aprovados/zero falhas/oito skips em401arquivos, PG17.5 isolado, TypeScript0, lint0erros/59avisos e build completo0**. Inclui fechamento+pendência, sessão e integrações anteriores; não é homologação positiva Matic nem atomicidade global. [QA atual](verificacoes-integrado-fechamento-local-d026.json). Geralce3/6.435 e3fb/6.395 permanecem históricas, sem somar baterias. Nodeguards/SQLlocal/AuthHTTP possuem provas separadas.
+Última geral integrada comprovada: **ea324b7059107155543356fbff2570276ccfc120:6.695 aprovados, zero falhas e oito skips em408arquivosPG17.5; TypeScript0, lint0erros/59avisos e build completo0**. Browser18/18 separado, backend/Auth simulados e duas capturas inspecionadas. [QA atual](verificacoes-integrado-continuidade-d027.json). Baterias anteriores permanecem históricas, sem somar.
 
 Histórico preservado:602907e4b teve6.254/0/8 em396arquivosPG17.5,42Node/TS/lint/build;062d2bbf4 teve5.869/0/8 em388arquivosPG18.3 e41Node. Depois daquele marco, o atributo da célula passou seis pares de browser,24SSR e build/TS3a61e2519. Não somar baterias ou atribuí-las ao mesmo SHA. A tentativa preliminar em18.3 que falhou no assert de engine foi preservada. PGlite17.5 é WASM/um backend, separado de DEV17.12/PROD17.6 e dos ensaios nativos. [Browser histórico](verificacoes-browser-controles-d026.json).
 
@@ -51,6 +51,12 @@ PermaneceEMEXECUÇÃO, com commits enviados àPR#4Draft. HoráriosAPI homologado
 ## Limite do positivo Matic
 
 Nova contagem MCPDEV:whitelistsCODE/SQL têm2entradascada,zeroemcomum;Authcorrespondente0 e cadastroativocorrespondente0. Login isolado não resolve. Equivalência autorizada de ambiente e autenticação legítima continuam gates, sem alterarwhitelist ou criaridentidadeoperacional para simular aprovação.
+
+## Continuidade: piloto integrado e desligado
+
+Cliente/HTTP/SAMEJWT e SQL persistido foram integrados e passaram na QA geral. Novo comando no mesmo contexto pode continuar após corte; origem, sessão, perfil, encerramento e epoch são revalidados. Sem flag ativa, migração core aplicada ou rollout. Ainda faltam recuperação de contexto obsoleto, Auth/cadastro Matic DEV legítimos, concorrência nativa e integração de cron/middleware/página/auxiliares.
+
+D-027 autorizou e concluiu somente o alinhamento da whitelist DEV à lista operacional CODE=PROD, com reversão ensaiada e pós-check. Nenhuma conta foi criada. A primeira tentativa abortou com rollback intacto por duplicação CRLF no leitor Python; transporte JSON exato corrigiu sem afrouxar guard. Produção não foi alterada.
 
 ## Pendências reais e próximos passos
 

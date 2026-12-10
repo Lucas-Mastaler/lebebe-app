@@ -1,5 +1,5 @@
 {
-  "status": "APROVADA_APLICACAO_SOMENTE_DEV",
+  "status": "APLICADA_SOMENTE_DEV_POS_CHECADA",
   "scope": "DEVonly exact2CODE=PROD,zeroAuthcreated,zerochangesCODEorPROD",
   "sourceCode": "src/lib/auth/matic-emails.ts",
   "sourceCodeSha256": "ece62c4ffa3734770ece5f21439e75e1a93c29e4326590d2f5d94ecf020f80ff",
@@ -48,10 +48,8 @@
     "decision": "D-027"
   },
   "pending": [
-    "RootfreshMCPconfirmaowner/config/ACL/bodyactualantesqualquerexecucao",
-    "decisaohumanaespecificaparaaplicarDEV",
-    "AuthlegitimoCODEausenteatual;naocriadoouimpersonado",
-    "positivoMaticrealnaohomologado"
+    "Autenticação legítima e cadastro operacional DEV autorizado",
+    "Homologação positiva Matic; sem criar/promover técnico ou sintético"
   ],
   "localParserInitialFailure": "42702 ambiguous alias p versus PLpgSQL variable; SQL aliases renamed pol/helper before retest",
   "localOnly": {
@@ -169,6 +167,10 @@
     "reversalExecuted": false,
     "reversal": "exact reviewed prior DEV definition in proposal; owner/config/ACL unchanged",
     "sourceGitLFSHA256": "d1e603ff6853280449d31e6e09d3d247e8cea4b6b18beae6d455ff5e047486cb",
-    "sourceBytesNote": "One-shotDEV guard uses rawbodyhash. ExactappliedqueryJSONpreserves9CRLFofDDLbody; GitLFhashseparate. Neverreset/repair/replayentirehistory."
+    "sourceBytesNote": "One-shotDEV guard uses rawbodyhash. ExactappliedqueryJSONpreserves9CRLFofDDLbody; GitLFhashseparate. Neverreset/repair/replayentirehistory.",
+    "codeDatabaseAllowlistCommonEntries": 2,
+    "matchingAuthUsers": 0,
+    "matchingActivePublicUsers": 0,
+    "productionWhitelistUnchangedVerified": true
   }
 }

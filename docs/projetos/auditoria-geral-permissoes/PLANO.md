@@ -15,7 +15,7 @@ As restrições históricas abaixo são lidas à luz da autorização mais recen
 - [x] Integrar seiscontroles, consulta ConfigDatas e custos no mesmo resolvedor UI/API,92registros candidatos. Última geral3fb:6.395/0/8 em399arquivosPG17.5,TS0/lint0erros59avisos/build0;6029=6.254 e062=5.869 são históricos separados, sem ativação real.
 - [x] Implementar bloqueios dos quatro laboratórios no servidor, inclusive middleware exato Datas:44dirigidos/peerRO/lint semerros, componentes operacionais intactos. A4 publicado emPR9/mainf564/deploymentREADY, pós-check4labs404/Auth200/logs0; semDDL/rollback.
 - [x] Revalidar lifecycle/compatibilidade/ACL/recuperação de C:60SQLPG17.5,208decisõesporfase/112deps,4blobsGitLF e QA4.731/0/8+TS/lint/build. Publicado PR11/maina0c904edc/READY,4PRODmigrations conferidas e pós-check amostral aprovado; zero grants/modoaplicado.
-- [x] Regredir/preparar/publicar nove pacotes A/B1/A2/B2–B5/A4/A5/C/A7/A3 sob gates próprios, sem ativação automática da matriz. Treze migrations DEV e cinco PROD (quatroC e umaA7), sem rollback de publicação executado.
+- [x] Regredir/preparar/publicar nove pacotes A/B1/A2/B2–B5/A4/A5/C/A7/A3 sob gates próprios, sem ativação automática da matriz. Quatorze migrations DEV (13aditivas+1alinhamentoautorizadoD027) e cinco PROD (quatroC e umaA7), sem rollback de publicação executado.
 - [x] Preparar UI individual de ampliações em DEV local/SA/alvos sintéticos, mesmo parser, sem consumidores:7arquivos/6fce5d146 integrados941c340f5;152focais/58browser mocks desktop/mobile, duas capturas inspecionadas, zero chamadas reais.
 - [x] Canonizar A3 em3bf e integrar3fc:66focais/4.779isolados/TS/lint/build aprovados; não publicar nem enviar email até confirmar URL pública e gates próprios.
 - [x] Preparar/revisar SQL role/status609c2f671:37SQLPG17.5/TSescopado/lint0/peer; aplicar exclusivamenteDEV20261210071635 com pós-DDL, sem alterar trigger/corpos do app. Ensaio nativo rollback aprovado/limpo, A7/PROD ainda sujeitos a QA/preflight de release.
@@ -30,7 +30,8 @@ As restrições históricas abaixo são lidas à luz da autorização mais recen
 - [ ] FecharpositivoMaticlegítimo/concorrêncianativa/recuperação; sem publicaçãoPRODaté gates próprios.
 - [x] Concluir AuthHTTPDEV de ampliações14/14,4auditorias,expiração/revogação/409/422 e cleanupindependente0/baseline-schema inalterados. Tentativa1 incompleta e causa indeterminada preservadas; não homologa consumidor operacional.
 - [x] Integrar consumidor deampliações noaccess-window sobflagDEVfechada;127focais/TS0/lint0/peer0,sempadrãoPRODnovo/cron/continuidade.
-- [ ] IntegrarpilotoSQL+HTTP/SAMEJWT6args+cliente para comando persistido/mesmocontexto, DBconfigOFFpadrão; validarconjuntoantesqualquerDDLouativação.
+- [x] Integrar piloto SQL/HTTP/SAMEJWT/cliente com contexto persistido; geral ea3246.695/0/8,TS/lint/build aprovados e browser18; mantémOFF/semDDLcore.
+- [ ] Recuperar contexto obsoleto apósrollback/reativação semnovoenvioautomático ou liberação de incerto; depois preflight/aplicaçãoDEVcoreOFF e gates nativos.
 - [x] Fechar QA integrada da fontece3:6.435/0/8 em400arquivos,249Node separados, TS0/lint0erros59avisos/build0; evidência versionada.
 
 - [x] Integrar os recortes confirmados 4D/4E/4F/4G ao mesmo resolvedor, com entrada explícita, whitelists e regras operacionais preservadas.

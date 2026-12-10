@@ -19,7 +19,7 @@ O snapshot canônico precisa estar em legado: comparação/aplicação retornam 
 
 O DTO correlaciona seis referências, fingerprint, resultado e efeito_novo. Novo efeito é true; replay/getter são false. Timer best-effort somente após novo COMMIT, fora da transação. Recibo comprova execução, mas não é o estado atual: após confirmá-lo, a UI consulta o agregado atual. Ausência/erro preserva IDs pendentes e bloqueio. Reload carrega metadados sem inferir commit; storage inválido não dispara envio.
 
-Validações dos recortes: guard 127 focais Root, consumidor 324, núcleo 54 SQL PG17.5 e browser 18 desktop/mobile, com revisões sem pendências. Root inspecionou duas capturas. Geral/build da integração em curso. Backend/Auth do browser são simulados. Nenhuma flag foi habilitada e o SQL core não foi aplicado neste checkpoint. [Prova](verificacoes-continuidade-consumidor-d026.json).
+Validações dos recortes: guard 127 focais Root, consumidor 324, núcleo 54 SQL PG17.5 e browser 18 desktop/mobile, com revisões sem pendências. Root inspecionou duas capturas. Geral/build da fonte ea324 aprovados:6.695/0/8 em408arquivos,TS0/lint0erros59avisos/build0. Backend/Auth do browser são simulados. Nenhuma flag foi habilitada e o SQL core não foi aplicado neste checkpoint. [Prova](verificacoes-continuidade-consumidor-d026.json).
 
 Antes de rollout faltam Auth/cadastro Matic DEV legítimos, concorrência nativa/contenção, cron seletivo, middleware, retomada da página e auxiliares. Contexto obsoleto após rollback/reativação requer recuperação sem liberar incerto ou perder continuidade válida por uma rejeição de quantidade. Não inventar TTL, desabilitar cron ou abrir prefixos de API para contornar gates. D-027 alinhou apenas a whitelist DEV; nenhuma identidade Matic foi criada.
 

@@ -1,0 +1,107 @@
+{
+  "source": "0703847b694e444feb07a5ee584ddf801b0c499f",
+  "scope": "CON005-A pre-validacao; nao encerra CON005 global",
+  "commitsIntegrados": [
+    "0c352edab",
+    "b82b1f422"
+  ],
+  "sourceCommits": [
+    "ba4f20a79877343cc748f115d29bc4bb6e0dd212",
+    "2f30807a2c8cc2243140d92aa5b04bd270652d61"
+  ],
+  "allowlist": [
+    {
+      "path": "src/app/api/recebimento/[id]/finalizar/route.ts",
+      "sha256GitLF": "d94691b1819190cc017219ca0f8a919e3df56cb20553b9b094668102cf19ed93"
+    },
+    {
+      "path": "src/app/api/recebimento/[id]/finalizar/route.test.ts",
+      "sha256GitLF": "5525a166f30366166c60d9ef700c8880e8c1adab8589e93d25c6c75915852bec"
+    }
+  ],
+  "rootChecks": {
+    "testPassed": 150,
+    "testFailed": 0,
+    "testFiles": 6,
+    "casesByFile": [
+      {
+        "path": "src\\lib\\recebimento\\conferencia-volumes.test.ts",
+        "cases": 13
+      },
+      {
+        "path": "src\\lib\\recebimento\\correcao-manual-tempo.test.ts",
+        "cases": 14
+      },
+      {
+        "path": "src\\lib\\recebimento\\finalizacao.test.ts",
+        "cases": 6
+      },
+      {
+        "path": "src\\lib\\recebimento\\pausas-revisao.test.ts",
+        "cases": 57
+      },
+      {
+        "path": "src\\lib\\recebimento\\timer-activity.test.ts",
+        "cases": 21
+      },
+      {
+        "path": "src\\app\\api\\recebimento\\[id]\\finalizar\\route.test.ts",
+        "cases": 39
+      }
+    ],
+    "log": ".env.con005-integrado.log",
+    "json": ".env.con005-integrado.json",
+    "offlineGuard": true,
+    "command": "node scripts/dev-safety/run.mjs test finalizar/route.test.ts conferencia-volumes.test.ts timer-activity.test.ts pausas-revisao.test.ts finalizacao.test.ts correcao-manual-tempo.test.ts --maxWorkers=1 --reporter=json"
+  },
+  "agentChecks": {
+    "beforeDiagnostic": {
+      "passed": 154,
+      "failed": 0,
+      "files": 6,
+      "typescriptScoped": 0,
+      "lintErrors": 0,
+      "lintWarnings": 0
+    },
+    "afterDiagnostic": {
+      "routePassed": 39,
+      "routeFailed": 0,
+      "lintErrors": 0,
+      "lintWarnings": 0
+    },
+    "notSummedWithRoot": true
+  },
+  "peerReview": {
+    "newFunctionalFindings": 0,
+    "diagnosticFinding": "P2: IDs operacionais e codigo controlado adicionados no segundo commit",
+    "remoteActions": false
+  },
+  "databaseMetadata": {
+    "method": "Root MCP somente leitura DEV e PROD",
+    "dev": "lwsahhiivxewvwlctppx",
+    "prod": "phsoawbdvhurroryfnok",
+    "volumeColumns": [
+      "recebimento_item_id uuid NOT NULL",
+      "qtd_recebida integer NOT NULL"
+    ],
+    "itemColumns": [
+      "id uuid NOT NULL",
+      "volumes_recebidos_total integer NOT NULL"
+    ],
+    "pausasColumnsConfirmed": 12
+  },
+  "preserved": [
+    "prioridade normal -> OS -> pausas",
+    "JSON400 pausa pendente",
+    "ordem de flush e aprendizado SKU",
+    "timer/manual/fechamento/provedores legados"
+  ],
+  "limits": [
+    "Sem transacao global ou exclusao de concorrencia",
+    "Fallback manual >12h pode rejeitar depois de escritas legadas",
+    "Outros erros de DML/leituras permanecem fora deste recorte",
+    "Sem Auth/banco/provedor real para finalizacao",
+    "Sem build ou geral novos deste recorte",
+    "Nao publicado: gate Matic nativo positivo permanece aberto"
+  ]
+}

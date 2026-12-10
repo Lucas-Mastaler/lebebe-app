@@ -44,6 +44,7 @@ As restrições históricas abaixo são lidas à luz da autorização mais recen
 - [x] Compor/publicar B2–B5 emPR8/mainc5acb6e9b:12arquivos,4.694/0/8,163dirigidos/TS/lint/build/Preview; pós-check autenticado de quatro rotas/logs amostrais, semDDL/rollback.
 - [x] Integrar/revisar/ensaiar CON-001 role/status inicial emDEV:5554casosúnicos/0/8+TS/lint/build no recorte, migration20261210024906 e rollback/resíduoszero. A limitação histórica do path PROD motivou o delta609 abaixo; não é claim global de todos writers.
 - [ ] CON-001 legado, CON-005/006, DES-002, homologação Matic representativa, provedores reais e versões de dependências continuam com gates próprios.
+- [x] Integrar CON005-A0c352edab/b82b1f422: pré-validar volumes/normais/OS/pausas antes do flush/SKU e negar leituras desconhecidas com503 diagnosticável; peerRO e150casos Root/0falhas em6arquivos. Não encerra CON005: timer/manual, concorrência, erros DML e Matic nativo continuam pendentes.
 
 Fundação estrutural autorizada em D-016. Interface administrativa isolada autorizada em D-017; D-020 autoriza integração funcional e aplicação somente em alvos sintéticos isolados. Checkbox concluído significa entrega verificada, não autorização de mudança futura. Não há estimativa de prazo. A fundação anterior está em FUNDACAO-IMPLEMENTADA.md; a entrega vigente D-020 está em CONTINUIDADE-D020.md. Propostas operacionais não aprovadas continuam propostas.
 

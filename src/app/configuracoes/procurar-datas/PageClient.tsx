@@ -14,6 +14,7 @@ import type { ConfigItem } from '@/lib/procurar-datas/sheets-config'
 import type { SnapshotInfo } from '@/lib/procurar-datas/config-db'
 import type { StatusComparacao, ConfigSecoesComparadas, ResumoComparacao } from '@/app/api/configuracoes/procurar-datas/route'
 import { CHAVES_EDITAVEIS_FASE3 } from '@/lib/procurar-datas/chaves-editaveis'
+import { usePermissoes } from '@/lib/hooks/usePermissoes'
 
 // ─────────────────────────────────────────────────────────
 // Tipos locais (resposta da API)
@@ -331,7 +332,7 @@ function InputEdicao({
 // ─────────────────────────────────────────────────────────
 // Linha de configuração (com edição inline)
 // ─────────────────────────────────────────────────────────
-function LinhaConfig({
+export function LinhaConfig({
   item,
   bancovazio,
   onSalvo,
@@ -340,8 +341,11 @@ function LinhaConfig({
   bancovazio: boolean
   onSalvo: (chaveUpper: string, valorNovo: string) => void
 }) {
+  const permissoes = usePermissoes({ modulo: 'configuracoes_procurar_datas', rota: '/configuracoes/procurar-datas' })
+  const podeEditar = !permissoes.loading && !permissoes.error && permissoes.capacidades['configuracoes_procurar_datas.editar'] !== false
   const chaveUpper = item.chave.toUpperCase()
   const editavel =
+    podeEditar &&
     CHAVES_EDITAVEIS_FASE3.has(chaveUpper) &&
     item.status_comparacao !== 'ausente_no_banco' &&
     item.tipo !== 'secret' &&
@@ -357,8 +361,10 @@ function LinhaConfig({
   const [salvando, setSalvando] = useState(false)
   const [erroEdicao, setErroEdicao] = useState<string | null>(null)
   const [sucessoMsg, setSucessoMsg] = useState<string | null>(null)
+  const emEdicao = editando && editavel
 
   function iniciarEdicao() {
+    if (!editavel) return
     // Preencher input com valor atual do banco (em km se for distance_m)
     const valorInicial = valorDbParaInput(valorAtivo, item.tipo)
     // Para boolean: normalizar para SIM/NÃO
@@ -381,6 +387,7 @@ function LinhaConfig({
   }
 
   async function salvar() {
+    if (!editavel || salvando) return
     setSalvando(true)
     setErroEdicao(null)
     try {
@@ -422,13 +429,13 @@ function LinhaConfig({
         <div className="min-w-0 flex-1 flex flex-col gap-0.5 pt-0.5">
           <span className="text-sm text-slate-500 font-medium break-words">{item.chave}</span>
           {/* Subtexto: valor da planilha como referencia (quando diverge do banco) */}
-          {!editando && divergente && item.valor !== null && (
+          {!emEdicao && divergente && item.valor !== null && (
             <span className="text-xs text-slate-400 font-mono">
               Planilha: {formatarValorDb(item.valor, item.tipo)}
             </span>
           )}
           {/* Hint de distance_m durante edição */}
-          {editando && item.tipo === 'distance_m' && (
+          {emEdicao && item.tipo === 'distance_m' && (
             <span className="text-[11px] text-slate-400">
               Editar em km. Será salvo internamente em metros.
             </span>
@@ -437,7 +444,7 @@ function LinhaConfig({
 
         {/* Valor ativo + badge + botão */}
         <div className="flex-shrink-0 flex flex-col items-end gap-1">
-          {!editando && <ValorItem item={item} valorAtivo={valorAtivoDisplay} />}
+          {!emEdicao && <ValorItem item={item} valorAtivo={valorAtivoDisplay} />}
           <div className="flex items-center gap-2">
             <BadgeComparacao
               status={item.status_comparacao}
@@ -451,7 +458,7 @@ function LinhaConfig({
               <Lock className="w-3.5 h-3.5 text-slate-300" aria-label="Somente leitura" />
             )}
             {/* Botão editar */}
-            {editavel && !editando && (
+            {editavel && !emEdicao && (
               <button
                 onClick={iniciarEdicao}
                 className="p-1 rounded text-slate-400 hover:text-primary hover:bg-slate-100 transition-colors"
@@ -469,7 +476,7 @@ function LinhaConfig({
       </div>
 
       {/* Área de edição inline */}
-      {editando && (
+      {emEdicao && (
         <div className="mt-2 flex flex-col gap-2">
           <InputEdicao item={item} valor={inputValor} onChange={setInputValor} />
           <div className="flex items-center gap-2">
@@ -538,6 +545,8 @@ function SecaoCard({
 // Página principal
 // ─────────────────────────────────────────────────────────
 export default function ConfiguracoesProcurarDatasPage() {
+  const permissoes = usePermissoes({ modulo: 'configuracoes_procurar_datas', rota: '/configuracoes/procurar-datas' })
+  const podeImportar = !permissoes.loading && !permissoes.error && permissoes.capacidades['configuracoes_procurar_datas.importar'] !== false
   const [loading, setLoading] = useState(true)
   const [dados, setDados] = useState<ConfigResponse | null>(null)
   const [erro, setErro] = useState<string | null>(null)
@@ -590,6 +599,7 @@ export default function ConfiguracoesProcurarDatasPage() {
   }
 
   async function executarImportacao() {
+    if (!podeImportar || importando) return
     setImportando(true)
     setImportacaoErro(null)
     setImportacaoResultado(null)
@@ -779,10 +789,10 @@ export default function ConfiguracoesProcurarDatasPage() {
             )}
 
             {/* Botão de importação */}
-            <Button onClick={executarImportacao} loading={importando} disabled={loading}>
+            {podeImportar && <Button onClick={executarImportacao} loading={importando} disabled={loading}>
               <Download className="w-4 h-4" />
               Importar configuração da planilha
-            </Button>
+            </Button>}
             <p className="text-xs text-slate-400">
               Ação manual e controlada. Cada clique gera um snapshot imutável no banco.
               Secrets nunca são salvos.

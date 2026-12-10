@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Check, X, Pencil } from "lucide-react";
 import { IconButton, Input } from "@/components/design-system";
+import { usePermissoes } from "@/lib/hooks/usePermissoes";
 
 interface Props {
   contactId: string;
@@ -11,6 +12,10 @@ interface Props {
 }
 
 export function CelulaObservacao({ contactId, valor, onSalvar }: Props) {
+  const permissoes = usePermissoes({ modulo: 'chamados_finalizados', rota: '/chamados-finalizados' });
+  const podeEditar = !permissoes.loading && !permissoes.error
+    && permissoes.capacidades['chamados_finalizados.visualizar'] !== false
+    && permissoes.capacidades['chamados_finalizados.observacoes_editar'] !== false;
   const [editando, setEditando] = useState(false);
   const [texto, setTexto] = useState(valor);
   const [salvando, setSalvando] = useState(false);
@@ -27,6 +32,7 @@ export function CelulaObservacao({ contactId, valor, onSalvar }: Props) {
   }, [editando]);
 
   const handleSalvar = async () => {
+    if (!podeEditar || salvando) return;
     setSalvando(true);
     try {
       await onSalvar(contactId, texto.trim());
@@ -48,17 +54,17 @@ export function CelulaObservacao({ contactId, valor, onSalvar }: Props) {
     if (e.key === "Escape") handleCancelar();
   };
 
-  if (!editando) {
+  if (!podeEditar || !editando) {
     return (
       <div
-        className="flex items-center gap-1 cursor-pointer group min-w-[160px] max-w-[220px]"
-        onClick={() => setEditando(true)}
-        title="Clique para editar"
+        className={`flex items-center gap-1 group min-w-[160px] max-w-[220px]${podeEditar ? ' cursor-pointer' : ''}`}
+        onClick={podeEditar ? () => setEditando(true) : undefined}
+        title={podeEditar ? 'Clique para editar' : undefined}
       >
         <span className="text-sm text-slate-600 truncate flex-1">
           {valor || <span className="text-slate-400 italic">Sem obs.</span>}
         </span>
-        <Pencil className="w-3.5 h-3.5 text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
+        {podeEditar && <Pencil className="w-3.5 h-3.5 text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />}
       </div>
     );
   }

@@ -1,13 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireModuleAccess } from '@/lib/auth/module-access'
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor'
 import { createServiceClient } from '@/lib/supabase/service'
+import { CAPACIDADES_CONTROLE, type AcaoControleAdministrativo } from './permissoes-controle'
 
-export type AcaoControleAdministrativo = 'bloquear-24h' | 'bloquear-cliente' | 'desbloquear-cliente' | 'parar'
+export type { AcaoControleAdministrativo } from './permissoes-controle'
 const uuid = (v: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v)
 
 export async function controlarAtendimentoAdministrativo(request: NextRequest, sessaoId: string, acao: AcaoControleAdministrativo) {
   const access = await requireModuleAccess('pos_venda_atendimento_automatico')
   if (!access.ok) return access.response
+  const negada = await exigirCapacidade(access, CAPACIDADES_CONTROLE[acao])
+  if (negada) return negada
   const operacao = request.headers.get('Idempotency-Key') ?? crypto.randomUUID()
   if (!uuid(sessaoId) || !uuid(operacao)) return NextResponse.json({ ok: false, message: 'Identificação inválida.' }, { status: 400 })
   try {

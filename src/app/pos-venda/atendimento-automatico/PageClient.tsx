@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { usePermissoes } from '@/lib/hooks/usePermissoes'
 import { criarSolicitadorControle } from '@/lib/atendimento-automatico/solicitar-controle'
+import { CAPACIDADES_CONTROLE, type AcaoControleAdministrativo } from '@/lib/atendimento-automatico/permissoes-controle'
 import { Bot, Ban, Unlock, Square, RefreshCw, Search } from 'lucide-react'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import {
@@ -209,6 +210,7 @@ function formatarData(data: string | null): string {
 export function PageClient() {
   const permissoes = usePermissoes({ modulo: 'pos_venda_atendimento_automatico', rota: '/pos-venda/atendimento-automatico' })
   const podeVisualizar = !permissoes.loading && !permissoes.error && permissoes.capacidades['pos_venda_atendimento_automatico.visualizar'] !== false
+  const podeExecutar = (acao: AcaoControleAdministrativo) => podeVisualizar && permissoes.capacidades[CAPACIDADES_CONTROLE[acao]] !== false
   const solicitarControle = useRef(criarSolicitadorControle())
   const [sessoes, setSessoes] = useState<Sessao[]>([])
   const [loading, setLoading] = useState(true)
@@ -254,7 +256,8 @@ export function PageClient() {
     void buscar(FILTROS_VAZIOS)
   }
 
-  async function executarAcao(sessaoId: string, acao: string) {
+  async function executarAcao(sessaoId: string, acao: AcaoControleAdministrativo) {
+    if (!podeExecutar(acao)) return
     setActionLoading(`${sessaoId}-${acao}`)
     try {
       await solicitarControle.current(sessaoId, acao)
@@ -423,7 +426,7 @@ export function PageClient() {
           emptyTitle="Nenhuma sessão encontrada"
           rowActions={(s) => (
             <div className="flex items-center justify-end gap-1">
-              {s.status !== 'finalizado' && (
+              {podeExecutar('parar') && s.status !== 'finalizado' && (
                 <IconButton
                   variant="ghost"
                   aria-label="Parar atendimento"
@@ -434,7 +437,7 @@ export function PageClient() {
                   <Square className="size-4" />
                 </IconButton>
               )}
-              {s.status !== 'bloqueado_24h' && s.status !== 'bloqueado_permanente' && s.status !== 'finalizado' && (
+              {podeExecutar('bloquear-24h') && s.status !== 'bloqueado_24h' && s.status !== 'bloqueado_permanente' && s.status !== 'finalizado' && (
                 <IconButton
                   variant="ghost"
                   aria-label="Bloquear 24h"
@@ -446,7 +449,7 @@ export function PageClient() {
                   <Ban className="size-4" />
                 </IconButton>
               )}
-              {!s.bloqueio_permanente && s.status !== 'finalizado' && (
+              {podeExecutar('bloquear-cliente') && !s.bloqueio_permanente && s.status !== 'finalizado' && (
                 <IconButton
                   variant="ghost"
                   aria-label="Bloquear cliente permanentemente"
@@ -458,7 +461,7 @@ export function PageClient() {
                   <Ban className="size-4" />
                 </IconButton>
               )}
-              {(s.bloqueio_permanente || s.status === 'bloqueado_24h') && (
+              {podeExecutar('desbloquear-cliente') && (s.bloqueio_permanente || s.status === 'bloqueado_24h') && (
                 <IconButton
                   variant="ghost"
                   aria-label="Desbloquear cliente"

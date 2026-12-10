@@ -58,10 +58,10 @@ export async function POST(request: NextRequest) {
       requireActive: true,
     });
     if (!auth.ok) return auth.response;
-    // A classificação de observacoes_editar continua pendente na matriz.
-    // Preservar essa ação legada, sem permitir escrita sem acesso à consulta.
     const negada = await exigirCapacidade(auth, 'chamados_finalizados.visualizar');
     if (negada) return negada;
+    const edicaoNegada = await exigirCapacidade(auth, 'chamados_finalizados.observacoes_editar');
+    if (edicaoNegada) return edicaoNegada;
 
     const body = await request.json();
     const { contactId, observacao } = body || {};

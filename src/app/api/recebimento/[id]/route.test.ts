@@ -76,6 +76,19 @@ async function obterItensOs() {
 const recebimentoId = '123e4567-e89b-12d3-a456-426614174000'
 
 describe('GET /api/recebimento/[id]', () => {
+  it('diagnostica código da leitura sem expor erro, mensagem ou detalhes', async () => {
+    vi.mocked(validateMaticUser).mockResolvedValue({ authorized: true } as never)
+    vi.mocked(exigirPermissaoRecebimento).mockResolvedValue(null)
+    mockSupabase({ recebimentos: [{ data: null, error: { code: '42501', message: 'segredo', details: 'token privado' } }] })
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {})
+    try {
+      const response = await GET(new Request('https://example.com') as never, { params: Promise.resolve({ id: recebimentoId }) })
+      expect(response.status).toBe(404)
+      expect(log).toHaveBeenCalledExactlyOnceWith('[recebimento:detalhe]', { etapa: 'recebimento_select', code: '42501', recebimentoId })
+      expect(JSON.stringify(log.mock.calls)).not.toContain('segredo')
+      expect(JSON.stringify(log.mock.calls)).not.toContain('token privado')
+    } finally { log.mockRestore() }
+  })
   beforeEach(() => {
     vi.clearAllMocks()
     vi.mocked(exigirPermissaoRecebimento).mockResolvedValue(null)

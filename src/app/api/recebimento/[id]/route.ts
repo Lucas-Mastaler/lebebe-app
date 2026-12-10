@@ -79,6 +79,13 @@ export async function GET(
     .single()
 
   if (recError || !recebimento) {
+    if (recError) {
+      console.error('[recebimento:detalhe]', {
+        etapa: 'recebimento_select',
+        code: typeof recError.code === 'string' && /^[A-Z0-9_]{1,32}$/.test(recError.code) ? recError.code : 'DESCONHECIDO',
+        recebimentoId: /^[0-9a-f-]{36}$/i.test(id) ? id : 'INVALIDO',
+      })
+    }
     return NextResponse.json({ error: 'Recebimento não encontrado' }, { status: 404 })
   }
 

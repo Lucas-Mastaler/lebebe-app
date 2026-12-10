@@ -25,7 +25,7 @@ export async function POST(
 ) {
   const auth = await validateMaticUser()
   if (!auth.authorized) {
-    return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
+    return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
   }
   const exigirRecebimento = criarVerificadorPermissoesRecebimento()
   const negativa = await exigirRecebimento('recebimento.finalizar','/recebimento/[id]')

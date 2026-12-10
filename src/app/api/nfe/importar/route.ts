@@ -163,7 +163,7 @@ export async function POST(request: NextRequest) {
   try {
     const auth = await validateMaticUser();
     if (!auth.authorized) {
-      return NextResponse.json({ ok: false, erro: "Acesso negado" }, { status: 403 });
+      return NextResponse.json({ ok: false, erro: auth.status === 503 ? auth.message : "Acesso negado" }, { status: auth.status ?? 403 });
     }
     const negativa = await exigirImportacaoNfeEmail();
     if (negativa) return negativa;

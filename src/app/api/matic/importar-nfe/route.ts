@@ -7,7 +7,7 @@ export async function POST(request: NextRequest) {
   // 1) Validar sessão (matic whitelist)
   const auth = await validateMaticUser()
   if (!auth.authorized) {
-    return NextResponse.json({ ok: false, error: 'Acesso negado' }, { status: 403 })
+    return NextResponse.json({ ok: false, error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
   }
 
   const negativa = await exigirImportacaoNfeAppsScript()

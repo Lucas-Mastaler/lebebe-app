@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
   const access = await requireModuleAccess('recebimento')
   if (!access.ok) return access.response
   const auth = await validateMaticUser()
-  if (!auth.authorized) return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
+  if (!auth.authorized) return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
   const negativa = await exigirPermissaoRecebimento('recebimento.nfe_importar','/recebimento')
   if (negativa) return negativa
   if (Number(request.headers.get('content-length')) > 4 * 1024 * 1024) {

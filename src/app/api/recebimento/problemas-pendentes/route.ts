@@ -13,7 +13,7 @@ function normalizarPagina(value: string | null): number {
 export async function GET(request: Request) {
   const auth = await validateMaticUser()
   if (!auth.authorized) {
-    return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
+    return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
   }
   const negativa = await exigirPermissaoRecebimento('recebimento.visualizar','/recebimento')
   if (negativa) return negativa
@@ -101,7 +101,7 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   const auth = await validateMaticUser()
   if (!auth.authorized) {
-    return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
+    return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
   }
   const negativa = await exigirPermissaoRecebimento('recebimento.divergencias_gerenciar','/recebimento')
   if (negativa) return negativa

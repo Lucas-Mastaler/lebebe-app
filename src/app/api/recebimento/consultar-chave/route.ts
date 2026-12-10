@@ -22,7 +22,8 @@ function responder(body: ResultadoDfe, status = 200) {
 export async function POST(request: NextRequest) {
   const access = await requireModuleAccess('recebimento')
   if (!access.ok) return access.response
-  if (!(await validateMaticUser()).authorized) return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
+  const auth = await validateMaticUser()
+  if (!auth.authorized) return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
   const negativa = await exigirPermissaoRecebimento('recebimento.nfe_importar','/recebimento')
   if (negativa) return negativa
   let chave: string

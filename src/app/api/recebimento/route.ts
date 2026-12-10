@@ -14,7 +14,7 @@ function normalizeCode(code: string): string {
 export async function GET(request: NextRequest) {
   const auth = await validateMaticUser()
   if (!auth.authorized) {
-    return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
+    return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
   }
   const negativa = await exigirPermissaoRecebimento('recebimento.visualizar','/recebimento')
   if (negativa) return negativa
@@ -220,7 +220,7 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   const auth = await validateMaticUser()
   if (!auth.authorized) {
-    return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
+    return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
   }
   const negativa = await exigirPermissaoRecebimento('recebimento.criar','/recebimento')
   if (negativa) return negativa

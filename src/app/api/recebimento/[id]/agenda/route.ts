@@ -7,7 +7,7 @@ import { ErroRecebimentoAgenda, sincronizarAgendaRecebimento } from '@/lib/receb
 // POST { simulacao: true } consulta sem escrever; {} reprocessa somente a agenda.
 export async function POST(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const auth = await validateMaticUser()
-  if (!auth.authorized) return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
+  if (!auth.authorized) return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
   const negativa = await exigirPermissaoRecebimento('recebimento.agenda_sincronizar','/recebimento/[id]')
   if (negativa) return negativa
   const { id } = await params

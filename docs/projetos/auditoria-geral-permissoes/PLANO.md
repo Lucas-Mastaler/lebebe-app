@@ -12,7 +12,7 @@ As restrições históricas abaixo são lidas à luz da autorização mais recen
 - [x] Atualizar contratos/matriz/proposta/aceite D-026;460células preservadas, proposta92/88valores+4Ptécnicos porperfil/zerodependênciasinválidas, gerador seminferência de direitos. Nenhuma carga real.
 - [ ] Integrar evidência de comando efetivamente aceito, ator/entidade/etapa/sessão e consumidores de continuidade; persistência/API/UI de ampliação estão preparadas nos recortes abaixo, sem liberação por página aberta.
 - [x] Implementar localmente avanço por etapa D-013/cba6cfce4,282dirigidos/TS/lint aprovados e contratos preservados; geral/build do integrado cobertos pela QA941, publicação funcional própria continua pendente.
-- [x] Integrar seiscontroles, consulta ConfigDatas e custos no mesmo resolvedor UI/API,92registros candidatos. Última geral3fb:6.395/0/8 em399arquivosPG17.5,TS0/lint0erros59avisos/build0;6029=6.254 e062=5.869 são históricos separados, sem ativação real.
+- [x] Integrar seiscontroles, consulta ConfigDatas e custos no mesmo resolvedor UI/API,92registros candidatos. Geral histórica3fb:6.395/0/8 em399arquivosPG17.5,TS0/lint0erros59avisos/build0;6029=6.254 e062=5.869 são históricos separados, sem ativação real.
 - [x] Implementar bloqueios dos quatro laboratórios no servidor, inclusive middleware exato Datas:44dirigidos/peerRO/lint semerros, componentes operacionais intactos. A4 publicado emPR9/mainf564/deploymentREADY, pós-check4labs404/Auth200/logs0; semDDL/rollback.
 - [x] Revalidar lifecycle/compatibilidade/ACL/recuperação de C:60SQLPG17.5,208decisõesporfase/112deps,4blobsGitLF e QA4.731/0/8+TS/lint/build. Publicado PR11/maina0c904edc/READY,4PRODmigrations conferidas e pós-check amostral aprovado; zero grants/modoaplicado.
 - [x] Regredir/preparar/publicar nove pacotes A/B1/A2/B2–B5/A4/A5/C/A7/A3 sob gates próprios, sem ativação automática da matriz. Quinze migrations DEV (14aditivas+1alinhamentoautorizadoD027) e cinco PROD (quatroC e umaA7), sem rollback de publicação executado.
@@ -30,10 +30,11 @@ As restrições históricas abaixo são lidas à luz da autorização mais recen
 - [ ] FecharpositivoMaticlegítimo/concorrêncianativa/recuperação; sem publicaçãoPRODaté gates próprios.
 - [x] Concluir AuthHTTPDEV de ampliações14/14,4auditorias,expiração/revogação/409/422 e cleanupindependente0/baseline-schema inalterados. Tentativa1 incompleta e causa indeterminada preservadas; não homologa consumidor operacional.
 - [x] Integrar consumidor deampliações noaccess-window sobflagDEVfechada;127focais/TS0/lint0/peer0,sempadrãoPRODnovo/cron/continuidade.
-- [x] Integrar piloto SQL/HTTP/SAMEJWT/cliente com contexto persistido; geral ea3246.695/0/8,TS/lint/build aprovados e browser18; mantémOFF/semDDLcore.
+- [x] Integrar piloto SQL/HTTP/SAMEJWT/cliente com contexto persistido; geral ea3246.695/0/8,TS/lint/build aprovados e browser18; naquele checkpoint mantinhaOFF e ainda não haviaDDLcore; aplicação posteriorOFF registrada abaixo.
 - [x] Recuperar contexto obsoleto em055995f90/85130bb88:346focais/60SQL/browser30/peer0; sóPOST410 pareado permite reset, incerto preservado.
 - [x] Instalar núcleo exclusivamenteDEV/OFF20261210144441;12funções/ACL/4privadas/2triggers,baseline integral preservada e4negativas semAuth/DML.
-- [ ] Concluir QA85130 após geral6.723/0/8; lint/TS/build em execução. PositivoMatic/concorrência/cron/guards continuam gates independentes.
+- [x] Concluir QA85130:6.723/0/8,TS0/lint0erros59avisos/build0; browser30 e peer aprovados, árvoresfuncionais idênticas após scriptfac7.
+- [ ] Completar positivoMatic/concorrência nativa/cron/guards antes de ativar continuidade ou preparar release crítica.
 - [x] Fechar QA integrada da fontece3:6.435/0/8 em400arquivos,249Node separados, TS0/lint0erros59avisos/build0; evidência versionada.
 
 - [x] Integrar os recortes confirmados 4D/4E/4F/4G ao mesmo resolvedor, com entrada explícita, whitelists e regras operacionais preservadas.
@@ -377,7 +378,7 @@ Os checkboxes gerais F4–F7 não são encerrados pelos recortes acima. D-020 au
 - [ ] Validar backup/restauração e sequência banco→app→ativação por módulo sem remover legado prematuramente.
 - [ ] Definir canário aprovado e contadores de 403/500, auditoria, versão, integrações incertas e latência sem conteúdo pessoal.
 - [ ] Homologar reversão futura de flags/concessões e canário operacional. Para os pacotes publicados há deployments-alvo identificados; C validou leave-additive com app antiga, sem reverter RESTRICT/histórico. Nenhum rollback PROD executado, DROP ou restauração comercial global.
-- [x] Apresentar candidato e evidências na PR #4 Draft sob D-020. D-022 autorizou releases independentes condicionadas:sete pacotes publicados e quatro SQLC aplicadas em PROD. A PR4 integral e a ativação em funcionários continuam sem publicação/ativação autorizadas por mera integração.
+- [x] Apresentar candidato e evidências na PR #4 Draft sob D-020. D-022 autorizou releases independentes condicionadas:nove pacotes publicados e cinco migrations PROD (quatroC/umaA7). A PR4 integral e a ativação em funcionários continuam sem publicação/ativação autorizadas por mera integração.
 
 **Arquivos envolvidos:** Pacote e runbook deste projeto; arquivos funcionais aprovados nominalmente no candidato.
 

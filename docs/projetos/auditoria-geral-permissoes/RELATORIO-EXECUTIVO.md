@@ -6,7 +6,7 @@ As decisões humanas D-026 estão registradas. As 92 capacidades do catálogo fo
 
 Pedidos preserva o fechamento de rascunho pelos vendedores autorizados; etapas posteriores exigem Gestão/Pós-venda/Superadmin, com os demais controles. Custos exigem o sigilo fixo e a capacidade: Consultora/Supervisora continuam sem receber campos internos, enquanto preço e total da venda permanecem. As concessões iniciais aprovadas são dados editáveis, sem listas fixas de perfis nos seis novos controles.
 
-Última geral integrada comprovada: **ea324b7059107155543356fbff2570276ccfc120:6.695 aprovados, zero falhas e oito skips em408arquivosPG17.5; TypeScript0, lint0erros/59avisos e build completo0**. Browser18/18 separado, backend/Auth simulados e duas capturas inspecionadas. [QA atual](verificacoes-integrado-continuidade-d027.json). Baterias anteriores permanecem históricas, sem somar.
+Última QA completa integrada: **85130bb889a73eab2acb9fd152197c0cabffd22a:6.723 aprovados, zero falhas e oito skips em408arquivosPG17.5; TypeScript0, lint0erros/59avisos e build completo0**. Browser30/30 separado, backend/Auth simulados e duas capturas novas Root inspecionadas. [QA atual](verificacoes-integrado-recuperacao-d027.json). ea324/6.695 é histórico separado. Scriptfac7f9f85 foi integrado depois com sintaxe/lint aprovados e árvores src/supabase byteidênticas à QA851; não alegar nova bateria sob outro SHA.
 
 Histórico preservado:602907e4b teve6.254/0/8 em396arquivosPG17.5,42Node/TS/lint/build;062d2bbf4 teve5.869/0/8 em388arquivosPG18.3 e41Node. Depois daquele marco, o atributo da célula passou seis pares de browser,24SSR e build/TS3a61e2519. Não somar baterias ou atribuí-las ao mesmo SHA. A tentativa preliminar em18.3 que falhou no assert de engine foi preservada. PGlite17.5 é WASM/um backend, separado de DEV17.12/PROD17.6 e dos ensaios nativos. [Browser histórico](verificacoes-browser-controles-d026.json).
 
@@ -38,11 +38,11 @@ SAMEJWT preparatório e ensaio Auth integrado/pushce3b00f66;249NodeRoot aprovado
 
 ## Fechamento e pendência — integração local
 
-Recorte integrado a78c144d9/origem0e6639070: quatroarquivos, INVOKER/ACLauthenticated, lockpai/status e UPDATEfinal+INSERTopcional na mesma transação, sem alterarRLS/policies/constraints. Falha de pendência agora reverte o fechamento e retorna500controlado; zero-row e resultado incerto não disparam integrações. Ordem anterior deSKU/timer e posteriorSheets/VPS/Calendar preservadas. Executor195focais/0,49SQLPG17.5 incluídos,TSescopado0/lint0 e peerRO0; RootleuSQL/diff/metadadosMCPfresh. QA geral da fontea78 concluída:6.498/0/8 em401arquivosPG17.5,TS0/lint0erros59avisos/build0. [QA atual](verificacoes-integrado-fechamento-local-d026.json). Migrationfonte20261210124444 aplicada sóDEVcomo20261210130223 viaMCP; pós-DDLcorpo/owner/INVOKER/path/ACL aprovados, trêsnegativas42501 e rollbacksemDML. Metadata/dados/constraints/RLS/helpers preservados. Agora13migrationsDEVcontroladas; PRODcontinua5. PositivoMatic e concorrência nativa ainda pendentes, semPROD. [Prova](verificacoes-fechamento-local-d026.json).
+Recorte integrado a78c144d9/origem0e6639070: quatroarquivos, INVOKER/ACLauthenticated, lockpai/status e UPDATEfinal+INSERTopcional na mesma transação, sem alterarRLS/policies/constraints. Falha de pendência agora reverte o fechamento e retorna500controlado; zero-row e resultado incerto não disparam integrações. Ordem anterior deSKU/timer e posteriorSheets/VPS/Calendar preservadas. Executor195focais/0,49SQLPG17.5 incluídos,TSescopado0/lint0 e peerRO0; RootleuSQL/diff/metadadosMCPfresh. QA geral da fontea78 concluída:6.498/0/8 em401arquivosPG17.5,TS0/lint0erros59avisos/build0. [QA atual](verificacoes-integrado-fechamento-local-d026.json). Migrationfonte20261210124444 aplicada sóDEVcomo20261210130223 viaMCP; pós-DDLcorpo/owner/INVOKER/path/ACL aprovados, trêsnegativas42501 e rollbacksemDML. Metadata/dados/constraints/RLS/helpers preservados. Naquele marco havia13migrationsDEVcontroladas; apósD027 ecoreOFF são15, enquantoPRODcontinua5. PositivoMatic e concorrência nativa ainda pendentes, semPROD. [Prova](verificacoes-fechamento-local-d026.json).
 
 CON005continuaPARCIAL: timer/cache/SKU prévios e writerslegados fora da transação, sem outbox/idempotência global. Concorrência nativa/recuperação de resposta perdida e positivo Matic legítimo seguem gates; não ampliarwhitelist nem alterarconta real. Reversãoapp mantém função aditiva semuso, semreabrir recebimentos/restaurar dados.
 
-## Último incremento e estado de retomada
+## Checkpoint anterior — cancelamento CAS
 
 CAScancelar974739d96 impede sobrescrever fechamento que venceu a disputa;13casosnovos, peer0 e Root208focais/0/0,TS0/lint0/buildcompleto0 aprovados. Geral6.498 é dafontea78 anterioraestesdoisarquivos; não somar baterias. [ProvaCAS](verificacoes-cancelar-cas-d026.json).
 
@@ -50,11 +50,11 @@ PermaneceEMEXECUÇÃO, com commits enviados àPR#4Draft. HoráriosAPI homologado
 
 ## Limite do positivo Matic
 
-Nova contagem MCPDEV:whitelistsCODE/SQL têm2entradascada,zeroemcomum;Authcorrespondente0 e cadastroativocorrespondente0. Login isolado não resolve. Equivalência autorizada de ambiente e autenticação legítima continuam gates, sem alterarwhitelist ou criaridentidadeoperacional para simular aprovação.
+AntesD027, MCPDEV confirmou duas entradas por whitelist sem interseção. Após o alinhamento expressamente autorizado e aplicado, CODE×SQLDEV tem interseção2, Authcorrespondente0 e cadastroativocorrespondente0. O gate remanescente é disponibilizar identidade/cadastro operacional DEV legítimos; alinhamento da lista está concluído. Não criar/promover/impersonar operador para simular aprovação. [Prova](proposta-alinhamento-whitelist-dev-d026.json).
 
 ## Continuidade: piloto integrado e desligado
 
-Cliente/HTTP/SAMEJWT e SQL persistido foram integrados e passaram na QA geral. Novo comando no mesmo contexto pode continuar após corte; origem, sessão, perfil, encerramento e epoch são revalidados. Sem flag ativa ou rollout. Recuperação de contexto obsoleto integrada em85130:POST410 pareado confirma rollback daquela tentativa; GET/ausência/incerto nunca liberam pendência, sem replay automático.346focais/60SQL/browser30 aprovados; geral85130 6.723/0/8 e lint/TS/build em execução. Core instalado somenteDEV/OFF. Faltam Auth/cadastro Matic DEV legítimos, concorrência nativa e integração de cron/middleware/página/auxiliares.
+Cliente/HTTP/SAMEJWT e SQL persistido foram integrados e passaram na QA geral. Novo comando no mesmo contexto pode continuar após corte; origem, sessão, perfil, encerramento e epoch são revalidados. Sem flag ativa ou rollout. Recuperação de contexto obsoleto integrada em85130:POST410 pareado confirma rollback daquela tentativa; GET/ausência/incerto nunca liberam pendência, sem replay automático.346focais/60SQL/browser30 aprovados; QA85130 6.723/0/8,TypeScript0/lint0erros59avisos/build0 aprovada. Core instalado somenteDEV/OFF. Faltam Auth/cadastro Matic DEV legítimos, concorrência nativa e integração de cron/middleware/página/auxiliares.
 
 D-027 autorizou e concluiu somente o alinhamento da whitelist DEV à lista operacional CODE=PROD, com reversão ensaiada e pós-check. Nenhuma conta foi criada. A primeira tentativa abortou com rollback intacto por duplicação CRLF no leitor Python; transporte JSON exato corrigiu sem afrouxar guard. Produção não foi alterada.
 

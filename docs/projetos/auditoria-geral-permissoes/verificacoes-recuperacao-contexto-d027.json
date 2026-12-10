@@ -2339,12 +2339,17 @@
     "failed": 0,
     "skipped": 8,
     "files": 408,
-    "pipeline": "RUNNING lint/typecheck/build; general complete"
+    "typescriptExit": 0,
+    "lintErrors": 0,
+    "lintWarnings": 59,
+    "buildExit": 0,
+    "proof": "verificacoes-integrado-recuperacao-d027.json"
   },
   "limits": [
     "Browser Auth/backend simulated; no native positive Matic or concurrent domain writers.",
     "PT410 confirms rollback of that attempt, not a newly persisted tombstone in an aborted transaction.",
     "Unknown pending command is never cleared by absent receipt, GET410 or lost response.",
     "SQL installed DEV OFF as20261210144441; no production enablement or employee grants."
-  ]
+  ],
+  "interpretation": "Nested owner proofs preserve their preparation-time scope and statuses. The authoritative later native DEV state is verificacoes-core-continuidade-dev-d027.json: migration20261210144441 installed OFF; no positive Auth/operator/ON or native concurrency claimed. Root QA source85130 is distinct from historical sourceea324."
 }

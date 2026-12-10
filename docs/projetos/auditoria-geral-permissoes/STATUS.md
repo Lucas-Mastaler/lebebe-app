@@ -41,7 +41,7 @@ Fundação C publicada sem ativação:92metadados/112entradas,26modos legados e 
 
 92 capacidades integradas no candidato DEV, mesmo resolvedor UI/API. Proposta local:88 valores definidos e quatro pendências técnicas por perfil, zero dependências inválidas,460células revisadas preservadas. Não há transporte de aplicação da matriz a funcionários. Pedidos, custos e seis controles D-026 continuam sujeitos à homologação/publicação funcional própria. [Consolidação](verificacoes-implementacoes-d026.json).
 
-Última geral comprovada: **`ea324b7059107155543356fbff2570276ccfc120`:6.695 aprovados/zero falhas/oito skips em408arquivos**, PostgreSQL17.5/PGlite isolado; **TypeScript0, lint0erros/59avisos da base e build completo0**. Oito skips: seis geocaches preexistentes e dois opt-in Drive/Redis reais. [Prova atual](verificacoes-integrado-continuidade-d027.json). Fontes/baterias anteriores permanecem históricas, não somar. PostgreSQL WASM de uma conexão não equivale ao DEV17.12/PROD17.6 nativos.
+Última QA completa comprovada: **`85130bb889a73eab2acb9fd152197c0cabffd22a`:6.723 aprovados/zero falhas/oito skips em408arquivos**, PostgreSQL17.5/PGlite isolado; **TypeScript0, lint0erros/59avisos da base e build completo0**. Oito skips: seis geocaches preexistentes e dois opt-in Drive/Redis reais. [Prova atual](verificacoes-integrado-recuperacao-d027.json). Histórico ea324/6.695 preservado separadamente, sem somar. Após a QA, fac7f9f85 integrou somente o script browser; sintaxe/lint0 e árvores src/supabase byteidênticas à fonte851. PostgreSQL WASM de uma conexão não equivale ao DEV17.12/PROD17.6 nativos.
 
 ## Horários e piloto de continuidade
 
@@ -57,7 +57,7 @@ Baseline consumidor324/núcleo54/browser18 preservada. Correção de recuperaç�
 
 Cron19h e middleware ainda encerram sessões pelo comportamento legado; página e ações auxiliares exigem compatibilidade antes de ativar continuidade. Não pular globalmente o logout por existir qualquer contexto. Origem expirada naturalmente difere de revogação explícita. [Contrato completo](CONTRATO-JANELAS-D026.md).
 
-O reset local exige POST original com PT410+HTTP410 e marcador exato, depois de binding próprio confirmado e rollback daquela tentativa. GET410, ausência, resposta contraditória ou transporte incerto mantêm IDs/bloqueio. Recusa de quantidade mantém contexto válido; nova tentativa deliberada após410 cria contexto novo e reavalia horário/gates. Não há tombstone novo numa transação abortada nem reenvio automático. Geral85130:6.723/0/8 em408arquivos aprovada; lint/TypeScript/build ainda em execução. A última QA completa anterior é ea324/6.695, não atribuí-la à nova fonte.
+O reset local exige POST original com PT410+HTTP410 e marcador exato, depois de binding próprio confirmado e rollback daquela tentativa. GET410, ausência, resposta contraditória ou transporte incerto mantêm IDs/bloqueio. Recusa de quantidade mantém contexto válido; nova tentativa deliberada após410 cria contexto novo e reavalia horário/gates. Não há tombstone novo numa transação abortada nem reenvio automático. QA completa85130:6.723/0/8 em408arquivos,TypeScript0/lint0erros59avisos/build0 aprovada; revisões sem pendências. Não somar ou atribuir a bateriaea324 à nova fonte.
 
 ## Recebimento: progresso e limites
 
@@ -81,10 +81,10 @@ Uma linha SA sintética herdada, semAuth/perfil/grants/reserva, permanece em qua
 
 ## Retomada segura
 
-1. Concluir lint/TypeScript/build da fonte85130 e salvar prova final com6.723testes e browser30. Não atribuir checks anteriores à nova fonte.
+1. QA85130 concluída e prova final salva:6.723/0/8,TS/lint/build aprovados,browser30. Preservar distinção entre fixtures, Auth nativo anterior e coreOFF/negativas.
 2. Manter core DEV OFF e flags desabilitadas. SQL aplicado não deve ser editado; correção futura exige migration própria, sem replay. Não ativar piloto ou funcionários por associação.
 3. Completar Auth/cadastro operacional Matic legítimo e ensaios nativos de concorrência/recuperação, sem efeitos comerciais fictícios em PROD.
 4. Completar compatibilidade de cron/middleware/página/ações auxiliares antes de considerar continuidade operacional pronta; outros writers/finalização continuam gates reais.
 5. Salvar commits/evidências, atualizar esta PR Draft e relatório; preparar release independente somente quando todos os gates forem atendidos. Nenhuma decisão técnica rotineira exige nova aprovação humana.
 
-Commits até `85130bb88` publicados na branch da PR#4; corpo da PR atualizado com geral6695 e D027. [Relatório consolidado](RELATORIO-EXECUTIVO.md) / [plano](PLANO.md) / [decisões](DECISOES.md). Log legado congelado preservado.
+App85130, scriptfac7f9f85 e provas nativas preservados em commits distintos na branch da PR#4. Corpo da PR acompanha QA6723, quinzeDEV e gates remanescentes; Draft/deployment bloqueado mantidos. [Relatório consolidado](RELATORIO-EXECUTIVO.md) / [plano](PLANO.md) / [decisões](DECISOES.md). Log legado congelado preservado.

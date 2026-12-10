@@ -62,5 +62,12 @@ export const CAPACIDADES_INTEGRADAS = [...CONSULTAS_LOTE_INICIAL,'promocoes_mes.
   'usuarios.criar',
   'usuarios.perfil_atribuir',
   'usuarios.status_alterar',
-  'usuarios.unidades_atribuir'
+  'usuarios.unidades_atribuir',
+  'chamados_finalizados.observacoes_editar',
+  'configuracoes_procurar_datas.editar',
+  'configuracoes_procurar_datas.importar',
+  'pos_venda_atendimento_automatico.bloqueio_cliente',
+  'pos_venda_atendimento_automatico.bloqueio_temporario',
+  'pos_venda_atendimento_automatico.parar',
+  'pedidos_personalizados.status_alterar'
 ] as const

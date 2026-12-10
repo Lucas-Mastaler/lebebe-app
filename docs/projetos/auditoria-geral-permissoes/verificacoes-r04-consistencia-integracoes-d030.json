@@ -1,6 +1,6 @@
 {
   "task": "R-04 e auxiliares/cancelamento R-03, D-030",
-  "createdUTC": "2026-12-10T22:57:27.749161+00:00",
+  "createdUTC": "2026-12-10T19:57:27.749161-03:00",
   "sourceFunctional": "97838a3468e9efacaecb6fd6e909e55ce0ab3913",
   "scope": [
     "outbox transacional e recuperação dirigida sem replay incerto",
@@ -127,7 +127,7 @@
           ],
           "final": {
             "status": "fechado",
-            "fim": "2026-12-09T21:00:00+00:00",
+            "fim": "2026-12-09T18:00:00-03:00",
             "final_receipts": 1,
             "cancel_receipts": 0,
             "cancel_caps": 0,
@@ -147,7 +147,7 @@
           ],
           "final": {
             "status": "cancelado",
-            "fim": "2026-12-09T21:00:00+00:00",
+            "fim": "2026-12-09T18:00:00-03:00",
             "final_receipts": 0,
             "cancel_receipts": 1,
             "cancel_caps": 0,
@@ -202,5 +202,19 @@
   "peer": {
     "auxiliaries": "Agente R02 executou37SQL/0 e revisão independente sem achados materiais após hash preflight/contexto exato; não reexecutou native.",
     "cancellation": "Revisão independente R02 solicitada e evidência final mantida pelo integrador."
+  },
+  "nativeResourceCleanup": {
+    "otherContainersTouched": false,
+    "id": "0457cc73227ea6d59704fd5300c72f3ddeda89c11bec5f7c3069d50de8198ba1",
+    "remainingMatchingContainers": 0,
+    "container": "lebebe-r04-d030-pg",
+    "stoppedAndRemoved": true,
+    "verifiedUTC": "2026-12-10T23:13:04.4711793Z",
+    "otherClientBackendsBeforeRemoval": 0,
+    "isolation": {
+      "mounts": 0,
+      "publishedPorts": 0,
+      "network": "none"
+    }
   }
 }

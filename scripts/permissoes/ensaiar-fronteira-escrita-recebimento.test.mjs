@@ -376,4 +376,8 @@ if (process.argv.includes('--emit-fixture')) {
     } finally {await db.exec('rollback;reset role');await db.close();db=new Factory();await db.exec(sqlFixture());await db.exec('begin');}
   });
 
+  it('delta -1 novo apos corte usa mesma origem e cadeia timer, sem reemitir +1',async()=>{
+    await rpc();await clock(corte);const r=await rpc(id(81),ids.ctx,-1);assert.equal(r.recibo.efeito_novo,true);assert.equal(r.recibo.resultado.item_total_recebido,0);assert.equal(r.recibo.resultado.item_status,'pendente');assert.equal(r.pausa_criada,null);await db.exec('set constraints all immediate');const s=await state();assert.equal(s['recebimento_fronteira_lab.intencoes'].length,0);assert.equal(s['recebimento_continuidade_privado.comandos'].length,2);assert.equal(Date.parse(s['public.recebimentos'][0].r.ultima_atividade_conferencia),Date.parse(corte));
+  });
+
 });

@@ -1,0 +1,517 @@
+{
+  "capturedUTC": "2026-12-10 14:34:35 UTC",
+  "production": {
+    "id": "dpl_3Y8zitYQiJPRXGJGgEgjTfUjRZBv",
+    "state": "READY",
+    "target": "production",
+    "sha": "51b41f142fcc04633a2c56b076c202784bffe96a",
+    "aliases": [
+      "lebebe.cloud",
+      "lebebe-app.vercel.app",
+      "lebebe-app-lebebes-projects.vercel.app",
+      "lebebe-app-git-main-lebebes-projects.vercel.app"
+    ]
+  },
+  "runtimeSample": {
+    "deployment": "dpl_3Y8zitYQiJPRXGJGgEgjTfUjRZBv",
+    "window": "15m",
+    "levels": [
+      "error",
+      "fatal"
+    ],
+    "groupBy": "level",
+    "result": "## Runtime Log Counts\n\n**Project:** prj_2FG9ZqbGLBU4ffzFZIWPIfdefEIJ\n**Grouped by:** level\n**Showing:** Top 25 groups by log count; this may omit other groups.\n\n| level | count |\n|---|---|"
+  },
+  "devPreflight": {
+    "base": {
+      "user": "postgres",
+      "engine": "170012",
+      "timezone": "UTC",
+      "isolation": "read committed",
+      "auth_grants": [
+        [
+          "anon",
+          "auth.sessions",
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          "anon",
+          "auth.users",
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          "authenticated",
+          "auth.sessions",
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          "authenticated",
+          "auth.users",
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          "postgres",
+          "auth.sessions",
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          "postgres",
+          "auth.users",
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          "service_role",
+          "auth.sessions",
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          "service_role",
+          "auth.users",
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          "supabase_auth_admin",
+          "auth.sessions",
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          "supabase_auth_admin",
+          "auth.users",
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "search_path": "\"\\$user\", public, extensions",
+      "domain_state": {
+        "itens": "d41d8cd98f00b204e9800998ecf8427e",
+        "volumes": "d41d8cd98f00b204e9800998ecf8427e",
+        "recebimentos": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "public_actor": {
+        "hash": "89b794c1e8867b66e24740074ced90cc",
+        "count": 4
+      },
+      "domain_counts": {
+        "nfe": 0,
+        "sku": 0,
+        "itens": 0,
+        "links": 0,
+        "volumes": 0,
+        "nfe_itens": 0,
+        "recebimentos": 0,
+        "janelas_perfil": 3,
+        "janelas_usuario": 0
+      },
+      "canonical_md5_lf": "8f1deb18dcc24b6876a6eee2f3a3df4b",
+      "legacy_functions": {
+        "auth.jwt()": {
+          "acl": "{=X/supabase_auth_admin,postgres=X/supabase_auth_admin,supabase_auth_admin=X/supabase_auth_admin,dashboard_user=X/supabase_auth_admin}",
+          "owner": "supabase_auth_admin",
+          "config": null,
+          "definer": false,
+          "body_md5_lf": "2db09c3fc855ba90e71d3ae28cfadae3",
+          "definition_md5_lf": "20054548ba2003f61a6bcb472175700b"
+        },
+        "auth.uid()": {
+          "acl": "{=X/supabase_auth_admin,supabase_auth_admin=X/supabase_auth_admin,dashboard_user=X/supabase_auth_admin}",
+          "owner": "supabase_auth_admin",
+          "config": null,
+          "definer": false,
+          "body_md5_lf": "cdef18c69c4f4cbbced2eaf81e628b49",
+          "definition_md5_lf": "ea3b41bf29e2ad573067939329aa088e"
+        },
+        "public.is_matic_user()": {
+          "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+          "owner": "postgres",
+          "config": [
+            "search_path=public, extensions, pg_temp"
+          ],
+          "definer": true,
+          "body_md5_lf": "bc2b3ac1249a75af5e0ebb08060741b3",
+          "definition_md5_lf": "6da45baae489164e8725907da65979b0"
+        },
+        "permissoes_privado.modos_homologacao(p_usuario uuid)": {
+          "acl": "{postgres=X/postgres,service_role=X/postgres}",
+          "owner": "postgres",
+          "config": [
+            "search_path=\"\""
+          ],
+          "definer": true,
+          "body_md5_lf": "e73fe4eacb00fa26d424da45aca77089",
+          "definition_md5_lf": "e7611957132cc4490e3808827a2870e6"
+        },
+        "public.consultar_contexto_permissoes(p_usuario uuid)": {
+          "acl": "{postgres=X/postgres,service_role=X/postgres}",
+          "owner": "postgres",
+          "config": [
+            "search_path=\"\""
+          ],
+          "definer": false,
+          "body_md5_lf": "1f8104ae91248b173803ac3c945f016e",
+          "definition_md5_lf": "c7b4d4ed35d29ac2ade9e21552bfb938"
+        },
+        "recebimento_autorizacao_privado.usuario_matic_nao_desativado()": {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "owner": "postgres",
+          "config": [
+            "search_path=\"\""
+          ],
+          "definer": true,
+          "body_md5_lf": "3393724549b1812182baec384d7540c5",
+          "definition_md5_lf": "ed732e2aa72285f4814ffb9c567956fc"
+        },
+        "recebimento_autorizacao_privado.usuario_nao_desativado(p_email text)": {
+          "acl": "{postgres=X/postgres,service_role=X/postgres}",
+          "owner": "postgres",
+          "config": [
+            "search_path=\"\""
+          ],
+          "definer": true,
+          "body_md5_lf": "6167c14690a5297d2c89bf8fb4dad298",
+          "definition_md5_lf": "55465c424ce6f962594ada135f48b3eb"
+        },
+        "public.consultar_ampliacoes_horario_usuario(p_ator uuid, p_usuario uuid)": {
+          "acl": "{postgres=X/postgres,service_role=X/postgres}",
+          "owner": "postgres",
+          "config": [
+            "search_path=\"\"",
+            "TimeZone=UTC"
+          ],
+          "definer": false,
+          "body_md5_lf": "a642420115e342459b97c897f0793190",
+          "definition_md5_lf": "2757e68681c7c076f42519e30d7cd159"
+        },
+        "public.salvar_recebimento_os(p_recebimento_id uuid, p_os_numero text, p_alteracao jsonb)": {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "owner": "postgres",
+          "config": [
+            "search_path=\"\""
+          ],
+          "definer": false,
+          "body_md5_lf": "ab0395fce6e3ef8aef5a8db3f8142fa0",
+          "definition_md5_lf": "6bf38b39e92bf3e3121373599aca9450"
+        },
+        "public.criar_recebimento_atomico(p_dados jsonb, p_nfe_ids uuid[], p_itens jsonb, p_operacao uuid)": {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "owner": "postgres",
+          "config": [
+            "search_path=\"\""
+          ],
+          "definer": false,
+          "body_md5_lf": "b6c644c02e347e61c767717ec5ea7070",
+          "definition_md5_lf": "a50dd1bcfff304c8bfeabb3775f60fd0"
+        },
+        "public.conferir_recebimento_item(p_recebimento_id uuid, p_item_id uuid, p_volume_numero integer, p_delta integer)": {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "owner": "postgres",
+          "config": [
+            "search_path=\"\""
+          ],
+          "definer": false,
+          "body_md5_lf": "8f1deb18dcc24b6876a6eee2f3a3df4b",
+          "definition_md5_lf": "283a55841aa56632bec5f6b519f34e72"
+        },
+        "public.operar_ampliacao_horario_usuario(p_ator uuid, p_usuario uuid, p_operacao text, p_janela uuid, p_dados jsonb, p_revisao_esperada text)": {
+          "acl": "{postgres=X/postgres,service_role=X/postgres}",
+          "owner": "postgres",
+          "config": [
+            "search_path=\"\"",
+            "TimeZone=UTC"
+          ],
+          "definer": false,
+          "body_md5_lf": "540c83a0759c984ff9e4ce3f9e927acb",
+          "definition_md5_lf": "83f5a7c03f2404236b1e49be496c915e"
+        },
+        "public.fechar_recebimento_com_pendencia(p_recebimento uuid, p_data_fim timestamp with time zone, p_duracao_segundos integer, p_correcao_manual boolean, p_manual_inicio timestamp with time zone, p_manual_fim timestamp with time zone, p_problema text)": {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "owner": "postgres",
+          "config": [
+            "search_path=\"\""
+          ],
+          "definer": false,
+          "body_md5_lf": "b93613a96f3b022542624ce6084b9cf7",
+          "definition_md5_lf": "d685b7a61629804881276db6b7c20928"
+        }
+      },
+      "legacy_structure": {
+        "auth.users": {
+          "acl": "{supabase_auth_admin=arwdDxtm/supabase_auth_admin,dashboard_user=arwdDxtm/supabase_auth_admin,postgres=ar*wdDxtm/supabase_auth_admin}",
+          "rls": true,
+          "owner": "supabase_auth_admin",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "19b31c7553ca1f2b790c1636843de52b",
+          "indexes_md5": "b5ed1b046bc04e5672664a26caba9c51",
+          "policies_md5": null,
+          "constraints_md5": "6d897987ac0ffb9bd0e402a4f07b9858",
+          "legacy_triggers_md5": null
+        },
+        "public.nfe": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "1df54b502d629f23b70f880868c725ea",
+          "indexes_md5": "b39846b3e7406f83063380b4b5938e40",
+          "policies_md5": "91d566e7a40f4ccc124ef69e6daa682e",
+          "constraints_md5": "194766fefabfb33071a5bf66c6478d6e",
+          "legacy_triggers_md5": null
+        },
+        "auth.sessions": {
+          "acl": "{postgres=ar*wdDxtm/supabase_auth_admin,supabase_auth_admin=arwdDxtm/supabase_auth_admin,dashboard_user=arwdDxtm/supabase_auth_admin}",
+          "rls": true,
+          "owner": "supabase_auth_admin",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "c96485670979ac698b179e6e48abb549",
+          "indexes_md5": "618b70dcefb15d948a205d2cbb27b8c2",
+          "policies_md5": null,
+          "constraints_md5": "9e2ce8c1565ab79f3c5280dd5350c209",
+          "legacy_triggers_md5": null
+        },
+        "public.matic_sku": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "546bc6d1135666d1f939da30a27096d3",
+          "indexes_md5": "add610e273d83207ae4b8408949681c5",
+          "policies_md5": "01006118a6be150641296fb2fc828368",
+          "constraints_md5": "722fc3044f177f53d8bbeb326c46f978",
+          "legacy_triggers_md5": null
+        },
+        "public.nfe_itens": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "470d1ef4f1852ba0c137685b6583c97a",
+          "indexes_md5": "e04934290747142fea2f3c50678ed12b",
+          "policies_md5": "4ced6935743ddf40f1c6d7d567377092",
+          "constraints_md5": "2c18835bf301cb6cc2c6b0b8e291fca2",
+          "legacy_triggers_md5": null
+        },
+        "public.app_modulos": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "e39278dd5932c7fc9562bd8d36bf80a0",
+          "indexes_md5": "8cee6bfa4444d7f56010cb1a6f564760",
+          "policies_md5": null,
+          "constraints_md5": "39b1cdfb141fa6aa75223991da7baaed",
+          "legacy_triggers_md5": "bf36bf282fb0c08cb552dc48c6c991f1"
+        },
+        "public.recebimentos": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "6df8ac33b6878ac511cfd60bf134d798",
+          "indexes_md5": "9767db711516c22a0ff73e720bcca2f4",
+          "policies_md5": "cf0b01f8942fada5196ced6cf0bb1dd2",
+          "constraints_md5": "bb30faec1cb0d03d263d12d42d3a4db0",
+          "legacy_triggers_md5": null
+        },
+        "public.recebimento_nfes": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "481eda040f900d2fba2a918c65a9ff91",
+          "indexes_md5": "2affdf48e8136d342a8adf727451c1b7",
+          "policies_md5": "5a35d1b1d4af2f4680a75bf20484c919",
+          "constraints_md5": "9291387f2cd75a7fd50d5c726647cac2",
+          "legacy_triggers_md5": null
+        },
+        "public.app_perfis_acesso": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "57b414211490fee60b7fab6735b9d138",
+          "indexes_md5": "e8e1d3fa788ee25672aeb6129ca05400",
+          "policies_md5": null,
+          "constraints_md5": "e4faf600208ae6959633056d967bd018",
+          "legacy_triggers_md5": "1b9171fb295c1db2a2f36842363800f3"
+        },
+        "public.recebimento_itens": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "d241937f2b7786b6d20bc04751520ca7",
+          "indexes_md5": "c156af87b72a7ff07bae786cb1a074f8",
+          "policies_md5": "e6a97467167df19cb0bb5ceee880a44a",
+          "constraints_md5": "fd22c249886084a6f49a3a8db6566164",
+          "legacy_triggers_md5": null
+        },
+        "public.app_usuarios_perfis": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "2aa2d06eda2a66276b67944ddb357e20",
+          "indexes_md5": "3a65f9553787055ae84ba685489b5981",
+          "policies_md5": null,
+          "constraints_md5": "3f822fc8bb9da6f99ed72c213e26d14c",
+          "legacy_triggers_md5": "93e8ab758ffc1b36d489e5747bdd1c38"
+        },
+        "public.usuarios_permitidos": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "e2a112781ac0c080a6f65f1f0f780745",
+          "indexes_md5": "ef2c8a5d5202d849d10e27de1723b38d",
+          "policies_md5": "ee3af4cb42117369f3d3c2fa3be2bc0d",
+          "constraints_md5": "a0c6fad2fe86970fac054c2ff1497c71",
+          "legacy_triggers_md5": "475cce37add252c007ff2702a3b085cd"
+        },
+        "public.app_permissoes_perfil": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "e7b962329a2a813c34a4bada07a95a3a",
+          "indexes_md5": "8cc116eb78254a68affc1cb68ed29e8a",
+          "policies_md5": null,
+          "constraints_md5": "6997267fe7e3a35155065ee449f7ebfe",
+          "legacy_triggers_md5": "ed0198edd0bd1d9eafb059f532d6d051"
+        },
+        "public.app_permissoes_usuario": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "0cdfa235d6641a9441486b10d80900d8",
+          "indexes_md5": "63bd4a4bfff597607875ad280e5dc3cb",
+          "policies_md5": null,
+          "constraints_md5": "b776f67e66b6d7e7c44f4412fb4bf379",
+          "legacy_triggers_md5": "be12391c3ab5ce168692fa8aff3c1011"
+        },
+        "public.recebimento_item_volumes": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "1d09240352cd39876fc07f31e1707dc5",
+          "indexes_md5": "7c5677d1bc1104c874fef35b0f5306c2",
+          "policies_md5": "6659d7acd86e9a378352a63b12062edd",
+          "constraints_md5": "2661397d48483a5ff257aeafa7f177da",
+          "legacy_triggers_md5": null
+        },
+        "public.app_janelas_acesso_perfil": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "bfa3d55b76050f09e60b9626c9ad5ae6",
+          "indexes_md5": "ef6475461e34e581da0d5f005a6105e9",
+          "policies_md5": null,
+          "constraints_md5": "2720a6323b422f98f414b56ad2fa6c36",
+          "legacy_triggers_md5": "22fdd1ac4e294b02860b22d82b56c85e"
+        },
+        "public.app_janelas_acesso_usuario": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "4e3ea9f7b328aeac1953a4679de51b08",
+          "indexes_md5": "efc9866854f73c6caeae22aade220a15",
+          "policies_md5": null,
+          "constraints_md5": "34cd28037aaf6fedd21e1bc478cbcc08",
+          "legacy_triggers_md5": "2a2fe6036cee4c424923442e96160f6f"
+        }
+      },
+      "canonical_expected": true,
+      "sgi_function_metadata": {
+        "hash": "e14b07c72e589e9e20b529597043ddd5",
+        "count": 29
+      },
+      "migration_history_catalog": {
+        "columns": [
+          "version",
+          "statements",
+          "name",
+          "created_by",
+          "idempotency_key",
+          "rollback"
+        ],
+        "relation": "supabase_migrations.schema_migrations"
+      }
+    },
+    "fase": "pre_off",
+    "absence": {
+      "getter": true,
+      "schema": true,
+      "mutator": true,
+      "two_domain_triggers": true
+    }
+  },
+  "scope": "Readonly; no Auth rows, no migration, no commercial writes. Fingerprint formulas are specific to this checkpoint."
+}

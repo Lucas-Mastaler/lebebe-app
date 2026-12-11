@@ -249,7 +249,7 @@ function OpcaoButton(props: {
       disabled={props.disabled}
       className={[
         'min-h-12 rounded-md border px-4 py-3 text-left text-sm font-semibold outline-none transition focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:border-ring',
-        props.selected ? 'border-primary bg-primary/10 text-primary' : 'border-input bg-input-background text-slate-700',
+        props.selected ? 'border-primary bg-brand-light text-primary' : 'border-input bg-input-background text-slate-700',
         props.className ?? '',
       ].join(' ')}
     >

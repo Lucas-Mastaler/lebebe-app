@@ -140,15 +140,20 @@ function PdfPaginas({ url, nome, aoFalhar }: { url: string; nome: string; aoFalh
         const resposta = await fetch(url)
         if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`)
         const dados = new Uint8Array(await resposta.arrayBuffer())
-        const pdfjs = await import('pdfjs-dist')
-        pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).toString()
+        // O build legacy inclui as APIs ausentes em Safari/iOS anteriores (ex.: Promise.withResolvers).
+        const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs')
+        pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/legacy/build/pdf.worker.min.mjs', import.meta.url).toString()
         const pdf = await pdfjs.getDocument({ data: dados }).promise
         for (let n = 1; n <= pdf.numPages; n++) {
           if (cancelado) return
           const pagina = await pdf.getPage(n)
           const base0 = container.closest<HTMLElement>('[data-zoom-scroller]') ?? container
-          const larguraAlvo = Math.max(base0.clientWidth, 280)
           const base = pagina.getViewport({ scale: 1 })
+          const larguraDisponivel = Math.max(container.clientWidth, 280)
+          // No desktop a página começa inteira na área útil, reservando espaço para o zoom.
+          const larguraAlvo = window.matchMedia('(min-width: 1024px)').matches
+            ? Math.min(larguraDisponivel, Math.max(base0.clientHeight - 80, 160) * base.width / base.height)
+            : larguraDisponivel
           const escala = larguraAlvo / base.width
           // resolução extra para o zoom não ficar borrado, limitada para não estourar memória no celular
           const fatorPixels = Math.min(Math.max(window.devicePixelRatio || 1, 1) * 1.5, 3)
@@ -156,9 +161,9 @@ function PdfPaginas({ url, nome, aoFalhar }: { url: string; nome: string; aoFalh
           const canvas = document.createElement('canvas')
           canvas.width = Math.floor(viewport.width)
           canvas.height = Math.floor(viewport.height)
-          canvas.style.width = '100%'
+          canvas.style.width = `${larguraAlvo / larguraDisponivel * 100}%`
           canvas.style.height = 'auto'
-          canvas.className = 'mb-2 block bg-white shadow-sm'
+          canvas.className = 'mx-auto mb-2 block bg-white shadow-sm'
           canvas.setAttribute('role', 'img')
           canvas.setAttribute('aria-label', `${nome}, página ${n} de ${pdf.numPages}`)
           const contexto = canvas.getContext('2d')

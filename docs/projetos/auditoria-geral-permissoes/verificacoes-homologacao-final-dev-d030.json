@@ -1,0 +1,169 @@
+{
+  "rodada": "D-030",
+  "target": "lwsahhiivxewvwlctppx DEV",
+  "identity": {
+    "exclusive": true,
+    "purpose": "HOMOLOGACAO MATIC DEV D030",
+    "auth": "admin.generateLink sem envio + verifyOtp/getUser reais, OTP/cookies somente RAM",
+    "employeeIdentityUsed": false,
+    "productionCredentialsCopied": false,
+    "temporaryWhitelistExpiredOrRemoved": true
+  },
+  "technicalAuthenticatedScenarios": [
+    "Login, me/lista/SSR/detalhe e criacao real de4recebimentos sinteticos",
+    "Notas normais e OS, localizacao/SKU, divergencia faltou, volumes, reset VPI e bulk",
+    "Timer iniciar/retomar, revisao pausa trabalhando/editado e duracao manual600cominicio/fim",
+    "Corte real da janela sintetica: detalhe e comandos somente da entidade/sessao iniciada; listagem e outra entidade403",
+    "Outra sessao mesmo Auth403, cadastro inativo403, modulo revogado403 e logout real nega recibo",
+    "Dois deltas identicos concorrentes: um efeito novo e um replay, um recibo",
+    "Resposta delta descartada apos HTTP real e getter confirmado sem repetir",
+    "Finalizacao manual apos corte: resposta descartada, getter confirmado e payload diferente nao executado",
+    "GET read-only25006 encontrado em DEV, corrigido por migration aditiva e retestado: lista200/criacao201/detalhe200",
+    "GET/polling sem efeito nao iniciam operacao: apos corte detalhe403 e retomadafalse",
+    "OS-only inicia contexto conferencia_auxiliar, recibo auxiliar1 e delta0; lookup HTTP200 com ID factual",
+    "Edicao real de item inicia contexto auxiliar; detalhe apos corte conserva SKU e local por projecao8campos",
+    "Delta real apos corte usa mesmo contexto auxiliar; perda de resposta injetada/getter200/efeito_novofalse; volume/cache1 e recibo1",
+    "Pausa automatica apos5min reais sem atividade: HTTP200 auto_pausedtrue, duracao300",
+    "OS-only finaliza apos corte sem correcao manual: HTTP200 descartado/gettertrue, recibo proprio",
+    "Cancelamento HTTP apos corte: resposta descartada/gettertrue/replay sem novo efeito",
+    "Item tardio apos cancelamento PT409, timer legado em fechado PT400, cancelar fechado409, lookup terminal permitido false"
+  ],
+  "cronRealDev": {
+    "negativeSecret": 401,
+    "ownSecret": 200,
+    "mode": "dev_observacao",
+    "auditRecorded": true,
+    "disconnected": 0,
+    "revocationConfirmed": false,
+    "authMutationAttempted": false,
+    "scheduled19hObserved": false,
+    "note": "Invocacao manual autenticada do handler, fora do scheduler. Nenhum ban/unban, lista global ou lastlogout ficticio."
+  },
+  "postAuthMcp": {
+    "receiptsCreated": 4,
+    "closed": 2,
+    "cancelled": 2,
+    "finalizationReceipts": 2,
+    "cancellationReceipts": 2,
+    "auxiliaryOrigins": 2,
+    "normalAfterAuxDeltaReceipts": 1,
+    "transientCaps": 0,
+    "lateItemLocationPreserved": "HOM-AUX",
+    "deliveries": {
+      "sheetsIncerto": 2,
+      "vpsIncerto": 2,
+      "calendarIncerto": 1,
+      "calendarConfirmedNoop": 1
+    }
+  },
+  "providerBoundary": {
+    "localExternalMode": "blocked",
+    "realProviderOperations": 0,
+    "productionSyntheticOperations": 0,
+    "reason": "Configuracoes OAuth/IDs/URL/token de homologacao do app ausentes; nao copiar recursos/credenciais operacionais. Inventario de ferramentas Google nao equivale a fornecer credenciais ao SDK do app.",
+    "strategy": "Outbox persistida, claim unico, ACK estrito Sheets, sem retry automatico; consulta e reconciliacao antes de repetir incerto. Runbook em FLUXOS-CRITICOS.md."
+  },
+  "migrationsDev": [
+    "20261210214754_homologacao_matic_dev_d030_temporaria",
+    "20261210215106_recebimento_fronteira_transacional",
+    "20261210220119_recebimento_integracoes_duraveis",
+    "20261210220152_recebimento_controles_continuidade_entidade",
+    "20261210222328_recebimento_atividade_recalculo_atomicos",
+    "20261210222330_recebimento_item_reset_atomico",
+    "20261210222623_recebimento_finalizacao_continuidade_comprovada",
+    "20261210225024_recebimento_leitura_temporal_entidade",
+    "20261210225030_recebimento_auxiliares_continuidade_comprovada",
+    "20261210225220_recebimento_cancelamento_continuidade_comprovada",
+    "20261210230407_recebimento_leitura_get_somente_select",
+    "20261210232121_recebimento_origem_auxiliar_factual",
+    "20261210232239_recebimento_catalogo_detalhe_por_entidade",
+    "20261210233739_limpeza_homologacao_matic_dev_d030"
+  ],
+  "ddlBoundary": {
+    "mcpRequiredAndUsed": true,
+    "singleIntegrator": true,
+    "offDuringEveryMigration": true,
+    "newProductMigrations": 12,
+    "temporarySetupAndCleanup": 2,
+    "historyBefore": 61,
+    "historyAfter": 75,
+    "controlledDevAfter": 34,
+    "labSqlAppliedDirectly": false,
+    "oldAppliedMigrationsModified": false,
+    "resetRepairReplayOrProdClone": false,
+    "productionMigrationsD030": 0
+  },
+  "cleanup": {
+    "rollbackRehearsal": true,
+    "committed": true,
+    "authDeletedViaSupportedAdminSdk": true,
+    "independentMcp": {
+      "ownAuth": 0,
+      "ownSessions": 0,
+      "ownReceipts": 0,
+      "ownNfes": 0,
+      "ownSku": 0,
+      "outbox": 0,
+      "cronAudit": 0,
+      "otherAuth": 3,
+      "otherOperational": 4
+    },
+    "retained": {
+      "operationalUser": "inactive",
+      "profile": "inactive",
+      "moduleGrant": false,
+      "windows": "inactive",
+      "immutableContexts": 5,
+      "allClosedAndRevoked": true,
+      "historyComparisonsUnchangedExceptClosureRevocation": true,
+      "reason": "Historicos imutaveis preservados sem apagar/desabilitar guards."
+    },
+    "whitelistOriginalRestored": {
+      "hash": "c9f4a3918604b6c7fb76fa7592b8973c",
+      "ownerAclSearchPathPreserved": true,
+      "temporarySchemaRemoved": true,
+      "realAuthIsMaticAfterRestore": false
+    },
+    "local": {
+      "serverStopped": true,
+      "runnerLogoutOnExitConfirmed": true,
+      "temporaryEnvLinesRemoved": 4,
+      "scopeAndWhitelistBackupRemoved": true,
+      "credentialsVersioned": false,
+      "nativeContainersRemoved": true
+    },
+    "cleanupDdlFirstAttempt": "42601 delimitador final da copia original ausente; rollback confirmado hash/schema inalterados; delimitador corrigido e migration concluida."
+  },
+  "advisorsDev": {
+    "scopeErrors": 0,
+    "privateRlsWithoutPolicyInfo": 74,
+    "publicSecurityDefinerWarnings": 5,
+    "newIntentionalWarning": "consultar_contexto_continuidade_recebimento: DTO3campos, gates ator/Auth/sessao/entidade; ACL negativa e peer comprovados.",
+    "otherWarnings": "4helpers legados SECURITY DEFINER e leaked password protection existente; sem mudanca fora do escopo",
+    "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable"
+  },
+  "finalCore": {
+    "habilitado": false,
+    "epoch": 11
+  },
+  "limits": {
+    "realBrowserVisualE2E": false,
+    "providerIntegrationEndToEnd": false,
+    "humanOperationalAcceptance": false,
+    "productionFunctionalPilot": false,
+    "lostResponse": "Falha controlada injetada apos HTTP real, nao pane nativa de rede.",
+    "longPause": "Primeira pausa903s usou estado historico sintetico; pausa automatica final300s foi por inatividade real.",
+    "directManualSecondsWithoutRange": {
+      "http": 503,
+      "sqlstate": "23514",
+      "cause": "constraint DEV preexistente exige inicio/fim pareados; nao foi relaxada para forcar sucesso",
+      "positiveAlternative": "periodo manual valido600s confirmado com Auth real"
+    }
+  },
+  "applicationRuntime": {
+    "origin": "http://127.0.0.1:3104",
+    "kind": "Next local isolado da branch, conectado a Auth e banco DEV reais",
+    "hostedDevDeploymentTested": false,
+    "serverStoppedAfterHomologation": true
+  }
+}

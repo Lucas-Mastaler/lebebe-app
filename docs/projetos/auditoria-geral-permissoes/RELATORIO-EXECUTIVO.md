@@ -1,6 +1,20 @@
 # Relatório executivo — Le Bébé App
 
-## Rodada encerrada — D-029, 10/12/2026
+## Resultado D-030 — 10/12/2026
+
+A rodada delimitada R-01 a R-05 terminou com homologação técnica Auth real DEV,12migrations de produto e2temporárias de preparação/limpeza somenteDEV, e publicação independente da proteção do segredo do cron (PR14). O projeto permanece aberto para homologação humana, integrações externas isoladas e revisão/ativação reservada das permissões. A tabela completa por tarefa está no [STATUS](STATUS.md).
+
+R-01 usou aplicação local isolada com Auth/bancoDEV reais (não deploymentDEV hospedado) e exercitou4recebimentos sintéticos,2finalizações/2cancelamentos, timer/pausas/revisão, OS/SKU/volumes, corte por entidade/sessão, negações/revogação, concorrência e reconciliação. R-02 extraiu o LAB+A para fronteira implantável com efeitos AFTER/deferred e proteção tardia. R-03 integrou os consumidores e corrigiu dois bloqueadores encontrados no ensaio: GET PostgREST read-only e projeção SKU relacionada. Cron DEV autenticado apenas audita e não altera Auth. R-04 concluiu os writers e o protocolo de recuperação/outbox; Sheets/VPS/Calendar do app continuam sem homologação externa, com resultados incertos mantidos sem repetição automática.
+
+Consolidação validada:7830casos/0falhas residuais/8skips em445arquivos; Node809separado, TS0, lint0erros59avisos e build padrão Turbopack completo0. A geral executada teve7816/1asserção desatualizada/8; a suíte corrigida passou26/0, e13casos únicos da release foram acrescentados e validados no conjunto48/0. Runtime/SQL/config/dependências idênticos a f5b46884a; nenhuma bateria integral repetida por mudanças somente de testes. [Evidência transparente](verificacoes-integrado-final-d030.json).
+
+Cleanup:Auth0/sessões0, domínio sintético removido, cadastro/perfil/janelas inativos,5contextos imutáveis encerrados/revogados; whitelist original restaurada e schema temporário/envs removidos. DEVcoreOFFepoch11/history75. Nenhum funcionário ou recurso comercial foi usado.
+
+PROD está em main b51e62626a68152d6685e382219aaeebf0ba596f, dpl_2x7xoC4jqtLBYibqgevaPa3Bnfxy READY/lebebe.cloud:10pacotes acumulados, zero migrations PROD emD030. PR14 tem exatamente2arquivos; QA própria4848/0/8,TS/lint/build,PreviewReady/checksSuccess. Pós-check público login200/me401/cron401/recuperação200;6logs esperados dos probes de negação, sem outro grupo retornado na amostra. Sem chamada válida do cron, novo login de funcionário ou operação comercial. Rollback identificado para A3, não executado.
+
+A matriz conserva92chaves/460células e88valores+4pendências por perfil ativo. Quatro guards já implementados passaram110dirigidos, mas a homologação operacional de Negociações/Datas continua técnica e não foi convertida em concessão. O responsável ainda precisa revisar o diff e autorizar a ativação progressiva; concessões funcionais e modos ativos em PROD continuam0. [Matriz/checklist](MATRIZ-COMPATIBILIDADE.md).
+
+## Histórico — D-029, 10/12/2026
 
 Entrega técnica consolidada na fonte funcional66d; evidências e Harness enviados em30cfedbb1, PR#4 atualizada e conferida integralmente como Draft, deployment da branch bloqueado. Revisão independente final sem achados materiais. O projeto multifásico permanece aberto para R-01–R-05; esta rodada não continua buscando oportunidades adicionais. Nenhuma nova publicação crítica ou ativação de funcionários.
 
@@ -29,20 +43,21 @@ Histórico preservado:602907e4b teve6.254/0/8 em396arquivosPG17.5,42Node/TS/lint
 | C — fundação sem ativação | #11 / a0c904edc5b77d9d153fa5b46dc0af1e087a46b2 | dpl_7gNp2gWwFXuz3ZLqEvntMJJi2g5S |
 | A7 — role/status transacionais | #12 / 52039856e980b9c802c59336bd0802935cf8a7ff | dpl_3Rai1JMgpD8b37eKUPimi5VQHE7o |
 | A3 — recuperação de senha | #13 / 51b41f142fcc04633a2c56b076c202784bffe96a | dpl_3Y8zitYQiJPRXGJGgEgjTfUjRZBv |
+| Segredo obrigatório do cron | #14 / b51e62626a68152d6685e382219aaeebf0ba596f | dpl_2x7xoC4jqtLBYibqgevaPa3Bnfxy |
 
 **Nove pacotes publicados. Produção atual A3/PR#13, main51b41f142fcc04633a2c56b076c202784bffe96a**, deployment dpl_3Y8zitYQiJPRXGJGgEgjTfUjRZBv READY/lebebe.cloud. Cinco migrations PROD nesta meta (quatroC/umaA7); A3 não exige banco. A7 tornou role/status e auditoria transacionais; A3 corrigiu elegibilidade e origem da recuperação. Sessão/permissões existentes e rotas afetadas passaram nos pós-checks, sem erro na amostra de runtime. Nenhum email/reset positivo, alteração de credencial, usuário real, matriz ou grant funcional durante os testes. RollbackA3=A7 identificado e habilitado na interface autorizada, sem execução. [Releases](RELEASES-CONTROLADAS.md), [pós-A3](verificacoes-pos-publicacao-a3-d026.json), [pós-A7](verificacoes-pos-publicacao-a7-d026.json). PR#4 segue Draft/deployment bloqueado. Nova leitura às16:33:57UTC confirmou A3 READY/aliases/main51b41f14 e nenhum grupo error/fatal retornado na amostra15min, sem nova publicação ou teste comercial.
 
-## Banco e funcionalidades ainda não ativadas
+## Histórico até D-029 — banco e funcionalidades
 
 Vinte migrations controladas D-021–D-029 foram aplicadas em DEV: dezessete aditivas, um alinhamento de whitelist autorizado somenteDEV, uma revisão de locks e uma revisão da ABI6 sobOFF. A mais recente é controlesManuais20261210205345; LAB+A não aplicado remotamente. O núcleo de continuidade foi instalado como20261210144441 e readerfactual como20261210153412, permaneceOFF/epoch1, com baseline/ACL preservadas e negativas reais próprias. Nessa aplicação não houve Auth, fixture comercial ou ON. Positivo Matic legítimo permanece pendente; concorrência nativa local tem as provas delimitadas acima. A compatibilidade role/status também foi promovida individualmente em PROD20261210093507: INVOKER, execução apenas por serviço, path/corpos/ACL conferidos, sem alterar trigger ou dados. A fundação C mantém92metadados/112entradas,26modos legados e zero concessões/versões/auditorias funcionais. AuthHTTPDEV de A7 passou oito passos e quatro auditorias, com alvo restaurado e limpeza independente zero. A primeira falha local de transporte permaneceu registrada e não foi atribuída a uma causa não demonstrada. [Auth A7](verificacoes-a7-auth-dev-d026.json) / [estado completo](STATUS.md).
 
 O avaliador de horário é puro:87casos; persistência61SQL únicos em17.5 e API114/sessão53 em recortes próprios. UI6fce5d146 integrada em941:152focais e58browser desktop/mobile com mocks explícitos,0chamadas reais e duas capturas inspecionadas pelo Root. Somente DEV local/SA/alvos sintéticos;24:00/segundos,409 preservando edição e503/reconciliação cobertos. Nenhum consumidor operacional, concessão/backfill/ativação ou alteração automática de cron/guards. [Contrato](CONTRATO-JANELAS-D026.md) e [prova UI](verificacoes-horarios-ui-d026.json).
 
-## Avanço de sessão e horários
+## Histórico até D-029 — sessão e horários
 
 SAMEJWT preparatório e ensaio Auth integrado/pushce3b00f66;249NodeRoot aprovados. Geral integrada6.435/0/8 já passou, TypeScript/lint sem erros e build completo aprovados (59 avisos da base). AuthHTTPDEV confirmou11/14passos, incluindo expiração e conflito409; interrompido antes da revogação sem causa atribuída. DoisAuthremovidos e cleanupindependenteMCP0resíduos, dados externos/schema preservados; servidor próprio encerrado. Nova tentativa completou14/14HTTP, quatroauditorias, expiração/revogação/409/422, Auth2removidos e cleanupMCPindependente0/schema-baseline preservados. API de ampliações homologada emDEV; continuidade operacional ainda pendente. [Evidência e limites](verificacoes-ampliacoes-auth-dev-d026.json).
 
-## Fechamento e pendência — integração local
+## Histórico — fechamento e pendência local
 
 Recorte integrado a78c144d9/origem0e6639070: quatroarquivos, INVOKER/ACLauthenticated, lockpai/status e UPDATEfinal+INSERTopcional na mesma transação, sem alterarRLS/policies/constraints. Falha de pendência agora reverte o fechamento e retorna500controlado; zero-row e resultado incerto não disparam integrações. Ordem anterior deSKU/timer e posteriorSheets/VPS/Calendar preservadas. Executor195focais/0,49SQLPG17.5 incluídos,TSescopado0/lint0 e peerRO0; RootleuSQL/diff/metadadosMCPfresh. QA geral da fontea78 concluída:6.498/0/8 em401arquivosPG17.5,TS0/lint0erros59avisos/build0. [QA atual](verificacoes-integrado-fechamento-local-d026.json). Migrationfonte20261210124444 aplicada sóDEVcomo20261210130223 viaMCP; pós-DDLcorpo/owner/INVOKER/path/ACL aprovados, trêsnegativas42501 e rollbacksemDML. Metadata/dados/constraints/RLS/helpers preservados. Naquele marco havia13migrationsDEVcontroladas; apósD027 ecoreOFF são15, enquantoPRODcontinua5. PositivoMatic e concorrência nativa ainda pendentes, semPROD. [Prova](verificacoes-fechamento-local-d026.json).
 
@@ -54,11 +69,11 @@ CAScancelar974739d96 impede sobrescrever fechamento que venceu a disputa;13casos
 
 PermaneceEMEXECUÇÃO, com commits enviados àPR#4Draft. HoráriosAPI homologado14HTTP/4audits/cleanup0; falta consumidor operacional com continuidade real. Fechamento+pendência eCAScancelar implementados/testados, SQLpreparadoDEV; faltam positivoMaticlegítimo, concorrêncianativa e coordenação doswriters/recuperação. Semativaçãofuncionários ou nova publicaçãoPROD; aplicaçãoantiga compatívelcom funçãoDEVaditiva, sem restauração/reabertura.
 
-## Limite do positivo Matic
+## Histórico D-027 — limite do positivo Matic
 
 AntesD027, MCPDEV confirmou duas entradas por whitelist sem interseção. Após o alinhamento expressamente autorizado e aplicado, CODE×SQLDEV tem interseção2, Authcorrespondente0 e cadastroativocorrespondente0. O gate remanescente é disponibilizar identidade/cadastro operacional DEV legítimos; alinhamento da lista está concluído. Não criar/promover/impersonar operador para simular aprovação. [Prova](proposta-alinhamento-whitelist-dev-d026.json).
 
-## Continuidade: piloto integrado e desligado
+## Histórico até D-029 — piloto integrado e desligado
 
 Cliente/HTTP/SAMEJWT e SQL persistido foram integrados e passaram na QA geral. Novo comando no mesmo contexto pode continuar após corte; origem, sessão, perfil, encerramento e epoch são revalidados. Sem flag ativa ou rollout. Recuperação de contexto obsoleto integrada em85130:POST410 pareado confirma rollback daquela tentativa; GET/ausência/incerto nunca liberam pendência, sem replay automático.346focais/60SQL/browser30 aprovados; QA85130 6.723/0/8,TypeScript0/lint0erros59avisos/build0 aprovada. Core instalado somenteDEV/OFF. Faltam Auth/cadastro Matic DEV legítimos, concorrência nativa e integração de cron/middleware/página/auxiliares.
 
@@ -74,31 +89,29 @@ Ensaio real de logout DEV concluído em reserva própria: duas sessões permanec
 
 Guard/runner integrado em5d05539fc/39689121f: **447 testes Node/zero falhas/skips**, sintaxe/lint0, peer sem achados, oito módulos de cache iguais byte a byte. Recibo factual Root corrige falsa negativa por relógios diferentes, sem tolerância/reutilização de reserva. Tentativa1 inconclusiva e recuperação foram preservadas separadamente. Na fonte396, aplicação/SQL eram idênticos à QA0fe2. O ensaio não homologa cron/middleware/SSR/Matic/concorrência de recebimentos nem Auth PROD; esses gates continuam antes de ativar continuidade. [Prova atual](verificacoes-logout-duas-sessoes-dev-d028.json) / [histórico](verificacoes-logout-auth-dev-d028.json).
 
-## Concorrência local e contenção corrigida
+## Histórico D-028 — concorrência e contenção
 
 Ensaios em PostgreSQL17.12 real isolado confirmaram deltas concorrentes sem perda e reconciliação de comando duplicado. A serialização entre usuários/recebimentos distintos por locks comuns de perfil/módulo foi corrigida com dois FOR SHARE, preservando o bloqueio de alterações administrativas durante o comando. Baseline3casos, pós-correção5 e rollback/compatibilidade3, com PIDs/bloqueios e sobreposição reais; Auth/whitelist/clock permanecem simulados nessa fixture, sem positivo Matic real.
 
 Migration170641/commit1e738 aplicada somenteDEVcomo171546, OFFepoch1.93SQLPG17.5,TypeScript/lint e peer aprovados; pós-MCP confirmou apenas o corpo previsto e uma entrada de histórico, preservando134outrasfunções, tabelas/policies/ACL/dados e histórico anterior. Três negativas reais aprovadas. Produção permanece inalterada; a QA geral6.834 e447Node são do estágio anterior e não são atribuídas à nova migration. [Prova/rollback](verificacoes-locks-contexto-dev-d028.json).
 
-## Snapshot e fronteira de escrita — checkpoint local
+## Histórico D-028 — Snapshot e fronteira local
 
 Snapshot integrado7be1/78a: cache/SKU/timer/fecho/pendência na mesmaTX, comparação sob locks, reader JSON escalar e rollback para NULL.234focais/0/0 e peer0; cinco cenários PG17.12 aprovados com nove amostras reais de bloqueio. SQL LAB passou41SQL17.5, oito dirigidos e cinco concorrentes PG17.12, baterias separadas. Auth/Matic/clock simulados; não é homologação operacional remota. [Provas](verificacoes-fronteira-snapshot-nativo-d028.json).
 
 Snapshot aplicado somenteDEV184811 apósQA completa; pós-MCP confirmou2RPCs novas,135anteriores/dados/metadados/histórico intactos,6negativas42501 e pósidêntico. [DEV](verificacoes-snapshot-dev-d028.json). DEV18controladas/OFFepoch1. HTTP894a integrado/peer0/394Rootfocais; LAB não é migration nem foi aplicado remoto. A integrado28f/4af elimina timer/pausa SSR posterior só no piloto6:320owner/412Rootfocais/doispeers0runtime e15cenários NativePG17.12+4checksrollback/compat, fixtures explícitas. A184430 aplicada somenteDEV192923 após QA completa5ffd;136outrasfunções/dados/metadados/histórico preservados,3negativas/pósidêntico,coreOFFepoch1. DEV agora19controladas; PROD não alterado. Bmanual posteriormente integrado/instalado sóDEV e LAB+A ensaiado localmente, conforme fechamento D-029 acima. Demaiswriters/cron/middleware/AuthMaticreal/outbox seguem tarefas R-01 a R-05. Nenhuma nova publicação/ativaçãoPROD; CON005 parcial.
 
-## Pendências reais e próximos passos
+## Pendências reais após D-030
 
-| Tarefa posterior | O que falta e critério de retomada | Dependência |
+| Tarefa | Entrega técnica confirmada | O que ainda falta |
 | --- | --- | --- |
-| R-01 — homologação operacional Matic DEV | Disponibilizar titular/cadastro DEV operacional legítimos e autenticação normal; ensaiar HTTP→RPC/RLS/SAMEJWT, corte de horário, sessão diferente/revogação e resposta perdida, com cleanup dirigido. Whitelist DEV alinhada já concluída; não promover conta técnica/sintética. | Responsável precisa viabilizar identidade/acesso legítimos e homologação; execução técnica depois. |
-| R-02 — fronteira DB implantável | Extrair o LAB+A para migration própria revisada, ensaiar compatibilidade/reversão e pré/pós-MCP no destino. Validar a integração com Snapshot e controles manuais no ambiente de homologação. Não aplicar o SQL LAB diretamente nem ativar por associação. | Técnica, com aceite operacional R-01; não pede nova regra de negócio. |
-| R-03 — continuidade operacional completa | Compatibilizar cron19h, middleware, página e somente as leituras/ações auxiliares necessárias por request/sessão/entidade. Não fazer skip global. TimerB/finalizar/OS/bulk/item/recalc/polling não herdam autorização do contexto delta. Ban/unban DEV não demonstrou revogação; não inventar API por session_id. | Técnica e homologação do responsável antes de ativar; ambiente/identidade de R-01. |
-| R-04 — consistência global e integrações | Coordenar demais writers tardios, recuperação/outbox/idempotência e ensaios representativos Sheets/VPS/Calendar sem operações comerciais fictícias em PROD. Preservar manutenção fresca pós-fecho. CON005 global permanece parcial. | Outra tarefa delimitada; disponibilidade dos provedores e homologação operacional. |
-| R-05 — rollout/release funcional | Preparar pacote independente somente após gates pertinentes, migrations individuais, rollback e monitoramento. Revisar ativação progressiva da matriz e consumidores; não publicar a PR#4 inteira. | Ativação dos funcionários reservada expressamente ao usuário. |
+| R-01 | Auth exclusivo e fluxos DEV reais, quatro recebimentos, cleanup independente | Aceite humano/visual e integração externa do app. Manual pareado600s aprovado; segundos sem período negados pela constraint DEV23514 preservada. |
+| R-02 | Fronteira própria e12aditivos de produto DEV; locks/AFTER/deferred/ACL/RLS/rollback ensaiados | Release funcional após homologação, sem aplicar LAB ou migrar por associação. |
+| R-03 | HTTP/SSR/middleware/RPC/RLS por operação/sessão/entidade; cron DEV e leitura/SKU real após corte | Homologação operacional e publicação funcional própria; modo PROD continua legado. |
+| R-04 | Writers/late writes/outbox/claim/ACK/reconciliação implementados e ensaiados | Sandbox/credenciais legítimas e homologação externa completa Sheets/VPS/Calendar. |
+| R-05 | Matriz92 e checklist preparados; PR14 publicada com2arquivos/semDDL | Quatro chaves técnicas Negociações/Datas em ambiente compatível e revisão do responsável antes de ativar qualquer funcionário. |
 
-Nenhuma nova decisão de regra de negócio é solicitada: D-026 permanece resolvida. Dependências residuais e melhorias independentes já registradas ficam em suas tarefas, sem abrir auditoria nesta rodada. Recuperação A3 já publicada; envio/recebimento real de email não foi ensaiado. Nenhum teste simulado/nativo local equivale à homologação humana ou à validação completa de produção.
-
-Veredito: recortes técnicos viáveis integrados e aprovados nas baterias registradas; **uso/ativação/release crítica pendentes de homologação adequada**. Nenhum novo pacote PROD ou rollback nesta etapa. A rodada pode encerrar com projeto multifásico aberto. Crons, webhooks, whitelist, escopos e sigilo preservados. Container próprio removido e demais projetos preservados; log legado congelado intacto.
+A identidade técnica não depende mais de um funcionário: foi criada, usada e removida autonomamente sob D-030. D-026 permanece resolvida; as quatro células por perfil são técnicas e não foram convertidas em concessões. A rodada encerra com o projeto aberto, sem nova auditoria, permissões reais ou flags operacionais ativadas. [Estado canônico](STATUS.md) / [Auth e limpeza](verificacoes-homologacao-final-dev-d030.json).
 
 ## Checkpoint histórico de preparação — D-014
 

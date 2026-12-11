@@ -1,8 +1,16 @@
 # Escopo — Auditoria geral e evolução de permissões
 
-**Estado:** APROVADO — meta D-022 e decisões operacionais D-026; publicação condicionada aos gates, permissões reais ainda em legado
+**Estado:** APROVADO — meta delimitada D-030, preservando D-022/D-026; publicação por gates e ativação dos funcionários reservada
 
-## Limite desta rodada — D-029
+## Limite vigente da rodada D-030 — R-01 a R-05
+
+O pedido expresso ampliou a preparação autônoma exclusivamenteDEV: identidade Auth Matic própria, cadastro/perfil/módulo, whitelist temporária isolada com expiração/limpeza, sessões normais e fixtures. Autorizou a migration definitiva somenteDEV após MCP/ensaios e a conclusão dos recortes R-01 a R-05. Não usar funcionário, promover conta técnica, copiar credenciaisPROD, alterar whitelistPROD ou introduzir bypass.
+
+Publicação controlada continua por pacote que cumpra integralmente gates; zero ativação real dos92direitos sem revisão do responsável. Não publicar PR4 inteira ou recortes dependentes de aceite humano ausente. Integrações apenas em mocks/sandboxes/recursos exclusivos; incerto exige reconciliação antes de repetir. Não criar projeto novo, abrir nova auditoria ou modificar decisões D-026.
+
+A rodada pode encerrar quando restarem dependências efetivas de infraestrutura/homologação/autorizações externas a esta meta. Estado final e limites estão no [STATUS](STATUS.md); a autorização integral foi registrada em [D-030](DECISOES.md). A fronteira D-029 abaixo é histórica.
+
+## Limite histórico — D-029
 
 A maximização aberta de D-022 fica limitada nesta rodada aos recortes já em implementação: controles manuais de timer/pausas; proteção das gravações concorrentes do Recebimento; integração HTTP/banco de horários e continuidade. Concluir o viável, integrar, executar testes dirigidos e regressão geral final da versão consolidada, atualizar Harness/commits/PR #4 e consolidar os nove pacotes publicados. Pendências devem indicar exatamente o que falta e o que depende do responsável.
 

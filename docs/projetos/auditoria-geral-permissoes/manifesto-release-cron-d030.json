@@ -1,0 +1,113 @@
+{
+  "package": "cron sem segredo configurado",
+  "pr": "https://github.com/Lucas-Mastaler/lebebe-app/pull/14",
+  "base": "51b41f142fcc04633a2c56b076c202784bffe96a",
+  "candidate": "b002f865583c49f4b8b2dd8b32e73208dbbde006",
+  "tree": "f8194a3cd9949003fbd12211fa95bc85bfc2e2de",
+  "allowlist": [
+    "src/app/api/cron/auto-logout/route.ts",
+    "src/app/api/cron/auto-logout/route.test.ts"
+  ],
+  "behavior": "CRON_SECRET ausente retorna401 antes de Supabase/Auth; segredo configurado preserva protocolo legado.",
+  "qa": {
+    "general": {
+      "passed": 4848,
+      "failed": 0,
+      "skipped": 8,
+      "files": 330,
+      "engine": "PG17.5",
+      "workers": 1
+    },
+    "rootIndependentDirected": {
+      "passed": 13,
+      "failed": 0
+    },
+    "typescript": 0,
+    "lint": {
+      "errors": 0,
+      "baselineWarnings": 60
+    },
+    "build": {
+      "exit": 0,
+      "engine": "Turbopack",
+      "physicalDependencies": true,
+      "pages": 128
+    }
+  },
+  "preview": {
+    "id": "dpl_5wmBE4Y3rFFgVffV4nW8pUivPZYj",
+    "state": "READY",
+    "shaConfirmed": true,
+    "checks": "SUCCESS",
+    "login": 200,
+    "anonymousMe": 401,
+    "anonymousCron": 401
+  },
+  "prePublication": {
+    "mainUnchanged": true,
+    "conflicts": false,
+    "sourceReviewedIndependently": true,
+    "migrationsRequired": 0,
+    "productionConfigChanges": 0,
+    "productionEmployeeChanges": 0,
+    "productionWhitelistHash": "c9f4a3918604b6c7fb76fa7592b8973c",
+    "productionUsers": 16,
+    "functionalGrants": 0,
+    "nonLegacyModes": 0,
+    "devSchemasAbsent": true,
+    "errorFatalGroups15m": 0
+  },
+  "rollback": {
+    "deployment": "dpl_3Y8zitYQiJPRXGJGgEgjTfUjRZBv",
+    "state": "READY",
+    "strategy": "reverter trafego, sem dados/DDL",
+    "executed": false,
+    "fallback": "Reverter somente mergePR14 via Git e publicar arvoreA3 pelo pipeline ja verificado"
+  },
+  "limits": [
+    "Sem chamada do cron com segredo valido em PROD",
+    "Sem novo login de funcionario ou operacao comercial",
+    "Sem recursos/flags/identidades DEV no pacote",
+    "PR4 permanece Draft e bloqueada para deployment"
+  ],
+  "productionPublished": true,
+  "merge": "b51e62626a68152d6685e382219aaeebf0ba596f",
+  "mergeTreeEqualsCandidate": true,
+  "production": {
+    "id": "dpl_2x7xoC4jqtLBYibqgevaPa3Bnfxy",
+    "sha": "b51e62626a68152d6685e382219aaeebf0ba596f",
+    "state": "READY",
+    "target": "production",
+    "alias": "lebebe.cloud",
+    "readyAt": "2026-12-10T23:48:55.375Z",
+    "source": "Git integration automatic after merge"
+  },
+  "postPublication": {
+    "login": 200,
+    "anonymousMe": 401,
+    "anonymousCron": 401,
+    "invalidRandomHeaderCron": 401,
+    "recovery": 200,
+    "validCronInvoked": false,
+    "newEmployeeLogin": false,
+    "syntheticCommercialOperations": 0,
+    "errorFatalGroups": [
+      {
+        "path": "/api/cron/auto-logout",
+        "count": 6,
+        "expected": "2probes401 x3logs guard; queryUnauthorized retornou2"
+      }
+    ],
+    "otherGroupsReturned": 0,
+    "continuousMonitoring": false,
+    "prodDb": {
+      "users": 16,
+      "functionalGrants": 0,
+      "nonLegacyModes": 0,
+      "lastMigration": "20261210093507",
+      "whitelistHash": "c9f4a3918604b6c7fb76fa7592b8973c",
+      "devSchemasAbsent": true
+    },
+    "recordedAt": "2026-12-11T00:03:37.164216+00:00"
+  }
+}

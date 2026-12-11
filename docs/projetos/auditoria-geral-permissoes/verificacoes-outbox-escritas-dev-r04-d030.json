@@ -1,5 +1,5 @@
 {
-  "state": "OUTBOX_WRITERS_IMPLANTADOS_DEV_CONTINUIDADE_EM_HOMOLOGACAO",
+  "state": "CONCLUIDO_TECNICAMENTE_DEV_INTEGRACAO_EXTERNA_PENDENTE",
   "outbox": {
     "source": "20261210214022_recebimento_integracoes_duraveis.sql",
     "applied": "20261210220119_recebimento_integracoes_duraveis",
@@ -59,7 +59,7 @@
       "ownership antes do reset",
       "DELETE estrito por capacidade TX/ator/item com prova diferida e descarte"
     ],
-    "afterCut": "Wrappers auxiliares aplicados DEV225030; recalc RPC/HTTP200 e pollfalse apos corte com Auth real. Detalhe GET25006 em correcao adicional read-only."
+    "afterCut": "Wrappers finalizados; Auth real confirmou origemauxiliar, recalc/poll, fechar/cancelar e getters apos corte; GETread-only e SKU corrigidos/retestados"
   },
   "externalIntegrations": {
     "mode": "blocked",
@@ -71,5 +71,6 @@
     "Nao e integracao externa real",
     "Nao e aceite operacional humano",
     "Nenhum pacote PROD ou flag operacional habilitados"
-  ]
+  ],
+  "finalEvidence": "verificacoes-homologacao-final-dev-d030.json"
 }

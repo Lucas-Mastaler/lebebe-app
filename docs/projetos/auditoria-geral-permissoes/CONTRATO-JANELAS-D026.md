@@ -7,7 +7,21 @@ primário: D-026 resolve D-004. Esses registros atualizados ainda não pertencem
 ao commit-base desta worktree; suas versões históricas aqui não reabrem a decisão.
 Este contrato complementa o projeto existente, sem substituir seu PLANO/STATUS.
 
-## Checkpoint D-029 — integração técnica sem ativação
+## Checkpoint vigente D-030 — integração DEV homologada tecnicamente
+
+A decisão D-026 permanece: impedir novos inícios após o corte e permitir apenas conclusão da operação efetivamente iniciada, vinculada a ator/Auth/sessão/perfil/entidade/epoch/origem. O início pode ser delta real ou efeito auxiliar real de item/OS/bulk, comprovado AFTER e no COMMIT, com recibo próprio imutável. Não se fabrica delta para iniciar OS. GET, polling, recálculo, timer, página aberta e no-op não criam origem.
+
+Consumidores HTTP/SSR/middleware e writers SAMEJWT foram integrados a controles, Snapshot, cancelamento e auxiliares. Leituras RLS GET usam cópias dos mesmos gates sem locks, compatíveis com READ ONLY; toda escrita revalida nos originais sob locks. Policies anteriores continuam AND das11restritivas; projeção NOLOGIN/NOBYPASSRLS fornece apenas8campos SKU relacionados à entidade. Catálogo bruto fora da janela permanece fechado. Outra sessão/entidade ou revogação não herda autorização.
+
+Cancelamento/finalização usam pai CAS e recibo próprio. Resposta incerta é consultada antes de qualquer repetição; payload novo não substitui finalização já persistida. Gravações tardias contra terminal são negadas; manutenção de recálculo exige capacidade exata e não cria início. Metadata ordinária legítima, owner/service e contratos antigos OFF foram preservados/ensaiados.
+
+Cron DEV tem segredo exclusivo, manifesto/TTL e auditoria da identidade sintética: invocação real401/200, sem ban/unban, lista global, falso lastlogout ou liberação global por contexto. Não foi observado disparo do scheduler19h. Produção mantém o protocolo legado; a PR14 publicou somente a recusa quando CRON_SECRET está ausente, sem o piloto DEV.
+
+Auth real confirmou os recortes locais, inclusive OS-only após corte, SKU, delta após origem auxiliar, pausa por5min reais, dois fechamentos/cancelamentos e reconciliação. Migrações foram aplicadas sóDEV após MCP/ensaios/peer, sempreOFF duranteDDL; estado finalOFFepoch11. Identidade/sessões/fixtures removidas, perfil/cadastro inativos, whitelist original restaurada. Aceite humano e integração externa do app continuam pendentes.
+
+[Auth/cleanup/migrations](verificacoes-homologacao-final-dev-d030.json) · [QA](verificacoes-integrado-final-d030.json) · [runbook](FLUXOS-CRITICOS.md). Checkpoints anteriores abaixo são históricos e não substituem este estado.
+
+## Histórico D-029 — integração técnica sem ativação
 
 B manual integrado em023edf6ba/59c4a36c1: duas RPCs INVOKER serializam timer/pausa com o pai, preservando cálculos legados e rollback de zero-row.188dirigidos/peer0 e cinco cenários PG17.12 com12amostras de bloqueio; fechamento nesses cenários é modelo, não Snapshot completo. Aditivo aplicado somenteDEVcomo20261210205345 apósQA final: duasfunções novas,137anteriores/dados/metadados/histórico preservados, seisnegativas42501/PT403 e pós-negativas idêntico. DEV20controladas/history61/coreOFFepoch1. [B](verificacoes-controles-timer-pausa-d028.json) / [DEV](verificacoes-controles-timer-pausa-dev-d029.json).
 

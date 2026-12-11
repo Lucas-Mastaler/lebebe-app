@@ -1,18 +1,24 @@
 # Plano — Evolução de permissões, desempenho e confiabilidade
 
-**Estado do planejamento:** DEFINIDO — D-021/D-022 em execução; publicação condicionada por pacote, permissões reais em legado.
+**Estado do planejamento:** DEFINIDO — rodada D-030 encerrada tecnicamente; homologação/integrações externas e ativação real reservadas, com gates por pacote.
 
-## Meta atual D-030 — R-01 a R-05
+## Meta D-030 — R-01 a R-05: rodada encerrada
 
-- [x] Registrar autorização adicional DEV, conferir Git/worktrees/PR e PROD atual, reservar frentes independentes.
-- [x] Preparar identidade Auth Matic exclusiva, cadastro/perfil/módulo próprios, whitelist DEV temporária isolada e sessão normal real.
-- [ ] R-01: completar matriz autenticada (conferência, timer/pausas/revisão/reload/fecho/cancelamento, negações/revogação/corte/concorrência/resposta perdida), cleanup e limites de integrações/aceite humano.
-- [x] R-02 base: extrair LAB+A para migration definitiva, ensaiar111casosRoot, compatibilidade/reversão/nativo, aplicar DEV15106OFF e conferir pré/pós/negativas.
-- [ ] R-02 integração: capabilities próprias para controles/finalização e compatibilidade com outbox/writers; ensaiar e homologar DEV sem ativação operacional.
-- [ ] R-03: concluir consumidores HTTP/SQL/SSR/middleware/cron por ator/sessão/entidade e ampliar horários vigentes; manter revogação e impedir novos inícios após corte.
-- [ ] R-04: concluir writers concorrentes, outbox/recuperação/idempotência, falhas intermediárias e ordem externa sem replay incerto; mocks/sandboxes separados.
-- [ ] R-05: consolidar matriz92/revisão/checklist/ativação progressiva/reversão sem concessões reais; avaliar pacotes, executar gates finais e publicar somente os elegíveis.
-- [ ] Consolidar regressão pertinente/TS/lint/build, evidências por ambiente, limpeza, commits por finalidade e PR#4Draft/deploymentbloqueado.
+- [x] Registrar autorização DEV, conferir Git/worktrees/PR/PROD e integrar as frentes sem DDL concorrente.
+- [x] R-01: preparar identidade Auth Matic exclusiva e homologar tecnicamente os fluxos autenticados reais, incluindo corte, negações, concorrência, perda de resposta e reconciliação; limpar/desativar recursos próprios.
+- [x] R-02: extrair LAB+A para migration própria e concluir controles/Snapshot/auxiliares/cancelamento/origem/leituras; aplicar12migrations de produto apenasDEV após ensaios/peer/MCP; preservar histórico aplicado.
+- [x] R-03: integrar HTTP/SSR/middleware/SAMEJWT/RPC/RLS por entidade; GET read-only e catálogo relacionado; cron DEV com segredo próprio/auditoria sem falsa revogação. Confirmar com Auth real.
+- [x] R-04: concluir protocolo atômico dos writers, recálculo/polling/late writes e outbox/claim/ACK/reconciliação sem retry incerto; executar mocks/PG17.12 e homologação Auth DEV dos efeitos locais.
+- [x] R-05: preparar matriz92/460células,88valores+4pendências por perfil, comparação/auditoria/reversão/checklist, sem concessões reais.
+- [x] Publicar somente pacote mínimo independente PR14, condição de segredo obrigatório do cron+13testes; main b51e62626 e production READY; sem DDL/config/flags DEV.
+- [x] Consolidar QA7830/0/8 (geral+correção de contrato+13testes novos, sem alterar runtime); Node809/0; TS/lint/build aprovados. Atualizar Harness/commits/PR4Draft/deployment bloqueado.
+- [x] Encerrar Auth/sessões/fixtures próprios, restaurar whitelist e remover schema temporário/envs de teste; preservar5históricos imutáveis revogados e cadastro/perfil inativos, coreOFFepoch11.
+- [ ] Aceite operacional humano Matic e homologação visual real.
+- [ ] Integração externa completa do app com Sheets/VPS/Calendar em sandbox e credenciais legítimas isoladas.
+- [ ] Homologar4chaves/16células técnicas de Negociações/Datas nos contratos operacionais compatíveis; RPCs ausentes no DEV e Apps Script sem sandbox.
+- [ ] Revisão expressa do responsável e rollout funcional por módulo após gates; ativação em funcionários permanece reservada.
+
+As pendências restantes são de homologação/infraestrutura externa e revisão reservada. Não constituem autorização para publicar a PR4 inteira, abrir auditorias ou mudar regras D-026. [Estado vigente](STATUS.md), [QA](verificacoes-integrado-final-d030.json), [Auth e cleanup](verificacoes-homologacao-final-dev-d030.json).
 
 ## Encerramento desta rodada — D-029
 

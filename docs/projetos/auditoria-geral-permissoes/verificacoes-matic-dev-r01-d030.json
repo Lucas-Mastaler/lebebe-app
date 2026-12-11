@@ -1,6 +1,6 @@
 {
   "decision": "D-030",
-  "state": "EM_EXECUCAO",
+  "state": "ENCERRADO_TECNICAMENTE_DEV",
   "environment": "DEV lwsahhiivxewvwlctppx PG17.12 + Next local127.0.0.1:3104",
   "humanOperationalAcceptance": false,
   "identity": {
@@ -16,7 +16,7 @@
     "createdExclusivelyForDev": true,
     "employeeOrExistingTechnicalIdentityUsed": false,
     "whitelistExpiresAt": "2026-12-11T03:42:09.078Z",
-    "cleanup": "PENDENTE ao finalizar homologacao"
+    "cleanup": "Auth/sessoes removidos; cadastro/perfil/janelas inativos; fixtures removidas; whitelist original restaurada; ver prova final"
   },
   "preflightMcp": {
     "ownAuth": 0,
@@ -274,9 +274,9 @@
   },
   "limits": [
     "Sem aceite humano",
-    "Sem browser visual",
-    "Sem efeitos comerciais em PROD",
-    "Sem integrações externas reais",
-    "Cenarios restantes ainda em execucao"
-  ]
+    "Sem browser visual real",
+    "Sem efeitos comerciais PROD",
+    "Sem integracao externa completa do app"
+  ],
+  "finalEvidence": "verificacoes-homologacao-final-dev-d030.json"
 }

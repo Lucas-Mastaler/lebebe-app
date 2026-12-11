@@ -1,6 +1,20 @@
 # Releases controladas — D-022/D-023
 
-10/12/2026. Estado: **nove pacotes A/B1/A2/B2–B5/A4/A5/C/A7/A3 publicados e pós-checados nas amostras registradas**. Última base confirmada51b41f142/A3 READY; cinco migrations PROD (quatroC e umaA7) aplicadas/conferidas; fechamentoD029com20DEVcontroladas. Zero grants/modo aplicado/rollback executado. A PR#4 permanece Draft com deployment automático bloqueado.
+10/12/2026. Estado: **dez pacotes independentes publicados**, com PR14 na rodada D-030. A PR4 permanece Draft e bloqueada para deployment. Permissões reais e piloto funcional continuam legados; nenhum recurso DEV foi publicado.
+
+## Publicação independente D-030 — segredo obrigatório do cron
+
+[PR14](https://github.com/Lucas-Mastaler/lebebe-app/pull/14), candidato b002f865583c49f4b8b2dd8b32e73208dbbde006 sobre main51b41f142, merge b51e62626a68152d6685e382219aaeebf0ba596f. Árvore candidata e merge idênticos f8194a3cd9949003fbd12211fa95bc85bfc2e2de. Exatos2arquivos: uma condição de segredo obrigatório na rota e13testes. Nenhum helper/flag/whitelist DEV, dependência, migration ou alteração de configuração.
+
+QA4848/0/8 em330arquivosPG17.5/1worker, TS0, lint0erros60avisos da base e build padrão Turbopack completo0. Root repetiu13dirigidos/0. O primeiro build encontrou junction fora do workspace; o fallback Webpack compilou mas seu gerador de tipos recusou assinatura opcional existente na base. Não se alterou rascunhos: dependências físicas próprias com636versões idênticas/lockpreservado resolveram o build padrão, que concluiu128páginas. Tentativas preservadas, sem ignorar checks.
+
+Preview dpl_5wmBE4Y3rFFgVffV4nW8pUivPZYj READY/checksSUCCESS, login200/me401/cron401. Merge autorizado pelos gates disparou automaticamente o deployment production dpl_2x7xoC4jqtLBYibqgevaPa3Bnfxy, READY com alias lebebe.cloud e SHA b51e62626. CLI estava sem login; MCP oficial criou/conferiu o Preview e acompanhou a publicação Git, sem intervenção manual ou credencial extra.
+
+Pós-check público:login200,recuperação200,me anônimo401,cron anônimo e token inválido401. Sem chamada com segredo válido em PROD, novo login de funcionário ou operação comercial fictícia. Logs da amostra inicial:6linhas de erro do guard de cron para os2probes401, sendo2Unauthorized; nenhum outro grupo de erro/fatal retornado. Não representa monitoramento contínuo. Banco PROD preservou16usuários,0grants,0modos não legados,whitelist original e última migration20261210093507; D030zeroDDLPROD.
+
+Rollback: deployment A3 dpl_3Y8zitYQiJPRXGJGgEgjTfUjRZBv READY, sem reversão de dados. Alternativa pelo pipeline Git: reverter apenas o merge PR14 para a árvore A3 e acompanhar novo build; nenhum rollback foi executado. Não se publicou a PR4 integralmente.
+
+[Manifesto e pré-gates](manifesto-release-cron-d030.json) · [QA da meta](verificacoes-integrado-final-d030.json). As9publicações anteriores permanecem registradas abaixo.
 
 ## Consolidação D-029
 

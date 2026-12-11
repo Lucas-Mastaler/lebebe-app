@@ -1,0 +1,74 @@
+{
+  "source": "ce3b00f6654222344a34d70fd0fcd2e9e3431b38",
+  "checks": [
+    {
+      "name": "geral",
+      "exit": 0,
+      "log": ".env.d026-sessao-ampliacoes-geral.log"
+    },
+    {
+      "name": "lint",
+      "exit": 0,
+      "log": ".env.d026-sessao-ampliacoes-lint.log"
+    },
+    {
+      "name": "typecheck",
+      "exit": 0,
+      "log": ".env.d026-sessao-ampliacoes-typecheck.log"
+    },
+    {
+      "name": "build",
+      "exit": 0,
+      "log": ".env.d026-sessao-ampliacoes-build.log"
+    }
+  ],
+  "vitest": {
+    "passed": 6435,
+    "failed": 0,
+    "skipped": 8,
+    "files": 400,
+    "skips": [
+      "consulta-datas-mere resolve coordenadas por CEP + numero e nao tenta outras estrategias",
+      "consulta-datas-mere usa endereco completo quando CEP + numero nao encontra",
+      "consulta-datas-mere usa logradouro + numero + cidade + UF quando endereco completo nao encontra",
+      "consulta-datas-mere nao escolhe aleatoriamente quando CEP retorna multiplos candidatos",
+      "consulta-datas-mere rejeita lat/lng invalidos do geo_cache",
+      "consulta-datas-mere retorna geo_cache_nao_resolvido quando nenhuma estrategia encontra",
+      "Drive real: grava, verifica bytes, repete e reconhece FEITO sem duplicar",
+      "Lua em Redis real isolado bloqueia concorrência, repetições, 21ª consulta e CNPJ bloqueado"
+    ]
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 59
+  },
+  "engine": {
+    "runtime": "C:/workspace/permissoes-pg17-d026/runtime/package/dist/index.js",
+    "version": "PostgreSQL17.5 WASM, isolated single backend",
+    "nativeDEV": "17.12",
+    "nativePROD": "17.6"
+  },
+  "nodeGuards": {
+    "passed": 249,
+    "failed": 0,
+    "skipped": 0,
+    "files": 12,
+    "separateFromVitest": true,
+    "nodeExit": 0,
+    "historicalOutputWrapperPrintError": "UnicodeEncodeError after Node exit0; actual UTF8 logfile inspected; no test failure"
+  },
+  "evidenceHashes": {
+    ".env.d026-sessao-ampliacoes-qa.json": "2b69e8bc47a0196bfab0bcd8512b430517bdf5917ba61142dcc154259146998e",
+    ".env.d026-sessao-ampliacoes-geral.json": "6029f5c46afc56bedf6d6675f4d55a612738ce7a5cd4e364f5b9f3e38b73411b",
+    ".env.d026-sessao-ampliacoes-lint.json": "af1c2f20205c23c70505976d89a5c8194078194b8febc6fcbcdd5c6a7157f4cc",
+    ".env.d026-sessao-ampliacoes-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".env.d026-sessao-ampliacoes-build.log": "b03077cf371bd1c5eec3113e204c87aec4c7c034ea79a6076aab780029bf8ace",
+    ".env.ampliacoes-integrado-node-final.log": "91f857150aac205f6eb0e4a4dc488774de000bd1d0da485f5a66605208659885"
+  },
+  "limits": [
+    "SAMEJWT sem consumidor, flag desativada, Auth/fetch do recorte simulados",
+    "SQL de recibo53casos e parser de ampliacoes23casos sao ensaios separados",
+    "AuthHTTPDEVampliacoes11/14 e cleanup0 em prova propria; nao declarar homologacao completa",
+    "Nenhuma publicacao/ativacao/DDLPROD causada por esta QA"
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "projeto": "auditoria-geral-permissoes",
+  "decisao": "D-023",
+  "data": "2026-12-09",
+  "base": "b1a8dafc9e522513639d644bf4550bfab8079a2e",
+  "commit_release": "bde5292861cf759496c11581cbea9ef98fe44666",
+  "branch": "codex/release-b-historico",
+  "pull_request": {
+    "numero": 6,
+    "url": "https://github.com/Lucas-Mastaler/lebebe-app/pull/6",
+    "estado": "merged"
+  },
+  "coletado_em_utc": "2026-12-09T22:58:51Z",
+  "metodo": "Resultados reais dos artefatos locais ignorados da candidata B, hashes Git e evidencias MCP PROD somente leitura informadas pelo coordenador root. Nao inclui logs brutos, corpos HTTP, headers, cookies, tokens, conteudo de ambiente ou PII.",
+  "rastreabilidade": {
+    "commit_arvore_original_testada": "4d3f9cf076ab0280b9fd2ab824cde2df9b49275d",
+    "commit_candidato_apos_rebase": "bde5292861cf759496c11581cbea9ef98fe44666",
+    "git_tree_original": "1c5e674e0002be4b838389f3c8d2955b7c6ee100",
+    "git_tree_candidato": "1c5e674e0002be4b838389f3c8d2955b7c6ee100",
+    "comparacao_arvores_exit_code": 0,
+    "arvores_inteiras_identicas": true,
+    "nota": "QA executada antes do rebase. A equivalencia integral das arvores permite reaproveitar os resultados; nao se declara nova execucao de QA apos o rebase."
+  },
+  "checks": {
+    "typecheck": {
+      "resultado": "aprovado",
+      "exit_code": 0,
+      "artefato_local_ignorado": ".env.release-b-typecheck-final.log"
+    },
+    "lint": {
+      "resultado": "aprovado_com_avisos",
+      "exit_code": 0,
+      "erros": 0,
+      "avisos": 60,
+      "regras_relaxadas_para_passar": 0,
+      "artefato_local_ignorado": ".env.release-b-lint.log"
+    },
+    "testes_dirigidos": {
+      "resultado": "aprovado",
+      "aprovados": 11,
+      "falhas": 0,
+      "arquivo": "src/app/api/sgi/vendas/route-historico.test.ts",
+      "contratos": [
+        "Paridade de JSON completo, cards e filtros.",
+        "DDI exato e telefones/tickets compartilhados entre vendas sem duplicacao do lote.",
+        "Ausencia de lancamentos, vinculos, telefones ou tickets.",
+        "Erro retornado e rejeicao do historico preservando best-effort e IA.",
+        "Negacao Auth legada e erro de listagem antes do enriquecimento.",
+        "Requests, linhas e caminho critico com relogio controlado."
+      ],
+      "artefato_local_ignorado": ".env.release-b-historico-final.log"
+    },
+    "testes_gerais": {
+      "resultado": "aprovado_com_skips_existentes",
+      "exit_code": 0,
+      "testes_total": 4594,
+      "testes_aprovados": 4586,
+      "testes_ignorados": 8,
+      "testes_falhos": 0,
+      "workers": 1,
+      "pglite_runtime_existente": true,
+      "skips": [
+        "Seis casos explicitamente ignorados em consulta-datas-mere.test.ts.",
+        "Integracao real Drive XML opt-in nao ativada.",
+        "Integracao real Redis DF-e opt-in nao ativada."
+      ],
+      "artefato_local_ignorado": ".env.release-b-geral.json"
+    },
+    "build": {
+      "resultado": "aprovado",
+      "exit_code": 0,
+      "next": "16.5.1",
+      "compilacao_segundos": 22.1,
+      "typescript_interno_segundos": 42,
+      "avisos": [
+        "Hint de migracao middleware para proxy apenas observado; nenhuma migracao executada.",
+        "Upstash ausente no ambiente local restrito; nao e validacao do rate limiter operacional.",
+        "Logs DYNAMIC_SERVER_USAGE na descoberta estatica de rotas com cookies; build concluiu com rotas dinamicas."
+      ],
+      "artefato_local_ignorado": ".env.release-b-build.log"
+    },
+    "diff_check": {
+      "resultado": "aprovado",
+      "exit_code": 0
+    },
+    "equivalencia_dependencias_com_a_runtime": {
+      "package_json_identico": true,
+      "package_lock_identico": true,
+      "node_modules_fisico_sem_junction": true,
+      "delta_dependencias_sobre_a_publicada": 0
+    }
+  },
+  "medicao_simulada": {
+    "natureza": "Handler real com transporte de banco simulado e relogio controlado; 10 ms fixos por consulta, sem I/O de rede.",
+    "baseline_legado": {
+      "requests": 8,
+      "linhas_historico": 1000,
+      "linhas_totais": 1011,
+      "caminho_critico_ms": 40,
+      "artefato_local_ignorado": ".env.release-b-historico-medicao-antes.log"
+    },
+    "trial_extracao_serial": {
+      "requests": 8,
+      "linhas_historico": 2,
+      "linhas_totais": 13,
+      "caminho_critico_ms": 50,
+      "incluido_no_candidato_final": false,
+      "artefato_local_ignorado": ".env.release-b-historico-depois.log"
+    },
+    "candidato_final_paralelo": {
+      "requests": 8,
+      "linhas_historico": 2,
+      "linhas_totais": 13,
+      "caminho_critico_ms": 40,
+      "artefato_local_ignorado": ".env.release-b-historico-final.log"
+    },
+    "diagnostico": "A extracao inicial fiel ao primario reduziu linhas, mas acrescentou uma etapa serial e piorou o caminho critico de 40 para 50 ms simulados. Historico e interacoes passaram a executar em paralelo apos os vinculos, voltando a 40 ms com o volume reduzido.",
+    "limite": "Nao mede TTFB, RTT, throughput ou melhoria percentual em producao. O resultado final nao demonstra ganho de latencia sobre o baseline nesta simulacao."
+  },
+  "producao_somente_leitura": {
+    "executor": "Coordenador root via MCP Supabase PROD; este agente nao executou consultas PROD.",
+    "metadados": {
+      "colunas_confirmadas": 9,
+      "tabelas_rls_confirmadas": 4,
+      "indices_confirmados": true,
+      "dev_nao_usado_como_prova_de_prod": true
+    },
+    "explain": {
+      "analyze": false,
+      "custo_total_estimado": 1106.35,
+      "unidade_custo": "Unidade abstrata do planejador PostgreSQL; nao milissegundos.",
+      "plano_informado": "Index-only para filtros de telefone e ticket.",
+      "linhas_estimadas_tabelas": {
+        "historico": 348,
+        "conversas": 850,
+        "documentos": 3074,
+        "vinculos": 903
+      }
+    },
+    "contagens_reais": {
+      "resultado": "concluido_sob_statement_timeout_5s",
+      "timeout_segundos": 5,
+      "amostra": "20 documentos mais recentes sem filtros, data_fechamento desc nulls last; sem desempate adicional no legado.",
+      "documentos_amostra": 20,
+      "vinculos_amostra": 0,
+      "telefones_distintos_amostra": 0,
+      "tickets_distintos_amostra": 0,
+      "historico_total": 359,
+      "historico_relevante_amostra": 0
+    },
+    "limites": [
+      "A amostra de 20 documentos nao contem vinculos e nao homologa um enriquecimento positivo em producao.",
+      "Contagens e EXPLAIN nao validam a sessao Auth/RLS da API nem constituem medicao de TTFB.",
+      "Estimativas do planejador e contagens reais sao medidas diferentes; 348 estimados nao substituem os 359 contados.",
+      "Somente metadados, plano e agregados foram usados; sem escrita de banco e sem exposicao de PII."
+    ]
+  },
+  "base_a_em_producao": {
+    "commit": "b1a8dafc9e522513639d644bf4550bfab8079a2e",
+    "fonte": "Coordenador root, marco anterior a publicacao B.",
+    "sessao_real_rotas_e_gates_anonimos": "aprovados_pelo_coordenador",
+    "logs": {
+      "janela_minutos_por_leitura": 15,
+      "erros_reportados": 0,
+      "equivalencia_a_30_min_continuos_nao_afirmada": true,
+      "leituras_minimas_confirmadas": 2
+    },
+    "nao_transferir_aceite_para_b_automaticamente": true
+  },
+  "pendencias": [
+    "Consulta autenticada positiva pos-B pendente de login manual; novas publicacoes suspensas ate validacao adequada. Merge, deployment READY, 403 anonimo e amostra de logs ja registrados.",
+    "Fluxo de enriquecimento positivo com dados existentes em producao nao foi comprovado pela amostra sem vinculos.",
+    "CON-008, permissoes 4F e mudancas de banco permanecem fora do pacote B.",
+    "Diagnosticos de lint alternativo e vulnerabilidades remanescentes da release A nao foram corrigidos nem reclassificados por B."
+  ],
+  "veredito": "PUBLICADA_READY; NEGACAO_ANONIMA_E_LOGS_CONFIRMADOS; AUTH_POSITIVO_POS_B_PENDENTE",
+  "merge_commit": "ad7ea5442574cb9f450aa64b9a6202e059e4637e",
+  "merged_at_utc": "2026-12-09T22:57:30Z",
+  "deployment_producao": {
+    "id": "dpl_A61C7KRPYj23b9m2tYq5rSNUpDKF",
+    "url": "https://lebebe-ezi8i2d3x-lebebes-projects.vercel.app",
+    "estado": "READY",
+    "alias": "https://lebebe.cloud",
+    "git_sha": "ad7ea5442574cb9f450aa64b9a6202e059e4637e",
+    "arvore_igual_ao_candidato": true
+  },
+  "pos_publicacao": {
+    "post_consulta_sem_cookie": 403,
+    "runtime_error_fatal": "sem linhas no agrupamento por rota, janela15min filtrada neste deployment",
+    "auth_positivo": "Pendente de login manual do usuario para validar a consulta autenticada pos-B; nenhuma prova positiva acrescentada nesta revisao e nenhuma causa inferida para a solicitacao de login.",
+    "novas_publicacoes": "suspensas até validação adequada",
+    "migrations_prod": 0,
+    "operacoes_comerciais_de_teste": 0,
+    "rollback_executado": false,
+    "limites": "negacao anonima e READY nao substituem teste autenticado da consulta; codigo Auth byte-identico a A"
+  },
+  "atualizado_em_utc": "2026-12-09T23:26:08Z",
+  "fonte_atualizacao": "Fatos pos-publicacao informados pelo coordenador root; esta revisao documental nao executou novos checks operacionais.",
+  "commit_release_papel": "Candidato testado; o SHA publicado consta em merge_commit e deployment_producao.git_sha.",
+  "estado_publicacao": "PUBLICADA_READY_AUTH_POSITIVO_PENDENTE"
+}

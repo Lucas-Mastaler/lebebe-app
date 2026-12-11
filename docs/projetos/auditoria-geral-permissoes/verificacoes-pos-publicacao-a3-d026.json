@@ -1,0 +1,226 @@
+{
+  "release": {
+    "pr": 13,
+    "candidate": "22354eed2e46b3153b15c90a78aa5ec5dfb6d524",
+    "base": "52039856e980b9c802c59336bd0802935cf8a7ff",
+    "merge": "51b41f142fcc04633a2c56b076c202784bffe96a",
+    "mergedAt": "2026-12-10T11:54:39Z",
+    "tree": "178b8c8c97460b70d659783481fcc2b7e9e5bc8f",
+    "deployment": "dpl_3Y8zitYQiJPRXGJGgEgjTfUjRZBv",
+    "deploymentUrl": "lebebe-pekehp7ia-lebebes-projects.vercel.app",
+    "state": "READY",
+    "migrations": 0,
+    "rollbackDeployment": "dpl_3Rai1JMgpD8b37eKUPimi5VQHE7o",
+    "postCheckPending": false,
+    "readyAtUTC": "2026-12-10T11:56:57.002Z"
+  },
+  "canonicalUrl": "https://lebebe.cloud",
+  "treeMatchesCandidate": true,
+  "publicHttp": [
+    {
+      "path": "/login",
+      "status": 200
+    },
+    {
+      "path": "/recuperar-senha",
+      "status": 200
+    },
+    {
+      "path": "/resetar-senha",
+      "status": 200
+    },
+    {
+      "path": "/definir-senha",
+      "status": 200
+    },
+    {
+      "path": "/api/me/permissoes",
+      "status": 401
+    },
+    {
+      "path": "/design-system",
+      "status": 404
+    },
+    {
+      "path": "/preview-pv-batido",
+      "status": 404
+    },
+    {
+      "path": "/atendimento-presencial/prancheta/teste-produtos-essenciais",
+      "status": 404
+    },
+    {
+      "path": "/procurar-datas/dev-v2",
+      "status": 404
+    }
+  ],
+  "postEndpoint": {
+    "method": "POST",
+    "path": "/api/auth/recuperar-senha",
+    "cases": [
+      {
+        "case": "invalid_input",
+        "status": 400,
+        "expected": 400,
+        "cacheControl": "public, max-age=0, must-revalidate",
+        "responseKeys": [
+          "message",
+          "ok"
+        ],
+        "containsLinkField": false
+      },
+      {
+        "case": "ineligible_confirmed_by_mcp",
+        "status": 200,
+        "expected": 200,
+        "cacheControl": "no-store",
+        "responseKeys": [
+          "message",
+          "ok"
+        ],
+        "containsLinkField": false,
+        "uniformMessage": true
+      }
+    ],
+    "ineligibleEmailConfirmedAbsentByMcp": true,
+    "identityCreated": false,
+    "providerEmailSentByTest": false,
+    "credentialsChanged": false,
+    "positiveEmailDeliveryTested": false
+  },
+  "browser": {
+    "existingAuthorizedSession": true,
+    "inicioLoaded": true,
+    "permissionsGet200": 2,
+    "consoleErrors": 0,
+    "networkTruncated": false,
+    "hasMore": false,
+    "authenticatedRecoveryRedirect": "/inicio",
+    "emailSubmitted": false,
+    "credentialsChanged": false,
+    "noMutations": true,
+    "temporaryTabClosed": true,
+    "authenticatedPublicRouteRedirectVerifiedInUnchangedMiddleware": true
+  },
+  "database": {
+    "newMigrationsForA3": 0,
+    "foundationIntegrity": {
+      "non_legacy_modes": 0,
+      "functional_profile_grants": 0,
+      "functional_user_grants": 0,
+      "role_status_functions": 2,
+      "controlled_history": [
+        {
+          "name": "fundacao_permissoes_funcionais",
+          "version": "20261210055940"
+        },
+        {
+          "name": "catalogo_permissoes_funcionais",
+          "version": "20261210060216"
+        },
+        {
+          "name": "validar_dependencias_permissoes_funcionais",
+          "version": "20261210060240"
+        },
+        {
+          "name": "atualizar_metadados_d013_catalogo_permissoes",
+          "version": "20261210060308"
+        },
+        {
+          "name": "usuarios_role_status_search_path_compativel",
+          "version": "20261210093507"
+        }
+      ]
+    },
+    "projectStatus": "ACTIVE_HEALTHY"
+  },
+  "runtimeMonitor": {
+    "observedUTC": "2026-12-10 12:01:56 UTC",
+    "levels": [
+      "error",
+      "fatal"
+    ],
+    "since": "15m",
+    "group_by": "requestPath",
+    "limit": 25,
+    "result": "zero grupos retornados",
+    "continuousObservation": false,
+    "note": "Coleta amostral; nao e observacao continua15min."
+  },
+  "rollback": {
+    "deployment": "dpl_3Rai1JMgpD8b37eKUPimi5VQHE7o",
+    "source": "52039856e980b9c802c59336bd0802935cf8a7ff",
+    "ready": true,
+    "browserExistingAuthorizedAccount": true,
+    "instantRollbackEnabled": true,
+    "actionNotClicked": true,
+    "executed": false,
+    "noDatabaseRestoreNeeded": true,
+    "mcpSpecificRollbackListing": "403 anterior; nao repetida; CLIsemLogin; alternativaUIconferida"
+  },
+  "activation": {
+    "matrixApplied": false,
+    "functionalGrantsApplied": 0,
+    "realUserRoleStatusChangedByAgent": 0
+  },
+  "limits": [
+    "Sem email/reset positivo real ou alteracao de senha; elegibilidadepositiva/provider emtestesautomatizados",
+    "Sem fixture/identidade/harnessDEVpublicado",
+    "Sem alteracaoSQL/cron/webhook/whitelist/matriz",
+    "Logs brutos legados dohelperResend nao alterados porA3"
+  ],
+  "qaProof": "verificacoes-release-a3-d026.json",
+  "extendedMonitor": {
+    "observedUTC": "2026-12-10 12:51:16 UTC",
+    "deploymentState": "READY",
+    "source": "51b41f142fcc04633a2c56b076c202784bffe96a",
+    "canonicalAliasConfirmed": true,
+    "deploymentAgeOverMinutes": 50,
+    "levels": [
+      "error",
+      "fatal"
+    ],
+    "since": "15m",
+    "group_by": "requestPath",
+    "limit": 25,
+    "result": "zero grupos retornados",
+    "continuousObservation": false
+  },
+  "readOnlyFollowups": [
+    {
+      "checkedAtUTC": "2026-12-10T16:33:57.412Z",
+      "kind": "read_only_followup_sem_nova_publicacao",
+      "deployment": {
+        "id": "dpl_3Y8zitYQiJPRXGJGgEgjTfUjRZBv",
+        "url": "lebebe-pekehp7ia-lebebes-projects.vercel.app",
+        "state": "READY",
+        "target": "production",
+        "alias": [
+          "lebebe.cloud",
+          "lebebe-app.vercel.app",
+          "lebebe-app-lebebes-projects.vercel.app",
+          "lebebe-app-git-main-lebebes-projects.vercel.app"
+        ],
+        "meta": {
+          "githubCommitSha": "51b41f142fcc04633a2c56b076c202784bffe96a",
+          "githubCommitRef": "main"
+        }
+      },
+      "githubMain": "51b41f142fcc04633a2c56b076c202784bffe96a",
+      "runtime": {
+        "environment": "production",
+        "deploymentId": "dpl_3Y8zitYQiJPRXGJGgEgjTfUjRZBv",
+        "level": [
+          "error",
+          "fatal"
+        ],
+        "since": "15m",
+        "group_by": "level",
+        "response": "## Runtime Log Counts\n\n**Project:** prj_2FG9ZqbGLBU4ffzFZIWPIfdefEIJ\n**Grouped by:** level\n**Showing:** Top 25 groups by log count; this may omit other groups.\n\n| level | count |\n|---|---|",
+        "returnedGroups": 0,
+        "limit": "Amostra agrupada; nao prova ausencia global/continua de falhas."
+      },
+      "branchDeploymentBlockConfirmed": true
+    }
+  ]
+}

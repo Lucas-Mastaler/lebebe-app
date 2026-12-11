@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { requireModuleAccess } from '@/lib/auth/module-access'
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor'
 import { editarConfigDb } from '@/lib/procurar-datas/config-db'
 import { validarValorConfig } from '@/lib/procurar-datas/validar-config'
 import { CHAVES_EDITAVEIS_FASE3 } from '@/lib/procurar-datas/chaves-editaveis'
@@ -36,6 +37,8 @@ export async function PATCH(
     if (!auth.ok) {
       return auth.response
     }
+    const negada = await exigirCapacidade(auth, 'configuracoes_procurar_datas.editar')
+    if (negada) return negada
 
     // 1. Decodificar chave da URL
     const { chave: chaveParam } = await params

@@ -820,9 +820,10 @@ export class RepositorioPedidosPersonalizados {
     pedidoId: string,
     unidadeIds: readonly string[],
     usuarioId?: string,
-    opcoes: { incluirCusto?: boolean } = {},
+    opcoes: { incluirCusto?: boolean; incluirAnexos?: boolean } = {},
   ): Promise<ResultadoBanco<{ pedido: unknown; tapetes: unknown[]; itens: unknown[]; decorisiItens: unknown[]; cotacaoDecorisi: unknown; historico: unknown[]; observacoes: unknown[]; produtoSgi: IntegracaoProdutoSgiRow | null } | null>> {
     const incluirCusto = opcoes.incluirCusto !== false
+    const incluirAnexos = opcoes.incluirAnexos !== false
     if (unidadeIds.length === 0) return { data: null, error: null }
     const { data: pedido, error: pedidoError } = await this.supabase
       .from('pedidos_personalizados_pedidos')
@@ -874,8 +875,8 @@ export class RepositorioPedidosPersonalizados {
           id, ordem, tipo, classificacao, referencia_pf, descricao, observacoes,
           layout_alteracoes, snapshot_comercial,
           referencia:pedidos_personalizados_decorisi_referencias!pedidos_personalizados_decorisi_itens_referencia_db_id_fkey(referencia),
-          medidas:pedidos_personalizados_decorisi_medidas(id, ordem, ambiente, largura_cm, altura_cm),
-          anexos:pedidos_personalizados_decorisi_anexos(id, slot, nome_original, mime_type, tamanho_bytes, created_at)
+          medidas:pedidos_personalizados_decorisi_medidas(id, ordem, ambiente, largura_cm, altura_cm)
+          ${incluirAnexos ? ', anexos:pedidos_personalizados_decorisi_anexos(id, slot, nome_original, mime_type, tamanho_bytes, created_at)' : ''}
         `)
         .eq('pedido_id', pedidoId)
         .order('ordem', { ascending: true })
@@ -917,11 +918,11 @@ export class RepositorioPedidosPersonalizados {
           .select('tapete_id, ordem, cor:pedidos_personalizados_cores!pedidos_personalizados_tapete_cores_cor_id_fkey(id, numero, codigo, nome)')
           .in('tapete_id', tapeteIds)
           .order('ordem', { ascending: true }),
-        this.supabase
+        incluirAnexos ? this.supabase
           .from('pedidos_personalizados_anexos')
           .select('tapete_id, id, slot, nome_original, mime_type, tamanho_bytes, created_at')
           .in('tapete_id', tapeteIds)
-          .order('slot', { ascending: true }),
+          .order('slot', { ascending: true }) : Promise.resolve({ data: [], error: null }),
       ])
       const { data: coresData, error: coresError } = coresResult
       if (coresError) return { data: null, error: coresError }

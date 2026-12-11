@@ -2,6 +2,7 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { deveDesconectarPorHorario, getDataHojeBRT } from '@/lib/auth/auto-logout'
 import { laboratorioHabilitado } from '@/lib/auth/laboratorio-ambiente'
+import { consultarContinuidadeMiddleware } from '@/lib/auth/continuidade-middleware'
 
 type CookieToSet = {
   name: string
@@ -86,21 +87,36 @@ export async function middleware(request: NextRequest) {
       )
 
       if (deveDesconectar) {
-        const hojeBRT = getDataHojeBRT()
-        console.log(`[MIDDLEWARE-AUTO-LOGOUT] Desconectando ${user.email} - passou das 19h BRT (${hojeBRT}) e não foi desconectado hoje`)
+        const continuidade = await consultarContinuidadeMiddleware(request.method, request.nextUrl.pathname, user, supabase.auth)
+        if (continuidade === 'indisponivel') {
+          const indisponivel = new NextResponse('Não foi possível confirmar o acesso temporal', { status: 503, headers: { 'Cache-Control': 'no-store' } })
+          // O SDK pode ter renovado a sessão antes da falha de leitura. Não
+          // perder esses cookies ao devolver 503 e exigir reconciliação.
+          response.cookies.getAll().forEach(cookie => indisponivel.cookies.set(cookie))
+          return indisponivel
+        }
+        if (continuidade === 'fora_do_escopo') {
+          const negada = new NextResponse('Fora do horário permitido para iniciar esta operação', { status: 403, headers: { 'Cache-Control': 'no-store' } })
+          response.cookies.getAll().forEach(cookie => negada.cookies.set(cookie))
+          return negada
+        }
+        if (continuidade !== 'permitido') {
+          const hojeBRT = getDataHojeBRT()
+          console.log(`[MIDDLEWARE-AUTO-LOGOUT] Desconectando ${user.email} - passou das 19h BRT (${hojeBRT}) e não foi desconectado hoje`)
 
-        await supabase.auth.signOut()
+          await supabase.auth.signOut()
 
-        const redirectResponse = NextResponse.redirect(new URL('/login?auto_logout=true', request.url))
-        // Cookie marca que o usuário já foi deslogado hoje — impede loop infinito
-        redirectResponse.cookies.set('auto_logout_date', hojeBRT, {
-          httpOnly: true,
-          secure: process.env.NODE_ENV === 'production',
-          sameSite: 'lax',
-          path: '/',
-          maxAge: 60 * 60 * 12, // 12h — expira automaticamente na manhã seguinte
-        })
-        return redirectResponse
+          const redirectResponse = NextResponse.redirect(new URL('/login?auto_logout=true', request.url))
+          // Cookie marca que o usuário já foi deslogado hoje — impede loop infinito
+          redirectResponse.cookies.set('auto_logout_date', hojeBRT, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: 'lax',
+            path: '/',
+            maxAge: 60 * 60 * 12, // 12h — expira automaticamente na manhã seguinte
+          })
+          return redirectResponse
+        }
       }
     }
 

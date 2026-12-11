@@ -4,11 +4,12 @@ import { createServiceClient } from '@/lib/supabase/service'
 import { createClient } from '@/lib/supabase/server'
 import { requireAuthenticatedUser } from './api-auth'
 import { requireSuperadminUsersAccess } from './superadmin-users-access'
+import { exigirCapacidadeUsuarios } from '@/lib/superadmin/permissoes-usuarios'
 import { enviarEmail } from '@/lib/email/resend'
 import { checkRateLimit } from '@/lib/ratelimit'
 import { NextRequest } from 'next/server'
-import { POST as logout } from '@/app/api/auth/logout/route'
 import { POST as recuperar } from '@/app/api/auth/recuperar-senha/route'
+import { POST as logout } from '@/app/api/auth/logout/route'
 import { PATCH as role } from '@/app/api/superadmin/usuarios/[id]/role/route'
 import { PATCH as status } from '@/app/api/superadmin/usuarios/[id]/status/route'
 import { POST as reenviar } from '@/app/api/superadmin/reenviar-convite/route'
@@ -20,16 +21,17 @@ vi.mock('@/lib/supabase/service', () => ({ createServiceClient: vi.fn() }))
 vi.mock('@/lib/supabase/server', () => ({ createClient: vi.fn() }))
 vi.mock('./api-auth', () => ({ requireAuthenticatedUser: vi.fn() }))
 vi.mock('./superadmin-users-access', () => ({ requireSuperadminUsersAccess: vi.fn(), SUPERADMIN_USUARIOS_MODULE_KEY: 'superadmin_usuarios' }))
+vi.mock('@/lib/superadmin/permissoes-usuarios', () => ({ exigirCapacidadeUsuarios: vi.fn() }))
 vi.mock('@/lib/email/resend', () => ({ enviarEmail: vi.fn(), gerarHtmlConvite: () => '<p>fixture</p>', gerarHtmlResetSenha: () => '<p>fixture reset</p>' }))
-vi.mock('@/lib/crypto/tokens', () => ({ gerarTokenConvite: () => 'fixture-sem-valor-real' }))
 vi.mock('@/lib/ratelimit', () => ({ checkRateLimit: vi.fn() }))
+vi.mock('@/lib/crypto/tokens', () => ({ gerarTokenConvite: () => 'fixture-sem-valor-real' }))
 const ator = 'ator-sintetico', alvo = { id: 'alvo-sintetico', email: 'alvo@example.invalid', role: 'user', ativo: true }
 const auth = () => ({ ok: true, allowedUser: { id: ator, role: 'superadmin' }, user: { email: 'ator@example.invalid' }, email: 'ator@example.invalid', acessoLimitadoUsuarios: false })
 const params = { params: Promise.resolve({ id: alvo.id }) }
 const req = (body: unknown) => new Request('http://localhost/api/fixture', { method: 'POST', body: JSON.stringify(body), headers: { origin: 'https://nao-confiavel.invalid', 'Content-Type': 'application/json' } })
 const reqRecuperacao = (body: unknown) => new NextRequest(req(body))
 const resultados: unknown[] = [], eventos: string[] = [], auditorias: Record<string, unknown>[] = []
-const getUser = vi.fn(), signOut = vi.fn(), fetchLocal = vi.fn(), generateLink = vi.fn(), rpc = vi.fn()
+const getUser = vi.fn(), signOut = vi.fn(), fetchLocal = vi.fn(), rpc = vi.fn(), generateLink = vi.fn()
 let erroAuditoria: { code: string; message: string } | null
 const from = vi.fn((tabela: string) => {
   if (tabela === 'auditoria_acessos') return { insert: vi.fn(async (linha: Record<string, unknown>) => { eventos.push('audit:' + linha.acao); auditorias.push(linha); return { error: erroAuditoria } }) }
@@ -46,14 +48,15 @@ beforeEach(() => {
   vi.stubEnv('AUDITORIA_INTERNAL_SECRET', 'fixture-sem-valor-real'); vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://redirect-sintetico.invalid')
   vi.stubEnv('LEBEBE_APP_URL', 'https://reset-canonical-fixture.invalid')
   vi.mocked(headers).mockResolvedValue(new Headers({ origin: 'https://nao-confiavel.invalid', 'x-forwarded-for': '192.0.2.10', 'user-agent': 'fixture-UA' }) as never)
-  generateLink.mockImplementation(async () => { eventos.push('generateLink'); return { data: { properties: { action_link: 'https://auth.invalid/fixture' } }, error: null } })
   rpc.mockImplementation(async (nome: string) => { eventos.push('rpc:' + nome); return { data: erroAuditoria ? null : { ok: true }, error: erroAuditoria } })
+  generateLink.mockImplementation(async () => { eventos.push('generateLink'); return { data: { properties: { action_link: 'https://auth.invalid/fixture' } }, error: null } })
   vi.mocked(createServiceClient).mockReturnValue({ from, rpc, auth: { admin: { generateLink } } } as never)
   getUser.mockResolvedValue({ data: { user: { email: 'sessao@example.invalid' } } })
   signOut.mockImplementation(async () => { eventos.push('signOut'); return { error: null } })
-  vi.mocked(createClient).mockResolvedValue({ from, auth: { getUser, signOut } } as never)
+  vi.mocked(createClient).mockResolvedValue({ auth: { getUser, signOut } } as never)
   vi.mocked(requireAuthenticatedUser).mockResolvedValue(auth() as never)
   vi.mocked(requireSuperadminUsersAccess).mockResolvedValue(auth() as never)
+  vi.mocked(exigirCapacidadeUsuarios).mockResolvedValue(null)
   vi.mocked(enviarEmail).mockImplementation(async () => { eventos.push('email'); return {} as never })
   vi.mocked(checkRateLimit).mockResolvedValue({ success: true, limit: 60, remaining: 59, reset: 0 })
 })

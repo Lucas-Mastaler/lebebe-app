@@ -44,6 +44,7 @@ import {
   podeCancelarPedido,
 } from '@/lib/pedidos-personalizados/status-fluxo'
 import { deveExibirCustoInterno } from '@/lib/auth/custo-interno'
+import type { ChavePermissao } from '@/lib/auth/permissoes-app'
 import { usePermissoes } from '@/lib/hooks/usePermissoes'
 import { TIPO_TAPETE_PARA_EXIBICAO } from '@/lib/pedidos-personalizados'
 import type { StatusPedidoPersonalizado } from '@/lib/pedidos-personalizados'
@@ -253,7 +254,7 @@ function BotaoAvancoStatus({
   disabled?: boolean
   className?: string
   variant?: 'primary' | 'secondary'
-  /** Regra de UI (não de acesso): esconde o botão para perfis que não operam as etapas pós-Venda Fechada — ver `permiteVerAvancoStatus`. A API/RPC não muda. */
+  /** Regra de etapa compartilhada com a API; não substitui os demais gates de acesso. */
   dispensaLayout?: boolean
   podeVer?: boolean
 }) {
@@ -313,16 +314,22 @@ function CampoAdministrativo({
 }
 
 export function GestaoPedidosPersonalizados() {
-  const { acessoTotal: acessoTotalPermissoes, perfilChave, loading: carregandoPermissoes, error: erroPermissoes } = usePermissoes()
-  const exibirCusto = deveExibirCustoInterno({
+  const { acessoTotal: acessoTotalPermissoes, perfilChave, capacidades, loading: carregandoPermissoes, error: erroPermissoes } = usePermissoes({ modulo: 'pedidos_personalizados_gestao', rota: '/pedidos-personalizados' })
+  const podeConsultar = !carregandoPermissoes && !erroPermissoes && capacidades['pedidos_personalizados_gestao.visualizar'] !== false
+  const podeCapacidade = (chave: ChavePermissao) => podeConsultar && capacidades[chave] !== false
+  const exibirCusto = podeCapacidade('financeiro.custos_visualizar') && deveExibirCustoInterno({
     loading: carregandoPermissoes,
     error: erroPermissoes,
     acessoTotal: acessoTotalPermissoes,
     perfilChave,
   })
+  const podeAlterarStatus = podeCapacidade('pedidos_personalizados.status_alterar')
+  const podeFecharDecorisi = podeCapacidade('pedidos_personalizados.decorisi_fechar')
   const podeVerAvancoStatus = useCallback(
-    (status: StatusPedidoPersonalizado) => permiteVerAvancoStatus(status, perfilChave, acessoTotalPermissoes),
-    [perfilChave, acessoTotalPermissoes]
+    (status: StatusPedidoPersonalizado, fornecedor?: string) =>
+      (status === 'RASCUNHO' && fornecedor === 'decorisi' ? podeFecharDecorisi : podeAlterarStatus)
+      && permiteVerAvancoStatus(status, perfilChave, acessoTotalPermissoes),
+    [perfilChave, acessoTotalPermissoes, podeAlterarStatus, podeFecharDecorisi]
   )
   const [opcoes, setOpcoes] = useState<OpcoesNovoPedido | null>(null)
   const [filtros, setFiltros] = useState<FiltrosGestao>(FILTROS_VAZIOS)
@@ -388,6 +395,7 @@ export function GestaoPedidosPersonalizados() {
   }, [])
 
   const carregarLista = useCallback(async (signal?: AbortSignal) => {
+    if (!podeConsultar) return
     setCarregando(true)
     setErro(null)
     try {
@@ -400,18 +408,19 @@ export function GestaoPedidosPersonalizados() {
     } finally {
       if (!signal?.aborted) setCarregando(false)
     }
-  }, [filtrosAplicados, pagina, registrarEstadoRenomeacao])
+  }, [filtrosAplicados, pagina, registrarEstadoRenomeacao, podeConsultar])
 
   useEffect(() => {
+    if (!podeConsultar) return
     void carregarOpcoesNovoPedido().then(setOpcoes).catch((error) => setErro(mensagemErroGestao(error)))
-  }, [])
+  }, [podeConsultar])
 
   useEffect(() => {
-    if (detalheInicialRef.current) return
+    if (!podeConsultar || detalheInicialRef.current) return
     detalheInicialRef.current = true
     const pedidoId = new URLSearchParams(window.location.search).get('pedidoId')
     if (pedidoId) void abrirDetalhe(pedidoId)
-  }, [])
+  }, [podeConsultar])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -420,6 +429,7 @@ export function GestaoPedidosPersonalizados() {
   }, [carregarLista])
 
   useEffect(() => {
+    if (!podeConsultar) return
     const listaPendente = resultado?.itens.some((item) => (
       item.produtoSgi?.status === 'PENDENTE'
       || item.produtoSgi?.status === 'PROCESSANDO'
@@ -466,9 +476,10 @@ export function GestaoPedidosPersonalizados() {
       setFormulario(detalheParaFormulario(pedido))
       if (detalhe.produtoSgi?.status !== 'CONCLUIDO' && pedido.produtoSgi?.status === 'CONCLUIDO') toast.success('Produto criado no SGI.')
     }, error => setErro(mensagemErroGestao(error)))
-  }, [resultado, detalhe, filtrosAplicados, pagina, editando, editandoProdutos, editandoAdministrativo, salvando, alterandoStatus, registrarEstadoRenomeacao])
+  }, [podeConsultar, resultado, detalhe, filtrosAplicados, pagina, editando, editandoProdutos, editandoAdministrativo, salvando, alterandoStatus, registrarEstadoRenomeacao])
 
   const carregarContagens = useCallback(async (signal?: AbortSignal) => {
+    if (!podeConsultar) return
     setCarregandoContagens(true)
     try {
       const dados = await contarPedidosGestaoPorStatus(filtrosAplicados, signal)
@@ -484,7 +495,7 @@ export function GestaoPedidosPersonalizados() {
     // porque o usuário trocou de chip.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    filtrosAplicados.cliente, filtrosAplicados.consultora, filtrosAplicados.numeroLancamento,
+    podeConsultar, filtrosAplicados.cliente, filtrosAplicados.consultora, filtrosAplicados.numeroLancamento,
     filtrosAplicados.unidade, filtrosAplicados.dataInicial, filtrosAplicados.dataFinal,
     filtrosAplicados.dataPedidoFornecedorInicial, filtrosAplicados.dataPedidoFornecedorFinal,
     filtrosAplicados.dataEntregaInicial, filtrosAplicados.dataEntregaFinal,
@@ -603,6 +614,7 @@ export function GestaoPedidosPersonalizados() {
   }
 
   async function salvarComercial() {
+    if (!podeCapacidade('pedidos_personalizados.comercial_editar')) { setErro('Acesso à operação não confirmado.'); return }
     if (!detalhe || !formulario || salvando) return
     if (errosComerciaisEdicao.length > 0) {
       toast.error('Revise os dados comerciais indicados.')
@@ -624,6 +636,7 @@ export function GestaoPedidosPersonalizados() {
   }
 
   async function salvarProdutos() {
+    if (!podeCapacidade('pedidos_personalizados.produtos_editar')) { setErro('Acesso à operação não confirmado.'); return }
     if (!detalhe || !formulario || salvando) return
     if (errosProdutosEdicao.length > 0) {
       toast.error('Revise os produtos indicados.')
@@ -645,6 +658,7 @@ export function GestaoPedidosPersonalizados() {
   }
 
   async function salvarAdministrativo() {
+    if (!podeCapacidade('pedidos_personalizados.administrativo_editar')) { setErro('Acesso à operação não confirmado.'); return }
     if (!detalhe || !administrativo || salvando) return
     const erros = validarAdministrativo(administrativo)
     setErrosAdministrativos(erros)
@@ -694,6 +708,7 @@ export function GestaoPedidosPersonalizados() {
    * CANCELADO e liga `modoCancelamento` para o modal renderizar a confirmação enxuta (sem o seletor Destino).
    */
   function abrirTransicao(destinoForcado?: 'CANCELADO') {
+    if (destinoForcado === 'CANCELADO' && !podeCapacidade('pedidos_personalizados.cancelar')) return
     if (!detalhe) return
     if (!destinoForcado && detalhe.fornecedor?.chave === 'decorisi' && detalhe.status === 'RASCUNHO') {
       void abrirFechamentoDecorisi(detalhe)
@@ -707,6 +722,7 @@ export function GestaoPedidosPersonalizados() {
   }
 
   async function abrirTransicaoPeloCard(id: string, destinoForcado?: 'CANCELADO') {
+    if (destinoForcado === 'CANCELADO' && !podeCapacidade('pedidos_personalizados.cancelar')) return
     if (carregandoDetalhe) return
     setTransicaoOrigemCard(true)
     setModoCancelamento(Boolean(destinoForcado))
@@ -755,6 +771,7 @@ export function GestaoPedidosPersonalizados() {
   }
 
   async function confirmarFechamentoDecorisi() {
+    if (!podeCapacidade('pedidos_personalizados.decorisi_fechar')) { setErro('Acesso à operação não confirmado.'); return }
     if (!detalhe || !cotacaoDecorisiFechamento || !/^\d{1,6}$/.test(numeroLancamentoDecorisi) || salvando) return
     setSalvando(true)
     try {
@@ -786,7 +803,9 @@ export function GestaoPedidosPersonalizados() {
   }
 
   async function confirmarTransicao() {
+    if (transicao.destino === 'CANCELADO' && !podeCapacidade('pedidos_personalizados.cancelar')) { setErro('Acesso ao cancelamento não confirmado.'); return }
     if (!detalhe || !transicao.destino || salvando || pendenciasTransicao.length > 0) return
+    if (transicao.destino !== 'CANCELADO' && !podeVerAvancoStatus(detalhe.status, detalhe.fornecedor?.chave)) { setErro('Acesso ao avanço de status não confirmado.'); return }
     setSalvando(true)
     try {
       await transicionarStatusGestao(detalhe.id, detalhe.version, {
@@ -830,6 +849,7 @@ export function GestaoPedidosPersonalizados() {
   }
 
   async function confirmarCriacaoProdutoSgi() {
+    if (!podeCapacidade('pedidos_personalizados.produto_sgi_solicitar')) { setErro('Acesso à operação não confirmado.'); return }
     if (!detalhe || solicitandoProdutoSgi) return
     setSolicitandoProdutoSgi(true)
     try {
@@ -854,6 +874,7 @@ export function GestaoPedidosPersonalizados() {
   }
 
   async function adicionarObservacao() {
+    if (!podeCapacidade('pedidos_personalizados.observacoes_criar')) { setErro('Acesso à operação não confirmado.'); return }
     if (!detalhe || enviandoObservacao || !textoObservacao.trim()) return
     setEnviandoObservacao(true)
     setErroObservacao(null)
@@ -896,6 +917,7 @@ export function GestaoPedidosPersonalizados() {
   }
 
   async function executarAnexo(tapete: TapeteDetalhe, slot: 1 | 2, tipo: 'upload' | 'substituicao' | 'remocao' | 'abertura', acao: () => Promise<void>) {
+    if (!podeCapacidade(tipo === 'abertura' ? 'pedidos_personalizados.anexos_visualizar' : 'pedidos_personalizados.anexos_gerenciar')) { setErro('Acesso aos anexos não confirmado.'); return }
     if (mutacaoRef.current) return
     mutacaoRef.current = true
     setOperacaoAnexo({ chaveLocal: tapete.id, slot, tipo })
@@ -946,6 +968,8 @@ export function GestaoPedidosPersonalizados() {
   }
 
   const totalContagens = contagens ? Object.values(contagens).reduce((soma, valor) => soma + valor, 0) : 0
+
+  if (erroPermissoes || capacidades['pedidos_personalizados_gestao.visualizar'] === false) return <Alert tone="danger">Acesso aos pedidos não confirmado.</Alert>
 
   return (
     <div className="space-y-5">
@@ -1050,7 +1074,7 @@ export function GestaoPedidosPersonalizados() {
                     </div>
                   )}
                   <div className="mt-auto flex flex-col gap-2">
-                    {deveExibirAcaoProdutoSgi(item) && (
+                    {podeCapacidade('pedidos_personalizados.produto_sgi_solicitar') && deveExibirAcaoProdutoSgi(item) && (
                         <Button
                           type="button"
                           className="min-h-11"
@@ -1071,12 +1095,12 @@ export function GestaoPedidosPersonalizados() {
                       disabled={carregandoDetalhe}
                       className="min-h-11 font-semibold shadow-sm"
                       onClick={() => void abrirTransicaoPeloCard(item.id)}
-                      podeVer={podeVerAvancoStatus(item.status)}
+                      podeVer={podeVerAvancoStatus(item.status, item.fornecedor?.chave)}
                     />
                     <BotaoCancelarPedido
                       status={item.status}
                       fornecedor={item.fornecedor}
-                      disabled={carregandoDetalhe}
+                      disabled={!podeCapacidade('pedidos_personalizados.cancelar') || carregandoDetalhe}
                       className="min-h-11"
                       onClick={() => void abrirTransicaoPeloCard(item.id, 'CANCELADO')}
                     />
@@ -1214,7 +1238,7 @@ export function GestaoPedidosPersonalizados() {
                     ))}
                   </ol>
                 )}
-                <div className="mt-4 space-y-2">
+                {podeCapacidade('pedidos_personalizados.observacoes_criar') && <div className="mt-4 space-y-2">
                   <Textarea
                     value={textoObservacao}
                     onChange={(evento) => setTextoObservacao(evento.target.value)}
@@ -1234,7 +1258,7 @@ export function GestaoPedidosPersonalizados() {
                       Adicionar observação
                     </Button>
                   </div>
-                </div>
+                </div>}
               </section>
 
               {editando ? (
@@ -1421,7 +1445,7 @@ export function GestaoPedidosPersonalizados() {
                       </section>
 
                       <div className="mt-6 border-t border-slate-200 pt-5">
-                        <AnexosTapete tapete={{ ...detalheParaFormulario(detalhe).tapetes.find((item) => item.tapeteId === tapete.id)!, anexos: tapete.anexos }} ordem={tapete.ordem} bloqueado={operacaoAnexo !== null} operacao={operacaoAnexo} errosPorSlot={{}} podeAdicionar={operacoesAnexoGestao(detalhe.status).adicionar} podeSubstituir={operacoesAnexoGestao(detalhe.status).substituir} podeRemover={operacoesAnexoGestao(detalhe.status).remover} onUpload={(slot, arquivo) => uploadGestao(tapete, slot, arquivo)} onAbrir={(anexo) => executarAnexo(tapete, anexo.slot, 'abertura', async () => { const { url } = await solicitarUrlAnexo(anexo.anexoId); window.open(url, '_blank', 'noopener,noreferrer') })} onSubstituir={(anexo, arquivo) => substituirGestao(tapete, anexo, arquivo)} onRemover={(anexo) => removerGestao(tapete, anexo)} />
+                        <AnexosTapete tapete={{ ...detalheParaFormulario(detalhe).tapetes.find((item) => item.tapeteId === tapete.id)!, anexos: tapete.anexos }} ordem={tapete.ordem} bloqueado={operacaoAnexo !== null} operacao={operacaoAnexo} errosPorSlot={{}} podeAdicionar={podeCapacidade('pedidos_personalizados.anexos_gerenciar') && operacoesAnexoGestao(detalhe.status).adicionar} podeSubstituir={podeCapacidade('pedidos_personalizados.anexos_gerenciar') && operacoesAnexoGestao(detalhe.status).substituir} podeRemover={podeCapacidade('pedidos_personalizados.anexos_gerenciar') && operacoesAnexoGestao(detalhe.status).remover} onUpload={(slot, arquivo) => uploadGestao(tapete, slot, arquivo)} onAbrir={(anexo) => executarAnexo(tapete, anexo.slot, 'abertura', async () => { const { url } = await solicitarUrlAnexo(anexo.anexoId); window.open(url, '_blank', 'noopener,noreferrer') })} onSubstituir={(anexo, arquivo) => substituirGestao(tapete, anexo, arquivo)} onRemover={(anexo) => removerGestao(tapete, anexo)} />
                       </div>
                     </Card>
                   ))}
@@ -1455,7 +1479,7 @@ export function GestaoPedidosPersonalizados() {
                 </>
               ) : (
                 <>
-                  {deveExibirAcaoProdutoSgi(detalhe) && (
+                  {podeCapacidade('pedidos_personalizados.produto_sgi_solicitar') && deveExibirAcaoProdutoSgi(detalhe) && (
                       <Button
                         type="button"
                         variant={detalhe.produtoSgi?.status === 'ERRO' || detalhe.produtoSgi?.statusRenomeacao === 'ERRO' ? 'destructive' : 'primary'}
@@ -1470,19 +1494,19 @@ export function GestaoPedidosPersonalizados() {
                             : <><ShoppingBag />Criar produto no SGI</>}
                       </Button>
                     )}
-                  {detalhe.fornecedor?.chave !== 'decorisi' && permiteEdicaoProdutos(detalhe.status) && (
+                  {podeCapacidade('pedidos_personalizados.produtos_editar') && detalhe.fornecedor?.chave !== 'decorisi' && permiteEdicaoProdutos(detalhe.status) && (
                     <Button type="button" variant="secondary" onClick={() => setEditandoProdutos(true)}><Pencil />Editar produtos</Button>
                   )}
                   {detalhe.fornecedor?.chave === 'decorisi' ? (
                     detalhe.status === 'RASCUNHO' && <Button asChild variant="secondary"><Link href={`/pedidos-personalizados/novo?decorisiPedido=${detalhe.id}`}><Pencil />Retomar rascunho</Link></Button>
                   ) : (
                     <>
-                      <Button type="button" disabled={!permiteEdicaoComercial(detalhe.status, detalhe.fornecedor?.chave === 'lebebe_exclusive' ? 'lebebe_exclusive' : 'moriah_tapetes')} onClick={() => setEditando(true)}><Pencil />Editar dados comerciais</Button>
-                      <Button type="button" variant="secondary" disabled={!permiteEdicaoAdministrativa(detalhe.status)} onClick={() => { setAdministrativo(detalheParaAdministrativo(detalhe)); setErrosAdministrativos({}); setConflitoAdministrativo(false); setEditandoAdministrativo(true) }}><Pencil />Editar dados administrativos</Button>
+                      <Button type="button" disabled={!podeCapacidade('pedidos_personalizados.comercial_editar') || !permiteEdicaoComercial(detalhe.status, detalhe.fornecedor?.chave === 'lebebe_exclusive' ? 'lebebe_exclusive' : 'moriah_tapetes')} onClick={() => setEditando(true)}><Pencil />Editar dados comerciais</Button>
+                      <Button type="button" variant="secondary" disabled={!podeCapacidade('pedidos_personalizados.administrativo_editar') || !permiteEdicaoAdministrativa(detalhe.status)} onClick={() => { setAdministrativo(detalheParaAdministrativo(detalhe)); setErrosAdministrativos({}); setConflitoAdministrativo(false); setEditandoAdministrativo(true) }}><Pencil />Editar dados administrativos</Button>
                     </>
                   )}
-                  <BotaoCancelarPedido status={detalhe.status} fornecedor={detalhe.fornecedor} onClick={() => abrirTransicao('CANCELADO')} />
-                  <BotaoAvancoStatus dispensaLayout={decorisiDispensaLayout(detalhe.decorisiItens ?? [])} status={detalhe.status} fornecedor={detalhe.fornecedor} onClick={() => abrirTransicao()} className="font-semibold shadow-sm" podeVer={podeVerAvancoStatus(detalhe.status)} />
+                  <BotaoCancelarPedido disabled={!podeCapacidade('pedidos_personalizados.cancelar')} status={detalhe.status} fornecedor={detalhe.fornecedor} onClick={() => abrirTransicao('CANCELADO')} />
+                  <BotaoAvancoStatus dispensaLayout={decorisiDispensaLayout(detalhe.decorisiItens ?? [])} status={detalhe.status} fornecedor={detalhe.fornecedor} onClick={() => abrirTransicao()} className="font-semibold shadow-sm" podeVer={podeVerAvancoStatus(detalhe.status, detalhe.fornecedor?.chave)} />
                 </>
               )}
               <Button type="button" variant="ghost" disabled={salvando} onClick={() => void recarregarDetalhe()}><RefreshCw />Recarregar</Button>
@@ -1491,7 +1515,7 @@ export function GestaoPedidosPersonalizados() {
         </DialogContent>
       </Dialog>
 
-      <Dialog open={fechandoDecorisi} onOpenChange={(aberto) => { if (!salvando) setFechandoDecorisi(aberto) }}>
+      <Dialog open={fechandoDecorisi && podeCapacidade('pedidos_personalizados.decorisi_fechar')} onOpenChange={(aberto) => { if (!salvando) setFechandoDecorisi(aberto) }}>
         <DialogContent className="max-w-lg">
           <DialogHeader title="Fechar venda Decorisi" description="A confirmação congela os preços, quantidades, referências e versão do cálculo." />
           <DialogBody className="space-y-4">
@@ -1503,7 +1527,7 @@ export function GestaoPedidosPersonalizados() {
         </DialogContent>
       </Dialog>
 
-      <Dialog open={confirmandoProdutoSgi} onOpenChange={(aberto) => {
+      <Dialog open={confirmandoProdutoSgi && podeCapacidade('pedidos_personalizados.produto_sgi_solicitar')} onOpenChange={(aberto) => {
         if (solicitandoProdutoSgi) return
         setConfirmandoProdutoSgi(aberto)
         if (!aberto && produtoSgiOrigemCard) {
@@ -1541,7 +1565,7 @@ export function GestaoPedidosPersonalizados() {
         </DialogContent>
       </Dialog>
 
-      <Dialog open={editandoAdministrativo} onOpenChange={(aberto) => { if (!aberto && !salvando) setEditandoAdministrativo(false) }}>
+      <Dialog open={editandoAdministrativo && podeCapacidade('pedidos_personalizados.administrativo_editar')} onOpenChange={(aberto) => { if (!aberto && !salvando) setEditandoAdministrativo(false) }}>
         <DialogContent className="max-h-[calc(100dvh-1rem)] !w-[calc(100vw-1rem)] max-w-3xl sm:max-h-[90vh] sm:!w-[90vw]">
           <DialogHeader
             title="Editar dados administrativos"
@@ -1583,7 +1607,7 @@ export function GestaoPedidosPersonalizados() {
         </DialogContent>
       </Dialog>
 
-      <Dialog open={alterandoStatus} onOpenChange={(aberto) => { if (!aberto && !salvando) fecharTransicao() }}>
+      <Dialog open={alterandoStatus && (!modoCancelamento || podeCapacidade('pedidos_personalizados.cancelar'))} onOpenChange={(aberto) => { if (!aberto && !salvando) fecharTransicao() }}>
         <DialogContent className="max-h-[calc(100dvh-1rem)] max-w-xl sm:max-h-[90vh]">
           {modoCancelamento ? (
             <>

@@ -1,0 +1,49 @@
+{
+  "data_operacional": "2026-12-09",
+  "pacote": "B1 DES-003",
+  "merge": "ad7ea5442574cb9f450aa64b9a6202e059e4637e",
+  "deployment": "dpl_A61C7KRPYj23b9m2tYq5rSNUpDKF",
+  "estado_mcp": "READY",
+  "ambiente": "production",
+  "alias_canonico": "lebebe.cloud",
+  "autenticacao": {
+    "origem": "Usuario concluiu login normal e devolveu controle do navegador explicitamente",
+    "sessao_legitima": true,
+    "bootstrap_tecnico": false,
+    "cookies_ou_credenciais_extraidos": false
+  },
+  "browser": {
+    "rota": "/inteligencia-comercial",
+    "periodo": ["2026-12-01", "2026-12-09"],
+    "consulta_filtrar_concluida": true,
+    "resultados": 142,
+    "linhas_visiveis_por_pagina": 20,
+    "pagina_inicial": 1,
+    "pagina_seguinte": 2,
+    "total_paginas": 8,
+    "rede_observada_cdp": { "rota": "/api/sgi/vendas", "status": 200, "tipo": "Fetch", "operacao": "paginacao" },
+    "erros_console_observados": 0,
+    "erro_de_consulta_visivel": false,
+    "imagens_quebradas_observadas": 0,
+    "escritas_comerciais_sincronizacao_ia_ou_mensagens": false,
+    "captura_com_dados_pessoais_persistida": false
+  },
+  "monitoramento_mcp": {
+    "deployment_filtrado": true,
+    "ambiente": "production",
+    "janela": "15m",
+    "niveis": ["error", "fatal"],
+    "agrupamento": "requestPath",
+    "linhas_retornadas": 0,
+    "limite_grupos": 25
+  },
+  "regressao_relevante_identificada": false,
+  "rollback_executado": false,
+  "resultado": "Pos-check autenticado de B concluido nesta amostra; outros pacotes voltam a depender de seus gates proprios.",
+  "limites": [
+    "Uma sessao e consulta de leitura; nao valida todos os funcionarios, filas, crons ou integracoes.",
+    "Sem afirmacao de ganho de latencia PROD ou paridade exaustiva sobre dados reais.",
+    "Timeout pontual de inspecao Runtime.evaluate no browser; estado posterior e rede confirmaram consulta e paginacao concluidas. Nao foi erro do console do aplicativo.",
+    "Janela filtrada de logs e amostra; nao demonstra ausencia absoluta de incidentes."
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "candidate": {
+    "head": "22354eed2e46b3153b15c90a78aa5ec5dfb6d524",
+    "tree": "178b8c8c97460b70d659783481fcc2b7e9e5bc8f",
+    "base": "52039856e980b9c802c59336bd0802935cf8a7ff",
+    "branch": "codex/release-a3-canonica",
+    "pr": 13,
+    "files": [
+      {
+        "path": "src/app/api/auth/recuperar-senha/route.ts",
+        "sha256GitLF": "a13b7b59c593219b521e5f1c9ab602d9124d528fd1d107cee3d3206a04c3da81"
+      },
+      {
+        "path": "src/app/api/auth/recuperar-senha/route.test.ts",
+        "sha256GitLF": "fecc29c9d98653acbb0814e25a6cadc701ba0590721d2bde81decdc53d31d5fa"
+      },
+      {
+        "path": "src/lib/auth/auditoria-callers.test.ts",
+        "sha256GitLF": "6f524e98e7c11cec577990f47018992bb58f212b5d1e95c2c4647f3c96550260"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "geral",
+      "exit": 0,
+      "log": ".env.a3-a7-geral.log"
+    },
+    {
+      "name": "lint",
+      "exit": 0,
+      "log": ".env.a3-a7-lint.log"
+    },
+    {
+      "name": "typecheck",
+      "exit": 0,
+      "log": ".env.a3-a7-typecheck.log"
+    },
+    {
+      "name": "build",
+      "exit": 0,
+      "log": ".env.a3-a7-build.log"
+    }
+  ],
+  "tests": {
+    "passed": 4835,
+    "failed": 0,
+    "skipped": 8,
+    "files": 329,
+    "focalIncluded": {
+      "passed": 122,
+      "failed": 0,
+      "files": 3
+    }
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 60,
+    "baselineWarnings": 60
+  },
+  "typescript": 0,
+  "build": 0,
+  "sqlRuntime": "PostgreSQL17.5/PGlite; sem migration nova",
+  "dependencies": {
+    "sameLockAsProduction": true,
+    "lockSha256GitLF": "d507cadf5aef4e1e61985a7242dda1540903cf345f79826987051f05d09ce97a",
+    "triageReference": "verificacoes-dependencias-a3-a7-d026.json",
+    "productionCritical": 0,
+    "productionHigh": 8,
+    "productionModerate": 9
+  },
+  "peer": {
+    "readOnly": true,
+    "blockingFindings": 0,
+    "unchangedNonRecoveryDeclarations": 12,
+    "A7HttpTestsIntact": true
+  },
+  "configuration": {
+    "LEBEBE_APP_URL": {
+      "value": "https://lebebe.cloud",
+      "environment": "Production",
+      "source": "confirmacao explicita do usuario"
+    },
+    "authSiteUrl": "https://lebebe.cloud",
+    "allowedCallbacks": [
+      "https://lebebe.cloud/resetar-senha",
+      "https://lebebe.cloud/definir-senha"
+    ],
+    "rootUiRechecked": true,
+    "settingsChanged": false
+  },
+  "preview": {
+    "id": "dpl_GzYcT9nzRjg6d5TWdnn2gLDmJpcD",
+    "state": "READY",
+    "checks": "SUCCESS",
+    "url": "lebebe-m4e2vzv1d-lebebes-projects.vercel.app",
+    "http": {
+      "/login": 200,
+      "/recuperar-senha": 200,
+      "/resetar-senha": 200,
+      "/definir-senha": 200,
+      "/api/me/permissoes": 401,
+      "GET /api/auth/recuperar-senha": 405
+    }
+  },
+  "rollback": {
+    "deployment": "dpl_3Rai1JMgpD8b37eKUPimi5VQHE7o",
+    "source": "52039856e980b9c802c59336bd0802935cf8a7ff",
+    "noDatabaseChange": true,
+    "strategy": "retornar aplicativo A7 sem restaurar banco/dados",
+    "executed": false
+  },
+  "release": {
+    "state": "PUBLICADO_E_POS_CHECADO",
+    "published": true,
+    "pr": 13,
+    "merge": "51b41f142fcc04633a2c56b076c202784bffe96a",
+    "mergedAt": "2026-12-10T11:54:39Z",
+    "treeMatches": true,
+    "deployment": "dpl_3Y8zitYQiJPRXGJGgEgjTfUjRZBv",
+    "migrations": 0,
+    "postProof": "verificacoes-pos-publicacao-a3-d026.json"
+  },
+  "limits": [
+    "Sem email/reset real ou prova de entrega de provedor",
+    "Nenhuma mutacao de credencial/usuario em PROD",
+    "Uniformidade HTTP nao prova ausencia global de canais temporais",
+    "Logs brutos legados de helperResend nao alterados por este pacote",
+    "Nao transportar fixtures/infraDEV/outras featuresPR4"
+  ]
+}

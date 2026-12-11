@@ -1,3 +1,4 @@
+import { exigirPermissaoRecebimento } from '@/lib/recebimento/permissoes-servidor'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
@@ -6,8 +7,10 @@ import { validateMaticUser } from '@/lib/auth/matic-auth'
 export async function POST(request: NextRequest) {
   const auth = await validateMaticUser()
   if (!auth.authorized) {
-    return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
+    return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
   }
+  const negativa = await exigirPermissaoRecebimento('recebimento.divergencias_gerenciar','/recebimento')
+  if (negativa) return negativa
 
   const body = await request.json().catch(() => ({}))
   const { problema_ids } = body

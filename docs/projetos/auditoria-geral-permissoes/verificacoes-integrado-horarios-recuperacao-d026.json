@@ -1,0 +1,127 @@
+{
+  "source": "941c340f50d00164c73f3167315261ed50c60ffc",
+  "checks": [
+    {
+      "name": "geral",
+      "exit": 0,
+      "log": ".env.d026-horarios-recuperacao-geral.log"
+    },
+    {
+      "name": "lint",
+      "exit": 0,
+      "log": ".env.d026-horarios-recuperacao-lint.log"
+    },
+    {
+      "name": "typecheck",
+      "exit": 0,
+      "log": ".env.d026-horarios-recuperacao-typecheck.log"
+    },
+    {
+      "name": "build",
+      "exit": 0,
+      "log": ".env.d026-horarios-recuperacao-build.log"
+    }
+  ],
+  "geral": {
+    "passed": 6316,
+    "failed": 0,
+    "skipped": 8,
+    "files": 397,
+    "skips": [
+      {
+        "file": "src\\lib\\atendimento-automatico\\consulta-datas-mere.test.ts",
+        "test": "consulta-datas-mere resolve coordenadas por CEP + numero e nao tenta outras estrategias"
+      },
+      {
+        "file": "src\\lib\\atendimento-automatico\\consulta-datas-mere.test.ts",
+        "test": "consulta-datas-mere usa endereco completo quando CEP + numero nao encontra"
+      },
+      {
+        "file": "src\\lib\\atendimento-automatico\\consulta-datas-mere.test.ts",
+        "test": "consulta-datas-mere usa logradouro + numero + cidade + UF quando endereco completo nao encontra"
+      },
+      {
+        "file": "src\\lib\\atendimento-automatico\\consulta-datas-mere.test.ts",
+        "test": "consulta-datas-mere nao escolhe aleatoriamente quando CEP retorna multiplos candidatos"
+      },
+      {
+        "file": "src\\lib\\atendimento-automatico\\consulta-datas-mere.test.ts",
+        "test": "consulta-datas-mere rejeita lat/lng invalidos do geo_cache"
+      },
+      {
+        "file": "src\\lib\\atendimento-automatico\\consulta-datas-mere.test.ts",
+        "test": "consulta-datas-mere retorna geo_cache_nao_resolvido quando nenhuma estrategia encontra"
+      },
+      {
+        "file": "src\\lib\\google\\drive-xml.integration.test.ts",
+        "test": "Drive real: grava, verifica bytes, repete e reconhece FEITO sem duplicar"
+      },
+      {
+        "file": "src\\lib\\recebimento\\dfe-limites.integration.test.ts",
+        "test": "Lua em Redis real isolado bloqueia concorrência, repetições, 21ª consulta e CNPJ bloqueado"
+      }
+    ]
+  },
+  "runtimeSQL": "C:/workspace/permissoes-pg17-d026/runtime/package/dist/index.js; PG17.5 verificado pelo probe; inclui suites SQL da branch",
+  "lint": {
+    "errors": 0,
+    "warnings": 59
+  },
+  "artifacts": [
+    {
+      "file": ".env.d026-horarios-recuperacao-qa.json",
+      "sha256": "f103d17a8188d492b3292bd9734dd1a38772004181a68ad6f14d338e9fb627df",
+      "bytes": 597
+    },
+    {
+      "file": ".env.d026-horarios-recuperacao-geral.json",
+      "sha256": "30d5cbea856e7b15852fc26c2c22727787d3cf350e59521fa4dc26fdf30706f8",
+      "bytes": 2304064
+    },
+    {
+      "file": ".env.d026-horarios-recuperacao-geral.log",
+      "sha256": "20e6c4f616c5879b6fedf1a91a1411b0cc088be19a33a56b6f8ab185ff85e3ac",
+      "bytes": 282
+    },
+    {
+      "file": ".env.d026-horarios-recuperacao-lint.json",
+      "sha256": "1df1902c04a5ca2bfbaeb4c74e8ef30e9937d8e677aaff9d5fe360d75d9c3dd2",
+      "bytes": 1297265
+    },
+    {
+      "file": ".env.d026-horarios-recuperacao-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": ".env.d026-horarios-recuperacao-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": ".env.d026-horarios-recuperacao-build.log",
+      "sha256": "a3bc6dd6867c34f949bdafe9e0dc80b1d083d60a3828b55f1ed6d08f5aa31cbe",
+      "bytes": 27054
+    }
+  ],
+  "alteracaoPosterior": {
+    "source": "609c2f671",
+    "onlyTwoFiles": [
+      "supabase/migrations/20261210070104_usuarios_role_status_search_path_compativel.sql",
+      "src/lib/superadmin/role-status-search-path-sql.test.ts"
+    ],
+    "sqlCasosFocais": 37,
+    "failed": 0,
+    "skipped": 0,
+    "appRuntimeUnchanged": true,
+    "generalNotRepeatedOrSummed": true,
+    "typescriptEscopado": 0,
+    "lintEscopado": 0
+  },
+  "limites": [
+    "Nenhuma ativacao/concessao/operacao comercial real por esses checks.",
+    "API/SSR/HTTP de fixture nao equivalem a Auth ou homologacao comercial real.",
+    "A7 ainda nao publicado; nova migration somente DEV.",
+    "42Node do checkpoint anterior em codigo de politica/geracao preservado, sem alegar nova execucao."
+  ]
+}

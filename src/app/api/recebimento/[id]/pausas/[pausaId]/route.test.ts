@@ -1,81 +1,32 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { PATCH } from './route'
-import { validateMaticUser } from '@/lib/auth/matic-auth'
-import { createClient } from '@/lib/supabase/server'
-import { aplicarDecisaoPausa } from '@/lib/recebimento/pausas-revisao'
+import {beforeEach,afterEach,it,expect,vi} from 'vitest'
+import {PATCH} from './route'
+import {validateMaticUser} from '@/lib/auth/matic-auth'
+import {createClient} from '@/lib/supabase/server'
+import {exigirPermissaoRecebimento} from '@/lib/recebimento/permissoes-servidor'
+const rpc=vi.fn(),from=vi.fn()
+vi.mock('@/lib/auth/matic-auth',()=>({validateMaticUser:vi.fn()}))
+vi.mock('@/lib/supabase/server',()=>({createClient:vi.fn()}))
+vi.mock('@/lib/recebimento/permissoes-servidor',()=>({exigirPermissaoRecebimento:vi.fn()}))
+const id='00000000-0000-4000-8000-000000000001',pausaId='00000000-0000-4000-8000-000000000002',data={id:pausaId,recebimento_id:id,status:'revisado',decisao:'trabalhando'}
+const call=(body:unknown)=>PATCH(new Request('https://example.invalid',{method:'PATCH',body:JSON.stringify(body)}) as never,{params:Promise.resolve({id,pausaId})})
+beforeEach(()=>{vi.resetAllMocks();vi.mocked(validateMaticUser).mockResolvedValue({authorized:true,email:'fixture@example.invalid'});vi.mocked(exigirPermissaoRecebimento).mockResolvedValue(null);vi.mocked(createClient).mockResolvedValue({rpc,from} as never);rpc.mockResolvedValue({data,error:null});vi.spyOn(console,'log').mockImplementation(()=>{});vi.spyOn(console,'error').mockImplementation(()=>{})})
+afterEach(()=>vi.restoreAllMocks())
+it.each(['trabalhando','pausado','editado'])('decisão%s sóRPC/pai+pausa soblock; nãoenviaagora/bodyextra',async decisao=>{const r=await call({decisao,agora:'FORGED',ator:'FORGED'});expect(r.status).toBe(200);expect(await r.json()).toEqual(data);expect(rpc).toHaveBeenCalledExactlyOnceWith('revisar_pausa_recebimento',{p_recebimento:id,p_pausa:pausaId,p_decisao:decisao,p_inicio:null,p_fim:null});expect(from).not.toHaveBeenCalled();expect(exigirPermissaoRecebimento).toHaveBeenCalledWith('recebimento.tempo_revisar','/recebimento/[id]')})
+it('formatos Date aceitos no legado são normalizados antesdoSQL sem usarinputcomoclock',async()=>{await call({decisao:'editado',periodo_trabalhado_inicio:'2026-12-10T15:00:00-03:00',periodo_trabalhado_fim:'2026-12-10T18:10:00.000Z'});expect(rpc).toHaveBeenCalledWith('revisar_pausa_recebimento',{p_recebimento:id,p_pausa:pausaId,p_decisao:'editado',p_inicio:'2026-12-10T18:00:00.000Z',p_fim:'2026-12-10T18:10:00.000Z'})})
+it.each([null,'',0])('inputfalsy%j continua ausente',async value=>{await call({decisao:'editado',periodo_trabalhado_inicio:value});expect(rpc.mock.calls[0][1].p_inicio).toBe(null)})
+it('inputDateinválido chega como marcador inválido, nunca p_agora',async()=>{await call({decisao:'editado',periodo_trabalhado_inicio:'bad'});expect(rpc.mock.calls[0][1].p_inicio).toBe('invalido')})
+it.each([['PT404','recebimento_ausente',404,'Recebimento não encontrado'],['PT400','recebimento_fechado',400,'Recebimento já está fechado'],['PT400','decisao_invalida',400,'Decisão inválida'],['PT400','pausa_ausente',400,'Pausa não encontrada.'],['PT400','inicio_ausente',400,'Informe o início do período trabalhado.'],['PT400','fim_ausente',400,'Informe o fim do período trabalhado.'],['PT400','inicio_invalido',400,'Início do período inválido.'],['PT400','fim_invalido',400,'Fim do período inválido.'],['PT400','ordem_invalida',400,'O fim precisa ser posterior ao início.'],['PT400','periodo_fora_janela',400,'O período informado precisa estar dentro da janela da pausa.']] as const)('RPC%s/%s preserva%d/mensagem',async(code,message,status,error)=>{rpc.mockResolvedValue({data:null,error:{code,message}});const r=await call({decisao:'editado'});expect(r.status).toBe(status);expect(await r.json()).toEqual({error})})
+it.each(['PT503','42501','23514','P0001'])('falha%s preserva errocontrolado400 semrawSQL',async code=>{rpc.mockResolvedValue({data:null,error:{code,message:'SECRET_SQL'}});const r=await call({decisao:'trabalhando'});expect(r.status).toBe(400);expect(await r.json()).toEqual({error:'Erro ao salvar a decisão.'})})
+it.each([null,[],{}, {...data,recebimento_id:'foreign'}])('zero/foreign/malformado%j não confirma',async value=>{rpc.mockResolvedValue({data:value,error:null});expect((await call({decisao:'trabalhando'})).status).toBe(400)})
+it.each([403,503])('Auth/cap negação%d semefeitos',async status=>{vi.mocked(validateMaticUser).mockResolvedValue({authorized:false,status:status as 403|503,message:'indisponivel'});expect((await call({decisao:'trabalhando'})).status).toBe(status);expect(exigirPermissaoRecebimento).not.toHaveBeenCalled();expect(createClient).not.toHaveBeenCalled();vi.mocked(validateMaticUser).mockResolvedValue({authorized:true});vi.mocked(exigirPermissaoRecebimento).mockResolvedValue(Response.json({message:'negado'},{status}) as never);expect((await call({decisao:'trabalhando'})).status).toBe(status);expect(rpc).not.toHaveBeenCalled()})
 
-vi.mock('@/lib/auth/matic-auth', () => ({ validateMaticUser: vi.fn() }))
-vi.mock('@/lib/supabase/server', () => ({ createClient: vi.fn() }))
-vi.mock('@/lib/recebimento/pausas-revisao', async (importOriginal) => {
-  const original = await importOriginal<typeof import('@/lib/recebimento/pausas-revisao')>()
-  return { ...original, aplicarDecisaoPausa: vi.fn() }
+it.each(['2026-12-10T18:00:00','December 10, 2026 18:00:00 GMT','2026-02-30T09:00:00Z',1796925600000])('parse JS legado %j precede qualquer interpretação PG',async value=>{
+ await call({decisao:'editado',periodo_trabalhado_inicio:value,periodo_trabalhado_fim:'2026-12-10T18:10:00Z'});expect(rpc.mock.calls[0][1].p_inicio).toBe(new Date(value).toISOString());expect(rpc.mock.calls[0][1].p_fim).toBe('2026-12-10T18:10:00.000Z')
 })
 
-function mockRecebimento(status: string) {
-  vi.mocked(createClient).mockResolvedValue({
-    from: vi.fn(() => ({
-      select: vi.fn(() => ({
-        eq: vi.fn(() => ({
-          single: vi.fn(() => Promise.resolve({ data: { status } })),
-        })),
-      })),
-    })),
-  } as never)
-}
-
-function requestBody(body: Record<string, unknown>) {
-  return new Request('https://example.com', { method: 'PATCH', body: JSON.stringify(body) }) as never
-}
-
-describe('PATCH /api/recebimento/[id]/pausas/[pausaId]', () => {
-  beforeEach(() => {
-    vi.clearAllMocks()
-    vi.mocked(validateMaticUser).mockResolvedValue({ authorized: true, email: 'teste@lebebe.com.br' } as never)
-  })
-
-  it('decisão válida (trabalhando): delega para aplicarDecisaoPausa e retorna 200', async () => {
-    mockRecebimento('aberto')
-    vi.mocked(aplicarDecisaoPausa).mockResolvedValue({ ok: true, pausa: { id: 'pausa-1', status: 'revisado' } as never })
-
-    const response = await PATCH(requestBody({ decisao: 'trabalhando' }), { params: Promise.resolve({ id: 'rec-1', pausaId: 'pausa-1' }) })
-
-    expect(response.status).toBe(200)
-    expect(aplicarDecisaoPausa).toHaveBeenCalledWith(expect.anything(), 'rec-1', 'pausa-1', {
-      decisao: 'trabalhando',
-      periodoInicio: undefined,
-      periodoFim: undefined,
-    })
-  })
-
-  it('decisão inválida (string arbitrária): rejeita sem chamar aplicarDecisaoPausa', async () => {
-    mockRecebimento('aberto')
-
-    const response = await PATCH(requestBody({ decisao: 'qualquer-coisa' }), { params: Promise.resolve({ id: 'rec-1', pausaId: 'pausa-1' }) })
-
-    expect(response.status).toBe(400)
-    expect(aplicarDecisaoPausa).not.toHaveBeenCalled()
-  })
-
-  it('propaga erro de validação (ex.: período fora da janela) como 400', async () => {
-    mockRecebimento('aberto')
-    vi.mocked(aplicarDecisaoPausa).mockResolvedValue({ ok: false, erro: 'O período informado precisa estar dentro da janela da pausa.' })
-
-    const response = await PATCH(
-      requestBody({ decisao: 'editado', periodo_trabalhado_inicio: '2026-01-01T09:00:00Z', periodo_trabalhado_fim: '2026-01-01T10:00:00Z' }),
-      { params: Promise.resolve({ id: 'rec-1', pausaId: 'pausa-1' }) }
-    )
-    const body = await response.json()
-
-    expect(response.status).toBe(400)
-    expect(body.error).toMatch(/dentro da janela/)
-  })
-
-  it('recebimento já fechado: rejeita antes de chamar aplicarDecisaoPausa', async () => {
-    mockRecebimento('fechado')
-
-    const response = await PATCH(requestBody({ decisao: 'trabalhando' }), { params: Promise.resolve({ id: 'rec-1', pausaId: 'pausa-1' }) })
-
-    expect(response.status).toBe(400)
-    expect(aplicarDecisaoPausa).not.toHaveBeenCalled()
-  })
+it('UUIDs comletrasMAIÚSCULAS retornam sucesso da linha12canonical, sem400póscommit',async()=>{
+ const rec='abcdefab-abcd-4abc-8def-abcdefabcdea',pause='abcdefab-abcd-4abc-8def-abcdefabcdeb';const row={id:pause,recebimento_id:rec,ultima_atividade:'2026-12-10T18:00Z',inicio_pausa:'2026-12-10T18:05Z',fim_pausa:'2026-12-10T18:20Z',duracao_pausa_segundos:900,status:'revisado',decisao:'trabalhando',periodo_trabalhado_inicio:null,periodo_trabalhado_fim:null,created_at:'2026-12-10T18:20Z',updated_at:'2026-12-10T18:21Z'};rpc.mockResolvedValue({data:row,error:null});const r=await PATCH(new Request('https://example.invalid',{method:'PATCH',body:JSON.stringify({decisao:'trabalhando'})}) as never,{params:Promise.resolve({id:rec.toUpperCase(),pausaId:pause.toUpperCase()})});expect(r.status).toBe(200);expect(await r.json()).toEqual(row);expect(rpc.mock.calls[0][1]).toMatchObject({p_recebimento:rec,p_pausa:pause});expect(Object.keys(row)).toHaveLength(12)
+})
+it.each([['bad','bad','invalid','PT404','recebimento_ausente',404], [id,'bad','trabalhando','PT400','pausa_ausente',400], [id,'bad','invalid','PT400','decisao_invalida',400], [id,'bad','invalid','PT400','recebimento_fechado',400]] as const)('IDsmalformados mantêm decisão noDB/ordem%s/%s/%s/%s/%s',async(rec,pause,decisao,code,message,status)=>{
+ rpc.mockResolvedValue({data:null,error:{code,message}});const r=await PATCH(new Request('https://example.invalid',{method:'PATCH',body:JSON.stringify({decisao})}) as never,{params:Promise.resolve({id:rec,pausaId:pause})});expect(r.status).toBe(status);expect(rpc.mock.calls[0][1]).toMatchObject({p_recebimento:rec==='bad'?null:id,p_pausa:null,p_decisao:decisao})
 })

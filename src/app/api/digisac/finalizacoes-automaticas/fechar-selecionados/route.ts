@@ -1,3 +1,4 @@
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor'
 import { NextRequest, NextResponse } from 'next/server';
 import { requireModuleAccess } from '@/lib/auth/module-access';
 import { createServiceClient } from '@/lib/supabase/service';
@@ -37,6 +38,9 @@ interface ItemIgnorado {
 export async function POST(request: NextRequest) {
   const auth = await requireModuleAccess('digisac_finalizacoes_automaticas');
   if (!auth.ok) return auth.response;
+
+  const negada = await exigirCapacidade(auth, 'digisac_finalizacoes_automaticas.fechar_lote')
+  if (negada) return negada
 
   console.log('[FECHAR-SELECIONADOS] Inicio.');
 

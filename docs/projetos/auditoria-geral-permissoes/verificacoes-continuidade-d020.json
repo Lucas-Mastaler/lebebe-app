@@ -1,0 +1,93 @@
+{
+  "data": "2026-12-09",
+  "codigo_sha": "767557a15001febb6060bcfef4108258ab109224",
+  "base_sha": "ff6f5eed176b1f6f72208860847a960bfa6b38ca",
+  "vitest": {
+    "success": true,
+    "numTotalTests": 4805,
+    "numPassedTests": 4797,
+    "numFailedTests": 0,
+    "numPendingTests": 8
+  },
+  "lint": {
+    "erros": 0,
+    "avisos_preexistentes": 60
+  },
+  "build": {
+    "exit_code": 0,
+    "typescript_incluido": true,
+    "sequencial_sem_dev_simultaneo": true
+  },
+  "node": {
+    "aprovados": 12,
+    "falhas": 0
+  },
+  "auth_real_sintetico": {
+    "anonimo": 401,
+    "usuario_comum": 403,
+    "dependencia_invalida": 422,
+    "concorrencia": [
+      200,
+      409
+    ],
+    "persistencia_auditoria_revogacao": true,
+    "handlers_hub_digisac_negados": 22,
+    "rls_linhas_antes_concedido_revogado": [
+      0,
+      1,
+      0
+    ]
+  },
+  "browser": {
+    "promocoes": "Auth DEV real; leitor desktop/mobile sem CRUD; upload nao executado",
+    "observacoes": "componente real com fixture HTTP local; 403 preserva/200 remove; desktop/mobile",
+    "erros_pagina": 0
+  },
+  "desempenho": {
+    "permissoes": "duas consultas independentes no codigo anterior; um GET Inicio/Sidebar observado no browser",
+    "polling_hub_relogio_controlado": {
+      "chamadas_10min_visivel_incluindo_inicial": 11,
+      "adicionais_10min_oculto": 0,
+      "retomada": 1
+    },
+    "latencia_percentual_medido": false
+  },
+  "dev": {
+    "project_ref": "lwsahhiivxewvwlctppx",
+    "modos": {
+      "legado": 26
+    },
+    "constraint_aplicacao_preservada": true,
+    "reservas": 0,
+    "grants_funcionais": 0,
+    "excecoes_funcionais": 0,
+    "versoes": 0,
+    "auditoria": 0,
+    "perfis_sinteticos": 0,
+    "auth_sintetico": 0,
+    "quarentena_usuarios_permitidos": 1,
+    "quarentena_com_auth": 0,
+    "sgi_hash_antes_depois": "752d52c6d9c43f75d87a6fd3cc7fdbc7",
+    "escopo_local_expirado": true,
+    "migrations_remotas": [
+      "20261209195157",
+      "20261209200740",
+      "20261209201702",
+      "20261209203752"
+    ]
+  },
+  "prod": {
+    "escritas": false,
+    "deploy": false,
+    "ativacao": false
+  },
+  "limites": [
+    "8 testes nao executados",
+    "Provedores externos positivos e Storage CRUD completo pendentes",
+    "SGI/Prancheta/Pedidos DEV requerem contratos proprios",
+    "Matic CON-003 a CON-006/012",
+    "D-004/D-013/D-007, whitelist, custos e dependencias pendentes",
+    "Restore nativo e rollback comercial nao ensaiados",
+    "Trigger do ultimo superadmin impede excluir fixture em quarentena; nao contornado"
+  ]
+}

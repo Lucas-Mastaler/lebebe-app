@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { requireModuleAccess } from '@/lib/auth/module-access'
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor'
 import { lerConfiguracoesProcurarDatas, ConfigSecoes, ConfigItem } from '@/lib/procurar-datas/sheets-config'
 import { buscarConfigsDb } from '@/lib/procurar-datas/config-db'
 
@@ -58,6 +59,8 @@ export async function GET() {
     if (!auth.ok) {
       return auth.response
     }
+    const negada = await exigirCapacidade(auth, 'configuracoes_procurar_datas.visualizar')
+    if (negada) return negada
 
     console.log(`[CONFIG PROCURAR-DATAS] Acesso autorizado para: ${auth.email}`)
 

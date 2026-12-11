@@ -29,9 +29,8 @@ async function criarClienteSheets() {
     const { credentials } = await oauth2Client.refreshAccessToken();
     oauth2Client.setCredentials(credentials);
     console.log("[SHEETS SERVICE] ✓ Access token obtido com sucesso");
-  } catch (error: unknown) {
-    const errorMessage = error instanceof Error ? error.message : String(error);
-    console.error("[SHEETS SERVICE] ❌ Erro ao fazer refresh do access_token:", errorMessage);
+  } catch {
+    console.error("[SHEETS SERVICE] Falha ao renovar autenticação OAuth");
     throw new Error("Falha ao renovar access token. Verifique o refresh_token.");
   }
 
@@ -104,7 +103,6 @@ export async function enviarRecebimentoParaPlanilha(
 
   console.log('[SHEETS SERVICE] Iniciando envio para Google Sheets...');
   console.log('[SHEETS SERVICE] Spreadsheet ID:', spreadsheetId);
-  console.log('[SHEETS SERVICE] Dados:', JSON.stringify(dados, null, 2));
 
   try {
     const sheets = await criarClienteSheets();
@@ -132,7 +130,7 @@ export async function enviarRecebimentoParaPlanilha(
             },
           ],
         },
-      });
+      }, { retry: false });
 
       // Adicionar cabeçalhos
       await sheets.spreadsheets.values.update({
@@ -142,7 +140,7 @@ export async function enviarRecebimentoParaPlanilha(
         requestBody: {
           values: [HEADERS],
         },
-      });
+      }, { retry: false });
 
       console.log(`[SHEETS SERVICE] ✓ Aba '${SHEET_NAME}' criada com cabeçalhos`);
     }
@@ -173,22 +171,24 @@ export async function enviarRecebimentoParaPlanilha(
       requestBody: {
         values: [row],
       },
-    });
+    }, { retry: false });
+
+    // HTTP sem ACK da linha não confirma o efeito. Não repetir append: o
+    // provedor pode ter persistido antes de perder/degradar a resposta.
+    const updates = appendResult.data.updates;
+    if (appendResult.data.spreadsheetId !== spreadsheetId || updates?.updatedRows !== 1
+      || typeof updates.updatedRange !== 'string'
+      || !/^(?:'Recebimentos'|Recebimentos)![A-Z]+([1-9]\d*)(?::[A-Z]+\1)?$/.test(updates.updatedRange)) {
+      return { sucesso: false, erro: 'Envio não confirmado. Consulte a planilha antes de tentar novamente.' };
+    }
 
     console.log('[SHEETS SERVICE] ✓ Dados enviados com sucesso para a planilha');
     console.log('[SHEETS SERVICE] Range atualizado:', appendResult.data.updates?.updatedRange);
 
     return { sucesso: true };
 
-  } catch (error: unknown) {
-    const mensagem = error instanceof Error ? error.message : String(error);
-    console.error('[SHEETS SERVICE] ❌ Erro ao enviar para planilha:', mensagem);
-
-    const errorWithResponse = error as { response?: { data?: { error?: unknown } } };
-    if (errorWithResponse.response?.data?.error) {
-      console.error('[SHEETS SERVICE] Detalhes:', JSON.stringify(errorWithResponse.response.data.error));
-    }
-
-    return { sucesso: false, erro: mensagem };
+  } catch {
+    console.error('[SHEETS SERVICE] Envio não confirmado; reconciliação necessária');
+    return { sucesso: false, erro: 'Envio não confirmado. Consulte a planilha antes de tentar novamente.' };
   }
 }

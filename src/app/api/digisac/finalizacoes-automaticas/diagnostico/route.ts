@@ -1,3 +1,4 @@
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor'
 import { NextRequest, NextResponse } from 'next/server';
 import { requireModuleAccess } from '@/lib/auth/module-access';
 import { fetchDigisac } from '@/lib/digisac/clienteDigisac';
@@ -392,6 +393,9 @@ export async function GET(request: NextRequest) {
   if (!isCronInternal) {
     const auth = await requireModuleAccess('digisac_finalizacoes_automaticas');
     if (!auth.ok) return auth.response;
+    const negada = await exigirCapacidade(auth, 'digisac_finalizacoes_automaticas.visualizar')
+    if (negada) return negada
+
   }
 
   const { searchParams } = new URL(request.url);

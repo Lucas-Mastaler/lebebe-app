@@ -1,0 +1,156 @@
+{
+  "source": "3fb8275b33021dbe996f93314f39006aa7a964e7",
+  "checks": [
+    {
+      "name": "geral",
+      "exit": 0,
+      "log": ".env.d026-con005-a7-geral.log"
+    },
+    {
+      "name": "lint",
+      "exit": 0,
+      "log": ".env.d026-con005-a7-lint.log"
+    },
+    {
+      "name": "typecheck",
+      "exit": 0,
+      "log": ".env.d026-con005-a7-typecheck.log"
+    },
+    {
+      "name": "build",
+      "exit": 0,
+      "log": ".env.d026-con005-a7-build.log"
+    }
+  ],
+  "tests": {
+    "passed": 6395,
+    "failed": 0,
+    "skipped": 8,
+    "files": 399,
+    "skips": [
+      {
+        "file": "src\\lib\\atendimento-automatico\\consulta-datas-mere.test.ts",
+        "test": "consulta-datas-mere resolve coordenadas por CEP + numero e nao tenta outras estrategias",
+        "status": "skipped"
+      },
+      {
+        "file": "src\\lib\\atendimento-automatico\\consulta-datas-mere.test.ts",
+        "test": "consulta-datas-mere usa endereco completo quando CEP + numero nao encontra",
+        "status": "skipped"
+      },
+      {
+        "file": "src\\lib\\atendimento-automatico\\consulta-datas-mere.test.ts",
+        "test": "consulta-datas-mere usa logradouro + numero + cidade + UF quando endereco completo nao encontra",
+        "status": "skipped"
+      },
+      {
+        "file": "src\\lib\\atendimento-automatico\\consulta-datas-mere.test.ts",
+        "test": "consulta-datas-mere nao escolhe aleatoriamente quando CEP retorna multiplos candidatos",
+        "status": "skipped"
+      },
+      {
+        "file": "src\\lib\\atendimento-automatico\\consulta-datas-mere.test.ts",
+        "test": "consulta-datas-mere rejeita lat/lng invalidos do geo_cache",
+        "status": "skipped"
+      },
+      {
+        "file": "src\\lib\\atendimento-automatico\\consulta-datas-mere.test.ts",
+        "test": "consulta-datas-mere retorna geo_cache_nao_resolvido quando nenhuma estrategia encontra",
+        "status": "skipped"
+      },
+      {
+        "file": "src\\lib\\google\\drive-xml.integration.test.ts",
+        "test": "Drive real: grava, verifica bytes, repete e reconhece FEITO sem duplicar",
+        "status": "skipped"
+      },
+      {
+        "file": "src\\lib\\recebimento\\dfe-limites.integration.test.ts",
+        "test": "Lua em Redis real isolado bloqueia concorrência, repetições, 21ª consulta e CNPJ bloqueado",
+        "status": "skipped"
+      }
+    ]
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 59,
+    "baselineWarnings": 59,
+    "checksDisabled": false
+  },
+  "typecheckExit": 0,
+  "buildExit": 0,
+  "sqlRuntime": {
+    "configuredPath": "C:/workspace/permissoes-pg17-d026/runtime/package/dist/index.js",
+    "postgres": "17.5",
+    "notNativeDEVOrPROD": true
+  },
+  "nodeGuards": {
+    "passed": 176,
+    "failed": 0,
+    "skipped": 0,
+    "log": ".env.a7-guards-final.log",
+    "separateFromVitest": true
+  },
+  "focal": {
+    "con005A": {
+      "passed": 150,
+      "failed": 0,
+      "files": 6,
+      "report": ".env.con005-integrado.json"
+    },
+    "planoPuro": {
+      "passed": 66,
+      "failed": 0,
+      "files": 3,
+      "newCases": 31,
+      "report": ".env.con005-plano-integrado.json"
+    },
+    "includedInGeneralDoNotSum": true
+  },
+  "runtimeDeltaAfterSource": [],
+  "productionCandidateSeparate": "6c03686e7b8ff858fd560bd87573d8608519e37d",
+  "CON005commits": [
+    "0c352edab",
+    "b82b1f422",
+    "3fb8275b3"
+  ],
+  "files": [
+    {
+      "path": ".env.d026-con005-a7-geral.log",
+      "sha256": "4dbcfea76777c9af298dabca96eff349fb5f326d5bf3a27601c3309221745a63"
+    },
+    {
+      "path": ".env.d026-con005-a7-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".env.d026-con005-a7-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".env.d026-con005-a7-build.log",
+      "sha256": "9632f3f4249ff2856726ff1f8e378b90ab76d9391684fd341cbcda8a2d676a8e"
+    },
+    {
+      "path": ".env.d026-con005-a7-geral.json",
+      "sha256": "4ec1592fd9050ccc43296902635cbf0c363cf4aaa10f073b4fce0725d7eb4aa6"
+    },
+    {
+      "path": ".env.d026-con005-a7-lint.json",
+      "sha256": "a17ddade85f65df4bc2c197e010d32e0b07f0004ed17dc8d7c8e8cadcd284da5"
+    },
+    {
+      "path": ".env.d026-con005-a7-qa.json",
+      "sha256": "5fefc85140f354035dda1f8262460a45dcb7a6c9a18ca45b31ff7af7267eaf30"
+    },
+    {
+      "path": ".env.a7-guards-final.log",
+      "sha256": "9ddf9db93600fbd9d94f41889e1492f8c20d96dc3d065f5abcbf94bd5a82acf7"
+    }
+  ],
+  "limits": [
+    "Integrated DEV code test/build, not real commercial workflow",
+    "Pure plan has no consumer; global atomicity remains open",
+    "A7 production has own six-file tree/QA/Auth/Preview",
+    "Eight skips remain explicit; checks not disabled"
+  ]
+}

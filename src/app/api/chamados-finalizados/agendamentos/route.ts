@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAuthenticatedUser } from '@/lib/auth/api-auth';
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor';
 import { fetchDigisac } from '@/lib/digisac/clienteDigisac';
 import { formatarDataPtBr, formatarHoraPtBr } from '@/lib/digisac/formatadores';
 
@@ -22,6 +23,8 @@ export async function GET(request: NextRequest) {
       requireActive: true,
     });
     if (!auth.ok) return auth.response;
+    const negada = await exigirCapacidade(auth, 'chamados_finalizados.visualizar');
+    if (negada) return negada;
 
     const { searchParams } = new URL(request.url);
     const contactId = searchParams.get('contactId');

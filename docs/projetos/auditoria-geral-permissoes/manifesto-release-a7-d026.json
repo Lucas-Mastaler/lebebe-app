@@ -1,0 +1,328 @@
+{
+  "candidate": {
+    "head": "6c03686e7b8ff858fd560bd87573d8608519e37d",
+    "tree": "4445f418d4be6e5837430e26c7826e15e2f5ecb8",
+    "base": "a0c904edc5b77d9d153fa5b46dc0af1e087a46b2",
+    "branch": "codex/release-a7-role-status",
+    "checkout": "C:/Users/lebeb/.codex/worktrees/lebebe-release-a7-role-status/le-bebe",
+    "qaBranch": "codex/qa-a7-role-status",
+    "qaCheckout": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-release-a7-role-status-qa\\le-bebe",
+    "sameTree": true,
+    "clean": true,
+    "allowlist": [
+      {
+        "path": "src/app/api/superadmin/usuarios/[id]/role/route.ts",
+        "sha256GitLF": "fe661e9ab22857c946eb66d81f8d21a295fb11a37032ccb794305eee00632e0e"
+      },
+      {
+        "path": "src/app/api/superadmin/usuarios/[id]/status/route.ts",
+        "sha256GitLF": "59463af3cb198fa5b4282c2237426bc42674eaf4844378c4f356e755cc29a56e"
+      },
+      {
+        "path": "src/lib/superadmin/role-status-usuario-legado.ts",
+        "sha256GitLF": "c32d010906eae4fea920042e86aba27ce4a5c93327cfa4cd238232d1c1c338d1"
+      },
+      {
+        "path": "src/lib/superadmin/role-status-usuario-legado-http.test.ts",
+        "sha256GitLF": "01faf685f83f69a5b6ca39c71a61c8949e7d8d097e183ef93442b8a1715b9a22"
+      },
+      {
+        "path": "src/lib/auth/auditoria-callers.test.ts",
+        "sha256GitLF": "a2844a1e95aa988d0f2a12e21106d26c76b6fdcd49008bff5409118bbf5b8561"
+      },
+      {
+        "path": "supabase/migrations/20261210070104_usuarios_role_status_search_path_compativel.sql",
+        "sha256GitLF": "316c9c28a9afb2325f5dd5c90a6be9b3cbc099e178f347a972b02d9e37d632ec"
+      }
+    ]
+  },
+  "checks": {
+    "npmci": {
+      "exitCode": 0,
+      "physicalOwnDependencies": true,
+      "packages": 636,
+      "noPackageLockDelta": true
+    },
+    "focalBeforeHeavy": {
+      "focal": {
+        "passed": 116,
+        "failed": 0,
+        "skipped": 0
+      },
+      "typecheckScoped": 0,
+      "lint": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "setupFailure": {
+        "type": "TSConfig de QA ignorado apontava um diretório acima",
+        "codes": [
+          "TS5083",
+          "TS18003"
+        ],
+        "productFailure": false,
+        "resolvedBy": "Ajustado apenas extends/include da configuração local; repetição passou"
+      }
+    },
+    "typecheckFull": {
+      "exitCode": 0,
+      "logEmpty": true
+    },
+    "general": {
+      "exitCode": 0,
+      "passed": 4787,
+      "failed": 0,
+      "skipped": 8,
+      "files": 328,
+      "maxWorkers": 2,
+      "durationSeconds": 146.85213525390625,
+      "skipReasons": [
+        {
+          "file": "lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "name": "consulta-datas-mere resolve coordenadas por CEP + numero e nao tenta outras estrategias"
+        },
+        {
+          "file": "lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "name": "consulta-datas-mere usa endereco completo quando CEP + numero nao encontra"
+        },
+        {
+          "file": "lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "name": "consulta-datas-mere usa logradouro + numero + cidade + UF quando endereco completo nao encontra"
+        },
+        {
+          "file": "lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "name": "consulta-datas-mere nao escolhe aleatoriamente quando CEP retorna multiplos candidatos"
+        },
+        {
+          "file": "lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "name": "consulta-datas-mere rejeita lat/lng invalidos do geo_cache"
+        },
+        {
+          "file": "lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "name": "consulta-datas-mere retorna geo_cache_nao_resolvido quando nenhuma estrategia encontra"
+        },
+        {
+          "file": "lib/google/drive-xml.integration.test.ts",
+          "name": "Drive real: grava, verifica bytes, repete e reconhece FEITO sem duplicar"
+        },
+        {
+          "file": "lib/recebimento/dfe-limites.integration.test.ts",
+          "name": "Lua em Redis real isolado bloqueia concorrência, repetições, 21ª consulta e CNPJ bloqueado"
+        }
+      ]
+    },
+    "lintGlobal": {
+      "exitCode": 0,
+      "current": {
+        "errors": 0,
+        "warnings": 60,
+        "files": 1126
+      },
+      "baselineA3": {
+        "errors": 0,
+        "warnings": 60
+      },
+      "exactSignaturesEqual": true,
+      "extra": [],
+      "missing": []
+    },
+    "build": {
+      "exitCode": 0,
+      "dynamicServerUsage": 17,
+      "middlewareDeprecation": true,
+      "compiled": "22.8s",
+      "typeScript": "59s ...",
+      "staticPages": "128",
+      "comparisonA3": {
+        "dynamicServerUsage": 17,
+        "middlewareDeprecation": true,
+        "compiled": "68s",
+        "typeScript": "99s ...",
+        "staticPages": "128"
+      }
+    },
+    "sqlExternal": {
+      "source": "6c03686e7b8ff858fd560bd87573d8608519e37d",
+      "sqlGitLF": "316c9c28a9afb2325f5dd5c90a6be9b3cbc099e178f347a972b02d9e37d632ec",
+      "executed": {
+        "passed": 38,
+        "failed": 0,
+        "skipped": 0,
+        "engine": "PostgreSQL17.5",
+        "serverVersionAsserted": "170005",
+        "runtime": "C:/workspace/permissoes-pg17-d026/runtime/package/dist/index.js",
+        "runtimeEntrySHA256": "a68b156366361ff971db4776f8ef3bb1904ca91b4f2a0c1a378fec319ad9208c"
+      },
+      "externalFixture": {
+        "originalTestSHA256GitLF": "f511b6922e9c663f4f6e9e6aacf061af0faff0750d30f75e9a8efef68921bc7c",
+        "existingItCasoNodes": 24,
+        "allExistingCaseNodesTextuallyPreserved": true,
+        "extraCases": 1,
+        "changes": "Somente URLspara fixturecanonicalexterna+SQLcandidato e normalizaçãoGitLF;1itacrescentado. CanonicalD025 NÃOestánaárvoreA7."
+      },
+      "compatibility": {
+        "layers": "SQL equivalente ao update+audit do appC; NÃO handlers antigos/HTTP/Auth reais",
+        "sequence": [
+          "Duasfunçõesausentes em fixturelocal antes da aplicação; oldappSQLupdate+audit funciona",
+          "Aplica novaSQLGitLF do candidato; newRPCstatus executa e audita",
+          "Reverte consumidor para oldappSQLupdate+audit; funçõesaditivas permanecem idênticas e trigger fixture inalterado"
+        ],
+        "recovery": "Leave-additive semDROPnaetapadereversãodoapp. DROP local somente prepara cenário inicial funçõesausentes.",
+        "businessRows": "Somente fixtures sintéticas locais em RAM"
+      },
+      "initialFailure": {
+        "passed": 37,
+        "failed": 1,
+        "skipped": 0,
+        "cause": "SQLnovo rawCRLF vs canonicalLF mudou prosrcapenasEOL; checkoutWindowsfresh. Correção sóloaderignored paraexecutar GitLFhashpinned. SQLversionadoimutável.",
+        "initialReport": ".env.a7-sql-externo-inicial-eol.json"
+      },
+      "coordinatorEvidence": {
+        "source": "Root, relato separado não executado por este runner",
+        "nativeDEV": "2operações/2auditorias, rollbacktriggerP0268,4ACLnegativos,atoruser42501, rollbacktotal/cleanupindependente0;trigger/users/SGIiguais",
+        "limits": "Não comprovaAuthHTTPrealnemmutexdeoutroswriters"
+      }
+    }
+  },
+  "parity": {
+    "routeOutsideWrite": [
+      {
+        "path": "src/app/api/superadmin/usuarios/[id]/role/route.ts",
+        "unchangedOutsideWrite": true
+      },
+      {
+        "path": "src/app/api/superadmin/usuarios/[id]/status/route.ts",
+        "unchangedOutsideWrite": true
+      }
+    ],
+    "auditCallers": {
+      "baselineDeclarations": 17,
+      "candidateDeclarations": 17,
+      "changedOnly": 3,
+      "unchangedDeclarations": 14,
+      "preserved": true,
+      "recoveryDeclarationsPreserved": 5
+    },
+    "helperExactD025": true,
+    "sql": {
+      "hashExpected": "316c9c28a9afb2325f5dd5c90a6be9b3cbc099e178f347a972b02d9e37d632ec",
+      "hash": "316c9c28a9afb2325f5dd5c90a6be9b3cbc099e178f347a972b02d9e37d632ec",
+      "exactPeerGitBlob": true,
+      "bothBodiesExactD025": true,
+      "bodyHashes": [
+        "98a5aab7dc03c5bb7d121b416e6fec747a157aa27e8cbdd0a650676daefdfeb7",
+        "c9d4ecfe22dfeb344788987d6a230997f394271de811ddfbadf6b3b14b4bea23"
+      ]
+    },
+    "configs": [
+      {
+        "path": "package.json",
+        "unchanged": true
+      },
+      {
+        "path": "package-lock.json",
+        "unchanged": true
+      },
+      {
+        "path": "next.config.ts",
+        "unchanged": true
+      },
+      {
+        "path": "eslint.config.mjs",
+        "unchanged": true
+      },
+      {
+        "path": "tsconfig.json",
+        "unchanged": true
+      }
+    ]
+  },
+  "limits": [
+    "Nenhuma publicação/PR/push/DDLremoto executados por esta frente.",
+    "Auth/SSR dos testes HTTP são mocks; não comprova sessãoHTTPAuthreal nem entrega comercial.",
+    "SQL38 são externos ignorados: canonicalD025 sófixtureexterna, não faz parte do pacote;38nãoincluídosnos4787.",
+    "25casos SQL de negociação da geral executam o mesmo runtime17.5; não chamar4787casosPostgres.",
+    "SQL local PGlite17.5/WASM distingue-se de DEV17.12/PROD17.6 nativos.",
+    "OldappC/newSQL/reversão é SQL equivalente, não execução dos handlers antigos com Auth/HTTP. Recovery mantémfunçõesaditivas; appantigo voltaàescritanãoatômica legada.",
+    "Mutex comum cobre sóduasRPCs; convites eDMLdireto/antigo não participam.",
+    "NativeDEV relatado peloRoot está separado da QA aqui; produção ainda depende dos gates/publicaçãoRoot.",
+    "Setup inicial teve bloqueio policy; alternativa RenameLink foi aceita antes da orientaçãoRootcontrária. Depois criou-se WTQAvazia+instalaçãoprópria; nenhum move/delete posterior. Linkrenomeado no candidato permanece apontandoA3, targetintacto.",
+    "FalhaSQLinicial37/1 foi assertprosrc por CRLF; preservada e repetida38/0 comGitLFhashpinned. Somente fixtureloaderignoradocorrigido, fonte6cintocada."
+  ],
+  "evidence": [
+    {
+      "path": ".env.a7-npm-ci.log",
+      "sha256": "8e19e0a347a500e7db9b39c41061f4e41700292feb929ed2870347f8c37af3aa"
+    },
+    {
+      "path": ".env.a7-source-review.json",
+      "sha256": "62d7056b1ce18e1de81114818b9050bf9b7f4de3d6dee558c2e65897510dacd1"
+    },
+    {
+      "path": ".env.a7-setup.json",
+      "sha256": "aeb081bc8117194ae3bcac3fd601e59e6c1f6c7e9aad68980054f80d246265f8"
+    },
+    {
+      "path": ".env.a7-geral.json",
+      "sha256": "aafc9c57ac9d3b2161d2ccd411ff4b6ba708a7907b33f978556a08d0d5f1f1d6"
+    },
+    {
+      "path": ".env.a7-geral.log",
+      "sha256": "6652cf4fbfc26701c3109776c02ab41e8fadc78f0cad1ba3e322f29344423e2d"
+    },
+    {
+      "path": ".env.a7-lint-geral.json",
+      "sha256": "6f2a37a7a53d59771b3e39a941dbd2eb461dc2eeb736756b6987501d50594d9b"
+    },
+    {
+      "path": ".env.a7-lint-geral.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".env.a7-lint-baseline.json",
+      "sha256": "cc3159b0f2717fad90b82a6494d1952f3db739f2d10724559c2c095e9a70697b"
+    },
+    {
+      "path": ".env.a7-ts-geral.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".env.a7-build.log",
+      "sha256": "a61e15f10ba7cf369c13fe153b54634f2de48500390b4faeb097fdae159529ab"
+    },
+    {
+      "path": ".env.a7-sql-externo.json",
+      "sha256": "cecb4526966e7f5f661e925183cfcb155859a9e308241a9efb7279ba3602dbf8"
+    },
+    {
+      "path": ".env.a7-sql-externo.log",
+      "sha256": "ccb9fb1e2dfbd8bb45e90ccdd87be4f53b8d45ef4a057e27d0adc4220a225d7b"
+    },
+    {
+      "path": ".env.a7-sql-externo-inicial-eol.json",
+      "sha256": "6be846b81703aa6862e839f064f5df6a6513e6491899ed47b51d6fd901077b7a"
+    },
+    {
+      "path": ".env.a7-sql-externo-inicial-eol.log",
+      "sha256": "ccb9fb1e2dfbd8bb45e90ccdd87be4f53b8d45ef4a057e27d0adc4220a225d7b"
+    },
+    {
+      "path": ".env.a7-sql-proof.json",
+      "sha256": "46c2366921cba4ebf4efdcee6fa4da702bc9a670f912d91765d7bb0c29a8984a"
+    }
+  ],
+  "manifestoOrigemSha256": "513ea3f3224f194812470b51c5a882e706d6a4fd36c3f5cc25a2563975d29c87",
+  "rootNativeProof": "verificacoes-role-status-path-dev-d026.json",
+  "rootNativeSummary": "DEV2escritas/2audits emservice_role,subTXP0268/totalROLLBACK,negativasatoruser e4EXEC,revisaoSQLpinned/cleanupindep0;naoAuthHTTPreal",
+  "publicacaoRoot": {
+    "estado": "PUBLICADO_E_POS_CHECADO",
+    "rootAuthProof": "verificacoes-a7-auth-dev-d026.json",
+    "DDLPROD": true,
+    "published": true,
+    "pr": 12,
+    "merge": "52039856e980b9c802c59336bd0802935cf8a7ff",
+    "deployment": "dpl_3Rai1JMgpD8b37eKUPimi5VQHE7o",
+    "remoteMigration": "20261210093507",
+    "postProof": "verificacoes-pos-publicacao-a7-d026.json"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "data": "2026-12-09",
+  "destino": "DEV lwsahhiivxewvwlctppx",
+  "migration": {
+    "arquivo": "supabase/migrations/20261210002711_unidades_usuarios_legadas_transacionais.sql",
+    "registro_remoto": "20261210005105",
+    "sha256": "22a317341ce75dac97254ca3e97bf66a05991bda7c036ee1ceebb9f7b1282e56",
+    "aplicada_via_mcp": true,
+    "aditiva": true
+  },
+  "ensaio": {
+    "script": "scripts/permissoes/sql/validar-con001-unidades-dev-transacional.sql",
+    "papel": "service_role",
+    "auth_real": false,
+    "operacoes": ["atribuir com deduplicacao", "substituir", "limpar"],
+    "negacoes": 4,
+    "auditorias_conferidas": 3,
+    "rollback_integral": true,
+    "contagens_pos_rollback": {
+      "usuarios_fixture": 0,
+      "perfis_fixture": 0,
+      "perfis_vinculos_fixture": 0,
+      "concessoes_fixture": 0,
+      "unidades_fixture": 0,
+      "unidades_vinculos_fixture": 0,
+      "auditorias_fixture": 0
+    },
+    "fixture": "Dois usuarios role=user sem Auth, um perfil e tres unidades sinteticas; nenhuma conta existente promovida."
+  },
+  "acl": {
+    "publica_e_privada": {
+      "security": "INVOKER",
+      "search_path_vazio": true,
+      "execute_service_role": true,
+      "execute_anon": false,
+      "execute_authenticated": false
+    }
+  },
+  "pos_check": {
+    "modos_legados": 26,
+    "reservas": 0,
+    "grants_funcionais_perfil": 0,
+    "grants_funcionais_usuario": 0,
+    "fixtures": 0,
+    "hash_sgi": "bd49b7f44208a1081b71109702e276ba"
+  },
+  "testes": {
+    "conjunto_agente": 158,
+    "root_recorte_novo": 59,
+    "falhas": 0,
+    "injecao_falha_segunda_insercao_e_auditoria": "PGlite; rollback de linhas, IDs e timestamps, sem trigger temporario em tabela compartilhada DEV"
+  },
+  "recuperacao": "Codigo HTTP anterior continua compativel com as tabelas legadas; RPC aditiva pode permanecer sem uso. Falha de qualquer escrita ou auditoria reverte a transacao. Sem reset, repair ou replay.",
+  "limites": [
+    "Sem CAS obrigatorio: permanece last-write-wins.",
+    "Nao e sessao Auth real de operador nem ensaio concorrente deste recorte.",
+    "Locks revisados nao demonstram ausencia global de deadlocks ou adesao de todos os writers legados.",
+    "Role/status e cadastro/convite permanecem recortes separados.",
+    "Nenhuma migration PROD ou ativacao/grant operacional."
+  ]
+}

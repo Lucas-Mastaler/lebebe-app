@@ -4,10 +4,17 @@ import { Suspense, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
+import { ProviderPermissoes } from '@/lib/auth/permissoes/ProviderPermissoes';
+import { carregarPermissoesCliente } from '@/lib/auth/permissoes/carregar-cliente';
 
 export function LayoutWrapper({ children }: { children: React.ReactNode }) {
     const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
     const pathname = usePathname();
+
+    // Shell próprio da demonstração sintética; o Server Component mantém o gate local.
+    if (pathname === '/demonstracao-perfis') {
+        return <main className="min-h-screen bg-slate-50 p-4 sm:p-6">{children}</main>;
+    }
 
     const publicRoutes = ['/login', '/recuperar-senha', '/resetar-senha', '/definir-senha', '/convite'];
 
@@ -54,7 +61,7 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
     }
 
     return (
-        <>
+        <ProviderPermissoes carregar={carregarPermissoesCliente}>
             <Suspense fallback={null}>
                 <Sidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
             </Suspense>
@@ -68,6 +75,6 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
                     {children}
                 </div>
             </main>
-        </>
+        </ProviderPermissoes>
     );
 }

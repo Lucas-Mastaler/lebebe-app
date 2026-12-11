@@ -1,3 +1,4 @@
+import { exigirCapacidade, gatesConsulta } from '@/lib/auth/permissoes/migracao-servidor'
 import { redirect } from 'next/navigation'
 import { checkModuleAndWindowAccess } from '@/lib/auth/module-access'
 import { createServiceClient } from '@/lib/supabase/service'
@@ -19,6 +20,7 @@ export default async function FichaAtendimentoPresencialPage({
 }) {
   const access = await checkModuleAndWindowAccess('atendimento_presencial_ficha')
   if (!access.ok) redirect(access.redirectTo)
+  if (await exigirCapacidade(access.moduleAccess, 'atendimento_presencial_ficha.visualizar', gatesConsulta(true), { modulo: 'atendimento_presencial_ficha', rota: '/atendimento-presencial/prancheta' })) redirect('/acesso-negado')
 
   const supabase = createServiceClient()
   const perfil = await carregarPerfilAtendimento(supabase, access.moduleAccess.allowedUser)

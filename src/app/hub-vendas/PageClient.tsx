@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useState, useCallback, useRef } from 'react'
+import { usePermissoes } from '@/lib/hooks/usePermissoes'
+import { iniciarPollingVisivel } from '@/lib/digisac/hub-vendas/polling-visivel'
 import {
   RefreshCw, AlertTriangle, CheckCircle, Pause, Play, Save,
   ChevronLeft, ChevronRight, Eye, AlertCircle,
@@ -124,6 +126,12 @@ function mesclarResumoHistorico(
 }
 
 export default function PageClient({ podeGerenciar }: { podeGerenciar: boolean }) {
+  const { loading: carregandoPermissoes, error: erroPermissoes, capacidades } = usePermissoes()
+  const podeConsultar = !erroPermissoes && capacidades['hub_vendas_recuperacao.visualizar'] !== false
+  const podeAlterarEstado = podeGerenciar && !carregandoPermissoes && !erroPermissoes && capacidades['hub_vendas_gestao.estado_alterar'] !== false
+  const podeEditarLimite = podeGerenciar && !carregandoPermissoes && !erroPermissoes && capacidades['hub_vendas_gestao.limite_editar'] !== false
+  const podeOperarFila = podeGerenciar && !carregandoPermissoes && !erroPermissoes && capacidades['hub_vendas_gestao.fila_operar'] !== false
+  const podeTestarAlerta = podeGerenciar && !carregandoPermissoes && !erroPermissoes && capacidades['hub_vendas_gestao.alerta_testar'] !== false
   const periodoFilters = useFilterState<PeriodoRascunhoBr>({ de: '', ate: '' })
   const [carregandoPeriodo, setCarregandoPeriodo] = useState(false)
   const [erroPeriodo, setErroPeriodo] = useState<string | null>(null)
@@ -182,6 +190,7 @@ export default function PageClient({ podeGerenciar }: { podeGerenciar: boolean }
   // Carregamento de status
   // ---------------------------------------------------------------------------
   const carregarStatus = useCallback(async (manual = false) => {
+    if (!podeConsultar) return
     if (consultaPeriodoEmAndamento.current && !manual) return
     if (manual) {
       setAtualizandoStatus(true)
@@ -204,7 +213,7 @@ export default function PageClient({ podeGerenciar }: { podeGerenciar: boolean }
       setLoadingStatus(false)
       if (manual) setAtualizandoStatus(false)
     }
-  }, [periodoAplicado])
+  }, [periodoAplicado, podeConsultar])
 
   // ---------------------------------------------------------------------------
   // Carregamento de filas
@@ -287,15 +296,12 @@ export default function PageClient({ podeGerenciar }: { podeGerenciar: boolean }
   // Polling e carregamento inicial
   // ---------------------------------------------------------------------------
   useEffect(() => {
-    carregarStatusAtual.current()
+    if (!podeConsultar) return
     void executarBuscaFilasAtual.current(1, FILTROS_FILAS_VAZIOS)
     carregarAlertas()
     carregarResumo()
-    const interval = setInterval(() => {
-      carregarStatusAtual.current()
-    }, POLLING_INTERVAL_MS)
-    return () => clearInterval(interval)
-  }, [carregarAlertas, carregarResumo])
+    return iniciarPollingVisivel(() => carregarStatusAtual.current(),POLLING_INTERVAL_MS)
+  }, [carregarAlertas, carregarResumo, podeConsultar])
 
   // ---------------------------------------------------------------------------
   // Ações
@@ -365,6 +371,7 @@ export default function PageClient({ podeGerenciar }: { podeGerenciar: boolean }
   }
 
   async function salvarLimite() {
+    if (!podeEditarLimite) return
     setSalvandoLimite(true)
     setFeedbackLimite(null)
     try {
@@ -388,6 +395,7 @@ export default function PageClient({ podeGerenciar }: { podeGerenciar: boolean }
   }
 
   async function confirmarPausa() {
+    if (!podeAlterarEstado) return
     setProcessandoPausa(true)
     try {
       const res = await fetch('/api/hub-vendas/pausar', {
@@ -409,6 +417,7 @@ export default function PageClient({ podeGerenciar }: { podeGerenciar: boolean }
   }
 
   async function confirmarReativar() {
+    if (!podeAlterarEstado) return
     setProcessandoPausa(true)
     try {
       const res = await fetch('/api/hub-vendas/reativar', {
@@ -446,6 +455,7 @@ export default function PageClient({ podeGerenciar }: { podeGerenciar: boolean }
   }
 
   async function executarAcaoManual() {
+    if (!podeOperarFila) return
     if (!modalAcao) return
     setProcessandoAcao(true)
     try {
@@ -470,6 +480,7 @@ export default function PageClient({ podeGerenciar }: { podeGerenciar: boolean }
   }
 
   async function enviarTesteAlerta() {
+    if (!podeTestarAlerta) return
     setEnviandoTeste(true)
     setFeedbackTeste(null)
     try {
@@ -502,6 +513,8 @@ export default function PageClient({ podeGerenciar }: { podeGerenciar: boolean }
   // ---------------------------------------------------------------------------
   // Render
   // ---------------------------------------------------------------------------
+  if (!podeConsultar) return <PageContainer><Alert tone="danger">Acesso ao Hub não disponível.</Alert></PageContainer>
+
   if (loadingStatus && !status) {
     return (
       <PageContainer>
@@ -608,7 +621,7 @@ export default function PageClient({ podeGerenciar }: { podeGerenciar: boolean }
               </div>
             </div>
 
-            {podeGerenciar ? (
+            {podeAlterarEstado ? (
               <div className="flex gap-2">
                 {automacaoAtiva ? (
                   <Button variant="secondary" onClick={() => setModalPausa(true)}>
@@ -836,7 +849,7 @@ export default function PageClient({ podeGerenciar }: { podeGerenciar: boolean }
                   Recarrega só o resumo diário e os alertas desta seção.
                 </TooltipContent>
               </Tooltip>
-              {podeGerenciar ? (
+              {podeTestarAlerta ? (
                 <Button
                   variant="secondary"
                   size="sm"
@@ -961,7 +974,7 @@ export default function PageClient({ podeGerenciar }: { podeGerenciar: boolean }
         </div>
       </section>
 
-      {podeGerenciar ? (
+      {podeEditarLimite ? (
       <Card>
         <CardHeader title="Limite diário por loja" />
         <CardContent>
@@ -1141,7 +1154,7 @@ export default function PageClient({ podeGerenciar }: { podeGerenciar: boolean }
 
       {/* Modal Pausa */}
       <ModalConfirmacao
-        open={modalPausa}
+        open={modalPausa && capacidades['hub_vendas_gestao.estado_alterar'] !== false}
         onOpenChange={(open) => { setModalPausa(open); if (!open) setMotivoPausa('') }}
         titulo="Pausar automação"
         descricao="A automação será pausada. Os crons da VPS continuarão executando mas não processarão filas. Filas já agendadas não serão canceladas."
@@ -1154,7 +1167,7 @@ export default function PageClient({ podeGerenciar }: { podeGerenciar: boolean }
 
       {/* Modal Reativar */}
       <ModalConfirmacao
-        open={modalReativar}
+        open={modalReativar && capacidades['hub_vendas_gestao.estado_alterar'] !== false}
         onOpenChange={(open) => { setModalReativar(open); if (!open) setMotivoReativar('') }}
         titulo="Reativar automação"
         descricao="A automação será reativada. Os metadados de pausa serão limpos. Os próximos ciclos da VPS retomarão o processamento normalmente."
@@ -1168,7 +1181,7 @@ export default function PageClient({ podeGerenciar }: { podeGerenciar: boolean }
       {/* Modal Detalhe */}
       <ModalDetalhe
         detalhe={detalhe}
-        podeGerenciar={podeGerenciar}
+        podeGerenciar={podeOperarFila}
         onClose={() => setDetalhe(null)}
         onAcao={(acao, titulo) => { if (detalhe) { setModalAcao({ filaId: detalhe.fila.id, acao, titulo }); setMotivoAcao('') } }}
       />
@@ -1195,7 +1208,7 @@ export default function PageClient({ podeGerenciar }: { podeGerenciar: boolean }
       />
 
       {/* Modal Teste de Alerta */}
-      <Dialog open={modalTesteAlerta} onOpenChange={setModalTesteAlerta}>
+      <Dialog open={modalTesteAlerta && capacidades['hub_vendas_gestao.alerta_testar'] !== false} onOpenChange={setModalTesteAlerta}>
         <DialogContent className="max-w-md">
           <DialogHeader title="Enviar alerta de teste" />
           <DialogBody>

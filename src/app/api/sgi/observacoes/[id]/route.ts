@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/service'
-import { validateComercialUser } from '@/lib/auth/sgi-auth'
+import { validarAcessoComercial } from '@/lib/inteligencia-comercial/acesso'
 
 export const runtime = 'nodejs'
 
 // PUT /api/sgi/observacoes/[id]
 export async function PUT(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  const auth = await validateComercialUser()
-  if (!auth.authorized) return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
+  const acesso = await validarAcessoComercial('inteligencia_comercial.visualizar')
+  if (!acesso.ok) return acesso.response
+  const auth = acesso.auth
 
   const { id } = await params
   const body = await request.json()
@@ -30,8 +31,9 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
 
 // DELETE /api/sgi/observacoes/[id] — soft delete
 export async function DELETE(_: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  const auth = await validateComercialUser()
-  if (!auth.authorized) return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
+  const acesso = await validarAcessoComercial('inteligencia_comercial.observacoes_excluir')
+  if (!acesso.ok) return acesso.response
+  const auth = acesso.auth
 
   const { id } = await params
   const supabase = createServiceClient()

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { usePermissoes } from '@/lib/hooks/usePermissoes'
 import { Download, AlertCircle, Package, FileText, Search, Truck, Weight, Mail, Hash, Database } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import { isMaticEmail } from '@/lib/auth/matic-emails'
@@ -51,6 +52,8 @@ interface ImportResult {
 }
 
 export default function ImportarNfePage() {
+  const permissoes=usePermissoes({modulo:'pos_venda',rota:'/pos-venda/importar-nfe'})
+  const podeImportar=!permissoes.loading&&!permissoes.error&&permissoes.capacidades['pos_venda.nfe_importar']!==false
   const router = useRouter()
   const [authorized, setAuthorized] = useState(false)
   const [loading, setLoading] = useState(true)
@@ -88,6 +91,7 @@ export default function ImportarNfePage() {
   }
 
   async function handleImport() {
+    if (!podeImportar) { setErrorMsg('Acesso à operação não confirmado.'); return }
     setErrorMsg('')
 
     const validationError = validate()
@@ -167,7 +171,7 @@ export default function ImportarNfePage() {
 
             {errorMsg && <Alert tone="danger">{errorMsg}</Alert>}
 
-            <Button onClick={handleImport} loading={importing} className="w-full sm:w-auto">
+            <Button onClick={handleImport} loading={importing} disabled={!podeImportar} className="w-full sm:w-auto">
               <Search className="size-4" />
               {importing ? 'Buscando NFs...' : 'Buscar NFs'}
             </Button>

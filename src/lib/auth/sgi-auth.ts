@@ -1,6 +1,11 @@
 import { createClient } from '@/lib/supabase/server'
+import type { RequireAuthenticatedUserSuccess } from './api-auth'
 
-export async function validateComercialUser(): Promise<{ authorized: boolean; userId?: string; email?: string }> {
+export type ComercialUser = { authorized: false; userId?: undefined; email?: undefined; autenticacao?: undefined } | {
+  authorized: true; userId: string; email: string; autenticacao: RequireAuthenticatedUserSuccess
+}
+
+export async function validateComercialUser(): Promise<ComercialUser> {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
@@ -10,7 +15,7 @@ export async function validateComercialUser(): Promise<{ authorized: boolean; us
 
   const { data } = await supabase
     .from('usuarios_permitidos')
-    .select('ativo')
+    .select('id, role, ativo')
     .eq('email', user.email.toLowerCase())
     .single()
 
@@ -18,5 +23,8 @@ export async function validateComercialUser(): Promise<{ authorized: boolean; us
     return { authorized: false }
   }
 
-  return { authorized: true, userId: user.id, email: user.email }
+  return { authorized: true, userId: user.id, email: user.email, autenticacao: {
+    ok: true, user, email: user.email.toLowerCase(),
+    allowedUser: { id: data.id, role: data.role, ativo: data.ativo, email: user.email.toLowerCase() },
+  } }
 }

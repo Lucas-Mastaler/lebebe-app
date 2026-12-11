@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { requireModuleAccess } from '@/lib/auth/module-access'
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor'
 import { executarImportacao } from '@/lib/procurar-datas/config-db'
 
 export const runtime = 'nodejs'
@@ -26,6 +27,8 @@ export async function POST() {
     if (!auth.ok) {
       return auth.response
     }
+    const negada = await exigirCapacidade(auth, 'configuracoes_procurar_datas.importar')
+    if (negada) return negada
 
     console.log(`[IMPORTAR CONFIG] Importação iniciada por: ${auth.email}`)
 

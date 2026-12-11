@@ -3,9 +3,12 @@ import { NextResponse } from 'next/server'
 import { requireAuthenticatedUser } from '@/lib/auth/api-auth'
 import { checkAccessWindowForUser } from '@/lib/auth/access-window'
 import { requireModuleAccess } from '@/lib/auth/module-access'
+import { criarMigracaoServidor } from '@/lib/auth/permissoes/migracao-servidor'
 import { createServiceClient } from '@/lib/supabase/service'
 import { carregarContextoPedidosPersonalizados } from './contexto'
 
+const { exigir, consultar } = vi.hoisted(() => ({ exigir: vi.fn<(chave: string, ...args: unknown[]) => Promise<Response | null>>(async () => null), consultar: vi.fn<ReturnType<typeof criarMigracaoServidor>['consultar']>(async () => null) }))
+vi.mock('@/lib/auth/permissoes/migracao-servidor', async importOriginal => ({ ...await importOriginal<typeof import('@/lib/auth/permissoes/migracao-servidor')>(), criarMigracaoServidor: vi.fn(() => ({ exigir, consultar })) }))
 vi.mock('@/lib/auth/module-access', () => ({ requireModuleAccess: vi.fn() }))
 vi.mock('@/lib/auth/api-auth', () => ({ requireAuthenticatedUser: vi.fn() }))
 vi.mock('@/lib/auth/access-window', () => ({ checkAccessWindowForUser: vi.fn() }))
@@ -60,6 +63,7 @@ function builder(resultado: unknown) {
 describe('contexto e escopo de pedidos personalizados', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    exigir.mockResolvedValue(null)
     vi.mocked(requireAuthenticatedUser).mockResolvedValue({
       ok: true,
       user: {} as never,
@@ -74,6 +78,29 @@ describe('contexto e escopo de pedidos personalizados', () => {
       agoraLocal: 'agora',
       janelaAplicada: null,
     })
+  })
+
+  it('nega capacidade antes de ler unidades, custos ou criar cliente de dados', async () => {
+    vi.mocked(requireModuleAccess).mockResolvedValue(acesso())
+    exigir.mockResolvedValue(resposta(403))
+    const resultado = await carregarContextoPedidosPersonalizados(['pedidos_personalizados_novo'], { capacidade: 'pedidos_personalizados.criar' })
+    expect(resultado.ok).toBe(false)
+    if (!resultado.ok) expect(resultado.response.status).toBe(403)
+    expect(createServiceClient).not.toHaveBeenCalled()
+    expect(criarMigracaoServidor).toHaveBeenCalledTimes(1)
+    expect(exigir).toHaveBeenCalledWith('pedidos_personalizados.criar', expect.objectContaining({ horario: { aplica: true, permitido: true } }), { modulo: 'pedidos_personalizados_novo', rota: '/pedidos-personalizados/novo' })
+  })
+
+  it('mantém OR de opções compartilhadas sem repetir Auth ou snapshot', async () => {
+    vi.mocked(requireModuleAccess).mockResolvedValueOnce(acesso()).mockResolvedValueOnce({ ...acesso(), moduleKey: 'pedidos_personalizados_gestao' })
+    exigir.mockResolvedValueOnce(resposta(403)).mockResolvedValueOnce(null)
+    vi.mocked(createServiceClient).mockReturnValue({ from: vi.fn(() => builder({ data: [], error: null })) } as never)
+    const resultado = await carregarContextoPedidosPersonalizados(['pedidos_personalizados_novo','pedidos_personalizados_gestao'])
+    expect(resultado.ok).toBe(true)
+    if (resultado.ok) expect(resultado.contexto.moduloAutorizado).toBe('pedidos_personalizados_gestao')
+    expect(requireAuthenticatedUser).toHaveBeenCalledTimes(1)
+    expect(criarMigracaoServidor).toHaveBeenCalledTimes(1)
+    expect(exigir.mock.calls.map(chamada => chamada[0])).toEqual(['pedidos_personalizados_novo.visualizar','pedidos_personalizados_gestao.visualizar'])
   })
 
   it('preserva 401 sem testar o segundo módulo', async () => {
@@ -258,4 +285,38 @@ describe('contexto e escopo de pedidos personalizados', () => {
     if (!resultado.ok) expect(resultado.response.status).toBe(403)
     expect(createServiceClient).not.toHaveBeenCalled()
   })
+  it.each<[string, boolean, boolean]>([
+    ['gestao', true, true], ['gestao', false, false], ['pos_venda', true, true],
+    ['pos_venda', false, false], ['consultora', true, false], ['supervisora_loja', true, false],
+  ])('custo funcional exige sigilo fixo e concessão: %s / %s', async (chave, permitido, esperado) => {
+    vi.mocked(requireModuleAccess).mockResolvedValue({ ...acesso(), moduleKey: 'pedidos_personalizados_gestao' })
+    vi.mocked(createServiceClient).mockReturnValue({ from: fromComPerfil({ app_perfis_acesso: { chave, ativo: true } }) } as never)
+    consultar.mockResolvedValue({ permitido, motivo: 'sintetico', status: permitido ? 200 : 403, modo: 'aplicacao' })
+    const resultado = await carregarContextoPedidosPersonalizados(['pedidos_personalizados_gestao'])
+    expect(resultado.ok).toBe(true)
+    if (resultado.ok) expect(resultado.contexto.podeVerCustoInterno).toBe(esperado)
+    expect(consultar).toHaveBeenCalledWith('financeiro.custos_visualizar', expect.any(Object),
+      { modulo: 'pedidos_personalizados_gestao', rota: '/pedidos-personalizados' }, !['consultora', 'supervisora_loja'].includes(chave))
+  })
+  it('falha de leitura funcional omite custos sem impedir o pedido permitido', async () => {
+    vi.mocked(requireModuleAccess).mockResolvedValue({ ...acesso(), moduleKey: 'pedidos_personalizados_gestao' })
+    vi.mocked(createServiceClient).mockReturnValue({ from: fromComPerfil({ app_perfis_acesso: { chave: 'gestao', ativo: true } }) } as never)
+    consultar.mockResolvedValue({ permitido: false, motivo: 'falha_leitura', status: 503, modo: 'aplicacao' })
+    const resultado = await carregarContextoPedidosPersonalizados(['pedidos_personalizados_gestao'])
+    expect(resultado.ok).toBe(true)
+    if (resultado.ok) expect(resultado.contexto.podeVerCustoInterno).toBe(false)
+  })
+  it('legado preserva custo permitido e não exige entrada inexistente no Novo Pedido', async () => {
+    vi.mocked(requireModuleAccess).mockResolvedValue({ ...acesso(), moduleKey: 'pedidos_personalizados_gestao' })
+    vi.mocked(createServiceClient).mockReturnValue({ from: fromComPerfil({ app_perfis_acesso: { chave: 'gestao', ativo: true } }) } as never)
+    consultar.mockResolvedValue(null)
+    const legado = await carregarContextoPedidosPersonalizados(['pedidos_personalizados_gestao'])
+    expect(legado.ok && legado.contexto.podeVerCustoInterno).toBe(true)
+    consultar.mockClear()
+    vi.mocked(requireModuleAccess).mockResolvedValue(acesso())
+    const novo = await carregarContextoPedidosPersonalizados(['pedidos_personalizados_novo'])
+    expect(novo.ok).toBe(true)
+    expect(consultar).not.toHaveBeenCalled()
+  })
+
 })

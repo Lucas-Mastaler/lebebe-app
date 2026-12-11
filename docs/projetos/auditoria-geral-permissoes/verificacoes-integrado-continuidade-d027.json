@@ -1,0 +1,72 @@
+{
+  "source": "ea324b7059107155543356fbff2570276ccfc120",
+  "checks": [
+    {
+      "name": "geral",
+      "exit": 0,
+      "log": ".env.d027-continuidade-piloto-geral.log"
+    },
+    {
+      "name": "lint",
+      "exit": 0,
+      "log": ".env.d027-continuidade-piloto-lint.log"
+    },
+    {
+      "name": "typecheck",
+      "exit": 0,
+      "log": ".env.d027-continuidade-piloto-typecheck.log"
+    },
+    {
+      "name": "build",
+      "exit": 0,
+      "log": ".env.d027-continuidade-piloto-build.log"
+    }
+  ],
+  "vitest": {
+    "passed": 6695,
+    "failed": 0,
+    "skipped": 8,
+    "files": 408,
+    "skips": [
+      "consulta-datas-mere resolve coordenadas por CEP + numero e nao tenta outras estrategias",
+      "consulta-datas-mere usa endereco completo quando CEP + numero nao encontra",
+      "consulta-datas-mere usa logradouro + numero + cidade + UF quando endereco completo nao encontra",
+      "consulta-datas-mere nao escolhe aleatoriamente quando CEP retorna multiplos candidatos",
+      "consulta-datas-mere rejeita lat/lng invalidos do geo_cache",
+      "consulta-datas-mere retorna geo_cache_nao_resolvido quando nenhuma estrategia encontra",
+      "Drive real: grava, verifica bytes, repete e reconhece FEITO sem duplicar",
+      "Lua em Redis real isolado bloqueia concorrência, repetições, 21ª consulta e CNPJ bloqueado"
+    ]
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 59
+  },
+  "engine": "PG17.5 WASM isolated, native DEV17.12/PROD17.6 separate",
+  "evidenceHashes": {
+    ".env.d027-continuidade-piloto-qa.json": "a73d2092dc97442915e961c0bad21a7538591771f4ba9ddeac6dd08f5f4c0d5d",
+    ".env.d027-continuidade-piloto-geral.json": "09ea35fca04f21703d6c020d9e516118160163d6f2a1041743af76d98ce22241",
+    ".env.d027-continuidade-piloto-lint.json": "e0ff3885d371fba0cae5c5d6ff03a56c8e00597c1239e3668c4542766e3d4f9c",
+    ".env.d027-continuidade-piloto-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".env.d027-continuidade-piloto-build.log": "098b08c1beb1f50dde994f927b485433796be1bfd03bfd7986d2ba079a620b58"
+  },
+  "browser": {
+    "passed": 18,
+    "failed": 0,
+    "syntheticHTTPAuth": true,
+    "rootImagesViewed": 2,
+    "separateProof": "verificacoes-continuidade-consumidor-d026.json"
+  },
+  "activation": {
+    "flagsEnabled": false,
+    "coreDBMigrationApplied": false,
+    "realUserMatrixApplied": false,
+    "productionReleaseForPilot": false
+  },
+  "limitations": [
+    "Core SQL/native Auth/concurrency still gated",
+    "Cron/middleware/page recovery not operationally integrated",
+    "Obsolete context recovery after rollback pending; do not activate",
+    "DEV whitelist D027 applied separately without accounts; no PROD change"
+  ]
+}

@@ -1,0 +1,494 @@
+{
+  "candidato": "A4 laboratorios D-007 D-026",
+  "base": "c5acb6e9b01f47f5fbb011c24c5d7a116577061d",
+  "branch": "codex/release-a4-laboratorios",
+  "commit": "b7ab9933d5b93f3489e2b8ac7bc7b81965163294",
+  "origens": [
+    "fdd558a7453bfa01a6cc0bab65530cc301f0f2c2",
+    "12aa3e23dc7be443737de31d64266658c7e09c66"
+  ],
+  "allowlist": [
+    {
+      "file": "src/app/atendimento-presencial/prancheta/teste-produtos-essenciais/page.test.ts",
+      "sha256": "75270a50283f1fcc3de706421494734a4137d395cb38f0d3bc93b6af73efde6a",
+      "gitBlob": "3c617c328dcb171c03220f9af9cd78c6b18ca1dd"
+    },
+    {
+      "file": "src/app/atendimento-presencial/prancheta/teste-produtos-essenciais/page.tsx",
+      "sha256": "c00cc74b8301f4def9e31dceacb58373ffc629629847935a8baefa1512f312f7",
+      "gitBlob": "c6fd61d96985869e839e3d4fa52ac5545e9b4bd5"
+    },
+    {
+      "file": "src/app/design-system/page.tsx",
+      "sha256": "0b4b58c51142eaa6d0edcbd2984b61dec18327bf332f7050d84caf9f8adc30ad",
+      "gitBlob": "96c3ecc5d5185eefd21d55beaa378b03c84ad6e1"
+    },
+    {
+      "file": "src/app/preview-pv-batido/PageClient.tsx",
+      "sha256": "f75e0033b18d2ce9aed6e26970af3afa7d290638c477cc1c4d8b296f71e6bf1e",
+      "gitBlob": "545898c4c4d6dc5b59c287f2619deaedc8b839bc"
+    },
+    {
+      "file": "src/app/preview-pv-batido/page.tsx",
+      "sha256": "cdacea001496b96bfff573a005d71dea56252771a2c3d5573bf552b4606453ae",
+      "gitBlob": "d7021746c6561a912451a1e2080a1acccb2be866"
+    },
+    {
+      "file": "src/app/procurar-datas/dev-v2/page.test.ts",
+      "sha256": "93b50585883c425a871af851fc73a8e18760cc2e9866c709780f70a0166734ba",
+      "gitBlob": "f1fc8ba023d7c17854c1e2a4043febe7ea8e27b5"
+    },
+    {
+      "file": "src/app/procurar-datas/dev-v2/page.tsx",
+      "sha256": "c291b4455ea39e565c653e1ccdd986b115f7f865adbd223e67bc4b2ecf2a391a",
+      "gitBlob": "778e57316a3cdc8fd7549eca7ccbd4cca88c462e"
+    },
+    {
+      "file": "src/lib/auth/laboratorio-ambiente.test.ts",
+      "sha256": "54bd8a227a40bb11d126a5c7bbec5ea5a4fc06500c21050606c95c8ef41b9fe1",
+      "gitBlob": "d82b632f2e9a38f659ed59d4115de615cd2604b9"
+    },
+    {
+      "file": "src/lib/auth/laboratorio-ambiente.ts",
+      "sha256": "29bb493c8e596adcd69611ecfb6aa6741dc41f3c7747de63d84e69ca45e6415b",
+      "gitBlob": "eb0c1e964818ffe91b1c8021d317c4bbdc5cb5e8"
+    },
+    {
+      "file": "src/middleware-laboratorio.test.ts",
+      "sha256": "1e2f8bbb63da9e14aeadfba847d36146945bda2d1914c9461589b87ee09b6f62",
+      "gitBlob": "e3b96171f53671743ce2d59e2b5f269f4e6af9b6"
+    },
+    {
+      "file": "src/middleware.ts",
+      "sha256": "853df232089ad2cfe347d683edd3a415e4787b67233d01a4f3090ff7a723d0de",
+      "gitBlob": "d00b5671b00199083b1b40a2aab8d1ac45a80d6f"
+    }
+  ],
+  "unchanged": [
+    "src/app/api",
+    "src/components/atendimento-presencial",
+    "src/app/design-system/DesignSystemLabClient.tsx",
+    "src/app/atendimento-presencial/prancheta/teste-produtos-essenciais/PageClient.tsx",
+    "src/app/procurar-datas/dev-v2/DevV2PesquisarCompatClient.tsx",
+    "src/lib/auth/api-auth.ts",
+    "src/lib/auth/auto-logout.ts",
+    "package.json",
+    "package-lock.json"
+  ],
+  "previewPvBlob": "545898c4c4d6dc5b59c287f2619deaedc8b839bc",
+  "checks": {
+    "dirigidos": {
+      "passed": 44,
+      "failed": 0,
+      "skipped": 0,
+      "files": 4,
+      "success": true
+    },
+    "lintDirigido": {
+      "exitCode": 0,
+      "files": 11,
+      "errors": 0,
+      "warnings": 0
+    },
+    "auditProducao": {
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 9,
+        "high": 8,
+        "critical": 0,
+        "total": 17
+      },
+      "error": false,
+      "ranges": [
+        {
+          "name": "brace-expansion",
+          "severity": "high",
+          "range": "2.0.0 - 2.1.6"
+        },
+        {
+          "name": "gaxios",
+          "severity": "moderate",
+          "range": "7.1.3"
+        },
+        {
+          "name": "glob",
+          "severity": "moderate",
+          "range": "<=14.0.5"
+        },
+        {
+          "name": "google-auth-library",
+          "severity": "moderate",
+          "range": "10.6.1"
+        },
+        {
+          "name": "linkify-it",
+          "severity": "high",
+          "range": "<=5.0.1"
+        },
+        {
+          "name": "lodash",
+          "severity": "high",
+          "range": "4.0.0 - 4.17.23"
+        },
+        {
+          "name": "mailparser",
+          "severity": "high",
+          "range": "<=3.9.10"
+        },
+        {
+          "name": "minimatch",
+          "severity": "moderate",
+          "range": "7.0.0 - 11.0.7"
+        },
+        {
+          "name": "node-forge",
+          "severity": "high",
+          "range": "<=1.4.3"
+        },
+        {
+          "name": "nodemailer",
+          "severity": "high",
+          "range": "<=10.1.3"
+        },
+        {
+          "name": "qs",
+          "severity": "moderate",
+          "range": "2.2.5 - 6.16.0"
+        },
+        {
+          "name": "resend",
+          "severity": "moderate",
+          "range": "6.2.0-canary.0 - 6.12.2"
+        },
+        {
+          "name": "rimraf",
+          "severity": "moderate",
+          "range": "4.2.0 - 6.1.1"
+        },
+        {
+          "name": "source-map-js",
+          "severity": "high",
+          "range": "1.0.0 - 1.2.1"
+        },
+        {
+          "name": "svix",
+          "severity": "moderate",
+          "range": "1.68.0 - 1.91.1"
+        },
+        {
+          "name": "uuid",
+          "severity": "moderate",
+          "range": "<11.1.1"
+        },
+        {
+          "name": "ws",
+          "severity": "high",
+          "range": "8.0.0 - 8.22.2"
+        }
+      ],
+      "exitCode": 1
+    },
+    "typecheck": {
+      "exitCode": 0
+    },
+    "lintCompleto": {
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 60,
+      "baseline": {
+        "baseline": "A2 lint-geral.json",
+        "warnings": 60,
+        "baselineWarnings": 60,
+        "same": true,
+        "hash": "de373e4be1d268e97587e8a57b0d4bcde8f99e3ae023012fe04937a3862d642c"
+      }
+    },
+    "peerRO": {
+      "agent": "recebimento",
+      "commit": "b7ab9933d5b93f3489e2b8ac7bc7b81965163294",
+      "findings": 0,
+      "scope": "4 wrappers/helper/middleware/byte equivalence operacional",
+      "limitations": "sem Auth/Preview/Vercel real; nenhum check pesado repetido"
+    },
+    "suite": {
+      "success": true,
+      "passed": 4731,
+      "failed": 0,
+      "skipped": 8,
+      "files": 327,
+      "skips": [
+        {
+          "file": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "test": "consulta-datas-mere resolve coordenadas por CEP + numero e nao tenta outras estrategias",
+          "status": "skipped"
+        },
+        {
+          "file": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "test": "consulta-datas-mere usa endereco completo quando CEP + numero nao encontra",
+          "status": "skipped"
+        },
+        {
+          "file": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "test": "consulta-datas-mere usa logradouro + numero + cidade + UF quando endereco completo nao encontra",
+          "status": "skipped"
+        },
+        {
+          "file": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "test": "consulta-datas-mere nao escolhe aleatoriamente quando CEP retorna multiplos candidatos",
+          "status": "skipped"
+        },
+        {
+          "file": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "test": "consulta-datas-mere rejeita lat/lng invalidos do geo_cache",
+          "status": "skipped"
+        },
+        {
+          "file": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "test": "consulta-datas-mere retorna geo_cache_nao_resolvido quando nenhuma estrategia encontra",
+          "status": "skipped"
+        },
+        {
+          "file": "src/lib/google/drive-xml.integration.test.ts",
+          "test": "Drive real: grava, verifica bytes, repete e reconhece FEITO sem duplicar",
+          "status": "skipped"
+        },
+        {
+          "file": "src/lib/recebimento/dfe-limites.integration.test.ts",
+          "test": "Lua em Redis real isolado bloqueia concorrência, repetições, 21ª consulta e CNPJ bloqueado",
+          "status": "skipped"
+        }
+      ],
+      "durationSeconds": 651.53
+    },
+    "build": {
+      "durationSeconds": 168.0243637,
+      "startedUtc": "2026-12-10T03:22:57.8327579Z",
+      "finishedUtc": "2026-12-10T03:25:45.8507774Z",
+      "exitCode": 0,
+      "compileSeconds": 45,
+      "typecheckSeconds": 95,
+      "staticPages": 128,
+      "baselineDynamicServerUsage": {
+        "a4": [
+          "/agendamentos",
+          "/chamados-finalizados",
+          "/configuracoes/procurar-datas",
+          "/dashboard",
+          "/digisac/finalizacoes-automaticas",
+          "/horarios-agendamentos",
+          "/hub-vendas",
+          "/inicio",
+          "/inteligencia-comercial",
+          "/pos-venda",
+          "/pos-venda/atendimento-automatico",
+          "/pos-venda/importar-nfe",
+          "/pos-venda/importar-nfe-matic",
+          "/procurar-datas",
+          "/procurar-datas/auditoria",
+          "/promocoes-do-mes",
+          "/promocoes-mes/view"
+        ],
+        "baseline": [
+          "/agendamentos",
+          "/chamados-finalizados",
+          "/configuracoes/procurar-datas",
+          "/dashboard",
+          "/digisac/finalizacoes-automaticas",
+          "/horarios-agendamentos",
+          "/hub-vendas",
+          "/inicio",
+          "/inteligencia-comercial",
+          "/pos-venda",
+          "/pos-venda/atendimento-automatico",
+          "/pos-venda/importar-nfe",
+          "/pos-venda/importar-nfe-matic",
+          "/procurar-datas",
+          "/procurar-datas/auditoria",
+          "/promocoes-do-mes",
+          "/promocoes-mes/view"
+        ],
+        "newRoutes": []
+      }
+    },
+    "smoke": {
+      "success": true,
+      "transport": "HTTP loopback sem cookies/sessao; guard DEV fechado; VERCEL_ENV production",
+      "statuses": [
+        {
+          "path": "/login",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/361w87mea3yxc.css",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/44u_5jaby_1tt.css",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/3uh0otvl5rml7.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/1thuqo8sw02q0.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/2ftncwtppwkfx.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/0x7a6egeu7efb.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/0ur1gf9pj4r1b.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/08qrzthaa92uu.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/1yowe-u_3kl7d.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/18qzdioimi7vt.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/3nasdr9jr786c.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/38ndco2bggt8o.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/2p870z_l-azx3.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/0yjh4d6quvqhe.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/0cz1d0mv5g_q7.js",
+          "status": 200
+        },
+        {
+          "path": "/design-system",
+          "status": 404
+        },
+        {
+          "path": "/atendimento-presencial/prancheta/teste-produtos-essenciais",
+          "status": 404
+        },
+        {
+          "path": "/preview-pv-batido",
+          "status": 404
+        },
+        {
+          "path": "/procurar-datas/dev-v2",
+          "status": 404
+        },
+        {
+          "path": "/superadmin",
+          "status": 307,
+          "redirectPath": "/login"
+        },
+        {
+          "path": "/recebimento",
+          "status": 307,
+          "redirectPath": "/login"
+        },
+        {
+          "path": "/pos-venda",
+          "status": 307,
+          "redirectPath": "/login"
+        },
+        {
+          "path": "/dashboard",
+          "status": 307,
+          "redirectPath": "/login"
+        },
+        {
+          "path": "/procurar-datas",
+          "status": 307,
+          "redirectPath": "/login"
+        },
+        {
+          "path": "/procurar-datas/performance",
+          "status": 307,
+          "redirectPath": "/login"
+        },
+        {
+          "path": "/api/me/permissoes",
+          "status": 401
+        }
+      ],
+      "assets": 16,
+      "serverPid": 15388,
+      "logs": {
+        "ready": true,
+        "errorLines": 0
+      },
+      "dbWrite": false,
+      "authCreated": false,
+      "providers": false,
+      "buildLocal": true,
+      "serverClosed": true
+    },
+    "diffcheck": {
+      "exitCode": 0,
+      "checkoutClean": true
+    }
+  },
+  "rollback": "Retornar deployment/base anterior; nenhum DDL/configuracao/identidade alterado.",
+  "limitations": [
+    "Sem browser autenticado",
+    "Nenhum email/reset/provedor/DBwrite",
+    "Sem push/PR/merge/deploy por este agente",
+    "Sem Auth/Preview/Vercel real no smoke local; gates dessas entradas cobertos com mocks e peer RO"
+  ],
+  "gitTree": "e5aa4f04c855c3be194be261558752e7c557171e",
+  "treeFingerprint": "9b26365a0f24cd63d63bf0ba4d06adfcc5b65020bcad6710f8f46bc8e4ec73db",
+  "estado": "PUBLICADO_READY_POS_CHECK_AMOSTRAL_APROVADO",
+  "manifestoOrigemSha256": "f1feaa3fa731143ad68ebaeccce2eea9689556ef2d94a2b97f2ecd7b754a63a7",
+  "pr": "https://github.com/Lucas-Mastaler/lebebe-app/pull/9",
+  "preview": {
+    "id": "dpl_77Wp9Rw6ifbatird1YDhN2AEj1qM",
+    "url": "lebebe-1vtx3aly3-lebebes-projects.vercel.app",
+    "state": "READY",
+    "checks": "SUCCESS"
+  },
+  "preflight": {
+    "mainConfirmada": "c5acb6e9b01f47f5fbb011c24c5d7a116577061d",
+    "deploymentProd": "dpl_3gUm5ESi6V2v5D31oeXfmGsGARXp",
+    "ready": true,
+    "isRollbackCandidate": true,
+    "logsErrorFatal15mLinhas": 0,
+    "sessaoNormalInicio": true,
+    "carregandoFalse": true,
+    "imagensQuebradas": 0,
+    "errosConsole": 0,
+    "escritasDB": 0,
+    "contexto": "Sessao legitima existente, nova aba Chrome4 temporaria encerrada. Sem bootstrap ou cookie extraido."
+  },
+  "producaoPublicada": true,
+  "shaMerge": "f564724aabefa90606b7fedc06c8a280e2d889ca",
+  "deployment": {
+    "id": "dpl_FmWPsa6zyUY9p7ra8Q89PKEFjFkj",
+    "state": "READY",
+    "url": "lebebe-5gnd1c1we-lebebes-projects.vercel.app",
+    "target": "production"
+  },
+  "posCheck": "verificacoes-pos-publicacao-a4-d026.json"
+}

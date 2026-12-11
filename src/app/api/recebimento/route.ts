@@ -1,3 +1,4 @@
+import { exigirPermissaoRecebimento } from '@/lib/recebimento/permissoes-servidor'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
@@ -13,8 +14,10 @@ function normalizeCode(code: string): string {
 export async function GET(request: NextRequest) {
   const auth = await validateMaticUser()
   if (!auth.authorized) {
-    return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
+    return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
   }
+  const negativa = await exigirPermissaoRecebimento('recebimento.visualizar','/recebimento')
+  if (negativa) return negativa
 
   const { searchParams } = new URL(request.url)
   const page = parseInt(searchParams.get('page') || '1')
@@ -217,11 +220,16 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   const auth = await validateMaticUser()
   if (!auth.authorized) {
-    return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
+    return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
   }
+  const negativa = await exigirPermissaoRecebimento('recebimento.criar','/recebimento')
+  if (negativa) return negativa
 
   const body = await request.json()
-  const { periodo_inicio, periodo_fim, motorista, quantos_chapas, obs, nfe_ids } = body
+  const { periodo_inicio, periodo_fim, motorista, quantos_chapas, obs, nfe_ids, operacao_id } = body
+  if (operacao_id !== undefined && (typeof operacao_id !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(operacao_id))) {
+    return NextResponse.json({error:'Chave de criação inválida.'},{status:400})
+  }
 
   if (!periodo_inicio || !periodo_fim) {
     return NextResponse.json({ error: 'Período obrigatório' }, { status: 400 })
@@ -276,10 +284,15 @@ export async function POST(request: NextRequest) {
   }
 
   // Buscar informações das NFes para logs legíveis
-  const { data: nfesInfo } = await supabase
+  const { data: nfesInfo, error: nfesInfoError } = await supabase
     .from('nfe')
     .select('id, numero_nf, is_os')
     .in('id', nfeIds)
+
+  if (nfesInfoError) {
+    console.error('[RECEBIMENTO CRIACAO] Falha ao identificar notas',{etapa:'notas',code:nfesInfoError.code})
+    return NextResponse.json({error:'Não foi possível confirmar as notas selecionadas.'},{status:500})
+  }
 
   const nfeMap = new Map(nfesInfo?.map(n => [n.id, { numero_nf: n.numero_nf, is_os: n.is_os }]) || [])
 
@@ -329,10 +342,15 @@ export async function POST(request: NextRequest) {
   const codigos = [...new Set((nfeItens || []).map(i => i.codigo_produto))]
   const codigosNormalizados = codigos.map(c => normalizeCode(c))
 
-  const { data: skus } = await supabase
+  const { data: skus, error: skusError } = await supabase
     .from('matic_sku')
     .select('codigo_produto, descricao, ref_meia, ref_inteira, corredor_sugerido, nivel_sugerido, prateleira_sugerida, volumes_por_item')
     .or('ref_meia.not.is.null,ref_inteira.not.is.null')
+
+  if (skusError) {
+    console.error('[RECEBIMENTO CRIACAO] Falha ao identificar produtos',{etapa:'catalogo',code:skusError.code})
+    return NextResponse.json({error:'Não foi possível confirmar as referências dos produtos.'},{status:500})
+  }
 
   // Build map: normalized code from NF -> SKU data (including internal codigo_produto)
   const skuMap = new Map<string, { codigo_produto: string; descricao: string; ref_meia: string | null; ref_inteira: string | null; corredor_sugerido: string | null; nivel_sugerido: string | null; prateleira_sugerida: string | null; volumes_por_item: number }>()
@@ -353,42 +371,6 @@ export async function POST(request: NextRequest) {
         }
       }
     }
-  }
-
-  // 4) Create recebimento
-  const { data: recebimento, error: recError } = await supabase
-    .from('recebimentos')
-    .insert({
-      periodo_inicio,
-      periodo_fim,
-      motorista: motorista || null,
-      quantos_chapas: quantos_chapas || null,
-      obs: obs || null,
-      status: 'aberto',
-      criado_por: auth.userId,
-    })
-    .select()
-    .single()
-
-  if (recError) {
-    console.error('[LOG] Erro ao criar recebimento:', recError)
-    return NextResponse.json({ error: recError.message }, { status: 500 })
-  }
-
-  const recId = recebimento.id
-
-  // 5) Link NFes to recebimento
-  const nfeLinks = nfeIds.map(nfe_id => ({
-    recebimento_id: recId,
-    nfe_id,
-  }))
-
-  const { error: linkError } = await supabase
-    .from('recebimento_nfes')
-    .insert(nfeLinks)
-
-  if (linkError) {
-    console.error('[LOG] Erro ao vincular NFs:', linkError)
   }
 
   // 6) Group items by codigo_produto (merge duplicates from different NFs)
@@ -473,68 +455,29 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  // 7) Create recebimento_itens + recebimento_item_volumes (grouped)
-  console.log(`[LOG][AUDIT] Criando ${groupedItems.size} recebimento_itens...`)
-  let itensCreated = 0
-  let itensFailed = 0
-
-  for (const [codigoNormalizado, group] of groupedItems) {
-    const sku = skuMap.get(codigoNormalizado)
-    const volumesPorItem = group.volumes_por_item
-    const volumesPrevistos = group.quantidade_total * volumesPorItem
-    
-    // Build refs_display: all unique refs used, sorted and joined by /
-    const refsArray = Array.from(group.refs_usadas).sort()
-    const refsDisplay = refsArray.join('/')
-
-    // Use first nfe_item_id as reference
-    const { data: recItem, error: riError } = await supabase
-      .from('recebimento_itens')
-      .insert({
-        recebimento_id: recId,
-        nfe_item_id: group.nfe_item_ids[0], // First item as reference
-        volumes_previstos_total: volumesPrevistos,
-        volumes_recebidos_total: 0,
-        volumes_por_item: volumesPorItem,
-        corredor_final: sku?.corredor_sugerido || null,
-        nivel_final: sku?.nivel_sugerido || null,
-        refs_display: refsDisplay,
-      })
-      .select()
-      .single()
-
-    if (riError) {
-      itensFailed++
-      console.error(`[LOG][ERROR] Falha ao criar item ${group.codigo_produto}:`, riError)
-      continue
-    }
-    
-    itensCreated++
-
-    // Create volume records (1 per volume type)
-    const volumes = []
-    for (let v = 1; v <= volumesPorItem; v++) {
-      volumes.push({
-        recebimento_item_id: recItem.id,
-        volume_numero: v,
-        qtd_prevista: group.quantidade_total, // Total quantity from all NFs
-        qtd_recebida: 0,
-      })
-    }
-
-    if (volumes.length > 0) {
-      const { error: volError } = await supabase
-        .from('recebimento_item_volumes')
-        .insert(volumes)
-
-      if (volError) {
-        console.error('[LOG] Erro ao criar volumes:', volError)
-      }
-    }
+  // O agrupamento permanece acima, com as regras existentes de referência,
+  // SKU, OS e volume avulso. Todas as escritas agora pertencem à mesma transação.
+  const itensAgrupados = Array.from(groupedItems.entries()).map(([codigoNormalizado,group]) => ({
+    nfe_item_id:group.nfe_item_ids[0],
+    volumes_previstos_total:group.quantidade_total * group.volumes_por_item,
+    volumes_por_item:group.volumes_por_item,
+    quantidade_total:group.quantidade_total,
+    corredor_final:skuMap.get(codigoNormalizado)?.corredor_sugerido || null,
+    nivel_final:skuMap.get(codigoNormalizado)?.nivel_sugerido || null,
+    refs_display:Array.from(group.refs_usadas).sort().join('/'),
+  }))
+  const {data:criado,error:criacaoError} = await supabase.rpc('criar_recebimento_atomico',{
+    p_dados:{periodo_inicio,periodo_fim,motorista:motorista || null,quantos_chapas:quantos_chapas || null,obs:obs || null},
+    p_nfe_ids:nfeIds,p_itens:itensAgrupados,p_operacao:operacao_id ?? null,
+  })
+  if (criacaoError) {
+    const codigos:Record<string,number>={PT400:400,PT403:403,PT409:409,'42501':403,'22P02':400,'22007':400,'22003':400,'23503':400,'23505':409}
+    const status=codigos[criacaoError.code] ?? 500
+    console.error('[RECEBIMENTO CRIACAO] Transação não confirmada',{etapa:'persistencia',code:criacaoError.code})
+    const mensagem=status===409 ? 'Esta criação já foi enviada com outros dados. Consulte a lista antes de iniciar outra.'
+      : status===403 ? 'Acesso negado' : status===400 ? 'Revise o período e as notas selecionadas.'
+      : 'Não foi possível confirmar a criação. Tente novamente com os mesmos dados; não será criado outro recebimento para a mesma operação.'
+    return NextResponse.json({error:mensagem},{status})
   }
-
-  console.log(`[LOG][AUDIT] Resumo: ${itensCreated} itens criados, ${itensFailed} falharam`)
-  console.log(`[LOG] Recebimento ${recId} criado com ${nfeIds.length} NFs e ${(nfeItens || []).length} itens`)
-
-  return NextResponse.json({ id: recId, message: 'Recebimento criado com sucesso' }, { status: 201 })
+  return NextResponse.json({id:criado.id,repetida:criado.repetida,message:'Recebimento criado com sucesso'},{status:201})
 }

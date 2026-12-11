@@ -61,7 +61,7 @@ export async function solicitarProdutoSgi(
 ) {
   if (!ehUuid(pedidoId)) return jsonErro('ID_INVALIDO', 'ID do pedido inválido.', 400)
 
-  const acesso = await (deps.carregarContexto ?? carregarContextoPedidosPersonalizados)(['pedidos_personalizados_gestao'])
+  const acesso = await (deps.carregarContexto ?? carregarContextoPedidosPersonalizados)(['pedidos_personalizados_gestao'], { capacidade: 'pedidos_personalizados.produto_sgi_solicitar' })
   if (!acesso.ok) return acesso.response
 
   const repositorio = (deps.criarRepositorio ?? ((supabase) => new RepositorioPedidosPersonalizados(supabase)))(acesso.contexto.supabase)

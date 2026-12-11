@@ -1,0 +1,4 @@
+{
+  "method": "Only literal from/rpc calls; no dynamic SQL or identifiers. Missing reference requires semantic verification; AST can include unrelated calls. PROD catalog 20261208 only.",
+  "absent": {}
+}

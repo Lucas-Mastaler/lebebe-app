@@ -1,0 +1,2674 @@
+{
+  "date": "2026-12-09",
+  "scope": "npm audit --omit=dev; installed files and lockfile; registry candidates are untested and require approval",
+  "entries": [
+    {
+      "name": "baseline-browser-mapping",
+      "direct": false,
+      "severity": "moderate",
+      "installed": [
+        "2.9.17"
+      ],
+      "locations": [
+        {
+          "path": "node_modules/baseline-browser-mapping",
+          "dev": false
+        }
+      ],
+      "parents": [
+        "node_modules/browserslist",
+        "node_modules/next"
+      ],
+      "sourceReferences": [],
+      "affectedRange": ">=2.0.0 <2.11.0",
+      "fixAvailable": true,
+      "candidates": [
+        {
+          "current": "2.9.17",
+          "candidate": "2.11.0",
+          "sameMajor": true,
+          "engines": {
+            "node": ">=6.0.0"
+          }
+        }
+      ],
+      "metadata": {
+        "latest": "2.11.43"
+      },
+      "advisories": [
+        {
+          "title": "baseline-browser-mapping process termination on invalid input causes denial of service",
+          "url": "https://github.com/advisories/GHSA-w5vr-8v7q-w6rv",
+          "range": ">=2.0.0 <2.11.0",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-705"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "brace-expansion",
+      "direct": false,
+      "severity": "high",
+      "installed": [
+        "2.0.2",
+        "1.1.12"
+      ],
+      "locations": [
+        {
+          "path": "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion",
+          "dev": true
+        },
+        {
+          "path": "node_modules/brace-expansion",
+          "dev": true
+        },
+        {
+          "path": "node_modules/glob/node_modules/brace-expansion",
+          "dev": false
+        }
+      ],
+      "parents": [
+        "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "node_modules/glob/node_modules/minimatch",
+        "node_modules/minimatch"
+      ],
+      "sourceReferences": [],
+      "affectedRange": "2.0.0 - 2.1.6",
+      "fixAvailable": true,
+      "candidates": [
+        {
+          "current": "2.0.2",
+          "candidate": "2.1.7",
+          "sameMajor": true
+        },
+        {
+          "current": "1.1.12",
+          "candidate": "1.1.13",
+          "sameMajor": true
+        }
+      ],
+      "metadata": {
+        "latest": "5.1.4"
+      },
+      "advisories": [
+        {
+          "title": "brace-expansion: Zero-step sequence causes process hang and memory exhaustion",
+          "url": "https://github.com/advisories/GHSA-f886-m6hf-6m8v",
+          "range": ">=2.0.0 <2.0.3",
+          "cvss": {
+            "score": 6.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-400"
+          ]
+        },
+        {
+          "title": "brace-expansion: DoS via exponential-time expansion of consecutive non-expanding {} groups",
+          "url": "https://github.com/advisories/GHSA-3jxr-9vmj-r5cp",
+          "range": ">=2.0.0 <2.1.2",
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ]
+        },
+        {
+          "title": "brace-expansion: DoS via unbounded expansion length causing an out-of-memory process crash",
+          "url": "https://github.com/advisories/GHSA-mh99-v99m-4gvg",
+          "range": ">=2.0.0 <2.1.3",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ]
+        },
+        {
+          "title": "brace-expansion: DoS via unbounded intermediate arrays, bypassing the CVE-2026-14257 mitigation",
+          "url": "https://github.com/advisories/GHSA-rgw5-rvv9-x895",
+          "range": ">=2.0.0 <2.1.4",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ]
+        },
+        {
+          "title": "brace-expansion: Quadratic-time expansion of the `{a},b}` rewrite causes CPU denial of service",
+          "url": "https://github.com/advisories/GHSA-q2hr-2g5m-vwhr",
+          "range": ">=2.0.0 <2.1.7",
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ]
+        },
+        {
+          "title": "brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion",
+          "url": "https://github.com/advisories/GHSA-qhr7-859c-m2p7",
+          "range": ">=2.0.0 <2.1.6",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-400",
+            "CWE-674"
+          ]
+        },
+        {
+          "title": "brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion",
+          "url": "https://github.com/advisories/GHSA-6j4f-fj2g-mc7p",
+          "range": ">=2.0.0 <2.1.5",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-400",
+            "CWE-674"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cross-spawn",
+      "direct": false,
+      "severity": "critical",
+      "installed": [
+        "7.0.6"
+      ],
+      "locations": [
+        {
+          "path": "node_modules/cross-spawn",
+          "dev": false
+        }
+      ],
+      "parents": [
+        "node_modules/eslint",
+        "node_modules/foreground-child"
+      ],
+      "sourceReferences": [],
+      "affectedRange": "7.0.0 - 7.1.0",
+      "fixAvailable": true,
+      "candidates": [
+        {
+          "current": "7.0.6",
+          "candidate": "7.1.1",
+          "sameMajor": true,
+          "engines": {
+            "node": ">= 8"
+          }
+        }
+      ],
+      "metadata": {
+        "latest": "8.0.0"
+      },
+      "advisories": [
+        {
+          "title": "cross-spawn: Command injection on Windows when spawning batch files",
+          "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+          "range": ">=7.0.0 <7.1.0",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-78"
+          ]
+        },
+        {
+          "title": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+          "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
+          "range": ">=7.0.4 <7.1.0",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-88"
+          ]
+        },
+        {
+          "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+          "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+          "range": ">=7.0.0 <7.1.1",
+          "cvss": {
+            "score": 8.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          },
+          "cwe": [
+            "CWE-78"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "gaxios",
+      "direct": false,
+      "severity": "moderate",
+      "installed": [
+        "7.1.3"
+      ],
+      "locations": [
+        {
+          "path": "node_modules/gaxios",
+          "dev": false
+        }
+      ],
+      "parents": [
+        "node_modules/gcp-metadata",
+        "node_modules/google-auth-library",
+        "node_modules/googleapis-common"
+      ],
+      "sourceReferences": [],
+      "affectedRange": "7.1.3",
+      "fixAvailable": true,
+      "candidates": [
+        {
+          "current": "7.1.3",
+          "candidate": "7.1.4",
+          "sameMajor": true,
+          "engines": {
+            "node": ">=18"
+          }
+        }
+      ],
+      "metadata": {
+        "latest": "8.4.0"
+      },
+      "advisories": [
+        {
+          "dependency": "rimraf"
+        }
+      ]
+    },
+    {
+      "name": "glob",
+      "direct": false,
+      "severity": "moderate",
+      "installed": [
+        "10.5.0"
+      ],
+      "locations": [
+        {
+          "path": "node_modules/glob",
+          "dev": false
+        }
+      ],
+      "parents": [
+        "node_modules/rimraf"
+      ],
+      "sourceReferences": [],
+      "affectedRange": "<=14.0.5",
+      "fixAvailable": true,
+      "candidates": [
+        {
+          "current": "10.5.0",
+          "candidate": "14.0.6",
+          "sameMajor": false,
+          "engines": {
+            "node": "18 || 20 || >=22"
+          }
+        }
+      ],
+      "metadata": {
+        "latest": "15.0.3"
+      },
+      "advisories": [
+        {
+          "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+          "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+          "range": ">=9.0.0 <13.0.7",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-400"
+          ]
+        },
+        {
+          "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+          "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
+          "range": "<=14.0.5",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-20",
+            "CWE-693"
+          ]
+        },
+        {
+          "dependency": "minimatch"
+        }
+      ]
+    },
+    {
+      "name": "google-auth-library",
+      "direct": true,
+      "severity": "moderate",
+      "installed": [
+        "10.6.1"
+      ],
+      "locations": [
+        {
+          "path": "node_modules/google-auth-library",
+          "dev": false
+        }
+      ],
+      "parents": [
+        "root",
+        "node_modules/googleapis",
+        "node_modules/googleapis-common"
+      ],
+      "sourceReferences": [
+        "src/app/api/nfe/importar/route.ts",
+        "src/lib/google/apps-script.ts",
+        "src/lib/google/calendar-service.ts",
+        "src/lib/google/drive-xml.ts",
+        "src/lib/google/sheets-service-account.ts",
+        "src/lib/google/sheets-service.ts",
+        "src/lib/procurar-datas/google-sheets-tempo-disponivel.ts",
+        "src/lib/procurar-datas/motor/agenda-real-helper.ts",
+        "src/lib/procurar-datas/sheets-config.ts"
+      ],
+      "affectedRange": "10.6.1",
+      "fixAvailable": true,
+      "candidates": [
+        {
+          "current": "10.6.1",
+          "candidate": "10.6.2",
+          "sameMajor": true,
+          "engines": {
+            "node": ">=18"
+          }
+        }
+      ],
+      "metadata": {
+        "latest": "11.4.0"
+      },
+      "advisories": [
+        {
+          "dependency": "gaxios"
+        }
+      ]
+    },
+    {
+      "name": "linkify-it",
+      "direct": false,
+      "severity": "high",
+      "installed": [
+        "5.0.0"
+      ],
+      "locations": [
+        {
+          "path": "node_modules/linkify-it",
+          "dev": false
+        }
+      ],
+      "parents": [
+        "node_modules/mailparser"
+      ],
+      "sourceReferences": [],
+      "affectedRange": "<=5.0.1",
+      "fixAvailable": true,
+      "candidates": [
+        {
+          "current": "5.0.0",
+          "candidate": "5.0.2",
+          "sameMajor": true
+        }
+      ],
+      "metadata": {
+        "latest": "6.1.0"
+      },
+      "advisories": [
+        {
+          "title": "LinkifyIt#match scan loop has quadratic algorithmic complexity",
+          "url": "https://github.com/advisories/GHSA-22p9-wv53-3rq4",
+          "range": "<=5.0.0",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-1333"
+          ]
+        },
+        {
+          "title": "linkify-it: Quadratic-complexity DoS via the `mailto:` validator scan-loop on attacker text",
+          "url": "https://github.com/advisories/GHSA-v245-v573-v5vm",
+          "range": "<=5.0.1",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-407"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lodash",
+      "direct": false,
+      "severity": "high",
+      "installed": [
+        "4.17.23"
+      ],
+      "locations": [
+        {
+          "path": "node_modules/lodash",
+          "dev": false
+        }
+      ],
+      "parents": [
+        "node_modules/recharts"
+      ],
+      "sourceReferences": [],
+      "affectedRange": "4.0.0 - 4.17.23",
+      "fixAvailable": true,
+      "candidates": [
+        {
+          "current": "4.17.23",
+          "candidate": "4.18.0",
+          "sameMajor": true
+        }
+      ],
+      "metadata": {
+        "latest": "4.18.1"
+      },
+      "advisories": [
+        {
+          "title": "lodash vulnerable to Code Injection via `_.template` imports key names",
+          "url": "https://github.com/advisories/GHSA-r5fr-rjxr-66jc",
+          "range": ">=4.0.0 <=4.17.23",
+          "cvss": {
+            "score": 8.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          },
+          "cwe": [
+            "CWE-94"
+          ]
+        },
+        {
+          "title": "lodash vulnerable to prototype pollution via array-path bypass in `_.unset`, `_.omit`, and `_.pullAt",
+          "url": "https://github.com/advisories/GHSA-f23m-r3pf-42rh",
+          "range": "=4.17.23",
+          "cvss": {
+            "score": 6.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L"
+          },
+          "cwe": [
+            "CWE-1321"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mailparser",
+      "direct": false,
+      "severity": "high",
+      "installed": [
+        "3.9.1"
+      ],
+      "locations": [
+        {
+          "path": "node_modules/mailparser",
+          "dev": false
+        }
+      ],
+      "parents": [
+        "node_modules/resend"
+      ],
+      "sourceReferences": [],
+      "affectedRange": "<=3.9.10",
+      "fixAvailable": true,
+      "candidates": [
+        {
+          "current": "3.9.1",
+          "candidate": "3.9.11",
+          "sameMajor": true
+        }
+      ],
+      "metadata": {
+        "latest": "3.15.2"
+      },
+      "advisories": [
+        {
+          "title": "mailparser vulnerable to Cross-site Scripting",
+          "url": "https://github.com/advisories/GHSA-7gmj-h9xc-mcxc",
+          "range": "<3.9.3",
+          "cvss": {
+            "score": 6.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+          },
+          "cwe": [
+            "CWE-79"
+          ]
+        },
+        {
+          "dependency": "linkify-it"
+        },
+        {
+          "dependency": "nodemailer"
+        }
+      ]
+    },
+    {
+      "name": "minimatch",
+      "direct": false,
+      "severity": "moderate",
+      "installed": [
+        "9.0.5",
+        "9.0.9",
+        "3.1.2"
+      ],
+      "locations": [
+        {
+          "path": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+          "dev": true
+        },
+        {
+          "path": "node_modules/glob/node_modules/minimatch",
+          "dev": false
+        },
+        {
+          "path": "node_modules/minimatch",
+          "dev": true
+        }
+      ],
+      "parents": [
+        "node_modules/@eslint/config-array",
+        "node_modules/@eslint/eslintrc",
+        "node_modules/@typescript-eslint/typescript-estree",
+        "node_modules/eslint",
+        "node_modules/eslint-plugin-import",
+        "node_modules/eslint-plugin-jsx-a11y",
+        "node_modules/eslint-plugin-react",
+        "node_modules/glob"
+      ],
+      "sourceReferences": [],
+      "affectedRange": "7.0.0 - 11.0.7",
+      "fixAvailable": true,
+      "candidates": [
+        {
+          "current": "9.0.5",
+          "candidate": "11.0.8",
+          "sameMajor": false,
+          "engines": {
+            "node": "20 || >=22"
+          }
+        },
+        {
+          "current": "9.0.9",
+          "candidate": "11.0.8",
+          "sameMajor": false,
+          "engines": {
+            "node": "20 || >=22"
+          }
+        },
+        {
+          "current": "3.1.2",
+          "candidate": "3.1.3",
+          "sameMajor": true,
+          "engines": {
+            "node": "*"
+          }
+        }
+      ],
+      "metadata": {
+        "latest": "11.0.12"
+      },
+      "advisories": [
+        {
+          "title": "minimatch has potential denial of service via globparts amplification",
+          "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+          "range": ">=7.0.0 <11.0.1",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-405"
+          ]
+        },
+        {
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+          "range": ">=7.4.0 <=11.0.7",
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+          },
+          "cwe": [
+            "CWE-116"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "nanoid",
+      "direct": false,
+      "severity": "high",
+      "installed": [
+        "3.3.12"
+      ],
+      "locations": [
+        {
+          "path": "node_modules/nanoid",
+          "dev": false
+        }
+      ],
+      "parents": [
+        "node_modules/next/node_modules/postcss",
+        "node_modules/postcss"
+      ],
+      "sourceReferences": [],
+      "affectedRange": "<=3.3.17",
+      "fixAvailable": true,
+      "candidates": [
+        {
+          "current": "3.3.12",
+          "candidate": "3.3.18",
+          "sameMajor": true,
+          "engines": {
+            "node": "^10 || ^12 || ^13.7 || ^14 || >=15.0.1"
+          }
+        }
+      ],
+      "metadata": {
+        "latest": "6.0.2"
+      },
+      "advisories": [
+        {
+          "title": "nanoid: non-secure generators can loop indefinitely with negative size",
+          "url": "https://github.com/advisories/GHSA-28wg-ghj8-5hjv",
+          "range": "<3.3.16",
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-835"
+          ]
+        },
+        {
+          "title": "nanoid: custom generators can loop indefinitely when size is zero",
+          "url": "https://github.com/advisories/GHSA-2v37-7h3g-55p8",
+          "range": "<3.3.18",
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-835"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "next",
+      "direct": true,
+      "severity": "critical",
+      "installed": [
+        "16.1.4"
+      ],
+      "locations": [
+        {
+          "path": "node_modules/next",
+          "dev": false
+        }
+      ],
+      "parents": [
+        "root"
+      ],
+      "sourceReferences": [
+        "src/app/(auth)/agente/page.tsx",
+        "src/app/(auth)/convite/[token]/page.tsx",
+        "src/app/(auth)/definir-senha/page.tsx",
+        "src/app/(auth)/login/page.tsx",
+        "src/app/(auth)/recuperar-senha/page.tsx",
+        "src/app/(auth)/resetar-senha/page.tsx",
+        "src/app/acesso-negado/page.tsx",
+        "src/app/agendamentos/page.tsx",
+        "src/app/api/agendamentos/pesquisar/route.ts",
+        "src/app/api/atendimento-presencial/atendimentos/rascunhos/route.test.ts",
+        "src/app/api/atendimento-presencial/atendimentos/rascunhos/route.ts",
+        "src/app/api/atendimento-presencial/atendimentos/route.test.ts",
+        "src/app/api/atendimento-presencial/atendimentos/route.ts",
+        "src/app/api/atendimento-presencial/atendimentos/[id]/concluir/route.ts",
+        "src/app/api/atendimento-presencial/atendimentos/[id]/rascunho/route.ts",
+        "src/app/api/atendimento-presencial/atendimentos/[id]/route.test.ts",
+        "src/app/api/atendimento-presencial/atendimentos/[id]/route.ts",
+        "src/app/api/atendimento-presencial/clientes/route.test.ts",
+        "src/app/api/atendimento-presencial/clientes/route.ts",
+        "src/app/api/atendimento-presencial/clientes/[id]/criancas/route.test.ts",
+        "src/app/api/atendimento-presencial/clientes/[id]/criancas/route.ts",
+        "src/app/api/atendimento-presencial/clientes/[id]/essenciais/route.ts",
+        "src/app/api/atendimento-presencial/clientes/[id]/historico/route.ts",
+        "src/app/api/atendimento-presencial/clientes/[id]/route.test.ts",
+        "src/app/api/atendimento-presencial/clientes/[id]/route.ts",
+        "src/app/api/atendimento-presencial/consultoras-recentes/route.test.ts",
+        "src/app/api/atendimento-presencial/consultoras-recentes/route.ts",
+        "src/app/api/atendimento-presencial/fluxo-lojas/route.test.ts",
+        "src/app/api/atendimento-presencial/negociacoes/route.ts",
+        "src/app/api/auditoria/registrar/route.ts",
+        "src/app/api/auth/agente/route.test.ts",
+        "src/app/api/auth/agente/route.ts",
+        "src/app/api/auth/convite/[token]/confirm/route.ts",
+        "src/app/api/auth/convite/[token]/route.ts",
+        "src/app/api/auth/logout/route.ts",
+        "src/app/api/auth/recuperar-senha/route.ts",
+        "src/app/api/autocomplete/departments/route.ts",
+        "src/app/api/autocomplete/users/route.ts",
+        "src/app/api/chamados-finalizados/agendamentos/route.ts",
+        "src/app/api/chamados-finalizados/pesquisar/route.ts",
+        "src/app/api/configuracoes/procurar-datas/auditoria/route.ts",
+        "src/app/api/configuracoes/procurar-datas/config-normalizada/route.ts",
+        "src/app/api/configuracoes/procurar-datas/importar/route.ts",
+        "src/app/api/configuracoes/procurar-datas/route.ts",
+        "src/app/api/configuracoes/procurar-datas/snapshot/route.ts",
+        "src/app/api/configuracoes/procurar-datas/[chave]/route.ts",
+        "src/app/api/cron/atendimento-presencial-limpar-rascunhos/route.test.ts",
+        "src/app/api/cron/atendimento-presencial-limpar-rascunhos/route.ts",
+        "src/app/api/cron/auto-logout/route.ts",
+        "src/app/api/cron/digisac-finalizacoes-automaticas/route.ts",
+        "src/app/api/cron/hub-vendas-preparar-fila/route.test.ts",
+        "src/app/api/cron/hub-vendas-preparar-fila/route.ts",
+        "src/app/api/cron/hub-vendas-processar-fila/route.test.ts",
+        "src/app/api/cron/hub-vendas-processar-fila/route.ts",
+        "src/app/api/cron/hub-vendas-recuperar-filas/route.test.ts",
+        "src/app/api/cron/hub-vendas-recuperar-filas/route.ts",
+        "src/app/api/cron/hub-vendas-resumo-diario/route.ts",
+        "src/app/api/cron/hub-vendas-status/route.test.ts",
+        "src/app/api/cron/hub-vendas-status/route.ts",
+        "src/app/api/cron/posvenda-inatividade/route.test.ts",
+        "src/app/api/cron/posvenda-inatividade/route.ts",
+        "src/app/api/dashboard/estatisticas/route.ts",
+        "src/app/api/dashboard/estatisticas/servicos/route.ts",
+        "src/app/api/dashboard/pesquisar/route.ts",
+        "src/app/api/dashboard/vacuo-ativo/route.ts",
+        "src/app/api/departments/route.ts",
+        "src/app/api/digisac/finalizacoes-automaticas/conexoes/route.ts",
+        "src/app/api/digisac/finalizacoes-automaticas/diagnostico/route.ts",
+        "src/app/api/digisac/finalizacoes-automaticas/execucoes/route.ts",
+        "src/app/api/digisac/finalizacoes-automaticas/executar/route.ts",
+        "src/app/api/digisac/finalizacoes-automaticas/fechar-selecionados/route.ts",
+        "src/app/api/digisac/finalizacoes-automaticas/registrar-pendentes/route.ts",
+        "src/app/api/digisac/finalizacoes-automaticas/resumo/route.ts",
+        "src/app/api/digisac/finalizacoes-automaticas/route.ts",
+        "src/app/api/digisac/finalizacoes-automaticas/[id]/fechar/route.ts",
+        "src/app/api/digisac/finalizacoes-automaticas/[id]/verificar-status/route.ts",
+        "src/app/api/digisac/schedule/route.ts",
+        "src/app/api/digisac/webhook/posvenda/route.ts",
+        "src/app/api/digisac/webhook/route.test.ts",
+        "src/app/api/digisac/webhook/route.ts",
+        "src/app/api/google/apps-script/executar/route.ts",
+        "src/app/api/google/calendar/reagendar-cliente/route.ts",
+        "src/app/api/hub-vendas/alertas/route.ts",
+        "src/app/api/hub-vendas/alertas/teste/route.test.ts",
+        "src/app/api/hub-vendas/alertas/teste/route.ts",
+        "src/app/api/hub-vendas/filas/route.ts",
+        "src/app/api/hub-vendas/filas/[id]/acao/route.ts",
+        "src/app/api/hub-vendas/filas/[id]/route.ts",
+        "src/app/api/hub-vendas/limite/route.ts",
+        "src/app/api/hub-vendas/pausar/route.ts",
+        "src/app/api/hub-vendas/reativar/route.ts",
+        "src/app/api/hub-vendas/resumo/route.ts",
+        "src/app/api/hub-vendas/status/route.ts",
+        "src/app/api/matic/importar-nfe/route.ts",
+        "src/app/api/matic/importar-via-appscript/route.ts",
+        "src/app/api/matic/sku/route.ts",
+        "src/app/api/matic/sku/[codigo]/route.ts",
+        "src/app/api/me/permissoes/route.ts",
+        "src/app/api/nfe/importar/route.test.ts",
+        "src/app/api/nfe/importar/route.ts",
+        "src/app/api/pos-venda/atendimento-automatico/listar/route.ts",
+        "src/app/api/pos-venda/atendimento-automatico/[id]/bloquear-24h/route.ts",
+        "src/app/api/pos-venda/atendimento-automatico/[id]/bloquear-cliente/route.ts",
+        "src/app/api/pos-venda/atendimento-automatico/[id]/desbloquear-cliente/route.ts",
+        "src/app/api/pos-venda/atendimento-automatico/[id]/parar/route.ts",
+        "src/app/api/procurar-datas/auditoria/route.test.ts",
+        "src/app/api/procurar-datas/auditoria/route.ts",
+        "src/app/api/procurar-datas/auditoria-legado/route.ts",
+        "src/app/api/procurar-datas/buscar-cep/route.ts",
+        "src/app/api/procurar-datas/calcular-tempo/route.ts",
+        "src/app/api/procurar-datas/interno/deslocamentos/calcular/v1/route.test.ts",
+        "src/app/api/procurar-datas/interno/deslocamentos/calcular/v1/route.ts",
+        "src/app/api/procurar-datas/localizacao-maps/route.test.ts",
+        "src/app/api/procurar-datas/localizacao-maps/route.ts",
+        "src/app/api/procurar-datas/opcoes/route.ts",
+        "src/app/api/procurar-datas/performance/route.ts",
+        "src/app/api/procurar-datas/pesquisar/handlers.ts",
+        "src/app/api/procurar-datas/pesquisar/route.test.ts",
+        "src/app/api/procurar-datas/pre-agendar/route.ts",
+        "src/app/api/procurar-datas/progresso/handlers.ts",
+        "src/app/api/procurar-datas/v2/auditar-run/route.test.ts",
+        "src/app/api/procurar-datas/v2/auditar-run/route.ts",
+        "src/app/api/procurar-datas/v2/comparar/handlers.ts",
+        "src/app/api/procurar-datas/v2/comparar/route.post.test.ts",
+        "src/app/api/procurar-datas/v2/diagnostico/route.test.ts",
+        "src/app/api/procurar-datas/v2/diagnostico/route.ts",
+        "src/app/api/procurar-datas/v2/disponibilidade-diagnostico/route.test.ts",
+        "src/app/api/procurar-datas/v2/disponibilidade-diagnostico/route.ts",
+        "src/app/api/procurar-datas/v2/pesquisar/route.test.ts",
+        "src/app/api/procurar-datas/v2/pesquisar/route.ts",
+        "src/app/api/procurar-datas/v2/pesquisar-compat/route.test.ts",
+        "src/app/api/procurar-datas/v2/pesquisar-compat/route.ts",
+        "src/app/api/procurar-datas/v2/pesquisar-compat-async/route.test.ts",
+        "src/app/api/procurar-datas/v2/pesquisar-compat-async/route.ts",
+        "src/app/api/procurar-datas/v2/progresso-compat/route.test.ts",
+        "src/app/api/procurar-datas/v2/progresso-compat/route.ts",
+        "src/app/api/procurar-datas/validar-endereco/route.test.ts",
+        "src/app/api/procurar-datas/validar-endereco/route.ts",
+        "src/app/api/procurar-datas/valor-inicial/route.ts",
+        "src/app/api/recebimento/categorias/historico/route.ts",
+        "src/app/api/recebimento/categorias/route.ts",
+        "src/app/api/recebimento/consultar-chave/route.test.ts",
+        "src/app/api/recebimento/consultar-chave/route.ts",
+        "src/app/api/recebimento/importar-xml/route.test.ts",
+        "src/app/api/recebimento/importar-xml/route.ts",
+        "src/app/api/recebimento/notas-vinculadas/route.ts",
+        "src/app/api/recebimento/problemas-pendentes/resolver/route.ts",
+        "src/app/api/recebimento/problemas-pendentes/route.ts",
+        "src/app/api/recebimento/route.ts",
+        "src/app/api/recebimento/[id]/agenda/route.ts",
+        "src/app/api/recebimento/[id]/cancelar/route.ts",
+        "src/app/api/recebimento/[id]/check-inactivity/route.ts",
+        "src/app/api/recebimento/[id]/finalizar/route.ts",
+        "src/app/api/recebimento/[id]/item/[itemId]/conferir-todos/route.ts",
+        "src/app/api/recebimento/[id]/item/[itemId]/route.ts",
+        "src/app/api/recebimento/[id]/item/[itemId]/volume/[volumeNumero]/route.ts",
+        "src/app/api/recebimento/[id]/os/[osNumero]/route.ts",
+        "src/app/api/recebimento/[id]/pausas/[pausaId]/route.ts",
+        "src/app/api/recebimento/[id]/recalcular/route.ts",
+        "src/app/api/recebimento/[id]/route.ts",
+        "src/app/api/recebimento/[id]/timer/route.ts",
+        "src/app/api/sgi/agendamentos-futuros/route.ts",
+        "src/app/api/sgi/classificacao-referencia/importar/route.ts",
+        "src/app/api/sgi/classificar-pendentes/route.ts",
+        "src/app/api/sgi/classificar-vendas/route.ts",
+        "src/app/api/sgi/digisac/chamados-ciclo/route.ts",
+        "src/app/api/sgi/digisac/mensagens/route.ts",
+        "src/app/api/sgi/digisac/processar-fila/route.ts",
+        "src/app/api/sgi/digisac/sincronizar-venda/route.ts",
+        "src/app/api/sgi/digisac/sync-status/route.ts",
+        "src/app/api/sgi/filtros/route.ts",
+        "src/app/api/sgi/ia/analise-status/route.ts",
+        "src/app/api/sgi/ia/iniciar-analise/route.ts",
+        "src/app/api/sgi/ia/processar-proximo/route.ts",
+        "src/app/api/sgi/observacoes/cliente/route.ts",
+        "src/app/api/sgi/observacoes/route.ts",
+        "src/app/api/sgi/observacoes/[id]/route.ts",
+        "src/app/api/sgi/vendas/route.ts",
+        "src/app/api/sgi/vendas/[numero_lancamento]/route.ts",
+        "src/app/api/superadmin/adicionar-usuario/route.ts",
+        "src/app/api/superadmin/diagnostico/access-window/route.ts",
+        "src/app/api/superadmin/diagnostico/module-access/route.ts",
+        "src/app/api/superadmin/modulos/route.ts",
+        "src/app/api/superadmin/perfis/route.ts",
+        "src/app/api/superadmin/perfis/[id]/janelas/route.ts",
+        "src/app/api/superadmin/perfis/[id]/permissoes/route.ts",
+        "src/app/api/superadmin/reenviar-convite/route.ts",
+        "src/app/api/superadmin/unidades/route.ts",
+        "src/app/api/superadmin/usuarios/perfis-disponiveis/route.ts",
+        "src/app/api/superadmin/usuarios/route.ts",
+        "src/app/api/superadmin/usuarios/[id]/perfil/route.ts",
+        "src/app/api/superadmin/usuarios/[id]/role/route.ts",
+        "src/app/api/superadmin/usuarios/[id]/status/route.ts",
+        "src/app/api/superadmin/usuarios/[id]/unidades/route.ts",
+        "src/app/api/users/route.ts",
+        "src/app/api/usuarios-info/route.ts",
+        "src/app/atendimento-presencial/clientes/page.tsx",
+        "src/app/atendimento-presencial/fluxo-lojas/page.tsx",
+        "src/app/atendimento-presencial/prancheta/FichaPageClient.tsx",
+        "src/app/atendimento-presencial/prancheta/page.tsx",
+        "src/app/atendimento-presencial/prancheta/teste-produtos-essenciais/page.tsx",
+        "src/app/atendimento-presencial/registros/page.tsx",
+        "src/app/atendimento-presencial/registros/RegistrosPageClient.tsx",
+        "src/app/auth/callback/route.ts",
+        "src/app/chamados-finalizados/page.tsx",
+        "src/app/configuracoes/procurar-datas/page.tsx",
+        "src/app/dashboard/page.tsx",
+        "src/app/design-system/page.tsx",
+        "src/app/digisac/finalizacoes-automaticas/page.tsx",
+        "src/app/fora-do-horario/page.tsx",
+        "src/app/horarios-agendamentos/page.tsx",
+        "src/app/hub-vendas/page.tsx",
+        "src/app/inicio/page.tsx",
+        "src/app/inteligencia-comercial/page.tsx",
+        "src/app/layout.tsx",
+        "src/app/page.tsx",
+        "src/app/pedidos-personalizados/novo/page.tsx",
+        "src/app/pedidos-personalizados/page.tsx",
+        "src/app/pedidos-personalizados/PageClient.tsx",
+        "src/app/pos-venda/atendimento-automatico/page.tsx",
+        "src/app/pos-venda/importar-nfe/page.tsx",
+        "src/app/pos-venda/importar-nfe/PageClient.tsx",
+        "src/app/pos-venda/importar-nfe-matic/page.tsx",
+        "src/app/pos-venda/importar-nfe-matic/PageClient.tsx",
+        "src/app/pos-venda/page.tsx",
+        "src/app/procurar-datas/auditoria/page.tsx",
+        "src/app/procurar-datas/dev-v2/page.tsx",
+        "src/app/procurar-datas/page.tsx",
+        "src/app/procurar-datas/performance/page.tsx",
+        "src/app/promocoes-do-mes/page.tsx",
+        "src/app/promocoes-mes/view/page.tsx",
+        "src/app/recebimento/page.tsx",
+        "src/app/recebimento/PageClient.tsx",
+        "src/app/recebimento/produtos/page.tsx",
+        "src/app/recebimento/produtos/PageClient.tsx",
+        "src/app/recebimento/[id]/page.tsx",
+        "src/app/recebimento/[id]/PageClient.tsx",
+        "src/app/superadmin/page.tsx",
+        "src/app/superadmin/PageClient.tsx",
+        "src/components/atendimento-presencial/HistoricoClienteModal.tsx",
+        "src/components/AuthenticatedLayout.tsx",
+        "src/components/BrandLogo.tsx",
+        "src/components/inicio/InicioBoasVindas.tsx",
+        "src/components/inteligencia-comercial/ModalDetalheVenda.tsx",
+        "src/components/LayoutWrapper.tsx",
+        "src/components/LogoutButton.tsx",
+        "src/components/Navigation.tsx",
+        "src/components/pedidos-personalizados/AvisoPedidoSalvoFixo.tsx",
+        "src/components/pedidos-personalizados/FormularioDecorisi.tsx",
+        "src/components/pedidos-personalizados/FormularioLebebeExclusive.tsx",
+        "src/components/pedidos-personalizados/FormularioNovoPedido.tsx",
+        "src/components/pedidos-personalizados/GestaoPedidosPersonalizados.tsx",
+        "src/components/pedidos-personalizados/SeletorCores.tsx",
+        "src/components/Sidebar.tsx",
+        "src/lib/altervision/service.ts",
+        "src/lib/atendimento-presencial/api-auth.test.ts",
+        "src/lib/atendimento-presencial/api-auth.ts",
+        "src/lib/atendimento-presencial/fluxo-lojas-server.ts",
+        "src/lib/atendimento-presencial/rascunhos.ts",
+        "src/lib/auth/api-auth.ts",
+        "src/lib/auth/bearer-auth.ts",
+        "src/lib/auth/module-access.ts",
+        "src/lib/auth/superadmin-users-access.ts",
+        "src/lib/pedidos-personalizados/server/anexos-handlers.ts",
+        "src/lib/pedidos-personalizados/server/contexto.test.ts",
+        "src/lib/pedidos-personalizados/server/decorisi-anexos.ts",
+        "src/lib/pedidos-personalizados/server/decorisi-autorizacao.test.ts",
+        "src/lib/pedidos-personalizados/server/decorisi-handlers.ts",
+        "src/lib/pedidos-personalizados/server/handlers.ts",
+        "src/lib/pedidos-personalizados/server/http.ts",
+        "src/lib/pedidos-personalizados/server/produto-sgi.ts",
+        "src/lib/pedidos-personalizados/server/status-handlers.ts",
+        "src/lib/pedidos-personalizados/server/storage-fila.ts",
+        "src/lib/procurar-datas/api.ts",
+        "src/lib/promocoes-mes/handlers.test.ts",
+        "src/lib/promocoes-mes/handlers.ts",
+        "src/lib/ratelimit.ts",
+        "src/lib/recebimento/conferencia-volumes.ts",
+        "src/lib/supabase/server.ts",
+        "src/middleware.ts"
+      ],
+      "affectedRange": "9.3.4-canary.0 - 16.4.4",
+      "fixAvailable": {
+        "name": "next",
+        "version": "16.5.1",
+        "isSemVerMajor": false
+      },
+      "candidates": [
+        {
+          "current": "16.1.4",
+          "candidate": "16.4.5",
+          "sameMajor": true,
+          "engines": {
+            "node": ">=20.9.0"
+          },
+          "peerDependencies": {
+            "sass": "^1.3.0",
+            "react": "^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0",
+            "react-dom": "^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0",
+            "@playwright/test": "^1.51.1",
+            "@opentelemetry/api": "^1.1.0",
+            "babel-plugin-react-compiler": "*"
+          }
+        }
+      ],
+      "metadata": {
+        "latest": "16.5.1"
+      },
+      "advisories": [
+        {
+          "title": "Next.js self-hosted applications vulnerable to DoS via Image Optimizer remotePatterns configuration",
+          "url": "https://github.com/advisories/GHSA-9g9p-9gw9-jx7f",
+          "range": ">=15.6.0-canary.0 <16.1.5",
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ]
+        },
+        {
+          "title": "Next.js HTTP request deserialization can lead to DoS when using insecure React Server Components",
+          "url": "https://github.com/advisories/GHSA-h25m-26qc-wcjf",
+          "range": ">=16.1.0-canary.0 <16.1.5",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-400",
+            "CWE-502"
+          ]
+        },
+        {
+          "title": "Next.js: HTTP request smuggling in rewrites",
+          "url": "https://github.com/advisories/GHSA-ggv3-7p47-pfv8",
+          "range": ">=16.0.0-beta.0 <16.1.7",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-444"
+          ]
+        },
+        {
+          "title": "Next.js: Unbounded next/image disk cache growth can exhaust storage",
+          "url": "https://github.com/advisories/GHSA-3x4c-7xq6-9pq8",
+          "range": ">=16.0.0-beta.0 <16.1.7",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-400"
+          ]
+        },
+        {
+          "title": "Next.js: Unbounded postponed resume buffering can lead to DoS",
+          "url": "https://github.com/advisories/GHSA-h27x-g6w4-24gq",
+          "range": ">=16.0.1 <16.1.7",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-770"
+          ]
+        },
+        {
+          "title": "Next.js: null origin can bypass Server Actions CSRF checks",
+          "url": "https://github.com/advisories/GHSA-mq59-m269-xvcx",
+          "range": ">=16.0.1 <16.1.7",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-352"
+          ]
+        },
+        {
+          "title": "Next.js: null origin can bypass dev HMR websocket CSRF checks",
+          "url": "https://github.com/advisories/GHSA-jcc7-9wpm-mj36",
+          "range": ">=16.0.1 <16.1.7",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-1385"
+          ]
+        },
+        {
+          "title": "Next.js has Unbounded Memory Consumption via PPR Resume Endpoint ",
+          "url": "https://github.com/advisories/GHSA-5f7q-jpqc-wp7h",
+          "range": ">=16.0.0-beta.0 <16.1.5",
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-400",
+            "CWE-409",
+            "CWE-770"
+          ]
+        },
+        {
+          "title": "Next.js has a Denial of Service with Server Components",
+          "url": "https://github.com/advisories/GHSA-q4gf-8mx6-v5v3",
+          "range": ">=16.0.0-beta.0 <16.2.3",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-770"
+          ]
+        },
+        {
+          "title": "Next.js Vulnerable to Denial of Service with Server Components",
+          "url": "https://github.com/advisories/GHSA-8h8q-6873-q5fj",
+          "range": ">=16.0.0 <16.2.5",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-770"
+          ]
+        },
+        {
+          "title": "Next.js's Middleware / Proxy redirects can be cache-poisoned",
+          "url": "https://github.com/advisories/GHSA-3g8h-86w9-wvmq",
+          "range": ">=16.0.0 <16.2.5",
+          "cvss": {
+            "score": 3.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "cwe": [
+            "CWE-349"
+          ]
+        },
+        {
+          "title": "Next.js vulnerable to cross-site scripting in App Router applications using CSP nonces",
+          "url": "https://github.com/advisories/GHSA-ffhc-5mcf-pf4q",
+          "range": ">=16.0.0 <16.2.5",
+          "cvss": {
+            "score": 4.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N"
+          },
+          "cwe": [
+            "CWE-79"
+          ]
+        },
+        {
+          "title": "Next.js vulnerable to cache poisoning via collisions in React Server Component cache-busting",
+          "url": "https://github.com/advisories/GHSA-vfv6-92ff-j949",
+          "range": ">=16.0.0 <16.2.5",
+          "cvss": {
+            "score": 3.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+          },
+          "cwe": [
+            "CWE-328"
+          ]
+        },
+        {
+          "title": "Next.js has cross-site scripting in beforeInteractive scripts with untrusted input",
+          "url": "https://github.com/advisories/GHSA-gx5p-jg67-6x7h",
+          "range": ">=16.0.0 <16.2.5",
+          "cvss": {
+            "score": 6.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+          },
+          "cwe": [
+            "CWE-79"
+          ]
+        },
+        {
+          "title": "Next.js vulnerable to Denial of Service via connection exhaustion in applications using Cache Components",
+          "url": "https://github.com/advisories/GHSA-mg66-mrh9-m8jx",
+          "range": ">=16.0.0 <16.2.5",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-770"
+          ]
+        },
+        {
+          "title": "Next.js has a Denial of Service in the Image Optimization API",
+          "url": "https://github.com/advisories/GHSA-h64f-5h5j-jqjh",
+          "range": ">=16.0.0 <16.2.5",
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-770"
+          ]
+        },
+        {
+          "title": "Next.js vulnerable to server-side request forgery in applications using WebSocket upgrades",
+          "url": "https://github.com/advisories/GHSA-c4j6-fc7j-m34r",
+          "range": ">=16.0.0 <16.2.5",
+          "cvss": {
+            "score": 8.6,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N"
+          },
+          "cwe": [
+            "CWE-918"
+          ]
+        },
+        {
+          "title": "Next.js has a Middleware / Proxy bypass through dynamic route parameter injection",
+          "url": "https://github.com/advisories/GHSA-492v-c6pp-mqqv",
+          "range": ">=16.0.0 <16.2.5",
+          "cvss": {
+            "score": 8.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N"
+          },
+          "cwe": [
+            "CWE-288"
+          ]
+        },
+        {
+          "title": "Next.js vulnerable to cache poisoning in React Server Component responses",
+          "url": "https://github.com/advisories/GHSA-wfc6-r584-vfw7",
+          "range": ">=16.0.0 <16.2.5",
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:N/I:L/A:L"
+          },
+          "cwe": [
+            "CWE-436"
+          ]
+        },
+        {
+          "title": "Next.js has a Middleware / Proxy bypass in App Router applications via segment-prefetch routes",
+          "url": "https://github.com/advisories/GHSA-267c-6grr-h53f",
+          "range": ">=16.0.0 <16.2.5",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+          },
+          "cwe": [
+            "CWE-288"
+          ]
+        },
+        {
+          "title": "Next.js has a Middleware / Proxy bypass in Pages Router applications using i18n",
+          "url": "https://github.com/advisories/GHSA-36qx-fr4f-26g5",
+          "range": ">=16.0.0 <16.2.5",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+          },
+          "cwe": [
+            "CWE-863"
+          ]
+        },
+        {
+          "title": "Next.js: Middleware / Proxy bypass in App Router applications using Turbopack and single locale",
+          "url": "https://github.com/advisories/GHSA-6gpp-xcg3-4w24",
+          "range": ">=16.0.0 <16.2.11",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-285"
+          ]
+        },
+        {
+          "title": "Next.js: Denial of Service in App Router using Server Actions",
+          "url": "https://github.com/advisories/GHSA-m99w-x7hq-7vfj",
+          "range": ">=16.0.0 <16.2.11",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-834"
+          ]
+        },
+        {
+          "title": "Next.js: Server-Side Request Forgery in Server Actions on custom servers",
+          "url": "https://github.com/advisories/GHSA-89xv-2m56-2m9x",
+          "range": ">=16.0.0 <16.2.11",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-918"
+          ]
+        },
+        {
+          "title": "Next.js: Cache confusion of response bodies for requests with bodies",
+          "url": "https://github.com/advisories/GHSA-68g3-v927-f742",
+          "range": ">=16.0.0 <16.2.11",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-524"
+          ]
+        },
+        {
+          "title": "Next.js: Cache confusion of response bodies for requests with bodies containing invalid UTF-8 byte sequences",
+          "url": "https://github.com/advisories/GHSA-4633-3j49-mh5q",
+          "range": ">=16.0.0 <16.2.11",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-116"
+          ]
+        },
+        {
+          "title": "Next.js: Unbounded Server Action payload in Edge runtime",
+          "url": "https://github.com/advisories/GHSA-4c39-4ccg-62r3",
+          "range": ">=16.0.0 <16.2.11",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-770"
+          ]
+        },
+        {
+          "title": "Next.js: Server-Side Request Forgery in rewrites via attacker-controlled destination hostname",
+          "url": "https://github.com/advisories/GHSA-p9j2-gv94-2wf4",
+          "range": ">=16.0.0 <16.2.11",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-918"
+          ]
+        },
+        {
+          "title": "Next.js: Denial of Service in the Image Optimization API using SVGs",
+          "url": "https://github.com/advisories/GHSA-q8wf-6r8g-63ch",
+          "range": ">=16.0.0 <16.2.11",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-407"
+          ]
+        },
+        {
+          "title": "Next.js: Unauthenticated disclosure of internal Server Function endpoints",
+          "url": "https://github.com/advisories/GHSA-955p-x3mx-jcvp",
+          "range": ">=16.0.0 <16.2.11",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-201"
+          ]
+        },
+        {
+          "title": "Next.js: Unauthenticated Remote Code Execution on windows-hosted servers",
+          "url": "https://github.com/advisories/GHSA-p293-qw3h-jr36",
+          "range": ">=16.0.0 <16.3.3",
+          "cvss": {
+            "score": 9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H"
+          },
+          "cwe": [
+            "CWE-22"
+          ]
+        },
+        {
+          "title": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when AVIF files are used",
+          "url": "https://github.com/advisories/GHSA-2xp9-vwfh-vxw4",
+          "range": ">=16.0.0 <16.3.3",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-1395"
+          ]
+        },
+        {
+          "title": "Next.js has cache poisoning of SSG and ISR pages in self-hosted applications",
+          "url": "https://github.com/advisories/GHSA-4jqv-mc3x-m676",
+          "range": ">=16.0.0 <16.3.8",
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "cwe": [
+            "CWE-524"
+          ]
+        },
+        {
+          "title": "Next.js has information disclosure in development server's Model Context Protocol endpoint",
+          "url": "https://github.com/advisories/GHSA-39w2-rjm5-chcv",
+          "range": ">=16.0.0 <16.3.8",
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N"
+          },
+          "cwe": [
+            "CWE-346"
+          ]
+        },
+        {
+          "title": "Next.js has information disclosure in App Router metadata image routes via dynamicParams bypass",
+          "url": "https://github.com/advisories/GHSA-f87g-xv8r-7p7x",
+          "range": ">=16.0.0 <16.3.8",
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+          },
+          "cwe": [
+            "CWE-346"
+          ]
+        },
+        {
+          "title": "Next.js has cache poisoning in SSG/ISR rendering that leads to cross-user content substitution and persistent denial of service",
+          "url": "https://github.com/advisories/GHSA-mcj8-r9mp-w47p",
+          "range": ">=16.0.0 <16.3.8",
+          "cvss": {
+            "score": 4.8,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L"
+          },
+          "cwe": [
+            "CWE-524"
+          ]
+        },
+        {
+          "title": "Next.js has Server-Side Request Forgery in Image Optimization",
+          "url": "https://github.com/advisories/GHSA-cjq9-62q9-8jv4",
+          "range": ">=16.0.0 <16.3.8",
+          "cvss": {
+            "score": 6.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N"
+          },
+          "cwe": [
+            "CWE-918"
+          ]
+        },
+        {
+          "title": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used",
+          "url": "https://github.com/advisories/GHSA-2464-fhr4-w9xw",
+          "range": ">=16.0.0 <=16.4.0",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-1395"
+          ]
+        },
+        {
+          "title": "Next.js: Denial of Service in App Router using Server Actions",
+          "url": "https://github.com/advisories/GHSA-p3m5-59mp-jv5r",
+          "range": ">=16.0.0 <=16.4.0",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-770"
+          ]
+        },
+        {
+          "title": "Next.js: Unauthenticated Remote Code Execution in `use cache` functions returning typed arrays",
+          "url": "https://github.com/advisories/GHSA-673q-mjm6-r5xr",
+          "range": ">=16.0.0 <=16.4.0",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-502"
+          ]
+        },
+        {
+          "title": "Next.js has a Middleware / Proxy bypass in App Router applications via segment-prefetch routes - Incomplete Fix Follow-Up",
+          "url": "https://github.com/advisories/GHSA-26hh-7cqf-hhc6",
+          "range": ">=16.0.0 <16.2.6",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+          },
+          "cwe": [
+            "CWE-288",
+            "CWE-358"
+          ]
+        },
+        {
+          "title": "Next.js: SVG rejection bypass in the image optimization",
+          "url": "https://github.com/advisories/GHSA-7qx7-33qx-rqx2",
+          "range": ">=16.0.0 <=16.4.4",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-1287"
+          ]
+        },
+        {
+          "title": "Next.js: HttpOnly cookie exposure through internal response header on Next.js Edge runtime routes",
+          "url": "https://github.com/advisories/GHSA-f3mh-rxg3-f5g2",
+          "range": ">=16.0.0 <=16.4.4",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-200",
+            "CWE-201"
+          ]
+        },
+        {
+          "title": "Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses",
+          "url": "https://github.com/advisories/GHSA-pc58-hwjq-p385",
+          "range": ">=16.0.0 <=16.4.4",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-444"
+          ]
+        },
+        {
+          "title": "Next.js: Cross-user cache disclosure and poisoning in Next.js use cache with binary arguments",
+          "url": "https://github.com/advisories/GHSA-rhh4-g77r-r9qj",
+          "range": ">=16.0.0 <=16.4.4",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-694"
+          ]
+        },
+        {
+          "dependency": "postcss"
+        },
+        {
+          "dependency": "sharp"
+        }
+      ]
+    },
+    {
+      "name": "node-forge",
+      "direct": true,
+      "severity": "high",
+      "installed": [
+        "1.4.0"
+      ],
+      "locations": [
+        {
+          "path": "node_modules/node-forge",
+          "dev": false
+        }
+      ],
+      "parents": [
+        "root"
+      ],
+      "sourceReferences": [
+        "src/lib/recebimento/dfe-config.test.ts",
+        "src/lib/recebimento/dfe-config.ts"
+      ],
+      "affectedRange": "<=1.4.3",
+      "fixAvailable": true,
+      "candidates": [
+        {
+          "current": "1.4.0",
+          "candidate": "1.4.4",
+          "sameMajor": true,
+          "engines": {
+            "node": ">= 6.13.0"
+          }
+        }
+      ],
+      "metadata": {
+        "latest": "1.4.4"
+      },
+      "advisories": [
+        {
+          "title": "Forge: ASN.1 OID first arc truncation in asn1.oidToDer",
+          "url": "https://github.com/advisories/GHSA-4642-5mcj-2rqw",
+          "range": "<=1.4.0",
+          "cvss": {
+            "score": 3.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+          },
+          "cwe": [
+            "CWE-190"
+          ]
+        },
+        {
+          "title": "Forge: Prototype Pollution in forge.http cookie handling via a malicious Set-Cookie",
+          "url": "https://github.com/advisories/GHSA-6wvx-3r32-xmcg",
+          "range": "<=1.4.0",
+          "cvss": {
+            "score": 4.8,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L"
+          },
+          "cwe": [
+            "CWE-1321"
+          ]
+        },
+        {
+          "title": "Forge: TLS client crash when the server sends no certificate",
+          "url": "https://github.com/advisories/GHSA-525v-9gp9-w22h",
+          "range": "<=1.4.0",
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-476"
+          ]
+        },
+        {
+          "title": "Forge: Regular expression denial of service in PEM decoding (pem.decode)",
+          "url": "https://github.com/advisories/GHSA-7wch-p9px-956x",
+          "range": "<=1.4.0",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-400",
+            "CWE-1333"
+          ]
+        },
+        {
+          "title": "Forge: Denial of Service via infinite loop in BigInteger.modInverse() with negative input (incomplete fix of CVE-2026-33891)",
+          "url": "https://github.com/advisories/GHSA-h6cr-wjv9-3cpp",
+          "range": "<=1.4.0",
+          "cvss": {
+            "score": 2.9,
+            "vectorString": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "cwe": [
+            "CWE-835"
+          ]
+        },
+        {
+          "title": "Forge: verifyCertificateChain() removes trusted CA certificates with the same subject from the CA store",
+          "url": "https://github.com/advisories/GHSA-4487-j8r4-4g2f",
+          "range": "<=1.4.0",
+          "cvss": {
+            "score": 3.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "cwe": [
+            "CWE-295",
+            "CWE-471"
+          ]
+        },
+        {
+          "title": "Forge: AES-GCM authentication bypass via unvalidated tagLength option",
+          "url": "https://github.com/advisories/GHSA-5cwg-6vw7-rj6p",
+          "range": "<=1.4.0",
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N"
+          },
+          "cwe": [
+            "CWE-354",
+            "CWE-1284"
+          ]
+        },
+        {
+          "title": "Forge: PKCS#12 MAC forgery and constant-key PBE via zero iteration count",
+          "url": "https://github.com/advisories/GHSA-jc66-7q78-782g",
+          "range": "<=1.4.0",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+          },
+          "cwe": [
+            "CWE-354",
+            "CWE-1284"
+          ]
+        },
+        {
+          "title": "Forge: Denial of service in TLS record processing via a record interleaved with a fragmented handshake message",
+          "url": "https://github.com/advisories/GHSA-8hrf-8g6f-7xwp",
+          "range": "<=1.4.0",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-248",
+            "CWE-476"
+          ]
+        },
+        {
+          "title": "Forge: Denial of service in TLS record processing via call stack exhaustion",
+          "url": "https://github.com/advisories/GHSA-hqq3-7jhf-c5jx",
+          "range": "<=1.4.0",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-674"
+          ]
+        },
+        {
+          "title": "Forge: X.509 basicConstraints bypass in verifyCertificateChain() via deprecated extension OIDs 2.5.29.10 and 2.5.29.13",
+          "url": "https://github.com/advisories/GHSA-5x38-2vff-x55p",
+          "range": "<=1.4.0",
+          "cvss": {
+            "score": 7.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+          },
+          "cwe": [
+            "CWE-295",
+            "CWE-436"
+          ]
+        },
+        {
+          "title": "Forge: Certificate signature verified with the issuer's RSA signature scheme",
+          "url": "https://github.com/advisories/GHSA-9wg5-mj3p-v49q",
+          "range": "<=1.4.0",
+          "cvss": {
+            "score": 3.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+          },
+          "cwe": [
+            "CWE-347"
+          ]
+        },
+        {
+          "title": "Forge: Incomplete PKCS#7 padding validation in AES/DES CBC and ECB decryption",
+          "url": "https://github.com/advisories/GHSA-2vgq-wchc-25w7",
+          "range": "<=1.4.0",
+          "cvss": {
+            "score": 3.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+          },
+          "cwe": [
+            "CWE-20",
+            "CWE-354"
+          ]
+        },
+        {
+          "title": "Forge: X.509 pathLenConstraint not enforced by verifyCertificateChain() for CA certificates without keyUsage",
+          "url": "https://github.com/advisories/GHSA-h46v-rmh6-fq4f",
+          "range": "<=1.4.0",
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N"
+          },
+          "cwe": [
+            "CWE-295"
+          ]
+        },
+        {
+          "title": "Forge: RSA PKCS#1 v1.5 signature forgery via non-canonical DigestInfo encoding",
+          "url": "https://github.com/advisories/GHSA-6qrw-m8cv-hcxf",
+          "range": "<=1.4.0",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+          },
+          "cwe": [
+            "CWE-347"
+          ]
+        },
+        {
+          "title": "Forge: Ed25519 signature verification accepts small-order public keys",
+          "url": "https://github.com/advisories/GHSA-6889-vf6x-f3g5",
+          "range": "<=1.4.2",
+          "cvss": {
+            "score": 3.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+          },
+          "cwe": [
+            "CWE-347"
+          ]
+        },
+        {
+          "title": "Forge: TLS client crash on an unsupported ServerHello compression method",
+          "url": "https://github.com/advisories/GHSA-w4xr-hqv8-ch44",
+          "range": "<=1.4.2",
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-20",
+            "CWE-248"
+          ]
+        },
+        {
+          "title": "Forge: TLS client crash on a handshake record received without a session",
+          "url": "https://github.com/advisories/GHSA-j8rw-jp99-435v",
+          "range": "<=1.4.2",
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-476"
+          ]
+        },
+        {
+          "title": "Forge: ReDoS in forge.http response header and cookie trimming",
+          "url": "https://github.com/advisories/GHSA-6cv4-p8m7-4r25",
+          "range": ">=0.1.2 <=1.4.2",
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-1333"
+          ]
+        },
+        {
+          "title": "node-forge: RSA PKCS#1 v1.5 signature forgery via extra elements in nested DigestAlgorithm",
+          "url": "https://github.com/advisories/GHSA-2g46-22mc-6gwp",
+          "range": "<=1.4.0",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+          },
+          "cwe": [
+            "CWE-347"
+          ]
+        },
+        {
+          "title": "Forge: RSA multi-prime private keys are read as two-prime keys, and signatures leak a factor of the modulus",
+          "url": "https://github.com/advisories/GHSA-w73w-hhm4-q25p",
+          "range": "<=1.4.3",
+          "cvss": {
+            "score": 3.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+          },
+          "cwe": [
+            "CWE-20",
+            "CWE-325"
+          ]
+        },
+        {
+          "title": "Forge: ASN.1 resource exhaustion via BIT STRING decoding in asn1.fromDer",
+          "url": "https://github.com/advisories/GHSA-rhr8-3pm8-cq29",
+          "range": "<=1.4.0",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-400",
+            "CWE-674"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "nodemailer",
+      "direct": false,
+      "severity": "high",
+      "installed": [
+        "7.0.11"
+      ],
+      "locations": [
+        {
+          "path": "node_modules/nodemailer",
+          "dev": false
+        }
+      ],
+      "parents": [
+        "node_modules/mailparser"
+      ],
+      "sourceReferences": [],
+      "affectedRange": "<=10.1.3",
+      "fixAvailable": true,
+      "candidates": [
+        {
+          "current": "7.0.11",
+          "candidate": "10.1.4",
+          "sameMajor": false,
+          "engines": {
+            "node": ">=20.0.0"
+          }
+        }
+      ],
+      "metadata": {
+        "latest": "10.6.5"
+      },
+      "advisories": [
+        {
+          "title": "Nodemailer has SMTP command injection due to unsanitized `envelope.size` parameter",
+          "url": "https://github.com/advisories/GHSA-c7w3-x93f-qmm8",
+          "range": "<8.0.4",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-93"
+          ]
+        },
+        {
+          "title": "Nodemailer Vulnerable to SMTP Command Injection via CRLF in Transport name Option (EHLO/HELO) ",
+          "url": "https://github.com/advisories/GHSA-vvjj-xcjg-gr5g",
+          "range": "<=8.0.4",
+          "cvss": {
+            "score": 4.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:N"
+          },
+          "cwe": [
+            "CWE-93"
+          ]
+        },
+        {
+          "title": "Nodemailer: CRLF injection in Nodemailer List-* header comments allows arbitrary message header injection",
+          "url": "https://github.com/advisories/GHSA-268h-hp4c-crq3",
+          "range": "<=8.0.8",
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+          },
+          "cwe": [
+            "CWE-93"
+          ]
+        },
+        {
+          "title": "Nodemailer jsonTransport bypasses disableFileAccess and disableUrlAccess during message normalization",
+          "url": "https://github.com/advisories/GHSA-wqvq-jvpq-h66f",
+          "range": "<=8.0.8",
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+          },
+          "cwe": [
+            "CWE-862"
+          ]
+        },
+        {
+          "title": "Nodemailer: Message-level raw option bypasses disableFileAccess/disableUrlAccess, enabling arbitrary file read and full-response SSRF in the delivered message",
+          "url": "https://github.com/advisories/GHSA-p6gq-j5cr-w38f",
+          "range": "<=9.0.0",
+          "cvss": {
+            "score": 7.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N"
+          },
+          "cwe": [
+            "CWE-73",
+            "CWE-918"
+          ]
+        },
+        {
+          "title": "Nodemailer: resolveContent() on a MailMessage bypasses disableFileAccess/disableUrlAccess when called with the legacy signature",
+          "url": "https://github.com/advisories/GHSA-8m3c-c648-2xjj",
+          "range": "<=9.1.0",
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:L/A:N"
+          },
+          "cwe": [
+            "CWE-73",
+            "CWE-918"
+          ]
+        },
+        {
+          "title": "Nodemailer: IDN/Punycode domain allow-list bypass leads to email delivery to an attacker-controlled domain",
+          "url": "https://github.com/advisories/GHSA-wmmp-3585-3rmp",
+          "range": "<9.1.0",
+          "cvss": {
+            "score": 6.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N"
+          },
+          "cwe": [
+            "CWE-20",
+            "CWE-436"
+          ]
+        },
+        {
+          "title": "Nodemailer: Quadratic (O(n²)) time complexity in addressparser allows remote denial of service via a crafted address list",
+          "url": "https://github.com/advisories/GHSA-2x7j-588g-ccc2",
+          "range": "<9.1.0",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ]
+        },
+        {
+          "title": "Nodemailer: Recipient-domain validation bypass via RFC 5322 comment mis-parsing leads to email delivery to an attacker-controlled domain",
+          "url": "https://github.com/advisories/GHSA-cc9r-2j5m-2m83",
+          "range": ">=6.9.16 <9.1.0",
+          "cvss": {
+            "score": 6.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N"
+          },
+          "cwe": [
+            "CWE-20",
+            "CWE-436"
+          ]
+        },
+        {
+          "title": "Nodemailer: Process-global DNS cache reuses TLS `servername` across transports, enabling cross-tenant SMTP credential disclosure",
+          "url": "https://github.com/advisories/GHSA-6vj9-mwq6-2f5v",
+          "range": ">=5.0.0 <10.0.2",
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:L/A:N"
+          },
+          "cwe": [
+            "CWE-295"
+          ]
+        },
+        {
+          "title": "Nodemailer: Nested structured recipient arrays bypass the parser depth limit and cause stack exhaustion DoS",
+          "url": "https://github.com/advisories/GHSA-8vvx-rff5-p5rq",
+          "range": "<10.0.2",
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-674"
+          ]
+        },
+        {
+          "title": "Nodemailer: Quadratic backtracking in the addressparser free-text fallback allows remote denial of service",
+          "url": "https://github.com/advisories/GHSA-v53p-9fqp-m79j",
+          "range": "<=10.0.5",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-407",
+            "CWE-1333"
+          ]
+        },
+        {
+          "title": "Nodemailer: Improper TLS Certificate Validation in OAuth2 Token Fetch Enables Credential Interception",
+          "url": "https://github.com/advisories/GHSA-r7g4-qg5f-qqm2",
+          "range": "<=8.0.7",
+          "cvss": {
+            "score": 6.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N"
+          },
+          "cwe": [
+            "CWE-295"
+          ]
+        },
+        {
+          "title": "Nodemailer: Quadratic (O(n^2)) DKIM header unfolding lets a large folded header cause remote denial of service during signing",
+          "url": "https://github.com/advisories/GHSA-39m8-27wv-hr27",
+          "range": ">=3.0.0 <=10.0.9",
+          "cvss": {
+            "score": 6.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ]
+        },
+        {
+          "title": "Nodemailer: A nested comment ends early in addressparser, releasing the rest of the comment as a recipient",
+          "url": "https://github.com/advisories/GHSA-8c8m-p3m8-cjg8",
+          "range": ">=3.0.0 <10.1.4",
+          "cvss": {
+            "score": 6.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N"
+          },
+          "cwe": [
+            "CWE-20",
+            "CWE-436"
+          ]
+        },
+        {
+          "title": "Nodemailer: A \";\" inside a quoted string or comment ends an address group early in addressparser, turning display text into a recipient",
+          "url": "https://github.com/advisories/GHSA-m943-m63m-w62w",
+          "range": ">=3.0.0 <10.1.4",
+          "cvss": {
+            "score": 6.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N"
+          },
+          "cwe": [
+            "CWE-20",
+            "CWE-436"
+          ]
+        },
+        {
+          "title": "Nodemailer: A \">\" inside a quoted local part ends an angle-addr early in addressparser, delivering to a domain the header does not name",
+          "url": "https://github.com/advisories/GHSA-85x2-q946-cp5h",
+          "range": ">=3.0.0 <10.1.4",
+          "cvss": {
+            "score": 6.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N"
+          },
+          "cwe": [
+            "CWE-20",
+            "CWE-436"
+          ]
+        },
+        {
+          "title": "Nodemailer: Quadratic backtracking in SMTP AUTH mechanism detection regexes allows pre-auth remote denial of service",
+          "url": "https://github.com/advisories/GHSA-4ffr-jq9g-5ffx",
+          "range": ">=3.0.0 <=10.0.12",
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-1333"
+          ]
+        },
+        {
+          "title": "Nodemailer: RFC 5322 comment inside an angle-bracket address is never stripped",
+          "url": "https://github.com/advisories/GHSA-g73g-hqqh-jr95",
+          "range": ">=3.0.0 <=10.0.12",
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+          },
+          "cwe": [
+            "CWE-20",
+            "CWE-436"
+          ]
+        },
+        {
+          "title": "Nodemailer: Quadratic (O(n^2)) SMTP client reply parsing lets a malicious server or MITM cause a pre-auth remote denial of service",
+          "url": "https://github.com/advisories/GHSA-4g23-2xm8-66gc",
+          "range": ">=3.0.0 <=10.0.9",
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "postcss",
+      "direct": false,
+      "severity": "high",
+      "installed": [
+        "8.4.31",
+        "8.5.15"
+      ],
+      "locations": [
+        {
+          "path": "node_modules/next/node_modules/postcss",
+          "dev": false
+        },
+        {
+          "path": "node_modules/postcss",
+          "dev": true
+        }
+      ],
+      "parents": [
+        "node_modules/@tailwindcss/postcss",
+        "node_modules/next",
+        "node_modules/vite"
+      ],
+      "sourceReferences": [],
+      "affectedRange": "<=8.5.22",
+      "fixAvailable": {
+        "name": "next",
+        "version": "16.5.1",
+        "isSemVerMajor": false
+      },
+      "candidates": [],
+      "metadata": {
+        "registryLookup": "failed"
+      },
+      "advisories": [
+        {
+          "title": "PostCSS has XSS via Unescaped </style> in its CSS Stringify Output",
+          "url": "https://github.com/advisories/GHSA-qx2v-qp2m-jg93",
+          "range": "<8.5.10",
+          "cvss": {
+            "score": 6.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+          },
+          "cwe": [
+            "CWE-79"
+          ]
+        },
+        {
+          "title": "PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments",
+          "url": "https://github.com/advisories/GHSA-6g55-p6wh-862q",
+          "range": "<=8.5.11",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+          },
+          "cwe": [
+            "CWE-22",
+            "CWE-200"
+          ]
+        },
+        {
+          "title": "PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset",
+          "url": "https://github.com/advisories/GHSA-fxqj-rqcc-2cmp",
+          "range": "<=8.5.22",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-22",
+            "CWE-200"
+          ]
+        },
+        {
+          "title": "PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure",
+          "url": "https://github.com/advisories/GHSA-r28c-9q8g-f849",
+          "range": "<=8.5.17",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+          },
+          "cwe": [
+            "CWE-22"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "qs",
+      "direct": false,
+      "severity": "moderate",
+      "installed": [
+        "6.15.0"
+      ],
+      "locations": [
+        {
+          "path": "node_modules/qs",
+          "dev": false
+        }
+      ],
+      "parents": [
+        "node_modules/googleapis-common"
+      ],
+      "sourceReferences": [],
+      "affectedRange": "2.2.5 - 6.16.0",
+      "fixAvailable": true,
+      "candidates": [],
+      "metadata": {
+        "registryLookup": "failed"
+      },
+      "advisories": [
+        {
+          "title": "qs has a remotely triggerable DoS: qs.stringify crashes with TypeError on null/undefined entries in comma-format arrays when encodeValuesOnly is set",
+          "url": "https://github.com/advisories/GHSA-q8mj-m7cp-5q26",
+          "range": ">=6.11.1 <=6.15.1",
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "cwe": [
+            "CWE-476"
+          ]
+        },
+        {
+          "title": "qs array-limit bypass via bracket-key comma parsing",
+          "url": "https://github.com/advisories/GHSA-x5fp-wj9c-mxmx",
+          "range": ">=6.14.2 <=6.15.3",
+          "cvss": {
+            "score": 3.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "cwe": [
+            "CWE-770"
+          ]
+        },
+        {
+          "title": "qs: Denial of Service via Attacker Controlled isBuffer",
+          "url": "https://github.com/advisories/GHSA-4mjr-xmp4-gh2g",
+          "range": ">=2.2.5 <6.16.0",
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "cwe": [
+            "CWE-248",
+            "CWE-703"
+          ]
+        },
+        {
+          "title": "qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)",
+          "url": "https://github.com/advisories/GHSA-6pq8-jhm2-2vcw",
+          "range": ">=6.7.0 <=6.16.0",
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "cwe": [
+            "CWE-248",
+            "CWE-704"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "resend",
+      "direct": true,
+      "severity": "moderate",
+      "installed": [
+        "6.9.1"
+      ],
+      "locations": [
+        {
+          "path": "node_modules/resend",
+          "dev": false
+        }
+      ],
+      "parents": [
+        "root"
+      ],
+      "sourceReferences": [
+        "src/lib/email/resend.ts"
+      ],
+      "affectedRange": "6.2.0-canary.0 - 6.12.2",
+      "fixAvailable": true,
+      "candidates": [],
+      "metadata": {
+        "registryLookup": "failed"
+      },
+      "advisories": [
+        {
+          "dependency": "mailparser"
+        },
+        {
+          "dependency": "svix"
+        }
+      ]
+    },
+    {
+      "name": "rimraf",
+      "direct": false,
+      "severity": "moderate",
+      "installed": [
+        "5.0.10"
+      ],
+      "locations": [
+        {
+          "path": "node_modules/rimraf",
+          "dev": false
+        }
+      ],
+      "parents": [
+        "node_modules/gaxios"
+      ],
+      "sourceReferences": [],
+      "affectedRange": "4.2.0 - 6.1.1",
+      "fixAvailable": true,
+      "candidates": [],
+      "metadata": {
+        "registryLookup": "failed"
+      },
+      "advisories": [
+        {
+          "dependency": "glob"
+        }
+      ]
+    },
+    {
+      "name": "sharp",
+      "direct": false,
+      "severity": "high",
+      "installed": [
+        "0.34.5"
+      ],
+      "locations": [
+        {
+          "path": "node_modules/sharp",
+          "dev": false
+        }
+      ],
+      "parents": [],
+      "sourceReferences": [],
+      "affectedRange": "<=0.35.5-rc.1",
+      "fixAvailable": {
+        "name": "next",
+        "version": "16.5.1",
+        "isSemVerMajor": false
+      },
+      "candidates": [],
+      "metadata": {
+        "registryLookup": "failed"
+      },
+      "advisories": [
+        {
+          "title": "sharp inherited vulnerabilities in libvips: CVE-2026-33327, CVE-2026-33328, CVE-2026-35590, CVE-2026-35591",
+          "url": "https://github.com/advisories/GHSA-f88m-g3jw-g9cj",
+          "range": "<0.35.0",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-1395"
+          ]
+        },
+        {
+          "title": "sharp: Vulnerabilities in libheif: GHSA-g89c-p67h-r497 and GHSA-2jg2-4ch7-h545",
+          "url": "https://github.com/advisories/GHSA-rgj7-g3m4-5g8c",
+          "range": "<0.35.4",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-122"
+          ]
+        },
+        {
+          "title": "sharp : Vulnerability in librsvg dependency CVE-2026-96889",
+          "url": "https://github.com/advisories/GHSA-wq5f-xc86-pv6w",
+          "range": "<0.35.5",
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "cwe": [
+            "CWE-416",
+            "CWE-1395"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "source-map-js",
+      "direct": false,
+      "severity": "high",
+      "installed": [
+        "1.2.1"
+      ],
+      "locations": [
+        {
+          "path": "node_modules/source-map-js",
+          "dev": false
+        }
+      ],
+      "parents": [
+        "node_modules/@tailwindcss/node",
+        "node_modules/next/node_modules/postcss",
+        "node_modules/postcss"
+      ],
+      "sourceReferences": [],
+      "affectedRange": "1.0.0 - 1.2.1",
+      "fixAvailable": true,
+      "candidates": [],
+      "metadata": {
+        "registryLookup": "failed"
+      },
+      "advisories": [
+        {
+          "title": "source-map-js allows event-loop denial of service through indexed source-map section offsets",
+          "url": "https://github.com/advisories/GHSA-68fv-2mgg-jv7q",
+          "range": ">=1.0.0 <1.2.2",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-1284"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "svix",
+      "direct": false,
+      "severity": "moderate",
+      "installed": [
+        "1.84.1"
+      ],
+      "locations": [
+        {
+          "path": "node_modules/svix",
+          "dev": false
+        }
+      ],
+      "parents": [
+        "node_modules/resend"
+      ],
+      "sourceReferences": [],
+      "affectedRange": "1.68.0 - 1.91.1",
+      "fixAvailable": true,
+      "candidates": [],
+      "metadata": {
+        "registryLookup": "failed"
+      },
+      "advisories": [
+        {
+          "dependency": "uuid"
+        }
+      ]
+    },
+    {
+      "name": "uuid",
+      "direct": false,
+      "severity": "moderate",
+      "installed": [
+        "10.0.0"
+      ],
+      "locations": [
+        {
+          "path": "node_modules/uuid",
+          "dev": false
+        }
+      ],
+      "parents": [
+        "node_modules/svix"
+      ],
+      "sourceReferences": [],
+      "affectedRange": "<11.1.1",
+      "fixAvailable": true,
+      "candidates": [],
+      "metadata": {
+        "registryLookup": "failed"
+      },
+      "advisories": [
+        {
+          "title": "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided",
+          "url": "https://github.com/advisories/GHSA-w5hq-g745-h8pq",
+          "range": "<11.1.1",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+          },
+          "cwe": [
+            "CWE-787",
+            "CWE-1285"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ws",
+      "direct": false,
+      "severity": "high",
+      "installed": [
+        "8.19.0"
+      ],
+      "locations": [
+        {
+          "path": "node_modules/ws",
+          "dev": false
+        }
+      ],
+      "parents": [
+        "node_modules/@supabase/realtime-js"
+      ],
+      "sourceReferences": [],
+      "affectedRange": "8.0.0 - 8.22.2",
+      "fixAvailable": true,
+      "candidates": [],
+      "metadata": {
+        "registryLookup": "failed"
+      },
+      "advisories": [
+        {
+          "title": "ws: Uninitialized memory disclosure",
+          "url": "https://github.com/advisories/GHSA-58qx-3vcg-4xpx",
+          "range": ">=8.0.0 <8.20.1",
+          "cvss": {
+            "score": 4.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+          },
+          "cwe": [
+            "CWE-908"
+          ]
+        },
+        {
+          "title": "ws: Memory exhaustion DoS from tiny fragments and data chunks",
+          "url": "https://github.com/advisories/GHSA-96hv-2xvq-fx4p",
+          "range": ">=8.0.0 <8.21.0",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-400",
+            "CWE-770",
+            "CWE-1050"
+          ]
+        },
+        {
+          "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+          "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+          "range": ">=8.0.0 <8.23.0",
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ]
+        }
+      ]
+    }
+  ]
+}

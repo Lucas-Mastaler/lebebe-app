@@ -1,0 +1,136 @@
+{
+  "data": "2026-12-09",
+  "commitSuite": "229a31cba778aaf70ae3e4dcee4adade905d2a88",
+  "commitCodigo": "1d67ed580",
+  "ambiente": {
+    "so": "Windows",
+    "shell": "PowerShell",
+    "node": "24.13.0",
+    "next": "16.1.4",
+    "supabase": "DEV lwsahhiivxewvwlctppx",
+    "efeitosExternos": "bloqueados",
+    "sql": "PGlite isolado em memória"
+  },
+  "suite": {
+    "comando": "PRANCHETA_PGLITE_RUNTIME=C:\\workspace\\pglite-runtime\\package\\dist\\index.js; npm run test:safe -- --reporter=json --outputFile=output-testes-final.json",
+    "arquivos": 318,
+    "total": 4689,
+    "aprovados": 4681,
+    "falhas": 0,
+    "naoExecutados": 8,
+    "exit": 0
+  },
+  "typecheck": {
+    "comando": "npm run typecheck:safe",
+    "exit": 0,
+    "erros": 0
+  },
+  "lint": {
+    "comando": "npm run lint:safe",
+    "exit": 0,
+    "erros": 0,
+    "avisosPreexistentes": 60
+  },
+  "lintFinalTocados": {
+    "exit": 0,
+    "erros": 0,
+    "avisosPreexistentes": 1
+  },
+  "sqlFundacao": {
+    "casos": 23,
+    "incluidoNaSuite": true,
+    "remoto": false
+  },
+  "sqlAnterior": {
+    "casos": 25,
+    "incluidoNaSuite": true
+  },
+  "fundacaoEditorLocalizado": {
+    "casos": 113,
+    "aprovados": 113
+  },
+  "guardCatalogo": {
+    "comando": "node --test scripts/dev-safety/*.test.mjs",
+    "casos": 9,
+    "aprovados": 9
+  },
+  "seed": {
+    "comando": "node scripts/permissoes/gerar-catalogo-sql.mjs supabase/migrations/20261209120741_catalogo_permissoes_funcionais.sql --verificar",
+    "exit": 0,
+    "chaves": 92
+  },
+  "builds": [
+    {
+      "commit": "3206e33a90ccaae0c168f9c19ce2c033fb2c36a2",
+      "comando": "npm run build:safe",
+      "exit": 0,
+      "completo": true,
+      "log": "output-build-fase3.log"
+    },
+    {
+      "commit": "1d67ed580",
+      "comando": "npm run build:safe",
+      "exit": 1,
+      "completo": false,
+      "motivo": "Caveat extensionless /l/font?kit; parser Turbopack",
+      "log": "output-build-interface-fase3.log"
+    },
+    {
+      "commitCodigo": "1d67ed580",
+      "headDocumentalAoTerminar": "229a31cba",
+      "comando": "npm run build:safe",
+      "exit": 0,
+      "completo": true,
+      "paginasGeradas": "130/130",
+      "log": "output-build-interface-repeticao.log"
+    }
+  ],
+  "smokeProducaoLocal": {
+    "demonstracao": 404,
+    "endpointCapacidades": 404,
+    "superadminSemSessao": 307,
+    "redirect": "/login",
+    "flagsDemoEditor": true,
+    "deployment": false
+  },
+  "smokeDevFinal": {
+    "demonstracao": 200,
+    "endpointCapacidadesSemSessao": 401,
+    "apiMeSemSessao": 401
+  },
+  "browser": {
+    "metodo": "CUA, fixtures sintéticas, sem autenticação operacional",
+    "desktop": [
+      1440,
+      1000
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "overflowHorizontal": false,
+    "consoleErros": 0,
+    "casos": [
+      "seleção",
+      "busca manual local",
+      "expansão",
+      "checkbox mixed",
+      "coletivo",
+      "dependências",
+      "troca com edição",
+      "falha preserva edição",
+      "409 impede sobrescrita",
+      "save sintético",
+      "Space",
+      "modal contido"
+    ]
+  },
+  "limites": [
+    "Sem login administrativo real",
+    "Sem integração comercial/paga",
+    "Sem dispositivo físico",
+    "Correção SQL apenas local",
+    "Retorno/gestos/leitor de tela pendentes de homologação"
+  ],
+  "logsLocais": ".vercel/perfis-fase3-20261209 (ignorado)"
+}

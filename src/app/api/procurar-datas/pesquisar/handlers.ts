@@ -26,7 +26,7 @@ export async function POST(request: NextRequest) {
   console.log('[PROCURAR_DATAS][pesquisar] inicio')
 
   try {
-    const acesso = await validarAcessoProcurarDatas()
+    const acesso = await validarAcessoProcurarDatas('procurar_datas.pesquisar')
     if (acesso.response) return acesso.response
 
     const body = (await request.json()) as PesquisarDatasRequest

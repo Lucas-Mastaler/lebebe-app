@@ -1,0 +1,1199 @@
+{
+  "atUTC": "2026-12-10T20:57:45.114634+00:00",
+  "removedOnly": "36a97ab8ab876b428a4216a6c187b8f9c68a69f42384991dbbdb4fa2dd75c9f0",
+  "labels": {
+    "com.lebebe.project": "auditoria-geral-permissoes",
+    "com.lebebe.chat": "01a25c5a-93b5-73b2-90b6-63079331eb29",
+    "com.lebebe.purpose": "d028-timer-atomico-isolado"
+  },
+  "zeroOtherClientBackends": true,
+  "networkNone": true,
+  "noHostBindsOrPorts": true,
+  "otherContainerIDsPreserved": true,
+  "before": [
+    {
+      "Command": "\"/bin/sh -ec 'initdb -D /tmp/lebebe-pgdata --auth-local=trust --auth-host=reject --encoding=UTF8 --no-locale >/tmp/lebebe-initdb.log; exec postgres -D /tmp/lebebe-pgdata -k /tmp -c listen_addresses='' -c unix_socket_permissions=0700 -c shared_buffers=32MB -c max_connections=20'\"",
+      "CreatedAt": "2026-12-10 16:05:07 -0300 -03",
+      "ID": "36a97ab8ab876b428a4216a6c187b8f9c68a69f42384991dbbdb4fa2dd75c9f0",
+      "Image": "sha256:0b64586fb84124b9070525a6528616594a1aa84a75d84cd4c3d43acc8de3ba92",
+      "Labels": "com.lebebe.chat=01a25c5a-93b5-73b2-90b6-63079331eb29,com.lebebe.project=auditoria-geral-permissoes,com.lebebe.purpose=d028-timer-atomico-isolado,desktop.docker.io/ports.scheme=v2",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "lebebe-d028-timer-atomico-7b10ca00",
+      "Networks": "none",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "",
+      "RunningFor": "2 hours ago",
+      "Size": "4.1kB (virtual 1.24GB)",
+      "State": "running",
+      "Status": "Up 2 hours (unhealthy)"
+    },
+    {
+      "Command": "\"/bin/postgrest\"",
+      "CreatedAt": "2026-12-07 21:21:31 -0300 -03",
+      "ID": "1f599aba6f09b084dfe4302e5c45603e8bca3e918afb72007e1908db9c022cbc",
+      "Image": "public.ecr.aws/supabase/postgrest:v16.6",
+      "Labels": "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3000/tcp=127.0.0.1:54370,maizon.cadastro=maizon_cadastro_lojas_20261207",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "maizon-cadastro-lojas-20261207-rest",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54370->3000/tcp",
+      "RunningFor": "2 days ago",
+      "Size": "4.1kB (virtual 20.6MB)",
+      "State": "running",
+      "Status": "Up 26 hours"
+    },
+    {
+      "Command": "\"docker-entrypoint.sh node dist/start/server.js\"",
+      "CreatedAt": "2026-12-03 13:16:16 -0300 -03",
+      "ID": "eef5448145107ed3f158173c529e2b08689a71ce824fdcd5bdfd0e77ad07646d",
+      "Image": "public.ecr.aws/supabase/storage-api:v1.98.8",
+      "Labels": "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/5000/tcp=127.0.0.1:54362,maizon.planejador.0142.storage=maizon_planejador_0142_20261203",
+      "LocalVolumes": "1",
+      "Mounts": "maizon-planejador-0142-storage-objetos",
+      "Names": "maizon-planejador-0142-storage",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54362->5000/tcp",
+      "RunningFor": "7 days ago",
+      "Size": "20.5kB (virtual 1.22GB)",
+      "State": "exited",
+      "Status": "Exited (255) 2 days ago"
+    },
+    {
+      "Command": "\"/bin/postgrest\"",
+      "CreatedAt": "2026-12-03 09:53:19 -0300 -03",
+      "ID": "6ca45dbbcfce4d32588c4800af17bf9f5f4597b95c395aaa32aaab2115dfb77b",
+      "Image": "public.ecr.aws/supabase/postgrest:v16.6",
+      "Labels": "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3000/tcp=127.0.0.1:54360,maizon.planejador.0142=maizon_planejador_0142_20261203",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "maizon-planejador-0142-rest",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54360->3000/tcp",
+      "RunningFor": "7 days ago",
+      "Size": "4.1kB (virtual 20.6MB)",
+      "State": "exited",
+      "Status": "Exited (255) 2 days ago"
+    },
+    {
+      "Command": "\"/docker-entrypoint.sh kong docker-start\"",
+      "CreatedAt": "2026-12-01 09:43:58 -0300 -03",
+      "ID": "a27151d87eb1bc08b5337893cdbb05eee27244356201b2b22496557130a42029",
+      "Image": "public.ecr.aws/supabase/kong:2.8.1",
+      "Labels": "desktop.docker.io/mounts/0/Source=C:\\Users\\lebeb\\AppData\\Local\\Maizon\\homologacao-20261201\\gateway.yml,desktop.docker.io/mounts/0/SourceKind=hostFile,desktop.docker.io/mounts/0/Target=/home/kong/kong.yml,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8000/tcp=127.0.0.1:54352,maintainer=Kong <support@konghq.com>,maizon.homologacao=maizon_homologacao_20261201",
+      "LocalVolumes": "0",
+      "Mounts": "/run/desktop/mnt/host/c/Users/lebeb/AppData/Local/Maizon/homologacao-20261201/gateway.yml",
+      "Names": "maizon-homologacao-20261201-gateway",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54352->8000/tcp",
+      "RunningFor": "9 days ago",
+      "Size": "131kB (virtual 154MB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"docker-entrypoint.sh node dist/start/server.js\"",
+      "CreatedAt": "2026-12-01 09:43:57 -0300 -03",
+      "ID": "e218cf70d12d6a66ce7f6275c11c0311711de9598d5278f0c51f07c3d4897307",
+      "Image": "public.ecr.aws/supabase/storage-api:v1.98.8",
+      "Labels": "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/5000/tcp=127.0.0.1:54351,maizon.homologacao=maizon_homologacao_20261201",
+      "LocalVolumes": "1",
+      "Mounts": "maizon-homologacao-20261201-objetos",
+      "Names": "maizon-homologacao-20261201-storage",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54351->5000/tcp",
+      "RunningFor": "9 days ago",
+      "Size": "20.5kB (virtual 1.22GB)",
+      "State": "running",
+      "Status": "Up 26 hours"
+    },
+    {
+      "Command": "\"/bin/postgrest\"",
+      "CreatedAt": "2026-12-01 09:43:56 -0300 -03",
+      "ID": "4ec360af746f8acc3bccbafc4491f2965fbc93bc8af57e673e257789d9ad6f32",
+      "Image": "public.ecr.aws/supabase/postgrest:v16.6",
+      "Labels": "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3000/tcp=127.0.0.1:54350,maizon.homologacao=maizon_homologacao_20261201",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "maizon-homologacao-20261201-rest",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54350->3000/tcp",
+      "RunningFor": "9 days ago",
+      "Size": "4.1kB (virtual 20.6MB)",
+      "State": "running",
+      "Status": "Up 26 hours"
+    },
+    {
+      "Command": "\"docker-entrypoint.sh node server/index.ts\"",
+      "CreatedAt": "2026-11-30 17:53:19 -0300 -03",
+      "ID": "6198cdd722b4becc094a42bc40a874da56f9eda4b7c8b02af6843de6b73c3edc",
+      "Image": "doop-local-doop",
+      "Labels": "com.docker.compose.config-hash=b5e5ed9669a777c626ea350e4f8bc88548486906c6bd5e65e5662009da94824e,com.docker.compose.container-number=1,com.docker.compose.depends_on=db:service_healthy:false,com.docker.compose.image=sha256:c4d66473d6dd7adc909dc1787d97ba5b0aecf8e49bbe674cdfe7ddc193e22578,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\tools\\doop\\compose.local.yml,com.docker.compose.project.working_dir=C:\\tools\\doop,com.docker.compose.project=doop-local,com.docker.compose.service=doop,com.docker.compose.version=2.40.0,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/4400/tcp=127.0.0.1:4400",
+      "LocalVolumes": "1",
+      "Mounts": "doop-local_doop-data",
+      "Names": "doop-local-doop-1",
+      "Networks": "doop-local_default",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:4400->4400/tcp",
+      "RunningFor": "10 days ago",
+      "Size": "229MB (virtual 1.8GB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"docker-entrypoint.sh postgres\"",
+      "CreatedAt": "2026-11-30 17:53:18 -0300 -03",
+      "ID": "8869cf46dcb4eaa1102978dac846c0fb407d372880b71e31b6719adc7a747049",
+      "Image": "postgres:16-alpine",
+      "Labels": "com.docker.compose.config-hash=49ee33c655a612bf4602eab092be15e9dcd22734852bf8982601beeb03edcd71,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\tools\\doop\\compose.local.yml,com.docker.compose.project.working_dir=C:\\tools\\doop,com.docker.compose.project=doop-local,com.docker.compose.service=db,com.docker.compose.version=2.40.0,desktop.docker.io/ports.scheme=v2",
+      "LocalVolumes": "1",
+      "Mounts": "doop-local_doop-pg",
+      "Names": "doop-local-db-1",
+      "Networks": "doop-local_default",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "5432/tcp",
+      "RunningFor": "10 days ago",
+      "Size": "20.5kB (virtual 303MB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"/docker-entrypoint.sh kong docker-start\"",
+      "CreatedAt": "2026-11-30 14:20:36 -0300 -03",
+      "ID": "d755da77e1e5be4097bb87d094a3a54812f225b09ded71fba24610161ac7fc4e",
+      "Image": "public.ecr.aws/supabase/kong:2.8.1",
+      "Labels": "desktop.docker.io/mounts/0/Source=C:\\Users\\lebeb\\AppData\\Local\\Maizon\\dev\\gateway-qa.yml,desktop.docker.io/mounts/0/SourceKind=hostFile,desktop.docker.io/mounts/0/Target=/home/kong/kong.yml,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8000/tcp=127.0.0.1:54343,maintainer=Kong <support@konghq.com>,maizon.metodo.qa=maizon_metodo_dev_20261130",
+      "LocalVolumes": "0",
+      "Mounts": "/run/desktop/mnt/host/c/Users/lebeb/AppData/Local/Maizon/dev/gateway-qa.yml",
+      "Names": "maizon-metodo-proxy-qa",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54343->8000/tcp",
+      "RunningFor": "10 days ago",
+      "Size": "131kB (virtual 154MB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"/bin/postgrest\"",
+      "CreatedAt": "2026-11-30 13:45:04 -0300 -03",
+      "ID": "2721f45c4e7e6fd81dea23df670a12d9bb9fce3328a7092ef4ba9cd22c805b02",
+      "Image": "public.ecr.aws/supabase/postgrest:v16.6",
+      "Labels": "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3000/tcp=127.0.0.1:54342",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "maizon-metodo-rest-qa",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54342->3000/tcp",
+      "RunningFor": "10 days ago",
+      "Size": "4.1kB (virtual 20.6MB)",
+      "State": "exited",
+      "Status": "Exited (255) 2 days ago"
+    },
+    {
+      "Command": "\"/bin/postgrest\"",
+      "CreatedAt": "2026-11-30 12:27:45 -0300 -03",
+      "ID": "65757eccd578070d7714ec0fe8c6db7a1f8f462d6e937b454a0a20cbbeeba856",
+      "Image": "public.ecr.aws/supabase/postgrest:v16.6",
+      "Labels": "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3000/tcp=127.0.0.1:54341,maizon.decoracao.qa=maizon_decoracao_qa_1796052461842",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "maizon-decoracao-rest-qa-1796052461842",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54341->3000/tcp",
+      "RunningFor": "10 days ago",
+      "Size": "4.1kB (virtual 20.6MB)",
+      "State": "exited",
+      "Status": "Exited (255) 2 days ago"
+    },
+    {
+      "Command": "\"/bin/postgrest\"",
+      "CreatedAt": "2026-11-30 12:22:59 -0300 -03",
+      "ID": "fc0bb3143d8b68a1e571bb07f45385693c738fda250390f0ed1fc0b6ce6da17b",
+      "Image": "public.ecr.aws/supabase/postgrest:v16.6",
+      "Labels": "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3000/tcp=127.0.0.1:54340,maizon.decoracao.qa=maizon_decoracao_qa_1796052173676",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "maizon-decoracao-rest-qa",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54340->3000/tcp",
+      "RunningFor": "10 days ago",
+      "Size": "4.1kB (virtual 20.6MB)",
+      "State": "exited",
+      "Status": "Exited (255) 2 days ago"
+    },
+    {
+      "Command": "\"docker-entrypoint.sh node dist/start/server.js\"",
+      "CreatedAt": "2026-11-30 11:28:41 -0300 -03",
+      "ID": "0351decf57463732900d7d86cfb574d06d2d9daecd80832d39f9c90b1d43f73d",
+      "Image": "public.ecr.aws/supabase/storage-api:v1.98.8",
+      "Labels": "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/5000/tcp=127.0.0.1:54338,maizon.dev110.storage=maizon_dev110_compat_20261129_v2",
+      "LocalVolumes": "1",
+      "Mounts": "maizon-dev110-storage-qa-objetos",
+      "Names": "maizon-dev110-storage-qa",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54338->5000/tcp",
+      "RunningFor": "10 days ago",
+      "Size": "20.5kB (virtual 1.22GB)",
+      "State": "exited",
+      "Status": "Exited (255) 2 days ago"
+    },
+    {
+      "Command": "\"/bin/postgrest\"",
+      "CreatedAt": "2026-11-29 22:25:33 -0300 -03",
+      "ID": "7c4aba5a9054dc2b94db5f63ad4dd0703fa377f76b8a3e19c39cda6a8c4cfe96",
+      "Image": "public.ecr.aws/supabase/postgrest:v16.6",
+      "Labels": "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3000/tcp=127.0.0.1:54336,maizon.dev110.qa=maizon_dev110_compat_20261129_v2",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "maizon-dev110-comercial-rest-qa",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54336->3000/tcp",
+      "RunningFor": "10 days ago",
+      "Size": "4.1kB (virtual 20.6MB)",
+      "State": "exited",
+      "Status": "Exited (255) 2 days ago"
+    },
+    {
+      "Command": "\"/bin/postgrest\"",
+      "CreatedAt": "2026-11-29 22:10:10 -0300 -03",
+      "ID": "1adcdb8d588654f4e8577d2aa98b6916ab1a306581547d0878c465196511705b",
+      "Image": "public.ecr.aws/supabase/postgrest:v16.6",
+      "Labels": "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3000/tcp=127.0.0.1:54333,maizon.precos.storage=maizon_precos_storage_rpc_1796000979153",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "maizon-precos-storage-rpc-1796000979153",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54333->3000/tcp",
+      "RunningFor": "10 days ago",
+      "Size": "4.1kB (virtual 20.6MB)",
+      "State": "exited",
+      "Status": "Exited (255) 2 days ago"
+    },
+    {
+      "Command": "\"/bin/postgrest\"",
+      "CreatedAt": "2026-11-29 20:14:15 -0300 -03",
+      "ID": "32f8773ac175e38bed1885d34b72c2944f1a41cdc819c3c391b15e4a36fd0cfb",
+      "Image": "public.ecr.aws/supabase/postgrest:v16.6",
+      "Labels": "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3000/tcp=127.0.0.1:54331,maizon.precos.qa=maizon_precos_qa",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "maizon-precos-rest-qa",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54331->3000/tcp",
+      "RunningFor": "10 days ago",
+      "Size": "4.1kB (virtual 20.6MB)",
+      "State": "exited",
+      "Status": "Exited (255) 2 days ago"
+    },
+    {
+      "Command": "\"docker-entrypoint.sh node apps/studio/server.js\"",
+      "CreatedAt": "2026-11-28 13:31:23 -0300 -03",
+      "ID": "a580da2d62d09855f51c81ea2f10fdea73b06950da0368c15623fbca1c885ed1",
+      "Image": "public.ecr.aws/supabase/studio:2026.11.23-sha-4a73166",
+      "Labels": "com.docker.compose.project=maizon-empresa-supabase-isolado,com.supabase.cli.project=maizon-empresa-supabase-isolado,com.supabase.cli.workdir=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado,desktop.docker.io/binds/0/Source=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado\\supabase\\snippets,desktop.docker.io/binds/0/SourceKind=hostFile,desktop.docker.io/binds/0/Target=/Users/lebeb/AppData/Local/Temp/maizon-empresa-supabase-isolado/supabase/snippets,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3000/tcp=:54323",
+      "LocalVolumes": "0",
+      "Mounts": "/run/desktop/mnt/host/c/Users/lebeb/AppData/Local/Temp/maizon-empresa-supabase-isolado/supabase/snippets",
+      "Names": "supabase_studio_maizon-empresa-supabase-isolado",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "0.0.0.0:54323->3000/tcp, [::]:54323->3000/tcp",
+      "RunningFor": "12 days ago",
+      "Size": "36.9kB (virtual 977MB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"docker-entrypoint.sh node dist/server/server.js\"",
+      "CreatedAt": "2026-11-28 13:31:22 -0300 -03",
+      "ID": "94fc645adb461dfc2b7de42a9ddc9faadd377cf6f32c598f787095a8b3866c02",
+      "Image": "public.ecr.aws/supabase/postgres-meta:v1.0.0",
+      "Labels": "com.docker.compose.project=maizon-empresa-supabase-isolado,com.supabase.cli.project=maizon-empresa-supabase-isolado,com.supabase.cli.workdir=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado,desktop.docker.io/ports.scheme=v2",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "supabase_pg_meta_maizon-empresa-supabase-isolado",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "8080/tcp",
+      "RunningFor": "12 days ago",
+      "Size": "4.1kB (virtual 455MB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"sh -c 'exec edge-runtime start --main-service=/root --port=8081 --policy=per_worker\\n'\"",
+      "CreatedAt": "2026-11-28 13:31:21 -0300 -03",
+      "ID": "6da353639d54f478e6d9015765ef50d0c7d2c6bed0b8cd71ec9d2fb6e474ce42",
+      "Image": "public.ecr.aws/supabase/edge-runtime:v1.79.5",
+      "Labels": "com.docker.compose.project=maizon-empresa-supabase-isolado,com.supabase.cli.project=maizon-empresa-supabase-isolado,com.supabase.cli.workdir=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado,desktop.docker.io/ports.scheme=v2",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "supabase_edge_runtime_maizon-empresa-supabase-isolado",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "",
+      "RunningFor": "12 days ago",
+      "Size": "610kB (virtual 744MB)",
+      "State": "exited",
+      "Status": "Exited (255) 2 days ago"
+    },
+    {
+      "Command": "\"docker-entrypoint.sh node dist/start/server.js\"",
+      "CreatedAt": "2026-11-28 13:31:19 -0300 -03",
+      "ID": "f7076e1f74613ba12ea8bfa68a68f4ba42627f016c2b7f59158acf94bc833f02",
+      "Image": "public.ecr.aws/supabase/storage-api:v1.98.8",
+      "Labels": "com.docker.compose.project=maizon-empresa-supabase-isolado,com.supabase.cli.project=maizon-empresa-supabase-isolado,com.supabase.cli.workdir=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado,desktop.docker.io/ports.scheme=v2",
+      "LocalVolumes": "1",
+      "Mounts": "supabase_storage_maizon-empresa-supabase-isolado",
+      "Names": "supabase_storage_maizon-empresa-supabase-isolado",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "5000/tcp",
+      "RunningFor": "12 days ago",
+      "Size": "4.1kB (virtual 1.22GB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"/bin/postgrest\"",
+      "CreatedAt": "2026-11-28 13:31:18 -0300 -03",
+      "ID": "a14990870b5cb08e8b5bb73d3c962be2fa99f9dee2d978ed97d2159ad216fafe",
+      "Image": "public.ecr.aws/supabase/postgrest:v16.6",
+      "Labels": "com.docker.compose.project=maizon-empresa-supabase-isolado,com.supabase.cli.project=maizon-empresa-supabase-isolado,com.supabase.cli.workdir=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado,desktop.docker.io/ports.scheme=v2",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "supabase_rest_maizon-empresa-supabase-isolado",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "3000/tcp",
+      "RunningFor": "12 days ago",
+      "Size": "4.1kB (virtual 20.6MB)",
+      "State": "running",
+      "Status": "Up 26 hours"
+    },
+    {
+      "Command": "\"/usr/bin/tini -s -g -- /app/run.sh /app/bin/server\"",
+      "CreatedAt": "2026-11-28 13:31:16 -0300 -03",
+      "ID": "04e3a8b6e728adc19d19eb0c7b8dcc29ffe9dcf5093768d12630c150daf2da99",
+      "Image": "public.ecr.aws/supabase/realtime:v2.177.1",
+      "Labels": "com.docker.compose.project=maizon-empresa-supabase-isolado,com.supabase.cli.project=maizon-empresa-supabase-isolado,com.supabase.cli.workdir=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado,desktop.docker.io/ports.scheme=v2",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "supabase_realtime_maizon-empresa-supabase-isolado",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "4000/tcp",
+      "RunningFor": "12 days ago",
+      "Size": "4.1kB (virtual 435MB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"/mailpit\"",
+      "CreatedAt": "2026-11-28 13:31:15 -0300 -03",
+      "ID": "f634f7110ff7c56fac452932d859cc99e9e833bb291719477a57fc022cb748be",
+      "Image": "public.ecr.aws/supabase/mailpit:v1.31.3",
+      "Labels": "com.docker.compose.project=maizon-empresa-supabase-isolado,com.supabase.cli.project=maizon-empresa-supabase-isolado,com.supabase.cli.workdir=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8025/tcp=:54324,org.opencontainers.image.description=An email and SMTP testing tool with API for developers,org.opencontainers.image.documentation=https://mailpit.axllent.org/docs/,org.opencontainers.image.licenses=MIT,org.opencontainers.image.source=https://github.com/axllent/mailpit,org.opencontainers.image.title=Mailpit,org.opencontainers.image.url=https://mailpit.axllent.org",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "supabase_inbucket_maizon-empresa-supabase-isolado",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "0.0.0.0:54324->8025/tcp, [::]:54324->8025/tcp",
+      "RunningFor": "12 days ago",
+      "Size": "1.46MB (virtual 37.9MB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"auth\"",
+      "CreatedAt": "2026-11-28 13:31:13 -0300 -03",
+      "ID": "b70e46290ae7554cda719e733b05bb7d43b95efcbf2510fad9ea617af98788de",
+      "Image": "public.ecr.aws/supabase/gotrue:v2.198.0",
+      "Labels": "com.docker.compose.project=maizon-empresa-supabase-isolado,com.supabase.cli.project=maizon-empresa-supabase-isolado,com.supabase.cli.workdir=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado,desktop.docker.io/ports.scheme=v2",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "supabase_auth_maizon-empresa-supabase-isolado",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "9999/tcp",
+      "RunningFor": "12 days ago",
+      "Size": "4.1kB (virtual 64.3MB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"sh -c 'n=$(ulimit -Hn); [ \\\"$n\\\" = unlimited ] || [ \\\"$n\\\" -gt 16384 ] && n=16384\\nexport KONG_NGINX_MAIN_WORKER_RLIMIT_NOFILE=$n KONG_NGINX_EVENTS_WORKER_CONNECTIONS=$n\\ncat <<'EOF' > /home/kong/custom_nginx.template && \\\\\\nexec ./docker-entrypoint.sh kong docker-start --nginx-conf /home/kong/custom_nginx.template\\npid pids/nginx.pid;                      # this setting is mandatory\\nerror_log logs/error.log ${{LOG_LEVEL}}; # can be set by kong.conf\\n\\n# injected nginx_main_* directives\\n> for _, el in ipairs(nginx_main_directives) do\\n$(el.name) $(el.value);\\n> end\\n\\nevents {\\n    # injected nginx_events_* directives\\n> for _, el in ipairs(nginx_events_directives) do\\n    $(el.name) $(el.value);\\n> end\\n}\\n\\nhttp {\\n    # here, we declare our custom location serving our website\\n    # (or API portal) which we can optimize for serving static assets\\n    server {\\n        server_name email_templates;\\n        listen 0.0.0.0:8088 reuseport backlog=16384;\\n\\n        access_log logs/email_templates_access.log;\\n        error_log  logs/error.log notice;\\n\\n        location /email {\\n            autoindex on;\\n            root /home/kong/templates;\\n        }\\n    }\\n\\n    # include default Kong Nginx config\\n    include 'nginx-kong.conf';\\n}\\n\\nEOF\\n'\"",
+      "CreatedAt": "2026-11-28 13:31:12 -0300 -03",
+      "ID": "463d52787f62db5b2b5c62feac9131247b452f29bb202f200545e83a50d50a3d",
+      "Image": "public.ecr.aws/supabase/kong:2.8.1",
+      "Labels": "com.docker.compose.project=maizon-empresa-supabase-isolado,com.supabase.cli.project=maizon-empresa-supabase-isolado,com.supabase.cli.workdir=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8000/tcp=:54321,maintainer=Kong <support@konghq.com>",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "supabase_kong_maizon-empresa-supabase-isolado",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "0.0.0.0:54321->8000/tcp, [::]:54321->8000/tcp",
+      "RunningFor": "12 days ago",
+      "Size": "160kB (virtual 154MB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"sh -c 'mkdir -p /etc/vector\\ncat <<'EOF' > /etc/vector/vector.yaml\\napi:\\n  enabled: true\\n  address: 0.0.0.0:9001\\n\\nsources:\\n  docker_host:\\n    type: docker_logs\\n    exclude_containers:\\n      - \\\"supabase_vector_maizon-empresa-supabase-isolado\\\"\\n\\ntransforms:\\n  project_logs:\\n    type: remap\\n    inputs:\\n      - docker_host\\n    source: |-\\n      .project = \\\"default\\\"\\n      .event_message = del(.message)\\n      .appname = del(.container_name)\\n      del(.container_created_at)\\n      del(.container_id)\\n      del(.source_type)\\n      del(.stream)\\n      del(.label)\\n      del(.image)\\n      del(.host)\\n      del(.stream)\\n  router:\\n    type: route\\n    inputs:\\n      - project_logs\\n    route:\\n      kong: '.appname == \\\"supabase_kong_maizon-empresa-supabase-isolado\\\"'\\n      auth: '.appname == \\\"supabase_auth_maizon-empresa-supabase-isolado\\\"'\\n      rest: '.appname == \\\"supabase_rest_maizon-empresa-supabase-isolado\\\"'\\n      realtime: '.appname == \\\"supabase_realtime_maizon-empresa-supabase-isolado\\\"'\\n      storage: '.appname == \\\"supabase_storage_maizon-empresa-supabase-isolado\\\"'\\n      functions: '.appname == \\\"supabase_edge_runtime_maizon-empresa-supabase-isolado\\\"'\\n      db: '.appname == \\\"supabase_db_maizon-empresa-supabase-isolado\\\"'\\n  # Ignores non nginx errors since they are related with kong booting up\\n  kong_logs:\\n    type: remap\\n    inputs:\\n      - router.kong\\n    source: |-\\n      req, err = parse_nginx_log(.event_message, \\\"combined\\\")\\n      if err == null {\\n          .timestamp = req.timestamp\\n          .metadata.request.headers.referer = req.referer\\n          .metadata.request.headers.user_agent = req.agent\\n          .metadata.request.headers.cf_connecting_ip = req.client\\n          .metadata.response.status_code = req.status\\n          url, split_err = split(req.request, \\\" \\\")\\n          if split_err == null {\\n              .metadata.request.method = url[0]\\n              .metadata.request.path = url[1]\\n              .metadata.request.protocol = url[2]\\n          }\\n      }\\n      if err != null {\\n        abort\\n      }\\n  # Ignores non nginx errors since they are related with kong booting up\\n  kong_err:\\n    type: remap\\n    inputs:\\n      - router.kong\\n    source: |-\\n      .metadata.request.method = \\\"GET\\\"\\n      .metadata.response.status_code = 200\\n      parsed, err = parse_nginx_log(.event_message, \\\"error\\\")\\n      if err == null {\\n          .timestamp = parsed.timestamp\\n          .severity = parsed.severity\\n          .metadata.request.host = parsed.host\\n          .metadata.request.headers.cf_connecting_ip = parsed.client\\n          url, err = split(parsed.request, \\\" \\\")\\n          if err == null {\\n              .metadata.request.method = url[0]\\n              .metadata.request.path = url[1]\\n              .metadata.request.protocol = url[2]\\n          }\\n      }\\n      if err != null {\\n        abort\\n      }\\n  # Gotrue logs are structured json strings which frontend parses directly. But we keep metadata for consistency.\\n  auth_logs:\\n    type: remap\\n    inputs:\\n      - router.auth\\n    source: |-\\n      parsed, err = parse_json(.event_message)\\n      if err == null {\\n          .metadata.timestamp = parsed.time\\n          .metadata = merge!(.metadata, parsed)\\n      }\\n  # PostgREST logs are structured so we separate timestamp from message using regex\\n  rest_logs:\\n    type: remap\\n    inputs:\\n      - router.rest\\n    source: |-\\n      parsed, err = parse_regex(.event_message, r'^(?P<time>.*): (?P<msg>.*)$')\\n      if err == null {\\n          .event_message = parsed.msg\\n          .timestamp = parse_timestamp!(value: parsed.time, format: \\\"%d/%b/%Y:%H:%M:%S %z\\\")\\n          .metadata.host = .project\\n      }\\n  # Realtime logs are structured so we parse the severity level using regex (ignore time because it has no date)\\n  realtime_logs:\\n    type: remap\\n    inputs:\\n      - router.realtime\\n    source: |-\\n      .metadata.project = del(.project)\\n      .metadata.external_id = .metadata.project\\n      parsed, err = parse_regex(.event_message, r'^(?P<time>\\\\d+:\\\\d+:\\\\d+\\\\.\\\\d+) \\\\[(?P<level>\\\\w+)\\\\] (?P<msg>.*)$')\\n      if err == null {\\n          .event_message = parsed.msg\\n          .metadata.level = parsed.level\\n      }\\n  # Function logs are unstructured messages on stderr\\n  functions_logs:\\n    type: remap\\n    inputs:\\n      - router.functions\\n    source: |-\\n      .metadata.project_ref = del(.project)\\n  # Storage logs may contain json objects so we parse them for completeness\\n  storage_logs:\\n    type: remap\\n    inputs:\\n      - router.storage\\n    source: |-\\n      .metadata.project = del(.project)\\n      .metadata.tenantId = .metadata.project\\n      parsed, err = parse_json(.event_message)\\n      if err == null {\\n          .event_message = parsed.msg\\n          .metadata.level = parsed.level\\n          .metadata.timestamp = parsed.time\\n          .metadata.context[0].host = parsed.hostname\\n          .metadata.context[0].pid = parsed.pid\\n      }\\n  # Postgres logs some messages to stderr which we map to warning severity level\\n  db_logs:\\n    type: remap\\n    inputs:\\n      - router.db\\n    source: |-\\n      .metadata.host = \\\"db-default\\\"\\n      .metadata.parsed.timestamp = .timestamp\\n\\n      parsed, err = parse_regex(.event_message, r'.*(?P<level>INFO|NOTICE|WARNING|ERROR|LOG|FATAL|PANIC?):.*', numeric_groups: true)\\n\\n      if err != null || parsed == null || parsed.level == null {\\n        .metadata.parsed.error_severity = \\\"info\\\"\\n      } else {\\n        .metadata.parsed.error_severity = parsed.level\\n      }\\n      if .metadata.parsed.error_severity == \\\"info\\\" {\\n          .metadata.parsed.error_severity = \\\"log\\\"\\n      }\\n      .metadata.parsed.error_severity = upcase!(.metadata.parsed.error_severity)\\n\\nsinks:\\n  logflare_auth:\\n    type: \\\"http\\\"\\n    inputs:\\n      - auth_logs\\n    encoding:\\n      codec: \\\"json\\\"\\n    method: \\\"post\\\"\\n    request:\\n      retry_max_duration_secs: 10\\n      headers:\\n        x-api-key: \\\"api-key\\\"\\n    uri: \\\"http://supabase_analytics_maizon-empresa-supabase-isolado:4000/api/logs?source_name=gotrue.logs.prod\\\"\\n  logflare_realtime:\\n    type: \\\"http\\\"\\n    inputs:\\n      - realtime_logs\\n    encoding:\\n      codec: \\\"json\\\"\\n    method: \\\"post\\\"\\n    request:\\n      retry_max_duration_secs: 10\\n      headers:\\n        x-api-key: \\\"api-key\\\"\\n    uri: \\\"http://supabase_analytics_maizon-empresa-supabase-isolado:4000/api/logs?source_name=realtime.logs.prod\\\"\\n  logflare_rest:\\n    type: \\\"http\\\"\\n    inputs:\\n      - rest_logs\\n    encoding:\\n      codec: \\\"json\\\"\\n    method: \\\"post\\\"\\n    request:\\n      retry_max_duration_secs: 10\\n      headers:\\n        x-api-key: \\\"api-key\\\"\\n    uri: \\\"http://supabase_analytics_maizon-empresa-supabase-isolado:4000/api/logs?source_name=postgREST.logs.prod\\\"\\n  logflare_db:\\n    type: \\\"http\\\"\\n    inputs:\\n      - db_logs\\n    encoding:\\n      codec: \\\"json\\\"\\n    method: \\\"post\\\"\\n    request:\\n      retry_max_duration_secs: 10\\n      headers:\\n        x-api-key: \\\"api-key\\\"\\n    uri: \\\"http://supabase_analytics_maizon-empresa-supabase-isolado:4000/api/logs?source_name=postgres.logs\\\"\\n  logflare_functions:\\n    type: \\\"http\\\"\\n    inputs:\\n      - functions_logs\\n    encoding:\\n      codec: \\\"json\\\"\\n    method: \\\"post\\\"\\n    request:\\n      retry_max_duration_secs: 10\\n      headers:\\n        x-api-key: \\\"api-key\\\"\\n    uri: \\\"http://supabase_analytics_maizon-empresa-supabase-isolado:4000/api/logs?source_name=deno-relay-logs\\\"\\n  logflare_storage:\\n    type: \\\"http\\\"\\n    inputs:\\n      - storage_logs\\n    encoding:\\n      codec: \\\"json\\\"\\n    method: \\\"post\\\"\\n    request:\\n      retry_max_duration_secs: 10\\n      headers:\\n        x-api-key: \\\"api-key\\\"\\n    uri: \\\"http://supabase_analytics_maizon-empresa-supabase-isolado:4000/api/logs?source_name=storage.logs.prod.2\\\"\\n  logflare_kong:\\n    type: \\\"http\\\"\\n    inputs:\\n      - kong_logs\\n      - kong_err\\n    encoding:\\n      codec: \\\"json\\\"\\n    method: \\\"post\\\"\\n    request:\\n      retry_max_duration_secs: 10\\n      headers:\\n        x-api-key: \\\"api-key\\\"\\n    uri: \\\"http://supabase_analytics_maizon-empresa-supabase-isolado:4000/api/logs?source_name=cloudflare.logs.prod\\\"\\n\\nEOF\\ntrap 'exit 143' TERM\\nuntil wget --no-verbose --tries=1 -T 2 --spider http://supabase_analytics_maizon-empresa-supabase-isolado:4000/health 2>/dev/null; do sleep 2; done\\ntrap - TERM\\nexec vector --config /etc/vector/vector.yaml\\n'\"",
+      "CreatedAt": "2026-11-28 13:31:11 -0300 -03",
+      "ID": "eb5006d9909884fcf306719eab12758e3b0c72588449393cc33662a9810a7af0",
+      "Image": "public.ecr.aws/supabase/vector:0.58.0-alpine",
+      "Labels": "com.docker.compose.project=maizon-empresa-supabase-isolado,com.supabase.cli.project=maizon-empresa-supabase-isolado,com.supabase.cli.workdir=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado,desktop.docker.io/ports.scheme=v2,org.opencontainers.image.documentation=https://vector.dev/docs,org.opencontainers.image.source=https://github.com/vectordotdev/vector,org.opencontainers.image.url=https://vector.dev",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "supabase_vector_maizon-empresa-supabase-isolado",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "",
+      "RunningFor": "12 days ago",
+      "Size": "20.5kB (virtual 163MB)",
+      "State": "restarting",
+      "Status": "Restarting (0) 52 seconds ago"
+    },
+    {
+      "Command": "\"sh -c 'cat <<'EOF' > run.sh && exec sh run.sh\\n./logflare eval Logflare.Release.migrate || exit $?\\n./logflare start --sname logflare &\\nBEAM_PID=$!\\ntrap 'kill -TERM \\\"$BEAM_PID\\\" 2>/dev/null; n=0; while [ \\\"$n\\\" -lt 3 ] && kill -0 \\\"$BEAM_PID\\\" 2>/dev/null; do n=$((n+1)); sleep 1; done; kill -KILL \\\"$BEAM_PID\\\" 2>/dev/null' TERM\\nwait \\\"$BEAM_PID\\\"\\ncode=$?\\nif [ \\\"$code\\\" -gt 128 ]; then wait \\\"$BEAM_PID\\\" 2>/dev/null; code2=$?; [ \\\"$code2\\\" -ne 127 ] && code=$code2; fi\\nexit \\\"$code\\\"\\nEOF\\n'\"",
+      "CreatedAt": "2026-11-28 13:31:10 -0300 -03",
+      "ID": "1e56c25ef706f0627055c6cd3577c66a775e725dc4e760287c20b649ed7ba198",
+      "Image": "public.ecr.aws/supabase/logflare:1.50.15",
+      "Labels": "com.docker.compose.project=maizon-empresa-supabase-isolado,com.supabase.cli.project=maizon-empresa-supabase-isolado,com.supabase.cli.workdir=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/4000/tcp=:54327",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "supabase_analytics_maizon-empresa-supabase-isolado",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "0.0.0.0:54327->4000/tcp, [::]:54327->4000/tcp",
+      "RunningFor": "12 days ago",
+      "Size": "3.47MB (virtual 644MB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"sh -c '\\ncat <<'EOF' > /etc/postgresql.schema.sql && \\\\\\ncat <<'EOF' >> /etc/postgresql/postgresql.conf && \\\\\\nexec docker-entrypoint.sh postgres -D /etc/postgresql \\n\\\\set pgpass `echo \\\"$PGPASSWORD\\\"`\\n\\\\set jwt_secret `echo \\\"$JWT_SECRET\\\"`\\n\\\\set jwt_exp `echo \\\"$JWT_EXP\\\"`\\n\\nALTER DATABASE postgres SET \\\"app.settings.jwt_secret\\\" TO :'jwt_secret';\\nALTER DATABASE postgres SET \\\"app.settings.jwt_exp\\\" TO :'jwt_exp';\\n\\nALTER USER postgres WITH PASSWORD :'pgpass';\\nALTER USER authenticator WITH PASSWORD :'pgpass';\\nALTER USER pgbouncer WITH PASSWORD :'pgpass';\\nALTER USER supabase_auth_admin WITH PASSWORD :'pgpass';\\nALTER USER supabase_storage_admin WITH PASSWORD :'pgpass';\\nALTER USER supabase_replication_admin WITH PASSWORD :'pgpass';\\nALTER USER supabase_read_only_user WITH PASSWORD :'pgpass';\\n\\ncreate schema if not exists _realtime;\\nalter schema _realtime owner to postgres;\\n\\nBEGIN;\\n\\n-- Create supabase_functions schema\\nCREATE SCHEMA supabase_functions AUTHORIZATION supabase_admin;\\n\\nGRANT USAGE ON SCHEMA supabase_functions TO postgres, anon, authenticated, service_role;\\nALTER DEFAULT PRIVILEGES IN SCHEMA supabase_functions GRANT ALL ON TABLES TO postgres, anon, authenticated, service_role;\\nALTER DEFAULT PRIVILEGES IN SCHEMA supabase_functions GRANT ALL ON FUNCTIONS TO postgres, anon, authenticated, service_role;\\nALTER DEFAULT PRIVILEGES IN SCHEMA supabase_functions GRANT ALL ON SEQUENCES TO postgres, anon, authenticated, service_role;\\n\\n-- supabase_functions.migrations definition\\nCREATE TABLE supabase_functions.migrations (\\n  version text PRIMARY KEY,\\n  inserted_at timestamptz NOT NULL DEFAULT NOW()\\n);\\n\\n-- Initial supabase_functions migration\\nINSERT INTO supabase_functions.migrations (version) VALUES ('initial');\\n\\n-- supabase_functions.hooks definition\\nCREATE TABLE supabase_functions.hooks (\\n  id bigserial PRIMARY KEY,\\n  hook_table_id integer NOT NULL,\\n  hook_name text NOT NULL,\\n  created_at timestamptz NOT NULL DEFAULT NOW(),\\n  request_id bigint\\n);\\nCREATE INDEX supabase_functions_hooks_request_id_idx ON supabase_functions.hooks USING btree (request_id);\\nCREATE INDEX supabase_functions_hooks_h_table_id_h_name_idx ON supabase_functions.hooks USING btree (hook_table_id, hook_name);\\nCOMMENT ON TABLE supabase_functions.hooks IS 'Supabase Functions Hooks: Audit trail for triggered hooks.';\\n\\nCREATE FUNCTION supabase_functions.http_request()\\n  RETURNS trigger\\n  LANGUAGE plpgsql\\n  AS $function$\\n  DECLARE\\n    request_id bigint;\\n    payload jsonb;\\n    url text := TG_ARGV[0]::text;\\n    method text := TG_ARGV[1]::text;\\n    headers jsonb DEFAULT '{}'::jsonb;\\n    params jsonb DEFAULT '{}'::jsonb;\\n    timeout_ms integer DEFAULT 1000;\\n  BEGIN\\n    IF url IS NULL OR url = 'null' THEN\\n      RAISE EXCEPTION 'url argument is missing';\\n    END IF;\\n\\n    IF method IS NULL OR method = 'null' THEN\\n      RAISE EXCEPTION 'method argument is missing';\\n    END IF;\\n\\n    IF TG_ARGV[2] IS NULL OR TG_ARGV[2] = 'null' THEN\\n      headers = '{\\\"Content-Type\\\": \\\"application/json\\\"}'::jsonb;\\n    ELSE\\n      headers = TG_ARGV[2]::jsonb;\\n    END IF;\\n\\n    IF TG_ARGV[3] IS NULL OR TG_ARGV[3] = 'null' THEN\\n      params = '{}'::jsonb;\\n    ELSE\\n      params = TG_ARGV[3]::jsonb;\\n    END IF;\\n\\n    IF TG_ARGV[4] IS NULL OR TG_ARGV[4] = 'null' THEN\\n      timeout_ms = 1000;\\n    ELSE\\n      timeout_ms = TG_ARGV[4]::integer;\\n    END IF;\\n\\n    CASE\\n      WHEN method = 'GET' THEN\\n        SELECT http_get INTO request_id FROM net.http_get(\\n          url,\\n          params,\\n          headers,\\n          timeout_ms\\n        );\\n      WHEN method = 'POST' THEN\\n        payload = jsonb_build_object(\\n          'old_record', OLD,\\n          'record', NEW,\\n          'type', TG_OP,\\n          'table', TG_TABLE_NAME,\\n          'schema', TG_TABLE_SCHEMA\\n        );\\n\\n        SELECT http_post INTO request_id FROM net.http_post(\\n          url,\\n          payload,\\n          params,\\n          headers,\\n          timeout_ms\\n        );\\n      ELSE\\n        RAISE EXCEPTION 'method argument % is invalid', method;\\n    END CASE;\\n\\n    INSERT INTO supabase_functions.hooks\\n      (hook_table_id, hook_name, request_id)\\n    VALUES\\n      (TG_RELID, TG_NAME, request_id);\\n\\n    RETURN NEW;\\n  END\\n$function$;\\n\\n-- Supabase super admin\\nDO\\n$$\\nBEGIN\\n  IF NOT EXISTS (\\n    SELECT 1\\n    FROM pg_roles\\n    WHERE rolname = 'supabase_functions_admin'\\n  )\\n  THEN\\n    CREATE USER supabase_functions_admin NOINHERIT CREATEROLE LOGIN NOREPLICATION;\\n  END IF;\\nEND\\n$$;\\n\\nGRANT ALL PRIVILEGES ON SCHEMA supabase_functions TO supabase_functions_admin;\\nGRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA supabase_functions TO supabase_functions_admin;\\nGRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA supabase_functions TO supabase_functions_admin;\\nALTER USER supabase_functions_admin SET search_path = \\\"supabase_functions\\\";\\nALTER table \\\"supabase_functions\\\".migrations OWNER TO supabase_functions_admin;\\nALTER table \\\"supabase_functions\\\".hooks OWNER TO supabase_functions_admin;\\nALTER function \\\"supabase_functions\\\".http_request() OWNER TO supabase_functions_admin;\\nGRANT supabase_functions_admin TO postgres;\\n\\n-- Remove unused supabase_pg_net_admin role\\nDO\\n$$\\nBEGIN\\n  IF EXISTS (\\n    SELECT 1\\n    FROM pg_roles\\n    WHERE rolname = 'supabase_pg_net_admin'\\n  )\\n  THEN\\n    REASSIGN OWNED BY supabase_pg_net_admin TO supabase_admin;\\n    DROP OWNED BY supabase_pg_net_admin;\\n    DROP ROLE supabase_pg_net_admin;\\n  END IF;\\nEND\\n$$;\\n\\n-- pg_net grants when extension is already enabled\\nDO\\n$$\\nBEGIN\\n  IF EXISTS (\\n    SELECT 1\\n    FROM pg_extension\\n    WHERE extname = 'pg_net'\\n  )\\n  THEN\\n    GRANT USAGE ON SCHEMA net TO supabase_functions_admin, postgres, anon, authenticated, service_role;\\n\\n    ALTER function net.http_get(url text, params jsonb, headers jsonb, timeout_milliseconds integer) SECURITY DEFINER;\\n    ALTER function net.http_post(url text, body jsonb, params jsonb, headers jsonb, timeout_milliseconds integer) SECURITY DEFINER;\\n\\n    ALTER function net.http_get(url text, params jsonb, headers jsonb, timeout_milliseconds integer) SET search_path = net;\\n    ALTER function net.http_post(url text, body jsonb, params jsonb, headers jsonb, timeout_milliseconds integer) SET search_path = net;\\n\\n    REVOKE ALL ON FUNCTION net.http_get(url text, params jsonb, headers jsonb, timeout_milliseconds integer) FROM PUBLIC;\\n    REVOKE ALL ON FUNCTION net.http_post(url text, body jsonb, params jsonb, headers jsonb, timeout_milliseconds integer) FROM PUBLIC;\\n\\n    GRANT EXECUTE ON FUNCTION net.http_get(url text, params jsonb, headers jsonb, timeout_milliseconds integer) TO supabase_functions_admin, postgres, anon, authenticated, service_role;\\n    GRANT EXECUTE ON FUNCTION net.http_post(url text, body jsonb, params jsonb, headers jsonb, timeout_milliseconds integer) TO supabase_functions_admin, postgres, anon, authenticated, service_role;\\n  END IF;\\nEND\\n$$;\\n\\n-- Event trigger for pg_net\\nCREATE OR REPLACE FUNCTION extensions.grant_pg_net_access()\\nRETURNS event_trigger\\nLANGUAGE plpgsql\\nAS $$\\nBEGIN\\n  IF EXISTS (\\n    SELECT 1\\n    FROM pg_event_trigger_ddl_commands() AS ev\\n    JOIN pg_extension AS ext\\n    ON ev.objid = ext.oid\\n    WHERE ext.extname = 'pg_net'\\n  )\\n  THEN\\n    GRANT USAGE ON SCHEMA net TO supabase_functions_admin, postgres, anon, authenticated, service_role;\\n\\n    ALTER function net.http_get(url text, params jsonb, headers jsonb, timeout_milliseconds integer) SECURITY DEFINER;\\n    ALTER function net.http_post(url text, body jsonb, params jsonb, headers jsonb, timeout_milliseconds integer) SECURITY DEFINER;\\n\\n    ALTER function net.http_get(url text, params jsonb, headers jsonb, timeout_milliseconds integer) SET search_path = net;\\n    ALTER function net.http_post(url text, body jsonb, params jsonb, headers jsonb, timeout_milliseconds integer) SET search_path = net;\\n\\n    REVOKE ALL ON FUNCTION net.http_get(url text, params jsonb, headers jsonb, timeout_milliseconds integer) FROM PUBLIC;\\n    REVOKE ALL ON FUNCTION net.http_post(url text, body jsonb, params jsonb, headers jsonb, timeout_milliseconds integer) FROM PUBLIC;\\n\\n    GRANT EXECUTE ON FUNCTION net.http_get(url text, params jsonb, headers jsonb, timeout_milliseconds integer) TO supabase_functions_admin, postgres, anon, authenticated, service_role;\\n    GRANT EXECUTE ON FUNCTION net.http_post(url text, body jsonb, params jsonb, headers jsonb, timeout_milliseconds integer) TO supabase_functions_admin, postgres, anon, authenticated, service_role;\\n  END IF;\\nEND;\\n$$;\\nCOMMENT ON FUNCTION extensions.grant_pg_net_access IS 'Grants access to pg_net';\\n\\nDO\\n$$\\nBEGIN\\n  IF NOT EXISTS (\\n    SELECT 1\\n    FROM pg_event_trigger\\n    WHERE evtname = 'issue_pg_net_access'\\n  ) THEN\\n    CREATE EVENT TRIGGER issue_pg_net_access ON ddl_command_end WHEN TAG IN ('CREATE EXTENSION')\\n    EXECUTE PROCEDURE extensions.grant_pg_net_access();\\n  END IF;\\nEND\\n$$;\\n\\nINSERT INTO supabase_functions.migrations (version) VALUES ('20210809183423_update_grants');\\n\\nALTER function supabase_functions.http_request() SECURITY DEFINER;\\nALTER function supabase_functions.http_request() SET search_path = supabase_functions;\\nREVOKE ALL ON FUNCTION supabase_functions.http_request() FROM PUBLIC;\\nGRANT EXECUTE ON FUNCTION supabase_functions.http_request() TO postgres, anon, authenticated, service_role;\\n\\nCOMMIT;\\n\\nCREATE DATABASE _supabase WITH OWNER postgres;\\n\\n-- Switch to the newly created _supabase database\\n\\\\c _supabase\\n-- Create schemas in _supabase database for\\n-- internals tools and reports to not overload user database\\n-- with non-user activity\\nCREATE SCHEMA IF NOT EXISTS _analytics;\\nALTER SCHEMA _analytics OWNER TO postgres;\\n\\nCREATE SCHEMA IF NOT EXISTS _supavisor;\\nALTER SCHEMA _supavisor OWNER TO postgres;\\n\\\\c postgres\\n\\nEOF\\n\\n# supabase [db.settings] configuration\\n\\nEOF'\"",
+      "CreatedAt": "2026-11-28 13:31:08 -0300 -03",
+      "ID": "1259d257a2cff0cded343b3ce48a70f8ac4b4e6417e384810aca29d8dc3591a9",
+      "Image": "public.ecr.aws/supabase/postgres:17.12.0.002",
+      "Labels": "com.docker.compose.project=maizon-empresa-supabase-isolado,com.supabase.cli.project=maizon-empresa-supabase-isolado,com.supabase.cli.workdir=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/5432/tcp=:54322",
+      "LocalVolumes": "1",
+      "Mounts": "supabase_db_maizon-empresa-supabase-isolado",
+      "Names": "supabase_db_maizon-empresa-supabase-isolado",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "0.0.0.0:54322->5432/tcp, [::]:54322->5432/tcp",
+      "RunningFor": "12 days ago",
+      "Size": "65.5MB (virtual 1.3GB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"dockerd-entrypoint.sh --host=unix:///var/run/docker.sock\"",
+      "CreatedAt": "2026-10-05 16:07:53 -0300 -03",
+      "ID": "efa6ab6e9bdff5eb1ed595ea0fedb15c0e86b99df529277e23c14f44b9a081e1",
+      "Image": "docker:28.5.1-dind",
+      "Labels": "desktop.docker.io/ports.scheme=v2",
+      "LocalVolumes": "3",
+      "Mounts": "fase3-easypanel-data,907a7754e08bc72549bb1a8e1e04c22df029e1f0e29657993a71c9da6739c9fb,fase3-easypanel-baseline",
+      "Names": "fase3-easypanel-dind",
+      "Networks": "fase3-isolated",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "",
+      "RunningFor": "2 months ago",
+      "Size": "881kB (virtual 415MB)",
+      "State": "exited",
+      "Status": "Exited (137) 2 months ago"
+    }
+  ],
+  "after": [
+    {
+      "Command": "\"/bin/postgrest\"",
+      "CreatedAt": "2026-12-07 21:21:31 -0300 -03",
+      "ID": "1f599aba6f09b084dfe4302e5c45603e8bca3e918afb72007e1908db9c022cbc",
+      "Image": "public.ecr.aws/supabase/postgrest:v16.6",
+      "Labels": "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3000/tcp=127.0.0.1:54370,maizon.cadastro=maizon_cadastro_lojas_20261207",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "maizon-cadastro-lojas-20261207-rest",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54370->3000/tcp",
+      "RunningFor": "2 days ago",
+      "Size": "4.1kB (virtual 20.6MB)",
+      "State": "running",
+      "Status": "Up 26 hours"
+    },
+    {
+      "Command": "\"docker-entrypoint.sh node dist/start/server.js\"",
+      "CreatedAt": "2026-12-03 13:16:16 -0300 -03",
+      "ID": "eef5448145107ed3f158173c529e2b08689a71ce824fdcd5bdfd0e77ad07646d",
+      "Image": "public.ecr.aws/supabase/storage-api:v1.98.8",
+      "Labels": "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/5000/tcp=127.0.0.1:54362,maizon.planejador.0142.storage=maizon_planejador_0142_20261203",
+      "LocalVolumes": "1",
+      "Mounts": "maizon-planejador-0142-storage-objetos",
+      "Names": "maizon-planejador-0142-storage",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54362->5000/tcp",
+      "RunningFor": "7 days ago",
+      "Size": "20.5kB (virtual 1.22GB)",
+      "State": "exited",
+      "Status": "Exited (255) 2 days ago"
+    },
+    {
+      "Command": "\"/bin/postgrest\"",
+      "CreatedAt": "2026-12-03 09:53:19 -0300 -03",
+      "ID": "6ca45dbbcfce4d32588c4800af17bf9f5f4597b95c395aaa32aaab2115dfb77b",
+      "Image": "public.ecr.aws/supabase/postgrest:v16.6",
+      "Labels": "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3000/tcp=127.0.0.1:54360,maizon.planejador.0142=maizon_planejador_0142_20261203",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "maizon-planejador-0142-rest",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54360->3000/tcp",
+      "RunningFor": "7 days ago",
+      "Size": "4.1kB (virtual 20.6MB)",
+      "State": "exited",
+      "Status": "Exited (255) 2 days ago"
+    },
+    {
+      "Command": "\"/docker-entrypoint.sh kong docker-start\"",
+      "CreatedAt": "2026-12-01 09:43:58 -0300 -03",
+      "ID": "a27151d87eb1bc08b5337893cdbb05eee27244356201b2b22496557130a42029",
+      "Image": "public.ecr.aws/supabase/kong:2.8.1",
+      "Labels": "desktop.docker.io/mounts/0/Source=C:\\Users\\lebeb\\AppData\\Local\\Maizon\\homologacao-20261201\\gateway.yml,desktop.docker.io/mounts/0/SourceKind=hostFile,desktop.docker.io/mounts/0/Target=/home/kong/kong.yml,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8000/tcp=127.0.0.1:54352,maintainer=Kong <support@konghq.com>,maizon.homologacao=maizon_homologacao_20261201",
+      "LocalVolumes": "0",
+      "Mounts": "/run/desktop/mnt/host/c/Users/lebeb/AppData/Local/Maizon/homologacao-20261201/gateway.yml",
+      "Names": "maizon-homologacao-20261201-gateway",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54352->8000/tcp",
+      "RunningFor": "9 days ago",
+      "Size": "131kB (virtual 154MB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"docker-entrypoint.sh node dist/start/server.js\"",
+      "CreatedAt": "2026-12-01 09:43:57 -0300 -03",
+      "ID": "e218cf70d12d6a66ce7f6275c11c0311711de9598d5278f0c51f07c3d4897307",
+      "Image": "public.ecr.aws/supabase/storage-api:v1.98.8",
+      "Labels": "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/5000/tcp=127.0.0.1:54351,maizon.homologacao=maizon_homologacao_20261201",
+      "LocalVolumes": "1",
+      "Mounts": "maizon-homologacao-20261201-objetos",
+      "Names": "maizon-homologacao-20261201-storage",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54351->5000/tcp",
+      "RunningFor": "9 days ago",
+      "Size": "20.5kB (virtual 1.22GB)",
+      "State": "running",
+      "Status": "Up 26 hours"
+    },
+    {
+      "Command": "\"/bin/postgrest\"",
+      "CreatedAt": "2026-12-01 09:43:56 -0300 -03",
+      "ID": "4ec360af746f8acc3bccbafc4491f2965fbc93bc8af57e673e257789d9ad6f32",
+      "Image": "public.ecr.aws/supabase/postgrest:v16.6",
+      "Labels": "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3000/tcp=127.0.0.1:54350,maizon.homologacao=maizon_homologacao_20261201",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "maizon-homologacao-20261201-rest",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54350->3000/tcp",
+      "RunningFor": "9 days ago",
+      "Size": "4.1kB (virtual 20.6MB)",
+      "State": "running",
+      "Status": "Up 26 hours"
+    },
+    {
+      "Command": "\"docker-entrypoint.sh node server/index.ts\"",
+      "CreatedAt": "2026-11-30 17:53:19 -0300 -03",
+      "ID": "6198cdd722b4becc094a42bc40a874da56f9eda4b7c8b02af6843de6b73c3edc",
+      "Image": "doop-local-doop",
+      "Labels": "com.docker.compose.config-hash=b5e5ed9669a777c626ea350e4f8bc88548486906c6bd5e65e5662009da94824e,com.docker.compose.container-number=1,com.docker.compose.depends_on=db:service_healthy:false,com.docker.compose.image=sha256:c4d66473d6dd7adc909dc1787d97ba5b0aecf8e49bbe674cdfe7ddc193e22578,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\tools\\doop\\compose.local.yml,com.docker.compose.project.working_dir=C:\\tools\\doop,com.docker.compose.project=doop-local,com.docker.compose.service=doop,com.docker.compose.version=2.40.0,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/4400/tcp=127.0.0.1:4400",
+      "LocalVolumes": "1",
+      "Mounts": "doop-local_doop-data",
+      "Names": "doop-local-doop-1",
+      "Networks": "doop-local_default",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:4400->4400/tcp",
+      "RunningFor": "10 days ago",
+      "Size": "229MB (virtual 1.8GB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"docker-entrypoint.sh postgres\"",
+      "CreatedAt": "2026-11-30 17:53:18 -0300 -03",
+      "ID": "8869cf46dcb4eaa1102978dac846c0fb407d372880b71e31b6719adc7a747049",
+      "Image": "postgres:16-alpine",
+      "Labels": "com.docker.compose.config-hash=49ee33c655a612bf4602eab092be15e9dcd22734852bf8982601beeb03edcd71,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\tools\\doop\\compose.local.yml,com.docker.compose.project.working_dir=C:\\tools\\doop,com.docker.compose.project=doop-local,com.docker.compose.service=db,com.docker.compose.version=2.40.0,desktop.docker.io/ports.scheme=v2",
+      "LocalVolumes": "1",
+      "Mounts": "doop-local_doop-pg",
+      "Names": "doop-local-db-1",
+      "Networks": "doop-local_default",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "5432/tcp",
+      "RunningFor": "10 days ago",
+      "Size": "20.5kB (virtual 303MB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"/docker-entrypoint.sh kong docker-start\"",
+      "CreatedAt": "2026-11-30 14:20:36 -0300 -03",
+      "ID": "d755da77e1e5be4097bb87d094a3a54812f225b09ded71fba24610161ac7fc4e",
+      "Image": "public.ecr.aws/supabase/kong:2.8.1",
+      "Labels": "desktop.docker.io/mounts/0/Source=C:\\Users\\lebeb\\AppData\\Local\\Maizon\\dev\\gateway-qa.yml,desktop.docker.io/mounts/0/SourceKind=hostFile,desktop.docker.io/mounts/0/Target=/home/kong/kong.yml,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8000/tcp=127.0.0.1:54343,maintainer=Kong <support@konghq.com>,maizon.metodo.qa=maizon_metodo_dev_20261130",
+      "LocalVolumes": "0",
+      "Mounts": "/run/desktop/mnt/host/c/Users/lebeb/AppData/Local/Maizon/dev/gateway-qa.yml",
+      "Names": "maizon-metodo-proxy-qa",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54343->8000/tcp",
+      "RunningFor": "10 days ago",
+      "Size": "131kB (virtual 154MB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"/bin/postgrest\"",
+      "CreatedAt": "2026-11-30 13:45:04 -0300 -03",
+      "ID": "2721f45c4e7e6fd81dea23df670a12d9bb9fce3328a7092ef4ba9cd22c805b02",
+      "Image": "public.ecr.aws/supabase/postgrest:v16.6",
+      "Labels": "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3000/tcp=127.0.0.1:54342",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "maizon-metodo-rest-qa",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54342->3000/tcp",
+      "RunningFor": "10 days ago",
+      "Size": "4.1kB (virtual 20.6MB)",
+      "State": "exited",
+      "Status": "Exited (255) 2 days ago"
+    },
+    {
+      "Command": "\"/bin/postgrest\"",
+      "CreatedAt": "2026-11-30 12:27:45 -0300 -03",
+      "ID": "65757eccd578070d7714ec0fe8c6db7a1f8f462d6e937b454a0a20cbbeeba856",
+      "Image": "public.ecr.aws/supabase/postgrest:v16.6",
+      "Labels": "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3000/tcp=127.0.0.1:54341,maizon.decoracao.qa=maizon_decoracao_qa_1796052461842",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "maizon-decoracao-rest-qa-1796052461842",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54341->3000/tcp",
+      "RunningFor": "10 days ago",
+      "Size": "4.1kB (virtual 20.6MB)",
+      "State": "exited",
+      "Status": "Exited (255) 2 days ago"
+    },
+    {
+      "Command": "\"/bin/postgrest\"",
+      "CreatedAt": "2026-11-30 12:22:59 -0300 -03",
+      "ID": "fc0bb3143d8b68a1e571bb07f45385693c738fda250390f0ed1fc0b6ce6da17b",
+      "Image": "public.ecr.aws/supabase/postgrest:v16.6",
+      "Labels": "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3000/tcp=127.0.0.1:54340,maizon.decoracao.qa=maizon_decoracao_qa_1796052173676",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "maizon-decoracao-rest-qa",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54340->3000/tcp",
+      "RunningFor": "10 days ago",
+      "Size": "4.1kB (virtual 20.6MB)",
+      "State": "exited",
+      "Status": "Exited (255) 2 days ago"
+    },
+    {
+      "Command": "\"docker-entrypoint.sh node dist/start/server.js\"",
+      "CreatedAt": "2026-11-30 11:28:41 -0300 -03",
+      "ID": "0351decf57463732900d7d86cfb574d06d2d9daecd80832d39f9c90b1d43f73d",
+      "Image": "public.ecr.aws/supabase/storage-api:v1.98.8",
+      "Labels": "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/5000/tcp=127.0.0.1:54338,maizon.dev110.storage=maizon_dev110_compat_20261129_v2",
+      "LocalVolumes": "1",
+      "Mounts": "maizon-dev110-storage-qa-objetos",
+      "Names": "maizon-dev110-storage-qa",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54338->5000/tcp",
+      "RunningFor": "10 days ago",
+      "Size": "20.5kB (virtual 1.22GB)",
+      "State": "exited",
+      "Status": "Exited (255) 2 days ago"
+    },
+    {
+      "Command": "\"/bin/postgrest\"",
+      "CreatedAt": "2026-11-29 22:25:33 -0300 -03",
+      "ID": "7c4aba5a9054dc2b94db5f63ad4dd0703fa377f76b8a3e19c39cda6a8c4cfe96",
+      "Image": "public.ecr.aws/supabase/postgrest:v16.6",
+      "Labels": "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3000/tcp=127.0.0.1:54336,maizon.dev110.qa=maizon_dev110_compat_20261129_v2",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "maizon-dev110-comercial-rest-qa",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54336->3000/tcp",
+      "RunningFor": "10 days ago",
+      "Size": "4.1kB (virtual 20.6MB)",
+      "State": "exited",
+      "Status": "Exited (255) 2 days ago"
+    },
+    {
+      "Command": "\"/bin/postgrest\"",
+      "CreatedAt": "2026-11-29 22:10:10 -0300 -03",
+      "ID": "1adcdb8d588654f4e8577d2aa98b6916ab1a306581547d0878c465196511705b",
+      "Image": "public.ecr.aws/supabase/postgrest:v16.6",
+      "Labels": "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3000/tcp=127.0.0.1:54333,maizon.precos.storage=maizon_precos_storage_rpc_1796000979153",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "maizon-precos-storage-rpc-1796000979153",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54333->3000/tcp",
+      "RunningFor": "10 days ago",
+      "Size": "4.1kB (virtual 20.6MB)",
+      "State": "exited",
+      "Status": "Exited (255) 2 days ago"
+    },
+    {
+      "Command": "\"/bin/postgrest\"",
+      "CreatedAt": "2026-11-29 20:14:15 -0300 -03",
+      "ID": "32f8773ac175e38bed1885d34b72c2944f1a41cdc819c3c391b15e4a36fd0cfb",
+      "Image": "public.ecr.aws/supabase/postgrest:v16.6",
+      "Labels": "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3000/tcp=127.0.0.1:54331,maizon.precos.qa=maizon_precos_qa",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "maizon-precos-rest-qa",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54331->3000/tcp",
+      "RunningFor": "10 days ago",
+      "Size": "4.1kB (virtual 20.6MB)",
+      "State": "exited",
+      "Status": "Exited (255) 2 days ago"
+    },
+    {
+      "Command": "\"docker-entrypoint.sh node apps/studio/server.js\"",
+      "CreatedAt": "2026-11-28 13:31:23 -0300 -03",
+      "ID": "a580da2d62d09855f51c81ea2f10fdea73b06950da0368c15623fbca1c885ed1",
+      "Image": "public.ecr.aws/supabase/studio:2026.11.23-sha-4a73166",
+      "Labels": "com.docker.compose.project=maizon-empresa-supabase-isolado,com.supabase.cli.project=maizon-empresa-supabase-isolado,com.supabase.cli.workdir=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado,desktop.docker.io/binds/0/Source=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado\\supabase\\snippets,desktop.docker.io/binds/0/SourceKind=hostFile,desktop.docker.io/binds/0/Target=/Users/lebeb/AppData/Local/Temp/maizon-empresa-supabase-isolado/supabase/snippets,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3000/tcp=:54323",
+      "LocalVolumes": "0",
+      "Mounts": "/run/desktop/mnt/host/c/Users/lebeb/AppData/Local/Temp/maizon-empresa-supabase-isolado/supabase/snippets",
+      "Names": "supabase_studio_maizon-empresa-supabase-isolado",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "0.0.0.0:54323->3000/tcp, [::]:54323->3000/tcp",
+      "RunningFor": "12 days ago",
+      "Size": "36.9kB (virtual 977MB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"docker-entrypoint.sh node dist/server/server.js\"",
+      "CreatedAt": "2026-11-28 13:31:22 -0300 -03",
+      "ID": "94fc645adb461dfc2b7de42a9ddc9faadd377cf6f32c598f787095a8b3866c02",
+      "Image": "public.ecr.aws/supabase/postgres-meta:v1.0.0",
+      "Labels": "com.docker.compose.project=maizon-empresa-supabase-isolado,com.supabase.cli.project=maizon-empresa-supabase-isolado,com.supabase.cli.workdir=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado,desktop.docker.io/ports.scheme=v2",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "supabase_pg_meta_maizon-empresa-supabase-isolado",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "8080/tcp",
+      "RunningFor": "12 days ago",
+      "Size": "4.1kB (virtual 455MB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"sh -c 'exec edge-runtime start --main-service=/root --port=8081 --policy=per_worker\\n'\"",
+      "CreatedAt": "2026-11-28 13:31:21 -0300 -03",
+      "ID": "6da353639d54f478e6d9015765ef50d0c7d2c6bed0b8cd71ec9d2fb6e474ce42",
+      "Image": "public.ecr.aws/supabase/edge-runtime:v1.79.5",
+      "Labels": "com.docker.compose.project=maizon-empresa-supabase-isolado,com.supabase.cli.project=maizon-empresa-supabase-isolado,com.supabase.cli.workdir=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado,desktop.docker.io/ports.scheme=v2",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "supabase_edge_runtime_maizon-empresa-supabase-isolado",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "",
+      "RunningFor": "12 days ago",
+      "Size": "610kB (virtual 744MB)",
+      "State": "exited",
+      "Status": "Exited (255) 2 days ago"
+    },
+    {
+      "Command": "\"docker-entrypoint.sh node dist/start/server.js\"",
+      "CreatedAt": "2026-11-28 13:31:19 -0300 -03",
+      "ID": "f7076e1f74613ba12ea8bfa68a68f4ba42627f016c2b7f59158acf94bc833f02",
+      "Image": "public.ecr.aws/supabase/storage-api:v1.98.8",
+      "Labels": "com.docker.compose.project=maizon-empresa-supabase-isolado,com.supabase.cli.project=maizon-empresa-supabase-isolado,com.supabase.cli.workdir=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado,desktop.docker.io/ports.scheme=v2",
+      "LocalVolumes": "1",
+      "Mounts": "supabase_storage_maizon-empresa-supabase-isolado",
+      "Names": "supabase_storage_maizon-empresa-supabase-isolado",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "5000/tcp",
+      "RunningFor": "12 days ago",
+      "Size": "4.1kB (virtual 1.22GB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"/bin/postgrest\"",
+      "CreatedAt": "2026-11-28 13:31:18 -0300 -03",
+      "ID": "a14990870b5cb08e8b5bb73d3c962be2fa99f9dee2d978ed97d2159ad216fafe",
+      "Image": "public.ecr.aws/supabase/postgrest:v16.6",
+      "Labels": "com.docker.compose.project=maizon-empresa-supabase-isolado,com.supabase.cli.project=maizon-empresa-supabase-isolado,com.supabase.cli.workdir=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado,desktop.docker.io/ports.scheme=v2",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "supabase_rest_maizon-empresa-supabase-isolado",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "3000/tcp",
+      "RunningFor": "12 days ago",
+      "Size": "4.1kB (virtual 20.6MB)",
+      "State": "running",
+      "Status": "Up 26 hours"
+    },
+    {
+      "Command": "\"/usr/bin/tini -s -g -- /app/run.sh /app/bin/server\"",
+      "CreatedAt": "2026-11-28 13:31:16 -0300 -03",
+      "ID": "04e3a8b6e728adc19d19eb0c7b8dcc29ffe9dcf5093768d12630c150daf2da99",
+      "Image": "public.ecr.aws/supabase/realtime:v2.177.1",
+      "Labels": "com.docker.compose.project=maizon-empresa-supabase-isolado,com.supabase.cli.project=maizon-empresa-supabase-isolado,com.supabase.cli.workdir=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado,desktop.docker.io/ports.scheme=v2",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "supabase_realtime_maizon-empresa-supabase-isolado",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "4000/tcp",
+      "RunningFor": "12 days ago",
+      "Size": "4.1kB (virtual 435MB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"/mailpit\"",
+      "CreatedAt": "2026-11-28 13:31:15 -0300 -03",
+      "ID": "f634f7110ff7c56fac452932d859cc99e9e833bb291719477a57fc022cb748be",
+      "Image": "public.ecr.aws/supabase/mailpit:v1.31.3",
+      "Labels": "com.docker.compose.project=maizon-empresa-supabase-isolado,com.supabase.cli.project=maizon-empresa-supabase-isolado,com.supabase.cli.workdir=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8025/tcp=:54324,org.opencontainers.image.description=An email and SMTP testing tool with API for developers,org.opencontainers.image.documentation=https://mailpit.axllent.org/docs/,org.opencontainers.image.licenses=MIT,org.opencontainers.image.source=https://github.com/axllent/mailpit,org.opencontainers.image.title=Mailpit,org.opencontainers.image.url=https://mailpit.axllent.org",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "supabase_inbucket_maizon-empresa-supabase-isolado",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "0.0.0.0:54324->8025/tcp, [::]:54324->8025/tcp",
+      "RunningFor": "12 days ago",
+      "Size": "1.46MB (virtual 37.9MB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"auth\"",
+      "CreatedAt": "2026-11-28 13:31:13 -0300 -03",
+      "ID": "b70e46290ae7554cda719e733b05bb7d43b95efcbf2510fad9ea617af98788de",
+      "Image": "public.ecr.aws/supabase/gotrue:v2.198.0",
+      "Labels": "com.docker.compose.project=maizon-empresa-supabase-isolado,com.supabase.cli.project=maizon-empresa-supabase-isolado,com.supabase.cli.workdir=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado,desktop.docker.io/ports.scheme=v2",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "supabase_auth_maizon-empresa-supabase-isolado",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "9999/tcp",
+      "RunningFor": "12 days ago",
+      "Size": "4.1kB (virtual 64.3MB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"sh -c 'n=$(ulimit -Hn); [ \\\"$n\\\" = unlimited ] || [ \\\"$n\\\" -gt 16384 ] && n=16384\\nexport KONG_NGINX_MAIN_WORKER_RLIMIT_NOFILE=$n KONG_NGINX_EVENTS_WORKER_CONNECTIONS=$n\\ncat <<'EOF' > /home/kong/custom_nginx.template && \\\\\\nexec ./docker-entrypoint.sh kong docker-start --nginx-conf /home/kong/custom_nginx.template\\npid pids/nginx.pid;                      # this setting is mandatory\\nerror_log logs/error.log ${{LOG_LEVEL}}; # can be set by kong.conf\\n\\n# injected nginx_main_* directives\\n> for _, el in ipairs(nginx_main_directives) do\\n$(el.name) $(el.value);\\n> end\\n\\nevents {\\n    # injected nginx_events_* directives\\n> for _, el in ipairs(nginx_events_directives) do\\n    $(el.name) $(el.value);\\n> end\\n}\\n\\nhttp {\\n    # here, we declare our custom location serving our website\\n    # (or API portal) which we can optimize for serving static assets\\n    server {\\n        server_name email_templates;\\n        listen 0.0.0.0:8088 reuseport backlog=16384;\\n\\n        access_log logs/email_templates_access.log;\\n        error_log  logs/error.log notice;\\n\\n        location /email {\\n            autoindex on;\\n            root /home/kong/templates;\\n        }\\n    }\\n\\n    # include default Kong Nginx config\\n    include 'nginx-kong.conf';\\n}\\n\\nEOF\\n'\"",
+      "CreatedAt": "2026-11-28 13:31:12 -0300 -03",
+      "ID": "463d52787f62db5b2b5c62feac9131247b452f29bb202f200545e83a50d50a3d",
+      "Image": "public.ecr.aws/supabase/kong:2.8.1",
+      "Labels": "com.docker.compose.project=maizon-empresa-supabase-isolado,com.supabase.cli.project=maizon-empresa-supabase-isolado,com.supabase.cli.workdir=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8000/tcp=:54321,maintainer=Kong <support@konghq.com>",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "supabase_kong_maizon-empresa-supabase-isolado",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "0.0.0.0:54321->8000/tcp, [::]:54321->8000/tcp",
+      "RunningFor": "12 days ago",
+      "Size": "160kB (virtual 154MB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"sh -c 'mkdir -p /etc/vector\\ncat <<'EOF' > /etc/vector/vector.yaml\\napi:\\n  enabled: true\\n  address: 0.0.0.0:9001\\n\\nsources:\\n  docker_host:\\n    type: docker_logs\\n    exclude_containers:\\n      - \\\"supabase_vector_maizon-empresa-supabase-isolado\\\"\\n\\ntransforms:\\n  project_logs:\\n    type: remap\\n    inputs:\\n      - docker_host\\n    source: |-\\n      .project = \\\"default\\\"\\n      .event_message = del(.message)\\n      .appname = del(.container_name)\\n      del(.container_created_at)\\n      del(.container_id)\\n      del(.source_type)\\n      del(.stream)\\n      del(.label)\\n      del(.image)\\n      del(.host)\\n      del(.stream)\\n  router:\\n    type: route\\n    inputs:\\n      - project_logs\\n    route:\\n      kong: '.appname == \\\"supabase_kong_maizon-empresa-supabase-isolado\\\"'\\n      auth: '.appname == \\\"supabase_auth_maizon-empresa-supabase-isolado\\\"'\\n      rest: '.appname == \\\"supabase_rest_maizon-empresa-supabase-isolado\\\"'\\n      realtime: '.appname == \\\"supabase_realtime_maizon-empresa-supabase-isolado\\\"'\\n      storage: '.appname == \\\"supabase_storage_maizon-empresa-supabase-isolado\\\"'\\n      functions: '.appname == \\\"supabase_edge_runtime_maizon-empresa-supabase-isolado\\\"'\\n      db: '.appname == \\\"supabase_db_maizon-empresa-supabase-isolado\\\"'\\n  # Ignores non nginx errors since they are related with kong booting up\\n  kong_logs:\\n    type: remap\\n    inputs:\\n      - router.kong\\n    source: |-\\n      req, err = parse_nginx_log(.event_message, \\\"combined\\\")\\n      if err == null {\\n          .timestamp = req.timestamp\\n          .metadata.request.headers.referer = req.referer\\n          .metadata.request.headers.user_agent = req.agent\\n          .metadata.request.headers.cf_connecting_ip = req.client\\n          .metadata.response.status_code = req.status\\n          url, split_err = split(req.request, \\\" \\\")\\n          if split_err == null {\\n              .metadata.request.method = url[0]\\n              .metadata.request.path = url[1]\\n              .metadata.request.protocol = url[2]\\n          }\\n      }\\n      if err != null {\\n        abort\\n      }\\n  # Ignores non nginx errors since they are related with kong booting up\\n  kong_err:\\n    type: remap\\n    inputs:\\n      - router.kong\\n    source: |-\\n      .metadata.request.method = \\\"GET\\\"\\n      .metadata.response.status_code = 200\\n      parsed, err = parse_nginx_log(.event_message, \\\"error\\\")\\n      if err == null {\\n          .timestamp = parsed.timestamp\\n          .severity = parsed.severity\\n          .metadata.request.host = parsed.host\\n          .metadata.request.headers.cf_connecting_ip = parsed.client\\n          url, err = split(parsed.request, \\\" \\\")\\n          if err == null {\\n              .metadata.request.method = url[0]\\n              .metadata.request.path = url[1]\\n              .metadata.request.protocol = url[2]\\n          }\\n      }\\n      if err != null {\\n        abort\\n      }\\n  # Gotrue logs are structured json strings which frontend parses directly. But we keep metadata for consistency.\\n  auth_logs:\\n    type: remap\\n    inputs:\\n      - router.auth\\n    source: |-\\n      parsed, err = parse_json(.event_message)\\n      if err == null {\\n          .metadata.timestamp = parsed.time\\n          .metadata = merge!(.metadata, parsed)\\n      }\\n  # PostgREST logs are structured so we separate timestamp from message using regex\\n  rest_logs:\\n    type: remap\\n    inputs:\\n      - router.rest\\n    source: |-\\n      parsed, err = parse_regex(.event_message, r'^(?P<time>.*): (?P<msg>.*)$')\\n      if err == null {\\n          .event_message = parsed.msg\\n          .timestamp = parse_timestamp!(value: parsed.time, format: \\\"%d/%b/%Y:%H:%M:%S %z\\\")\\n          .metadata.host = .project\\n      }\\n  # Realtime logs are structured so we parse the severity level using regex (ignore time because it has no date)\\n  realtime_logs:\\n    type: remap\\n    inputs:\\n      - router.realtime\\n    source: |-\\n      .metadata.project = del(.project)\\n      .metadata.external_id = .metadata.project\\n      parsed, err = parse_regex(.event_message, r'^(?P<time>\\\\d+:\\\\d+:\\\\d+\\\\.\\\\d+) \\\\[(?P<level>\\\\w+)\\\\] (?P<msg>.*)$')\\n      if err == null {\\n          .event_message = parsed.msg\\n          .metadata.level = parsed.level\\n      }\\n  # Function logs are unstructured messages on stderr\\n  functions_logs:\\n    type: remap\\n    inputs:\\n      - router.functions\\n    source: |-\\n      .metadata.project_ref = del(.project)\\n  # Storage logs may contain json objects so we parse them for completeness\\n  storage_logs:\\n    type: remap\\n    inputs:\\n      - router.storage\\n    source: |-\\n      .metadata.project = del(.project)\\n      .metadata.tenantId = .metadata.project\\n      parsed, err = parse_json(.event_message)\\n      if err == null {\\n          .event_message = parsed.msg\\n          .metadata.level = parsed.level\\n          .metadata.timestamp = parsed.time\\n          .metadata.context[0].host = parsed.hostname\\n          .metadata.context[0].pid = parsed.pid\\n      }\\n  # Postgres logs some messages to stderr which we map to warning severity level\\n  db_logs:\\n    type: remap\\n    inputs:\\n      - router.db\\n    source: |-\\n      .metadata.host = \\\"db-default\\\"\\n      .metadata.parsed.timestamp = .timestamp\\n\\n      parsed, err = parse_regex(.event_message, r'.*(?P<level>INFO|NOTICE|WARNING|ERROR|LOG|FATAL|PANIC?):.*', numeric_groups: true)\\n\\n      if err != null || parsed == null || parsed.level == null {\\n        .metadata.parsed.error_severity = \\\"info\\\"\\n      } else {\\n        .metadata.parsed.error_severity = parsed.level\\n      }\\n      if .metadata.parsed.error_severity == \\\"info\\\" {\\n          .metadata.parsed.error_severity = \\\"log\\\"\\n      }\\n      .metadata.parsed.error_severity = upcase!(.metadata.parsed.error_severity)\\n\\nsinks:\\n  logflare_auth:\\n    type: \\\"http\\\"\\n    inputs:\\n      - auth_logs\\n    encoding:\\n      codec: \\\"json\\\"\\n    method: \\\"post\\\"\\n    request:\\n      retry_max_duration_secs: 10\\n      headers:\\n        x-api-key: \\\"api-key\\\"\\n    uri: \\\"http://supabase_analytics_maizon-empresa-supabase-isolado:4000/api/logs?source_name=gotrue.logs.prod\\\"\\n  logflare_realtime:\\n    type: \\\"http\\\"\\n    inputs:\\n      - realtime_logs\\n    encoding:\\n      codec: \\\"json\\\"\\n    method: \\\"post\\\"\\n    request:\\n      retry_max_duration_secs: 10\\n      headers:\\n        x-api-key: \\\"api-key\\\"\\n    uri: \\\"http://supabase_analytics_maizon-empresa-supabase-isolado:4000/api/logs?source_name=realtime.logs.prod\\\"\\n  logflare_rest:\\n    type: \\\"http\\\"\\n    inputs:\\n      - rest_logs\\n    encoding:\\n      codec: \\\"json\\\"\\n    method: \\\"post\\\"\\n    request:\\n      retry_max_duration_secs: 10\\n      headers:\\n        x-api-key: \\\"api-key\\\"\\n    uri: \\\"http://supabase_analytics_maizon-empresa-supabase-isolado:4000/api/logs?source_name=postgREST.logs.prod\\\"\\n  logflare_db:\\n    type: \\\"http\\\"\\n    inputs:\\n      - db_logs\\n    encoding:\\n      codec: \\\"json\\\"\\n    method: \\\"post\\\"\\n    request:\\n      retry_max_duration_secs: 10\\n      headers:\\n        x-api-key: \\\"api-key\\\"\\n    uri: \\\"http://supabase_analytics_maizon-empresa-supabase-isolado:4000/api/logs?source_name=postgres.logs\\\"\\n  logflare_functions:\\n    type: \\\"http\\\"\\n    inputs:\\n      - functions_logs\\n    encoding:\\n      codec: \\\"json\\\"\\n    method: \\\"post\\\"\\n    request:\\n      retry_max_duration_secs: 10\\n      headers:\\n        x-api-key: \\\"api-key\\\"\\n    uri: \\\"http://supabase_analytics_maizon-empresa-supabase-isolado:4000/api/logs?source_name=deno-relay-logs\\\"\\n  logflare_storage:\\n    type: \\\"http\\\"\\n    inputs:\\n      - storage_logs\\n    encoding:\\n      codec: \\\"json\\\"\\n    method: \\\"post\\\"\\n    request:\\n      retry_max_duration_secs: 10\\n      headers:\\n        x-api-key: \\\"api-key\\\"\\n    uri: \\\"http://supabase_analytics_maizon-empresa-supabase-isolado:4000/api/logs?source_name=storage.logs.prod.2\\\"\\n  logflare_kong:\\n    type: \\\"http\\\"\\n    inputs:\\n      - kong_logs\\n      - kong_err\\n    encoding:\\n      codec: \\\"json\\\"\\n    method: \\\"post\\\"\\n    request:\\n      retry_max_duration_secs: 10\\n      headers:\\n        x-api-key: \\\"api-key\\\"\\n    uri: \\\"http://supabase_analytics_maizon-empresa-supabase-isolado:4000/api/logs?source_name=cloudflare.logs.prod\\\"\\n\\nEOF\\ntrap 'exit 143' TERM\\nuntil wget --no-verbose --tries=1 -T 2 --spider http://supabase_analytics_maizon-empresa-supabase-isolado:4000/health 2>/dev/null; do sleep 2; done\\ntrap - TERM\\nexec vector --config /etc/vector/vector.yaml\\n'\"",
+      "CreatedAt": "2026-11-28 13:31:11 -0300 -03",
+      "ID": "eb5006d9909884fcf306719eab12758e3b0c72588449393cc33662a9810a7af0",
+      "Image": "public.ecr.aws/supabase/vector:0.58.0-alpine",
+      "Labels": "com.docker.compose.project=maizon-empresa-supabase-isolado,com.supabase.cli.project=maizon-empresa-supabase-isolado,com.supabase.cli.workdir=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado,desktop.docker.io/ports.scheme=v2,org.opencontainers.image.documentation=https://vector.dev/docs,org.opencontainers.image.source=https://github.com/vectordotdev/vector,org.opencontainers.image.url=https://vector.dev",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "supabase_vector_maizon-empresa-supabase-isolado",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "",
+      "RunningFor": "12 days ago",
+      "Size": "20.5kB (virtual 163MB)",
+      "State": "restarting",
+      "Status": "Restarting (0) 56 seconds ago"
+    },
+    {
+      "Command": "\"sh -c 'cat <<'EOF' > run.sh && exec sh run.sh\\n./logflare eval Logflare.Release.migrate || exit $?\\n./logflare start --sname logflare &\\nBEAM_PID=$!\\ntrap 'kill -TERM \\\"$BEAM_PID\\\" 2>/dev/null; n=0; while [ \\\"$n\\\" -lt 3 ] && kill -0 \\\"$BEAM_PID\\\" 2>/dev/null; do n=$((n+1)); sleep 1; done; kill -KILL \\\"$BEAM_PID\\\" 2>/dev/null' TERM\\nwait \\\"$BEAM_PID\\\"\\ncode=$?\\nif [ \\\"$code\\\" -gt 128 ]; then wait \\\"$BEAM_PID\\\" 2>/dev/null; code2=$?; [ \\\"$code2\\\" -ne 127 ] && code=$code2; fi\\nexit \\\"$code\\\"\\nEOF\\n'\"",
+      "CreatedAt": "2026-11-28 13:31:10 -0300 -03",
+      "ID": "1e56c25ef706f0627055c6cd3577c66a775e725dc4e760287c20b649ed7ba198",
+      "Image": "public.ecr.aws/supabase/logflare:1.50.15",
+      "Labels": "com.docker.compose.project=maizon-empresa-supabase-isolado,com.supabase.cli.project=maizon-empresa-supabase-isolado,com.supabase.cli.workdir=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/4000/tcp=:54327",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "supabase_analytics_maizon-empresa-supabase-isolado",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "0.0.0.0:54327->4000/tcp, [::]:54327->4000/tcp",
+      "RunningFor": "12 days ago",
+      "Size": "3.47MB (virtual 644MB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"sh -c '\\ncat <<'EOF' > /etc/postgresql.schema.sql && \\\\\\ncat <<'EOF' >> /etc/postgresql/postgresql.conf && \\\\\\nexec docker-entrypoint.sh postgres -D /etc/postgresql \\n\\\\set pgpass `echo \\\"$PGPASSWORD\\\"`\\n\\\\set jwt_secret `echo \\\"$JWT_SECRET\\\"`\\n\\\\set jwt_exp `echo \\\"$JWT_EXP\\\"`\\n\\nALTER DATABASE postgres SET \\\"app.settings.jwt_secret\\\" TO :'jwt_secret';\\nALTER DATABASE postgres SET \\\"app.settings.jwt_exp\\\" TO :'jwt_exp';\\n\\nALTER USER postgres WITH PASSWORD :'pgpass';\\nALTER USER authenticator WITH PASSWORD :'pgpass';\\nALTER USER pgbouncer WITH PASSWORD :'pgpass';\\nALTER USER supabase_auth_admin WITH PASSWORD :'pgpass';\\nALTER USER supabase_storage_admin WITH PASSWORD :'pgpass';\\nALTER USER supabase_replication_admin WITH PASSWORD :'pgpass';\\nALTER USER supabase_read_only_user WITH PASSWORD :'pgpass';\\n\\ncreate schema if not exists _realtime;\\nalter schema _realtime owner to postgres;\\n\\nBEGIN;\\n\\n-- Create supabase_functions schema\\nCREATE SCHEMA supabase_functions AUTHORIZATION supabase_admin;\\n\\nGRANT USAGE ON SCHEMA supabase_functions TO postgres, anon, authenticated, service_role;\\nALTER DEFAULT PRIVILEGES IN SCHEMA supabase_functions GRANT ALL ON TABLES TO postgres, anon, authenticated, service_role;\\nALTER DEFAULT PRIVILEGES IN SCHEMA supabase_functions GRANT ALL ON FUNCTIONS TO postgres, anon, authenticated, service_role;\\nALTER DEFAULT PRIVILEGES IN SCHEMA supabase_functions GRANT ALL ON SEQUENCES TO postgres, anon, authenticated, service_role;\\n\\n-- supabase_functions.migrations definition\\nCREATE TABLE supabase_functions.migrations (\\n  version text PRIMARY KEY,\\n  inserted_at timestamptz NOT NULL DEFAULT NOW()\\n);\\n\\n-- Initial supabase_functions migration\\nINSERT INTO supabase_functions.migrations (version) VALUES ('initial');\\n\\n-- supabase_functions.hooks definition\\nCREATE TABLE supabase_functions.hooks (\\n  id bigserial PRIMARY KEY,\\n  hook_table_id integer NOT NULL,\\n  hook_name text NOT NULL,\\n  created_at timestamptz NOT NULL DEFAULT NOW(),\\n  request_id bigint\\n);\\nCREATE INDEX supabase_functions_hooks_request_id_idx ON supabase_functions.hooks USING btree (request_id);\\nCREATE INDEX supabase_functions_hooks_h_table_id_h_name_idx ON supabase_functions.hooks USING btree (hook_table_id, hook_name);\\nCOMMENT ON TABLE supabase_functions.hooks IS 'Supabase Functions Hooks: Audit trail for triggered hooks.';\\n\\nCREATE FUNCTION supabase_functions.http_request()\\n  RETURNS trigger\\n  LANGUAGE plpgsql\\n  AS $function$\\n  DECLARE\\n    request_id bigint;\\n    payload jsonb;\\n    url text := TG_ARGV[0]::text;\\n    method text := TG_ARGV[1]::text;\\n    headers jsonb DEFAULT '{}'::jsonb;\\n    params jsonb DEFAULT '{}'::jsonb;\\n    timeout_ms integer DEFAULT 1000;\\n  BEGIN\\n    IF url IS NULL OR url = 'null' THEN\\n      RAISE EXCEPTION 'url argument is missing';\\n    END IF;\\n\\n    IF method IS NULL OR method = 'null' THEN\\n      RAISE EXCEPTION 'method argument is missing';\\n    END IF;\\n\\n    IF TG_ARGV[2] IS NULL OR TG_ARGV[2] = 'null' THEN\\n      headers = '{\\\"Content-Type\\\": \\\"application/json\\\"}'::jsonb;\\n    ELSE\\n      headers = TG_ARGV[2]::jsonb;\\n    END IF;\\n\\n    IF TG_ARGV[3] IS NULL OR TG_ARGV[3] = 'null' THEN\\n      params = '{}'::jsonb;\\n    ELSE\\n      params = TG_ARGV[3]::jsonb;\\n    END IF;\\n\\n    IF TG_ARGV[4] IS NULL OR TG_ARGV[4] = 'null' THEN\\n      timeout_ms = 1000;\\n    ELSE\\n      timeout_ms = TG_ARGV[4]::integer;\\n    END IF;\\n\\n    CASE\\n      WHEN method = 'GET' THEN\\n        SELECT http_get INTO request_id FROM net.http_get(\\n          url,\\n          params,\\n          headers,\\n          timeout_ms\\n        );\\n      WHEN method = 'POST' THEN\\n        payload = jsonb_build_object(\\n          'old_record', OLD,\\n          'record', NEW,\\n          'type', TG_OP,\\n          'table', TG_TABLE_NAME,\\n          'schema', TG_TABLE_SCHEMA\\n        );\\n\\n        SELECT http_post INTO request_id FROM net.http_post(\\n          url,\\n          payload,\\n          params,\\n          headers,\\n          timeout_ms\\n        );\\n      ELSE\\n        RAISE EXCEPTION 'method argument % is invalid', method;\\n    END CASE;\\n\\n    INSERT INTO supabase_functions.hooks\\n      (hook_table_id, hook_name, request_id)\\n    VALUES\\n      (TG_RELID, TG_NAME, request_id);\\n\\n    RETURN NEW;\\n  END\\n$function$;\\n\\n-- Supabase super admin\\nDO\\n$$\\nBEGIN\\n  IF NOT EXISTS (\\n    SELECT 1\\n    FROM pg_roles\\n    WHERE rolname = 'supabase_functions_admin'\\n  )\\n  THEN\\n    CREATE USER supabase_functions_admin NOINHERIT CREATEROLE LOGIN NOREPLICATION;\\n  END IF;\\nEND\\n$$;\\n\\nGRANT ALL PRIVILEGES ON SCHEMA supabase_functions TO supabase_functions_admin;\\nGRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA supabase_functions TO supabase_functions_admin;\\nGRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA supabase_functions TO supabase_functions_admin;\\nALTER USER supabase_functions_admin SET search_path = \\\"supabase_functions\\\";\\nALTER table \\\"supabase_functions\\\".migrations OWNER TO supabase_functions_admin;\\nALTER table \\\"supabase_functions\\\".hooks OWNER TO supabase_functions_admin;\\nALTER function \\\"supabase_functions\\\".http_request() OWNER TO supabase_functions_admin;\\nGRANT supabase_functions_admin TO postgres;\\n\\n-- Remove unused supabase_pg_net_admin role\\nDO\\n$$\\nBEGIN\\n  IF EXISTS (\\n    SELECT 1\\n    FROM pg_roles\\n    WHERE rolname = 'supabase_pg_net_admin'\\n  )\\n  THEN\\n    REASSIGN OWNED BY supabase_pg_net_admin TO supabase_admin;\\n    DROP OWNED BY supabase_pg_net_admin;\\n    DROP ROLE supabase_pg_net_admin;\\n  END IF;\\nEND\\n$$;\\n\\n-- pg_net grants when extension is already enabled\\nDO\\n$$\\nBEGIN\\n  IF EXISTS (\\n    SELECT 1\\n    FROM pg_extension\\n    WHERE extname = 'pg_net'\\n  )\\n  THEN\\n    GRANT USAGE ON SCHEMA net TO supabase_functions_admin, postgres, anon, authenticated, service_role;\\n\\n    ALTER function net.http_get(url text, params jsonb, headers jsonb, timeout_milliseconds integer) SECURITY DEFINER;\\n    ALTER function net.http_post(url text, body jsonb, params jsonb, headers jsonb, timeout_milliseconds integer) SECURITY DEFINER;\\n\\n    ALTER function net.http_get(url text, params jsonb, headers jsonb, timeout_milliseconds integer) SET search_path = net;\\n    ALTER function net.http_post(url text, body jsonb, params jsonb, headers jsonb, timeout_milliseconds integer) SET search_path = net;\\n\\n    REVOKE ALL ON FUNCTION net.http_get(url text, params jsonb, headers jsonb, timeout_milliseconds integer) FROM PUBLIC;\\n    REVOKE ALL ON FUNCTION net.http_post(url text, body jsonb, params jsonb, headers jsonb, timeout_milliseconds integer) FROM PUBLIC;\\n\\n    GRANT EXECUTE ON FUNCTION net.http_get(url text, params jsonb, headers jsonb, timeout_milliseconds integer) TO supabase_functions_admin, postgres, anon, authenticated, service_role;\\n    GRANT EXECUTE ON FUNCTION net.http_post(url text, body jsonb, params jsonb, headers jsonb, timeout_milliseconds integer) TO supabase_functions_admin, postgres, anon, authenticated, service_role;\\n  END IF;\\nEND\\n$$;\\n\\n-- Event trigger for pg_net\\nCREATE OR REPLACE FUNCTION extensions.grant_pg_net_access()\\nRETURNS event_trigger\\nLANGUAGE plpgsql\\nAS $$\\nBEGIN\\n  IF EXISTS (\\n    SELECT 1\\n    FROM pg_event_trigger_ddl_commands() AS ev\\n    JOIN pg_extension AS ext\\n    ON ev.objid = ext.oid\\n    WHERE ext.extname = 'pg_net'\\n  )\\n  THEN\\n    GRANT USAGE ON SCHEMA net TO supabase_functions_admin, postgres, anon, authenticated, service_role;\\n\\n    ALTER function net.http_get(url text, params jsonb, headers jsonb, timeout_milliseconds integer) SECURITY DEFINER;\\n    ALTER function net.http_post(url text, body jsonb, params jsonb, headers jsonb, timeout_milliseconds integer) SECURITY DEFINER;\\n\\n    ALTER function net.http_get(url text, params jsonb, headers jsonb, timeout_milliseconds integer) SET search_path = net;\\n    ALTER function net.http_post(url text, body jsonb, params jsonb, headers jsonb, timeout_milliseconds integer) SET search_path = net;\\n\\n    REVOKE ALL ON FUNCTION net.http_get(url text, params jsonb, headers jsonb, timeout_milliseconds integer) FROM PUBLIC;\\n    REVOKE ALL ON FUNCTION net.http_post(url text, body jsonb, params jsonb, headers jsonb, timeout_milliseconds integer) FROM PUBLIC;\\n\\n    GRANT EXECUTE ON FUNCTION net.http_get(url text, params jsonb, headers jsonb, timeout_milliseconds integer) TO supabase_functions_admin, postgres, anon, authenticated, service_role;\\n    GRANT EXECUTE ON FUNCTION net.http_post(url text, body jsonb, params jsonb, headers jsonb, timeout_milliseconds integer) TO supabase_functions_admin, postgres, anon, authenticated, service_role;\\n  END IF;\\nEND;\\n$$;\\nCOMMENT ON FUNCTION extensions.grant_pg_net_access IS 'Grants access to pg_net';\\n\\nDO\\n$$\\nBEGIN\\n  IF NOT EXISTS (\\n    SELECT 1\\n    FROM pg_event_trigger\\n    WHERE evtname = 'issue_pg_net_access'\\n  ) THEN\\n    CREATE EVENT TRIGGER issue_pg_net_access ON ddl_command_end WHEN TAG IN ('CREATE EXTENSION')\\n    EXECUTE PROCEDURE extensions.grant_pg_net_access();\\n  END IF;\\nEND\\n$$;\\n\\nINSERT INTO supabase_functions.migrations (version) VALUES ('20210809183423_update_grants');\\n\\nALTER function supabase_functions.http_request() SECURITY DEFINER;\\nALTER function supabase_functions.http_request() SET search_path = supabase_functions;\\nREVOKE ALL ON FUNCTION supabase_functions.http_request() FROM PUBLIC;\\nGRANT EXECUTE ON FUNCTION supabase_functions.http_request() TO postgres, anon, authenticated, service_role;\\n\\nCOMMIT;\\n\\nCREATE DATABASE _supabase WITH OWNER postgres;\\n\\n-- Switch to the newly created _supabase database\\n\\\\c _supabase\\n-- Create schemas in _supabase database for\\n-- internals tools and reports to not overload user database\\n-- with non-user activity\\nCREATE SCHEMA IF NOT EXISTS _analytics;\\nALTER SCHEMA _analytics OWNER TO postgres;\\n\\nCREATE SCHEMA IF NOT EXISTS _supavisor;\\nALTER SCHEMA _supavisor OWNER TO postgres;\\n\\\\c postgres\\n\\nEOF\\n\\n# supabase [db.settings] configuration\\n\\nEOF'\"",
+      "CreatedAt": "2026-11-28 13:31:08 -0300 -03",
+      "ID": "1259d257a2cff0cded343b3ce48a70f8ac4b4e6417e384810aca29d8dc3591a9",
+      "Image": "public.ecr.aws/supabase/postgres:17.12.0.002",
+      "Labels": "com.docker.compose.project=maizon-empresa-supabase-isolado,com.supabase.cli.project=maizon-empresa-supabase-isolado,com.supabase.cli.workdir=C:\\Users\\lebeb\\AppData\\Local\\Temp\\maizon-empresa-supabase-isolado,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/5432/tcp=:54322",
+      "LocalVolumes": "1",
+      "Mounts": "supabase_db_maizon-empresa-supabase-isolado",
+      "Names": "supabase_db_maizon-empresa-supabase-isolado",
+      "Networks": "supabase_network_maizon-empresa-supabase-isolado",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "0.0.0.0:54322->5432/tcp, [::]:54322->5432/tcp",
+      "RunningFor": "12 days ago",
+      "Size": "65.5MB (virtual 1.3GB)",
+      "State": "running",
+      "Status": "Up 26 hours (healthy)"
+    },
+    {
+      "Command": "\"dockerd-entrypoint.sh --host=unix:///var/run/docker.sock\"",
+      "CreatedAt": "2026-10-05 16:07:53 -0300 -03",
+      "ID": "efa6ab6e9bdff5eb1ed595ea0fedb15c0e86b99df529277e23c14f44b9a081e1",
+      "Image": "docker:28.5.1-dind",
+      "Labels": "desktop.docker.io/ports.scheme=v2",
+      "LocalVolumes": "3",
+      "Mounts": "fase3-easypanel-data,907a7754e08bc72549bb1a8e1e04c22df029e1f0e29657993a71c9da6739c9fb,fase3-easypanel-baseline",
+      "Names": "fase3-easypanel-dind",
+      "Networks": "fase3-isolated",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "",
+      "RunningFor": "2 months ago",
+      "Size": "881kB (virtual 415MB)",
+      "State": "exited",
+      "Status": "Exited (137) 2 months ago"
+    }
+  ],
+  "noPrune": true,
+  "noRemoteWrites": true
+}

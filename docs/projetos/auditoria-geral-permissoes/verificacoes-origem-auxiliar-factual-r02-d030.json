@@ -1,0 +1,209 @@
+{
+  "tarefa": "R-02/R-03/R-04: origem auxiliar factual e guard de gravações tardias",
+  "data_utc": "2026-12-10T23:19:59.029052+00:00",
+  "source": "supabase/migrations/20261210225957_recebimento_origem_auxiliar_factual.sql",
+  "source_sha256": "a3a7d0c9e4a30f512fcbc2bd158103ae326de98cb3c6057b81d167a3dfe2007e",
+  "suite": "scripts/permissoes/ensaiar-origem-auxiliar-factual.test.mjs",
+  "suite_sha256": "57252653451cd8ac3545aeafe3e1613dfa2d996c5d4b82ff2d2cbe2c97b528b0",
+  "escopo": [
+    "Etapa conferencia_auxiliar somente após efeito de domínio real em item/OS/bulk, recibo próprio imutável e prova AFTER/deferred na mesma transação",
+    "Lookup factual estreito SAMEJWT sem criar início; cópia READ ONLY sem locks para GET",
+    "Delta real aceita origem auxiliar comprovada sem recibo delta fictício nem trocar IDs pendentes",
+    "Cancelamento e Snapshot finalização preservados com RLS temporal efetiva",
+    "Raw child DML exige pai aberto sob lock; estado terminal protege data_inicio/criado_por/timer/fecho, preservando metadata",
+    "Recalc terminal apenas capacidade exata fresca, sem iniciar operação; OFF preserva legado"
+  ],
+  "pglite": {
+    "engine": "PostgreSQL17.5",
+    "runtime": "PGlite0.3.16",
+    "command": "PRANCHETA_PGLITE_RUNTIME=<runtime-PG17.5> node --test scripts/permissoes/ensaiar-origem-auxiliar-factual.test.mjs",
+    "passed": 27,
+    "failed": 0,
+    "skipped": 0
+  },
+  "native": {
+    "engine": "170012",
+    "fixture_sha256": "be017a311251707f93afcda143243809dea1e5774eee1a0a1758ebdefd1577e7",
+    "passed": 8,
+    "failed": 0,
+    "blocking_samples": 6,
+    "cases": [
+      {
+        "name": "OS_origin_readonly_REALdelta_replay",
+        "passed": true,
+        "blockingSamples": []
+      },
+      {
+        "name": "OS_only_finalize_RLS_realCOMMIT",
+        "passed": true,
+        "blockingSamples": []
+      },
+      {
+        "name": "aux_cancel_realCOMMIT",
+        "passed": true,
+        "blockingSamples": []
+      },
+      {
+        "name": "missing_effect_commit_rollback",
+        "passed": true,
+        "blockingSamples": []
+      },
+      {
+        "name": "finalizer_first_raw_wait_then_denied",
+        "passed": true,
+        "blockingSamples": [
+          [
+            {
+              "app": "origin_A",
+              "pid": 2128,
+              "wait": null,
+              "state": "active",
+              "blockers": []
+            },
+            {
+              "app": "origin_B",
+              "pid": 2142,
+              "wait": "Lock",
+              "state": "active",
+              "blockers": [
+                2128
+              ]
+            }
+          ],
+          [
+            {
+              "app": "origin_A",
+              "pid": 2128,
+              "wait": "Client",
+              "state": "idle in transaction",
+              "blockers": []
+            },
+            {
+              "app": "origin_B",
+              "pid": 2142,
+              "wait": "Lock",
+              "state": "active",
+              "blockers": [
+                2128
+              ]
+            }
+          ],
+          [
+            {
+              "app": "origin_A",
+              "pid": 2128,
+              "wait": "Client",
+              "state": "idle in transaction",
+              "blockers": []
+            },
+            {
+              "app": "origin_B",
+              "pid": 2142,
+              "wait": "Lock",
+              "state": "active",
+              "blockers": [
+                2128
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "name": "raw_first_stale_snapshot",
+        "passed": true,
+        "blockingSamples": [
+          [
+            {
+              "app": "origin_A",
+              "pid": 2226,
+              "wait": "Client",
+              "state": "idle in transaction",
+              "blockers": []
+            },
+            {
+              "app": "origin_B",
+              "pid": 2254,
+              "wait": "Lock",
+              "state": "active",
+              "blockers": [
+                2226
+              ]
+            }
+          ],
+          [
+            {
+              "app": "origin_A",
+              "pid": 2226,
+              "wait": "Client",
+              "state": "idle in transaction",
+              "blockers": []
+            },
+            {
+              "app": "origin_B",
+              "pid": 2254,
+              "wait": "Lock",
+              "state": "active",
+              "blockers": [
+                2226
+              ]
+            }
+          ],
+          [
+            {
+              "app": "origin_A",
+              "pid": 2226,
+              "wait": "Client",
+              "state": "idle in transaction",
+              "blockers": []
+            },
+            {
+              "app": "origin_B",
+              "pid": 2254,
+              "wait": "Lock",
+              "state": "active",
+              "blockers": [
+                2226
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "name": "closed_recalc_exact_metadata_late_denied",
+        "passed": true,
+        "blockingSamples": []
+      },
+      {
+        "name": "OFF_legacy_recovery",
+        "passed": true,
+        "blockingSamples": []
+      }
+    ]
+  },
+  "preflight": {
+    "mcp": "Supabase DEV read-only metadata confirmed before edits",
+    "project": "lwsahhiivxewvwlctppx",
+    "coreOFF_required": true,
+    "auxiliary_tx_empty_required": true,
+    "all_replaced_function_bodies_hashed": true,
+    "reader_projection_role": "NOLOGIN/NOBYPASSRLS dedicated role retained"
+  },
+  "rollback": "Desabilitar core/flags e usar consumidores canônicos anteriores; deixar estruturas aditivas/recibos e CHECK ampliado no lugar. Não apagar/reconstituir histórico nem estreitar etapa com dados auxiliares. Ensaio OFF canônico aprovado.",
+  "cleanup": {
+    "container_id": "20659582387ae681ffe06d6e01a753c0394183a8455c136fe1c157da8e8f2a20",
+    "network": "none",
+    "mounts": [],
+    "other_clients_before": 0,
+    "removed": true,
+    "other_running_containers_unchanged": true
+  },
+  "limites": [
+    "Claims/Auth/Matic/relógio são fixtures sintéticas locais; não são Auth real DEV nem aceite humano",
+    "RLS original representativa e SELECT temporal aplicada nos ensaios; dados e integrações externas sintéticos, sem recursos comerciais",
+    "Native runner: primeira expectativa NOWAIT no child tuple foi corrigida para bloqueio real observado; sem alteração funcional para facilitar teste",
+    "Metadata após recalc usa outra transação real: capacidade pendente impede DML não listado na mesma TX",
+    "Nenhuma DDL remota por este agente; aplicação DEV exclusiva do integrador, PROD não alterado"
+  ],
+  "syntax": "node --check aprovado",
+  "diff_check": "git diff --check aprovado"
+}

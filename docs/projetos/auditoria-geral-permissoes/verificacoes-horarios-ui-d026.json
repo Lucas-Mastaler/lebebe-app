@@ -1,0 +1,552 @@
+{
+  "recorte": "D026 UI administrativa preparatoria",
+  "base": "602907e4b89875998ac82b4eef0bb47b44084946",
+  "commit": "6fce5d14692d5c1370366ccdc8515d4179df947c",
+  "branch": "codex/janelas-ui-d026",
+  "fontes": [
+    {
+      "path": "scripts/permissoes/validar-ampliacoes-horario-browser.mjs",
+      "gitBlob": "ecc15f49d2deb7da8f7bdb03cffaa21822318294",
+      "sha256": "6006397cff44f834fad167be0967a8ef2af14d9b5243371371dc9981ca7f77d6"
+    },
+    {
+      "path": "src/app/superadmin/PageClient.tsx",
+      "gitBlob": "54985e8de1d0286a669014685e02ab9a580cdaf5",
+      "sha256": "620a547655a622c52e294505663fbc7488f7e569615701a328a9973eaea38137"
+    },
+    {
+      "path": "src/app/superadmin/_components/AmpliacoesHorarioUsuario.tsx",
+      "gitBlob": "70d1ff999c9fbfb6c3cbbe46c8b6d6845bf8b99a",
+      "sha256": "714eb833e8802c488ee0caec77f4c9df4fedc152d853edc368f5984e6faf044d"
+    },
+    {
+      "path": "src/app/superadmin/page-ampliacoes.test.ts",
+      "gitBlob": "a49e25d04c69e4e72912ec59b167894be438b2c1",
+      "sha256": "8a863ffe42c5e4926e3617840211a6c6db4cab1af841ea4fafea6474abfd3eef"
+    },
+    {
+      "path": "src/app/superadmin/page.tsx",
+      "gitBlob": "2f295c1656b9cf67236c04fba56d1c5a7687d89d",
+      "sha256": "4934126ee02f333d5ff7d5bb58998ba1e266cc6797085e3a2448bd69ef39cf6f"
+    },
+    {
+      "path": "src/lib/superadmin/ampliacoes-horario-escopo.test.ts",
+      "gitBlob": "566869b11e10d2f98cc7ecf48c4501e01bbc65f5",
+      "sha256": "00fe7d01602fff34290100fedd9bad7d68abd5af61e31a36a9ce5c7a199399ad"
+    },
+    {
+      "path": "src/lib/superadmin/ampliacoes-horario-escopo.ts",
+      "gitBlob": "9385b76de02c8d5172b5e7e50bae4a9f9854c049",
+      "sha256": "19fbef859a3b529d654a07be0067c88400610accb22c99810f289539dbf0d564"
+    }
+  ],
+  "qa": {
+    "testes": {
+      "suites": 7,
+      "pass": 152,
+      "fail": 0,
+      "skip": 0,
+      "maxWorkers": 1,
+      "log": ".env.janelas-ui-test-final.log"
+    },
+    "typecheck": {
+      "exit": 0,
+      "escopo": "tsconfig focal ignorado, imports reais",
+      "log": ".env.janelas-ui-ts.log"
+    },
+    "lint": {
+      "exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "arquivos": 7,
+      "log": ".env.janelas-ui-lint.log"
+    },
+    "diffCheck": 0,
+    "browser": {
+      "exit": 0,
+      "cenarios": 58,
+      "desktop": 29,
+      "mobile": 29,
+      "errosJS": 0,
+      "chamadasReais": 0,
+      "proof": ".env.janelas-ui-browser.json",
+      "sha256": "5b1cbc3b45ed5df0249afc53f700d06d4e40bcfeffe387223a03dce825c3fbe5",
+      "log": ".env.janelas-ui-browser-final.log"
+    },
+    "build": "Nao executado; QA pesada central coordenada pelo Root",
+    "geral": "Nao executada nesta worktree"
+  },
+  "runtime": {
+    "node": "v24.13.0",
+    "playwright": "runtime oficial bundled, contexto temporario headless channel Chrome; nenhum perfil/sessao existente",
+    "chrome": "159.0.8154.34"
+  },
+  "capturas": [
+    {
+      "sha256": "36afc84b471d4f01737fb6a94948cb465f06389a1ff1c5bb0d4f3daf5f222b00",
+      "inspecao": "local confirmada",
+      "dados": "fixtures example.invalid",
+      "path": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-janelas-ui-d026\\le-bebe\\.env.janelas-ui-desktop.png"
+    },
+    {
+      "sha256": "ec4e833d0f03a2c81dfc9e986be496a9892da3c6ff408d6972636246cad03d56",
+      "inspecao": "local confirmada",
+      "dados": "fixtures example.invalid",
+      "path": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-janelas-ui-d026\\le-bebe\\.env.janelas-ui-mobile.png"
+    }
+  ],
+  "limites": [
+    "Somente DEV local + SA estrito + manifesto sintetico; API revalida identidades e comandos.",
+    "Auth/permissoes/manifesto/HTTP do browser sao fixtures; nao representam homologacao real ou concessao operacional.",
+    "Sem consumidor temporal, cron, Core Auth, Preview, producao, migration, grant, identidade, DML remoto ou provedores.",
+    "DTO mostra autor/data/estado atual, sem inventar historico de auditoria.",
+    "503/resultado perdido exige GET e revisao; CAS nao e recibo idempotente."
+  ],
+  "diagnosticosCorrigidos": [
+    "Setup guard marker ausente antes do primeiro teste; copiado marker DEV autorizado.",
+    "TS inicial encontrou IDs obrigatorios de FormField; corrigidos.",
+    "Playwright bundled sem browser esperado: canal Chrome instalado em contexto temporario.",
+    "Locators titulo e celula desktop oculta no mobile corrigidos no runner.",
+    "Callbacks estabilizados sem suppress de hooks; aria-invalid movido do grupo para checkbox suportado.",
+    "Guard sincrono antes de run preserva loading sob duplo clique."
+  ],
+  "processosPropriosAtivos": 0,
+  "integracaoRoot": {
+    "commit": "941c340f5",
+    "fonte7BlobsIdentica": true,
+    "visualRoot": "desktop/mobile inspecionados via view_image; sem achado concreto",
+    "operacionalAtivado": false
+  },
+  "artefatoOrigemSha256": "794c706e323de8a17453d5c099f4e1f4eb9520880e65d9239dd497e06ae7cb31",
+  "browserProof": {
+    "escopo": "D026 UI preparatória local",
+    "cenarios": 58,
+    "resultados": [
+      {
+        "caso": "gate_delegado",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 0,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "gate_semAlvos",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 0,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "gate_loading",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 0,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "gate_erroPerms",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 0,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "gate_deny",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 0,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "gate_usuarios503",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 0,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "fechado_lazy_labels_status_servidor",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "get403_sem_comando",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "get503_sem_comando",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "malformed_sem_comando",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "loading_snapshot_sem_comando",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "criar_24h_segundos_payload_datas",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 1
+      },
+      {
+        "caso": "editar_preserva_segundos_24h",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 1
+      },
+      {
+        "caso": "validacao_progressiva_sem_put",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "put409_draft_reconciliacao",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 2,
+        "putAmpliacoesInterceptados": 1
+      },
+      {
+        "caso": "put503_draft_reconciliacao",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 2,
+        "putAmpliacoesInterceptados": 1
+      },
+      {
+        "caso": "drop_draft_reconciliacao",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 2,
+        "putAmpliacoesInterceptados": 1
+      },
+      {
+        "caso": "lostCommitted_draft_reconciliacao",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 2,
+        "putAmpliacoesInterceptados": 1
+      },
+      {
+        "caso": "putMalformed_draft_reconciliacao",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 2,
+        "putAmpliacoesInterceptados": 1
+      },
+      {
+        "caso": "put403_draft_reconciliacao",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 2,
+        "putAmpliacoesInterceptados": 1
+      },
+      {
+        "caso": "duplo_envio_um_comando",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 1
+      },
+      {
+        "caso": "revogar_cancelar_confirmar_inativo",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 1
+      },
+      {
+        "caso": "dirty_close_navegacao_sem_perda",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "stale_get_fechado_nao_substitui",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 2,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "permissao_revogada_desmonta_sem_comando",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "status_expirada",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "status_programada",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "status_legado",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "status_revogada",
+        "viewport": "desktop",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "gate_delegado",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 0,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "gate_semAlvos",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 0,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "gate_loading",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 0,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "gate_erroPerms",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 0,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "gate_deny",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 0,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "gate_usuarios503",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 0,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "fechado_lazy_labels_status_servidor",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "get403_sem_comando",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "get503_sem_comando",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "malformed_sem_comando",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "loading_snapshot_sem_comando",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "criar_24h_segundos_payload_datas",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 1
+      },
+      {
+        "caso": "editar_preserva_segundos_24h",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 1
+      },
+      {
+        "caso": "validacao_progressiva_sem_put",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "put409_draft_reconciliacao",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 2,
+        "putAmpliacoesInterceptados": 1
+      },
+      {
+        "caso": "put503_draft_reconciliacao",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 2,
+        "putAmpliacoesInterceptados": 1
+      },
+      {
+        "caso": "drop_draft_reconciliacao",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 2,
+        "putAmpliacoesInterceptados": 1
+      },
+      {
+        "caso": "lostCommitted_draft_reconciliacao",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 2,
+        "putAmpliacoesInterceptados": 1
+      },
+      {
+        "caso": "putMalformed_draft_reconciliacao",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 2,
+        "putAmpliacoesInterceptados": 1
+      },
+      {
+        "caso": "put403_draft_reconciliacao",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 2,
+        "putAmpliacoesInterceptados": 1
+      },
+      {
+        "caso": "duplo_envio_um_comando",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 1
+      },
+      {
+        "caso": "revogar_cancelar_confirmar_inativo",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 1
+      },
+      {
+        "caso": "dirty_close_navegacao_sem_perda",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "stale_get_fechado_nao_substitui",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 2,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "permissao_revogada_desmonta_sem_comando",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "status_expirada",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "status_programada",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "status_legado",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 0
+      },
+      {
+        "caso": "status_revogada",
+        "viewport": "mobile",
+        "aprovado": true,
+        "getAmpliacoes": 1,
+        "putAmpliacoesInterceptados": 0
+      }
+    ],
+    "fixtures": [
+      "Auth/SA e manifesto projetados em props",
+      "usePermissoes",
+      "HTTP integralmente interceptado",
+      "dados/atores sintéticos example.invalid"
+    ],
+    "chamadasReais": {
+      "auth": 0,
+      "db": 0,
+      "provedores": 0,
+      "comandos": 0,
+      "foraLoopback": 0
+    },
+    "errosJS": 0,
+    "limites": [
+      "Não valida sessão/SA/manifesto ou RPC reais; esses contratos têm testes separados.",
+      "Não ativa concessão, consumidor temporal, cron ou middleware.",
+      "Sem produção/Preview, desempenho real ou mudança de interface operacional."
+    ]
+  }
+}

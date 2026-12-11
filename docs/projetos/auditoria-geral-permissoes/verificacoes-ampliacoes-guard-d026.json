@@ -1,0 +1,58 @@
+{
+  "base": "72bfd6c678238de9ea915c2d231aa84f6291e116",
+  "scope": "Consumidor de ampliacao individual no predicado temporal de paginas/APIs existentes, somenteDEV optin fechado",
+  "sourceGitLFHashes": {
+    "src/lib/auth/access-window.ts": "47842a55667787244121430515bccdb00f2813a332b59f0c3a7ba8d8fbff89ca",
+    "src/lib/auth/access-window.test.ts": "154d76ba83cc27e4129d2cd2cab9450f61e4c0fddf49e855d343613e7e2a0dae"
+  },
+  "focal": {
+    "passed": 127,
+    "failed": 0,
+    "skipped": 0,
+    "perFile": [
+      {
+        "file": "C:/Users/lebeb/.codex/worktrees/lebebe-auditoria-documentacao/src/lib/auth/access-window.test.ts",
+        "tests": 31
+      },
+      {
+        "file": "C:/Users/lebeb/.codex/worktrees/lebebe-auditoria-documentacao/src/lib/auth/avaliador-temporal.test.ts",
+        "tests": 87
+      },
+      {
+        "file": "C:/Users/lebeb/.codex/worktrees/lebebe-auditoria-documentacao/src/lib/auth/module-access.test.ts",
+        "tests": 9
+      }
+    ]
+  },
+  "typecheck": {
+    "exit": 0,
+    "log": ".env.ampliacoes-guard-tsc-final.log"
+  },
+  "lint": {
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "history": "PrimeiroTypeScript2errosliteralNODE_ENVnasfixtures; asconstcorrigiu, final0. Semmudancaregraparaocultarerro.",
+  "peer": {
+    "agent": "comercial_datas",
+    "concreteFindings": 0,
+    "readOnly": true
+  },
+  "flag": "LEBEBE_JANELAS_INDIVIDUAIS_DEV=true, somenteNODEdevelopment/LEBEBE_ENVdevelopment/expectedDEV/URLDEV/!Vercel",
+  "effects": {
+    "flagEnabledInRealEnvironment": false,
+    "nativeAuthTested": false,
+    "realUsersOrExceptionsCreated": 0,
+    "productionChanged": false,
+    "cronOrMiddlewareChanged": false,
+    "continuityReceiptMinted": false
+  },
+  "limits": [
+    "Nao constitui inicio/continuidade de operacao",
+    "Auth/modulo/capacidade permanecem nos callers atuais",
+    "Cron19h/22UTC e middleware legados ainda podem encerrar sessoes fora do piloto",
+    "Readtransport e clock fixtures; API deampliacoes14HTTPvalidadaemoutrorecorte",
+    "Buildgeral dointegrado aguardaSQL+consumidor decontinuidade coordenados"
+  ]
+}

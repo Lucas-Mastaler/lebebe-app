@@ -1,3 +1,4 @@
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor'
 import { NextResponse } from 'next/server'
 import { requireHubVendasManageAccess, requireHubVendasViewAccess } from '@/lib/auth/module-access'
 import { alterarLimiteDiarioHubVendas, validarLimiteDiario, LIMITE_DIARIO_MAXIMO } from '@/lib/digisac/hub-vendas/gestao'
@@ -12,6 +13,9 @@ export async function PATCH(request: Request) {
   try {
     const auth = await requireHubVendasManageAccess()
     if (!auth.ok) return auth.response
+
+    const negada = await exigirCapacidade(auth, 'hub_vendas_gestao.limite_editar')
+    if (negada) return negada
 
     const body = await request.json().catch(() => null)
     if (!body || typeof body !== 'object') {
@@ -48,6 +52,9 @@ export async function GET() {
   try {
     const auth = await requireHubVendasViewAccess()
     if (!auth.ok) return auth.response
+
+    const negada = await exigirCapacidade(auth, 'hub_vendas_recuperacao.visualizar')
+    if (negada) return negada
 
     return NextResponse.json({
       ok: true,

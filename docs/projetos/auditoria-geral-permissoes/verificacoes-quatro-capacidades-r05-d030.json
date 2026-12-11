@@ -1,0 +1,10 @@
+{
+  "recorte": "R-05: quatro pendencias tecnicas da matriz, Frente0 em Datas",
+  "controleAcessoImplementado": ["atendimento_presencial.negociacoes_operar","atendimento_presencial.negociacoes_corrigir","procurar_datas.pesquisar","procurar_datas.pre_agendar"],
+  "codigoConferido": ["src/app/api/atendimento-presencial/negociacoes/route.ts","src/lib/procurar-datas/api.ts","src/app/api/procurar-datas/pre-agendar/route.ts","src/lib/auth/permissoes/capacidades-integradas.ts"],
+  "rootDirected": {"passed":110,"failed":0,"skipped":0,"files":11,"engine":"PG17.5 para SQL de negociacoes; Auth/provedores simulados nos testes HTTP"},
+  "novosTestes": "Pre-agendamento:401/403/503 antes de payload/provedor/auditoria; permitido preserva ApiPreAgendarDireto e substitui autoria forjada pela sessao autenticada. Nenhuma chamada externa.",
+  "mcpDev": {"consulta":"pg_proc schema public, assinaturas reais utilizadas pela rota","negociacoesRpcsEncontradas":0,"nomes":["atendimento_presencial_negociacao_associar_atendimento","atendimento_presencial_negociacao_digital","atendimento_presencial_digital_anular","atendimento_presencial_negociacao_retornar"],"ddlExecutadaNesteRecorte":false},
+  "pendenciasOperacionais": ["Negociacoes: instalar/homologar contratos do modulo em ambiente compativel antes de carga; RPCs ausentes no DEV compartilhado. Ensaios isolados existentes foram executados, sem modificar evolucao SGI.","Datas: pre-agendamento cria evento via Apps Script operacional; sandbox externo nao configurado, nenhuma chamada ficticia foi enviada ao recurso comercial.","As16celulasP seguem tecnicas, nao decisoes humanas pendentes. Gates implementados e teste isolado nao equivalem a homologacao operacional desses fluxos."],
+  "preservado": {"matriz460celulas":true,"proposta88mais4PorPerfil":true,"concessoesReaisAplicadas":0,"motorDistanciaRankingFreteAlterado":false,"ativacaoReservadaOwner":true}
+}

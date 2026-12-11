@@ -1,0 +1,220 @@
+{
+  "task": "R-04 e auxiliares/cancelamento R-03, D-030",
+  "createdUTC": "2026-12-10T19:57:27.749161-03:00",
+  "sourceFunctional": "97838a3468e9efacaecb6fd6e909e55ce0ab3913",
+  "scope": [
+    "outbox transacional e recuperação dirigida sem replay incerto",
+    "OS/bulk+atividade atômicos, polling e recálculo sob locks",
+    "reset item INVOKER com DELETE restrito por TX/ator/item e prova rebuild",
+    "auxiliares SAMEJWT+contexto exato com BEFORE/AFTER/deferred",
+    "cancelamento CAS/recibo natural próprio e corrida com finalização",
+    "Sheets ACK de linha obrigatório/retry:false e logs externos sanitizados"
+  ],
+  "commits": [
+    "843dd99fb5114045ff56ab7dd78805ed5114314d",
+    "68d0a7b06fb02eb09a7c50fb01faf65be9dd25e7",
+    "c2c8444a1c07b32fb7e5a2e1b0e69fcafc2bd459",
+    "59e62fd281e946a7190ca04289682b10578d3a4a",
+    "e82efc641e02332c60fab5cf72b909fdea861574",
+    "97838a3468e9efacaecb6fd6e909e55ce0ab3913"
+  ],
+  "validation": {
+    "directed": {
+      "passed": 412,
+      "failed": 0,
+      "skipped": 0,
+      "files": 13,
+      "engine": "PGlite PostgreSQL17.5 nos testes SQL; Auth/Matic/clock explicitamente fixtures",
+      "note": "bateria dirigida, não regressão global; não somar native/Node aos412"
+    },
+    "typecheck": {
+      "exit": 0,
+      "source": "97838a3468e9efacaecb6fd6e909e55ce0ab3913",
+      "command": "node node_modules/typescript/bin/tsc --noEmit --incremental false"
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 1,
+      "preexisting": "src/lib/google/sheets-service.ts formatarTempo já não utilizado antes do recorte"
+    },
+    "diffCheck": 0
+  },
+  "native": {
+    "outbox": {
+      "server": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 15.2.0, 64-bit",
+      "scenario": "dois claims concorrentes mesmo recebimento/destino",
+      "first": "iniciada",
+      "second": "processando",
+      "wait_seconds": 2.01,
+      "external_calls": 0,
+      "auth": "fixtures",
+      "deployment": "local network none; sem portas ou mounts"
+    },
+    "ordinaryReset": {
+      "server": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 15.2.0, 64-bit",
+      "cases": [
+        {
+          "case": "reset_concorrente_delta_real",
+          "blocking_samples": [
+            0,
+            1,
+            1
+          ],
+          "final_vpi": 3,
+          "final_received": 1,
+          "volume_received": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "case": "falha_insert_rebuild",
+          "result": "rollback integral parent/items/volumes/caps"
+        }
+      ],
+      "canonical_preserved": "890b81d4e4f13c1f1f7675b99d105727",
+      "external_calls": 0,
+      "auth": "fixture",
+      "container": "network none/sem portas/mounts"
+    },
+    "auxiliaries": {
+      "server": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 15.2.0, 64-bit",
+      "cases": [
+        {
+          "case": "reset_continuado_concorrente_os",
+          "blocking_samples": [
+            0,
+            1,
+            1
+          ],
+          "final": {
+            "vpi": 2,
+            "received": 0,
+            "os": 1,
+            "aux_caps": 0,
+            "reset_caps": 0,
+            "contexts": 1,
+            "commands": 1
+          }
+        },
+        {
+          "case": "RETURN_NULL_item",
+          "result": "rollback integral em dez conjuntos"
+        },
+        {
+          "case": "outra_sessao",
+          "result": "negada sem mutacao"
+        },
+        {
+          "case": "recuperacao_OFF",
+          "result": "wrapper503 e caller antigo preservado"
+        }
+      ],
+      "external_calls": 0,
+      "auth": "fixtures; não Supabase Auth",
+      "container": "network none/sem portas/mounts"
+    },
+    "cancellation": {
+      "server": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 15.2.0, 64-bit",
+      "cases": [
+        {
+          "case": "corrida_vencedor_final",
+          "blocking_samples": [
+            0,
+            1,
+            1
+          ],
+          "final": {
+            "status": "fechado",
+            "fim": "2026-12-09T18:00:00-03:00",
+            "final_receipts": 1,
+            "cancel_receipts": 0,
+            "cancel_caps": 0,
+            "final_caps": 0,
+            "closed_contexts": 1,
+            "closing_audits": 1,
+            "outbox": 3
+          },
+          "loser": "PT409 sem efeitos"
+        },
+        {
+          "case": "corrida_vencedor_cancel",
+          "blocking_samples": [
+            0,
+            1,
+            1
+          ],
+          "final": {
+            "status": "cancelado",
+            "fim": "2026-12-09T18:00:00-03:00",
+            "final_receipts": 0,
+            "cancel_receipts": 1,
+            "cancel_caps": 0,
+            "final_caps": 0,
+            "closed_contexts": 1,
+            "closing_audits": 1,
+            "outbox": 0
+          },
+          "loser": "PT409 sem efeitos"
+        },
+        {
+          "case": "resposta_perdida_cancel",
+          "result": "getter próprio confirmado e replay sem efeito novo"
+        },
+        {
+          "case": "RETURN_NULL_recibo",
+          "result": "COMMIT PT409 e rollback status/recibo/contexto/auditoria"
+        }
+      ],
+      "external_calls": 0,
+      "auth": "fixtures; não Supabase Auth",
+      "container": "network none/sem portas/mounts"
+    }
+  },
+  "remote": {
+    "mutationsByThisAgent": 0,
+    "note": "Migrations DEV são revisadas/aplicadas exclusivamente pelo integrador Root via MCP, com evidência própria; esta prova local não atribui DEV/PROD ao child.",
+    "paidCalls": 0,
+    "operationalExternalWrites": 0,
+    "humanAcceptance": false
+  },
+  "migrationsSources": [
+    "20261210214022_recebimento_integracoes_duraveis.sql",
+    "20261210215358_recebimento_atividade_recalculo_atomicos.sql",
+    "20261210220147_recebimento_item_reset_atomico.sql",
+    "20261210221628_recebimento_auxiliares_continuidade_comprovada.sql",
+    "20261210223824_recebimento_cancelamento_continuidade_comprovada.sql"
+  ],
+  "recoveryRunbook": "FLUXOS-CRITICOS.md, R-04 / D-030",
+  "limits": [
+    "Sem envio positivo a Sheets/VPS/Calendar nesta frente; mocks e PostgreSQL não equivalem a integração externa real.",
+    "Contexto de início auxiliar e guard de writes tardios diretos são sequência independente coordenada R02; a fonte deste child não declara esses recortes concluídos.",
+    "Flags de ambiente permanecem sob controle do integrador; nenhuma ativação/concessão de funcionário ou produção foi efetuada por este child.",
+    "Outbox é journal de payload/estado agregado; ambiguidades externas sem correlação suficiente continuam suspensas, sem alegar exactly-once universal."
+  ],
+  "initialFailuresResolved": [
+    "Fixture de RLS negava SELECT FOR UPDATE antes do ponto que o teste pretendia revogar; corrigida para revogação tardia sem alterar guard.",
+    "Fixture de reset ordenava por UUID gerado e não restaurava role após COMMIT explícito; corrigidos somente driver/assert de ordem.",
+    "Dois testes ACL encadeavam SQL após erro sem SAVEPOINT; corrigida a fixture.",
+    "Importar helper emit-fixture duplicava DDL de roles; emissão agora exige entrypoint próprio."
+  ],
+  "peer": {
+    "auxiliaries": "Agente R02 executou37SQL/0 e revisão independente sem achados materiais após hash preflight/contexto exato; não reexecutou native.",
+    "cancellation": "Revisão independente R02 solicitada e evidência final mantida pelo integrador."
+  },
+  "nativeResourceCleanup": {
+    "otherContainersTouched": false,
+    "id": "0457cc73227ea6d59704fd5300c72f3ddeda89c11bec5f7c3069d50de8198ba1",
+    "remainingMatchingContainers": 0,
+    "container": "lebebe-r04-d030-pg",
+    "stoppedAndRemoved": true,
+    "verifiedUTC": "2026-12-10T23:13:04.4711793Z",
+    "otherClientBackendsBeforeRemoval": 0,
+    "isolation": {
+      "mounts": 0,
+      "publishedPorts": 0,
+      "network": "none"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "perfil": "gestao",
+  "ativo": true,
+  "modulos": ["dashboard"],
+  "excecoes": [],
+  "evidencias": [
+    { "chave": "dashboard.visualizar", "interface": true, "backend": true, "regraConfirmada": true }
+  ]
+}

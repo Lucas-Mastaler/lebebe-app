@@ -1,0 +1,579 @@
+{
+  "rootCommit": "99ee3b3ce4c58d570103e58108e6da4fe52d5883",
+  "base": "21211db2ff97fd58d9b3baeb1d55b303e73089d5",
+  "scope": "CON005 prevalidation of reads before any DML; not global atomicity/outbox or native Matic proof",
+  "metadata": {
+    "query": "with esperadas(nome,cols) as(values\n('recebimentos',array['id','status','timer_segundos_totais','data_inicio','motorista']),\n('recebimento_nfes',array['recebimento_id','nfe_id']),\n('nfe',array['id','is_os','numero_nf','volumes_total','peso_total']),\n('nfe_assistencias',array['id','os_oc_numero']),\n('recebimento_itens',array['id','recebimento_id','nfe_item_id','volumes_previstos_total','volumes_recebidos_total','divergencia_tipo']),\n('nfe_itens',array['id','nfe_id','codigo_produto','descricao','quantidade']),\n('recebimento_os',array['recebimento_id','os_numero','volumes_previstos','volumes_recebidos','divergencia_tipo','divergencia_obs']),\n('matic_sku',array['ref_meia','ref_inteira']))\nselect e.nome,c.relrowsecurity rls,c.relacl::text acl,array(select x from unnest(e.cols)x where not exists(select 1 from pg_catalog.pg_attribute a where a.attrelid=c.oid and a.attname=x and a.attnum>0 and not a.attisdropped)) missing,\n(select jsonb_agg(jsonb_build_array(a.attname,pg_catalog.format_type(a.atttypid,a.atttypmod),a.attnotnull) order by a.attnum) from pg_catalog.pg_attribute a where a.attrelid=c.oid and a.attnum>0 and not a.attisdropped and a.attname=any(e.cols)) columns,\n(select jsonb_agg(pg_catalog.pg_get_constraintdef(k.oid,true) order by k.conname) from pg_catalog.pg_constraint k where k.conrelid=c.oid and k.contype='f') foreign_keys,\n(select md5(coalesce(string_agg(pg_catalog.pg_get_expr(p.polqual,p.polrelid)||'|'||coalesce(pg_catalog.pg_get_expr(p.polwithcheck,p.polrelid),''),E'\\n' order by p.polname),'')) from pg_catalog.pg_policy p where p.polrelid=c.oid) policies_hash\nfrom esperadas e left join pg_catalog.pg_class c on c.oid=to_regclass('public.'||e.nome) order by e.nome;",
+    "dev": [
+      {
+        "nome": "matic_sku",
+        "rls": true,
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+        "missing": [],
+        "columns": [
+          [
+            "ref_meia",
+            "text",
+            false
+          ],
+          [
+            "ref_inteira",
+            "text",
+            false
+          ]
+        ],
+        "foreign_keys": null,
+        "policies_hash": "305eb0a62ad049e5ad6f4d94014e68b8"
+      },
+      {
+        "nome": "nfe",
+        "rls": true,
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+        "missing": [],
+        "columns": [
+          [
+            "id",
+            "uuid",
+            true
+          ],
+          [
+            "numero_nf",
+            "text",
+            true
+          ],
+          [
+            "peso_total",
+            "numeric",
+            false
+          ],
+          [
+            "volumes_total",
+            "integer",
+            false
+          ],
+          [
+            "is_os",
+            "boolean",
+            true
+          ]
+        ],
+        "foreign_keys": null,
+        "policies_hash": "4643646d2ed00c7bd53422d204bcac07"
+      },
+      {
+        "nome": "nfe_assistencias",
+        "rls": true,
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+        "missing": [],
+        "columns": [
+          [
+            "id",
+            "uuid",
+            true
+          ],
+          [
+            "os_oc_numero",
+            "text",
+            true
+          ]
+        ],
+        "foreign_keys": [
+          "FOREIGN KEY (nfe_id) REFERENCES nfe(id) ON DELETE CASCADE"
+        ],
+        "policies_hash": "588939aa1140be1e5db9a93c6f6bfd59"
+      },
+      {
+        "nome": "nfe_itens",
+        "rls": true,
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+        "missing": [],
+        "columns": [
+          [
+            "id",
+            "uuid",
+            true
+          ],
+          [
+            "nfe_id",
+            "uuid",
+            true
+          ],
+          [
+            "codigo_produto",
+            "text",
+            true
+          ],
+          [
+            "descricao",
+            "text",
+            true
+          ],
+          [
+            "quantidade",
+            "integer",
+            true
+          ]
+        ],
+        "foreign_keys": [
+          "FOREIGN KEY (nfe_id) REFERENCES nfe(id) ON DELETE CASCADE"
+        ],
+        "policies_hash": "4643646d2ed00c7bd53422d204bcac07"
+      },
+      {
+        "nome": "recebimento_itens",
+        "rls": true,
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+        "missing": [],
+        "columns": [
+          [
+            "id",
+            "uuid",
+            true
+          ],
+          [
+            "recebimento_id",
+            "uuid",
+            true
+          ],
+          [
+            "nfe_item_id",
+            "uuid",
+            true
+          ],
+          [
+            "volumes_previstos_total",
+            "integer",
+            true
+          ],
+          [
+            "volumes_recebidos_total",
+            "integer",
+            true
+          ],
+          [
+            "divergencia_tipo",
+            "text",
+            false
+          ]
+        ],
+        "foreign_keys": [
+          "FOREIGN KEY (nfe_item_id) REFERENCES nfe_itens(id) ON DELETE CASCADE",
+          "FOREIGN KEY (recebimento_id) REFERENCES recebimentos(id) ON DELETE CASCADE"
+        ],
+        "policies_hash": "4643646d2ed00c7bd53422d204bcac07"
+      },
+      {
+        "nome": "recebimento_nfes",
+        "rls": true,
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+        "missing": [],
+        "columns": [
+          [
+            "recebimento_id",
+            "uuid",
+            true
+          ],
+          [
+            "nfe_id",
+            "uuid",
+            true
+          ]
+        ],
+        "foreign_keys": [
+          "FOREIGN KEY (nfe_id) REFERENCES nfe(id) ON DELETE CASCADE",
+          "FOREIGN KEY (recebimento_id) REFERENCES recebimentos(id) ON DELETE CASCADE"
+        ],
+        "policies_hash": "588939aa1140be1e5db9a93c6f6bfd59"
+      },
+      {
+        "nome": "recebimento_os",
+        "rls": true,
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+        "missing": [],
+        "columns": [
+          [
+            "recebimento_id",
+            "uuid",
+            true
+          ],
+          [
+            "os_numero",
+            "text",
+            true
+          ],
+          [
+            "volumes_previstos",
+            "integer",
+            true
+          ],
+          [
+            "volumes_recebidos",
+            "integer",
+            true
+          ],
+          [
+            "divergencia_tipo",
+            "text",
+            false
+          ],
+          [
+            "divergencia_obs",
+            "text",
+            false
+          ]
+        ],
+        "foreign_keys": [
+          "FOREIGN KEY (recebimento_id) REFERENCES recebimentos(id) ON DELETE CASCADE"
+        ],
+        "policies_hash": "59b6bd9ee53483dd8ba8edb613fa6ee9"
+      },
+      {
+        "nome": "recebimentos",
+        "rls": true,
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+        "missing": [],
+        "columns": [
+          [
+            "id",
+            "uuid",
+            true
+          ],
+          [
+            "data_inicio",
+            "timestamp with time zone",
+            true
+          ],
+          [
+            "motorista",
+            "text",
+            false
+          ],
+          [
+            "status",
+            "text",
+            true
+          ],
+          [
+            "timer_segundos_totais",
+            "integer",
+            false
+          ]
+        ],
+        "foreign_keys": [
+          "FOREIGN KEY (criado_por) REFERENCES auth.users(id)"
+        ],
+        "policies_hash": "4643646d2ed00c7bd53422d204bcac07"
+      }
+    ],
+    "prod": [
+      {
+        "nome": "matic_sku",
+        "rls": true,
+        "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "missing": [],
+        "columns": [
+          [
+            "ref_meia",
+            "text",
+            false
+          ],
+          [
+            "ref_inteira",
+            "text",
+            false
+          ]
+        ],
+        "foreign_keys": null,
+        "policies_hash": "2edb903c8ea738df2ae9fac0c766f2fa"
+      },
+      {
+        "nome": "nfe",
+        "rls": true,
+        "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "missing": [],
+        "columns": [
+          [
+            "id",
+            "uuid",
+            true
+          ],
+          [
+            "numero_nf",
+            "text",
+            true
+          ],
+          [
+            "peso_total",
+            "numeric",
+            false
+          ],
+          [
+            "volumes_total",
+            "integer",
+            false
+          ],
+          [
+            "is_os",
+            "boolean",
+            true
+          ]
+        ],
+        "foreign_keys": null,
+        "policies_hash": "2edb903c8ea738df2ae9fac0c766f2fa"
+      },
+      {
+        "nome": "nfe_assistencias",
+        "rls": true,
+        "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "missing": [],
+        "columns": [
+          [
+            "id",
+            "uuid",
+            true
+          ],
+          [
+            "os_oc_numero",
+            "text",
+            true
+          ]
+        ],
+        "foreign_keys": [
+          "FOREIGN KEY (nfe_id) REFERENCES nfe(id) ON DELETE CASCADE"
+        ],
+        "policies_hash": "74fc1cfec1d361c8646c9884629410e7"
+      },
+      {
+        "nome": "nfe_itens",
+        "rls": true,
+        "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "missing": [],
+        "columns": [
+          [
+            "id",
+            "uuid",
+            true
+          ],
+          [
+            "nfe_id",
+            "uuid",
+            true
+          ],
+          [
+            "codigo_produto",
+            "text",
+            true
+          ],
+          [
+            "descricao",
+            "text",
+            true
+          ],
+          [
+            "quantidade",
+            "integer",
+            true
+          ]
+        ],
+        "foreign_keys": [
+          "FOREIGN KEY (nfe_id) REFERENCES nfe(id) ON DELETE CASCADE"
+        ],
+        "policies_hash": "2edb903c8ea738df2ae9fac0c766f2fa"
+      },
+      {
+        "nome": "recebimento_itens",
+        "rls": true,
+        "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "missing": [],
+        "columns": [
+          [
+            "id",
+            "uuid",
+            true
+          ],
+          [
+            "recebimento_id",
+            "uuid",
+            true
+          ],
+          [
+            "nfe_item_id",
+            "uuid",
+            true
+          ],
+          [
+            "volumes_previstos_total",
+            "integer",
+            true
+          ],
+          [
+            "volumes_recebidos_total",
+            "integer",
+            true
+          ],
+          [
+            "divergencia_tipo",
+            "text",
+            false
+          ]
+        ],
+        "foreign_keys": [
+          "FOREIGN KEY (nfe_item_id) REFERENCES nfe_itens(id) ON DELETE CASCADE",
+          "FOREIGN KEY (recebimento_id) REFERENCES recebimentos(id) ON DELETE CASCADE"
+        ],
+        "policies_hash": "2edb903c8ea738df2ae9fac0c766f2fa"
+      },
+      {
+        "nome": "recebimento_nfes",
+        "rls": true,
+        "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "missing": [],
+        "columns": [
+          [
+            "recebimento_id",
+            "uuid",
+            true
+          ],
+          [
+            "nfe_id",
+            "uuid",
+            true
+          ]
+        ],
+        "foreign_keys": [
+          "FOREIGN KEY (nfe_id) REFERENCES nfe(id) ON DELETE CASCADE",
+          "FOREIGN KEY (recebimento_id) REFERENCES recebimentos(id) ON DELETE CASCADE"
+        ],
+        "policies_hash": "74fc1cfec1d361c8646c9884629410e7"
+      },
+      {
+        "nome": "recebimento_os",
+        "rls": true,
+        "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "missing": [],
+        "columns": [
+          [
+            "recebimento_id",
+            "uuid",
+            true
+          ],
+          [
+            "os_numero",
+            "text",
+            true
+          ],
+          [
+            "volumes_previstos",
+            "integer",
+            true
+          ],
+          [
+            "volumes_recebidos",
+            "integer",
+            true
+          ],
+          [
+            "divergencia_tipo",
+            "text",
+            false
+          ],
+          [
+            "divergencia_obs",
+            "text",
+            false
+          ]
+        ],
+        "foreign_keys": [
+          "FOREIGN KEY (recebimento_id) REFERENCES recebimentos(id) ON DELETE CASCADE"
+        ],
+        "policies_hash": "1c7c2c6d3eba335b4a4b9b1ac194f8ba"
+      },
+      {
+        "nome": "recebimentos",
+        "rls": true,
+        "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "missing": [],
+        "columns": [
+          [
+            "id",
+            "uuid",
+            true
+          ],
+          [
+            "data_inicio",
+            "timestamp with time zone",
+            true
+          ],
+          [
+            "motorista",
+            "text",
+            false
+          ],
+          [
+            "status",
+            "text",
+            true
+          ],
+          [
+            "timer_segundos_totais",
+            "integer",
+            false
+          ]
+        ],
+        "foreign_keys": [
+          "FOREIGN KEY (criado_por) REFERENCES auth.users(id)"
+        ],
+        "policies_hash": "2edb903c8ea738df2ae9fac0c766f2fa"
+      }
+    ],
+    "actions": "Readonly MCP only; no business rows, Auth or DDL"
+  },
+  "reproduction": {
+    "before": {
+      "passed": 53,
+      "failed": 24,
+      "skipped": 0,
+      "unsafeHttp200": 18,
+      "shapeExceptions": 6
+    },
+    "after": {
+      "passed": 77,
+      "failed": 0,
+      "skipped": 0
+    },
+    "providerAuthDatabase": "mocked; actual route and real validation logic executed",
+    "lint": {
+      "files": 2,
+      "exit": 0
+    },
+    "logs": [
+      ".env.d028-finalizar-red.json",
+      ".env.d028-finalizar-green.json",
+      ".env.d028-finalizar-entrega.json"
+    ]
+  },
+  "behavior": "Any error/null/non-array at six validation reads returns503 before cache/SKU/timer/close/Sheets/VPS/Calendar; empty successful arrays remain allowed; no business rules changed.",
+  "limits": [
+    "Initial receiving read404, post-validation reads/writes, timer/CAS/atomicity global and external effects remain unchanged.",
+    "Prior6723 source851 is historical; general6834/TS/lint/build source0fe covers this change.",
+    "No production release or migration in this change."
+  ],
+  "integratedQA": {
+    "source": "0fe2d8f1017b249ab59bd9bf4a1647be18c22879",
+    "passed": 6834,
+    "failed": 0,
+    "skipped": 8,
+    "typescriptExit": 0,
+    "lintErrors": 0,
+    "lintWarnings": 59,
+    "buildExit": 0,
+    "proof": "verificacoes-integrado-retomada-finalizacao-d028.json"
+  },
+  "peer": {
+    "agent": "comercial_datas",
+    "findings": 0,
+    "source": "99ee3b3ce4c58d570103e58108e6da4fe52d5883",
+    "postFirstDMLByteIdenticalToParent": true,
+    "old53TestsByteIdentical": true
+  }
+}

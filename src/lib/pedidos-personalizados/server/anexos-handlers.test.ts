@@ -107,7 +107,7 @@ describe('upload de anexo', () => {
     })
     const d = deps(r)
     expect((await uploadAnexo(multipart(), PEDIDO, TAPETE, d, 'gestao')).status).toBe(201)
-    expect(d.carregarContexto).toHaveBeenCalledWith(['pedidos_personalizados_gestao'])
+    expect(d.carregarContexto).toHaveBeenCalledWith(['pedidos_personalizados_gestao'], { capacidade: 'pedidos_personalizados.anexos_gerenciar' })
     expect(r.registrar).toHaveBeenCalledWith(expect.objectContaining({
       p_contabilizar_alteracao_layout: true,
     }))

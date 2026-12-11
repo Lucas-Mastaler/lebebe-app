@@ -10,6 +10,8 @@ import { UNIDADE_PARA_EXIBICAO, UNIDADES_PEDIDO_PERSONALIZADO } from '../constan
 import type { UnidadePedidoPersonalizado } from '../tipos'
 import { podeVerCustoInterno } from '@/lib/auth/custo-interno'
 import { jsonErro } from './http'
+import type { ChavePermissao } from '@/lib/auth/permissoes-app'
+import { criarMigracaoServidor, gatesConsulta } from '@/lib/auth/permissoes/migracao-servidor'
 
 export type UnidadeEscopoPedido = {
   id: string
@@ -25,6 +27,8 @@ export type ContextoPedidosPersonalizados = {
   unidades: UnidadeEscopoPedido[]
   /** Ausente significa omissão de custo. O carregamento real sempre define o valor. */
   podeVerCustoInterno?: boolean
+  podeConsultarAnexos?: boolean
+  verificarCapacidade?: ReturnType<typeof criarMigracaoServidor>['exigir']
   metricasPerformance?: MetricasPerformanceContexto
 }
 
@@ -155,7 +159,7 @@ async function listarUnidadesPermitidas(
 
 export async function carregarContextoPedidosPersonalizados(
   modulos: readonly ModuleKey[],
-  opcoes: { carregarUnidades?: boolean } = {},
+  opcoes: { carregarUnidades?: boolean; capacidade?: ChavePermissao; capacidadePorModulo?: Partial<Record<ModuleKey, ChavePermissao>>; consultarAnexos?: boolean } = {},
 ): Promise<ResultadoContextoPedidos> {
   const acesso = await exigirUmDosModulos(modulos)
   if (!acesso.ok) return acesso
@@ -173,6 +177,30 @@ export async function carregarContextoPedidosPersonalizados(
     }
   }
 
+  const migracao = criarMigracaoServidor(acesso.auth)
+  let modulo = acesso.auth.moduleKey
+  let entrada = { modulo, rota: modulo === 'pedidos_personalizados_novo' ? '/pedidos-personalizados/novo' : '/pedidos-personalizados' }
+  for (let indice = modulos.indexOf(modulo); ; ) {
+    entrada = { modulo, rota: modulo === 'pedidos_personalizados_novo' ? '/pedidos-personalizados/novo' : '/pedidos-personalizados' }
+    const capacidade = opcoes.capacidadePorModulo?.[modulo] ?? opcoes.capacidade ?? (modulo === 'pedidos_personalizados_novo'
+      ? 'pedidos_personalizados_novo.visualizar' : 'pedidos_personalizados_gestao.visualizar')
+    const negado = await migracao.exigir(capacidade, gatesConsulta(true), entrada)
+    if (!negado) break
+    if (negado.status !== 403) return { ok: false, response: negado }
+    // Endpoints compartilhados preservam o OR entre entradas legitimamente
+    // autorizadas, sem usar a primeira negação para ocultar a alternativa.
+    let alternativa: ModuleKey | null = null
+    while (++indice < modulos.length) {
+      const proximo = await requireModuleAccess(modulos[indice], acesso.auth)
+      if (proximo.ok) { alternativa = proximo.moduleKey; break }
+      if (proximo.response.status !== 403) return { ok: false, response: proximo.response }
+    }
+    if (!alternativa) return { ok: false, response: negado }
+    modulo = alternativa
+  }
+  const consultaAnexos = opcoes.consultarAnexos ? await migracao.consultar('pedidos_personalizados.anexos_visualizar', gatesConsulta(true), entrada) : null
+  if (consultaAnexos?.status === 503) return { ok: false, response: jsonErro('ERRO_INTERNO', 'Não foi possível validar os anexos.', 503) }
+
   try {
     const inicioCliente = performance.now()
     const supabase = createServiceClient()
@@ -184,15 +212,22 @@ export async function carregarContextoPedidosPersonalizados(
         : listarUnidadesPermitidas(supabase, acesso.auth.allowedUser),
       resolverPodeVerCustoInterno(supabase, acesso.auth.allowedUser),
     ])
+    // Capacidade adicional: nunca substitui o sigilo fixo do perfil. Negar
+    // custo omite os campos, sem bloquear a leitura autorizada do pedido.
+    const custoFuncional = modulo === 'pedidos_personalizados_gestao'
+      ? await migracao.consultar('financeiro.custos_visualizar', gatesConsulta(true), entrada, verCusto)
+      : null
     const unidadesMs = performance.now() - inicioUnidades
     return {
       ok: true,
       contexto: {
         supabase,
         allowedUser: acesso.auth.allowedUser,
-        moduloAutorizado: acesso.auth.moduleKey,
+        moduloAutorizado: modulo,
         unidades,
-        podeVerCustoInterno: verCusto,
+        podeVerCustoInterno: verCusto && custoFuncional?.permitido !== false,
+        podeConsultarAnexos: consultaAnexos?.permitido !== false,
+        verificarCapacidade: migracao.exigir,
         metricasPerformance: {
           autenticacaoMs: acesso.autenticacaoMs,
           permissaoMs: acesso.permissaoMs,

@@ -404,11 +404,37 @@ describe('modulos-app catalog', () => {
       )
     }
 
-    for (const filePath of listRouteFiles(path.join(process.cwd(), 'src/app/api/pos-venda/atendimento-automatico'))) {
-      expect(readFileSync(filePath, 'utf8'), filePath).toContain(
-        "requireModuleAccess('pos_venda_atendimento_automatico')"
-      )
+    const baseAtendimentoAutomatico = path.join(process.cwd(), 'src/app/api/pos-venda/atendimento-automatico')
+    const controlesDelegados: Record<string, string> = {
+      '[id]/bloquear-24h/route.ts': 'bloquear-24h',
+      '[id]/bloquear-cliente/route.ts': 'bloquear-cliente',
+      '[id]/desbloquear-cliente/route.ts': 'desbloquear-cliente',
+      '[id]/parar/route.ts': 'parar',
     }
+    const encontrados = new Set<string>()
+    for (const filePath of listRouteFiles(baseAtendimentoAutomatico)) {
+      const fonte = readFileSync(filePath, 'utf8')
+      const relativo = path.relative(baseAtendimentoAutomatico, filePath).split(path.sep).join('/')
+      const acao = controlesDelegados[relativo]
+      if (acao) {
+        encontrados.add(relativo)
+        expect(fonte, relativo).toContain("import { controlarAtendimentoAdministrativo } from '@/lib/atendimento-automatico/controle-administrativo'")
+        expect(fonte, relativo).toContain(`return controlarAtendimentoAdministrativo(request, (await params).id, '${acao}')`)
+        // O controller apenas delega: nenhum acesso ao banco ou efeito antes do guard.
+        expect(fonte, relativo).not.toMatch(/createServiceClient|\.from\(|\.rpc\(|\bfetch\(/)
+      } else {
+        expect(fonte, relativo).toContain("requireModuleAccess('pos_venda_atendimento_automatico')")
+      }
+    }
+    expect([...encontrados].sort()).toEqual(Object.keys(controlesDelegados).sort())
+    const helper = readProjectFile('src/lib/atendimento-automatico/controle-administrativo.ts')
+    const guard = helper.indexOf("requireModuleAccess('pos_venda_atendimento_automatico')")
+    const negacao = helper.indexOf('if (!access.ok) return access.response')
+    const banco = helper.indexOf('createServiceClient()')
+    expect(guard).toBeGreaterThanOrEqual(0)
+    expect(negacao).toBeGreaterThan(guard)
+    expect(banco).toBeGreaterThan(negacao)
+    expect(helper).toContain(".rpc('controlar_atendimento_automatico'")
   })
 
   it('cadastra Hub Vendas com um item de menu e gerenciamento configuravel', () => {

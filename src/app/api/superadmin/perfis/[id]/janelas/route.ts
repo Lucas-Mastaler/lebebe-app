@@ -1,4 +1,4 @@
-import { createServiceClient } from '@/lib/supabase/service'
+import { lerRevisaoPerfilLegado, operarPerfilLegado, respostaPerfilLegado } from '@/lib/superadmin/perfil-legado'
 import { requireAuthenticatedUser } from '@/lib/auth/api-auth'
 import { NextResponse } from 'next/server'
 import type { TipoJanelaPerfil } from '@/types/supabase'
@@ -53,33 +53,9 @@ export async function GET(
       )
     }
 
-    const supabaseAdmin = createServiceClient()
-
-    const { data: perfil, error: perfilError } = await supabaseAdmin
-      .from('app_perfis_acesso')
-      .select('id, chave, nome, ativo')
-      .eq('id', id)
-      .single()
-
-    if (perfilError || !perfil) {
-      return NextResponse.json(
-        { ok: false, message: 'Perfil não encontrado' },
-        { status: 404 }
-      )
-    }
-
-    const { data: janelasRaw, error: janelasError } = await supabaseAdmin
-      .from('app_janelas_acesso_perfil')
-      .select('id, tipo, ativo, hora_inicio, hora_fim, timezone')
-      .eq('perfil_id', id)
-
-    if (janelasError) {
-      console.error('[SUPERADMIN PERFIS JANELAS GET] Erro ao buscar janelas:', janelasError)
-      return NextResponse.json(
-        { ok: false, message: 'Erro ao processar requisição' },
-        { status: 500 }
-      )
-    }
+    const resultado = await operarPerfilLegado(auth.allowedUser!.id, id, 'janelas')
+    if (!resultado.ok) return resultado.response
+    const { perfil, janelas: janelasRaw, revisao } = resultado.snapshot
 
     const janelas: JanelaResponse[] = (janelasRaw ?? []).map((j) => ({
       id: j.id,
@@ -96,8 +72,9 @@ export async function GET(
       ...defaultJanelasAusentes(tiposPresentes),
     ].sort((a, b) => TIPOS_VALIDOS.indexOf(a.tipo) - TIPOS_VALIDOS.indexOf(b.tipo))
 
-    return NextResponse.json({
+    return respostaPerfilLegado({
       ok: true,
+      revisao,
       perfil: { id: perfil.id, chave: perfil.chave, nome: perfil.nome, ativo: perfil.ativo },
       janelas: janelasCompletas,
     })
@@ -217,88 +194,11 @@ export async function PUT(
       )
     }
 
-    const supabaseAdmin = createServiceClient()
-
-    const { data: perfil, error: perfilError } = await supabaseAdmin
-      .from('app_perfis_acesso')
-      .select('id, chave, nome, ativo')
-      .eq('id', id)
-      .single()
-
-    if (perfilError || !perfil) {
-      return NextResponse.json(
-        { ok: false, message: 'Perfil não encontrado' },
-        { status: 404 }
-      )
-    }
-
-    if (!perfil.ativo) {
-      return NextResponse.json(
-        { ok: false, message: 'Não é possível editar janelas de perfil inativo' },
-        { status: 422 }
-      )
-    }
-
-    // Snapshot anterior para auditoria
-    const { data: janelasAntes } = await supabaseAdmin
-      .from('app_janelas_acesso_perfil')
-      .select('tipo, ativo, hora_inicio, hora_fim, timezone')
-      .eq('perfil_id', id)
-
-    const rows = janelas.map((item) => {
-      const j = item as {
-        tipo: TipoJanelaPerfil
-        ativo: boolean
-        horaInicio?: string | null
-        horaFim?: string | null
-        timezone?: string
-      }
-      return {
-        perfil_id: id,
-        tipo: j.tipo,
-        ativo: j.ativo,
-        hora_inicio: j.ativo ? j.horaInicio ?? null : null,
-        hora_fim: j.ativo ? j.horaFim ?? null : null,
-        timezone: typeof j.timezone === 'string' && j.timezone.trim() ? j.timezone : DEFAULT_TIMEZONE,
-      }
-    })
-
-    const { error: upsertError } = await supabaseAdmin
-      .from('app_janelas_acesso_perfil')
-      .upsert(rows, { onConflict: 'perfil_id,tipo' })
-
-    if (upsertError) {
-      console.error('[SUPERADMIN PERFIS JANELAS PUT] Erro ao salvar janelas:', upsertError)
-      return NextResponse.json(
-        { ok: false, message: 'Erro ao processar requisição' },
-        { status: 500 }
-      )
-    }
-
-    await supabaseAdmin
-      .from('app_auditoria_permissoes')
-      .insert({
-        ator_usuario_id: auth.allowedUser!.id,
-        alvo_usuario_id: null,
-        acao: 'atualizar_janelas_perfil',
-        entidade: 'app_janelas_acesso_perfil',
-        entidade_id: perfil.id,
-        antes: { janelas: janelasAntes ?? [] },
-        depois: {
-          janelas: rows.map((r) => ({
-            tipo: r.tipo,
-            ativo: r.ativo,
-            hora_inicio: r.hora_inicio,
-            hora_fim: r.hora_fim,
-          })),
-        },
-        metadata: { perfil_chave: perfil.chave, perfil_nome: perfil.nome },
-      })
-
-    return NextResponse.json({
-      ok: true,
-      message: 'Janelas atualizadas com sucesso',
-    })
+    const revisao = lerRevisaoPerfilLegado(body as Record<string, unknown>)
+    if (!revisao.ok) return revisao.response
+    const resultado = await operarPerfilLegado(auth.allowedUser!.id, id, 'janelas', janelas, revisao.revisao)
+    if (!resultado.ok) return resultado.response
+    return respostaPerfilLegado({ ok: true, message: 'Janelas atualizadas com sucesso', revisao: resultado.snapshot.revisao })
 
   } catch (error) {
     console.error('[SUPERADMIN PERFIS JANELAS PUT] Erro geral:', error)

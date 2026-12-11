@@ -1,3 +1,4 @@
+import { exigirCapacidade, gatesConsulta } from '@/lib/auth/permissoes/migracao-servidor'
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/service'
 import { normalizarNomeConsultora, validarFichaDadosRascunho, validarFichaParaConclusao } from '@/lib/atendimento-presencial/ficha-schema'
@@ -22,7 +23,7 @@ function jsonErro(message: string, status: number, extra?: Record<string, unknow
 }
 
 async function carregarContexto() {
-  const auth = await requireAtendimentoPresencialFichaAccess()
+  const auth = await requireAtendimentoPresencialFichaAccess('atendimento_presencial.concluir')
   if (!auth.ok) return { ok: false as const, response: auth.response }
 
   const supabase = createServiceClient()
@@ -32,6 +33,7 @@ async function carregarContexto() {
   const unidadesPermitidas = await listarUnidadesDoContexto(supabase, auth.allowedUser, perfil)
   return {
     ok: true as const,
+    auth,
     supabase,
     allowedUser: auth.allowedUser,
     contexto: {
@@ -160,6 +162,10 @@ export async function POST(
     if (!data) return jsonErro('Rascunho nao encontrado', 404)
 
     const row = data as unknown as AtendimentoPresencialRow
+    if (row.dados_rascunho?.criancas?.some(crianca => !crianca.criancaPermanenteId)) {
+      const negado = await exigirCapacidade(loaded.auth, 'atendimento_presencial.criancas_gerenciar', gatesConsulta(true), { modulo: 'atendimento_presencial_ficha', rota: '/atendimento-presencial/prancheta' })
+      if (negado) return negado
+    }
     if (!usuarioPodeAcessarRascunho({
       row,
       authUserId: loaded.contexto.usuarioId,

@@ -1,0 +1,65 @@
+src/app/api/auth/agente/route.test.ts(65,17): error TS2540: Cannot assign to 'NODE_ENV' because it is a read-only property.
+src/app/api/hub-vendas/alertas/teste/route.test.ts(48,67): error TS2345: Argument of type '{ ok: false; response: Response; } | { ok: true; user: { id: string; }; email: string; allowedUser: { id: string; email: string; role: string; }; acessoTotal: boolean; moduleKey: string; origem: "superadmin"; response?: undefined; }' is not assignable to parameter of type 'RequireModuleAccessResult'.
+  Type '{ ok: false; response: Response; }' is not assignable to type 'RequireModuleAccessResult'.
+    Type '{ ok: false; response: Response; }' is not assignable to type 'RequireModuleAccessError'.
+      Types of property 'response' are incompatible.
+        Type 'Response' is missing the following properties from type 'NextResponse<unknown>': cookies, [INTERNALS]
+src/app/api/hub-vendas/alertas/teste/route.test.ts(54,67): error TS2345: Argument of type '{ ok: false; response: Response; } | { ok: true; user: { id: string; }; email: string; allowedUser: { id: string; email: string; role: string; }; acessoTotal: boolean; moduleKey: string; origem: "superadmin"; response?: undefined; }' is not assignable to parameter of type 'RequireModuleAccessResult'.
+  Type '{ ok: false; response: Response; }' is not assignable to type 'RequireModuleAccessResult'.
+    Type '{ ok: false; response: Response; }' is not assignable to type 'RequireModuleAccessError'.
+      Types of property 'response' are incompatible.
+        Type 'Response' is missing the following properties from type 'NextResponse<unknown>': cookies, [INTERNALS]
+src/app/api/hub-vendas/alertas/teste/route.test.ts(63,67): error TS2345: Argument of type '{ ok: false; response: Response; } | { ok: true; user: { id: string; }; email: string; allowedUser: { id: string; email: string; role: string; }; acessoTotal: boolean; moduleKey: string; origem: "superadmin"; response?: undefined; }' is not assignable to parameter of type 'RequireModuleAccessResult'.
+  Type '{ ok: false; response: Response; }' is not assignable to type 'RequireModuleAccessResult'.
+    Type '{ ok: false; response: Response; }' is not assignable to type 'RequireModuleAccessError'.
+      Types of property 'response' are incompatible.
+        Type 'Response' is missing the following properties from type 'NextResponse<unknown>': cookies, [INTERNALS]
+src/app/api/hub-vendas/alertas/teste/route.test.ts(69,67): error TS2345: Argument of type '{ ok: false; response: Response; } | { ok: true; user: { id: string; }; email: string; allowedUser: { id: string; email: string; role: string; }; acessoTotal: boolean; moduleKey: string; origem: "superadmin"; response?: undefined; }' is not assignable to parameter of type 'RequireModuleAccessResult'.
+  Type '{ ok: false; response: Response; }' is not assignable to type 'RequireModuleAccessResult'.
+    Type '{ ok: false; response: Response; }' is not assignable to type 'RequireModuleAccessError'.
+      Types of property 'response' are incompatible.
+        Type 'Response' is missing the following properties from type 'NextResponse<unknown>': cookies, [INTERNALS]
+src/app/api/hub-vendas/alertas/teste/route.test.ts(81,67): error TS2345: Argument of type '{ ok: false; response: Response; } | { ok: true; user: { id: string; }; email: string; allowedUser: { id: string; email: string; role: string; }; acessoTotal: boolean; moduleKey: string; origem: "superadmin"; response?: undefined; }' is not assignable to parameter of type 'RequireModuleAccessResult'.
+  Type '{ ok: false; response: Response; }' is not assignable to type 'RequireModuleAccessResult'.
+    Type '{ ok: false; response: Response; }' is not assignable to type 'RequireModuleAccessError'.
+      Types of property 'response' are incompatible.
+        Type 'Response' is missing the following properties from type 'NextResponse<unknown>': cookies, [INTERNALS]
+src/app/api/hub-vendas/alertas/teste/route.test.ts(92,67): error TS2345: Argument of type '{ ok: false; response: Response; } | { ok: true; user: { id: string; }; email: string; allowedUser: { id: string; email: string; role: string; }; acessoTotal: boolean; moduleKey: string; origem: "superadmin"; response?: undefined; }' is not assignable to parameter of type 'RequireModuleAccessResult'.
+  Type '{ ok: false; response: Response; }' is not assignable to type 'RequireModuleAccessResult'.
+    Type '{ ok: false; response: Response; }' is not assignable to type 'RequireModuleAccessError'.
+      Types of property 'response' are incompatible.
+        Type 'Response' is missing the following properties from type 'NextResponse<unknown>': cookies, [INTERNALS]
+src/app/api/hub-vendas/alertas/teste/route.test.ts(103,67): error TS2345: Argument of type '{ ok: false; response: Response; } | { ok: true; user: { id: string; }; email: string; allowedUser: { id: string; email: string; role: string; }; acessoTotal: boolean; moduleKey: string; origem: "superadmin"; response?: undefined; }' is not assignable to parameter of type 'RequireModuleAccessResult'.
+  Type '{ ok: false; response: Response; }' is not assignable to type 'RequireModuleAccessResult'.
+    Type '{ ok: false; response: Response; }' is not assignable to type 'RequireModuleAccessError'.
+      Types of property 'response' are incompatible.
+        Type 'Response' is missing the following properties from type 'NextResponse<unknown>': cookies, [INTERNALS]
+src/app/api/hub-vendas/alertas/teste/route.test.ts(114,67): error TS2345: Argument of type '{ ok: false; response: Response; } | { ok: true; user: { id: string; }; email: string; allowedUser: { id: string; email: string; role: string; }; acessoTotal: boolean; moduleKey: string; origem: "superadmin"; response?: undefined; }' is not assignable to parameter of type 'RequireModuleAccessResult'.
+  Type '{ ok: false; response: Response; }' is not assignable to type 'RequireModuleAccessResult'.
+    Type '{ ok: false; response: Response; }' is not assignable to type 'RequireModuleAccessError'.
+      Types of property 'response' are incompatible.
+        Type 'Response' is missing the following properties from type 'NextResponse<unknown>': cookies, [INTERNALS]
+src/app/api/hub-vendas/alertas/teste/route.test.ts(125,67): error TS2345: Argument of type '{ ok: false; response: Response; } | { ok: true; user: { id: string; }; email: string; allowedUser: { id: string; email: string; role: string; }; acessoTotal: boolean; moduleKey: string; origem: "superadmin"; response?: undefined; }' is not assignable to parameter of type 'RequireModuleAccessResult'.
+  Type '{ ok: false; response: Response; }' is not assignable to type 'RequireModuleAccessResult'.
+    Type '{ ok: false; response: Response; }' is not assignable to type 'RequireModuleAccessError'.
+      Types of property 'response' are incompatible.
+        Type 'Response' is missing the following properties from type 'NextResponse<unknown>': cookies, [INTERNALS]
+src/app/api/hub-vendas/alertas/teste/route.test.ts(139,67): error TS2345: Argument of type '{ ok: false; response: Response; } | { ok: true; user: { id: string; }; email: string; allowedUser: { id: string; email: string; role: string; }; acessoTotal: boolean; moduleKey: string; origem: "superadmin"; response?: undefined; }' is not assignable to parameter of type 'RequireModuleAccessResult'.
+  Type '{ ok: false; response: Response; }' is not assignable to type 'RequireModuleAccessResult'.
+    Type '{ ok: false; response: Response; }' is not assignable to type 'RequireModuleAccessError'.
+      Types of property 'response' are incompatible.
+        Type 'Response' is missing the following properties from type 'NextResponse<unknown>': cookies, [INTERNALS]
+src/lib/auth/agent-bootstrap.test.ts(19,36): error TS2345: Argument of type '{ VERCEL_ENV: string; NODE_ENV: string; AGENT_TEST_BOOTSTRAP_ENABLED: string; AGENT_TEST_BOOTSTRAP_SECRET: string; AGENT_TEST_EMAIL: string; AGENT_TEST_PASSWORD: string; }' is not assignable to parameter of type 'ProcessEnv'.
+  Types of property 'NODE_ENV' are incompatible.
+    Type 'string' is not assignable to type '"development" | "production" | "test"'.
+src/lib/auth/agent-bootstrap.test.ts(34,36): error TS2345: Argument of type '{ NODE_ENV: string; AGENT_TEST_BOOTSTRAP_ENABLED: string; AGENT_TEST_BOOTSTRAP_SECRET: string; AGENT_TEST_EMAIL: string; AGENT_TEST_PASSWORD: string; }' is not assignable to parameter of type 'ProcessEnv'.
+  Types of property 'NODE_ENV' are incompatible.
+    Type 'string' is not assignable to type '"development" | "production" | "test"'.
+src/lib/auth/agent-bootstrap.test.ts(44,41): error TS2345: Argument of type '{ NODE_ENV: string; AGENT_TEST_BOOTSTRAP_ENABLED: string; AGENT_TEST_BOOTSTRAP_SECRET: string; AGENT_TEST_EMAIL: string; AGENT_TEST_PASSWORD: string; }' is not assignable to parameter of type 'ProcessEnv'.
+  Types of property 'NODE_ENV' are incompatible.
+    Type 'string' is not assignable to type '"development" | "production" | "test"'.
+src/lib/auth/agent-bootstrap.test.ts(48,41): error TS2345: Argument of type '{ AGENT_TEST_PASSWORD: string; NODE_ENV: string; AGENT_TEST_BOOTSTRAP_ENABLED: string; AGENT_TEST_BOOTSTRAP_SECRET: string; AGENT_TEST_EMAIL: string; }' is not assignable to parameter of type 'ProcessEnv'.
+  Types of property 'NODE_ENV' are incompatible.
+    Type 'string' is not assignable to type '"development" | "production" | "test"'.
+src/lib/digisac/transferencia-pos-venda.test.ts(75,13): error TS2783: 'id' is specified more than once, so this usage will be overwritten.
+src/lib/digisac/transferencia-pos-venda.test.ts(76,13): error TS2783: 'created_at' is specified more than once, so this usage will be overwritten.

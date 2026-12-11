@@ -1,0 +1,1359 @@
+{
+  "buckets": [
+    {
+      "id": "logo",
+      "public": true,
+      "file_size_limit": null,
+      "allowed_mime_types": null
+    },
+    {
+      "id": "pedidos-personalizados-anexos",
+      "public": false,
+      "file_size_limit": 10485760,
+      "allowed_mime_types": [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "application/pdf"
+      ]
+    },
+    {
+      "id": "planejador-3d",
+      "public": true,
+      "file_size_limit": null,
+      "allowed_mime_types": [
+        "model/gltf-binary",
+        "image/png",
+        "image/webp",
+        "application/json"
+      ]
+    },
+    {
+      "id": "promocoes-mes",
+      "public": false,
+      "file_size_limit": 10485760,
+      "allowed_mime_types": [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "application/pdf"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "ativo": true,
+      "chave": "agendamentos",
+      "publico": false,
+      "rota_base": "/agendamentos",
+      "somente_superadmin": false
+    },
+    {
+      "ativo": true,
+      "chave": "atendimento_presencial_clientes",
+      "publico": false,
+      "rota_base": "/atendimento-presencial/clientes",
+      "somente_superadmin": false
+    },
+    {
+      "ativo": true,
+      "chave": "atendimento_presencial_ficha",
+      "publico": false,
+      "rota_base": "/atendimento-presencial/ficha",
+      "somente_superadmin": false
+    },
+    {
+      "ativo": true,
+      "chave": "atendimento_presencial_fluxo_lojas",
+      "publico": false,
+      "rota_base": "/atendimento-presencial/fluxo-lojas",
+      "somente_superadmin": false
+    },
+    {
+      "ativo": true,
+      "chave": "atendimento_presencial_registros",
+      "publico": false,
+      "rota_base": "/atendimento-presencial/registros",
+      "somente_superadmin": false
+    },
+    {
+      "ativo": true,
+      "chave": "chamados_finalizados",
+      "publico": false,
+      "rota_base": "/chamados-finalizados",
+      "somente_superadmin": false
+    },
+    {
+      "ativo": true,
+      "chave": "configuracoes",
+      "publico": false,
+      "rota_base": "/configuracoes",
+      "somente_superadmin": true
+    },
+    {
+      "ativo": true,
+      "chave": "configuracoes_procurar_datas",
+      "publico": false,
+      "rota_base": "/configuracoes/procurar-datas",
+      "somente_superadmin": false
+    },
+    {
+      "ativo": true,
+      "chave": "dashboard",
+      "publico": false,
+      "rota_base": "/dashboard",
+      "somente_superadmin": false
+    },
+    {
+      "ativo": true,
+      "chave": "digisac_finalizacoes_automaticas",
+      "publico": false,
+      "rota_base": "/digisac/finalizacoes-automaticas",
+      "somente_superadmin": false
+    },
+    {
+      "ativo": true,
+      "chave": "horarios_agendamentos",
+      "publico": false,
+      "rota_base": "/horarios-agendamentos",
+      "somente_superadmin": false
+    },
+    {
+      "ativo": true,
+      "chave": "hub_vendas_gestao",
+      "publico": false,
+      "rota_base": "/hub-vendas",
+      "somente_superadmin": false
+    },
+    {
+      "ativo": true,
+      "chave": "hub_vendas_recuperacao",
+      "publico": false,
+      "rota_base": "/hub-vendas",
+      "somente_superadmin": false
+    },
+    {
+      "ativo": true,
+      "chave": "inteligencia_comercial",
+      "publico": false,
+      "rota_base": "/inteligencia-comercial",
+      "somente_superadmin": false
+    },
+    {
+      "ativo": true,
+      "chave": "pedidos_personalizados_gestao",
+      "publico": false,
+      "rota_base": "/pedidos-personalizados",
+      "somente_superadmin": false
+    },
+    {
+      "ativo": true,
+      "chave": "pedidos_personalizados_novo",
+      "publico": false,
+      "rota_base": "/pedidos-personalizados/novo",
+      "somente_superadmin": false
+    },
+    {
+      "ativo": true,
+      "chave": "pos_venda",
+      "publico": false,
+      "rota_base": "/pos-venda",
+      "somente_superadmin": false
+    },
+    {
+      "ativo": true,
+      "chave": "pos_venda_atendimento_automatico",
+      "publico": false,
+      "rota_base": "/pos-venda/atendimento-automatico",
+      "somente_superadmin": false
+    },
+    {
+      "ativo": true,
+      "chave": "procurar_datas",
+      "publico": false,
+      "rota_base": "/procurar-datas",
+      "somente_superadmin": false
+    },
+    {
+      "ativo": true,
+      "chave": "procurar_datas_auditoria",
+      "publico": false,
+      "rota_base": "/procurar-datas/auditoria",
+      "somente_superadmin": false
+    },
+    {
+      "ativo": true,
+      "chave": "procurar_datas_performance",
+      "publico": false,
+      "rota_base": "/procurar-datas/performance",
+      "somente_superadmin": false
+    },
+    {
+      "ativo": true,
+      "chave": "promocoes_mes",
+      "publico": false,
+      "rota_base": "/promocoes-do-mes",
+      "somente_superadmin": false
+    },
+    {
+      "ativo": true,
+      "chave": "promocoes_mes_view",
+      "publico": false,
+      "rota_base": "/promocoes-mes/view",
+      "somente_superadmin": false
+    },
+    {
+      "ativo": true,
+      "chave": "recebimento",
+      "publico": false,
+      "rota_base": "/recebimento",
+      "somente_superadmin": false
+    },
+    {
+      "ativo": true,
+      "chave": "superadmin",
+      "publico": false,
+      "rota_base": "/superadmin",
+      "somente_superadmin": true
+    },
+    {
+      "ativo": true,
+      "chave": "superadmin_usuarios",
+      "publico": false,
+      "rota_base": "/superadmin?tab=usuarios",
+      "somente_superadmin": false
+    }
+  ],
+  "windows": [
+    {
+      "fim": "22:00:00",
+      "tipo": "domingo",
+      "ativo": true,
+      "inicio": "12:00:00",
+      "perfil": "consultora",
+      "timezone": "America/Sao_Paulo"
+    },
+    {
+      "fim": "22:00:00",
+      "tipo": "sabado",
+      "ativo": true,
+      "inicio": "09:30:00",
+      "perfil": "consultora",
+      "timezone": "America/Sao_Paulo"
+    },
+    {
+      "fim": "22:00:00",
+      "tipo": "seg_sex",
+      "ativo": true,
+      "inicio": "09:30:00",
+      "perfil": "consultora",
+      "timezone": "America/Sao_Paulo"
+    },
+    {
+      "fim": "22:00:00",
+      "tipo": "domingo",
+      "ativo": true,
+      "inicio": "12:00:00",
+      "perfil": "gestao",
+      "timezone": "America/Sao_Paulo"
+    },
+    {
+      "fim": "22:00:00",
+      "tipo": "sabado",
+      "ativo": true,
+      "inicio": "08:00:00",
+      "perfil": "gestao",
+      "timezone": "America/Sao_Paulo"
+    },
+    {
+      "fim": "22:00:00",
+      "tipo": "seg_sex",
+      "ativo": true,
+      "inicio": "08:00:00",
+      "perfil": "gestao",
+      "timezone": "America/Sao_Paulo"
+    },
+    {
+      "fim": "22:00:00",
+      "tipo": "domingo",
+      "ativo": true,
+      "inicio": "12:00:00",
+      "perfil": "pos_venda",
+      "timezone": "America/Sao_Paulo"
+    },
+    {
+      "fim": "22:00:00",
+      "tipo": "sabado",
+      "ativo": true,
+      "inicio": "09:00:00",
+      "perfil": "pos_venda",
+      "timezone": "America/Sao_Paulo"
+    },
+    {
+      "fim": "22:00:00",
+      "tipo": "seg_sex",
+      "ativo": true,
+      "inicio": "08:00:00",
+      "perfil": "pos_venda",
+      "timezone": "America/Sao_Paulo"
+    },
+    {
+      "fim": null,
+      "tipo": "domingo",
+      "ativo": false,
+      "inicio": null,
+      "perfil": "recebimento",
+      "timezone": "America/Sao_Paulo"
+    },
+    {
+      "fim": "13:00:00",
+      "tipo": "sabado",
+      "ativo": true,
+      "inicio": "09:00:00",
+      "perfil": "recebimento",
+      "timezone": "America/Sao_Paulo"
+    },
+    {
+      "fim": "18:00:00",
+      "tipo": "seg_sex",
+      "ativo": true,
+      "inicio": "08:00:00",
+      "perfil": "recebimento",
+      "timezone": "America/Sao_Paulo"
+    },
+    {
+      "fim": "22:00:00",
+      "tipo": "domingo",
+      "ativo": true,
+      "inicio": "12:00:00",
+      "perfil": "supervisora_loja",
+      "timezone": "America/Sao_Paulo"
+    },
+    {
+      "fim": "22:00:00",
+      "tipo": "sabado",
+      "ativo": true,
+      "inicio": "09:00:00",
+      "perfil": "supervisora_loja",
+      "timezone": "America/Sao_Paulo"
+    },
+    {
+      "fim": "22:00:00",
+      "tipo": "seg_sex",
+      "ativo": true,
+      "inicio": "09:00:00",
+      "perfil": "supervisora_loja",
+      "timezone": "America/Sao_Paulo"
+    }
+  ],
+  "profiles": [
+    {
+      "nome": "Consultora",
+      "ativo": true,
+      "chave": "consultora",
+      "sistema": false
+    },
+    {
+      "nome": "Gestao",
+      "ativo": true,
+      "chave": "gestao",
+      "sistema": false
+    },
+    {
+      "nome": "Pos-venda",
+      "ativo": true,
+      "chave": "pos_venda",
+      "sistema": false
+    },
+    {
+      "nome": "Recebimento",
+      "ativo": false,
+      "chave": "recebimento",
+      "sistema": false
+    },
+    {
+      "nome": "Supervisora Loja",
+      "ativo": true,
+      "chave": "supervisora_loja",
+      "sistema": false
+    }
+  ],
+  "extensions": [
+    {
+      "name": "plpgsql",
+      "version": "1.0"
+    },
+    {
+      "name": "unaccent",
+      "version": "1.1"
+    },
+    {
+      "name": "pg_stat_statements",
+      "version": "1.11"
+    },
+    {
+      "name": "uuid-ossp",
+      "version": "1.1"
+    },
+    {
+      "name": "pgcrypto",
+      "version": "1.3"
+    },
+    {
+      "name": "supabase_vault",
+      "version": "0.3.1"
+    }
+  ],
+  "migrations": [
+    {
+      "name": "digisac_base_sync_tabelas",
+      "version": "20260602181812"
+    },
+    {
+      "name": "remove_posVenda_tickets_comercial",
+      "version": "20260602201146"
+    },
+    {
+      "name": "classificacao_produtos_e_observacoes",
+      "version": "20260602211016"
+    },
+    {
+      "name": "enable_unaccent_extension",
+      "version": "20260603121132"
+    },
+    {
+      "name": "ia_analise_chamados",
+      "version": "20260603203026"
+    },
+    {
+      "name": "021_ia_bebe_e_clientes_comerciais",
+      "version": "20260605130348"
+    },
+    {
+      "name": "add_deposito_coords_to_procurar_datas_config",
+      "version": "20260612200227"
+    },
+    {
+      "name": "ia_consolidado_campos_comerciais",
+      "version": "20260623193732"
+    },
+    {
+      "name": "ia_negociacoes_comerciais",
+      "version": "20260623205845"
+    },
+    {
+      "name": "add_motor_fields_search_execution_audit",
+      "version": "20260626130504"
+    },
+    {
+      "name": "create_procurar_datas_auditoria_operacional",
+      "version": "20260626135209"
+    },
+    {
+      "name": "fix_procurar_datas_auditoria_operacional",
+      "version": "20260626142120"
+    },
+    {
+      "name": "hardening_rls_grants_fase_0_3",
+      "version": "20260626151029"
+    },
+    {
+      "name": "create_app_permissions_schema",
+      "version": "20260629140218"
+    },
+    {
+      "name": "create_access_profiles_schema",
+      "version": "20260629141757"
+    },
+    {
+      "name": "seed_access_profile_permissions",
+      "version": "20260629142955"
+    },
+    {
+      "name": "seed_procurar_datas_auditoria_module",
+      "version": "20260629211220"
+    },
+    {
+      "name": "criar_digisac_fechamentos_automaticos",
+      "version": "20260703211526"
+    },
+    {
+      "name": "create_atendimento_automatico_posvenda_tables",
+      "version": "20260707201710"
+    },
+    {
+      "name": "add_updated_at_triggers_atendimento_automatico",
+      "version": "20260707203049"
+    },
+    {
+      "name": "create_atendimento_presencial_atendimentos",
+      "version": "20260715184751"
+    },
+    {
+      "name": "harden_atendimento_presencial_atendimentos",
+      "version": "20260715184940"
+    },
+    {
+      "name": "atendimento_presencial_criancas_presente_data",
+      "version": "20260722225810"
+    },
+    {
+      "name": "hub_vendas_fase1_base",
+      "version": "20260724200159"
+    },
+    {
+      "name": "hub_vendas_fase2_conversao_rpc",
+      "version": "20260728181501"
+    },
+    {
+      "name": "hub_vendas_fase3_preparacao",
+      "version": "20260728215510"
+    },
+    {
+      "name": "hub_vendas_corrige_ambiguidade_conversao",
+      "version": "20260729180349"
+    },
+    {
+      "name": "hub_vendas_fase4_registrar_erro_fila_retry_counter_fix",
+      "version": "20260729194911"
+    },
+    {
+      "name": "hub_vendas_corrige_conexao_destino_erro_fila",
+      "version": "20260729201026"
+    },
+    {
+      "name": "hub_vendas_recuperacao_crons_status",
+      "version": "20260731154757"
+    },
+    {
+      "name": "hub_vendas_recuperacao_limite_total",
+      "version": "20260731160301"
+    },
+    {
+      "name": "pedidos_personalizados_fase_1a",
+      "version": "20260805184929"
+    },
+    {
+      "name": "pedidos_personalizados_fase_1a_corrige_unicode",
+      "version": "20260805185251"
+    },
+    {
+      "name": "pedidos_personalizados_fase_1b",
+      "version": "20260805193404"
+    },
+    {
+      "name": "pedidos_personalizados_fase_4_limites",
+      "version": "20260806140303"
+    },
+    {
+      "name": "pedidos_personalizados_contabiliza_anexos_gestao",
+      "version": "20260806170651"
+    },
+    {
+      "name": "pedidos_personalizados_corrige_ambiguidade_contador_anexos",
+      "version": "20260806171353"
+    },
+    {
+      "name": "pedidos_personalizados_limite_cinco_pedido_compra_seis_cores",
+      "version": "20260806190319"
+    },
+    {
+      "name": "pedidos_personalizados_telefone_cliente",
+      "version": "20260806195901"
+    },
+    {
+      "name": "pedidos_personalizados_fase_5c_status_historico",
+      "version": "20260806210550"
+    },
+    {
+      "name": "pedidos_personalizados_fase_5c_historico_grants",
+      "version": "20260806212616"
+    },
+    {
+      "name": "pedidos_personalizados_fase_5c_historico_indices_fks",
+      "version": "20260806212934"
+    },
+    {
+      "name": "pedidos_personalizados_ajusta_fluxo_prazos",
+      "version": "20260807130151"
+    },
+    {
+      "name": "pedidos_personalizados_data_recebimento",
+      "version": "20260807140251"
+    },
+    {
+      "name": "pedidos_personalizados_comercial_telefone_nullable",
+      "version": "20260807150000"
+    },
+    {
+      "name": "hardening_revoke_geo_cache_views_d010",
+      "version": "20260810191107"
+    },
+    {
+      "name": "pedidos_personalizados_tipo_tapete_catalogo_personalizado",
+      "version": "20260810193837"
+    },
+    {
+      "name": "criar_cache_precos_sgi",
+      "version": "20260812144103"
+    },
+    {
+      "name": "sgi_produtos_cache_authenticated_read",
+      "version": "20260812150240"
+    },
+    {
+      "name": "hub_vendas_conversao_pos_recuperacao",
+      "version": "20260812193620"
+    },
+    {
+      "name": "atendimento_presencial_clientes_origem",
+      "version": "20260812203926"
+    },
+    {
+      "name": "hub_vendas_fila_manual_gap_elegibilidade",
+      "version": "20260812204634"
+    },
+    {
+      "name": "hub_vendas_periodo_protocolo_timestamps",
+      "version": "20260812213143"
+    },
+    {
+      "name": "pedidos_personalizados_lebebe_exclusive",
+      "version": "20260813164120"
+    },
+    {
+      "name": "pedidos_personalizados_lebebe_exclusive_funcoes",
+      "version": "20260813164134"
+    },
+    {
+      "name": "pedidos_personalizados_lancamento_venda_fechada",
+      "version": "20260813203717"
+    },
+    {
+      "name": "pedidos_personalizados_transicao_lancamento_atomica",
+      "version": "20260814160620"
+    },
+    {
+      "name": "pedidos_personalizados_produto_sgi",
+      "version": "20260814192912"
+    },
+    {
+      "name": "pedidos_personalizados_produto_sgi_integridade",
+      "version": "20260814193108"
+    },
+    {
+      "name": "pedidos_personalizados_produto_sgi_worker_token",
+      "version": "20260814193757"
+    },
+    {
+      "name": "hub_vendas_protocolo_venda",
+      "version": "20260814200856"
+    },
+    {
+      "name": "20260909180000_harden_google_oauth_setup",
+      "version": "20260909180654"
+    },
+    {
+      "name": "pedidos_personalizados_exclusive_sgi_lancamento_posterior",
+      "version": "20260910213417"
+    },
+    {
+      "name": "corrige_version_ambigua_transicao_pedido",
+      "version": "20260911140857"
+    },
+    {
+      "name": "corrige_returning_version_ambigua_transicao_pedido",
+      "version": "20260911141002"
+    },
+    {
+      "name": "corrige_regex_nome_produto_exclusive",
+      "version": "20260911141907"
+    },
+    {
+      "name": "pedidos_personalizados_observacoes",
+      "version": "20260915182215"
+    },
+    {
+      "name": "pedidos_personalizados_observacoes_grants",
+      "version": "20260915182253"
+    },
+    {
+      "name": "recebimento_os_divergencias",
+      "version": "20260917185732"
+    },
+    {
+      "name": "recebimento_problemas_pendentes_recebimento_id_nullable",
+      "version": "20260917194100"
+    },
+    {
+      "name": "recebimentos_correcao_manual_tempo",
+      "version": "20260918124225"
+    },
+    {
+      "name": "recebimento_pausas",
+      "version": "20260918131400"
+    },
+    {
+      "name": "pedidos_personalizados_separa_produtos_dados_comerciais",
+      "version": "20260923133436"
+    },
+    {
+      "name": "pedidos_personalizados_corrige_nome_funcao_dados_comerciais",
+      "version": "20260923133649"
+    },
+    {
+      "name": "pedidos_personalizados_corrige_limite_cores_criacao_moriah",
+      "version": "20260923182055"
+    },
+    {
+      "name": "atendimento_presencial_edicao_responsavel_superadmin",
+      "version": "20261008204356"
+    },
+    {
+      "name": "atendimento_presencial_edicao_expiracao_coerente",
+      "version": "20261008204705"
+    },
+    {
+      "name": "decorisi_base_catalogos",
+      "version": "20261009193901"
+    },
+    {
+      "name": "decorisi_rascunhos_cotacao",
+      "version": "20261009194241"
+    },
+    {
+      "name": "decorisi_referencias_db",
+      "version": "20261009194252"
+    },
+    {
+      "name": "decorisi_vinculos_sgi",
+      "version": "20261009194259"
+    },
+    {
+      "name": "decorisi_anexos_formulario",
+      "version": "20261009194314"
+    },
+    {
+      "name": "decorisi_acesso_teste_controlado",
+      "version": "20261009194626"
+    },
+    {
+      "name": "decorisi_gestao_fluxo",
+      "version": "20261013141811"
+    },
+    {
+      "name": "decorisi_catalogo_xadrezia",
+      "version": "20261013204930"
+    },
+    {
+      "name": "procurar_datas_consultas_localizacao",
+      "version": "20261014154246"
+    },
+    {
+      "name": "decorisi_papel_catalogo_fluxo",
+      "version": "20261014205043"
+    },
+    {
+      "name": "hub_vendas_permissoes_visualizacao_gerenciamento",
+      "version": "20261015201836"
+    },
+    {
+      "name": "p1_entrega2_fonte_20261015185406",
+      "version": "20261016143217"
+    },
+    {
+      "name": "prancheta_refinamento_funcional",
+      "version": "20261016215502"
+    },
+    {
+      "name": "prancheta_cadastro_filtros_normalizacao",
+      "version": "20261019145305"
+    },
+    {
+      "name": "prancheta_motivo_cliente_retira",
+      "version": "20261020130618"
+    },
+    {
+      "name": "prancheta_consultoras_sem_acentos",
+      "version": "20261020135931"
+    },
+    {
+      "name": "prancheta_desfecho_telefone",
+      "version": "20261020155331"
+    },
+    {
+      "name": "prancheta_produtos_pv",
+      "version": "20261020193639"
+    },
+    {
+      "name": "add_atendimento_presencial_fluxo_lojas_module",
+      "version": "20261021130833"
+    },
+    {
+      "name": "prancheta_motivo_funcionario_outros",
+      "version": "20261021140530"
+    },
+    {
+      "name": "atendimento_presencial_resolver_vendas_sgi",
+      "version": "20261021211003"
+    },
+    {
+      "name": "atendimento_presencial_sgi_telefone_escopo_unidades",
+      "version": "20261021211542"
+    },
+    {
+      "name": "atendimento_presencial_sgi_telefone_snapshot",
+      "version": "20261021212454"
+    },
+    {
+      "name": "atendimento_presencial_sgi_historico_compartilhado",
+      "version": "20261022140458"
+    },
+    {
+      "name": "recebimento_upload_xml_seguro",
+      "version": "20261023125155"
+    },
+    {
+      "name": "recebimento_email_anexos",
+      "version": "20261023152859"
+    },
+    {
+      "name": "atendimento_automatico_transferencia_pos_venda",
+      "version": "20261026184551"
+    },
+    {
+      "name": "prancheta_produtos_essenciais",
+      "version": "20261029105543"
+    },
+    {
+      "name": "prancheta_essenciais_edicao_historica",
+      "version": "20261029142655"
+    },
+    {
+      "name": "recebimento_conferir_todos",
+      "version": "20261103125021"
+    },
+    {
+      "name": "prancheta_rascunho_contexto_autorizacao",
+      "version": "20261103203114"
+    },
+    {
+      "name": "prancheta_negociacoes",
+      "version": "20261104174947"
+    },
+    {
+      "name": "prancheta_negociacoes_acl_service",
+      "version": "20261104175130"
+    },
+    {
+      "name": "prancheta_negociacoes_marcador_produto",
+      "version": "20261104181004"
+    },
+    {
+      "name": "prancheta_negociacoes_fluxo_explicito",
+      "version": "20261105141724"
+    },
+    {
+      "name": "prancheta_unica_digital",
+      "version": "20261105141735"
+    },
+    {
+      "name": "promocoes_mes",
+      "version": "20261109175021"
+    },
+    {
+      "name": "recebimento_categorias_decisoes",
+      "version": "20261116170748"
+    },
+    {
+      "name": "recebimentos_correcao_manual_duracao",
+      "version": "20261116200117"
+    },
+    {
+      "name": "promocoes_mes_view",
+      "version": "20261202185125"
+    }
+  ],
+  "auth_settings": [
+    {
+      "name": "statement_timeout",
+      "setting": "120000"
+    }
+  ],
+  "auth_functions": [
+    {
+      "name": "can_resend_invite",
+      "definition": "CREATE OR REPLACE FUNCTION public.can_resend_invite(p_email text)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\nAS $function$\r\nDECLARE\r\n  v_last_sent TIMESTAMPTZ;\r\nBEGIN\r\n  SELECT last_invite_sent_at INTO v_last_sent\r\n  FROM usuarios_permitidos\r\n  WHERE email = LOWER(TRIM(p_email));\r\n  \r\n  -- Se nunca foi enviado, pode enviar\r\n  IF v_last_sent IS NULL THEN\r\n    RETURN TRUE;\r\n  END IF;\r\n  \r\n  -- Se foi enviado há mais de 60 segundos, pode reenviar\r\n  RETURN (NOW() - v_last_sent) > INTERVAL '60 seconds';\r\nEND;\r\n$function$\n"
+    },
+    {
+      "name": "is_comercial_user",
+      "definition": "CREATE OR REPLACE FUNCTION public.is_comercial_user()\n RETURNS boolean\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\r\nDECLARE\r\n  user_email TEXT;\r\n  tem_acesso BOOLEAN;\r\nBEGIN\r\n  user_email := auth.jwt() ->> 'email';\r\n\r\n  IF user_email IS NULL THEN\r\n    RETURN FALSE;\r\n  END IF;\r\n\r\n  -- v1: qualquer usuário ativo no sistema tem acesso ao módulo comercial.\r\n  -- Para restringir futuramente: adicionar filtro de role ou whitelist aqui.\r\n  SELECT EXISTS (\r\n    SELECT 1 FROM usuarios_permitidos\r\n    WHERE LOWER(email) = LOWER(user_email)\r\n      AND ativo = true\r\n  ) INTO tem_acesso;\r\n\r\n  RETURN COALESCE(tem_acesso, FALSE);\r\nEND;\r\n$function$\n"
+    },
+    {
+      "name": "is_matic_user",
+      "definition": "CREATE OR REPLACE FUNCTION public.is_matic_user()\n RETURNS boolean\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\nAS $function$\r\nBEGIN\r\n  RETURN (\r\n    SELECT auth.jwt() ->> 'email' IN (\r\n      '[email omitido]',\r\n      '[email omitido]'\r\n    )\r\n  );\r\nEND;\r\n$function$\n"
+    },
+    {
+      "name": "is_own_record",
+      "definition": "CREATE OR REPLACE FUNCTION public.is_own_record(record_email text)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\nAS $function$\r\nDECLARE\r\n    user_email TEXT;\r\nBEGIN\r\n    user_email := auth.jwt()->>'email';\r\n    \r\n    IF user_email IS NULL THEN\r\n        RETURN FALSE;\r\n    END IF;\r\n    \r\n    RETURN LOWER(user_email) = LOWER(record_email);\r\nEND;\r\n$function$\n"
+    },
+    {
+      "name": "is_superadmin",
+      "definition": "CREATE OR REPLACE FUNCTION public.is_superadmin()\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\nAS $function$\r\nDECLARE\r\n    user_email TEXT;\r\n    is_admin BOOLEAN;\r\nBEGIN\r\n    -- Pega o email do JWT do usuário autenticado\r\n    user_email := auth.jwt()->>'email';\r\n    \r\n    IF user_email IS NULL THEN\r\n        RETURN FALSE;\r\n    END IF;\r\n    \r\n    -- Verifica se é superadmin (SECURITY DEFINER bypassa RLS)\r\n    SELECT EXISTS (\r\n        SELECT 1 FROM usuarios_permitidos\r\n        WHERE LOWER(email) = LOWER(user_email)\r\n        AND role = 'superadmin'\r\n        AND ativo = true\r\n    ) INTO is_admin;\r\n    \r\n    RETURN COALESCE(is_admin, FALSE);\r\nEND;\r\n$function$\n"
+    },
+    {
+      "name": "obter_role_usuario",
+      "definition": "CREATE OR REPLACE FUNCTION public.obter_role_usuario(user_email text)\n RETURNS text\n LANGUAGE plpgsql\n SECURITY DEFINER\nAS $function$\r\nDECLARE\r\n    user_role TEXT;\r\nBEGIN\r\n    SELECT role INTO user_role\r\n    FROM usuarios_permitidos\r\n    WHERE LOWER(email) = LOWER(user_email)\r\n    AND ativo = true;\r\n    \r\n    RETURN user_role;\r\nEND;\r\n$function$\n"
+    },
+    {
+      "name": "pode_acessar_sistema",
+      "definition": "CREATE OR REPLACE FUNCTION public.pode_acessar_sistema(user_email text)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\nAS $function$\r\nDECLARE\r\n    usuario_permitido BOOLEAN;\r\nBEGIN\r\n    SELECT EXISTS (\r\n        SELECT 1 FROM usuarios_permitidos\r\n        WHERE LOWER(email) = LOWER(user_email)\r\n        AND ativo = true\r\n    ) INTO usuario_permitido;\r\n    \r\n    RETURN usuario_permitido;\r\nEND;\r\n$function$\n"
+    },
+    {
+      "name": "validar_superadmin_ativo",
+      "definition": "CREATE OR REPLACE FUNCTION public.validar_superadmin_ativo()\n RETURNS trigger\n LANGUAGE plpgsql\nAS $function$\r\nDECLARE\r\n    superadmin_count INTEGER;\r\nBEGIN\r\n    -- Conta superadmins ativos após a operação\r\n    IF TG_OP = 'DELETE' THEN\r\n        SELECT COUNT(*) INTO superadmin_count\r\n        FROM usuarios_permitidos\r\n        WHERE role = 'superadmin' AND ativo = true AND id != OLD.id;\r\n        \r\n        IF superadmin_count = 0 THEN\r\n            RAISE EXCEPTION 'Não é permitido remover o último superadmin ativo';\r\n        END IF;\r\n        RETURN OLD;\r\n    ELSIF TG_OP = 'UPDATE' THEN\r\n        -- Se está tentando desativar ou mudar role de um superadmin\r\n        IF OLD.role = 'superadmin' AND OLD.ativo = true THEN\r\n            IF NEW.ativo = false OR NEW.role != 'superadmin' THEN\r\n                SELECT COUNT(*) INTO superadmin_count\r\n                FROM usuarios_permitidos\r\n                WHERE role = 'superadmin' AND ativo = true AND id != OLD.id;\r\n                \r\n                IF superadmin_count = 0 THEN\r\n                    RAISE EXCEPTION 'Não é permitido desativar ou alterar o último superadmin ativo';\r\n                END IF;\r\n            END IF;\r\n        END IF;\r\n        \r\n        -- Proteger superadmins iniciais\r\n        IF OLD.email IN ('[email omitido]', '[email omitido]') THEN\r\n            IF NEW.ativo = false THEN\r\n                RAISE EXCEPTION 'Não é permitido desativar os superadmins iniciais';\r\n            END IF;\r\n        END IF;\r\n        \r\n        RETURN NEW;\r\n    END IF;\r\n    \r\n    RETURN NEW;\r\nEND;\r\n$function$\n"
+    }
+  ],
+  "profile_permissions": [
+    {
+      "modulo": "agendamentos",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "atendimento_presencial_clientes",
+      "perfil": "consultora",
+      "permitido": true
+    },
+    {
+      "modulo": "atendimento_presencial_ficha",
+      "perfil": "consultora",
+      "permitido": true
+    },
+    {
+      "modulo": "atendimento_presencial_registros",
+      "perfil": "consultora",
+      "permitido": true
+    },
+    {
+      "modulo": "chamados_finalizados",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "configuracoes_procurar_datas",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "dashboard",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "digisac_finalizacoes_automaticas",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "horarios_agendamentos",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "hub_vendas_gestao",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "hub_vendas_recuperacao",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "inteligencia_comercial",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "pedidos_personalizados_gestao",
+      "perfil": "consultora",
+      "permitido": true
+    },
+    {
+      "modulo": "pedidos_personalizados_novo",
+      "perfil": "consultora",
+      "permitido": true
+    },
+    {
+      "modulo": "pos_venda",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "pos_venda_atendimento_automatico",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "procurar_datas",
+      "perfil": "consultora",
+      "permitido": true
+    },
+    {
+      "modulo": "procurar_datas_auditoria",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "procurar_datas_performance",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "promocoes_mes",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "recebimento",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "superadmin_usuarios",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "agendamentos",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "atendimento_presencial_clientes",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "atendimento_presencial_ficha",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "atendimento_presencial_fluxo_lojas",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "atendimento_presencial_registros",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "chamados_finalizados",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "configuracoes_procurar_datas",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "dashboard",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "digisac_finalizacoes_automaticas",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "horarios_agendamentos",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "hub_vendas_recuperacao",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "inteligencia_comercial",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "pedidos_personalizados_gestao",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "pedidos_personalizados_novo",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "pos_venda",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "pos_venda_atendimento_automatico",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "procurar_datas",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "procurar_datas_auditoria",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "procurar_datas_performance",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "promocoes_mes",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "recebimento",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "superadmin_usuarios",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "agendamentos",
+      "perfil": "pos_venda",
+      "permitido": false
+    },
+    {
+      "modulo": "atendimento_presencial_clientes",
+      "perfil": "pos_venda",
+      "permitido": true
+    },
+    {
+      "modulo": "atendimento_presencial_ficha",
+      "perfil": "pos_venda",
+      "permitido": true
+    },
+    {
+      "modulo": "atendimento_presencial_registros",
+      "perfil": "pos_venda",
+      "permitido": true
+    },
+    {
+      "modulo": "chamados_finalizados",
+      "perfil": "pos_venda",
+      "permitido": false
+    },
+    {
+      "modulo": "configuracoes_procurar_datas",
+      "perfil": "pos_venda",
+      "permitido": true
+    },
+    {
+      "modulo": "dashboard",
+      "perfil": "pos_venda",
+      "permitido": false
+    },
+    {
+      "modulo": "digisac_finalizacoes_automaticas",
+      "perfil": "pos_venda",
+      "permitido": false
+    },
+    {
+      "modulo": "horarios_agendamentos",
+      "perfil": "pos_venda",
+      "permitido": false
+    },
+    {
+      "modulo": "hub_vendas_recuperacao",
+      "perfil": "pos_venda",
+      "permitido": false
+    },
+    {
+      "modulo": "inteligencia_comercial",
+      "perfil": "pos_venda",
+      "permitido": false
+    },
+    {
+      "modulo": "pedidos_personalizados_gestao",
+      "perfil": "pos_venda",
+      "permitido": true
+    },
+    {
+      "modulo": "pedidos_personalizados_novo",
+      "perfil": "pos_venda",
+      "permitido": true
+    },
+    {
+      "modulo": "pos_venda",
+      "perfil": "pos_venda",
+      "permitido": false
+    },
+    {
+      "modulo": "pos_venda_atendimento_automatico",
+      "perfil": "pos_venda",
+      "permitido": true
+    },
+    {
+      "modulo": "procurar_datas",
+      "perfil": "pos_venda",
+      "permitido": true
+    },
+    {
+      "modulo": "procurar_datas_auditoria",
+      "perfil": "pos_venda",
+      "permitido": true
+    },
+    {
+      "modulo": "procurar_datas_performance",
+      "perfil": "pos_venda",
+      "permitido": true
+    },
+    {
+      "modulo": "promocoes_mes",
+      "perfil": "pos_venda",
+      "permitido": false
+    },
+    {
+      "modulo": "recebimento",
+      "perfil": "pos_venda",
+      "permitido": true
+    },
+    {
+      "modulo": "superadmin_usuarios",
+      "perfil": "pos_venda",
+      "permitido": false
+    },
+    {
+      "modulo": "agendamentos",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "atendimento_presencial_clientes",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "atendimento_presencial_ficha",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "atendimento_presencial_fluxo_lojas",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "atendimento_presencial_registros",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "chamados_finalizados",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "configuracoes_procurar_datas",
+      "perfil": "supervisora_loja",
+      "permitido": false
+    },
+    {
+      "modulo": "dashboard",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "digisac_finalizacoes_automaticas",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "horarios_agendamentos",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "hub_vendas_gestao",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "hub_vendas_recuperacao",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "inteligencia_comercial",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "pedidos_personalizados_gestao",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "pedidos_personalizados_novo",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "pos_venda",
+      "perfil": "supervisora_loja",
+      "permitido": false
+    },
+    {
+      "modulo": "pos_venda_atendimento_automatico",
+      "perfil": "supervisora_loja",
+      "permitido": false
+    },
+    {
+      "modulo": "procurar_datas",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "procurar_datas_auditoria",
+      "perfil": "supervisora_loja",
+      "permitido": false
+    },
+    {
+      "modulo": "procurar_datas_performance",
+      "perfil": "supervisora_loja",
+      "permitido": false
+    },
+    {
+      "modulo": "promocoes_mes",
+      "perfil": "supervisora_loja",
+      "permitido": false
+    },
+    {
+      "modulo": "recebimento",
+      "perfil": "supervisora_loja",
+      "permitido": false
+    },
+    {
+      "modulo": "superadmin_usuarios",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    }
+  ]
+}

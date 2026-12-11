@@ -1,0 +1,184 @@
+{
+  "projeto": "lwsahhiivxewvwlctppx",
+  "destino": "DEV",
+  "estado": "MIGRATION_DEV_APLICADA_ENSAIO_NATIVO_ROLLBACK_E_LIMPEZA_APROVADOS",
+  "source": "609c2f671",
+  "origin": "6b4c9b86fff909ab4f912ca676bc50b152b56eed",
+  "migration": {
+    "file": "supabase/migrations/20261210070104_usuarios_role_status_search_path_compativel.sql",
+    "sha256GitLF": "316c9c28a9afb2325f5dd5c90a6be9b3cbc099e178f347a972b02d9e37d632ec",
+    "remoteVersion": "20261210071635",
+    "nome": "usuarios_role_status_search_path_compativel",
+    "applied": true
+  },
+  "qaLocal": {
+    "sql": 37,
+    "failed": 0,
+    "skipped": 0,
+    "engine": "PostgreSQL17.5/PGlite0.3.16",
+    "typescriptEscopado": 0,
+    "lintErrors": 0,
+    "lintWarnings": 0,
+    "peer": "Comercial RO sem achados concretos; testes por Pedidos"
+  },
+  "before": {
+    "executor": "postgres",
+    "missing_required_columns": 0,
+    "sgi_defs_hash": "f51ea4d5a004948043fdddd9995a5d20",
+    "users_state_hash": "219f9320d25fb2ae027fdfd25ef4ef91",
+    "trigger_before": {
+      "acl": [
+        "postgres=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "md5LF": "7f21b1710398c002836514ea8bf0e253",
+      "config": [
+        "search_path=public, extensions, pg_temp"
+      ],
+      "md5Raw": "aff95ab19bc20a3a7f05d317f46585aa",
+      "definer": false
+    },
+    "profile_grants": 0,
+    "user_grants": 0,
+    "nonlegacy_modes": 0,
+    "history_before": 0
+  },
+  "after": {
+    "functions": [
+      {
+        "acl": [
+          "postgres=X/postgres",
+          "service_role=X/postgres"
+        ],
+        "md5LF": "acd537ccd866a2e3250bd924c3022e7b",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "invoker": true,
+        "signature": "alterar_role_usuario_legado(uuid,text,uuid,text,text,text)",
+        "anonExecute": false,
+        "authExecute": false,
+        "serviceExecute": true
+      },
+      {
+        "acl": [
+          "postgres=X/postgres",
+          "service_role=X/postgres"
+        ],
+        "md5LF": "7f2bc1e4bdf8d5b1610a77b7489733c5",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "invoker": true,
+        "signature": "alterar_status_usuario_legado(uuid,text,uuid,boolean,text,text)",
+        "anonExecute": false,
+        "authExecute": false,
+        "serviceExecute": true
+      }
+    ],
+    "trigger_after": {
+      "acl": [
+        "postgres=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "md5LF": "7f21b1710398c002836514ea8bf0e253",
+      "config": [
+        "search_path=public, extensions, pg_temp"
+      ],
+      "md5Raw": "aff95ab19bc20a3a7f05d317f46585aa",
+      "definer": false
+    },
+    "sgi_defs_hash": "f51ea4d5a004948043fdddd9995a5d20",
+    "users_state_hash": "219f9320d25fb2ae027fdfd25ef4ef91",
+    "history": [
+      {
+        "name": "usuarios_role_status_search_path_compativel",
+        "version": "20261210071635"
+      }
+    ],
+    "profile_grants": 0,
+    "user_grants": 0,
+    "nonlegacy_modes": 0
+  },
+  "ensaiosNativos": {
+    "estado": "APROVADO_DEV_POSTGRES17_12",
+    "authCriados": 0,
+    "usuariosSinteticosSomenteTransacao": 3,
+    "escritasConfirmadasNoBloco": 2,
+    "auditoriasConfirmadasNoBloco": 2,
+    "efetivoRole": "service_role",
+    "sentinelaSubtransacao": "P0268",
+    "rollbackSubtransacao": true,
+    "rollbackTotal": true,
+    "negativaAtorUser42501": true,
+    "negativasExecucaoAnon": 2,
+    "negativasExecucaoAuthenticated": 2,
+    "cleanupIndependente": {
+      "users_ids": 0,
+      "users_emails": 0,
+      "audit_scope": 0,
+      "anon_set_viavel": true,
+      "authenticated_set_viavel": true
+    },
+    "after": {
+      "sgi_defs_hash": "f51ea4d5a004948043fdddd9995a5d20",
+      "users_state_hash": "219f9320d25fb2ae027fdfd25ef4ef91",
+      "trigger_after": {
+        "acl": [
+          "postgres=X/postgres",
+          "service_role=X/postgres"
+        ],
+        "md5LF": "7f21b1710398c002836514ea8bf0e253",
+        "config": [
+          "search_path=public, extensions, pg_temp"
+        ],
+        "md5Raw": "aff95ab19bc20a3a7f05d317f46585aa",
+        "definer": false
+      },
+      "profile_grants": 0,
+      "user_grants": 0,
+      "nonlegacy_modes": 0
+    },
+    "fontePrincipal": {
+      "path": "C:/Users/lebeb/.codex/worktrees/lebebe-role-status-path-d026/le-bebe/.env.role-status-path-qa/dev-native/01-ensaio-rollback.sql",
+      "sha256": "60ea4f134bfbdf59db97e5c4a48c13a29b4f9927e56a2ecd14fa915600b6d2d3"
+    },
+    "falhaAnteriorPreservada": {
+      "codigo": "42601",
+      "etapa": "DO preflight, antes dos inserts",
+      "sha256Original": "dbae9d92d937b59993a7329752fe1a6e1daef1ac90517794194be331217cd3c2",
+      "cleanupIndependenteZero": true,
+      "correcao": "Somente parenteses ao redor do CASE no IF; nenhum guard removido ou migration editada."
+    },
+    "limites": [
+      "Asserts de2operacoes/2auditorias executados dentro da transacao depois totalmente revertida.",
+      "Nao e AuthHTTP/JWT real ou concorrencia multi-sessao.",
+      "UltimoSA/protegidos/tempHostil/falhaAudit injetada cobertos na fixture local37; nenhum trigger de teste criado emDEV."
+    ]
+  },
+  "prod": {
+    "applied": false,
+    "published": false,
+    "triggerAlterado": false
+  },
+  "sgiFormula": "md5(string_agg(pg_get_functiondef(p.oid), E'\\n' order by n.nspname,p.proname,p.oid)); schema like sgi% OR proname ilike %sgi%; nova formula antes/depois, nao comparar com45cc/Cprod",
+  "limites": [
+    "Migration antiga D025 intacta, sem replay/reset/repair.",
+    "Somente configuracao das novas RPCs; nenhum trigger, tabela, policy, usuario real ou grant funcional alterado.",
+    "PGlite nao prova executor/defaultACL/concorrencia nativos; guards e pos-check confirmaram metadados DEV.",
+    "Rollback pretendido app antigo com RPCs aditivas inertes; nenhum DROP/restore."
+  ],
+  "qaRootPosterior": {
+    "source": "c1192ef01",
+    "sqlPass": 37,
+    "fail": 0,
+    "skip": 0,
+    "lintExit": 0,
+    "sqlRawSHA256": "362159a5c64462e71b2d47e50a862a09650717339cff74efdd146ae9db43dd46",
+    "sqlGitNormalizedLFSHA256": "316c9c28a9afb2325f5dd5c90a6be9b3cbc099e178f347a972b02d9e37d632ec",
+    "correcaoTeste": "Normalizar somente EOL da entrada nova assim como canônica antiga, reproduz blobsGitLF usadosDEV/Prod. Não alterou migration/guards ou número de casos.",
+    "falhaSetupExternoPreservada": "A7ignored primeira37pass/1fail era comparação de prosrcCRLF comLF; fix fixtureGitLF resultou38/0 incluindo leaveadditive."
+  }
+}

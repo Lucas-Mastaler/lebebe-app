@@ -21,6 +21,8 @@ interface ModalObservacoesProps {
   onOpenChange: (v: boolean) => void
   numeroLancamento: string
   clienteNome: string | null
+  podeCriar?: boolean
+  podeExcluir?: boolean
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -37,9 +39,11 @@ function formatDt(iso: string) {
 function ObsItem({
   obs,
   onDelete,
+  podeExcluir = true,
 }: {
   obs: Observacao
   onDelete: (id: string) => void
+  podeExcluir?: boolean
 }) {
   const [confirmar, setConfirmar] = useState(false)
   const [erroExclusao, setErroExclusao] = useState<string | null>(null)
@@ -50,6 +54,7 @@ function ObsItem({
   const deleting = excluir.loading
 
   async function handleDelete() {
+    if (!podeExcluir) return
     setErroExclusao(null)
     try { await excluir.run() }
     catch (error) {
@@ -67,7 +72,7 @@ function ObsItem({
         </p>
         {erroExclusao && <Alert tone="danger">{erroExclusao}</Alert>}
       </div>
-      <Button
+      {podeExcluir && <Button
         variant="ghost"
         size="icon"
         className="opacity-0 group-hover:opacity-100 text-red-400 hover:text-red-600 shrink-0"
@@ -76,7 +81,7 @@ function ObsItem({
         title="Excluir"
       >
         {deleting ? <Spinner size={16} label="Excluindo" /> : <Trash2 className="w-3 h-3" />}
-      </Button>
+      </Button>}
       <ConfirmDialog open={confirmar} onOpenChange={value => { if (!deleting) setConfirmar(value) }}
         title="Excluir observação?" description="Esta observação será excluída permanentemente."
         confirmLabel="Excluir" loading={deleting} onConfirm={() => { void handleDelete() }} />
@@ -91,6 +96,8 @@ export function ModalObservacoes({
   onOpenChange,
   numeroLancamento,
   clienteNome,
+  podeCriar = true,
+  podeExcluir = true,
 }: ModalObservacoesProps) {
   const [obs, setObs] = useState<Observacao[]>([])
   const [obsCliente, setObsCliente] = useState<Observacao[]>([])
@@ -120,7 +127,7 @@ export function ModalObservacoes({
   }, [open, carregar])
 
   async function handleSalvar() {
-    if (!texto.trim()) return
+    if (!podeCriar || !texto.trim()) return
     setSaving(true)
     setErro(null)
     try {
@@ -157,7 +164,7 @@ export function ModalObservacoes({
 
         <DialogBody className="space-y-4">
           {/* Nova observação */}
-          <div className="space-y-2">
+          {podeCriar && <div className="space-y-2">
             <Textarea
               className="resize-none"
               rows={3}
@@ -178,7 +185,7 @@ export function ModalObservacoes({
               {saving ? <Spinner size={16} label="Salvando" /> : <MessageSquarePlus className="w-3 h-3" />}
               Salvar observação
             </Button>
-          </div>
+          </div>}
 
           {/* Observações deste lançamento */}
           <div>
@@ -193,7 +200,7 @@ export function ModalObservacoes({
               <p className="text-xs text-slate-400 italic">Nenhuma observação ainda.</p>
             ) : (
               <div className="space-y-2">
-                {obs.map((o) => <ObsItem key={o.id} obs={o} onDelete={handleDelete} />)}
+                {obs.map((o) => <ObsItem key={o.id} obs={o} onDelete={handleDelete} podeExcluir={podeExcluir} />)}
               </div>
             )}
           </div>

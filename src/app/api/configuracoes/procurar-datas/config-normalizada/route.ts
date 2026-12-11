@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { requireModuleAccess } from '@/lib/auth/module-access'
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor'
 import { buscarConfiguracoesProcurarDatas } from '@/lib/procurar-datas/config-service'
 
 export const runtime = 'nodejs'
@@ -26,6 +27,8 @@ export async function GET() {
     if (!auth.ok) {
       return auth.response
     }
+    const negada = await exigirCapacidade(auth, 'configuracoes_procurar_datas.visualizar')
+    if (negada) return negada
 
     // 1. Buscar e normalizar configurações
     const resultado = await buscarConfiguracoesProcurarDatas()

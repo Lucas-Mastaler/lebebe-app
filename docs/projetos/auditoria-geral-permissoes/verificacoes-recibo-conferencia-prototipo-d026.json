@@ -1,0 +1,128 @@
+{
+  "source": "87f53b9e20bfe5b69875fe962d11306b58c44238",
+  "originCommit": "f6b017194a846efb4bddb10498bd451fa37e5c2d",
+  "integratedCommit": "87f53b9e2",
+  "scope": "prototipo apenas PGlite descartavel, sem migration/consumidor/transporte Auth real",
+  "passed": 53,
+  "failed": 0,
+  "engine": {
+    "version": "PostgreSQL 17.5 on aarch64-unknown-linux-gnu, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.74 (1092ec30a3fb1d46b1782ff1b4db5094d3d06ae5), 32-bit",
+    "number": "170005"
+  },
+  "runtime": "C:/workspace/permissoes-pg17-d026/runtime/package/dist/index.js",
+  "legacyBodyMd5": "8f1deb18dcc24b6876a6eee2f3a3df4b",
+  "legacyFunctionUnchanged": true,
+  "sourceHashes": {
+    "base": "80ad10200903252418ebce45868e85ddaecd5967fda542f6f2ba979e7fe5fadc",
+    "prototype": "189036f71fe6e42e4279bdc25fbbc93b5a77a448a1f7c5c4692256c1ff9f3e7a"
+  },
+  "files": [
+    {
+      "path": "scripts/permissoes/ensaiar-continuidade-recebimento.mjs",
+      "sha256GitLF": "76a014ad81663e321db2875c7df612a1cac24147618950ba221c3116a9d5df66"
+    },
+    {
+      "path": "scripts/permissoes/sql/continuidade-recebimento-dev/base-sintetica.sql",
+      "sha256GitLF": "80ad10200903252418ebce45868e85ddaecd5967fda542f6f2ba979e7fe5fadc"
+    },
+    {
+      "path": "scripts/permissoes/sql/continuidade-recebimento-dev/prototipo.sql",
+      "sha256GitLF": "189036f71fe6e42e4279bdc25fbbc93b5a77a448a1f7c5c4692256c1ff9f3e7a"
+    }
+  ],
+  "caseNames": [
+    "wrapper INVOKER preserva efeito/retorno da RPC e cria recibo+audit",
+    "delta -1 preservado sem alterar calculos",
+    "replay mesmo comando retorna resultado sem repetir delta/instante",
+    "resposta perdida reconciliada mesmo fora da janela sem novo inicio",
+    "mesma chave com delta conflitante reverte sem segundo efeito",
+    "own JWT pair rejeita {\"sub\":\"00000000-0000-4000-8000-000000000010\"}",
+    "own JWT pair rejeita {\"session_id\":\"00000000-0000-4000-8000-000000000011\"}",
+    "own JWT pair rejeita {\"session_id\":\"invalido\"}",
+    "own JWT pair rejeita {\"sub\":\"invalido\"}",
+    "own JWT pair rejeita {\"exp\":0}",
+    "own JWT pair rejeita {\"exp\":1.5}",
+    "own JWT pair rejeita {\"exp\":\"2000000000\"}",
+    "own JWT pair rejeita {\"role\":\"service_role\"}",
+    "auth.uid singular diverge de jwt.sub: nega",
+    "claim singular/plural ambiguos negam mesmo com sub igual",
+    "claims iguais nas duas GUCs mantem binding",
+    "claims ausentes ou JSON invalido falham fechadas",
+    "exp no instante exato de aceite ja nega",
+    "email/metadata do JWT nao trocam ator publico autenticado",
+    "sessao ausente nao cria recibo",
+    "sessao outro_usuario nao cria recibo",
+    "sessao not_after nao cria recibo",
+    "outro ator/sessao nao herda replay",
+    "mesmo usuario em outra sessao nao herda replay",
+    "chave de outro recebimento nao transfere etapa/entidade",
+    "usuario ausente/inativo nao e criado por inferencia",
+    "perfil ausente/inativo nao e criado por inferencia",
+    "vinculo ausente/inativo nao e criado por inferencia",
+    "whitelist/RLS negada mantem dominio e ledger intactos",
+    "fluxo fechado nao autoriza inicio",
+    "item de outro recebimento nao autoriza",
+    "limite exclusivo da janela nao aceita comando novo",
+    "relogio avanca entre preleitura e efeito: nao e teste de concorrencia nativa",
+    "GUC comando sozinho nao e prova",
+    "write direto no ledger e no audit sao negados",
+    "helper escritor nao possui EXECUTE para chamada direta",
+    "no-op0 no wrapper ou DML marcado nao recebe recibo",
+    "uma chave nao representa dois efeitos em volumes diferentes",
+    "linhagem/configuracao marcada nao pode ser forjada",
+    "INSERT real OLD=0 +1 consistente pode ser testemunhado, sem provar wrapper",
+    "DML marcado sem agregado consistente reverte dominio/recibo/audit",
+    "falha no sink audit reverte delta e recibo",
+    "falha no ledger reverte dominio sem audit",
+    "limites originais do delta permanecem sem recibo em falha",
+    "delta nao inventa validacao de configuracao que o canonico so aplica em conferir-todos",
+    "historico nao admite UPDATE/DELETE nem pelo owner ordinario",
+    "logout/remocao Auth nao bloqueia nem apaga recibo historico",
+    "leave-additive: RPC antiga funciona sem marcador e nao cria contexto",
+    "whitelisted sem cadastro publico conserva caminho antigo, nao ganha recibo",
+    "remocao do dominio antigo deixa historico aditivo retido",
+    "schema privado nao concede SELECT Auth nem escrita de ledger",
+    "anon/service nao recebem o novo wrapper",
+    "UTC/BRT aceito e historico nao mudam pelo timezone da conexao"
+  ],
+  "peer": {
+    "agent": "pedidos_atendimento",
+    "readOnly": true,
+    "blockingFindings": 0,
+    "notExecution": true
+  },
+  "root": {
+    "executed": true,
+    "passed": 53,
+    "failed": 0,
+    "log": ".env.continuidade-recebimento-root.log",
+    "proofIgnored": ".env.continuidade-recebimento-proof.json",
+    "proofSha256": "6d237e4c0d30c86f64cf2d5daa46436164374f1686801e9e12044f236714ef82"
+  },
+  "externalNotProven": [
+    "JWT assinatura/issuer/audience/ambiente e gateway servidor",
+    "getUser fresco e transporte preso ao mesmo JWT",
+    "whitelist real e gates modulo/capacidade/unidade/autoria/prazo HTTP",
+    "Auth refresh/inactivity/single-session e atomicidade com logout real",
+    "concorrencia nativa de duas sessoes: PGlite usa uma conexao",
+    "schema completo de PROD/DEV: fixture minima, sem provedores",
+    "trigger LAB nao prova que o DML chamou o wrapper; GUC so identifica comando",
+    "origem inicial apenas perfil; ampliacoes/retomada entre sessoes/dias nao implementadas",
+    "owner PGlite postgres superuser; destino real postgres BYPASSRLS nao-super conferido Root"
+  ],
+  "noNativeDDL": true,
+  "noNativeAuth": true,
+  "noConsumer": true,
+  "noPublication": true,
+  "nativeMetadataRoot": {
+    "dev": "lwsahhiivxewvwlctppx",
+    "prod": "phsoawbdvhurroryfnok",
+    "relationsConfirmed": 14,
+    "uidMd5LF": "cdef18c69c4f4cbbced2eaf81e628b49",
+    "jwtMd5LF": "2db09c3fc855ba90e71d3ae28cfadae3",
+    "serviceAuthSelect": false,
+    "rpcServiceExecDev": false,
+    "rpcServiceExecProd": true
+  },
+  "separateFromGeneral6395": true
+}

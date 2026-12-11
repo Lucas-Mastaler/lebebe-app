@@ -1,6 +1,8 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { Alert, Button } from '@/components/design-system'
+import { carregarListaAdministrativa } from '@/lib/superadmin/carregar-lista'
 import type { TipoJanelaPerfil } from '@/types/supabase'
 
 // ---------------------------------------------------------------------------
@@ -49,6 +51,11 @@ export default function PerfilEditor() {
   // --- selecao de perfil ---
   const [perfis, setPerfis] = useState<PerfilResumido[]>([])
   const [perfilId, setPerfilId] = useState<string>('')
+  const selecao = useRef({ id: '', revisao: 0 })
+  const [erroCatalogo, setErroCatalogo] = useState(false)
+  const [carregandoCatalogo, setCarregandoCatalogo] = useState(true)
+  const [permissoesConfirmadas, setPermissoesConfirmadas] = useState<string | null>(null)
+  const [janelasConfirmadas, setJanelasConfirmadas] = useState<string | null>(null)
   const [perfilAtual, setPerfilAtual] = useState<PerfilResumido | null>(null)
 
   // --- permissoes ---
@@ -57,6 +64,8 @@ export default function PerfilEditor() {
   const [loadingPerm, setLoadingPerm] = useState(false)
   const [salvandoPerm, setSalvandoPerm] = useState(false)
   const [msgPerm, setMsgPerm] = useState<{ tipo: 'ok' | 'erro'; texto: string } | null>(null)
+  const [revisaoPerm, setRevisaoPerm] = useState<string | null>(null)
+  const [conflitoPerm, setConflitoPerm] = useState(false)
 
   // --- janelas ---
   const [janelasEdit, setJanelasEdit] = useState<JanelaEditorLocal[]>([])
@@ -64,16 +73,31 @@ export default function PerfilEditor() {
   const [salvandoJanelas, setSalvandoJanelas] = useState(false)
   const [msgJanelas, setMsgJanelas] = useState<{ tipo: 'ok' | 'erro'; texto: string } | null>(null)
   const [errosJanelas, setErrosJanelas] = useState<Partial<Record<TipoJanelaPerfil, string>>>({})
+  const [revisaoJanelas, setRevisaoJanelas] = useState<string | null>(null)
+  const [conflitoJanelas, setConflitoJanelas] = useState(false)
 
-  // --- carrega lista de perfis ativos ---
-  useEffect(() => {
-    fetch('/api/superadmin/perfis')
-      .then((r) => r.json())
-      .then((d) => {
-        if (d.ok) setPerfis(d.perfis)
-      })
-      .catch(() => {})
-  }, [])
+  async function carregarPerfis() {
+    setCarregandoCatalogo(true)
+    setErroCatalogo(false)
+    try { setPerfis(await carregarListaAdministrativa<PerfilResumido>('/api/superadmin/perfis', 'perfis')) }
+    catch { setErroCatalogo(true) }
+    finally { setCarregandoCatalogo(false) }
+  }
+  useEffect(() => { void carregarPerfis() }, [])
+
+  function selecionarPerfil(id: string) {
+    selecao.current = { id, revisao: selecao.current.revisao + 1 }
+    setPermissoesConfirmadas(null)
+    setJanelasConfirmadas(null)
+    setRevisaoPerm(null)
+    setRevisaoJanelas(null)
+    setConflitoPerm(false)
+    setConflitoJanelas(false)
+    setPermissoes([])
+    setPermissoesEdit([])
+    setJanelasEdit([])
+    setPerfilId(id)
+  }
 
   // --- ao trocar perfil, carrega permissoes e janelas ---
   useEffect(() => {
@@ -93,32 +117,50 @@ export default function PerfilEditor() {
   }, [perfilId, perfis])
 
   async function loadPermissoes(id: string) {
+    const revisao = selecao.current.revisao
+    const atual = () => selecao.current.id === id && selecao.current.revisao === revisao
+    if (!atual()) return
+    setPermissoesConfirmadas(null)
+    setRevisaoPerm(null)
+    setConflitoPerm(false)
     setLoadingPerm(true)
     setMsgPerm(null)
     try {
       const res = await fetch(`/api/superadmin/perfis/${id}/permissoes`)
       const data = await res.json()
-      if (data.ok) {
+      if (!atual()) return
+      if (res.ok && data.ok && Array.isArray(data.permissoes) && typeof data.revisao === 'string' && /^[a-f0-9]{64}$/.test(data.revisao)) {
+        setPermissoesConfirmadas(id)
+        setRevisaoPerm(data.revisao)
         setPermissoes(data.permissoes)
         setPermissoesEdit(data.permissoes.map((p: PermissaoModulo) => ({ ...p })))
       } else {
         setMsgPerm({ tipo: 'erro', texto: data.message || 'Erro ao carregar permissões' })
       }
     } catch {
-      setMsgPerm({ tipo: 'erro', texto: 'Erro ao carregar permissões' })
+      if (atual()) setMsgPerm({ tipo: 'erro', texto: 'Erro ao carregar permissões' })
     } finally {
-      setLoadingPerm(false)
+      if (atual()) setLoadingPerm(false)
     }
   }
 
   async function loadJanelas(id: string) {
+    const revisao = selecao.current.revisao
+    const atual = () => selecao.current.id === id && selecao.current.revisao === revisao
+    if (!atual()) return
+    setJanelasConfirmadas(null)
+    setRevisaoJanelas(null)
+    setConflitoJanelas(false)
     setLoadingJanelas(true)
     setMsgJanelas(null)
     setErrosJanelas({})
     try {
       const res = await fetch(`/api/superadmin/perfis/${id}/janelas`)
       const data = await res.json()
-      if (data.ok) {
+      if (!atual()) return
+      if (res.ok && data.ok && Array.isArray(data.janelas) && typeof data.revisao === 'string' && /^[a-f0-9]{64}$/.test(data.revisao)) {
+        setJanelasConfirmadas(id)
+        setRevisaoJanelas(data.revisao)
         const editaveis: JanelaEditorLocal[] = TIPOS_JANELA.map((tipo) => {
           const janela = (data.janelas as { tipo: TipoJanelaPerfil; ativo: boolean; horaInicio: string | null; horaFim: string | null }[]).find(
             (j) => j.tipo === tipo
@@ -135,9 +177,9 @@ export default function PerfilEditor() {
         setMsgJanelas({ tipo: 'erro', texto: data.message || 'Erro ao carregar janelas' })
       }
     } catch {
-      setMsgJanelas({ tipo: 'erro', texto: 'Erro ao carregar janelas' })
+      if (atual()) setMsgJanelas({ tipo: 'erro', texto: 'Erro ao carregar janelas' })
     } finally {
-      setLoadingJanelas(false)
+      if (atual()) setLoadingJanelas(false)
     }
   }
 
@@ -145,11 +187,12 @@ export default function PerfilEditor() {
     setPermissoesEdit((prev) =>
       prev.map((p) => (p.moduloId === moduloId ? { ...p, permitido: !p.permitido } : p))
     )
-    setMsgPerm(null)
+    if (!conflitoPerm) setMsgPerm(null)
   }
 
   async function salvarPermissoes() {
-    if (!perfilId || salvandoPerm) return
+    if (!perfilId || salvandoPerm || permissoesConfirmadas !== perfilId || erroCatalogo || !revisaoPerm || conflitoPerm) return
+    const selecaoSalva = selecao.current
     setSalvandoPerm(true)
     setMsgPerm(null)
     try {
@@ -157,6 +200,7 @@ export default function PerfilEditor() {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          revisaoEsperada: revisaoPerm,
           permissoes: permissoesEdit.map((p) => ({
             moduloId: p.moduloId,
             permitido: p.permitido,
@@ -164,14 +208,16 @@ export default function PerfilEditor() {
         }),
       })
       const data = await res.json()
-      if (res.ok) {
+      if (selecao.current !== selecaoSalva) return
+      if (res.status === 409) setConflitoPerm(true)
+      if (res.ok && data.ok) {
         setMsgPerm({ tipo: 'ok', texto: 'Permissões salvas com sucesso.' })
         await loadPermissoes(perfilId)
       } else {
         setMsgPerm({ tipo: 'erro', texto: data.message || 'Erro ao salvar permissões' })
       }
     } catch {
-      setMsgPerm({ tipo: 'erro', texto: 'Erro ao salvar permissões' })
+      if (selecao.current === selecaoSalva) setMsgPerm({ tipo: 'erro', texto: 'Erro ao salvar permissões' })
     } finally {
       setSalvandoPerm(false)
     }
@@ -186,7 +232,7 @@ export default function PerfilEditor() {
       delete next[tipo]
       return next
     })
-    setMsgJanelas(null)
+    if (!conflitoJanelas) setMsgJanelas(null)
   }
 
   function validarJanelas(): boolean {
@@ -207,8 +253,9 @@ export default function PerfilEditor() {
   }
 
   async function salvarJanelas() {
-    if (!perfilId || salvandoJanelas) return
+    if (!perfilId || salvandoJanelas || janelasConfirmadas !== perfilId || erroCatalogo || !revisaoJanelas || conflitoJanelas) return
     if (!validarJanelas()) return
+    const selecaoSalva = selecao.current
     setSalvandoJanelas(true)
     setMsgJanelas(null)
     try {
@@ -216,6 +263,7 @@ export default function PerfilEditor() {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          revisaoEsperada: revisaoJanelas,
           janelas: janelasEdit.map((j) => ({
             tipo: j.tipo,
             ativo: j.ativo,
@@ -226,14 +274,16 @@ export default function PerfilEditor() {
         }),
       })
       const data = await res.json()
-      if (res.ok) {
+      if (selecao.current !== selecaoSalva) return
+      if (res.status === 409) setConflitoJanelas(true)
+      if (res.ok && data.ok) {
         setMsgJanelas({ tipo: 'ok', texto: 'Janelas salvas com sucesso.' })
         await loadJanelas(perfilId)
       } else {
         setMsgJanelas({ tipo: 'erro', texto: data.message || 'Erro ao salvar janelas' })
       }
     } catch {
-      setMsgJanelas({ tipo: 'erro', texto: 'Erro ao salvar janelas' })
+      if (selecao.current === selecaoSalva) setMsgJanelas({ tipo: 'erro', texto: 'Erro ao salvar janelas' })
     } finally {
       setSalvandoJanelas(false)
     }
@@ -265,6 +315,7 @@ export default function PerfilEditor() {
   return (
     <div className="space-y-6">
 
+      {erroCatalogo && <Alert tone="danger">Não foi possível carregar os perfis. <Button variant="secondary" size="sm" onClick={() => void carregarPerfis()} disabled={carregandoCatalogo}>Tentar novamente</Button></Alert>}
       {/* Seletor de perfil */}
       <div className="bg-white rounded-lg shadow p-6">
         <h2 className="text-xl font-semibold mb-4">Perfis de Acesso</h2>
@@ -274,7 +325,8 @@ export default function PerfilEditor() {
           </label>
           <select
             value={perfilId}
-            onChange={(e) => setPerfilId(e.target.value)}
+            onChange={(e) => selecionarPerfil(e.target.value)}
+            disabled={carregandoCatalogo || erroCatalogo || salvandoPerm || salvandoJanelas}
             className="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none min-w-[200px]"
           >
             <option value="">— escolha um perfil —</option>
@@ -360,12 +412,14 @@ export default function PerfilEditor() {
                   : 'bg-red-50 border border-red-200 text-red-700'
               }`}>
                 {msgPerm.texto}
+                {conflitoPerm && <Button variant="secondary" size="sm" onClick={() => void loadPermissoes(perfilId)}>Recarregar e descartar alterações</Button>}
+                {msgPerm.tipo === 'erro' && permissoesConfirmadas !== perfilId && <Button variant="secondary" size="sm" onClick={() => void loadPermissoes(perfilId)}>Tentar novamente</Button>}
               </div>
             )}
 
             <button
               onClick={salvarPermissoes}
-              disabled={salvandoPerm || loadingPerm || permissoesEdit.length === 0}
+              disabled={salvandoPerm || loadingPerm || permissoesEdit.length === 0 || permissoesConfirmadas !== perfilId || erroCatalogo || !revisaoPerm || conflitoPerm}
               className="mt-auto self-end px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
             >
               {salvandoPerm && (
@@ -464,12 +518,14 @@ export default function PerfilEditor() {
                   : 'bg-red-50 border border-red-200 text-red-700'
               }`}>
                 {msgJanelas.texto}
+                {conflitoJanelas && <Button variant="secondary" size="sm" onClick={() => void loadJanelas(perfilId)}>Recarregar e descartar alterações</Button>}
+                {msgJanelas.tipo === 'erro' && janelasConfirmadas !== perfilId && <Button variant="secondary" size="sm" onClick={() => void loadJanelas(perfilId)}>Tentar novamente</Button>}
               </div>
             )}
 
             <button
               onClick={salvarJanelas}
-              disabled={salvandoJanelas || loadingJanelas || janelasEdit.length === 0}
+              disabled={salvandoJanelas || loadingJanelas || janelasEdit.length === 0 || janelasConfirmadas !== perfilId || erroCatalogo || !revisaoJanelas || conflitoJanelas}
               className="mt-auto self-end px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
             >
               {salvandoJanelas && (

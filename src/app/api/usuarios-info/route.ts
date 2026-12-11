@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAuthenticatedUser } from '@/lib/auth/api-auth';
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor';
 import { createServiceClient } from '@/lib/supabase/service';
 
 export const runtime = 'nodejs';
@@ -12,6 +13,8 @@ export async function GET(request: NextRequest) {
       requireActive: true,
     });
     if (!auth.ok) return auth.response;
+    const negada = await exigirCapacidade(auth, 'chamados_finalizados.visualizar');
+    if (negada) return negada;
 
     const contactIdsParam = request.nextUrl.searchParams.get('contactIds');
     if (!contactIdsParam) {
@@ -55,6 +58,10 @@ export async function POST(request: NextRequest) {
       requireActive: true,
     });
     if (!auth.ok) return auth.response;
+    const negada = await exigirCapacidade(auth, 'chamados_finalizados.visualizar');
+    if (negada) return negada;
+    const edicaoNegada = await exigirCapacidade(auth, 'chamados_finalizados.observacoes_editar');
+    if (edicaoNegada) return edicaoNegada;
 
     const body = await request.json();
     const { contactId, observacao } = body || {};

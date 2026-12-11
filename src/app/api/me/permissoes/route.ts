@@ -1,6 +1,7 @@
 import { createServiceClient } from '@/lib/supabase/service'
 import { requireAuthenticatedUser } from '@/lib/auth/api-auth'
 import { NextResponse } from 'next/server'
+import { projetarCapacidades } from '@/lib/auth/permissoes/migracao-servidor'
 import { incluirVisualizacaoQuandoHaGerenciamentoHubVendas } from '@/lib/auth/modulos-app'
 import type {
   AppModulo,
@@ -130,7 +131,8 @@ export async function GET() {
         acessoTotal: true,
       }
 
-      return NextResponse.json(resposta)
+      const funcionais = await projetarCapacidades(auth,resposta.chavesPermitidas)
+      return NextResponse.json({ ...resposta, ...funcionais }, { headers: { 'Cache-Control':'no-store' } })
     }
 
     // Buscar perfil, exceções individuais e janelas em paralelo
@@ -322,7 +324,8 @@ export async function GET() {
       acessoTotal: false,
     }
 
-    return NextResponse.json(resposta)
+    const funcionais = await projetarCapacidades(auth,resposta.chavesPermitidas)
+    return NextResponse.json({ ...resposta, ...funcionais }, { headers: { 'Cache-Control':'no-store' } })
 
   } catch (error) {
     console.error('[ME PERMISSOES] Erro geral:', error)

@@ -1,3 +1,4 @@
+import { exigirCapacidade, gatesConsulta } from '@/lib/auth/permissoes/migracao-servidor'
 import { PRODUTOS_V2_HABILITADOS } from '@/lib/atendimento-presencial/produtos-config'
 import { resolverVendasSgi } from '@/lib/atendimento-presencial/vendas-sgi'
 import { NextResponse } from 'next/server'
@@ -121,6 +122,12 @@ async function carregarContextoRegistros(somenteLeitura = false) {
     role: auth.allowedUser.role as 'user' | 'superadmin',
   })
   if (!windowAccess.ok) return { ok: false as const, response: jsonErro('Fora da janela de acesso', 403) }
+
+  if (!somenteLeitura) {
+    const negado = await exigirCapacidade(auth, 'atendimento_presencial.registros_editar', gatesConsulta(true), { modulo: 'atendimento_presencial_registros', rota: '/atendimento-presencial/registros' })
+    if (negado) return { ok: false as const, response: negado }
+  }
+
 
   const supabase = createServiceClient()
   const perfil = await carregarPerfilAtendimento(supabase, auth.allowedUser)

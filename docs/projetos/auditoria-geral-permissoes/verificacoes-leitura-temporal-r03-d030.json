@@ -1,0 +1,103 @@
+{
+  "task": "R-03",
+  "decision": "D-030",
+  "source": {
+    "file": "supabase/migrations/20261210222131_recebimento_leitura_temporal_entidade.sql",
+    "rawSha256": "6af4e96262700c0f0d6dcdd7df5c907ae9fb14f37ab0c8e95bdaf2388c00bc86",
+    "gitLfSha256": "6af4e96262700c0f0d6dcdd7df5c907ae9fb14f37ab0c8e95bdaf2388c00bc86",
+    "baseCommit": "715b4400533dcead07bc73669287506142771aa7"
+  },
+  "implemented": [
+    "11 additive RESTRICTIVE SELECT policies; original policies remain authoritative",
+    "Ordinary window retains authorized legacy reads; outside it rows are restricted to own valid actor/Auth/session/entities",
+    "NFe and item/volume relations are bound to authorized receipt IDs",
+    "Raw SKU read is denied for mere context; approved projection returns canonical reference fields under original RLS",
+    "Projection owner is NOLOGIN/NOBYPASSRLS dedicated role inheriting authenticated; authenticated is not its member",
+    "Private Snapshot TX capability sustains canonical SKU loop and closed-parent reads until deferred commit",
+    "Public reader remains INVOKER; OFF delegates byte-identical INVOKER canonical body"
+  ],
+  "mcpReadOnly": {
+    "environment": "DEV lwsahhiivxewvwlctppx",
+    "tables": 11,
+    "owner": "postgres",
+    "rls": true,
+    "forceRls": false,
+    "canonicalReaderMd5": "97be3423f52629a96918ec7c0b1c7d60",
+    "postgres": {
+      "superuser": false,
+      "createRole": true,
+      "bypassRls": true,
+      "authenticatedAdminOption": true
+    },
+    "schemaOrDataChanged": false
+  },
+  "pglite": {
+    "runtime": "PG17.5/PGlite0.3.16",
+    "command": "PRANCHETA_PGLITE_RUNTIME=<PG17.5> node --test scripts/permissoes/ensaiar-leitura-temporal-recebimento.test.mjs",
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0,
+    "auth": "fixture",
+    "clock": "fixture"
+  },
+  "native": {
+    "command": "node scripts/permissoes/ensaiar-leitura-temporal-nativa.mjs",
+    "image": "public.ecr.aws/supabase/postgres:17.12.0.002",
+    "serverVersionNum": 170012,
+    "auth": "fixture",
+    "clock": "fixture",
+    "cases": [
+      "ordinary-before-cut",
+      "after-cut-without-start",
+      "own-context-filters-all-entities",
+      "projection-preserves-original-item-RLS",
+      "projection-preserves-original-catalog-RLS",
+      "client-cannot-assume-projection-role",
+      "revocation-after-wait-denies-next-read",
+      "snapshot-native-real-commit-and-natural-receipt",
+      "OFF-rollback-preserves-data-and-legacy"
+    ],
+    "pgBlockingPidsSamples": [
+      1,
+      1,
+      1
+    ],
+    "network": "none",
+    "publishedPorts": 0,
+    "hostMounts": 0,
+    "ownContainerRemoved": true
+  },
+  "peer": {
+    "independentAgent": "R02",
+    "sourceRawSha256": "6af4e96262700c0f0d6dcdd7df5c907ae9fb14f37ab0c8e95bdaf2388c00bc86",
+    "review": "No material pending findings in reviewed source; independent PG17.5 restrictive-item repro now direct0/RPC0",
+    "beforeFix": {
+      "rawSha256": "10d83da322a23e670209208ceac55da2e291c4958f8dc995135c92b6ed907492",
+      "directRows": 0,
+      "projectionRows": 1
+    },
+    "afterFix": {
+      "directRows": 0,
+      "projectionRows": 0
+    }
+  },
+  "failureHistory": [
+    "Initial 15/17: two negative assertions wrongly required exception; RLS returned zero rows. Assertions now require zero rows OR exact PT403, never data.",
+    "Synthetic second actor UUID collided with existing fixture; changed to separate fixture UUIDs.",
+    "Initial 20 passing cases did not cover extra restrictive original RLS. Independent peer reproduced bypass in uncommitted postgres-owned projection; replaced owner with constrained NOBYPASSRLS role and added negatives.",
+    "New projection initially tried direct private-config read; corrected to existing narrow flag helper without granting private SELECT.",
+    "SET SESSION AUTHORIZATION in shared embedded test connection persisted admin context across cases. Unit checks client SET membership; actual forbidden SET ROLE is executed in fresh native connection.",
+    "First native blocking observer sampled before admin connection readiness; corrected driver to poll server-side blocking state. Source assertions and SQL protections unchanged."
+  ],
+  "rollback": "Set core OFF; originals remain applied and old public reader ABI/data survive; no global restore, DROP, or grant replay",
+  "remoteMigrationApplied": false,
+  "productionChanged": false,
+  "authRealVerifiedByThisEvidence": false,
+  "humanAcceptance": false,
+  "remaining": [
+    "Root sequential DEV pre/post-MCP and apply under OFF only",
+    "Authenticated DEV RLS and Snapshot tests",
+    "Auxiliary-effect origin/read compatibility follows its own coordinated migration",
+    "No production activation or employee grants authorized by these local proofs"
+  ]
+}

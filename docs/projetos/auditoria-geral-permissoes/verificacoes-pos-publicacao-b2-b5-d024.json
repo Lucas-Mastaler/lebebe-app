@@ -1,0 +1,110 @@
+{
+  "data_operacional": "2026-12-09",
+  "verificado_utc": "2026-12-10T02:28:04Z",
+  "pacote": "B2-B5 desempenho",
+  "pr": "https://github.com/Lucas-Mastaler/lebebe-app/pull/8",
+  "merge": "c5acb6e9b01f47f5fbb011c24c5d7a116577061d",
+  "deployment": "dpl_3gUm5ESi6V2v5D31oeXfmGsGARXp",
+  "state": "READY",
+  "target": "production",
+  "alias_canonico": "lebebe.cloud",
+  "migrations_prod": 0,
+  "browser": {
+    "sessao": "Legitima existente, sem bootstrap/cookies extraidos; abas temporarias proprias encerradas.",
+    "B2": {
+      "rota": "/procurar-datas/performance",
+      "consulta": "POST somente leitura pelo botao Filtrar, periodo padrao30dias",
+      "status_api": 200,
+      "resumo_principal_visivel": true,
+      "faixas_visiveis": true,
+      "provedores_cache_visiveis": true,
+      "erro_visivel": false,
+      "observacao": "Estado final confirmado aguardando Resumo principal, depois do download/React; inspecao inicial intermediaria nao foi tratada como regressao."
+    },
+    "B3": {
+      "rota": "/inteligencia-comercial",
+      "consulta_status": 200,
+      "periodo_efetivamente_enviado": [
+        "2026-01-01",
+        "2026-12-09"
+      ],
+      "resultado_visivel": 3074,
+      "linhas_tabela": 20,
+      "modal_detalhe_abriu_sem_erro": true,
+      "leituras_estruturais_ao_abrir": [
+        "GET /api/sgi/vendas/{id}",
+        "GET /api/sgi/observacoes",
+        "GET /api/sgi/observacoes/cliente"
+      ],
+      "historico_registros_ia_opcionais_automaticos": 0,
+      "observacao": "Periodo efetivo conferido no request UI. Nao afirmar filtro personalizado aplicado apenas pelo valor DOM. Nenhum comando de sincronizacao/IA executado."
+    },
+    "B4": {
+      "rota": "/pedidos-personalizados",
+      "gestao_carregada": true,
+      "respostas": [
+        {
+          "rota": "/api/pedidos-personalizados/opcoes",
+          "status": 200
+        },
+        {
+          "rota": "/api/pedidos-personalizados/pedidos/contagem-status",
+          "status": 200
+        },
+        {
+          "rota": "/api/pedidos-personalizados/pedidos",
+          "status": 200
+        }
+      ],
+      "erro_visivel": false,
+      "edicao_comercial_exercida": false,
+      "medicao_poller60s_prod": false
+    },
+    "B5": {
+      "rota": "/recebimento",
+      "pagina_matic_carregada": true,
+      "lista_status": 200,
+      "get_detalhes_fechados_observados": 0,
+      "resposta_api_amostra": {
+        "rota": "/api/recebimento?page=1&limit=1",
+        "status": 200,
+        "json_linhas": 1,
+        "tem_divergencias_booleano": true,
+        "resumos_numericos_finitos": true
+      },
+      "erro_visivel": false,
+      "criar_conferir_cancelar_finalizar_exercidos": false
+    },
+    "erros_console_observados": 0,
+    "operacoes_comerciais_ficticias": false,
+    "sincronizacao_ia_mensagens_acionadas": false,
+    "dados_pessoais_em_capturas_persistidas": false
+  },
+  "monitoramento_mcp": {
+    "deployment_filtrado": true,
+    "ambiente": "production",
+    "janela": "15m",
+    "niveis": [
+      "error",
+      "fatal"
+    ],
+    "agrupamento": "requestPath",
+    "linhas_retornadas": 0,
+    "limite_grupos": 25
+  },
+  "rollback": {
+    "executado": false,
+    "destino_verificado": "dpl_Enx4r1sCPYBZVRvLYMPTd9DJH6z5",
+    "banco_sem_mudanca": true,
+    "trafego_revertido_como_ensaio": false
+  },
+  "regressao_relevante_identificada": false,
+  "resultado": "Pos-check amostral das quatro rotas de leitura aprovado; manter gates independentes de novas entregas.",
+  "limites": [
+    "Uma sessao e amostras reais de leitura, nao todos funcionarios/filiais/casos.",
+    "Nao e benchmark TTFB/percentual de velocidade PROD.",
+    "Comandos comerciais/escrita/IA/provedores com efeito nao foram disparados como teste PROD.",
+    "Retorno API e renderizacao final foram diferenciados; espera por resultado visivel foi necessaria.",
+    "Frontend individual/erro500/edicao/concorrencia seguem provas locais com fixtures; nao foram forjados no banco PROD."
+  ]
+}

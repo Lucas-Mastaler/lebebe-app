@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { requireModuleAccess } from '@/lib/auth/module-access'
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor'
 import { createServiceClient } from '@/lib/supabase/service'
 
 export const runtime = 'nodejs'
@@ -34,6 +35,8 @@ export async function GET(request: Request) {
     if (!auth.ok) {
       return auth.response
     }
+    const negada = await exigirCapacidade(auth, 'configuracoes_procurar_datas.visualizar')
+    if (negada) return negada
 
     // 1. Parâmetros de query
     const url = new URL(request.url)

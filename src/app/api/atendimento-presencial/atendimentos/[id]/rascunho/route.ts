@@ -1,3 +1,5 @@
+import { exigirCapacidade, gatesConsulta } from '@/lib/auth/permissoes/migracao-servidor'
+import { alterouVinculosCriancas } from '@/lib/atendimento-presencial/permissoes-criancas'
 import { PRODUTOS_V2_HABILITADOS } from '@/lib/atendimento-presencial/produtos-config'
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/service'
@@ -41,7 +43,7 @@ function jsonErro(message: string, status: number, extra?: Record<string, unknow
 }
 
 async function carregarContexto() {
-  const auth = await requireAtendimentoPresencialFichaAccess()
+  const auth = await requireAtendimentoPresencialFichaAccess('atendimento_presencial.rascunhos_operar')
   if (!auth.ok) return { ok: false as const, response: auth.response }
 
   const supabase = createServiceClient()
@@ -52,6 +54,7 @@ async function carregarContexto() {
 
   return {
     ok: true as const,
+    auth,
     supabase,
     contexto: {
       perfil,
@@ -150,6 +153,11 @@ export async function PATCH(
     }
     if (loaded.row.dados_rascunho?.versaoProdutos === 2 && validacaoDados.dados.versaoProdutos !== 2) {
       return jsonErro('Atualize a página para preservar as quantidades e vendas dos produtos.', 422, { field: 'produtosInteresse' })
+    }
+
+    if (alterouVinculosCriancas(loaded.row.dados_rascunho?.criancas ?? [], validacaoDados.dados.criancas)) {
+      const negado = await exigirCapacidade(loaded.auth, 'atendimento_presencial.criancas_gerenciar', gatesConsulta(true), { modulo: 'atendimento_presencial_ficha', rota: '/atendimento-presencial/prancheta' })
+      if (negado) return negado
     }
 
     if (loaded.row.dados_rascunho?.versaoEssenciais !== validacaoDados.dados.versaoEssenciais) return jsonErro('A versão de essenciais deste atendimento deve ser preservada. Recarregue o rascunho.', 409, { field: 'essenciais' })

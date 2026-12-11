@@ -1,3 +1,5 @@
+import type { ChavePermissao } from '@/lib/auth/permissoes-app'
+import { exigirCapacidade, gatesConsulta } from '@/lib/auth/permissoes/migracao-servidor'
 import 'server-only'
 import { NextResponse } from 'next/server'
 import { requireModuleAccess } from '@/lib/auth/module-access'
@@ -13,11 +15,13 @@ import type { SnapshotEssenciais } from './essenciais'
 export const FLOW_MODULE = 'atendimento_presencial_fluxo_lojas'
 export const FLOW_COLUMNS = 'id,unidade_id,status,versao_fluxo,tipo_atendimento,cliente_id,iniciado_em,concluido_em,consultora_nome,resultado_atendimento,motivo_visita'
 export const flowJson = (body: unknown, status = 200) => NextResponse.json(body, { status, headers: { 'Cache-Control': 'private, no-store' } })
-export async function flowContext() {
+export async function flowContext(capacidade: ChavePermissao = 'atendimento_presencial_fluxo_lojas.visualizar') {
   const auth = await requireModuleAccess(FLOW_MODULE)
   if (!auth.ok) return { ok: false as const, response: auth.response }
   const window = await checkAccessWindowForUser({ usuarioId: auth.allowedUser.id, role: auth.allowedUser.role as 'user' | 'superadmin' })
   if (!window.ok) return { ok: false as const, response: flowJson({ ok: false, message: 'Fora da janela de acesso.' }, 403) }
+  const negado = await exigirCapacidade(auth, capacidade, gatesConsulta(true), { modulo: FLOW_MODULE, rota: '/atendimento-presencial/fluxo-lojas' })
+  if (negado) return { ok: false as const, response: negado }
   const supabase = createServiceClient()
   const perfil = await carregarPerfilAtendimento(supabase, auth.allowedUser)
   if (!perfil || !['superadmin', 'gestao', 'supervisora_loja'].includes(perfil)) return { ok: false as const, response: flowJson({ ok: false, message: 'Perfil sem acesso ao comparativo.' }, 403) }
@@ -35,7 +39,7 @@ export async function flowContext() {
 }
 export async function loadFlow(request: Request, mode: 'dashboard' | 'table' | 'refresh') {
   try {
-    const ctx = await flowContext()
+    const ctx = await flowContext(mode === 'refresh' ? 'atendimento_presencial_fluxo_lojas.atualizar' : 'atendimento_presencial_fluxo_lojas.visualizar')
     if (!ctx.ok) return ctx.response
     const params = new URL(request.url).searchParams
     let filters

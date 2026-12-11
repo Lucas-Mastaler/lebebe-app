@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
-import { validateComercialUser } from '@/lib/auth/sgi-auth'
+import { validarAcessoComercial } from '@/lib/inteligencia-comercial/acesso'
+import { gatesConsulta } from '@/lib/auth/permissoes/migracao-servidor'
+import { lerConsultaCompleta } from '@/lib/supabase/ler-consulta-completa'
 import { TABLE_PAGE_SIZE } from '@/lib/design-system/pagination'
 import type { SgiCards, SgiVendasResponse } from '@/types/sgi'
 
@@ -17,10 +19,8 @@ function avgField(rows: Record<string, unknown>[], field: string): number {
 }
 
 export async function POST(request: NextRequest) {
-  const auth = await validateComercialUser()
-  if (!auth.authorized) {
-    return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
-  }
+  const acesso = await validarAcessoComercial('inteligencia_comercial.visualizar')
+  if (!acesso.ok) return acesso.response
 
   const body = await request.json()
   const {
@@ -100,11 +100,12 @@ export async function POST(request: NextRequest) {
     .order('data_fechamento', { ascending: false, nullsFirst: false })
     .range(offset, offset + TABLE_PAGE_SIZE - 1)
 
-  // --- Query de agregação (cards, sem paginação) ---
+  // --- Cards: mesma metodologia, com leitura completa e ordenação estável ---
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let cardsQ: any = supabase
     .from('sgi_documentos_saida')
-    .select('valor_total, valor_pago_novo, valor_credito_troca, valor_pendente_pagamento, valor_frete, percentual_desconto, status')
+    .select('valor_total, valor_pago_novo, valor_credito_troca, valor_pendente_pagamento, valor_frete, percentual_desconto, status', { count: 'exact' })
+    .order('id', { ascending: true })
 
   // --- Aplicar filtros em ambas as queries ---
   if (dataInicio) {
@@ -156,13 +157,20 @@ export async function POST(request: NextRequest) {
   }
 
   // --- Executar queries em paralelo ---
-  const [listResult, cardsResult] = await Promise.all([listQ, cardsQ])
+  const [listResult, cardsResult] = await Promise.all([listQ,
+    lerConsultaCompleta<Record<string, unknown>>((inicio, fim) => cardsQ.range(inicio, fim), 'cards_sgi')
+      .then(data => ({ data, error: null })).catch(error => ({ data: null, error })),
+  ])
 
   if (listResult.error) {
     console.error('[API][SGI][VENDAS] Erro na listagem:', listResult.error)
     return NextResponse.json({ error: 'Erro ao buscar vendas' }, { status: 500 })
   }
 
+  if (cardsResult.error) {
+    console.error('[API][SGI][VENDAS] Agregados não confirmados', { etapa: 'cards' })
+    return NextResponse.json({ error: 'Erro ao buscar indicadores de vendas' }, { status: 500 })
+  }
   const allRows: Record<string, unknown>[] = cardsResult.data ?? []
 
   const cards: SgiCards = {
@@ -178,6 +186,14 @@ export async function POST(request: NextRequest) {
   }
 
   console.log('[API][SGI][VENDAS] total=', listResult.count, 'cards.total_vendas=', cards.total_vendas)
+
+  const [conversas, ia] = await Promise.all([
+    acesso.migracao.consultar('inteligencia_comercial.conversas_visualizar', gatesConsulta()),
+    acesso.migracao.consultar('inteligencia_comercial.ia_visualizar', gatesConsulta()),
+  ])
+  if (conversas?.status === 503 || ia?.status === 503) return NextResponse.json({ error: 'Não foi possível validar o acesso' }, { status: 503 })
+  const podeConversas = !conversas || conversas.permitido
+  const podeIa = !ia || ia.permitido
 
   const listData: Record<string, unknown>[] = listResult.data ?? []
   const numeroLancamentos = listData.map((v) => v.numero_lancamento as string).filter(Boolean)
@@ -195,7 +211,7 @@ export async function POST(request: NextRequest) {
     dias_ate_fechamento: number | null
   }>()
 
-  if (numeroLancamentos.length > 0) {
+  if (podeConversas && numeroLancamentos.length > 0) {
     try {
       const [vinculosResult, jobsResult] = await Promise.all([
         supabase
@@ -322,7 +338,7 @@ export async function POST(request: NextRequest) {
   }
   const iaMap = new Map<string, IaEntry>()
 
-  if (numeroLancamentos.length > 0) {
+  if (podeIa && numeroLancamentos.length > 0) {
     try {
       // 1. Consolidado: nome_bebe e previsao_nascimento_bebe de venda_analise_comercial_ia
       const [consolidadoResult, influentesResult] = await Promise.all([
@@ -403,6 +419,7 @@ export async function POST(request: NextRequest) {
     const ia = iaMap.get(lancamento)
     return {
       ...v,
+      ...(podeConversas ? {
       digisac_chamados_ciclo: d?.chamados_ciclo ?? null,
       digisac_interacoes_ciclo: d?.interacoes_ciclo ?? null,
       digisac_chamados_janela_90: d?.chamados_janela_90 ?? null,
@@ -412,10 +429,13 @@ export async function POST(request: NextRequest) {
       digisac_ultima_sync: d?.ultima_sync ?? null,
       digisac_total_historico: d?.total_historico ?? null,
       digisac_dias_ate_fechamento: d?.dias_ate_fechamento ?? null,
+      } : {}),
       // IA — null se não há análise, 0 se há análise e nenhum influente
+      ...(podeIa ? {
       digisac_chamados_influentes_ia: ia?.chamados_influentes ?? null,
       nome_bebe: ia?.nome_bebe ?? null,
       previsao_nascimento_bebe: ia?.previsao_nascimento_bebe ?? null,
+      } : {}),
     }
   })
 

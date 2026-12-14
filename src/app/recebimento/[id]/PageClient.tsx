@@ -649,7 +649,7 @@ export default function ConferenciaPage() {
         {/* Row 1: Search & Progress Badge */}
         <div className="flex items-center gap-2 mb-2">
           {/* Progress Badge */}
-          <div className="flex-shrink-0 flex flex-col items-center justify-center bg-slate-50 border border-slate-200 rounded-xl px-2.5 sm:px-3 h-10 relative overflow-hidden">
+          <div className="flex-shrink-0 flex flex-col items-center justify-center gap-1 bg-slate-50 border border-slate-200 rounded-xl px-2.5 sm:px-3 h-[calc(2.5rem+5svh)] relative overflow-hidden">
             <div 
               className={`absolute inset-0 transition-all duration-300 ${
                 pctGeral >= 100 ? 'bg-green-500/35' : pctGeral > 0 ? 'bg-amber-400/35' : ''
@@ -658,6 +658,9 @@ export default function ConferenciaPage() {
             />
             <span className="relative z-10 text-[11px] sm:text-xs font-bold text-slate-800 tabular-nums">
               {recebimento.total_recebido}/{recebimento.total_previsto}
+            </span>
+            <span className="relative z-10 text-[11px] sm:text-xs font-medium text-slate-600 tabular-nums">
+              {pctGeral}%
             </span>
           </div>
 
@@ -669,7 +672,7 @@ export default function ConferenciaPage() {
               placeholder={activeTab === 'itens' ? 'Buscar produto... (use espaços para múltiplos termos)' : 'Buscar OS...'}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-8 pr-8 h-10 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#00A5E6]/20 focus:border-[#00A5E6] text-base bg-slate-50"
+              className="w-full pl-8 pr-8 h-[calc(2.5rem+5svh)] rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#00A5E6]/20 focus:border-[#00A5E6] text-base bg-slate-50"
             />
             {search && (
               <button onClick={() => setSearch('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 hover:bg-slate-100 rounded p-1 transition-colors">

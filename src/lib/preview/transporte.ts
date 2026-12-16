@@ -44,7 +44,8 @@ export function previewProtegido(env: NodeJS.ProcessEnv = process.env): boolean 
   const alvo = env.VERCEL_ENV === 'preview' && env.VERCEL_GIT_COMMIT_REF === BRANCH
   if (!alvo) return false
   if (!previewIsolado(env) || !fetchProtegido()) {
-    throw new Error('Preview: transporte não confirmado')
+    const atual = globalThis.fetch as typeof fetch & { __nextPatched?: boolean; _nextOriginalFetch?: typeof fetch }
+    throw new Error(`Preview: transporte não confirmado (config=${previewIsolado(env)}, registrado=${typeof estado.__lebebePreviewFetch === 'function'}, next=${atual.__nextPatched === true}, encadeado=${atual._nextOriginalFetch === estado.__lebebePreviewFetch})`)
   }
   return true
 }

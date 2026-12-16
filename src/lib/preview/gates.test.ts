@@ -16,6 +16,14 @@ describe('gate Preview', () => {
   expect(fronteiraTemporalRecebimentoHabilitada(env)).toBe(true)
   expect(previewProtegido({ ...env, VERCEL_ENV:'production' })).toBe(false)
   expect(previewProtegido({ ...env, VERCEL_GIT_COMMIT_REF:'outra' })).toBe(false)
+  const protegido = globalThis.fetch
+  const nextFetch = vi.fn() as typeof fetch & { __nextPatched?: boolean; _nextOriginalFetch?: typeof fetch }
+  nextFetch.__nextPatched = true
+  nextFetch._nextOriginalFetch = protegido
+  globalThis.fetch = nextFetch
+  expect(previewProtegido(env)).toBe(true)
+  nextFetch._nextOriginalFetch = vi.fn()
+  expect(() => previewProtegido(env)).toThrow()
   globalThis.fetch = vi.fn()
   expect(() => previewProtegido(env)).toThrow()
  })

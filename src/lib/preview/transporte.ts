@@ -34,11 +34,16 @@ export function instalarFetchPreview(): void {
 // Ele é definido só após a instalação para o runtime correspondente.
 const estado = globalThis as typeof globalThis & { __lebebePreviewFetch?: typeof fetch }
 export function confirmarTransportePreview(): void { estado.__lebebePreviewFetch = globalThis.fetch }
+function fetchProtegido(): boolean {
+  const atual = globalThis.fetch as typeof fetch & { __nextPatched?: boolean; _nextOriginalFetch?: typeof fetch }
+  return typeof estado.__lebebePreviewFetch === 'function'
+    && (atual === estado.__lebebePreviewFetch
+      || (atual.__nextPatched === true && atual._nextOriginalFetch === estado.__lebebePreviewFetch))
+}
 export function previewProtegido(env: NodeJS.ProcessEnv = process.env): boolean {
   const alvo = env.VERCEL_ENV === 'preview' && env.VERCEL_GIT_COMMIT_REF === BRANCH
   if (!alvo) return false
-  if (!previewIsolado(env) || typeof estado.__lebebePreviewFetch !== 'function'
-    || estado.__lebebePreviewFetch !== globalThis.fetch) {
+  if (!previewIsolado(env) || !fetchProtegido()) {
     throw new Error('Preview: transporte não confirmado')
   }
   return true

@@ -54,8 +54,8 @@ export function PromocoesMesDialog() {
   const semArquivos = estado.tipo === 'ok' && montarSlides(estado.promocoes).length === 0
 
   return <Dialog open={aberto} onOpenChange={setAberto}>
-    <DialogTrigger asChild><Button type="button" variant="secondary" className="min-h-12 w-full"><Megaphone className="size-5" aria-hidden="true" />Promoções do Mês</Button></DialogTrigger>
-    <DialogContent className="w-[calc(100vw-1rem)] max-w-3xl max-h-[95dvh]">
+    <DialogTrigger asChild><Button type="button" variant="secondary" className="min-h-12 w-full bg-brand-light hover:bg-brand-light"><Megaphone className="size-5" aria-hidden="true" />Promoções do Mês</Button></DialogTrigger>
+    <DialogContent className="w-[calc(100vw-1rem)] max-w-3xl max-h-[95dvh] lg:h-[94dvh] lg:w-[96vw] lg:max-w-[100rem] lg:max-h-[94dvh]">
       <DialogHeader title="Promoções do Mês" description="Consulte as promoções vigentes hoje." />
       {estado.tipo === 'carregando' && <div className="flex min-h-48 items-center justify-center"><LoadingLeBebe /></div>}
       {estado.tipo === 'erro' && (

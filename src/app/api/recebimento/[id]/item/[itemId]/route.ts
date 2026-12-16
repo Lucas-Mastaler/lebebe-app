@@ -18,7 +18,7 @@ export async function PATCH(
     return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
   }
 
-  if (auth.email && isMaticHomologacaoDev(auth.email) && !fronteiraTemporalRecebimentoHabilitada() && !escritasAtomicasDevAtivas()) {
+  if (auth.email && isMaticHomologacaoDev(auth.email) && (!fronteiraTemporalRecebimentoHabilitada() || !escritasAtomicasDevAtivas())) {
     return NextResponse.json({ error: 'Edição indisponível na homologação sem proteção transacional.' }, { status: 503 })
   }
 

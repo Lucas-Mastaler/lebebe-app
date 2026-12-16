@@ -1,4 +1,4 @@
-/* A cena cobre a janela mantendo a proporção da arte (1885 x 992), ancorada à direita. */
+/* A arte (1885 x 992) cobre a janela mantendo a proporção, ancorada à direita. */
 .moldura {
   --altura: max(101vw * 992 / 1885, 100vh);
   --direita: calc(var(--altura) * -0.008);
@@ -8,7 +8,7 @@
   overflow: hidden;
 }
 
-.cena {
+.arte {
   position: absolute;
   right: var(--direita);
   bottom: calc((var(--altura) - 100vh) * -0.37);
@@ -16,10 +16,36 @@
   height: var(--altura);
 }
 
-.parada,
-.viva {
+/*
+ * Fundos em CSS, e não <img>: se uma imagem falhar, o esboço de baixo continua
+ * no lugar em vez de aparecer o ícone de imagem quebrada.
+ */
+.foto {
   position: absolute;
   inset: 0;
+  background-image: var(--larga);
+  background-size: 100% 100%;
+}
+
+/* As plantas da esquerda acompanham a borda da janela, não a arte. */
+.plantas {
+  position: absolute;
+  top: calc(62500% / 992);
+  left: calc(100% - 100vw + var(--direita) - 500% / 1885);
+  width: calc(18800% / 1885);
+  height: calc(36700% / 992);
+  background-image: var(--planta-1), var(--planta-2);
+  background-repeat: no-repeat;
+  background-position: 0 0, 0 100%;
+  background-size: calc(17200% / 188) auto, 100% auto;
+}
+
+.viva,
+.viva canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
 
@@ -27,35 +53,6 @@
 .viva[hidden] {
   display: block;
   visibility: hidden;
-}
-
-.parada img {
-  position: absolute;
-  display: block;
-  max-width: none;
-  height: auto;
-  user-select: none;
-}
-
-.parada .fundo {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.parada [data-camada='mato_esq'],
-.parada [data-camada='mato_esq2'] {
-  left: calc(100% - 100vw + var(--direita)) !important;
-}
-
-/* O canvas tem 130 px de céu a mais que a arte (ver FOLGA_TOPO em shaders.ts). */
-.viva canvas {
-  position: absolute;
-  left: 0;
-  top: calc(-13000% / 992);
-  width: 100%;
-  max-width: none;
-  height: calc(112200% / 992);
 }
 
 /* Segundo canvas: retrato do período anterior, que some aos poucos na troca. */
@@ -67,23 +64,29 @@
   .moldura {
     --altura: 137.9vw;
     --direita: -14.6vw;
+    --abaixo: 0px;
   }
 
-  .cena {
-    bottom: 0;
+  .arte {
+    bottom: var(--abaixo);
   }
 
-  .parada::before {
-    content: '';
-    position: absolute;
-    z-index: 1;
-    inset: -1px 0 auto;
-    height: 13%;
-    background: linear-gradient(var(--topo), transparent);
+  /* Recorte de 721 x 1287 a partir de (1060, -130), com o chão extra embaixo. */
+  .foto {
+    inset: calc(-13000% / 992) auto auto calc(106000% / 1885);
+    width: calc(72100% / 1885);
+    height: calc(128700% / 992);
+    background-image: var(--alta);
   }
 
-  .parada [data-camada='mato_esq'],
-  .parada [data-camada='nuvem1'] {
+  .plantas {
     display: none;
+  }
+
+  /* iPhone e iPad: mostra o chão extra atrás da barra do navegador (ver login.module.css). */
+  @supports (-webkit-touch-callout: none) {
+    .moldura {
+      --abaixo: 23vw;
+    }
   }
 }

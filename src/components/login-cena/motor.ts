@@ -1,12 +1,12 @@
 import { CLIMA, type Clima } from './clima'
-import { ALTURA, CAIXAS, ESTRELAS, LARGURA, type Caixa, type Camada } from './geometria'
+import { carregarImagem } from './carregar'
+import { ALTURA, CAIXAS, CHAO_EXTRA, ESTRELAS, LARGURA, type Caixa, type Camada } from './geometria'
 import type { Periodo } from './periodo'
-import { criarPintor, type Cor, type Valor } from './pintor'
-import { ALTURA_TOTAL, FORMA, MODO } from './shaders'
+import { criarPintor, type Cor, type Valor, type Vista } from './pintor'
+import { FORMA, MODO } from './shaders'
 
 const { abs, atan2, cos, floor, max, min, PI, round, sin } = Math
 
-const PASTA = '/cena-login'
 /** Altura / largura de cada quadro da folha `aves.webp` (6 x 5 quadros). */
 const PROPORCAO_AVE = 0.8375
 /** Quadro com as asas abertas, usado para planar. */
@@ -25,13 +25,6 @@ const pulso = (t: number, cada: number, inicio: number, dura: number) => {
   return k < 1 ? sin(k * PI) : 0
 }
 
-async function carregar(endereco: string) {
-  const imagem = new Image()
-  imagem.src = endereco
-  await imagem.decode()
-  return imagem
-}
-
 export interface Cena {
   /** Mostra um período; se já havia outro na tela, um se transforma no outro aos poucos. */
   mostrar(periodo: Periodo): Promise<void>
@@ -41,10 +34,13 @@ export interface Cena {
 /**
  * Cena animada do login em um único canvas WebGL.
  *
+ * O canvas cobre `palco` (a janela) e só desenha o pedaço visível de `arte`, o
+ * elemento que tem o tamanho e a posição da ilustração inteira.
+ *
  * Devolve `null` quando o navegador não tem WebGL; nesse caso (e sempre que
- * `aoMudar(false)` for chamado) quem usa deve manter as imagens paradas.
+ * `aoMudar(false)` for chamado) quem usa deve manter a imagem parada.
  */
-export function criarCena(raiz: HTMLElement, aoMudar: (viva: boolean) => void): Cena | null {
+export function criarCena(palco: HTMLElement, arte: HTMLElement, aoMudar: (viva: boolean) => void): Cena | null {
   const tela = document.createElement('canvas')
   const gl = tela.getContext('webgl', {
     alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power',
@@ -52,27 +48,29 @@ export function criarCena(raiz: HTMLElement, aoMudar: (viva: boolean) => void): 
   if (!gl) return null
   const pintor = criarPintor(gl)
   const anterior = document.createElement('canvas')
-  raiz.append(tela, anterior)
+  palco.append(tela, anterior)
 
+  const cancelar = new AbortController()
   const telaPequena = window.matchMedia('(max-width: 760px), (max-aspect-ratio: 1/1)')
 
   type Texturas = Record<Camada | 'fundo', WebGLTexture>
   let fixas: Record<'mapa' | 'pesos' | 'aves', WebGLTexture> | null = null
   let texturas: Texturas | null = null
   let clima: Clima = CLIMA.dia
-  let destruida = false
   let pedido = 0
   let quadroPedido = 0
   let nitidez = 1
+  let vista: Vista = [0, 0, LARGURA, ALTURA]
   /** Quanto da arte fica escondido à esquerda e acima da janela, em pixels da arte. */
   let esquerda = 0
   let teto = 0
-  const inicio = performance.now()
+  /** O relógio começa quando a cena aparece: o primeiro quadro é igual à imagem parada. */
+  let inicio = 0
 
   function camada(nome: Camada, valores: Record<string, Valor> = {}) {
     if (!texturas || !fixas) return
     pintor.retangulo('camada', [texturas[nome], fixas.mapa], {
-      caixa: CAIXAS[nome], modo: MODO.parada, amp: 0, fase: 0, opacidade: 1, espelho: 0,
+      caixa: CAIXAS[nome], modo: MODO.parada, amp: 0, fase: 0, opacidade: 1, espelho: 0, enraiza: 0,
       quadro: [0, 0, 1, 1], tinta: [0, 0, 0, 0], no: [0, 0], balanco: [0, 0], ...valores,
     })
   }
@@ -88,7 +86,7 @@ export function criarCena(raiz: HTMLElement, aoMudar: (viva: boolean) => void): 
       caixa: [x - tamanho / 2, y - altura / 2, x + tamanho / 2, y + altura / 2],
       giro: [x, y, cos(angulo), sin(angulo)],
       quadro: [coluna / 6, linha / 5, virado ? -1 / 6 : 1 / 6, 1 / 5],
-      modo: MODO.bicho, amp: 0, fase: 0, opacidade: 1, espelho: 0, tinta, no: [0, 0], balanco: [0, 0],
+      modo: MODO.bicho, amp: 0, fase: 0, opacidade: 1, espelho: 0, enraiza: 0, tinta, no: [0, 0], balanco: [0, 0],
     })
   }
 
@@ -303,6 +301,22 @@ export function criarCena(raiz: HTMLElement, aoMudar: (viva: boolean) => void): 
     }
   }
 
+  /** Plantas maiores no chão extra da versão alta, na frente das outras. */
+  function plantasDaFrente() {
+    const base = ALTURA + CHAO_EXTRA + 12
+    const todas = [
+      ['mato_esq', esquerda - 12, 1, 1, 20, 0.9], ['mato_dir', esquerda + 96, 1.5, 1, 17, 4.2],
+      ['mato_dir', 1352, 1.35, -1, 15, 1.7], ['mato_esq2', 1560, 1.35, -1, 17, 5.1],
+    ] as const
+    for (const [nome, x, escala, lado, amp, fase] of todas) {
+      const [x0, y0, x1, y1] = CAIXAS[nome]
+      camada(nome, {
+        modo: MODO.planta, amp, fase, folga: 24, quadro: [0, 0, lado, 1],
+        caixa: [x, base - (y1 - y0) * escala, x + (x1 - x0) * escala, base],
+      })
+    }
+  }
+
   function desenhar(t: number) {
     if (!texturas || !fixas) return
     const vento = 0.82 + 0.22 * sin(t * 0.37) + 0.14 * sin(t * 0.83 + 1)
@@ -311,9 +325,9 @@ export function criarCena(raiz: HTMLElement, aoMudar: (viva: boolean) => void): 
     const desce = pequena ? 70 : max(0, teto - 8)
     const { sol, solCor, raios, sombra, brisa, noite } = clima
 
-    pintor.comecar(t, vento)
+    pintor.comecar(t, vento, vista)
     pintor.retangulo('fundo', [texturas.fundo, fixas.mapa], {
-      caixa: [0, 0, LARGURA, ALTURA], topo: pequena ? 1 : 0, sol, solCor, raios, sombra, brisa, noite,
+      caixa: [0, 0, LARGURA, pequena ? ALTURA + CHAO_EXTRA : ALTURA], alta: pequena ? 1 : 0, sol, solCor, raios, sombra, brisa, noite,
     })
     if (noite) ceuDaNoite(t)
     else bandoDistante(t, desce)
@@ -323,13 +337,14 @@ export function criarCena(raiz: HTMLElement, aoMudar: (viva: boolean) => void): 
 
     balaoEstrela(t, capivaras(t), vento)
 
-    const planta = { modo: MODO.planta }
+    const planta = { modo: MODO.planta, enraiza: pequena ? 1 : 0 }
     if (!pequena) {
       camada('mato_esq', { ...planta, caixa: [esquerda - 5, 625, esquerda + 167, 910], folga: 34, amp: 30, fase: 0.3, espelho: -1 })
     }
     camada('mato_esq2', { ...planta, caixa: [esquerda - 5, 888, esquerda + 183, 992], folga: 22, amp: 15, fase: 1.2, espelho: -1 })
     camada('mato_dir', { ...planta, folga: 22, amp: 13, fase: 2.2 })
     camada('mato_dir2', { ...planta, folga: 28, amp: 24, fase: 3.1, espelho: 1 })
+    if (pequena) plantasDaFrente()
 
     if (noite) vagalumes(t)
     else {
@@ -345,14 +360,17 @@ export function criarCena(raiz: HTMLElement, aoMudar: (viva: boolean) => void): 
   const agora = () => (performance.now() - inicio) / 1000
 
   function medir() {
-    const r = raiz.getBoundingClientRect()
-    if (!r.width) return
-    esquerda = max(0, (-r.left / r.width) * LARGURA)
-    teto = max(0, (-r.top / r.height) * ALTURA)
-    const largura = round(min(r.width * min(window.devicePixelRatio || 1, 2), LARGURA * 1.15) * nitidez)
-    if (tela.width === largura) return
-    tela.width = largura
-    tela.height = round((largura * ALTURA_TOTAL) / LARGURA)
+    const janela = palco.getBoundingClientRect()
+    const r = arte.getBoundingClientRect()
+    if (!r.width || !janela.width) return
+    const escala = LARGURA / r.width
+    vista = [(janela.left - r.left) * escala, (janela.top - r.top) * escala, janela.width * escala, janela.height * escala]
+    esquerda = max(0, vista[0])
+    teto = max(0, vista[1])
+    const largura = round(min(janela.width * min(window.devicePixelRatio || 1, 2), vista[2] * 1.15) * nitidez)
+    const altura = round((largura * janela.height) / janela.width)
+    if (tela.width !== largura) tela.width = largura
+    if (tela.height !== altura) tela.height = altura
   }
 
   let ultimo = 0
@@ -384,11 +402,12 @@ export function criarCena(raiz: HTMLElement, aoMudar: (viva: boolean) => void): 
     medir()
     desenhar(agora())
   })
-  observador.observe(raiz)
+  observador.observe(palco)
+  observador.observe(arte)
   window.addEventListener('resize', medir)
 
   function encerrar() {
-    destruida = true
+    cancelar.abort()
     cancelAnimationFrame(quadroPedido)
     observador.disconnect()
     window.removeEventListener('resize', medir)
@@ -397,7 +416,7 @@ export function criarCena(raiz: HTMLElement, aoMudar: (viva: boolean) => void): 
   }
 
   tela.addEventListener('webglcontextlost', () => {
-    if (destruida) return
+    if (cancelar.signal.aborted) return
     encerrar()
     aoMudar(false)
   })
@@ -407,16 +426,17 @@ export function criarCena(raiz: HTMLElement, aoMudar: (viva: boolean) => void): 
       const meu = ++pedido
       const nomes = ['fundo', ...Object.keys(CAIXAS)] as (keyof Texturas)[]
       const [mapa, pesos, aves, ...imagens] = await Promise.all([
-        ...['mapa', 'pesos', 'aves'].map((nome) => carregar(`${PASTA}/${nome}.webp`)),
-        ...nomes.map((nome) => carregar(`${PASTA}/${periodo}/${nome}.webp`)),
+        ...['mapa', 'pesos', 'aves'].map((nome) => carregarImagem(`${nome}.webp`, cancelar.signal)),
+        ...nomes.map((nome) => carregarImagem(`${periodo}/${nome}.webp`, cancelar.signal)),
       ])
-      if (destruida || meu !== pedido) return
+      if (cancelar.signal.aborted || meu !== pedido) return
 
       fixas ??= { mapa: pintor.textura(mapa), pesos: pintor.textura(pesos), aves: pintor.textura(aves) }
       const novas = Object.fromEntries(nomes.map((nome, i) => [nome, pintor.textura(imagens[i])])) as Texturas
       const antigas = texturas
       medir()
-      if (antigas) {
+      if (!antigas) inicio = performance.now()
+      else {
         // guarda a cena atual por cima e deixa sumir, revelando a nova
         desenhar(agora())
         anterior.width = tela.width
@@ -435,7 +455,7 @@ export function criarCena(raiz: HTMLElement, aoMudar: (viva: boolean) => void): 
     },
 
     destruir() {
-      if (destruida) return
+      if (cancelar.signal.aborted) return
       encerrar()
       gl.getExtension('WEBGL_lose_context')?.loseContext()
     },

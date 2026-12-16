@@ -26,11 +26,11 @@ export const CAIXAS = {
 
 export type Camada = keyof typeof CAIXAS
 
-/** Ordem de empilhamento das imagens paradas (sem WebGL ou com "reduzir movimento"). */
-export const ORDEM_PARADA: readonly Camada[] = [
-  'nuvem1', 'nuvem2', 'nuvem3', 'arvore', 'mascotes', 'bebe', 'olho', 'frente', 'lenco',
-  'balao', 'mato_esq', 'mato_esq2', 'mato_dir', 'mato_dir2',
-]
+/**
+ * Chão que existe abaixo da arte só na versão alta (celular), para a cena
+ * passar por trás da barra do navegador no iPhone.
+ */
+export const CHAO_EXTRA = 165
 
 /** Estrelas que cintilam à noite: [x, y, escala]. Só em trechos de céu livre. */
 export const ESTRELAS: readonly (readonly [number, number, number])[] = [

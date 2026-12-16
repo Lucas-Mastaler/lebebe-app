@@ -3,10 +3,10 @@
 import { useState } from 'react'
 import { Caveat, Nunito } from 'next/font/google'
 import { useSearchParams } from 'next/navigation'
-import { BrandLogo } from '@/components/BrandLogo'
 import { Alert } from '@/components/design-system/Alert'
 import { Button } from '@/components/design-system/Button'
 import { CenaCuritiba } from '@/components/login-cena/CenaCuritiba'
+import { LOGO } from '@/components/login-cena/embutidas'
 import { IconePeriodo } from '@/components/login-cena/IconePeriodo'
 import { SAUDACAO, type Periodo } from '@/components/login-cena/periodo'
 import { usePeriodo } from '@/components/login-cena/usePeriodo'
@@ -92,7 +92,9 @@ export function PageClient({ periodoInicial }: { periodoInicial: Periodo }) {
 
       <main className={estilos.conteudo}>
         <section className={estilos.cartao}>
-          <BrandLogo className={estilos.logo} sizes="230px" priority />
+          {/* Embutido na página: o logo não pode depender de mais um pedido à rede. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={LOGO} alt="le bébé" width={500} height={200} className={estilos.logo} />
           <h1 className={estilos.saudacao}>
             {SAUDACAO[periodo]}
             <IconePeriodo periodo={periodo} />

@@ -30,6 +30,7 @@
 
 .logo {
   width: 230px;
+  height: auto;
   margin-left: -10px;
 }
 
@@ -223,5 +224,33 @@
 
   .frase {
     display: none;
+  }
+}
+
+/*
+ * iPhone e iPad: a barra do Safari flutua por cima da página e uma tela `fixed`
+ * para antes dela, deixando uma faixa lisa embaixo. Por isso aqui a cena faz
+ * parte da página e continua 30vw além da área visível, atrás da barra.
+ */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 760px), (max-aspect-ratio: 1/1) {
+    .tela {
+      position: absolute;
+      inset: 0 0 auto;
+      height: calc(100vh + 30vw);
+      height: max(100lvh, 100svh + 30vw);
+    }
+
+    .conteudo {
+      height: 100vh;
+      height: 100svh;
+    }
+  }
+
+  /* O trecho extra é só cenário: não há o que rolar quando o cartão cabe na tela. */
+  @media (max-aspect-ratio: 1/1) and (min-height: 480px) {
+    .tela {
+      touch-action: none;
+    }
   }
 }

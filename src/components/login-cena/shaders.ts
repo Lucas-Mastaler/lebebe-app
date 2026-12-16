@@ -1,17 +1,13 @@
-import { ALTURA, LARGURA } from './geometria'
+import { ALTURA, CHAO_EXTRA, LARGURA } from './geometria'
 
-/** Faixa de céu acima da arte: no celular a copa da araucária e as aves passam por ela. */
-export const FOLGA_TOPO = 130
-export const ALTURA_TOTAL = ALTURA + FOLGA_TOPO
-
-const NA_TELA = `x / ${LARGURA}. * 2. - 1., 1. - (y + ${FOLGA_TOPO}.) / ${ALTURA_TOTAL}. * 2.`
+/** `vista` é o pedaço da arte que aparece na janela: x, y, largura e altura em pixels da arte. */
+const NA_TELA = '(x - vista.x) / vista.z * 2. - 1., 1. - (y - vista.y) / vista.w * 2.'
 
 /** Retângulo `caixa` em pixels da arte, com folga em volta e giro opcional (cx, cy, cos, sen). */
 export const VERTICE_CAMADA = `
 attribute vec2 a;
-uniform vec4 caixa;
+uniform vec4 caixa, vista, giro;
 uniform float folga;
-uniform vec4 giro;
 varying vec2 p;
 void main() {
   vec2 q = mix(caixa.xy - folga, caixa.zw + folga, a);
@@ -40,7 +36,7 @@ float rajada(float x) { return .5 + .5 * sin(x * .0042 - t * 1.05 + 1.4 * sin(t 
 export const FRAGMENTO_FUNDO = `${COMUM}
 uniform vec4 sol;
 uniform vec3 solCor;
-uniform float raios, sombra, brisa, noite, topo;
+uniform float raios, sombra, brisa, noite, alta;
 void main() {
   vec2 T = vec2(${LARGURA}., ${ALTURA}.);
   if (p.y < 0.) discard;
@@ -48,7 +44,11 @@ void main() {
   float perto = smoothstep(280., 900., p.y), r = rajada(p.x);
   vec2 d = vec2(onda(p) + .8 * sin(p.x * .010 - t * 1.35) * (.3 + r), .6 * onda(p.yx + 40.))
     * mix(1.7, 4.6, perto) * m.r * (.35 + r * .9) * vento;
-  vec3 c = texture2D(img, (p - d) / T).rgb;
+  vec2 origem = p - d;
+  // abaixo da arte, o gramado escuro do primeiro plano continua, espelhado em vaivem
+  float passou = mod(origem.y - T.y, 104.);
+  if (origem.y > T.y) origem.y = T.y - (passou < 52. ? passou : 104. - passou);
+  vec3 c = texture2D(img, origem / T).rgb;
 
   // faixas de vento no gramado e sombra das nuvens
   float faixa = smoothstep(.45, 1., .5 + .5 * sin(p.x * .0105 + p.y * .022 - t * 1.3 + 1.5 * sin(p.x * .0036 + t * .22)));
@@ -72,7 +72,9 @@ void main() {
     + raios * raio * exp(-D / (sol.z * 6.5)) * smoothstep(sol.z * .9, sol.z * 1.9, D);
   c = 1. - (1. - c) * (1. - solCor * clamp(luz * sol.w * (1. - m.g * .72), 0., 1.));
 
-  float alfa = mix(1., smoothstep(0., 130., p.y), topo);
+  // na versao alta o ceu se funde com a cor da pagina e o chao escurece ate a borda
+  c *= 1. - alta * .42 * smoothstep(955., T.y + ${CHAO_EXTRA}., p.y);
+  float alfa = mix(1., smoothstep(0., 130., p.y), alta);
   gl_FragColor = vec4(c * alfa, alfa);
 }`
 
@@ -80,7 +82,7 @@ void main() {
 export const MODO = { parada: 0, arvore: 1, balao: 2, planta: 3, nuvem: 4, bicho: 5, lenco: 6 } as const
 
 export const FRAGMENTO_CAMADA = `${COMUM}
-uniform float modo, amp, fase, opacidade, espelho;
+uniform float modo, amp, fase, opacidade, espelho, enraiza;
 uniform vec4 quadro, tinta;
 uniform vec2 no, balanco;
 void main() {
@@ -122,6 +124,8 @@ void main() {
   vec4 c = texture2D(img, uv);
   if (modo == ${MODO.nuvem}. && p.y > 0.) c *= 1. - texture2D(mapa, p / vec2(${LARGURA}., ${ALTURA}.)).g;
   if (modo == ${MODO.bicho}.) c.rgb = mix(c.rgb, tinta.rgb * c.a, tinta.a);
+  // a base cortada da planta some no chao quando ha chao abaixo dela
+  c *= 1. - enraiza * smoothstep(caixa.w - 38., caixa.w - 2., p.y);
   gl_FragColor = c * opacidade;
 }`
 
@@ -153,6 +157,7 @@ export const VERTICE_PONTO = `
 attribute vec4 a;
 attribute vec4 b;
 attribute vec2 e;
+uniform vec4 vista;
 uniform float escala;
 varying vec4 cor;
 varying vec2 f;

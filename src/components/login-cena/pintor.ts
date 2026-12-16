@@ -1,4 +1,3 @@
-import { LARGURA } from './geometria'
 import {
   FRAGMENTO_CAMADA, FRAGMENTO_FUNDO, FRAGMENTO_MASCOTES, FRAGMENTO_PONTO,
   VERTICE_CAMADA, VERTICE_PONTO,
@@ -6,6 +5,8 @@ import {
 
 export type Valor = number | readonly number[]
 export type Cor = readonly [number, number, number]
+/** Pedaço da arte que aparece na janela: x, y, largura e altura. */
+export type Vista = readonly [number, number, number, number]
 
 interface Programa {
   programa: WebGLProgram
@@ -95,11 +96,12 @@ export function criarPintor(gl: WebGLRenderingContext) {
       gl.deleteTexture(textura)
     },
 
-    comecar(t: number, vento: number) {
+    comecar(t: number, vento: number, vista: Vista) {
       gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight)
       gl.clearColor(0, 0, 0, 0)
       gl.clear(gl.COLOR_BUFFER_BIT)
-      for (const nome of ['fundo', 'camada', 'mascotes'] as const) definir(nome, { t, vento })
+      for (const nome of ['fundo', 'camada', 'mascotes'] as const) definir(nome, { t, vento, vista })
+      definir('ponto', { vista, escala: gl.drawingBufferWidth / vista[2] })
     },
 
     /** Desenha um retângulo da arte. `texturas` segue a ordem img, mapa, pesos. */
@@ -128,7 +130,7 @@ export function criarPintor(gl: WebGLRenderingContext) {
 
     soltarPontos() {
       if (!pontos.length) return
-      definir('ponto', { escala: gl.drawingBufferWidth / LARGURA })
+      definir('ponto', {})
       gl.bindBuffer(gl.ARRAY_BUFFER, bufferPontos)
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pontos), gl.DYNAMIC_DRAW)
       const atributos = ([['a', 4, 0], ['b', 4, 16], ['e', 2, 32]] as const).map(([nome, tamanho, inicio]) => {

@@ -67,3 +67,9 @@ PROD:16usuários,0grants funcionais,0modos não legados, whitelist original e ú
 5. Preparar releases funcionais independentes somente após os gates; nunca publicar integralmente a PR4 ou ativar flags por testes locais.
 
 D-026 permanece resolvida; não há nova decisão de negócio solicitada nesta rodada. O log legado congelado não foi alterado.
+
+## Retomada D-031 — preparação da homologação (16/12/2026)
+
+A main `95ed06e4afc160c7efa38397f71945a801d2d2ea` foi integrada sem conflitos no merge `657a1ac88`; TypeScript passou. A disponibilização de Preview externo permanece pendente: o projeto Vercel existente contém variáveis Preview compartilhadas de integrações, e os gates dos fluxos críticos exigem ambiente local. O bloqueio efetivo de rede do ensaio anterior depende de preload local, ainda não comprovado no runtime hospedado. Nenhum gate foi relaxado, deploy criado, identidade ou fixture DEV alterada nesta retomada. A VPS identificada é de produção e a inspeção SSH retornou timeout; túnel local identificado não comprovou proteção ou persistência.
+
+Negociações/Datas: 32 testes passaram em três arquivos com PGlite descartável, migrations apenas em memória e Auth/provedores simulados; não equivale a funções no DEV nem Apps Script real. Integrações Sheets/VPS/Calendar: 18 testes com mocks passaram; credenciais e destinos isolados do app não estavam configurados no DEV local. Permanecem necessários sandbox e validação externa. Sem alterações de banco ou produção. O roteiro humano e as contas devem ser preparados após existir ambiente realmente isolado, persistente e acessível.

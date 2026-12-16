@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createServiceClient } from '@/lib/supabase/service'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
+import { isMaticHomologacaoDev } from '@/lib/auth/matic-emails'
 import { registrarAtividadeConferencia } from '@/lib/recebimento/timer-activity'
 import { escritasAtomicasDevAtivas, falhaEscritaAtomica } from '@/lib/recebimento/escritas-atomicas'
 import { fronteiraTemporalRecebimentoHabilitada } from '@/lib/recebimento/acesso-temporal'
@@ -15,6 +16,10 @@ export async function PATCH(
   const auth = await validateMaticUser()
   if (!auth.authorized) {
     return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
+  }
+
+  if (auth.email && isMaticHomologacaoDev(auth.email) && !fronteiraTemporalRecebimentoHabilitada() && !escritasAtomicasDevAtivas()) {
+    return NextResponse.json({ error: 'Edição indisponível na homologação sem proteção transacional.' }, { status: 503 })
   }
 
   const { id, itemId } = await params

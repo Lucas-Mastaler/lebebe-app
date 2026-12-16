@@ -1,8 +1,12 @@
 'use client'
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
+import type { PDFDocumentLoadingTask, RenderTask } from 'pdfjs-dist'
 import { Minus, Plus } from 'lucide-react'
 import { Button, LoadingLeBebe } from '@/components/design-system'
+import { BuscaArquivo, DestaquesBusca, type PaginaBuscavel } from './BuscaArquivo'
+import type { ResultadoArquivo, TrechoArquivo } from '@/lib/promocoes-mes/busca-arquivo'
 
 const ZOOM_MIN = 0.5
 const ZOOM_MAX = 4
@@ -122,28 +126,38 @@ function Falha({ aoTentarNovamente }: { aoTentarNovamente: () => void }) {
   )
 }
 
-function PdfPaginas({ url, nome, aoFalhar }: { url: string; nome: string; aoFalhar: () => void }) {
+function PdfPaginas({ url, nome, aoFalhar, aoPreparar, resultados, atual }: {
+  url: string; nome: string; aoFalhar: () => void; aoPreparar: (paginas: PaginaBuscavel[]) => void
+  resultados: ResultadoArquivo[]; atual: number
+}) {
   const raiz = useRef<HTMLDivElement>(null)
   const [carregando, setCarregando] = useState(true)
+  const [camadas, setCamadas] = useState<{ numero: number; elemento: HTMLElement }[]>([])
   // ref: a identidade de aoFalhar muda a cada render e não pode reiniciar a renderização do PDF
   const aoFalharRef = useRef(aoFalhar)
   useEffect(() => { aoFalharRef.current = aoFalhar })
 
   useEffect(() => {
     let cancelado = false
+    const abort = new AbortController()
+    let tarefa: PDFDocumentLoadingTask | undefined
+    let render: RenderTask | undefined
     const container = raiz.current
     if (!container) return
     container.replaceChildren()
     setCarregando(true)
     ;(async () => {
       try {
-        const resposta = await fetch(url)
+        const resposta = await fetch(url, { signal: abort.signal })
         if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`)
         const dados = new Uint8Array(await resposta.arrayBuffer())
         // O build legacy inclui as APIs ausentes em Safari/iOS anteriores (ex.: Promise.withResolvers).
         const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs')
         pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/legacy/build/pdf.worker.min.mjs', import.meta.url).toString()
-        const pdf = await pdfjs.getDocument({ data: dados }).promise
+        tarefa = pdfjs.getDocument({ data: dados })
+        const pdf = await tarefa.promise
+        const paginas: PaginaBuscavel[] = []
+        const novasCamadas: { numero: number; elemento: HTMLElement }[] = []
         for (let n = 1; n <= pdf.numPages; n++) {
           if (cancelado) return
           const pagina = await pdf.getPage(n)
@@ -161,56 +175,110 @@ function PdfPaginas({ url, nome, aoFalhar }: { url: string; nome: string; aoFalh
           const canvas = document.createElement('canvas')
           canvas.width = Math.floor(viewport.width)
           canvas.height = Math.floor(viewport.height)
-          canvas.style.width = `${larguraAlvo / larguraDisponivel * 100}%`
+          canvas.style.width = '100%'
           canvas.style.height = 'auto'
-          canvas.className = 'mx-auto mb-2 block bg-white shadow-sm'
+          canvas.className = 'block bg-white shadow-sm'
           canvas.setAttribute('role', 'img')
           canvas.setAttribute('aria-label', `${nome}, página ${n} de ${pdf.numPages}`)
           const contexto = canvas.getContext('2d')
           if (!contexto) throw new Error('canvas')
-          await pagina.render({ canvasContext: contexto, canvas, viewport }).promise
+          render = pagina.render({ canvasContext: contexto, canvas, viewport })
+          await render.promise
           if (cancelado) return
-          container.appendChild(canvas)
+          const folha = document.createElement('div')
+          folha.className = 'relative mx-auto mb-2'
+          folha.style.width = `${larguraAlvo / larguraDisponivel * 100}%`
+          folha.appendChild(canvas)
+          container.appendChild(folha)
+          novasCamadas.push({ numero: n, elemento: folha })
+          const texto = await pagina.getTextContent()
+          const trechos: TrechoArquivo[] = texto.items.flatMap((item) => {
+            if (!('str' in item) || !item.str.trim()) return []
+            const tx = pdfjs.Util.transform(viewport.transform, item.transform)
+            const altura = Math.hypot(tx[2], tx[3])
+            const angulo = Math.atan2(tx[1], tx[0])
+            const dx = Math.cos(angulo) * item.width * viewport.scale
+            const dy = Math.sin(angulo) * item.width * viewport.scale
+            const xs = [tx[4], tx[4] + dx, tx[4] + tx[2], tx[4] + dx + tx[2]]
+            const ys = [tx[5], tx[5] + dy, tx[5] + tx[3], tx[5] + dy + tx[3]]
+            return [{ texto: item.str, pagina: n, x: Math.min(...xs) / viewport.width, y: Math.min(...ys) / viewport.height,
+              largura: Math.max(Math.max(...xs) - Math.min(...xs), altura * 0.2) / viewport.width,
+              altura: Math.max(Math.max(...ys) - Math.min(...ys), altura * 0.2) / viewport.height }]
+          })
+          paginas.push({ numero: n, imagem: canvas, trechos })
           if (n === 1) setCarregando(false)
         }
+        if (cancelado) return
+        setCamadas(novasCamadas)
+        aoPreparar(paginas)
         setCarregando(false)
       } catch (erro) {
         if (!cancelado) {
-          console.error('[PROMOCOES MES] falha ao exibir PDF', erro)
+          console.error('[PROMOCOES MES] falha ao exibir PDF', { tipo: erro instanceof Error ? erro.name : 'desconhecido' })
           aoFalharRef.current()
         }
       }
     })()
-    return () => { cancelado = true }
-  }, [url, nome])
+    return () => { cancelado = true; abort.abort(); render?.cancel(); void tarefa?.destroy() }
+  }, [url, nome, aoPreparar])
 
   return (
     <div className="relative min-h-full">
       {carregando && <div className="absolute inset-0 flex items-center justify-center"><LoadingLeBebe /></div>}
       <div ref={raiz} className="p-1" />
+      {camadas.map((camada) => createPortal(<DestaquesBusca pagina={camada.numero} resultados={resultados} atual={atual} />, camada.elemento, String(camada.numero)))}
     </div>
   )
 }
 
-export function VisualizadorArquivo({ url, nome, mimeType, aoTentarNovamente }: Props) {
+function ImagemBuscavel({ url, nome, zoom, aoFalhar, aoPreparar, resultados, atual }: {
+  url: string; nome: string; zoom: number; aoFalhar: () => void; aoPreparar: (paginas: PaginaBuscavel[]) => void
+  resultados: ResultadoArquivo[]; atual: number
+}) {
+  const imagem = useRef<HTMLImageElement>(null)
+  const [area, setArea] = useState({ left: 0, top: 0, width: 0, height: 0 })
+  useLayoutEffect(() => {
+    const el = imagem.current
+    if (!el) return
+    const medir = () => {
+      if (!el.naturalWidth) return
+      const escala = Math.min(el.clientWidth / el.naturalWidth, el.clientHeight / el.naturalHeight)
+      const width = el.naturalWidth * escala
+      const height = el.naturalHeight * escala
+      setArea({ left: el.offsetLeft + (el.clientWidth - width) / 2, top: el.offsetTop + (el.clientHeight - height) / 2, width, height })
+    }
+    const observer = new ResizeObserver(medir)
+    observer.observe(el)
+    el.addEventListener('load', medir)
+    medir()
+    return () => { observer.disconnect(); el.removeEventListener('load', medir) }
+  }, [zoom])
+  return <div className={`relative w-full ${zoom <= 1 ? 'h-full' : ''}`}>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img ref={imagem} src={url} alt={nome} draggable={false}
+      className={zoom <= 1 ? 'mx-auto block h-full w-full object-contain' : 'block h-auto w-full max-w-none'}
+      style={zoom < 1 ? { height: `${zoom * 100}%` } : undefined}
+      onLoad={() => { if (imagem.current) aoPreparar([{ numero: 1, imagem: imagem.current, trechos: [] }]) }} onError={aoFalhar} />
+    <div className="pointer-events-none absolute" style={area}><DestaquesBusca pagina={1} resultados={resultados} atual={atual} /></div>
+  </div>
+}
+
+function ArquivoComBusca({ url, nome, mimeType, aoTentarNovamente }: Props) {
   const [urlComFalha, setUrlComFalha] = useState<string | null>(null)
+  const [paginas, setPaginas] = useState<PaginaBuscavel[]>([])
+  const [busca, setBusca] = useState<{ resultados: ResultadoArquivo[]; atual: number }>({ resultados: [], atual: 0 })
+  const aoResultados = useCallback((resultados: ResultadoArquivo[], atual: number) => setBusca({ resultados, atual }), [])
   if (urlComFalha === url) return <Falha aoTentarNovamente={aoTentarNovamente} />
-  if (mimeType === 'application/pdf') {
-    return <ZoomArea>{() => <PdfPaginas url={url} nome={nome} aoFalhar={() => setUrlComFalha(url)} />}</ZoomArea>
-  }
-  return (
-    <ZoomArea ajustarAltura>
-      {(zoom) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={url}
-          alt={nome}
-          draggable={false}
-          className={zoom <= 1 ? 'mx-auto block h-full w-full object-contain' : 'block h-auto w-full max-w-none'}
-          style={zoom < 1 ? { height: `${zoom * 100}%` } : undefined}
-          onError={() => setUrlComFalha(url)}
-        />
-      )}
-    </ZoomArea>
-  )
+  return <div className="flex h-full min-h-0 flex-col">
+    <BuscaArquivo paginas={paginas} aoResultados={aoResultados} />
+    <div className="min-h-0 flex-1">
+      {mimeType === 'application/pdf'
+        ? <ZoomArea>{() => <PdfPaginas url={url} nome={nome} aoFalhar={() => setUrlComFalha(url)} aoPreparar={setPaginas} {...busca} />}</ZoomArea>
+        : <ZoomArea ajustarAltura>{(zoom) => <ImagemBuscavel url={url} nome={nome} zoom={zoom} aoFalhar={() => setUrlComFalha(url)} aoPreparar={setPaginas} {...busca} />}</ZoomArea>}
+    </div>
+  </div>
+}
+
+export function VisualizadorArquivo(props: Props) {
+  return <ArquivoComBusca key={props.url} {...props} />
 }

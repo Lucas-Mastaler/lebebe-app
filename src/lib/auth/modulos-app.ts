@@ -163,7 +163,7 @@ export const APP_MODULES = [
     moduleKey: 'promocoes_mes_view',
     nome: 'Promoção do mês - Visualização',
     descricao: 'Consulta de promoções vigentes para usuários autenticados',
-    rotaBase: '/promocoes-mes/view',
+    rotaBase: '/promocoes-do-mes/view',
     categoria: 'interno',
     publico: false,
     somenteSuperadmin: false,
@@ -419,7 +419,7 @@ export const NAVIGATION_GROUPS = [
       {
         ...navigationItem('promocoes_mes_view', 'shoppingBag'),
         label: 'Promoção do mês - Visualização',
-        href: '/promocoes-mes/view',
+        href: '/promocoes-do-mes/view',
         access: 'authenticated',
       },
     ],

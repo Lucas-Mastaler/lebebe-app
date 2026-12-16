@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
+import { autenticarHomologacao } from '@/lib/auth/autenticar-homologacao'
 
 export default function Formulario() {
   const [email, setEmail] = useState('')
@@ -12,8 +13,9 @@ export default function Formulario() {
     setOcupado(true)
     setErro('')
     try {
-      const { error } = await createClient().auth.signInWithPassword({ email: email.trim(), password: senha })
-      if (error) {
+      const auth = createClient().auth
+      const autenticado = await autenticarHomologacao(credenciais => auth.signInWithPassword(credenciais), email, senha)
+      if (!autenticado) {
         setErro('Não foi possível entrar. Confira os dados de acesso.')
         return
       }

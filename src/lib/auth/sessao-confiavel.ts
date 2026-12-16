@@ -1,3 +1,4 @@
+import { previewProtegido } from '@/lib/preview/transporte'
 import type { PausaRevisavel } from '@/lib/recebimento/pausas-revisao'
 import type { SnapshotFinalizacao } from '@/lib/recebimento/preparar-finalizacao-local'
 import 'server-only'
@@ -327,7 +328,7 @@ const DEV_ORIGIN = 'https://lwsahhiivxewvwlctppx.supabase.co'
 const RPC_LAB = 'laboratorio_conferir_delta_com_recibo'
 
 function configurarLab(): ConfigLab | null {
-  if (process.env.NODE_ENV !== 'development' || process.env.VERCEL || process.env.VERCEL_ENV
+  if ((!(process.env.NODE_ENV === 'development' && !process.env.VERCEL && !process.env.VERCEL_ENV) && !previewProtegido())
     || process.env.LEBEBE_ENV !== 'development' || process.env.LEBEBE_EXPECTED_SUPABASE_REF !== 'lwsahhiivxewvwlctppx'
     || process.env.LEBEBE_CONTINUIDADE_RECEBIMENTO_LAB !== 'true'
     || process.env.NEXT_PUBLIC_SUPABASE_URL !== DEV_ORIGIN) return null

@@ -1,3 +1,4 @@
+import { previewProtegido } from '@/lib/preview/transporte'
 import type { createServiceClient } from '@/lib/supabase/service'
 
 export type DestinoRecebimento = 'sheets' | 'vps' | 'calendar'
@@ -6,7 +7,7 @@ type Cliente = Pick<ReturnType<typeof createServiceClient>, 'rpc'>
 // Piloto local DEV apenas. Nunca transportar a ativação ao runtime de produção.
 export function integracoesDuraveisDevAtivas(): boolean {
   return process.env.LEBEBE_RECEBIMENTO_OUTBOX_DEV === 'true'
-    && process.env.NODE_ENV === 'development' && !process.env.VERCEL
+    && ((process.env.NODE_ENV === 'development' && !process.env.VERCEL) || previewProtegido())
     && process.env.LEBEBE_ENV === 'development'
     && process.env.LEBEBE_EXTERNAL_MODE === 'blocked'
     && process.env.NEXT_PUBLIC_SUPABASE_URL === 'https://lwsahhiivxewvwlctppx.supabase.co'

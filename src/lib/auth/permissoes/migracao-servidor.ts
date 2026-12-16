@@ -1,3 +1,4 @@
+import { previewProtegido } from '@/lib/preview/transporte'
 import { NextResponse } from 'next/server'
 import { isMaticEmail } from '../matic-emails'
 import type { RequireAuthenticatedUserSuccess } from '../api-auth'
@@ -9,7 +10,7 @@ import { carregarContextoServidor } from './servidor'
 import { criarRegistroComparacao, resolverMigracao, type GatesOperacionais, type PedidoPermissao, type DecisaoPermissao } from './resolvedor'
 
 export function integracaoDevHabilitada(env = process.env) {
-  return env.NODE_ENV === 'development' && !env.VERCEL && env.LEBEBE_ENV === 'development'
+  return ((env.NODE_ENV === 'development' && !env.VERCEL) || previewProtegido(env)) && env.LEBEBE_ENV === 'development'
     && env.LEBEBE_EXPECTED_SUPABASE_REF === 'lwsahhiivxewvwlctppx' && env.LEBEBE_PERMISSOES_INTEGRACAO === 'true'
 }
 

@@ -1,3 +1,4 @@
+import { previewProtegido } from '@/lib/preview/transporte'
 import { NextResponse } from 'next/server'
 import type { RequireAuthenticatedUserSuccess } from '@/lib/auth/api-auth'
 import type { criarLeitorSessaoConfiavelPorRequisicao } from '@/lib/auth/sessao-confiavel'
@@ -14,7 +15,7 @@ export type ResultadoTemporalRecebimento =
 // Guard leve antes do import server-only. OFF não acrescenta Auth/queries ao legado.
 // O adapter repete o gate completo, incluindo a chave pública, antes do transporte.
 export function fronteiraTemporalRecebimentoHabilitada(env = process.env) {
-  return env.NODE_ENV === 'development' && !env.VERCEL && !env.VERCEL_ENV
+  return ((env.NODE_ENV === 'development' && !env.VERCEL && !env.VERCEL_ENV) || previewProtegido(env))
     && env.LEBEBE_ENV === 'development' && env.LEBEBE_EXPECTED_SUPABASE_REF === 'lwsahhiivxewvwlctppx'
     && env.NEXT_PUBLIC_SUPABASE_URL === 'https://lwsahhiivxewvwlctppx.supabase.co'
     && env.LEBEBE_CONTINUIDADE_RECEBIMENTO_LAB === 'true'

@@ -1,3 +1,4 @@
+import { previewProtegido } from '@/lib/preview/transporte'
 import type { SupabaseClient, User } from '@supabase/supabase-js'
 
 const DEV_URL = 'https://lwsahhiivxewvwlctppx.supabase.co'
@@ -29,7 +30,7 @@ export async function consultarContinuidadeMiddleware(
   auth: Pick<SupabaseClient['auth'], 'getSession' | 'getClaims' | 'getUser'>,
 ): Promise<DecisaoMiddlewareRecebimento> {
   const env = process.env
-  if (env.NODE_ENV !== 'development' || env.VERCEL || env.VERCEL_ENV
+  if ((!(env.NODE_ENV === 'development' && !env.VERCEL && !env.VERCEL_ENV) && !previewProtegido(env))
     || env.LEBEBE_ENV !== 'development' || env.LEBEBE_EXPECTED_SUPABASE_REF !== 'lwsahhiivxewvwlctppx'
     || env.NEXT_PUBLIC_SUPABASE_URL !== DEV_URL || env.LEBEBE_CONTINUIDADE_RECEBIMENTO_LAB !== 'true') return 'legado'
   const match = detalhe.exec(pathname)

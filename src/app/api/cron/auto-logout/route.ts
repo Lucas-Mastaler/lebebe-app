@@ -6,6 +6,11 @@ export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
 
 export async function GET(request: NextRequest) {
+  // Preview DEV nunca executa o logout global, mesmo com segredo herdado.
+  if (process.env.LEBEBE_PREVIEW_ISOLADO === 'true' || (process.env.VERCEL_ENV === 'preview'
+    && process.env.VERCEL_GIT_COMMIT_REF === 'codex/auditoria-geral-permissoes')) {
+    return NextResponse.json({ error: 'Cron indisponível no Preview' }, { status: 503 })
+  }
   const piloto = await processarCron19hDev(request)
   if (piloto) return piloto
   const horarioInicioUTC = new Date().toISOString()

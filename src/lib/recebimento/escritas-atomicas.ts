@@ -1,8 +1,9 @@
+import { previewProtegido } from '@/lib/preview/transporte'
 import { NextResponse } from 'next/server'
 
 export function escritasAtomicasDevAtivas(): boolean {
   return process.env.LEBEBE_RECEBIMENTO_ESCRITAS_ATOMICAS_DEV === 'true'
-    && process.env.NODE_ENV === 'development' && !process.env.VERCEL
+    && ((process.env.NODE_ENV === 'development' && !process.env.VERCEL) || previewProtegido())
     && process.env.LEBEBE_ENV === 'development' && process.env.LEBEBE_EXTERNAL_MODE === 'blocked'
     && process.env.NEXT_PUBLIC_SUPABASE_URL === 'https://lwsahhiivxewvwlctppx.supabase.co'
 }

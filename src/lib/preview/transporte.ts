@@ -1,0 +1,46 @@
+const DEV_URL = 'https://lwsahhiivxewvwlctppx.supabase.co'
+const BRANCH = 'codex/auditoria-geral-permissoes'
+
+export function previewIsolado(env: NodeJS.ProcessEnv = process.env): boolean {
+  return env.NODE_ENV === 'production' && env.LEBEBE_PREVIEW_ISOLADO === 'true'
+    && env.VERCEL === '1' && env.VERCEL_ENV === 'preview'
+    && env.VERCEL_GIT_COMMIT_REF === BRANCH
+    && env.LEBEBE_ENV === 'development'
+    && env.LEBEBE_EXTERNAL_MODE === 'blocked'
+    && env.LEBEBE_EXPECTED_SUPABASE_REF === 'lwsahhiivxewvwlctppx'
+    && env.NEXT_PUBLIC_SUPABASE_URL === DEV_URL
+}
+
+export function exigirDestinoDev(address: string | URL): void {
+  let url: URL
+  try { url = new URL(address) } catch { throw new Error('Preview: destino inválido') }
+  if (url.protocol !== 'https:' || url.hostname !== 'lwsahhiivxewvwlctppx.supabase.co'
+    || url.username || url.password || (url.port && url.port !== '443')) {
+    throw new Error('Preview: transporte externo bloqueado')
+  }
+}
+
+export function instalarFetchPreview(): void {
+  const original = globalThis.fetch
+  if (typeof original !== 'function') throw new Error('Preview: fetch indisponível')
+  globalThis.fetch = function(input: RequestInfo | URL, init?: RequestInit) {
+    exigirDestinoDev(typeof input === 'string' || input instanceof URL ? input : input.url)
+    // Nunca seguir redirecionamento para outro destino sem validar.
+    return original(input, { ...init, redirect: 'error' })
+  }
+}
+
+// O marker contém a função instalada, não apenas uma variável de ambiente.
+// Ele é definido só após a instalação para o runtime correspondente.
+const estado = globalThis as typeof globalThis & { __lebebePreviewFetch?: typeof fetch }
+export function confirmarTransportePreview(): void { estado.__lebebePreviewFetch = globalThis.fetch }
+export function previewProtegido(env: NodeJS.ProcessEnv = process.env): boolean {
+  const alvo = env.VERCEL_ENV === 'preview' && env.VERCEL_GIT_COMMIT_REF === BRANCH
+  if (!alvo) return false
+  if (!previewIsolado(env) || typeof estado.__lebebePreviewFetch !== 'function'
+    || estado.__lebebePreviewFetch !== globalThis.fetch) {
+    throw new Error('Preview: transporte não confirmado')
+  }
+  return true
+}
+

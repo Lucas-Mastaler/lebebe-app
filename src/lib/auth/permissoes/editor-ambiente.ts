@@ -1,5 +1,6 @@
+import { previewProtegido } from '@/lib/preview/transporte'
 export function editorDevHabilitado(env = process.env) {
-  return env.NODE_ENV === 'development' && !env.VERCEL && env.LEBEBE_ENV === 'development'
+  return ((env.NODE_ENV === 'development' && !env.VERCEL) || previewProtegido(env)) && env.LEBEBE_ENV === 'development'
     && env.LEBEBE_EXPECTED_SUPABASE_REF === 'lwsahhiivxewvwlctppx' && env.LEBEBE_PERFIS_EDITOR === 'true'
 }
 export function demonstracaoHabilitada(host: string | null, env = process.env) {

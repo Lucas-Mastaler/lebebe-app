@@ -1,3 +1,4 @@
+import { escritasAtomicasDevAtivas } from '@/lib/recebimento/escritas-atomicas'
 import { integracoesExternasBloqueadasNoPreview } from '@/lib/preview-integracoes-bloqueadas'
 import { createServiceClient } from '@/lib/supabase/service'
 import { executarEntregaDuravel, integracoesDuraveisDevAtivas } from '@/lib/recebimento/integracoes-duraveis'
@@ -55,6 +56,10 @@ export async function POST(
   }
   const { id } = await params
   const piloto = fronteiraTemporalRecebimentoHabilitada()
+  const simulacaoPreview = integracoesExternasBloqueadasNoPreview()
+  if (simulacaoPreview && (!piloto || !escritasAtomicasDevAtivas())) {
+    return NextResponse.json({ error: 'Finalizacao de homologacao indisponivel: protecao transacional desativada.' }, { status: 503 })
+  }
   const leitor = piloto ? (await import('@/lib/auth/sessao-confiavel')).criarLeitorSessaoConfiavelPorRequisicao() : undefined
   if (leitor) {
     const exigirRecibo = criarVerificadorPermissoesRecebimento({ tipo: 'finalreceipt', recebimentoId: id }, leitor)
@@ -384,7 +389,6 @@ export async function POST(
     problema_proximos_carregamentos: body.problema_proximos_carregamentos || '',
     outros_problemas: body.outros_problemas || '',
   }
-  const simulacaoPreview = integracoesExternasBloqueadasNoPreview()
   const outbox = !simulacaoPreview && integracoesDuraveisDevAtivas()
 
   // Migration-before-app. Cache/SKU/timer/fechamento/pendência na mesma TX.

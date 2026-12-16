@@ -1,3 +1,5 @@
+import { integracoesExternasBloqueadasNoPreview } from '@/lib/preview-integracoes-bloqueadas'
+vi.mock('@/lib/preview-integracoes-bloqueadas', () => ({ integracoesExternasBloqueadasNoPreview: vi.fn(() => false) }))
 import { beforeEach, afterEach, expect, it, vi } from 'vitest'
 const m = vi.hoisted(() => ({ matic: vi.fn(), criar: vi.fn(), from: vi.fn(), rpc: vi.fn(), leitor: vi.fn(), guard: vi.fn(), exigir: vi.fn(), consultar: vi.fn(), executar: vi.fn(), sheets: vi.fn(), vps: vi.fn(), calendar: vi.fn() }))
 vi.mock('@/lib/auth/matic-auth', () => ({ validateMaticUser: m.matic }))
@@ -15,6 +17,7 @@ const params = () => ({ params: Promise.resolve({ id }) })
 const efeitosAusentes = () => { expect(m.sheets).not.toHaveBeenCalled(); expect(m.vps).not.toHaveBeenCalled(); expect(m.calendar).not.toHaveBeenCalled() }
 beforeEach(() => {
   vi.resetAllMocks()
+  vi.mocked(integracoesExternasBloqueadasNoPreview).mockReturnValue(false)
   for (const [key, value] of Object.entries({ NODE_ENV: 'development', VERCEL: '', VERCEL_ENV: '', LEBEBE_ENV: 'development', LEBEBE_EXPECTED_SUPABASE_REF: 'lwsahhiivxewvwlctppx', NEXT_PUBLIC_SUPABASE_URL: 'https://lwsahhiivxewvwlctppx.supabase.co', LEBEBE_CONTINUIDADE_RECEBIMENTO_LAB: 'true', LEBEBE_RECEBIMENTO_OUTBOX_DEV: 'false' })) vi.stubEnv(key, value)
   m.matic.mockResolvedValue({ authorized: true, email: 'fixture@example.invalid' }); m.leitor.mockReturnValue({ own: 'same-request' }); m.guard.mockReturnValue(m.exigir); m.exigir.mockResolvedValue(null)
   m.consultar.mockResolvedValue({ ok: true, confirmado: false }); m.executar.mockResolvedValue({ data: { status: 'fechado', efeito_novo: true }, error: null })
@@ -59,4 +62,33 @@ it.each(['production','test'])('GET fora DEV %s é404 antes Auth', async ambient
 })
 it('revogação do guard impede até consulta factual', async () => {
   m.exigir.mockResolvedValue(Response.json({}, { status: 403 })); expect((await GET(new Request('http://localhost') as never, params())).status).toBe(403); expect(m.consultar).not.toHaveBeenCalled(); efeitosAusentes()
+})
+
+it('Preview falha fechado sem escrita atomica e nao acessa banco nem integra', async () => {
+  vi.mocked(integracoesExternasBloqueadasNoPreview).mockReturnValue(true)
+  const response = await POST(request(), params())
+  expect(response.status).toBe(503); expect(m.criar).not.toHaveBeenCalled(); expect(m.executar).not.toHaveBeenCalled(); efeitosAusentes()
+})
+it('Preview simula apenas apos fechamento atomico confirmado', async () => {
+  vi.mocked(integracoesExternasBloqueadasNoPreview).mockReturnValue(true)
+  vi.stubEnv('LEBEBE_RECEBIMENTO_ESCRITAS_ATOMICAS_DEV', 'true')
+  vi.stubEnv('LEBEBE_EXTERNAL_MODE', 'blocked')
+  const response = await POST(request(), params())
+  expect(response.status).toBe(200); expect(await response.json()).toMatchObject({ integracoes_simuladas: true, sheets_status: 'simulado' })
+  expect(m.executar).toHaveBeenCalledTimes(1); efeitosAusentes()
+})
+
+it('Preview falha fechado sem fronteira temporal', async () => {
+  vi.mocked(integracoesExternasBloqueadasNoPreview).mockReturnValue(true)
+  vi.stubEnv('LEBEBE_CONTINUIDADE_RECEBIMENTO_LAB', 'false')
+  expect((await POST(request(), params())).status).toBe(503)
+  expect(m.criar).not.toHaveBeenCalled(); expect(m.executar).not.toHaveBeenCalled(); efeitosAusentes()
+})
+it('Preview nao informa simulacao quando fechamento nao foi confirmado', async () => {
+  vi.mocked(integracoesExternasBloqueadasNoPreview).mockReturnValue(true)
+  vi.stubEnv('LEBEBE_RECEBIMENTO_ESCRITAS_ATOMICAS_DEV', 'true'); vi.stubEnv('LEBEBE_EXTERNAL_MODE', 'blocked')
+  m.executar.mockResolvedValue({ data: null, error: { code: 'PT503' } })
+  const response = await POST(request(), params())
+  expect(response.status).toBe(503); expect(await response.json()).not.toHaveProperty('integracoes_simuladas')
+  efeitosAusentes()
 })

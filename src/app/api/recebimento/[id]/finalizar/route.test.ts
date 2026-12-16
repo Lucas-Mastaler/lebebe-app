@@ -767,19 +767,6 @@ describe('CON-005-A: pré-validação com itens reais antes de qualquer escrita'
     semEfeitos()
   })
 
-  it('simula integracoes sem enviar nem confirmar efeitos externos', async () => {
-    vi.mocked(integracoesExternasBloqueadasNoPreview).mockReturnValueOnce(true)
-    usarFilas(filasComItens())
-    const res = await POST(requestBody(), { params: Promise.resolve({ id: recebimentoId }) })
-    expect(res.status).toBe(200)
-    expect(await res.json()).toMatchObject({ integracoes_simuladas: true, sheets_status: 'simulado', agenda: { status: 'dry_run', simulacao: true } })
-    expect(enviarRecebimentoParaPlanilha).not.toHaveBeenCalled()
-    expect(dispararAutomacaoBaixaEncomendas).not.toHaveBeenCalled()
-    expect(sincronizarAgendaRecebimento).not.toHaveBeenCalled()
-    expect(createServiceClient).not.toHaveBeenCalled()
-    expect(chamadasEscrita(rpc)).toHaveLength(1)
-  })
-
   it.each([false, true])('sucesso mantém correções, aprendizado sequencial, timer e provedores (manual=%s)', async manual => {
     const filas = filasComItens()
     if (manual) filas.recebimento_pausas = [{ data: [{ status: 'pendente' }], error: null }]

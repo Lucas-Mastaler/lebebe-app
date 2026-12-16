@@ -1,0 +1,227 @@
+.tela {
+  --tinta: #1b2142;
+  --tinta-suave: #4b6285;
+  --margem: clamp(24px, 100vw - 149.7vh, 12vw);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  color: var(--tinta);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.conteudo {
+  position: relative;
+  display: flex;
+  height: 100%;
+  padding: 24px 24px 24px var(--margem);
+  overflow-y: auto;
+}
+
+/* `margin-block: auto` centraliza sem cortar o topo quando a janela é baixa demais. */
+.cartao {
+  width: min(100%, clamp(380px, 31vw, 470px));
+  margin-block: auto;
+  padding: 38px 42px 34px;
+  background: #fff;
+  border-radius: 34px;
+  box-shadow: 0 26px 60px -20px rgba(4, 40, 74, 0.5);
+}
+
+.logo {
+  width: 230px;
+  margin-left: -10px;
+}
+
+.saudacao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 2px;
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.saudacao svg {
+  flex: none;
+  width: 50px;
+  height: 50px;
+}
+
+.apoio {
+  color: var(--tinta-suave);
+  font-size: 21px;
+}
+
+.erro {
+  margin-top: 18px;
+  text-align: left;
+}
+
+.entrar {
+  width: 100%;
+  height: auto;
+  min-height: 62px;
+  margin: 28px 0 16px;
+  padding: 0 12px;
+  gap: 14px;
+  color: var(--tinta);
+  font-size: 19px;
+  font-weight: 800;
+  background: #fff;
+  border: 2px solid #557a9e;
+  border-radius: 18px;
+  box-shadow: 0 3px 0 rgba(85, 122, 158, 0.22);
+}
+
+.erro + .entrar {
+  margin-top: 18px;
+}
+
+.entrar:hover {
+  background: #f0fafe;
+  border-color: var(--primary);
+}
+
+.entrar:active {
+  box-shadow: none;
+  transform: translateY(2px);
+}
+
+.entrar:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.entrar:disabled {
+  opacity: 0.75;
+}
+
+.entrar svg {
+  flex: none;
+  width: 27px;
+  height: 27px;
+}
+
+.dica {
+  color: var(--tinta-suave);
+  font-size: 15px;
+  text-align: center;
+}
+
+.frase {
+  position: absolute;
+  bottom: clamp(14px, 4.5vh, 50px);
+  left: calc(var(--margem) + 6px);
+  color: #fff;
+  font-size: clamp(26px, 2.5vw, 40px);
+  line-height: 1;
+  transform: rotate(-1deg);
+}
+
+.frase svg {
+  position: absolute;
+  right: -2px;
+  bottom: -12px;
+  width: 20%;
+  overflow: visible;
+}
+
+@media (max-height: 660px) and (min-width: 761px) {
+  .cartao {
+    width: min(100%, 410px);
+    padding: 24px 34px 22px;
+    border-radius: 28px;
+  }
+
+  .logo {
+    width: 190px;
+  }
+
+  .saudacao {
+    margin-top: 10px;
+    font-size: 38px;
+  }
+
+  .saudacao svg {
+    width: 42px;
+    height: 42px;
+  }
+
+  .apoio {
+    font-size: 18px;
+  }
+
+  .entrar {
+    min-height: 56px;
+    margin: 18px 0 12px;
+    font-size: 18px;
+  }
+
+  .frase {
+    bottom: 12px;
+    font-size: 26px;
+  }
+}
+
+@media (max-aspect-ratio: 29/20) and (min-width: 761px) {
+  .conteudo {
+    padding-top: 8vh;
+  }
+
+  .cartao {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .conteudo {
+    justify-content: center;
+    padding: max(16px, 3vh) 20px 20px;
+  }
+
+  .cartao {
+    width: min(100%, 420px);
+    margin-top: 0;
+    padding: 20px 24px;
+    border-radius: 28px;
+    text-align: center;
+  }
+
+  .logo {
+    width: 178px;
+    margin-inline: auto;
+  }
+
+  .saudacao {
+    justify-content: center;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: min(35px, 9.6vw);
+  }
+
+  .saudacao svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .apoio {
+    font-size: 18px;
+  }
+
+  .entrar {
+    min-height: 56px;
+    margin: 16px 0 10px;
+    font-size: min(18px, 5vw);
+  }
+
+  .dica {
+    font-size: 14px;
+  }
+
+  .frase {
+    display: none;
+  }
+}

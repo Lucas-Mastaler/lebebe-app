@@ -13,6 +13,11 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
 
     const isPublicRoute = publicRoutes.some(route => pathname?.startsWith(route));
 
+    // O login ocupa a tela inteira com a própria ilustração, sem cabeçalho nem rodapé.
+    if (pathname === '/login') {
+        return <>{children}</>;
+    }
+
     if (isPublicRoute) {
         return (
             <div className="min-h-screen bg-slate-50 flex flex-col">

@@ -1,0 +1,89 @@
+/* A cena cobre a janela mantendo a proporção da arte (1885 x 992), ancorada à direita. */
+.moldura {
+  --altura: max(101vw * 992 / 1885, 100vh);
+  --direita: calc(var(--altura) * -0.008);
+  position: absolute;
+  inset: 0;
+  isolation: isolate; /* nada da cena passa por cima do cartão */
+  overflow: hidden;
+}
+
+.cena {
+  position: absolute;
+  right: var(--direita);
+  bottom: calc((var(--altura) - 100vh) * -0.37);
+  width: calc(var(--altura) * 1885 / 992);
+  height: var(--altura);
+}
+
+.parada,
+.viva {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* `visibility` (e não `display`) para o motor conseguir medir a cena antes de aparecer. */
+.viva[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+.parada img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  height: auto;
+  user-select: none;
+}
+
+.parada .fundo {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.parada [data-camada='mato_esq'],
+.parada [data-camada='mato_esq2'] {
+  left: calc(100% - 100vw + var(--direita)) !important;
+}
+
+/* O canvas tem 130 px de céu a mais que a arte (ver FOLGA_TOPO em shaders.ts). */
+.viva canvas {
+  position: absolute;
+  left: 0;
+  top: calc(-13000% / 992);
+  width: 100%;
+  max-width: none;
+  height: calc(112200% / 992);
+}
+
+/* Segundo canvas: retrato do período anterior, que some aos poucos na troca. */
+.viva canvas + canvas {
+  opacity: 0;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .moldura {
+    --altura: 137.9vw;
+    --direita: -14.6vw;
+  }
+
+  .cena {
+    bottom: 0;
+  }
+
+  .parada::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: -1px 0 auto;
+    height: 13%;
+    background: linear-gradient(var(--topo), transparent);
+  }
+
+  .parada [data-camada='mato_esq'],
+  .parada [data-camada='nuvem1'] {
+    display: none;
+  }
+}

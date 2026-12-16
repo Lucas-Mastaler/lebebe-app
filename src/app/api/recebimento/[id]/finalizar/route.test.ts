@@ -8,6 +8,9 @@ import { dispararAutomacaoBaixaEncomendas } from '@/lib/integracoes/automacao-vp
 import { sincronizarAgendaRecebimento } from '@/lib/recebimento/sincronizar-agenda'
 import { createServiceClient } from '@/lib/supabase/service'
 
+vi.mock('@/lib/preview-integracoes-bloqueadas', () => ({ integracoesExternasBloqueadasNoPreview: vi.fn(() => false) }))
+import { integracoesExternasBloqueadasNoPreview } from '@/lib/preview-integracoes-bloqueadas'
+
 vi.mock('@/lib/auth/matic-auth', () => ({ validateMaticUser: vi.fn() }))
 vi.mock('@/lib/supabase/server', () => ({ createClient: vi.fn() }))
 vi.mock('@/lib/recebimento/timer-activity', async importOriginal => ({ ...await importOriginal<typeof import('@/lib/recebimento/timer-activity')>(), encerrarTimerParaFinalizacao: vi.fn() }))
@@ -762,6 +765,19 @@ describe('CON-005-A: pré-validação com itens reais antes de qualquer escrita'
     expect(res.status).toBe(400)
     expect(createClient).not.toHaveBeenCalled()
     semEfeitos()
+  })
+
+  it('simula integracoes sem enviar nem confirmar efeitos externos', async () => {
+    vi.mocked(integracoesExternasBloqueadasNoPreview).mockReturnValueOnce(true)
+    usarFilas(filasComItens())
+    const res = await POST(requestBody(), { params: Promise.resolve({ id: recebimentoId }) })
+    expect(res.status).toBe(200)
+    expect(await res.json()).toMatchObject({ integracoes_simuladas: true, sheets_status: 'simulado', agenda: { status: 'dry_run', simulacao: true } })
+    expect(enviarRecebimentoParaPlanilha).not.toHaveBeenCalled()
+    expect(dispararAutomacaoBaixaEncomendas).not.toHaveBeenCalled()
+    expect(sincronizarAgendaRecebimento).not.toHaveBeenCalled()
+    expect(createServiceClient).not.toHaveBeenCalled()
+    expect(chamadasEscrita(rpc)).toHaveLength(1)
   })
 
   it.each([false, true])('sucesso mantém correções, aprendizado sequencial, timer e provedores (manual=%s)', async manual => {

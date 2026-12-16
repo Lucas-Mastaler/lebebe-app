@@ -2114,7 +2114,9 @@ function FinalizarModal({
       const sheetsStatus = data.sheets_status || 'not_configured'
       const sheetsError = data.sheets_error || null
       
-      if (sheetsStatus === 'success') {
+      if (sheetsStatus === 'simulado') {
+        toast.info('Homologação: integrações simuladas; nenhum envio externo foi realizado.', { duration: 6000 })
+      } else if (sheetsStatus === 'success') {
         toast.success('Dados enviados para a planilha do Google!', { duration: 5000 })
       } else if (sheetsStatus === 'error') {
         toast.error(`Erro ao enviar para planilha: ${sheetsError}`, { duration: 8000 })

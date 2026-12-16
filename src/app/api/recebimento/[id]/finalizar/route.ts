@@ -1,3 +1,4 @@
+import { integracoesExternasBloqueadasNoPreview } from '@/lib/preview-integracoes-bloqueadas'
 import { createServiceClient } from '@/lib/supabase/service'
 import { executarEntregaDuravel, integracoesDuraveisDevAtivas } from '@/lib/recebimento/integracoes-duraveis'
 import { criarVerificadorPermissoesRecebimento } from '@/lib/recebimento/permissoes-servidor'
@@ -383,7 +384,8 @@ export async function POST(
     problema_proximos_carregamentos: body.problema_proximos_carregamentos || '',
     outros_problemas: body.outros_problemas || '',
   }
-  const outbox = integracoesDuraveisDevAtivas()
+  const simulacaoPreview = integracoesExternasBloqueadasNoPreview()
+  const outbox = !simulacaoPreview && integracoesDuraveisDevAtivas()
 
   // Migration-before-app. Cache/SKU/timer/fechamento/pendência na mesma TX.
   const argumentosFechamento = {
@@ -431,6 +433,16 @@ export async function POST(
     return NextResponse.json({ error: 'Recebimento já está fechado' }, { status: 400 })
   }
   if (piloto && fechamento && typeof fechamento === 'object' && 'efeito_novo' in fechamento && fechamento.efeito_novo === false) return respostaFinalizacaoReconciliada()
+
+  // Homologacao nao cria entregas nem confirma efeitos reais.
+  if (simulacaoPreview) {
+    return NextResponse.json({
+      message: 'Recebimento finalizado em homologacao; integracoes simuladas.',
+      sheets_status: 'simulado', sheets_error: null,
+      agenda: { status: 'dry_run', simulacao: true, resultados: [] },
+      integracoes_simuladas: true,
+    })
+  }
 
   // Send to Google Sheets via OAuth (usando mesma auth do app)
   let sheetsStatus = 'not_configured'

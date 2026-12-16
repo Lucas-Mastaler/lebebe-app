@@ -36,3 +36,10 @@ it('mantém whitelist operacional e não a amplia por referência', () => {
   expect(isMaticEmail(email)).toBe(false)
   for (const value of MATIC_ALLOWED_EMAILS) expect(isMaticEmail(value.toUpperCase())).toBe(true)
 })
+it('admite Preview DEV somente com flag pública explícita e continua negando produção com banco PROD', () => {
+  vi.stubEnv('NODE_ENV', 'production')
+  vi.stubEnv('NEXT_PUBLIC_MATIC_PREVIEW_DEV', 'true')
+  expect(isMaticHomologacaoDev(email, now)).toBe(true)
+  vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://phsoawbdvhurroryfnok.supabase.co')
+  expect(isMaticHomologacaoDev(email, now)).toBe(false)
+})

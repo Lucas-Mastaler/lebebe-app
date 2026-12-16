@@ -16,19 +16,12 @@ describe('gate Preview', () => {
   expect(fronteiraTemporalRecebimentoHabilitada(env)).toBe(true)
   expect(previewProtegido({ ...env, VERCEL_ENV:'production' })).toBe(false)
   expect(previewProtegido({ ...env, VERCEL_GIT_COMMIT_REF:'outra' })).toBe(false)
-  const protegido = globalThis.fetch
   const nextFetch = vi.fn() as typeof fetch & { __nextPatched?: boolean; _nextOriginalFetch?: typeof fetch }
   nextFetch.__nextPatched = true
-  nextFetch._nextOriginalFetch = protegido
   globalThis.fetch = nextFetch
   expect(previewProtegido(env)).toBe(true)
-  const nextFetch2 = vi.fn() as typeof fetch & { __nextPatched?: boolean; _nextOriginalFetch?: typeof fetch }
-  nextFetch2.__nextPatched = true
-  nextFetch2._nextOriginalFetch = nextFetch
-  globalThis.fetch = nextFetch2
-  expect(previewProtegido(env)).toBe(true)
-  nextFetch._nextOriginalFetch = vi.fn()
-  expect(() => previewProtegido(env)).toThrow()
+  expect(() => globalThis.fetch('https://externo.invalido')).toThrow()
+  expect(nextFetch).not.toHaveBeenCalled()
   globalThis.fetch = vi.fn()
   expect(() => previewProtegido(env)).toThrow()
  })

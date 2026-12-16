@@ -1,12 +1,14 @@
 import { exigirPermissaoRecebimento } from '@/lib/recebimento/permissoes-servidor'
 import { NextRequest, NextResponse } from 'next/server'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
+import { isMaticHomologacaoDev } from '@/lib/auth/matic-emails'
 import { createServiceClient } from '@/lib/supabase/service'
 import { CATEGORIAS, normalizarDescricao, type Categoria } from '@/lib/recebimento/categorias'
 
 export async function GET() {
   const auth = await validateMaticUser()
   if (!auth.authorized) return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
+  if (auth.email && isMaticHomologacaoDev(auth.email)) return NextResponse.json({ error: 'Classificações globais indisponíveis na homologação.' }, { status: 403 })
   const negativa = await exigirPermissaoRecebimento('recebimento.visualizar','/recebimento')
   if (negativa) return negativa
   const db = createServiceClient()
@@ -24,6 +26,7 @@ export async function GET() {
 export async function PUT(request: NextRequest) {
   const auth = await validateMaticUser()
   if (!auth.authorized) return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
+  if (auth.email && isMaticHomologacaoDev(auth.email)) return NextResponse.json({ error: 'Classificações globais indisponíveis na homologação.' }, { status: 403 })
   const negativa = await exigirPermissaoRecebimento('recebimento.categorias_editar','/recebimento')
   if (negativa) return negativa
   const body = await request.json().catch(() => ({}))

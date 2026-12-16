@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { GET, PUT } from './route'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
 import { createServiceClient } from '@/lib/supabase/service'
@@ -6,9 +6,22 @@ vi.mock('@/lib/auth/matic-auth', () => ({ validateMaticUser: vi.fn() }))
 vi.mock('@/lib/supabase/service', () => ({ createServiceClient: vi.fn() }))
 describe('classificações de recebimento', () => {
   beforeEach(() => vi.clearAllMocks())
+  afterEach(() => vi.unstubAllEnvs())
   it('nega acesso antes de criar cliente privilegiado', async () => {
     vi.mocked(validateMaticUser).mockResolvedValue({ authorized: false } as never)
     expect((await GET()).status).toBe(403)
+    expect(createServiceClient).not.toHaveBeenCalled()
+  })
+  it('nega operações globais à identidade DEV antes do cliente privilegiado', async () => {
+    const email = 'matic-homologacao-00000000-0000-4000-8000-000000000001@example.invalid'
+    vi.stubEnv('NODE_ENV', 'development')
+    vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://lwsahhiivxewvwlctppx.supabase.co')
+    vi.stubEnv('NEXT_PUBLIC_LEBEBE_ENV', 'development')
+    vi.stubEnv('NEXT_PUBLIC_MATIC_HOMOLOGACAO_EMAIL', email)
+    vi.stubEnv('NEXT_PUBLIC_MATIC_HOMOLOGACAO_ATE', new Date(Date.now()+3600000).toISOString())
+    vi.mocked(validateMaticUser).mockResolvedValue({ authorized: true, email } as never)
+    expect((await GET()).status).toBe(403)
+    expect((await PUT(new Request('https://example.com', { method: 'PUT' }) as never)).status).toBe(403)
     expect(createServiceClient).not.toHaveBeenCalled()
   })
   it('salva descrição normalizada e categoria válida', async () => {

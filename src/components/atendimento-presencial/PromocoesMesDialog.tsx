@@ -66,7 +66,7 @@ export function PromocoesMesDialog() {
       )}
       {semArquivos && <p className="p-6 text-center">Nenhuma promoção vigente no momento.</p>}
       {estado.tipo === 'ok' && !semArquivos && (
-        <CarrosselArquivos key={estado.hoje} promocoes={estado.promocoes} aoTentarNovamente={() => void carregar()} />
+        <CarrosselArquivos key={estado.hoje} promocoes={estado.promocoes} aoTentarNovamente={carregar} />
       )}
     </DialogContent>
   </Dialog>

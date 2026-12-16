@@ -13,7 +13,7 @@ export function DestaquesBusca({ resultados, pagina, atual }: { resultados: Resu
   useEffect(() => {
     selecionado.current?.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' })
   }, [resultados, atual])
-  return <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
+  return <svg className="pointer-events-none absolute inset-0 z-10 h-full w-full" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
     {resultados.flatMap((resultado, i) => resultado.pagina !== pagina ? [] : resultado.trechos.map((trecho, j) => (
       <rect key={`${i}-${j}`} ref={i === atual && j === 0 ? selecionado : undefined} x={trecho.x} y={trecho.y} width={trecho.largura} height={trecho.altura}
         fill={i === atual ? '#fb923c' : '#fde047'} fillOpacity="0.45" stroke={i === atual ? '#c2410c' : 'none'} strokeWidth="0.002" />

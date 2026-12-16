@@ -7,6 +7,7 @@ import { Minus, Plus } from 'lucide-react'
 import { Button, LoadingLeBebe } from '@/components/design-system'
 import { BuscaArquivo, DestaquesBusca, type PaginaBuscavel } from './BuscaArquivo'
 import type { ResultadoArquivo, TrechoArquivo } from '@/lib/promocoes-mes/busca-arquivo'
+import { ativarDetalhePdf, type FolhaPdf } from './detalhe-pdf'
 
 const ZOOM_MIN = 0.5
 const ZOOM_MAX = 4
@@ -110,18 +111,23 @@ function ZoomArea({ children, ajustarAltura = false }: {
 }
 
 type Props = {
+  arquivoId?: string
   url: string
   nome: string
   mimeType: string
   /** Pede novos links (URLs assinadas expiram). Chamado ao "Tentar novamente". */
-  aoTentarNovamente: () => void
+  aoTentarNovamente: () => void | Promise<void>
 }
 
-function Falha({ aoTentarNovamente }: { aoTentarNovamente: () => void }) {
+function Falha({ aoTentarNovamente }: { aoTentarNovamente: () => void | Promise<void> }) {
+  const [tentando, setTentando] = useState(false)
   return (
     <div role="alert" className="flex h-full flex-col items-center justify-center gap-3 p-4 text-center">
       <p className="text-sm">Não foi possível carregar este arquivo.</p>
-      <Button type="button" variant="secondary" onClick={aoTentarNovamente}>Tentar novamente</Button>
+      <Button type="button" variant="secondary" loading={tentando} onClick={async () => {
+        setTentando(true)
+        try { await aoTentarNovamente() } finally { setTentando(false) }
+      }}>Tentar novamente</Button>
     </div>
   )
 }
@@ -132,10 +138,15 @@ function PdfPaginas({ url, nome, aoFalhar, aoPreparar, resultados, atual }: {
 }) {
   const raiz = useRef<HTMLDivElement>(null)
   const [carregando, setCarregando] = useState(true)
-  const [camadas, setCamadas] = useState<{ numero: number; elemento: HTMLElement }[]>([])
+  const [camadas, setCamadas] = useState<FolhaPdf[]>([])
   // ref: a identidade de aoFalhar muda a cada render e não pode reiniciar a renderização do PDF
   const aoFalharRef = useRef(aoFalhar)
   useEffect(() => { aoFalharRef.current = aoFalhar })
+
+  useEffect(() => {
+    const scroller = raiz.current?.closest<HTMLElement>('[data-zoom-scroller]')
+    if (scroller && camadas.length) return ativarDetalhePdf(camadas, scroller)
+  }, [camadas])
 
   useEffect(() => {
     let cancelado = false
@@ -157,17 +168,14 @@ function PdfPaginas({ url, nome, aoFalhar, aoPreparar, resultados, atual }: {
         tarefa = pdfjs.getDocument({ data: dados })
         const pdf = await tarefa.promise
         const paginas: PaginaBuscavel[] = []
-        const novasCamadas: { numero: number; elemento: HTMLElement }[] = []
+        const novasCamadas: FolhaPdf[] = []
         for (let n = 1; n <= pdf.numPages; n++) {
           if (cancelado) return
           const pagina = await pdf.getPage(n)
-          const base0 = container.closest<HTMLElement>('[data-zoom-scroller]') ?? container
           const base = pagina.getViewport({ scale: 1 })
           const larguraDisponivel = Math.max(container.clientWidth, 280)
-          // No desktop a página começa inteira na área útil, reservando espaço para o zoom.
-          const larguraAlvo = window.matchMedia('(min-width: 1024px)').matches
-            ? Math.min(larguraDisponivel, Math.max(base0.clientHeight - 80, 160) * base.width / base.height)
-            : larguraDisponivel
+          // 100% corresponde à largura útil em desktop e mobile.
+          const larguraAlvo = larguraDisponivel
           const escala = larguraAlvo / base.width
           // resolução extra para o zoom não ficar borrado, limitada para não estourar memória no celular
           const fatorPixels = Math.min(Math.max(window.devicePixelRatio || 1, 1) * 1.5, 3)
@@ -190,8 +198,9 @@ function PdfPaginas({ url, nome, aoFalhar, aoPreparar, resultados, atual }: {
           folha.style.width = `${larguraAlvo / larguraDisponivel * 100}%`
           folha.appendChild(canvas)
           container.appendChild(folha)
-          novasCamadas.push({ numero: n, elemento: folha })
+          novasCamadas.push({ numero: n, pagina, elemento: folha })
           const texto = await pagina.getTextContent()
+          if (cancelado) return
           const trechos: TrechoArquivo[] = texto.items.flatMap((item) => {
             if (!('str' in item) || !item.str.trim()) return []
             const tx = pdfjs.Util.transform(viewport.transform, item.transform)
@@ -263,7 +272,10 @@ function ImagemBuscavel({ url, nome, zoom, aoFalhar, aoPreparar, resultados, atu
   </div>
 }
 
-function ArquivoComBusca({ url, nome, mimeType, aoTentarNovamente }: Props) {
+function ArquivoComBusca({ url: urlAtual, nome, mimeType, aoTentarNovamente }: Props) {
+  // O ID do anexo é estável; renovar sua URL assinada não deve reiniciar a leitura.
+  // Reabrir/trocar o arquivo ou tentar novamente usa o link mais recente do pai.
+  const [url] = useState(urlAtual)
   const [urlComFalha, setUrlComFalha] = useState<string | null>(null)
   const [paginas, setPaginas] = useState<PaginaBuscavel[]>([])
   const [busca, setBusca] = useState<{ resultados: ResultadoArquivo[]; atual: number }>({ resultados: [], atual: 0 })
@@ -280,5 +292,9 @@ function ArquivoComBusca({ url, nome, mimeType, aoTentarNovamente }: Props) {
 }
 
 export function VisualizadorArquivo(props: Props) {
-  return <ArquivoComBusca key={props.url} {...props} />
+  const [tentativa, setTentativa] = useState(0)
+  return <ArquivoComBusca key={`${props.arquivoId ?? props.url}:${tentativa}`} {...props} aoTentarNovamente={async () => {
+    await props.aoTentarNovamente()
+    setTentativa((n) => n + 1)
+  }} />
 }

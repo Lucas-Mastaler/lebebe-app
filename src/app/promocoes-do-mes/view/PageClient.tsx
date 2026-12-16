@@ -86,7 +86,7 @@ export default function PageClient() {
     <Dialog open={Boolean(selecionada) && !erro} onOpenChange={(aberto) => { if (!aberto) setSelecionadaId(null) }}>
       <DialogContent className="w-[calc(100vw-1rem)] max-w-3xl max-h-[95dvh] lg:h-[94dvh] lg:w-[96vw] lg:max-w-[100rem]">
         <DialogHeader title={selecionada?.titulo ?? 'Promoção'} />
-        {selecionada && <CarrosselArquivos key={selecionada.id} promocoes={[selecionada]} aoTentarNovamente={() => void carregar()} />}
+        {selecionada && <CarrosselArquivos key={selecionada.id} promocoes={[selecionada]} aoTentarNovamente={carregar} />}
       </DialogContent>
     </Dialog>
   </PageContainer>

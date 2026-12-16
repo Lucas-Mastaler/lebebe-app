@@ -16,7 +16,7 @@ export function montarSlides(promocoes: Promocao[]): Slide[] {
   )
 }
 
-export function CarrosselArquivos({ promocoes, aoTentarNovamente }: { promocoes: Promocao[]; aoTentarNovamente: () => void }) {
+export function CarrosselArquivos({ promocoes, aoTentarNovamente }: { promocoes: Promocao[]; aoTentarNovamente: () => void | Promise<void> }) {
   const slides = montarSlides(promocoes)
   const trilho = useRef<HTMLDivElement>(null)
   const [atual, setAtual] = useState(0)
@@ -53,7 +53,7 @@ export function CarrosselArquivos({ promocoes, aoTentarNovamente }: { promocoes:
           <div key={s.chave} className="h-full w-full shrink-0 snap-center snap-always px-3" aria-hidden={i !== indice}>
             {/* só o slide visível é montado: evita renderizar todos os PDFs de uma vez */}
             {i === indice && (
-              <VisualizadorArquivo url={s.url} nome={`${s.titulo} — ${s.nome}`} mimeType={s.mimeType} aoTentarNovamente={aoTentarNovamente} />
+              <VisualizadorArquivo arquivoId={s.chave} url={s.url} nome={`${s.titulo} — ${s.nome}`} mimeType={s.mimeType} aoTentarNovamente={aoTentarNovamente} />
             )}
           </div>
         ))}

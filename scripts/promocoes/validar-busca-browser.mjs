@@ -42,7 +42,8 @@ const server = await createServer({
       if (id === '\0next/image') return 'export default function Image(){return null}'
     },
     configureServer(s) { s.middlewares.use(async (req, res, next) => {
-      if (req.url === '/promo.pdf') { res.setHeader('Content-Type', 'application/pdf'); res.end(pdfTextual()); return }
+      if (req.url?.startsWith('/promo.pdf')) { res.setHeader('Content-Type', 'application/pdf'); res.end(pdfTextual()); return }
+      if (req.url === '/expirado.pdf') { res.statusCode = 403; res.end('URL sintética expirada'); return }
       if (req.url === '/escaneado.pdf') { res.setHeader('Content-Type', 'application/pdf'); res.end(pdfEscaneado); return }
       if (req.url !== '/') return next()
       res.setHeader('Content-Type', 'text/html')
@@ -62,10 +63,26 @@ const erros = []
 try {
   for (const largura of [1440, 390]) {
     const page = await browser.newPage({ viewport: { width: largura, height: 960 } })
+    await page.clock.install()
     page.on('pageerror', (e) => erros.push(e.message))
     page.on('console', (m) => { if (m.type() === 'error') console.error('browser:', m.text().slice(0, 250)) })
     await page.goto('http://127.0.0.1:3247')
     await page.getByRole('img', { name: 'Anexo sintetico, página 2 de 2' }).waitFor()
+    await page.locator('[data-pdf-detalhe="1"]').waitFor()
+    if (largura === 1440) {
+      for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Aumentar zoom' }).click()
+      await page.waitForFunction(() => {
+        const detalhe = document.querySelector('[data-pdf-detalhe="1"]')
+        const scroller = document.querySelector('[data-zoom-scroller]')
+        return detalhe && scroller && detalhe.width >= scroller.clientWidth && document.querySelector('[aria-label="Zoom 100%"]')?.textContent === '400%'
+      })
+      assert.ok(await page.evaluate(() => {
+        const canvas = document.querySelector('[data-pdf-detalhe="1"]')
+        return canvas.width * canvas.height <= 8_010_000 && canvas.width / parseFloat(canvas.style.width) >= 1
+      }), 'Detalhe nítido e memória limitada em 400%')
+      await page.screenshot({ path: `${output}/pdf-desktop-400.png` })
+      await page.getByRole('button', { name: 'Zoom 100%' }).click()
+    }
     await page.getByRole('button', { name: 'Pesquisar no arquivo' }).click()
     const campo = page.getByLabel('Pesquisar texto no arquivo', { exact: true })
     await campo.fill('berço')
@@ -119,17 +136,55 @@ try {
     await campo.fill('poltrona')
     await page.getByRole('status').filter({ hasText: '1 de 2' }).waitFor({ timeout: 120000 })
     await page.screenshot({ path: `${output}/escaneado-${largura}.png` })
-    await page.route('**/api/promocoes-mes/vigentes', (route) => route.fulfill({ json: { ok: true, hoje: '2026-12-16', promocoes: [{ id: 'sintetica', titulo: 'Promoção sintética', inicio: '2026-12-01', fim: '2026-12-31', arquivos: [{ id: 'pdf', nome: 'Teste.pdf', mimeType: 'application/pdf', url: '/promo.pdf' }] }] } }))
+    let consultaVigentes = 0
+    let urlExpirada = false
+    let downloadsPdf = 0
+    page.on('request', (req) => { if (new URL(req.url()).pathname === '/promo.pdf') downloadsPdf++ })
+    await page.route('**/api/promocoes-mes/vigentes', (route) => route.fulfill({ json: { ok: true, hoje: '2026-12-16', promocoes: [{ id: 'sintetica', titulo: 'Promoção sintética', inicio: '2026-12-01', fim: '2026-12-31', arquivos: [{ id: 'pdf', nome: 'Teste.pdf', mimeType: 'application/pdf', url: urlExpirada ? '/expirado.pdf' : `/promo.pdf?assinatura=${++consultaVigentes}` }] }] } }))
     for (const tela of ['view', 'prancheta']) {
       await page.evaluate((tela) => window.mostrar(tela), tela)
       await page.getByRole('button', { name: tela === 'view' ? 'Ver promoção Promoção sintética' : 'Promoções do Mês', exact: true }).click()
       await page.getByRole('button', { name: 'Pesquisar no arquivo' }).click()
       await campo.fill('berco')
       await page.getByRole('status').filter({ hasText: '1 de 2' }).waitFor()
+      await page.getByRole('button', { name: 'Aumentar zoom' }).click()
+      await page.evaluate(() => {
+        window.canvasAntes = document.querySelector('canvas[role="img"]')
+        document.querySelector('[data-zoom-scroller]').scrollTop = 120
+      })
+      const downloadsAntes = downloadsPdf
+      await Promise.all([
+        page.waitForResponse('**/api/promocoes-mes/vigentes'),
+        page.evaluate(() => window.dispatchEvent(new Event('focus'))),
+      ])
+      await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+      assert.ok(await page.evaluate(() => window.canvasAntes === document.querySelector('canvas[role="img"]')), 'Consulta em background preserva o canvas')
+      assert.equal(downloadsPdf, downloadsAntes, 'Renovar a URL não baixa o PDF aberto novamente')
+      assert.equal(await campo.inputValue(), 'berco')
+      assert.equal(await page.getByRole('button', { name: 'Zoom 100%' }).textContent(), '150%')
+      assert.equal(await page.locator('[data-zoom-scroller]').evaluate((el) => el.scrollTop), 120)
+      if (tela === 'view' && largura === 1440) {
+        const respostaTimer = page.waitForResponse('**/api/promocoes-mes/vigentes')
+        await page.clock.fastForward(61_000)
+        await respostaTimer
+        assert.equal(downloadsPdf, downloadsAntes, 'Consulta periódica mantém o PDF aberto')
+        assert.ok(await page.evaluate(() => window.canvasAntes === document.querySelector('canvas[role="img"]')))
+      }
       await page.screenshot({ path: `${output}/${tela}-${largura}.png` })
     }
+    await page.evaluate(() => window.mostrar('imagem'))
+    urlExpirada = true
+    await page.evaluate(() => window.mostrar('view'))
+    await page.getByRole('button', { name: 'Ver promoção Promoção sintética', exact: true }).click()
+    await page.getByText('Não foi possível carregar este arquivo.', { exact: true }).waitFor()
+    urlExpirada = false
+    await page.getByRole('button', { name: 'Tentar novamente', exact: true }).click()
+    await page.getByRole('img', { name: 'Promoção sintética — Teste.pdf, página 1 de 2' }).waitFor()
     await page.close()
     console.log(`PDF, imagem, PDF escaneado, view e Prancheta aprovados em ${largura}px`)
   }
   assert.deepEqual(erros, [])
+} catch (erro) {
+  console.error(erro)
+  process.exitCode = 1
 } finally { await browser.close(); await server.close() }

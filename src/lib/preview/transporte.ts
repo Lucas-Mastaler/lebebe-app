@@ -35,10 +35,16 @@ export function instalarFetchPreview(): void {
 const estado = globalThis as typeof globalThis & { __lebebePreviewFetch?: typeof fetch }
 export function confirmarTransportePreview(): void { estado.__lebebePreviewFetch = globalThis.fetch }
 function fetchProtegido(): boolean {
-  const atual = globalThis.fetch as typeof fetch & { __nextPatched?: boolean; _nextOriginalFetch?: typeof fetch }
-  return typeof estado.__lebebePreviewFetch === 'function'
-    && (atual === estado.__lebebePreviewFetch
-      || (atual.__nextPatched === true && atual._nextOriginalFetch === estado.__lebebePreviewFetch))
+  if (typeof estado.__lebebePreviewFetch !== 'function') return false
+  let atual = globalThis.fetch as typeof fetch & { __nextPatched?: boolean; _nextOriginalFetch?: typeof fetch }
+  const vistos = new Set<typeof fetch>()
+  while (typeof atual === 'function' && !vistos.has(atual)) {
+    if (atual === estado.__lebebePreviewFetch) return true
+    vistos.add(atual)
+    if (atual.__nextPatched !== true || typeof atual._nextOriginalFetch !== 'function') return false
+    atual = atual._nextOriginalFetch as typeof atual
+  }
+  return false
 }
 export function previewProtegido(env: NodeJS.ProcessEnv = process.env): boolean {
   const alvo = env.VERCEL_ENV === 'preview' && env.VERCEL_GIT_COMMIT_REF === BRANCH

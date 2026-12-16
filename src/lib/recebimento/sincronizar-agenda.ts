@@ -1,3 +1,4 @@
+import { integracoesExternasBloqueadasNoPreview } from '@/lib/preview-integracoes-bloqueadas'
 import type { createClient } from '@/lib/supabase/server'
 import { carregarOSRecebidas } from './os-agenda'
 import { marcarOSNaAgenda, type ResumoAgenda } from './agenda-chegada'
@@ -10,6 +11,7 @@ export async function sincronizarAgendaRecebimento(
   supabase: Awaited<ReturnType<typeof createClient>>, recebimentoId: string,
   opcoes: { simulacao?: boolean; agora?: Date } = {},
 ): Promise<ResumoAgenda> {
+  if (integracoesExternasBloqueadasNoPreview()) throw new ErroRecebimentoAgenda('Integração externa bloqueada na homologação', 503)
   const { data, error } = await supabase.from('recebimentos').select('id, status')
     .eq('id', recebimentoId).maybeSingle()
   if (error) {

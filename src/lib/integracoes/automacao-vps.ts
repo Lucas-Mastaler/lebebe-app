@@ -1,3 +1,5 @@
+import { integracoesExternasBloqueadasNoPreview } from '@/lib/preview-integracoes-bloqueadas'
+
 const TIMEOUT_MS = 10_000
 
 export interface ResultadoDisparo {
@@ -10,6 +12,7 @@ export async function dispararAutomacaoBaixaEncomendas(
   finalizadoEm: string,
   usuarioEmail: string
 ): Promise<ResultadoDisparo> {
+  if (integracoesExternasBloqueadasNoPreview()) return { sucesso: false, erro: 'Integração externa bloqueada na homologação' }
   const url = process.env.AUTOMACAO_VPS_URL
   const token = process.env.AUTOMACAO_VPS_TOKEN
 

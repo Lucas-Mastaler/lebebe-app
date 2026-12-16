@@ -1,3 +1,4 @@
+import { integracoesExternasBloqueadasNoPreview } from '@/lib/preview-integracoes-bloqueadas'
 import { google } from "googleapis";
 import { OAuth2Client } from "google-auth-library";
 
@@ -94,6 +95,7 @@ export interface EnviarPlanilhaResult {
 export async function enviarRecebimentoParaPlanilha(
   dados: DadosRecebimentoPlanilha
 ): Promise<EnviarPlanilhaResult> {
+  if (integracoesExternasBloqueadasNoPreview()) return { sucesso: false, erro: 'Integração externa bloqueada na homologação' };
   const spreadsheetId = process.env.GOOGLE_SHEET_RECEBIMENTO_ID;
 
   if (!spreadsheetId) {

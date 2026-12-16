@@ -1,0 +1,451 @@
+1. Link de node_modules: montagem inválida para Turbopack, não falha funcional
+
+> le-bebe@0.1.0 build
+> next build
+
+▲ Next.js 16.1.4 (Turbopack)
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+
+-----
+FATAL: An unexpected Turbopack error occurred. A panic log has been written to C:\Users\lebeb\AppData\Local\Temp\next-panic-cff26dbc01fcfcb39c43db5e36ddac0c.log.
+
+To help make Turbopack better, report this error by clicking here: https://github.com/vercel/next.js/discussions/new?category=turbopack-error-report&title=Turbopack%20Error%3A%20Symlink%20node_modules%20is%20invalid%2C%20it%20points%20out%20of%20the%20filesystem%20root&body=Turbopack%20version%3A%20%60da605e0c%60%0ANext.js%20version%3A%20%600.0.0%60%0A%0AError%20message%3A%0A%60%60%60%0ATurbopack%20Error%3A%20Symlink%20node_modules%20is%20invalid%2C%20it%20points%20out%20of%20the%20filesystem%20root%0A%60%60%60&labels=Turbopack,Turbopack%20Panic%20Backtrace
+-----
+
+
+> Build error occurred
+Error [TurbopackInternalError]: Symlink node_modules is invalid, it points out of the filesystem root
+
+Debug info:
+- Execution of get_all_written_entrypoints_with_issues_operation failed
+- Execution of EntrypointsOperation::new failed
+- Execution of all_entrypoints_write_to_disk_operation failed
+- Execution of Project::emit_all_output_assets failed
+- Execution of *emit_assets failed
+- Execution of all_assets_from_entries_operation failed
+- Execution of *all_assets_from_entries failed
+- Execution of output_assets_operation failed
+- Execution of Project::get_all_endpoints failed
+- Execution of Project::get_all_endpoint_groups failed
+- Execution of Project::entrypoints failed
+- Execution of AppProject::routes failed
+- Execution of directory_tree_to_entrypoints_internal failed
+- Execution of directory_tree_to_loader_tree failed
+- Execution of try_get_next_package failed
+- Execution of *ResolveResult::first_source failed
+- Execution of resolve failed
+- Execution of resolve_internal failed
+- Execution of find_package failed
+- Symlink node_modules is invalid, it points out of the filesystem root
+    at ignore-listed frames {
+  type: 'TurbopackInternalError',
+  location: undefined
+}
+
+
+2. Dependências físicas, sem env reais: compilação passou; falta de chave Resend na coleta
+
+> le-bebe@0.1.0 build
+> next build
+
+▲ Next.js 16.1.4 (Turbopack)
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+✓ Compiled successfully in 69s
+  Running TypeScript ...
+  Collecting page data using 11 workers ...
+[RL] Upstash credentials not found. Rate limiting is DISABLED (fail-open).
+[RL] Upstash credentials not found. Rate limiting is DISABLED (fail-open).
+Error: Missing API key. Pass it to the constructor `new Resend("re_123")`
+    at new <anonymous> (TEMP_AUDITORIA\check\.next\server\chunks\[root-of-the-server]__cc6b0799._.js:13:161472)
+    at module evaluation (TEMP_AUDITORIA\check\.next\server\chunks\[root-of-the-server]__cc6b0799._.js:13:161022)
+    at instantiateModule (TEMP_AUDITORIA\check\.next\server\chunks\[turbopack]_runtime.js:740:9)
+    at getOrInstantiateModuleFromParent (TEMP_AUDITORIA\check\.next\server\chunks\[turbopack]_runtime.js:763:12)
+    at Context.esmImport [as i] (TEMP_AUDITORIA\check\.next\server\chunks\[turbopack]_runtime.js:228:20)
+    at instantiateModule (TEMP_AUDITORIA\check\.next\server\chunks\[turbopack]_runtime.js:740:9)
+    at instantiateRuntimeModule (TEMP_AUDITORIA\check\.next\server\chunks\[turbopack]_runtime.js:768:12)
+    at getOrInstantiateRuntimeModule (TEMP_AUDITORIA\check\.next\server\chunks\[turbopack]_runtime.js:781:12)
+    at Object.m (TEMP_AUDITORIA\check\.next\server\chunks\[turbopack]_runtime.js:790:18)
+
+> Build error occurred
+Error: Failed to collect page data for /api/superadmin/adicionar-usuario
+    at ignore-listed frames {
+  type: 'Error'
+}
+
+
+3. Dependências físicas + valores sintéticos de Resend/Supabase loopback: falha ao obter fontes remotas; sem fluxo integrado
+
+> le-bebe@0.1.0 build
+> next build
+
+▲ Next.js 16.1.4 (Turbopack)
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+
+> Build error occurred
+Error: Turbopack build failed with 8 errors:
+[next]/internal/font/google/caveat_ce39e6a9.module.css:8:9
+Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+   6 |   font-display: swap;
+   7 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.gstatic.com/l/font%3Fkit=WnzQHAc5bAfYB2QRah7pcpNvOx-pjcB9KomBkMTTKQ2ysvY6K_gjvzEJ99YUvUw&skey=7833cd5b856b60c9&v=v23%22,%22preload%22:false,%22has_size_adjust%22:true}) format('woff2');
+>  8 |   unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+     |         ^
+   9 | }
+  10 | /* cyrillic */
+  11 | @font-face {
+
+next/font/google queries have exactly one entry
+
+Debug info:
+- Execution of *AssetContext::process_resolve_result failed
+- Execution of resolve failed
+- Execution of resolve_internal failed
+- Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+- next/font/google queries have exactly one entry
+Error while looking up import map: next/font/google queries have exactly one entry
+
+Debug info:
+- Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+- next/font/google queries have exactly one entry
+
+
+Import traces:
+  Client Component Browser:
+    [next]/internal/font/google/caveat_ce39e6a9.module.css [Client Component Browser]
+    [next]/internal/font/google/caveat_ce39e6a9.js [Client Component Browser]
+    ./src/components/inicio/InicioBoasVindas.tsx [Client Component Browser]
+    ./src/components/inicio/InicioBoasVindas.tsx [Server Component]
+    ./src/app/inicio/page.tsx [Server Component]
+
+  Client Component SSR:
+    [next]/internal/font/google/caveat_ce39e6a9.module.css [Client Component SSR]
+    [next]/internal/font/google/caveat_ce39e6a9.js [Client Component SSR]
+    ./src/components/inicio/InicioBoasVindas.tsx [Client Component SSR]
+    ./src/components/inicio/InicioBoasVindas.tsx [Server Component]
+    ./src/app/inicio/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[next]/internal/font/google/caveat_ce39e6a9.module.css:17:9
+Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+  15 |   font-display: swap;
+  16 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.gstatic.com/l/font%3Fkit=WnzQHAc5bAfYB2QRah7pcpNvOx-pjcB9KomBkMTTKQ2ysvY6K_gqvzEJ99YUvUw&skey=7833cd5b856b60c9&v=v23%22,%22preload%22:false,%22has_size_adjust%22:true}) format('woff2');
+> 17 |   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+     |         ^
+  18 | }
+  19 | /* latin-ext */
+  20 | @font-face {
+
+next/font/google queries have exactly one entry
+
+Debug info:
+- Execution of *AssetContext::process_resolve_result failed
+- Execution of resolve failed
+- Execution of resolve_internal failed
+- Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+- next/font/google queries have exactly one entry
+Error while looking up import map: next/font/google queries have exactly one entry
+
+Debug info:
+- Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+- next/font/google queries have exactly one entry
+
+
+Import traces:
+  Client Component Browser:
+    [next]/internal/font/google/caveat_ce39e6a9.module.css [Client Component Browser]
+    [next]/internal/font/google/caveat_ce39e6a9.js [Client Component Browser]
+    ./src/components/inicio/InicioBoasVindas.tsx [Client Component Browser]
+    ./src/components/inicio/InicioBoasVindas.tsx [Server Component]
+    ./src/app/inicio/page.tsx [Server Component]
+
+  Client Component SSR:
+    [next]/internal/font/google/caveat_ce39e6a9.module.css [Client Component SSR]
+    [next]/internal/font/google/caveat_ce39e6a9.js [Client Component SSR]
+    ./src/components/inicio/InicioBoasVindas.tsx [Client Component SSR]
+    ./src/components/inicio/InicioBoasVindas.tsx [Server Component]
+    ./src/app/inicio/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[next]/internal/font/google/caveat_ce39e6a9.module.css:26:9
+Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+  24 |   font-display: swap;
+  25 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.gstatic.com/l/font%3Fkit=WnzQHAc5bAfYB2QRah7pcpNvOx-pjcB9KomBkMTTKQ2ysvY6K_ggvzEJ99YUvUw&skey=7833cd5b856b60c9&v=v23%22,%22preload%22:false,%22has_size_adjust%22:true}) format('woff2');
+> 26 |   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+     |         ^
+  27 | }
+  28 | /* latin */
+  29 | @font-face {
+
+next/font/google queries have exactly one entry
+
+Debug info:
+- Execution of *AssetContext::process_resolve_result failed
+- Execution of resolve failed
+- Execution of resolve_internal failed
+- Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+- next/font/google queries have exactly one entry
+Error while looking up import map: next/font/google queries have exactly one entry
+
+Debug info:
+- Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+- next/font/google queries have exactly one entry
+
+
+Import traces:
+  Client Component Browser:
+    [next]/internal/font/google/caveat_ce39e6a9.module.css [Client Component Browser]
+    [next]/internal/font/google/caveat_ce39e6a9.js [Client Component Browser]
+    ./src/components/inicio/InicioBoasVindas.tsx [Client Component Browser]
+    ./src/components/inicio/InicioBoasVindas.tsx [Server Component]
+    ./src/app/inicio/page.tsx [Server Component]
+
+  Client Component SSR:
+    [next]/internal/font/google/caveat_ce39e6a9.module.css [Client Component SSR]
+    [next]/internal/font/google/caveat_ce39e6a9.js [Client Component SSR]
+    ./src/components/inicio/InicioBoasVindas.tsx [Client Component SSR]
+    ./src/components/inicio/InicioBoasVindas.tsx [Server Component]
+    ./src/app/inicio/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[next]/internal/font/google/caveat_ce39e6a9.module.css:35:9
+Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+  33 |   font-display: swap;
+  34 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.gstatic.com/l/font%3Fkit=WnzQHAc5bAfYB2QRah7pcpNvOx-pjcB9KomBkMTTKQ2ysvY6K_guvzEJ99YU&skey=7833cd5b856b60c9&v=v23%22,%22preload%22:true,%22has_size_adjust%22:true}) format('woff2');
+> 35 |   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+     |         ^
+  36 | }
+  37 | /* cyrillic-ext */
+  38 | @font-face {
+
+next/font/google queries have exactly one entry
+
+Debug info:
+- Execution of *AssetContext::process_resolve_result failed
+- Execution of resolve failed
+- Execution of resolve_internal failed
+- Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+- next/font/google queries have exactly one entry
+Error while looking up import map: next/font/google queries have exactly one entry
+
+Debug info:
+- Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+- next/font/google queries have exactly one entry
+
+
+Import traces:
+  Client Component Browser:
+    [next]/internal/font/google/caveat_ce39e6a9.module.css [Client Component Browser]
+    [next]/internal/font/google/caveat_ce39e6a9.js [Client Component Browser]
+    ./src/components/inicio/InicioBoasVindas.tsx [Client Component Browser]
+    ./src/components/inicio/InicioBoasVindas.tsx [Server Component]
+    ./src/app/inicio/page.tsx [Server Component]
+
+  Client Component SSR:
+    [next]/internal/font/google/caveat_ce39e6a9.module.css [Client Component SSR]
+    [next]/internal/font/google/caveat_ce39e6a9.js [Client Component SSR]
+    ./src/components/inicio/InicioBoasVindas.tsx [Client Component SSR]
+    ./src/components/inicio/InicioBoasVindas.tsx [Server Component]
+    ./src/app/inicio/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[next]/internal/font/google/caveat_ce39e6a9.module.css:44:9
+Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+  42 |   font-display: swap;
+  43 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.gstatic.com/l/font%3Fkit=WnzQHAc5bAfYB2QRah7pcpNvOx-pjcB9KomBkMTTKQ2ysvY6K_gjvzEJ99YUvUw&skey=7833cd5b856b60c9&v=v23%22,%22preload%22:false,%22has_size_adjust%22:true}) format('woff2');
+> 44 |   unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+     |         ^
+  45 | }
+  46 | /* cyrillic */
+  47 | @font-face {
+
+next/font/google queries have exactly one entry
+
+Debug info:
+- Execution of *AssetContext::process_resolve_result failed
+- Execution of resolve failed
+- Execution of resolve_internal failed
+- Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+- next/font/google queries have exactly one entry
+Error while looking up import map: next/font/google queries have exactly one entry
+
+Debug info:
+- Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+- next/font/google queries have exactly one entry
+
+
+Import traces:
+  Client Component Browser:
+    [next]/internal/font/google/caveat_ce39e6a9.module.css [Client Component Browser]
+    [next]/internal/font/google/caveat_ce39e6a9.js [Client Component Browser]
+    ./src/components/inicio/InicioBoasVindas.tsx [Client Component Browser]
+    ./src/components/inicio/InicioBoasVindas.tsx [Server Component]
+    ./src/app/inicio/page.tsx [Server Component]
+
+  Client Component SSR:
+    [next]/internal/font/google/caveat_ce39e6a9.module.css [Client Component SSR]
+    [next]/internal/font/google/caveat_ce39e6a9.js [Client Component SSR]
+    ./src/components/inicio/InicioBoasVindas.tsx [Client Component SSR]
+    ./src/components/inicio/InicioBoasVindas.tsx [Server Component]
+    ./src/app/inicio/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[next]/internal/font/google/caveat_ce39e6a9.module.css:53:9
+Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+  51 |   font-display: swap;
+  52 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.gstatic.com/l/font%3Fkit=WnzQHAc5bAfYB2QRah7pcpNvOx-pjcB9KomBkMTTKQ2ysvY6K_gqvzEJ99YUvUw&skey=7833cd5b856b60c9&v=v23%22,%22preload%22:false,%22has_size_adjust%22:true}) format('woff2');
+> 53 |   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+     |         ^
+  54 | }
+  55 | /* latin-ext */
+  56 | @font-face {
+
+next/font/google queries have exactly one entry
+
+Debug info:
+- Execution of *AssetContext::process_resolve_result failed
+- Execution of resolve failed
+- Execution of resolve_internal failed
+- Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+- next/font/google queries have exactly one entry
+Error while looking up import map: next/font/google queries have exactly one entry
+
+Debug info:
+- Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+- next/font/google queries have exactly one entry
+
+
+Import traces:
+  Client Component Browser:
+    [next]/internal/font/google/caveat_ce39e6a9.module.css [Client Component Browser]
+    [next]/internal/font/google/caveat_ce39e6a9.js [Client Component Browser]
+    ./src/components/inicio/InicioBoasVindas.tsx [Client Component Browser]
+    ./src/components/inicio/InicioBoasVindas.tsx [Server Component]
+    ./src/app/inicio/page.tsx [Server Component]
+
+  Client Component SSR:
+    [next]/internal/font/google/caveat_ce39e6a9.module.css [Client Component SSR]
+    [next]/internal/font/google/caveat_ce39e6a9.js [Client Component SSR]
+    ./src/components/inicio/InicioBoasVindas.tsx [Client Component SSR]
+    ./src/components/inicio/InicioBoasVindas.tsx [Server Component]
+    ./src/app/inicio/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[next]/internal/font/google/caveat_ce39e6a9.module.css:62:9
+Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+  60 |   font-display: swap;
+  61 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.gstatic.com/l/font%3Fkit=WnzQHAc5bAfYB2QRah7pcpNvOx-pjcB9KomBkMTTKQ2ysvY6K_ggvzEJ99YUvUw&skey=7833cd5b856b60c9&v=v23%22,%22preload%22:false,%22has_size_adjust%22:true}) format('woff2');
+> 62 |   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+     |         ^
+  63 | }
+  64 | /* latin */
+  65 | @font-face {
+
+next/font/google queries have exactly one entry
+
+Debug info:
+- Execution of *AssetContext::process_resolve_result failed
+- Execution of resolve failed
+- Execution of resolve_internal failed
+- Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+- next/font/google queries have exactly one entry
+Error while looking up import map: next/font/google queries have exactly one entry
+
+Debug info:
+- Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+- next/font/google queries have exactly one entry
+
+
+Import traces:
+  Client Component Browser:
+    [next]/internal/font/google/caveat_ce39e6a9.module.css [Client Component Browser]
+    [next]/internal/font/google/caveat_ce39e6a9.js [Client Component Browser]
+    ./src/components/inicio/InicioBoasVindas.tsx [Client Component Browser]
+    ./src/components/inicio/InicioBoasVindas.tsx [Server Component]
+    ./src/app/inicio/page.tsx [Server Component]
+
+  Client Component SSR:
+    [next]/internal/font/google/caveat_ce39e6a9.module.css [Client Component SSR]
+    [next]/internal/font/google/caveat_ce39e6a9.js [Client Component SSR]
+    ./src/components/inicio/InicioBoasVindas.tsx [Client Component SSR]
+    ./src/components/inicio/InicioBoasVindas.tsx [Server Component]
+    ./src/app/inicio/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[next]/internal/font/google/caveat_ce39e6a9.module.css:71:9
+Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+  69 |   font-display: swap;
+  70 |   src: url(@vercel/turbopack-next/internal/font/google/font?{%22url%22:%22https://fonts.gstatic.com/l/font%3Fkit=WnzQHAc5bAfYB2QRah7pcpNvOx-pjcB9KomBkMTTKQ2ysvY6K_guvzEJ99YU&skey=7833cd5b856b60c9&v=v23%22,%22preload%22:true,%22has_size_adjust%22:true}) format('woff2');
+> 71 |   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+     |         ^
+  72 | }
+  73 | @font-face {
+  74 |     font-family: 'Caveat Fallback';
+
+next/font/google queries have exactly one entry
+
+Debug info:
+- Execution of *AssetContext::process_resolve_result failed
+- Execution of resolve failed
+- Execution of resolve_internal failed
+- Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+- next/font/google queries have exactly one entry
+Error while looking up import map: next/font/google queries have exactly one entry
+
+Debug info:
+- Execution of <NextFontGoogleFontFileReplacer as ImportMappingReplacement>::result failed
+- next/font/google queries have exactly one entry
+
+
+Import traces:
+  Client Component Browser:
+    [next]/internal/font/google/caveat_ce39e6a9.module.css [Client Component Browser]
+    [next]/internal/font/google/caveat_ce39e6a9.js [Client Component Browser]
+    ./src/components/inicio/InicioBoasVindas.tsx [Client Component Browser]
+    ./src/components/inicio/InicioBoasVindas.tsx [Server Component]
+    ./src/app/inicio/page.tsx [Server Component]
+
+  Client Component SSR:
+    [next]/internal/font/google/caveat_ce39e6a9.module.css [Client Component SSR]
+    [next]/internal/font/google/caveat_ce39e6a9.js [Client Component SSR]
+    ./src/components/inicio/InicioBoasVindas.tsx [Client Component SSR]
+    ./src/components/inicio/InicioBoasVindas.tsx [Server Component]
+    ./src/app/inicio/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+    at <unknown> ([next]/internal/font/google/caveat_ce39e6a9.module.css:8:9)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> ([next]/internal/font/google/caveat_ce39e6a9.module.css:17:9)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> ([next]/internal/font/google/caveat_ce39e6a9.module.css:26:9)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> ([next]/internal/font/google/caveat_ce39e6a9.module.css:35:9)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> ([next]/internal/font/google/caveat_ce39e6a9.module.css:44:9)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> ([next]/internal/font/google/caveat_ce39e6a9.module.css:53:9)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> ([next]/internal/font/google/caveat_ce39e6a9.module.css:62:9)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> ([next]/internal/font/google/caveat_ce39e6a9.module.css:71:9)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)

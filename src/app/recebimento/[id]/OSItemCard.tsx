@@ -1,8 +1,7 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
 import { Package, Plus, Minus, CheckCircle2, AlertTriangle } from 'lucide-react'
-import type { PausaRevisavel } from '@/lib/recebimento/pausas-revisao'
+import { Alert } from '@/components/design-system/Alert'
 
 interface RecebimentoItem {
   id: string
@@ -17,90 +16,37 @@ interface RecebimentoItem {
 
 export function OSItemCard({
   item,
-  recebimentoId,
   isFechado,
-  onVolumeUpdate,
   onDivClick,
-  onPausaCriada,
+  onAlterarQuantidade,
+  pendente,
+  podeConferir,
+  podeDivergencia,
+  erro,
 }: {
   item: RecebimentoItem
-  recebimentoId: string
   isFechado: boolean
-  onVolumeUpdate: (itemId: string, newRecebido: number, newTotal: number) => void
   onDivClick: () => void
-  onPausaCriada?: (pausa: PausaRevisavel | null | undefined) => void
+  onAlterarQuantidade: (delta: number) => Promise<void>
+  pendente: boolean
+  podeConferir: boolean
+  podeDivergencia: boolean
+  erro?: string
 }) {
-  const [loading, setLoading] = useState(false)
-  const [localVolumes, setLocalVolumes] = useState(item.volumes_recebidos_total)
-  const debounceTimer = useRef<NodeJS.Timeout | null>(null)
-  const saveInProgress = useRef(false)
-
-  // Update local state when item changes from parent
-  useEffect(() => {
-    if (!saveInProgress.current) {
-      setLocalVolumes(item.volumes_recebidos_total)
-    }
-  }, [item.volumes_recebidos_total])
-
+  // Estado e operação pertencem à página: filtrar/desmontar o cartão não cancela o salvamento.
+  const localVolumes = item.volumes_recebidos_total
   const isComplete = localVolumes >= item.volumes_previstos_total
   const bgColor = isComplete ? 'border-green-300 bg-green-50/50' : 'border-slate-200 bg-white'
   const totalPct = item.volumes_previstos_total > 0
     ? Math.round((localVolumes / item.volumes_previstos_total) * 100)
     : 0
 
-  async function saveToDatabase(newValue: number) {
-    if (!item.os_numero) return
-    
-    saveInProgress.current = true
-    try {
-      const res = await fetch(`/api/recebimento/${recebimentoId}/os/${item.os_numero}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          volumes_recebidos: newValue,
-          volumes_previstos: item.volumes_previstos_total,
-        }),
-      })
-      
-      if (res.ok) {
-        const data = await res.json().catch(() => null)
-        onVolumeUpdate(item.id, newValue, newValue)
-        onPausaCriada?.(data?.pausa_criada)
-      }
-    } catch (err) {
-      console.error('Erro ao salvar OS:', err)
-    } finally {
-      saveInProgress.current = false
-    }
-  }
-
   function handleDelta(delta: number) {
-    if (isFechado) return
-    
+    if (isFechado || pendente || !podeConferir) return
     const newValue = localVolumes + delta
     if (newValue < 0 || newValue > item.volumes_previstos_total) return
-
-    // Update local state immediately for UI responsiveness
-    setLocalVolumes(newValue)
-    
-    // Debounce database save (wait 1.5s after last interaction)
-    if (debounceTimer.current) {
-      clearTimeout(debounceTimer.current)
-    }
-    
-    debounceTimer.current = setTimeout(() => {
-      saveToDatabase(newValue)
-    }, 1500)
+    void onAlterarQuantidade(delta)
   }
-
-  // Cleanup on unmount
-  useEffect(() => {
-    return () => {
-      if (debounceTimer.current) {
-        clearTimeout(debounceTimer.current)
-      }
-    }
-  }, [])
 
   return (
     <div className={`rounded-xl border-2 p-4 transition-all ${bgColor}`}>
@@ -159,7 +105,7 @@ export function OSItemCard({
           <>
             <button
               onClick={() => handleDelta(-1)}
-              disabled={localVolumes <= 0 || loading}
+              disabled={localVolumes <= 0 || pendente || !podeConferir}
               className="w-12 h-12 rounded-xl bg-slate-200 hover:bg-slate-300 disabled:opacity-30 flex items-center justify-center transition-colors"
             >
               <Minus className="w-5 h-5 text-slate-600" />
@@ -174,7 +120,7 @@ export function OSItemCard({
             </div>
             <button
               onClick={() => handleDelta(1)}
-              disabled={localVolumes >= item.volumes_previstos_total || loading}
+              disabled={localVolumes >= item.volumes_previstos_total || pendente || !podeConferir}
               className="w-12 h-12 rounded-xl bg-[#00A5E6] hover:bg-[#0090cc] disabled:opacity-30 flex items-center justify-center transition-colors shadow-sm active:scale-95"
             >
               <Plus className="w-5 h-5 text-white" />
@@ -193,9 +139,12 @@ export function OSItemCard({
         )}
       </div>
 
+      {erro && <Alert tone="danger" className="mt-2">{erro}</Alert>}
+      {pendente && <p role="status" className="mt-2 text-xs text-slate-500">Salvando conferência…</p>}
       {!isFechado && (
         <button
           onClick={onDivClick}
+          disabled={pendente || !podeDivergencia}
           className="mt-2 w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 transition-colors"
         >
           <AlertTriangle className="w-3.5 h-3.5" />

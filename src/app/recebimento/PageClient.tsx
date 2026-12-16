@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import { isMaticEmail } from '@/lib/auth/matic-emails'
+import { usePermissoes } from '@/lib/hooks/usePermissoes'
 import { toast } from 'sonner'
 import VincularXmlModal from './VincularXmlModal'
 import { buscarNotasNoPeriodo, conciliarSelecao, type NotaPreview } from '@/lib/recebimento/novo-recebimento'
@@ -94,6 +95,15 @@ type FiltrosNotasVinculadas = {
 const FILTROS_NOTAS_VAZIOS: FiltrosNotasVinculadas = { dataInicio: '', dataFim: '', numeroNf: '' }
 
 export default function RecebimentoPage() {
+  const permissoes = usePermissoes({modulo:'recebimento',rota:'/recebimento'})
+  const podeVisualizar = !permissoes.loading && !permissoes.error && permissoes.capacidades['recebimento.visualizar'] !== false
+  const podeCriar = permissoes.capacidades['recebimento.criar'] !== false
+  const podeImportar = permissoes.capacidades['recebimento.nfe_importar'] !== false
+  const podeNotas = permissoes.capacidades['recebimento.notas_visualizar'] !== false
+  const podeMetricas = permissoes.capacidades['recebimento.metricas_visualizar'] !== false
+  const podeDivergencias = permissoes.capacidades['recebimento.divergencias_gerenciar'] !== false
+  const podeCancelar = permissoes.capacidades['recebimento.cancelar'] !== false
+  const podeCategorias = permissoes.capacidades['recebimento.categorias_editar'] !== false
   const router = useRouter()
   const [recebimentos, setRecebimentos] = useState<Recebimento[]>([])
   const [loading, setLoading] = useState(false)
@@ -163,6 +173,7 @@ export default function RecebimentoPage() {
   }, [router])
 
   const loadRecebimentos = useCallback(async (page: number, valores: FiltrosRecebimento) => {
+    if (!podeVisualizar) return
     setLoading(true)
     try {
       const params = new URLSearchParams({
@@ -192,12 +203,12 @@ export default function RecebimentoPage() {
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [podeVisualizar])
 
   useEffect(() => {
-    if (authorized) loadRecebimentos(1, FILTROS_VAZIOS)
+    if (authorized && podeVisualizar) loadRecebimentos(1, FILTROS_VAZIOS)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [authorized])
+  }, [authorized, podeVisualizar])
 
   function aplicarFiltros() {
     filtros.apply()
@@ -209,7 +220,8 @@ export default function RecebimentoPage() {
     void loadRecebimentos(1, FILTROS_VAZIOS)
   }
 
-  if (!authorized) return null
+  if (!authorized || permissoes.loading) return null
+  if (!podeVisualizar) return <Alert tone="danger">Acesso ao recebimento não confirmado.</Alert>
 
   return (
     <PageContainer>
@@ -222,7 +234,7 @@ export default function RecebimentoPage() {
               <Edit className="size-4" />
               <span className="hidden sm:inline">Produtos</span>
             </Button>
-            <Button onClick={() => setShowCreateModal(true)}>
+            <Button disabled={!podeCriar} onClick={() => { if (podeCriar) setShowCreateModal(true) }}>
               <Plus className="size-4" />
               <span className="hidden sm:inline">Novo Recebimento</span>
             </Button>
@@ -236,7 +248,7 @@ export default function RecebimentoPage() {
             <Package className="size-4" />
             <span className="hidden xs:inline">Recebimentos</span>
           </SegmentedTabsTrigger>
-          <SegmentedTabsTrigger value="notas" title="Notas fiscais importadas no sistema">
+          <SegmentedTabsTrigger disabled={!podeNotas} value="notas" title="Notas fiscais importadas no sistema">
             <FileText className="size-4" />
             <span className="hidden xs:inline">Notas Vinculadas</span>
           </SegmentedTabsTrigger>
@@ -244,7 +256,7 @@ export default function RecebimentoPage() {
             <AlertCircle className="size-4" />
             <span className="hidden xs:inline">Divergências</span>
           </SegmentedTabsTrigger>
-          <SegmentedTabsTrigger value="dashboard" title="Métricas e estatísticas dos recebimentos">
+          <SegmentedTabsTrigger disabled={!podeMetricas} value="dashboard" title="Métricas e estatísticas dos recebimentos">
             <BarChart3 className="size-4" />
             <span className="hidden xs:inline">Dashboard</span>
           </SegmentedTabsTrigger>
@@ -312,7 +324,7 @@ export default function RecebimentoPage() {
             <>
               <div className="space-y-3">
                 {recebimentos.map((rec) => (
-                  <RecebimentoCard key={rec.id} rec={rec} onReload={() => loadRecebimentos(currentPage, filtros.applied)} />
+                  <RecebimentoCard podeCancelar={podeCancelar} key={rec.id} rec={rec} onReload={() => loadRecebimentos(currentPage, filtros.applied)} />
                 ))}
               </div>
 
@@ -349,20 +361,21 @@ export default function RecebimentoPage() {
         </TabsContent>
 
         <TabsContent value="notas" className="mt-6">
-          <NotasVinculadasTab refreshVersion={xmlRevision} />
+          {podeNotas && <NotasVinculadasTab refreshVersion={xmlRevision} />}
         </TabsContent>
 
         <TabsContent value="divergencias" className="mt-6">
-          <DivergenciasListagemTab />
+          <DivergenciasListagemTab podeGerenciar={podeDivergencias} />
         </TabsContent>
 
         <TabsContent value="dashboard" className="mt-6">
-          <div className="space-y-6"><HistoricoCategorias /><DashboardTab recebimentos={recebimentos} /></div>
+          {podeMetricas && <div className="space-y-6"><HistoricoCategorias podeEditar={podeCategorias} /><DashboardTab recebimentos={recebimentos} /></div>}
         </TabsContent>
       </Tabs>
 
-      {showCreateModal && (
+      {showCreateModal && podeCriar && (
         <CreateRecebimentoModal
+          podeImportar={podeImportar}
           onClose={() => setShowCreateModal(false)}
           onNotasChanged={() => setXmlRevision(value => value + 1)}
           onSuccess={(id) => {
@@ -379,7 +392,7 @@ export default function RecebimentoPage() {
 // Recebimento Card
 // =========================================================
 
-function RecebimentoCard({ rec, onReload }: { rec: Recebimento; onReload: () => void }) {
+export function RecebimentoCard({ rec, onReload, podeCancelar = true }: { rec: Recebimento; onReload: () => void; podeCancelar?: boolean }) {
   const router = useRouter()
   const [showCancelarModal, setShowCancelarModal] = useState(false)
   const [showDetailsModal, setShowDetailsModal] = useState(false)
@@ -493,7 +506,7 @@ function RecebimentoCard({ rec, onReload }: { rec: Recebimento; onReload: () => 
           )}
         </div>
         <div className="flex items-center gap-1">
-          {!isFechado && !isCancelado && (
+          {!isFechado && !isCancelado && podeCancelar && (
             <IconButton
               variant="ghost"
               aria-label="Cancelar recebimento"
@@ -679,10 +692,12 @@ function CreateRecebimentoModal({
   onClose,
   onSuccess,
   onNotasChanged,
+  podeImportar,
 }: {
   onClose: () => void
   onSuccess: (id: string) => void
   onNotasChanged: () => void
+  podeImportar: boolean
 }) {
   const [periodoInicio, setPeriodoInicio] = useState('')
   const [periodoFim, setPeriodoFim] = useState('')
@@ -698,6 +713,8 @@ function CreateRecebimentoModal({
   const buscando = useRef(false)
   const [selectedNfes, setSelectedNfes] = useState<Set<string>>(new Set())
   const buscaPeriodo = useAsyncAction(handleBuscarNfes)
+  const operacaoCriacao = useRef<string | null>(null)
+  const criando = useRef(false)
 
   function mostrarNotas(notas: NotaPreview[]) {
     const anteriores = notasAtuais.current
@@ -750,6 +767,7 @@ function CreateRecebimentoModal({
         lerCadastradas: () => lerNotas(periodo),
         mostrar: mostrarNotas,
         buscarEmail: async () => {
+          if (!podeImportar) return {ok:true}
           const response = await fetch('/api/nfe/importar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(periodo) })
           const body = await response.json() as ImportarNfePeriodoResponse
           return { ok: response.ok && body.ok, erros: body.erros }
@@ -802,7 +820,7 @@ function CreateRecebimentoModal({
   }
 
   async function handleCreate() {
-    if (saving || buscando.current || showVincularXml) return
+    if (criando.current || saving || buscando.current || showVincularXml) return
 
     const inicioDate = parseBrDate(periodoInicio)
     const fimDate = parseBrDate(periodoFim)
@@ -816,6 +834,8 @@ function CreateRecebimentoModal({
       return
     }
 
+    criando.current = true
+    operacaoCriacao.current ??= crypto.randomUUID()
     setSaving(true)
     setError('')
 
@@ -824,6 +844,7 @@ function CreateRecebimentoModal({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          operacao_id: operacaoCriacao.current,
           periodo_inicio: dateToIso(inicioDate),
           periodo_fim: dateToIso(fimDate),
           obs: obs || null,
@@ -846,12 +867,14 @@ function CreateRecebimentoModal({
       setError('Erro de conexão')
       toast.error('Erro de conexão ao criar recebimento')
       setSaving(false)
+    } finally {
+      criando.current = false
     }
   }
 
   return (
     <>
-    <Dialog open={!showVincularXml} onOpenChange={(open) => { if (!open && !showVincularXml && !saving && !loadingPreview) onClose() }}>
+    <Dialog open={!showVincularXml || !podeImportar} onOpenChange={(open) => { if (!open && !showVincularXml && !saving && !loadingPreview) onClose() }}>
       <DialogContent className="max-w-md">
         <DialogHeader title="Novo Recebimento" />
         <DialogBody>
@@ -879,7 +902,7 @@ function CreateRecebimentoModal({
               Buscar NFs no Período
             </Button>
 
-            <Button variant="secondary" className="w-full" onClick={() => setShowVincularXml(true)} disabled={loadingPreview || saving}>
+            <Button variant="secondary" className="w-full" onClick={() => setShowVincularXml(true)} disabled={!podeImportar || loadingPreview || saving}>
               Vincular XML manual
             </Button>
 
@@ -963,7 +986,7 @@ function CreateRecebimentoModal({
         </div>
       </DialogContent>
     </Dialog>
-    {showVincularXml && <VincularXmlModal onClose={() => { void voltarDoXml() }} onImported={registrarImportadas} />}
+    {showVincularXml && podeImportar && <VincularXmlModal onClose={() => { void voltarDoXml() }} onImported={registrarImportadas} />}
     </>
   )
 }
@@ -1332,7 +1355,7 @@ function DashboardTab({ recebimentos }: { recebimentos: Recebimento[] }) {
 // Divergências Listagem Tab
 // =========================================================
 
-function DivergenciasListagemTab() {
+function DivergenciasListagemTab({ podeGerenciar }: { podeGerenciar: boolean }) {
   type Problema = {
     id: string
     descricao: string
@@ -1430,6 +1453,7 @@ function DivergenciasListagemTab() {
   }
 
   async function marcarComoResolvido(problemaId: string) {
+    if (!podeGerenciar) return
     setResolvendo(prev => new Set(prev).add(problemaId))
     try {
       const res = await fetch('/api/recebimento/problemas-pendentes/resolver', {
@@ -1458,6 +1482,7 @@ function DivergenciasListagemTab() {
   }
 
   async function criarDivergencia() {
+    if (!podeGerenciar) return
     const descricaoNormalizada = descricao.trim()
     if (!descricaoNormalizada) {
       setCreateError('Descrição é obrigatória')
@@ -1497,7 +1522,7 @@ function DivergenciasListagemTab() {
           <h2 className="text-lg font-bold text-slate-900">Divergências</h2>
           <p className="text-sm text-slate-600">Pendências operacionais registradas para acompanhamento.</p>
         </div>
-        <Button onClick={() => { setCreateError(''); setShowCreateDialog(true) }}>
+        <Button disabled={!podeGerenciar} onClick={() => { if (podeGerenciar) { setCreateError(''); setShowCreateDialog(true) } }}>
           <Plus className="size-4" />
           Adicionar divergência
         </Button>
@@ -1559,7 +1584,7 @@ function DivergenciasListagemTab() {
                     <Button
                       size="sm"
                       onClick={() => marcarComoResolvido(problema.id)}
-                      disabled={resolvendo.has(problema.id)}
+                      disabled={!podeGerenciar || resolvendo.has(problema.id)}
                       loading={resolvendo.has(problema.id)}
                       className="bg-emerald-600 text-white hover:bg-emerald-700"
                     >
@@ -1646,7 +1671,7 @@ function DivergenciasListagemTab() {
         </Card>
       )}
 
-      <Dialog open={showCreateDialog} onOpenChange={(open) => { if (!open && !creating) setShowCreateDialog(false) }}>
+      <Dialog open={showCreateDialog && podeGerenciar} onOpenChange={(open) => { if (!open && !creating) setShowCreateDialog(false) }}>
         <DialogContent className="max-w-md">
           <DialogHeader title="Adicionar divergência" description="Registre uma pendência operacional para acompanhar nos próximos recebimentos." />
           <DialogBody className="space-y-4">

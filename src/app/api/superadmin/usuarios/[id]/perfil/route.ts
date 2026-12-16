@@ -1,6 +1,8 @@
 import { createServiceClient } from '@/lib/supabase/service'
 import { requireSuperadminUsersAccess } from '@/lib/auth/superadmin-users-access'
 import { validarPerfilAtribuivel } from '@/lib/superadmin/usuarios'
+import { operarVinculoPerfilLegado } from '@/lib/superadmin/vinculo-perfil-legado'
+import { exigirCapacidadeUsuarios } from '@/lib/superadmin/permissoes-usuarios'
 import { NextResponse } from 'next/server'
 
 export const runtime = 'nodejs'
@@ -15,6 +17,8 @@ export async function PUT(
     if (!auth.ok) {
       return auth.response
     }
+    const negada = await exigirCapacidadeUsuarios(auth,'usuarios.perfil_atribuir')
+    if (negada) return negada
 
     const { id } = await params
 
@@ -88,45 +92,10 @@ export async function PUT(
       )
     }
 
-    const perfil = perfilResult.perfil
-
-    const { data: perfilAnterior } = await supabaseAdmin
-      .from('app_usuarios_perfis')
-      .select('perfil_id')
-      .eq('usuario_id', id)
-      .single()
-
-    const { error: upsertError } = await supabaseAdmin
-      .from('app_usuarios_perfis')
-      .upsert(
-        {
-          usuario_id: id,
-          perfil_id: perfilId,
-          atribuido_por: auth.allowedUser.id,
-        },
-        { onConflict: 'usuario_id' }
-      )
-
-    if (upsertError) {
-      console.error('[SUPERADMIN USUARIOS PERFIL PUT] Erro ao atribuir perfil:', upsertError)
-      return NextResponse.json(
-        { ok: false, message: 'Erro ao processar requisicao' },
-        { status: 500 }
-      )
-    }
-
-    await supabaseAdmin
-      .from('app_auditoria_permissoes')
-      .insert({
-        ator_usuario_id: auth.allowedUser.id,
-        alvo_usuario_id: id,
-        acao: 'atribuir_perfil',
-        entidade: 'app_usuarios_perfis',
-        entidade_id: perfilId,
-        antes: perfilAnterior ? { perfil_id: perfilAnterior.perfil_id } : null,
-        depois: { perfil_id: perfilId, perfil_chave: perfil.chave },
-        metadata: { usuario_email: usuario.email, perfil_nome: perfil.nome },
-      })
+    // Mantém as validações/precedência HTTP; a RPC as revalida sob lock e
+    // confirma vínculo + auditoria em um único commit.
+    const resultado = await operarVinculoPerfilLegado(auth.allowedUser.id, id, 'atribuir', perfilId)
+    if (!resultado.ok) return resultado.response
 
     return NextResponse.json({
       ok: true,
@@ -151,6 +120,8 @@ export async function DELETE(
     if (!auth.ok) {
       return auth.response
     }
+    const negada = await exigirCapacidadeUsuarios(auth,'usuarios.perfil_atribuir')
+    if (negada) return negada
 
     const { id } = await params
 
@@ -185,44 +156,8 @@ export async function DELETE(
       }
     }
 
-    const { data: vinculoAtual, error: vinculoError } = await supabaseAdmin
-      .from('app_usuarios_perfis')
-      .select('perfil_id')
-      .eq('usuario_id', id)
-      .single()
-
-    if (vinculoError || !vinculoAtual) {
-      return NextResponse.json(
-        { ok: false, message: 'Usuario nao possui perfil atribuido' },
-        { status: 404 }
-      )
-    }
-
-    const { error: deleteError } = await supabaseAdmin
-      .from('app_usuarios_perfis')
-      .delete()
-      .eq('usuario_id', id)
-
-    if (deleteError) {
-      console.error('[SUPERADMIN USUARIOS PERFIL DELETE] Erro ao remover perfil:', deleteError)
-      return NextResponse.json(
-        { ok: false, message: 'Erro ao processar requisicao' },
-        { status: 500 }
-      )
-    }
-
-    await supabaseAdmin
-      .from('app_auditoria_permissoes')
-      .insert({
-        ator_usuario_id: auth.allowedUser.id,
-        alvo_usuario_id: id,
-        acao: 'remover_perfil',
-        entidade: 'app_usuarios_perfis',
-        entidade_id: vinculoAtual.perfil_id,
-        antes: { perfil_id: vinculoAtual.perfil_id },
-        depois: null,
-        metadata: { usuario_email: usuario.email },
-      })
+    const resultado = await operarVinculoPerfilLegado(auth.allowedUser.id, id, 'remover')
+    if (!resultado.ok) return resultado.response
 
     return NextResponse.json({
       ok: true,

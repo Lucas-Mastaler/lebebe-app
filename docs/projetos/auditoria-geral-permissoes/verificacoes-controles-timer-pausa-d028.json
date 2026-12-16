@@ -1,0 +1,1041 @@
+{
+  "sourceOriginal": "4422de003d17bc2374d0d9711efa690ce478815c",
+  "sourceFinal": "380c01d6c0f858fcbf58cfaaabdb4de24f36847f",
+  "integrated": [
+    "023edf6ba",
+    "59c4a36c1"
+  ],
+  "owner": {
+    "commit": "4422de003d17bc2374d0d9711efa690ce478815c",
+    "tree": "f9ed57699f2510f927c25325209490298c462362",
+    "base": "4afefdbdc",
+    "status": "PREPARADO_LOCAL_SQL_BEFORE_APP_PEER_PENDENTE",
+    "tests": {
+      "pass": 178,
+      "fail": 0,
+      "skip": 0,
+      "files": 5,
+      "sqlPG17_5": 46,
+      "httpMock": 54,
+      "referenceLegacy": 78,
+      "log": ".env.timer-b-focais-final.log",
+      "initialRunPreserved": ".env.timer-b-focais1.log;beforeAll Date fixture parse lost milliseconds;SQLnotchanged",
+      "retest": ".env.timer-b-focais2.log;93/0 before extra datecases"
+    },
+    "tsc": {
+      "exit": 0,
+      "scope": 5,
+      "log": ".env.timer-b-tsc-final.log",
+      "initialTypeFixtureFailure": ".env.timer-b-tsc1.log"
+    },
+    "lint": {
+      "exit": 0,
+      "scope": 5,
+      "errors": 0,
+      "warnings": 0,
+      "log": ".env.timer-b-lint1.log"
+    },
+    "metadata": {
+      "devReadOnly": ".env.timer-b-metadata-ro.json",
+      "server": 170012,
+      "noDDL": true,
+      "noDataRead": true
+    },
+    "parity": {
+      "base": "4afefdbdc",
+      "files": {
+        "src/lib/recebimento/timer-activity.ts": "248f2469ee7734b53d36239f8a2858afa9369d395a0906b3208c402444b3d3b6",
+        "src/lib/recebimento/pausas-revisao.ts": "ab575ebcc075f4e4fb40627a6bf64b33ec367e21d5ac844b1d612b21f73fa796",
+        "src/lib/auth/sessao-confiavel.ts": "de3dba153a3e70a4cd6dcecf0e0dadd9129e2a99dd8a09d77a89126d9c343b8f",
+        "src/lib/recebimento/conferencia-volumes.ts": "1d2e281bc65becd176bc22efc2b1e93deb00bf36b8ea0d8437495c8f13977ba4"
+      },
+      "byteEquivalentLF": true
+    },
+    "contracts": {
+      "rpcTimer": "controlar_timer_recebimento(uuid,boolean)",
+      "rpcPause": "revisar_pausa_recebimento(uuid,uuid,text,text,text)",
+      "both": "INVOKER/search_path empty/timezoneUTC/AuthEXEC only/parent FORUPDATE first/ABERTO guard",
+      "clock": "builtin clock_timestamp1x perRPC/truncms; no body currenttime",
+      "dates": "controller uses SAME JS Date constructor before ISOtext; includes noTZ/offset/rollover/numeric cases",
+      "noop": "lockedexistingopenpaused snapshot returns legacy5keys; attemptedUPDATE0rows alwayserror",
+      "failure": "knownHTTPmessages preserved; timertechnical503;pausewriteerror400legacy;no rawerror"
+    },
+    "limits": [
+      "NenhumDDLremoto/ON/PROD/Auth/provider/Docker",
+      "PGlite1sessao não prova concorrencia; somente ordens serializadas+RLS/trigger falhas",
+      "OriginalSQLparse+clockbuiltin smoke passed; deterministicbody changesONLY2clockrefs verified byteback",
+      "Helpers/math/Awrapper6/clockACL/LAB/polling/recalcular/OS/cron/middleware untouched",
+      "SQL-before-app;recovery appold+additiveRPCinert,semDROP/restore",
+      "No global atomicity across other writers; nativeB+peer pending"
+    ],
+    "files": {
+      "src/app/api/recebimento/[id]/pausas/[pausaId]/route.test.ts": {
+        "raw": "639152bc7427b524722a62e0c60f27209ad028efd78f6b491a6a4c7d16bc66cd",
+        "gitLF": "f42fbd8dab401a197c313845dec564f6c190016da9efde65f9475255f2c8b245"
+      },
+      "src/app/api/recebimento/[id]/pausas/[pausaId]/route.ts": {
+        "raw": "fa47d093037ed3ce94a9e88ddd269f16f1d92ea68dea8adbd75265973cc9e511",
+        "gitLF": "7803438a859b684fd9e6dd32fb92f852cc35236dbc82c5bf8d707bd39e4751a4"
+      },
+      "src/app/api/recebimento/[id]/timer/route.test.ts": {
+        "raw": "2be1523ff4492e6c3419e24a314319eb4db5ceb22ac5a00c353feaa25b533c51",
+        "gitLF": "785cf8c55a438da7ef6d4a0525c47ecb8eb10c2444f4cbf214c646d8b2de73a2"
+      },
+      "src/app/api/recebimento/[id]/timer/route.ts": {
+        "raw": "53b4e22b0eb6c20aaf68a5d67e1bb3324e3e2a6076983b0150ff41057c123fb7",
+        "gitLF": "e29bc0183d9a786f411b6a9fb4ab76e393108ee5d95296dc44eceb475966ac7a"
+      },
+      "src/lib/recebimento/controles-timer-pausa-sql.test.ts": {
+        "raw": "8467d9ec09360b4a4a14b653c408b185ec6a70e88b9e3395a7b11ab4290fc368",
+        "gitLF": "bd4c8ed5c9c34903cc105e1312d9260f7665de3816f7f485451d2b501f956d67"
+      },
+      "supabase/migrations/20261210191534_controles_timer_pausas_recebimento_transacionais.sql": {
+        "raw": "96afbc4cee6f987e7dfcccdf8106ff0f214fe0bc03afd8518c252d8736ee66b9",
+        "gitLF": "27850a272ac7152c9be20f1134a746e8bf4ea05fe2192ccde8324f9c4538fdf9"
+      }
+    }
+  },
+  "uuidFollowup": {
+    "commit": "380c01d6c0f858fcbf58cfaaabdb4de24f36847f",
+    "tree": "4129295c387c748d56a924733389376b3ec1083c",
+    "base": "4afefdbdc",
+    "status": "PREPARADO_LOCAL_UUIDFIX_PEER_PENDENTE",
+    "tests": {
+      "passUnicosConsolidados": 188,
+      "fail": 0,
+      "skip": 0,
+      "finalHTTP": 64,
+      "sqlEnginePG17_5": 45,
+      "sqlSourceStatic": 1,
+      "legacyReferences": 78,
+      "logs": [
+        {
+          "path": ".env.timer-b-focais-final.log",
+          "source": "4422de003",
+          "pass": 178
+        },
+        {
+          "path": ".env.timer-b-uuid-http.log",
+          "source": "380c01d6c0f858fcbf58cfaaabdb4de24f36847f",
+          "pass": 64
+        }
+      ],
+      "note": "54HTTP anteriores se sobrepõem aos64 atuais; não somar178+64"
+    },
+    "tsc": {
+      "exit": 0,
+      "scope": 5,
+      "log": ".env.timer-b-uuid-tsc.log"
+    },
+    "lint": {
+      "exit": 0,
+      "scope": 4,
+      "errors": 0,
+      "warnings": 0,
+      "log": ".env.timer-b-uuid-lint.log",
+      "sqlTestPreviousLint": 0
+    },
+    "metadata": {
+      "devReadOnly": ".env.timer-b-metadata-ro.json",
+      "server": 170012,
+      "noDDL": true,
+      "noDataRead": true
+    },
+    "parity": {
+      "base": "4afefdbdc",
+      "files": {
+        "src/lib/recebimento/timer-activity.ts": "248f2469ee7734b53d36239f8a2858afa9369d395a0906b3208c402444b3d3b6",
+        "src/lib/recebimento/pausas-revisao.ts": "ab575ebcc075f4e4fb40627a6bf64b33ec367e21d5ac844b1d612b21f73fa796",
+        "src/lib/auth/sessao-confiavel.ts": "de3dba153a3e70a4cd6dcecf0e0dadd9129e2a99dd8a09d77a89126d9c343b8f",
+        "src/lib/recebimento/conferencia-volumes.ts": "1d2e281bc65becd176bc22efc2b1e93deb00bf36b8ea0d8437495c8f13977ba4"
+      },
+      "byteEquivalentLF": true
+    },
+    "contracts": {
+      "rpcTimer": "controlar_timer_recebimento(uuid,boolean)",
+      "rpcPause": "revisar_pausa_recebimento(uuid,uuid,text,text,text)",
+      "both": "INVOKER/search_path empty/timezoneUTC/AuthEXEC only/parent FORUPDATE first/ABERTO guard",
+      "clock": "builtin clock_timestamp1x perRPC/truncms; no body currenttime",
+      "dates": "controller uses SAME JS Date constructor before ISOtext; includes noTZ/offset/rollover/numeric cases",
+      "noop": "lockedexistingopenpaused snapshot returns legacy5keys; attemptedUPDATE0rows alwayserror",
+      "failure": "knownHTTPmessages preserved; timertechnical503;pausewriteerror400legacy;no rawerror"
+    },
+    "limits": [
+      "NenhumDDLremoto/ON/PROD/Auth/provider/Docker",
+      "PGlite1sessao não prova concorrencia; somente ordens serializadas+RLS/trigger falhas",
+      "OriginalSQLparse+clockbuiltin smoke passed; deterministicbody changesONLY2clockrefs verified byteback",
+      "Helpers/math/Awrapper6/clockACL/LAB/polling/recalcular/OS/cron/middleware untouched",
+      "SQL-before-app;recovery appold+additiveRPCinert,semDROP/restore",
+      "No global atomicity across other writers; nativeB+peer pending"
+    ],
+    "files": {
+      "src/app/api/recebimento/[id]/pausas/[pausaId]/route.test.ts": {
+        "raw": "0c5260a58c2f734bfdeb0469778a10279af7d1000490ad5099010daf236c43c9",
+        "gitLF": "eae43888ae7b30f29c228dae2f98f3d7145321a0d2a6c6e89dbc6b7857f3debf"
+      },
+      "src/app/api/recebimento/[id]/pausas/[pausaId]/route.ts": {
+        "raw": "427aa21de0d5392a9776f16d79184f4ece1e7ac301d68653ac517e487fd0bcad",
+        "gitLF": "5fe93ecbb81a4b8fd89152da1efac9b5aebdda6e7e4519e002ae3392f9a5fd80"
+      },
+      "src/app/api/recebimento/[id]/timer/route.test.ts": {
+        "raw": "e17caf8f06177262e593ab82b949712d6f32f81f00bc7d5fc60cc1ef57b68963",
+        "gitLF": "b3bd3d150c4957607d5f54f43156ef37f1bfd07524535795d51885a622fa95ae"
+      },
+      "src/app/api/recebimento/[id]/timer/route.ts": {
+        "raw": "90527fa0ed5ae1e9d24c1a050f35a4a0d0b1ebd44bb76f21bc431cb6a3c8bd57",
+        "gitLF": "3151c2d8ca5aff94ddcce5c0dc08ea58056bdf687e4b7b45ff8d930eced3ffb1"
+      },
+      "src/lib/recebimento/controles-timer-pausa-sql.test.ts": {
+        "raw": "8467d9ec09360b4a4a14b653c408b185ec6a70e88b9e3395a7b11ab4290fc368",
+        "gitLF": "bd4c8ed5c9c34903cc105e1312d9260f7665de3816f7f485451d2b501f956d67"
+      },
+      "supabase/migrations/20261210191534_controles_timer_pausas_recebimento_transacionais.sql": {
+        "raw": "96afbc4cee6f987e7dfcccdf8106ff0f214fe0bc03afd8518c252d8736ee66b9",
+        "gitLF": "27850a272ac7152c9be20f1134a746e8bf4ea05fe2192ccde8324f9c4538fdf9"
+      }
+    },
+    "fixed": "Root finding UUIDuppercasefalsefailure póscommit; normalizePGlexemes→canonicalLower ouNULL paraDBerrorpriority",
+    "previousProofSha": "43d948579e41ae3646b6f3c2146651e1b1c3ce09eabc830a5e794216a86e3a21"
+  },
+  "nativePreparation": {
+    "sourceSQLRef": "4422de003d17bc2374d0d9711efa690ce478815c",
+    "appUUIDFixRef": "380c01d6c0f858fcbf58cfaaabdb4de24f36847f",
+    "artifactDir": "node_modules/.cache/timer-b-native/",
+    "extractor": {
+      "path": "node_modules/.cache/timer-b-native/extrair.mjs",
+      "sha256": "85dc8c6d8902bea1e62de185052506133c6a4d0d85630f68e5af37bdfd05714c"
+    },
+    "manifest": {
+      "path": "node_modules/.cache/timer-b-native/manifest.json",
+      "sha256": "63503527c3324b6864d17be60351a0358254b20cef9d76faea75df419c98dc8a"
+    },
+    "parser": {
+      "path": "node_modules/.cache/timer-b-native/validar-parser.mjs",
+      "sha256": "8e94c0d5ae8c7cca44f8f4a64fdd673fc34d5fd94867de3386c2e9c5b7e60ed8",
+      "proof": "node_modules/.cache/timer-b-native/parser-pg17-proof.json",
+      "proofSha256": "18fe06e17e9483c69d85d9a94a412061eeace8d5f5fb4de131495bc87962d897",
+      "engine": "170005",
+      "pass": 23,
+      "fail": 0,
+      "zero": {
+        "parent": 0,
+        "pausas": 0
+      },
+      "limitations": [
+        "somente guard current_database esperado template1 noWASM",
+        "somente pg_sleep0 noWASM,semconcorrencia"
+      ]
+    },
+    "initialParserGuardFailure": {
+      "path": "node_modules/.cache/timer-b-native/parser-pg17-initial-guard.json",
+      "cause": "WASM dbname template1 vs initialfixture parserexpectedpostgres;Nativeguardprefixintact"
+    },
+    "nativeExecuted": false,
+    "limits": [
+      "19SQLs PREPARADOS,23passosparse/fluxo1sessãoWASMnãoéNative/nãoconcorrência",
+      "Root usa novaDB fixture_timer_b_* networknone/roles3existentes;A/Bparalelos ePIDs/overlap/blockedPIDBhãoocorrer",
+      "SemfinalizadorSnapshotjoint;fechamentoMODELstatus+timerfalse,explicitamente",
+      "SQL01GitLFbyteexato27850a272ac7152c9be20f1134a746e8bf4ea05fe2192ccde8324f9c4538fdf9",
+      "02clockfixtureOPTIONAL/03restaura;corridasexigembodyMD5originalcomclockbuiltin",
+      "NoMCPwrite/Auth/Docker/Nativeporagente"
+    ]
+  },
+  "peer": {
+    "reviewer": "comercial_datas",
+    "runtimeFindings": 0,
+    "scope": "6paths/hashmanifest4b1327",
+    "rootFindingFixed": "UUIDuppercasegeravafalso400aposcommit;canonicalPG/invalidNULLpreservamprioridades."
+  },
+  "native": {
+    "sourceSQL": "4422de003d17bc2374d0d9711efa690ce478815c",
+    "sourceHTTPFinal": "380c01d6c0f858fcbf58cfaaabdb4de24f36847f",
+    "manifest": {
+      "sourceRef": "4422de003d17bc2374d0d9711efa690ce478815c",
+      "sourceTest": "src/lib/recebimento/controles-timer-pausa-sql.test.ts",
+      "sourceTestGitSHA": "bd4c8ed5c9c34903cc105e1312d9260f7665de3816f7f485451d2b501f956d67",
+      "sourceSQL": "supabase/migrations/20261210191534_controles_timer_pausas_recebimento_transacionais.sql",
+      "sourceSQLGitSHA": "27850a272ac7152c9be20f1134a746e8bf4ea05fe2192ccde8324f9c4538fdf9",
+      "fixtureResolvedSHA": "adcf590666d119a8d26118d6311581de53051e221e94cf34d0ff0554a43f992e",
+      "fixturePatchedRoleSHA": "08d7bcb7569eb5bd141ac4eb87b8b28305af72ef4eaa7db0312a1bbf47bc7a7b",
+      "patches": [
+        "remove exactly CREATE ROLE3; require existing3/no Auth super or bypass",
+        "clock shadowOPTIONAL separate02 replaces exactly2builtin refs;03 restores Git prosrcMD5;everyrace assertsREAL bodies"
+      ],
+      "files": {
+        "00-base-fixture.sql": {
+          "sha256": "c6fed612cd41e59ce3e87ef164a81e810a57c3166579cdd26f5c842a56186647",
+          "bytes": 3772
+        },
+        "01-migration-git.sql": {
+          "sha256": "27850a272ac7152c9be20f1134a746e8bf4ea05fe2192ccde8324f9c4538fdf9",
+          "bytes": 7775
+        },
+        "02-clock-fixture-EXPLICITO.sql": {
+          "sha256": "7e3ee5664a0f4c8fff6ab3de26b3d8caa6101512ade9e56e14f0fa27abc458a1",
+          "bytes": 7285
+        },
+        "03-restaurar-clock-real.sql": {
+          "sha256": "c3be92dafbe83e41cc0e0c4feafb09b663ef563cc274105c3c164f7fb2df64de",
+          "bytes": 7814
+        },
+        "04-reset-e-baseline.sql": {
+          "sha256": "3409e496b2ca0f77a9d6f274041062f893d55bef568979c3bd94147bacdb726b",
+          "bytes": 1803
+        },
+        "10-controle-primeiro-A.sql": {
+          "sha256": "f3cabf576829caf5d32d21b00fb34c4b14a1b0977603d1ef44b696f5f15b4815",
+          "bytes": 2308
+        },
+        "11-fechar-concorrente-B.sql": {
+          "sha256": "71792dac59bfff8dd3d37f747663c8dc2d6477a53411c2c48894ef6072ced989",
+          "bytes": 1725
+        },
+        "15-verificar.sql": {
+          "sha256": "d0390a589de9740a54534163e1a648e208af0b38827bc3d7b122c9512c76ae88",
+          "bytes": 1274
+        },
+        "20-fechar-primeiro-A.sql": {
+          "sha256": "0c78b9ab0cb99df0910f9af838feebb9db178dfc3416be9761b40e34ef832967",
+          "bytes": 2193
+        },
+        "21-controle-concorrente-B.sql": {
+          "sha256": "4f308fe72645e9ef7d30a4bf0ca2cfe3a1cb2cb46b9f33793ef014060dfeeb83",
+          "bytes": 1942
+        },
+        "25-verificar.sql": {
+          "sha256": "14333c82d96e7e8166360151fadc3e9f85a4cf7b2dfecda3c11460f1dc9d7585",
+          "bytes": 1450
+        },
+        "30-controle-primeiro-A.sql": {
+          "sha256": "4ac2a393d72b45d412eac2ff7896d41360a2ea94d7a855c39ffc1ea9ee9c6a71",
+          "bytes": 2364
+        },
+        "31-fechar-concorrente-B.sql": {
+          "sha256": "71792dac59bfff8dd3d37f747663c8dc2d6477a53411c2c48894ef6072ced989",
+          "bytes": 1725
+        },
+        "35-verificar.sql": {
+          "sha256": "e0cc3088f7979656dd992732e910d5ef2a65699f69be67c349661bffb5f2bff0",
+          "bytes": 1455
+        },
+        "40-fechar-primeiro-A.sql": {
+          "sha256": "0c78b9ab0cb99df0910f9af838feebb9db178dfc3416be9761b40e34ef832967",
+          "bytes": 2193
+        },
+        "41-controle-concorrente-B.sql": {
+          "sha256": "c4a27d28a64e4bd4e4fcd2b3daeeaf714c78f3de8a960c655597c308c5af05da",
+          "bytes": 1998
+        },
+        "45-verificar.sql": {
+          "sha256": "6a26c00543ff515c20a1276b17736d788b8cead24f1c4b562f362a7ce37af938",
+          "bytes": 1450
+        },
+        "70-rollback-sentinela.sql": {
+          "sha256": "e223a6a393ad19bdc68660ba228a70995a7724c24c1bb2f0e6db2a6867179317",
+          "bytes": 2192
+        },
+        "99-cleanup-dirigido.sql": {
+          "sha256": "f3903001236b5ed3cb90f6395ab47108b9f4c871d2d33315e08b14c3504274f2",
+          "bytes": 1558
+        }
+      },
+      "runOrder": {
+        "setup": [
+          "00-base-fixture.sql",
+          "01-migration-git.sql"
+        ],
+        "races": [
+          [
+            "04-reset-e-baseline.sql",
+            "10-controle-primeiro-A.sql + 11-fechar-concorrente-B.sql PARALLEL",
+            "15-verificar.sql"
+          ],
+          [
+            "04-reset-e-baseline.sql",
+            "20-fechar-primeiro-A.sql + 21-controle-concorrente-B.sql PARALLEL",
+            "25-verificar.sql"
+          ],
+          [
+            "04-reset-e-baseline.sql",
+            "30-controle-primeiro-A.sql + 31-fechar-concorrente-B.sql PARALLEL",
+            "35-verificar.sql"
+          ],
+          [
+            "04-reset-e-baseline.sql",
+            "40-fechar-primeiro-A.sql + 41-controle-concorrente-B.sql PARALLEL",
+            "45-verificar.sql"
+          ]
+        ],
+        "rollback": [
+          "04-reset-e-baseline.sql",
+          "70-rollback-sentinela.sql"
+        ],
+        "cleanup": [
+          "99-cleanup-dirigido.sql"
+        ]
+      },
+      "limits": [
+        "NÃOEXECUTADO NATIVE/Docker/SQL por agente",
+        "fixture local PostgreSQL17 comis_matic simulado;NÃOAuthMaticreal",
+        "PIDs A/B distintos+blocked_pids contendo exatamente PID B reportado+overlap temporal paraafirmar concorrência",
+        "semoverlap→inconclusivo;semretry/mudançademodeloparaforçarpass",
+        "fechamentoMODEL2fields nãoéSnapshot/finalizador/CON005global",
+        "nãoinstalaAcore/LAB/horário/cron/pollingnemabreoutrasrotas",
+        "Rootúnicoexecutor emDBlocalNOVOfixture_timer_b_*;SQLcanonical clock real protegido porMD5"
+      ]
+    },
+    "engine": "17.12",
+    "cases": [
+      {
+        "case": "timer_wins",
+        "database": "fixture_timer_b_root_timer_wins",
+        "passed": true,
+        "actualBlockingSamples": [
+          [
+            {
+              "at": "2026-12-10T20:20:21.326286+00:00",
+              "app": "timer_b_A",
+              "pid": 15517,
+              "wait": "Client",
+              "state": "idle in transaction",
+              "blockers": []
+            },
+            {
+              "at": "2026-12-10T20:20:21.326346+00:00",
+              "app": "timer_b_B",
+              "pid": 15546,
+              "wait": "Lock",
+              "state": "active",
+              "blockers": [
+                15517
+              ]
+            }
+          ],
+          [
+            {
+              "at": "2026-12-10T20:20:21.747724+00:00",
+              "app": "timer_b_A",
+              "pid": 15517,
+              "wait": "Client",
+              "state": "idle in transaction",
+              "blockers": []
+            },
+            {
+              "at": "2026-12-10T20:20:21.747788+00:00",
+              "app": "timer_b_B",
+              "pid": 15546,
+              "wait": "Lock",
+              "state": "active",
+              "blockers": [
+                15517
+              ]
+            }
+          ],
+          [
+            {
+              "at": "2026-12-10T20:20:22.215898+00:00",
+              "app": "timer_b_A",
+              "pid": 15517,
+              "wait": "Client",
+              "state": "idle in transaction",
+              "blockers": []
+            },
+            {
+              "at": "2026-12-10T20:20:22.215957+00:00",
+              "app": "timer_b_B",
+              "pid": 15546,
+              "wait": "Lock",
+              "state": "active",
+              "blockers": [
+                15517
+              ]
+            }
+          ]
+        ],
+        "workers": [
+          {
+            "exit": 0,
+            "stdout": "",
+            "stderr": "NOTICE:  {\"pid\": 15517, \"code\": \"OK\", \"kind\": \"timer_control\", \"caller\": \"authenticated\", \"started\": \"2026-12-10T20:20:20.034088+00:00\", \"finished\": \"2026-12-10T20:20:20.04217+00:00\", \"http_equivalent\": 200}\n"
+          },
+          {
+            "exit": 0,
+            "stdout": "",
+            "stderr": "NOTICE:  {\"pid\": 15546, \"kind\": \"parent_close_model\", \"rows\": 1, \"started\": \"2026-12-10T20:20:21.034568+00:00\", \"finished\": \"2026-12-10T20:20:22.267904+00:00\"}\n"
+          }
+        ],
+        "after": {
+          "pausas": [
+            {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "status": "pendente",
+              "decisao": null,
+              "fim_pausa": "2026-12-10T18:20:00+00:00",
+              "created_at": "2026-12-10T20:20:17.957697+00:00",
+              "updated_at": "2026-12-10T20:20:17.957697+00:00",
+              "inicio_pausa": "2026-12-10T18:05:00+00:00",
+              "recebimento_id": "00000000-0000-4000-8000-000000000001",
+              "ultima_atividade": "2026-12-10T18:00:00+00:00",
+              "duracao_pausa_segundos": 900,
+              "periodo_trabalhado_fim": null,
+              "periodo_trabalhado_inicio": null
+            }
+          ],
+          "parents": [
+            {
+              "id": "00000000-0000-4000-8000-000000000001",
+              "status": "fechado",
+              "timer_rodando": false,
+              "timer_ultima_acao": "2026-12-10T20:20:20.037+00:00",
+              "timer_segundos_totais": 17,
+              "ultima_atividade_conferencia": "2026-12-10T20:20:20.037+00:00"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000003",
+              "status": "aberto",
+              "timer_rodando": false,
+              "timer_ultima_acao": null,
+              "timer_segundos_totais": 0,
+              "ultima_atividade_conferencia": null
+            }
+          ]
+        },
+        "verification": {
+          "exit": 0,
+          "stdout": "{\"kind\": \"timer_control_then_close_verified\", \"parent_closed\": true}\n",
+          "stderr": ""
+        }
+      },
+      {
+        "case": "close_wins_timer",
+        "database": "fixture_timer_b_root_close_wins_timer",
+        "passed": true,
+        "actualBlockingSamples": [
+          [
+            {
+              "at": "2026-12-10T20:20:29.68108+00:00",
+              "app": "timer_b_B",
+              "pid": 15678,
+              "wait": "Lock",
+              "state": "active",
+              "blockers": [
+                15656
+              ]
+            },
+            {
+              "at": "2026-12-10T20:20:29.681283+00:00",
+              "app": "timer_b_A",
+              "pid": 15656,
+              "wait": "Client",
+              "state": "idle in transaction",
+              "blockers": []
+            }
+          ],
+          [
+            {
+              "at": "2026-12-10T20:20:30.169398+00:00",
+              "app": "timer_b_B",
+              "pid": 15678,
+              "wait": "Lock",
+              "state": "active",
+              "blockers": [
+                15656
+              ]
+            },
+            {
+              "at": "2026-12-10T20:20:30.169465+00:00",
+              "app": "timer_b_A",
+              "pid": 15656,
+              "wait": "Client",
+              "state": "idle in transaction",
+              "blockers": []
+            }
+          ],
+          [
+            {
+              "at": "2026-12-10T20:20:30.811184+00:00",
+              "app": "timer_b_B",
+              "pid": 15678,
+              "wait": "Lock",
+              "state": "active",
+              "blockers": [
+                15656
+              ]
+            },
+            {
+              "at": "2026-12-10T20:20:30.811325+00:00",
+              "app": "timer_b_A",
+              "pid": 15656,
+              "wait": "Client",
+              "state": "idle in transaction",
+              "blockers": []
+            }
+          ]
+        ],
+        "workers": [
+          {
+            "exit": 0,
+            "stdout": "",
+            "stderr": "NOTICE:  {\"pid\": 15656, \"kind\": \"parent_close_model\", \"rows\": 1, \"started\": \"2026-12-10T20:20:28.230998+00:00\", \"finished\": \"2026-12-10T20:20:28.237476+00:00\"}\n"
+          },
+          {
+            "exit": 0,
+            "stdout": "",
+            "stderr": "NOTICE:  {\"pid\": 15678, \"code\": \"PT400\", \"kind\": \"timer_control\", \"caller\": \"authenticated\", \"started\": \"2026-12-10T20:20:29.26678+00:00\", \"finished\": \"2026-12-10T20:20:30.889875+00:00\", \"http_equivalent\": 400}\n"
+          }
+        ],
+        "after": {
+          "pausas": [
+            {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "status": "pendente",
+              "decisao": null,
+              "fim_pausa": "2026-12-10T18:20:00+00:00",
+              "created_at": "2026-12-10T20:20:26.077564+00:00",
+              "updated_at": "2026-12-10T20:20:26.077564+00:00",
+              "inicio_pausa": "2026-12-10T18:05:00+00:00",
+              "recebimento_id": "00000000-0000-4000-8000-000000000001",
+              "ultima_atividade": "2026-12-10T18:00:00+00:00",
+              "duracao_pausa_segundos": 900,
+              "periodo_trabalhado_fim": null,
+              "periodo_trabalhado_inicio": null
+            }
+          ],
+          "parents": [
+            {
+              "id": "00000000-0000-4000-8000-000000000001",
+              "status": "fechado",
+              "timer_rodando": false,
+              "timer_ultima_acao": "2026-12-10T20:18:27.184+00:00",
+              "timer_segundos_totais": 17,
+              "ultima_atividade_conferencia": "2026-12-10T20:19:27.184+00:00"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000003",
+              "status": "aberto",
+              "timer_rodando": false,
+              "timer_ultima_acao": null,
+              "timer_segundos_totais": 0,
+              "ultima_atividade_conferencia": null
+            }
+          ]
+        },
+        "verification": {
+          "exit": 0,
+          "stdout": "{\"kind\": \"timer_close_then_refused_verified\", \"parent_closed\": true}\n",
+          "stderr": ""
+        }
+      },
+      {
+        "case": "pause_wins",
+        "database": "fixture_timer_b_root_pause_wins",
+        "passed": true,
+        "actualBlockingSamples": [
+          [
+            {
+              "at": "2026-12-10T20:20:37.733306+00:00",
+              "app": "timer_b_B",
+              "pid": 15811,
+              "wait": "Lock",
+              "state": "active",
+              "blockers": [
+                15791
+              ]
+            },
+            {
+              "at": "2026-12-10T20:20:37.733457+00:00",
+              "app": "timer_b_A",
+              "pid": 15791,
+              "wait": "Client",
+              "state": "idle in transaction",
+              "blockers": []
+            }
+          ],
+          [
+            {
+              "at": "2026-12-10T20:20:38.257506+00:00",
+              "app": "timer_b_B",
+              "pid": 15811,
+              "wait": "Lock",
+              "state": "active",
+              "blockers": [
+                15791
+              ]
+            },
+            {
+              "at": "2026-12-10T20:20:38.25766+00:00",
+              "app": "timer_b_A",
+              "pid": 15791,
+              "wait": "Client",
+              "state": "idle in transaction",
+              "blockers": []
+            }
+          ],
+          [
+            {
+              "at": "2026-12-10T20:20:38.842696+00:00",
+              "app": "timer_b_B",
+              "pid": 15811,
+              "wait": "Lock",
+              "state": "active",
+              "blockers": [
+                15791
+              ]
+            },
+            {
+              "at": "2026-12-10T20:20:38.842762+00:00",
+              "app": "timer_b_A",
+              "pid": 15791,
+              "wait": "Client",
+              "state": "idle in transaction",
+              "blockers": []
+            }
+          ]
+        ],
+        "workers": [
+          {
+            "exit": 0,
+            "stdout": "",
+            "stderr": "NOTICE:  {\"pid\": 15791, \"code\": \"OK\", \"kind\": \"pause_control\", \"caller\": \"authenticated\", \"started\": \"2026-12-10T20:20:37.120703+00:00\", \"finished\": \"2026-12-10T20:20:37.137485+00:00\", \"http_equivalent\": 200}\n"
+          },
+          {
+            "exit": 0,
+            "stdout": "",
+            "stderr": "NOTICE:  {\"pid\": 15811, \"kind\": \"parent_close_model\", \"rows\": 1, \"started\": \"2026-12-10T20:20:37.663826+00:00\", \"finished\": \"2026-12-10T20:20:38.897945+00:00\"}\n"
+          }
+        ],
+        "after": {
+          "pausas": [
+            {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "status": "revisado",
+              "decisao": "trabalhando",
+              "fim_pausa": "2026-12-10T18:20:00+00:00",
+              "created_at": "2026-12-10T20:20:35.128123+00:00",
+              "updated_at": "2026-12-10T20:20:37.135+00:00",
+              "inicio_pausa": "2026-12-10T18:05:00+00:00",
+              "recebimento_id": "00000000-0000-4000-8000-000000000001",
+              "ultima_atividade": "2026-12-10T18:00:00+00:00",
+              "duracao_pausa_segundos": 900,
+              "periodo_trabalhado_fim": null,
+              "periodo_trabalhado_inicio": null
+            }
+          ],
+          "parents": [
+            {
+              "id": "00000000-0000-4000-8000-000000000001",
+              "status": "fechado",
+              "timer_rodando": false,
+              "timer_ultima_acao": "2026-12-10T20:18:36.084+00:00",
+              "timer_segundos_totais": 17,
+              "ultima_atividade_conferencia": "2026-12-10T20:19:36.084+00:00"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000003",
+              "status": "aberto",
+              "timer_rodando": false,
+              "timer_ultima_acao": null,
+              "timer_segundos_totais": 0,
+              "ultima_atividade_conferencia": null
+            }
+          ]
+        },
+        "verification": {
+          "exit": 0,
+          "stdout": "{\"kind\": \"pause_control_then_close_verified\", \"parent_closed\": true}\n",
+          "stderr": ""
+        },
+        "driverExpectationCorrected": "Script30 pediu trabalhando e35verificoutrabalhando; driver equivocadamenteesperavaeditado. Read-onlyverificoudadoscorretos,semrepetirDML."
+      },
+      {
+        "case": "close_wins_pause",
+        "database": "fixture_timer_b_root_followup_close_wins_pause",
+        "passed": true,
+        "actualBlockingSamples": [
+          [
+            {
+              "at": "2026-12-10T20:27:17.149822+00:00",
+              "app": "timer_b_A",
+              "pid": 17190,
+              "wait": "Client",
+              "state": "idle in transaction",
+              "blockers": []
+            },
+            {
+              "at": "2026-12-10T20:27:17.149885+00:00",
+              "app": "timer_b_B",
+              "pid": 17213,
+              "wait": "Lock",
+              "state": "active",
+              "blockers": [
+                17190
+              ]
+            }
+          ],
+          [
+            {
+              "at": "2026-12-10T20:27:17.555705+00:00",
+              "app": "timer_b_A",
+              "pid": 17190,
+              "wait": "Client",
+              "state": "idle in transaction",
+              "blockers": []
+            },
+            {
+              "at": "2026-12-10T20:27:17.555777+00:00",
+              "app": "timer_b_B",
+              "pid": 17213,
+              "wait": "Lock",
+              "state": "active",
+              "blockers": [
+                17190
+              ]
+            }
+          ],
+          [
+            {
+              "at": "2026-12-10T20:27:18.046396+00:00",
+              "app": "timer_b_A",
+              "pid": 17190,
+              "wait": "Client",
+              "state": "idle in transaction",
+              "blockers": []
+            },
+            {
+              "at": "2026-12-10T20:27:18.046546+00:00",
+              "app": "timer_b_B",
+              "pid": 17213,
+              "wait": "Lock",
+              "state": "active",
+              "blockers": [
+                17190
+              ]
+            }
+          ]
+        ],
+        "workers": [
+          {
+            "exit": 0,
+            "stdout": "",
+            "stderr": "NOTICE:  {\"pid\": 17190, \"kind\": \"parent_close_model\", \"rows\": 1, \"started\": \"2026-12-10T20:27:15.86865+00:00\", \"finished\": \"2026-12-10T20:27:15.871929+00:00\"}\n"
+          },
+          {
+            "exit": 0,
+            "stdout": "",
+            "stderr": "NOTICE:  {\"pid\": 17213, \"code\": \"PT400\", \"kind\": \"pause_control\", \"caller\": \"authenticated\", \"started\": \"2026-12-10T20:27:16.788303+00:00\", \"finished\": \"2026-12-10T20:27:18.159888+00:00\", \"http_equivalent\": 400}\n"
+          }
+        ],
+        "after": {
+          "pausas": [
+            {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "status": "pendente",
+              "decisao": null,
+              "fim_pausa": "2026-12-10T18:20:00+00:00",
+              "created_at": "2026-12-10T20:27:13.750969+00:00",
+              "updated_at": "2026-12-10T20:27:13.750969+00:00",
+              "inicio_pausa": "2026-12-10T18:05:00+00:00",
+              "recebimento_id": "00000000-0000-4000-8000-000000000001",
+              "ultima_atividade": "2026-12-10T18:00:00+00:00",
+              "duracao_pausa_segundos": 900,
+              "periodo_trabalhado_fim": null,
+              "periodo_trabalhado_inicio": null
+            }
+          ],
+          "parents": [
+            {
+              "id": "00000000-0000-4000-8000-000000000001",
+              "status": "fechado",
+              "timer_rodando": false,
+              "timer_ultima_acao": "2026-12-10T20:25:14.821+00:00",
+              "timer_segundos_totais": 17,
+              "ultima_atividade_conferencia": "2026-12-10T20:26:14.821+00:00"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000003",
+              "status": "aberto",
+              "timer_rodando": false,
+              "timer_ultima_acao": null,
+              "timer_segundos_totais": 0,
+              "ultima_atividade_conferencia": null
+            }
+          ]
+        },
+        "verification": {
+          "exit": 0,
+          "stdout": "{\"kind\": \"pause_close_then_refused_verified\", \"parent_closed\": true}\n",
+          "stderr": ""
+        }
+      },
+      {
+        "case": "rollback_sentinela",
+        "database": "fixture_timer_b_root_followup_rollback",
+        "passed": true,
+        "verification": {
+          "exit": 0,
+          "stdout": "",
+          "stderr": "NOTICE:  {\"pid\": 17311, \"kind\": \"rollback_own_verified\", \"unchanged\": true}\n"
+        },
+        "allDataUnchanged": true
+      }
+    ],
+    "limits": [
+      "AuthMatic e dominio sao fixtures locais. ParentcloseMODELAduascampos,naoeSnapshotjoint.",
+      "DBNOVAporcaso;04aplicadoumaunicavezpara2fixtures,naoRESET/replayhistorico.",
+      "Rootmantem8slock_timeoutdoscripts;captura3bloqueiosreaisantesliberarA.",
+      "A tem barreira de TX em pipe depoisdocontrole:semmedicaodedesempenho."
+    ],
+    "summary": {
+      "passed": 5,
+      "failed": 0,
+      "blockingSamples": 12,
+      "allWorkersClosed": true
+    }
+  },
+  "nativeFiles": {
+    "00-base-fixture.sql": {
+      "sha256Raw": "c6fed612cd41e59ce3e87ef164a81e810a57c3166579cdd26f5c842a56186647",
+      "sha256LF": "c6fed612cd41e59ce3e87ef164a81e810a57c3166579cdd26f5c842a56186647",
+      "textLF": "-- DESTINO: PG17 local descartável/network-none do Root. Nunca DEV remoto/PROD.\ndo $guard$ begin\n if current_user<>'postgres' or current_database() not like 'fixture_timer_b_%' then raise exception 'fixture_database_owner_required';end if;\n if (select count(*) from pg_roles where rolname in('anon','authenticated','service_role'))<>3\n  or exists(select 1 from pg_roles where rolname='authenticated'and(rolsuper or rolbypassrls))then raise exception 'fixture_roles_required';end if;\nend $guard$;\ndo $fresh$begin if to_regclass('public.recebimentos')is not null or to_regclass('public.recebimento_pausas')is not null or to_regprocedure('public.is_matic_user()')is not null then raise exception 'fresh_fixture_database_required';end if;end $fresh$;\n-- PATCH LOCAL EXPLÍCITO: três roles preexistentes, sem CREATE/ALTER ROLE.grant usage on schema public to anon,authenticated,service_role;\n   create function public.is_matic_user() returns boolean language sql stable as $$select coalesce(current_setting('fixture.matic',true),'')<>'false'$$;\n   create table public.recebimentos(id uuid primary key,status text not null default 'aberto' check(status in('aberto','fechado','cancelado')),timer_segundos_totais integer default 0,timer_ultima_acao timestamptz,timer_rodando boolean default false,ultima_atividade_conferencia timestamptz);\n   create table public.recebimento_pausas(id uuid primary key,recebimento_id uuid not null constraint recebimento_pausas_recebimento_id_fkey references public.recebimentos(id),ultima_atividade timestamptz not null,inicio_pausa timestamptz not null,fim_pausa timestamptz not null,duracao_pausa_segundos integer not null check(duracao_pausa_segundos>0),status text not null default 'pendente' check(status in('pendente','revisado')),decisao text check(decisao is null or decisao in('trabalhando','pausado','editado')),periodo_trabalhado_inicio timestamptz,periodo_trabalhado_fim timestamptz,created_at timestamptz not null default now(),updated_at timestamptz not null default now(),check(fim_pausa>inicio_pausa and inicio_pausa>=ultima_atividade),check((status='pendente' and decisao is null)or(status='revisado' and decisao is not null)),constraint recebimento_pausas_editado_periodo_check check(decisao is distinct from 'editado' or(periodo_trabalhado_inicio is not null and periodo_trabalhado_fim is not null and periodo_trabalhado_fim>periodo_trabalhado_inicio and periodo_trabalhado_inicio>=inicio_pausa and periodo_trabalhado_fim<=fim_pausa)),unique(recebimento_id,ultima_atividade));\n   alter table public.recebimentos enable row level security;alter table public.recebimento_pausas enable row level security;grant select,update on public.recebimentos,public.recebimento_pausas to authenticated;\n   create policy r_select on public.recebimentos for select to authenticated using(public.is_matic_user());create policy r_update on public.recebimentos for update to authenticated using(public.is_matic_user()and coalesce(current_setting('fixture.deny_timer',true),'')<>'true') with check(public.is_matic_user());\n   create policy p_select on public.recebimento_pausas for select to authenticated using(public.is_matic_user());create policy p_update on public.recebimento_pausas for update to authenticated using(public.is_matic_user()and coalesce(current_setting('fixture.deny_pause',true),'')<>'true') with check(public.is_matic_user());\n   insert into public.recebimentos(id)values('00000000-0000-4000-8000-000000000001'),('00000000-0000-4000-8000-000000000003');insert into public.recebimento_pausas(id,recebimento_id,ultima_atividade,inicio_pausa,fim_pausa,duracao_pausa_segundos)values('00000000-0000-4000-8000-000000000002','00000000-0000-4000-8000-000000000001','2026-12-10T18:00Z','2026-12-10T18:05Z','2026-12-10T18:20Z',900);\n"
+    },
+    "01-migration-git.sql": {
+      "sha256Raw": "27850a272ac7152c9be20f1134a746e8bf4ea05fe2192ccde8324f9c4538fdf9",
+      "sha256LF": "27850a272ac7152c9be20f1134a746e8bf4ea05fe2192ccde8324f9c4538fdf9",
+      "textLF": "-- Controles manuais somente: SQL antes do app, sem alterar helpers/core/horários.\n-- Recovery: app anterior + RPCs aditivas inertes; não fazer DROP/restore de dados.\ndo $preflight$ begin\n if current_user<>'postgres' then raise exception 'owner_migration_nao_confirmado';end if;\n if to_regprocedure('public.controlar_timer_recebimento(uuid,boolean)') is not null\n  or to_regprocedure('public.revisar_pausa_recebimento(uuid,uuid,text,text,text)') is not null then raise exception 'rpc_controle_ja_existe';end if;\n if not exists(select 1 from pg_catalog.pg_class where oid=to_regclass('public.recebimentos') and relrowsecurity)\n  or not exists(select 1 from pg_catalog.pg_class where oid=to_regclass('public.recebimento_pausas') and relrowsecurity) then raise exception 'tabelas_rls_ausentes';end if;\n if not exists(select 1 from pg_catalog.pg_constraint where conrelid='public.recebimento_pausas'::regclass and conname='recebimento_pausas_recebimento_id_fkey' and confrelid='public.recebimentos'::regclass)\n  or not exists(select 1 from pg_catalog.pg_attribute where attrelid='public.recebimentos'::regclass and attname='timer_segundos_totais' and atttypid='integer'::regtype and not attisdropped)\n  or not exists(select 1 from pg_catalog.pg_attribute where attrelid='public.recebimentos'::regclass and attname='timer_rodando' and atttypid='boolean'::regtype and not attisdropped) then raise exception 'contrato_timer_pausa_divergente';end if;\nend $preflight$;\n\ncreate function public.controlar_timer_recebimento(p_recebimento uuid,p_rodando boolean) returns jsonb\nlanguage plpgsql volatile security invoker set search_path='' set timezone='UTC' as $$\ndeclare r public.recebimentos%rowtype;instante timestamptz;inicio timestamptz;ultima timestamptz;limite timestamptz;fim timestamptz;\n total integer;rodando boolean;expirou boolean:=false;marca timestamptz;resultado jsonb;\nbegin\n if not coalesce(public.is_matic_user(),false) then raise sqlstate 'PT403' using message='acesso_negado';end if;\n select * into r from public.recebimentos where id=p_recebimento for update;\n if not found then raise sqlstate 'PT404' using message='recebimento_ausente';end if;\n if r.status<>'aberto' then raise sqlstate 'PT400' using message='recebimento_fechado';end if;\n if p_rodando is null then raise sqlstate 'PT400' using message='campo_ausente';end if;\n instante:=pg_catalog.date_trunc('milliseconds',pg_catalog.clock_timestamp());\n total:=coalesce(r.timer_segundos_totais,0);rodando:=r.timer_rodando;marca:=r.timer_ultima_acao;\n -- Mesmos cálculos de reconciliarInatividade; Date opera em milissegundos.\n if rodando and marca is not null then\n  inicio:=pg_catalog.date_trunc('milliseconds',marca);\n  ultima:=pg_catalog.date_trunc('milliseconds',coalesce(r.ultima_atividade_conferencia,marca));limite:=ultima+interval '5 minutes';\n  if instante>=limite then\n   fim:=greatest(limite,inicio);total:=total+greatest(0,floor(extract(epoch from(fim-inicio))))::integer;\n   rodando:=false;expirou:=true;marca:=fim;\n  end if;\n end if;\n if p_rodando then\n  -- Retomar repetido também inicia novo segmento, conforme helper legado.\n  update public.recebimentos set timer_rodando=true,timer_ultima_acao=instante,ultima_atividade_conferencia=instante,\n   timer_segundos_totais=case when expirou then total else timer_segundos_totais end where id=p_recebimento and status='aberto';\n  if not found then raise sqlstate 'PT503' using message='timer_nao_confirmado';end if;\n  return jsonb_build_object('timer_rodando',true,'timer_segundos_totais',total,'timer_ultima_acao',to_char(instante at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"'));\n end if;\n if not coalesce(rodando,false) then\n  if expirou then\n   update public.recebimentos set timer_rodando=false,timer_segundos_totais=total,timer_ultima_acao=marca where id=p_recebimento and status='aberto';\n   if not found then raise sqlstate 'PT503' using message='timer_nao_confirmado';end if;\n  end if;\n  -- NOOP legítimo tem pai existente/aberto sob lock; preserva os cinco campos.\n  return jsonb_build_object('pausadoAgora',expirou,'timer_rodando',rodando,'timer_segundos_totais',total,\n   'timer_ultima_acao',case when expirou then to_jsonb(to_char(marca at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"')) else to_jsonb(marca) end,'ultimaAtividadeAnterior',r.ultima_atividade_conferencia);\n end if;\n -- new Date(null) no helper legado significa epoch, não relógio/body novo.\n inicio:=coalesce(pg_catalog.date_trunc('milliseconds',marca),'epoch'::timestamptz);\n total:=total+greatest(0,floor(extract(epoch from(instante-inicio))))::integer;\n update public.recebimentos set timer_rodando=false,timer_segundos_totais=total,timer_ultima_acao=instante where id=p_recebimento and status='aberto';\n if not found then raise sqlstate 'PT503' using message='timer_nao_confirmado';end if;\n return jsonb_build_object('timer_rodando',false,'timer_segundos_totais',total,'timer_ultima_acao',to_char(instante at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"'));\nend$$;\n\ncreate function public.revisar_pausa_recebimento(p_recebimento uuid,p_pausa uuid,p_decisao text,p_inicio text,p_fim text) returns jsonb\nlanguage plpgsql volatile security invoker set search_path='' set timezone='UTC' as $$\ndeclare r public.recebimentos%rowtype;p public.recebimento_pausas%rowtype;inicio timestamptz;fim timestamptz;instante timestamptz;\nbegin\n if not coalesce(public.is_matic_user(),false) then raise sqlstate 'PT403' using message='acesso_negado';end if;\n select * into r from public.recebimentos where id=p_recebimento for update;\n if not found then raise sqlstate 'PT404' using message='recebimento_ausente';end if;\n if r.status<>'aberto' then raise sqlstate 'PT400' using message='recebimento_fechado';end if;\n if p_decisao is null or p_decisao not in('trabalhando','pausado','editado') then raise sqlstate 'PT400' using message='decisao_invalida';end if;\n select * into p from public.recebimento_pausas where id=p_pausa and recebimento_id=p_recebimento for update;\n if not found then raise sqlstate 'PT400' using message='pausa_ausente';end if;\n if p_decisao='editado' then\n  if p_inicio is null or p_inicio='' then raise sqlstate 'PT400' using message='inicio_ausente';end if;\n  if p_fim is null or p_fim='' then raise sqlstate 'PT400' using message='fim_ausente';end if;\n  begin\n   if p_inicio!~'^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$' then raise exception 'formato';end if;\n   inicio:=p_inicio::timestamptz;\n  exception when others then raise sqlstate 'PT400' using message='inicio_invalido';end;\n  begin\n   if p_fim!~'^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$' then raise exception 'formato';end if;\n   fim:=p_fim::timestamptz;\n  exception when others then raise sqlstate 'PT400' using message='fim_invalido';end;\n  if fim<=inicio then raise sqlstate 'PT400' using message='ordem_invalida';end if;\n  if inicio<pg_catalog.date_trunc('milliseconds',p.inicio_pausa) or fim>pg_catalog.date_trunc('milliseconds',p.fim_pausa) then raise sqlstate 'PT400' using message='periodo_fora_janela';end if;\n end if;\n instante:=pg_catalog.date_trunc('milliseconds',pg_catalog.clock_timestamp());\n update public.recebimento_pausas set status='revisado',decisao=p_decisao,periodo_trabalhado_inicio=inicio,periodo_trabalhado_fim=fim,updated_at=instante\n  where id=p_pausa and recebimento_id=p_recebimento returning * into p;\n if not found then raise sqlstate 'PT503' using message='pausa_nao_confirmada';end if;\n return to_jsonb(p);\nend$$;\nrevoke all on function public.controlar_timer_recebimento(uuid,boolean),public.revisar_pausa_recebimento(uuid,uuid,text,text,text) from public,anon,authenticated,service_role;\ngrant execute on function public.controlar_timer_recebimento(uuid,boolean),public.revisar_pausa_recebimento(uuid,uuid,text,text,text) to authenticated;\n"
+    },
+    "02-clock-fixture-EXPLICITO.sql": {
+      "sha256Raw": "7e3ee5664a0f4c8fff6ab3de26b3d8caa6101512ade9e56e14f0fa27abc458a1",
+      "sha256LF": "7e3ee5664a0f4c8fff6ab3de26b3d8caa6101512ade9e56e14f0fa27abc458a1",
+      "textLF": "-- DESTINO: PG17 local descartável/network-none do Root. Nunca DEV remoto/PROD.\ndo $guard$ begin\n if current_user<>'postgres' or current_database() not like 'fixture_timer_b_%' then raise exception 'fixture_database_owner_required';end if;\n if (select count(*) from pg_roles where rolname in('anon','authenticated','service_role'))<>3\n  or exists(select 1 from pg_roles where rolname='authenticated'and(rolsuper or rolbypassrls))then raise exception 'fixture_roles_required';end if;\nend $guard$;\n-- OPCIONAL DETERMINISMO: não usar nas corridas; 03 restaura o corpo real.\ncreate function public.fixture_now()returns timestamptz language plpgsql volatile as $$begin\n if current_setting('fixture.revoke_timer',true)='true'then perform set_config('fixture.deny_timer','true',true);end if;\n if current_setting('fixture.revoke_pause',true)='true'then perform set_config('fixture.deny_pause','true',true);end if;\n return current_setting('fixture.now')::timestamptz;end$$;\ncreate or replace function public.controlar_timer_recebimento(p_recebimento uuid,p_rodando boolean) returns jsonb\nlanguage plpgsql volatile security invoker set search_path='' set timezone='UTC' as $$\ndeclare r public.recebimentos%rowtype;instante timestamptz;inicio timestamptz;ultima timestamptz;limite timestamptz;fim timestamptz;\n total integer;rodando boolean;expirou boolean:=false;marca timestamptz;resultado jsonb;\nbegin\n if not coalesce(public.is_matic_user(),false) then raise sqlstate 'PT403' using message='acesso_negado';end if;\n select * into r from public.recebimentos where id=p_recebimento for update;\n if not found then raise sqlstate 'PT404' using message='recebimento_ausente';end if;\n if r.status<>'aberto' then raise sqlstate 'PT400' using message='recebimento_fechado';end if;\n if p_rodando is null then raise sqlstate 'PT400' using message='campo_ausente';end if;\n instante:=pg_catalog.date_trunc('milliseconds',public.fixture_now());\n total:=coalesce(r.timer_segundos_totais,0);rodando:=r.timer_rodando;marca:=r.timer_ultima_acao;\n -- Mesmos cálculos de reconciliarInatividade; Date opera em milissegundos.\n if rodando and marca is not null then\n  inicio:=pg_catalog.date_trunc('milliseconds',marca);\n  ultima:=pg_catalog.date_trunc('milliseconds',coalesce(r.ultima_atividade_conferencia,marca));limite:=ultima+interval '5 minutes';\n  if instante>=limite then\n   fim:=greatest(limite,inicio);total:=total+greatest(0,floor(extract(epoch from(fim-inicio))))::integer;\n   rodando:=false;expirou:=true;marca:=fim;\n  end if;\n end if;\n if p_rodando then\n  -- Retomar repetido também inicia novo segmento, conforme helper legado.\n  update public.recebimentos set timer_rodando=true,timer_ultima_acao=instante,ultima_atividade_conferencia=instante,\n   timer_segundos_totais=case when expirou then total else timer_segundos_totais end where id=p_recebimento and status='aberto';\n  if not found then raise sqlstate 'PT503' using message='timer_nao_confirmado';end if;\n  return jsonb_build_object('timer_rodando',true,'timer_segundos_totais',total,'timer_ultima_acao',to_char(instante at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"'));\n end if;\n if not coalesce(rodando,false) then\n  if expirou then\n   update public.recebimentos set timer_rodando=false,timer_segundos_totais=total,timer_ultima_acao=marca where id=p_recebimento and status='aberto';\n   if not found then raise sqlstate 'PT503' using message='timer_nao_confirmado';end if;\n  end if;\n  -- NOOP legítimo tem pai existente/aberto sob lock; preserva os cinco campos.\n  return jsonb_build_object('pausadoAgora',expirou,'timer_rodando',rodando,'timer_segundos_totais',total,\n   'timer_ultima_acao',case when expirou then to_jsonb(to_char(marca at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"')) else to_jsonb(marca) end,'ultimaAtividadeAnterior',r.ultima_atividade_conferencia);\n end if;\n -- new Date(null) no helper legado significa epoch, não relógio/body novo.\n inicio:=coalesce(pg_catalog.date_trunc('milliseconds',marca),'epoch'::timestamptz);\n total:=total+greatest(0,floor(extract(epoch from(instante-inicio))))::integer;\n update public.recebimentos set timer_rodando=false,timer_segundos_totais=total,timer_ultima_acao=instante where id=p_recebimento and status='aberto';\n if not found then raise sqlstate 'PT503' using message='timer_nao_confirmado';end if;\n return jsonb_build_object('timer_rodando',false,'timer_segundos_totais',total,'timer_ultima_acao',to_char(instante at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"'));\nend$$;\n\ncreate or replace function public.revisar_pausa_recebimento(p_recebimento uuid,p_pausa uuid,p_decisao text,p_inicio text,p_fim text) returns jsonb\nlanguage plpgsql volatile security invoker set search_path='' set timezone='UTC' as $$\ndeclare r public.recebimentos%rowtype;p public.recebimento_pausas%rowtype;inicio timestamptz;fim timestamptz;instante timestamptz;\nbegin\n if not coalesce(public.is_matic_user(),false) then raise sqlstate 'PT403' using message='acesso_negado';end if;\n select * into r from public.recebimentos where id=p_recebimento for update;\n if not found then raise sqlstate 'PT404' using message='recebimento_ausente';end if;\n if r.status<>'aberto' then raise sqlstate 'PT400' using message='recebimento_fechado';end if;\n if p_decisao is null or p_decisao not in('trabalhando','pausado','editado') then raise sqlstate 'PT400' using message='decisao_invalida';end if;\n select * into p from public.recebimento_pausas where id=p_pausa and recebimento_id=p_recebimento for update;\n if not found then raise sqlstate 'PT400' using message='pausa_ausente';end if;\n if p_decisao='editado' then\n  if p_inicio is null or p_inicio='' then raise sqlstate 'PT400' using message='inicio_ausente';end if;\n  if p_fim is null or p_fim='' then raise sqlstate 'PT400' using message='fim_ausente';end if;\n  begin\n   if p_inicio!~'^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$' then raise exception 'formato';end if;\n   inicio:=p_inicio::timestamptz;\n  exception when others then raise sqlstate 'PT400' using message='inicio_invalido';end;\n  begin\n   if p_fim!~'^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$' then raise exception 'formato';end if;\n   fim:=p_fim::timestamptz;\n  exception when others then raise sqlstate 'PT400' using message='fim_invalido';end;\n  if fim<=inicio then raise sqlstate 'PT400' using message='ordem_invalida';end if;\n  if inicio<pg_catalog.date_trunc('milliseconds',p.inicio_pausa) or fim>pg_catalog.date_trunc('milliseconds',p.fim_pausa) then raise sqlstate 'PT400' using message='periodo_fora_janela';end if;\n end if;\n instante:=pg_catalog.date_trunc('milliseconds',public.fixture_now());\n update public.recebimento_pausas set status='revisado',decisao=p_decisao,periodo_trabalhado_inicio=inicio,periodo_trabalhado_fim=fim,updated_at=instante\n  where id=p_pausa and recebimento_id=p_recebimento returning * into p;\n if not found then raise sqlstate 'PT503' using message='pausa_nao_confirmada';end if;\n return to_jsonb(p);\nend$$;\nrevoke all on function public.controlar_timer_recebimento(uuid,boolean),public.revisar_pausa_recebimento(uuid,uuid,text,text,text) from public,anon,authenticated,service_role;\ngrant execute on function public.controlar_timer_recebimento(uuid,boolean),public.revisar_pausa_recebimento(uuid,uuid,text,text,text) to authenticated;\n"
+    },
+    "03-restaurar-clock-real.sql": {
+      "sha256Raw": "c3be92dafbe83e41cc0e0c4feafb09b663ef563cc274105c3c164f7fb2df64de",
+      "sha256LF": "c3be92dafbe83e41cc0e0c4feafb09b663ef563cc274105c3c164f7fb2df64de",
+      "textLF": "-- DESTINO: PG17 local descartável/network-none do Root. Nunca DEV remoto/PROD.\ndo $guard$ begin\n if current_user<>'postgres' or current_database() not like 'fixture_timer_b_%' then raise exception 'fixture_database_owner_required';end if;\n if (select count(*) from pg_roles where rolname in('anon','authenticated','service_role'))<>3\n  or exists(select 1 from pg_roles where rolname='authenticated'and(rolsuper or rolbypassrls))then raise exception 'fixture_roles_required';end if;\nend $guard$;\ncreate or replace function public.controlar_timer_recebimento(p_recebimento uuid,p_rodando boolean) returns jsonb\nlanguage plpgsql volatile security invoker set search_path='' set timezone='UTC' as $$\ndeclare r public.recebimentos%rowtype;instante timestamptz;inicio timestamptz;ultima timestamptz;limite timestamptz;fim timestamptz;\n total integer;rodando boolean;expirou boolean:=false;marca timestamptz;resultado jsonb;\nbegin\n if not coalesce(public.is_matic_user(),false) then raise sqlstate 'PT403' using message='acesso_negado';end if;\n select * into r from public.recebimentos where id=p_recebimento for update;\n if not found then raise sqlstate 'PT404' using message='recebimento_ausente';end if;\n if r.status<>'aberto' then raise sqlstate 'PT400' using message='recebimento_fechado';end if;\n if p_rodando is null then raise sqlstate 'PT400' using message='campo_ausente';end if;\n instante:=pg_catalog.date_trunc('milliseconds',pg_catalog.clock_timestamp());\n total:=coalesce(r.timer_segundos_totais,0);rodando:=r.timer_rodando;marca:=r.timer_ultima_acao;\n -- Mesmos cálculos de reconciliarInatividade; Date opera em milissegundos.\n if rodando and marca is not null then\n  inicio:=pg_catalog.date_trunc('milliseconds',marca);\n  ultima:=pg_catalog.date_trunc('milliseconds',coalesce(r.ultima_atividade_conferencia,marca));limite:=ultima+interval '5 minutes';\n  if instante>=limite then\n   fim:=greatest(limite,inicio);total:=total+greatest(0,floor(extract(epoch from(fim-inicio))))::integer;\n   rodando:=false;expirou:=true;marca:=fim;\n  end if;\n end if;\n if p_rodando then\n  -- Retomar repetido também inicia novo segmento, conforme helper legado.\n  update public.recebimentos set timer_rodando=true,timer_ultima_acao=instante,ultima_atividade_conferencia=instante,\n   timer_segundos_totais=case when expirou then total else timer_segundos_totais end where id=p_recebimento and status='aberto';\n  if not found then raise sqlstate 'PT503' using message='timer_nao_confirmado';end if;\n  return jsonb_build_object('timer_rodando',true,'timer_segundos_totais',total,'timer_ultima_acao',to_char(instante at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"'));\n end if;\n if not coalesce(rodando,false) then\n  if expirou then\n   update public.recebimentos set timer_rodando=false,timer_segundos_totais=total,timer_ultima_acao=marca where id=p_recebimento and status='aberto';\n   if not found then raise sqlstate 'PT503' using message='timer_nao_confirmado';end if;\n  end if;\n  -- NOOP legítimo tem pai existente/aberto sob lock; preserva os cinco campos.\n  return jsonb_build_object('pausadoAgora',expirou,'timer_rodando',rodando,'timer_segundos_totais',total,\n   'timer_ultima_acao',case when expirou then to_jsonb(to_char(marca at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"')) else to_jsonb(marca) end,'ultimaAtividadeAnterior',r.ultima_atividade_conferencia);\n end if;\n -- new Date(null) no helper legado significa epoch, não relógio/body novo.\n inicio:=coalesce(pg_catalog.date_trunc('milliseconds',marca),'epoch'::timestamptz);\n total:=total+greatest(0,floor(extract(epoch from(instante-inicio))))::integer;\n update public.recebimentos set timer_rodando=false,timer_segundos_totais=total,timer_ultima_acao=instante where id=p_recebimento and status='aberto';\n if not found then raise sqlstate 'PT503' using message='timer_nao_confirmado';end if;\n return jsonb_build_object('timer_rodando',false,'timer_segundos_totais',total,'timer_ultima_acao',to_char(instante at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"'));\nend$$;\n\ncreate or replace function public.revisar_pausa_recebimento(p_recebimento uuid,p_pausa uuid,p_decisao text,p_inicio text,p_fim text) returns jsonb\nlanguage plpgsql volatile security invoker set search_path='' set timezone='UTC' as $$\ndeclare r public.recebimentos%rowtype;p public.recebimento_pausas%rowtype;inicio timestamptz;fim timestamptz;instante timestamptz;\nbegin\n if not coalesce(public.is_matic_user(),false) then raise sqlstate 'PT403' using message='acesso_negado';end if;\n select * into r from public.recebimentos where id=p_recebimento for update;\n if not found then raise sqlstate 'PT404' using message='recebimento_ausente';end if;\n if r.status<>'aberto' then raise sqlstate 'PT400' using message='recebimento_fechado';end if;\n if p_decisao is null or p_decisao not in('trabalhando','pausado','editado') then raise sqlstate 'PT400' using message='decisao_invalida';end if;\n select * into p from public.recebimento_pausas where id=p_pausa and recebimento_id=p_recebimento for update;\n if not found then raise sqlstate 'PT400' using message='pausa_ausente';end if;\n if p_decisao='editado' then\n  if p_inicio is null or p_inicio='' then raise sqlstate 'PT400' using message='inicio_ausente';end if;\n  if p_fim is null or p_fim='' then raise sqlstate 'PT400' using message='fim_ausente';end if;\n  begin\n   if p_inicio!~'^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$' then raise exception 'formato';end if;\n   inicio:=p_inicio::timestamptz;\n  exception when others then raise sqlstate 'PT400' using message='inicio_invalido';end;\n  begin\n   if p_fim!~'^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$' then raise exception 'formato';end if;\n   fim:=p_fim::timestamptz;\n  exception when others then raise sqlstate 'PT400' using message='fim_invalido';end;\n  if fim<=inicio then raise sqlstate 'PT400' using message='ordem_invalida';end if;\n  if inicio<pg_catalog.date_trunc('milliseconds',p.inicio_pausa) or fim>pg_catalog.date_trunc('milliseconds',p.fim_pausa) then raise sqlstate 'PT400' using message='periodo_fora_janela';end if;\n end if;\n instante:=pg_catalog.date_trunc('milliseconds',pg_catalog.clock_timestamp());\n update public.recebimento_pausas set status='revisado',decisao=p_decisao,periodo_trabalhado_inicio=inicio,periodo_trabalhado_fim=fim,updated_at=instante\n  where id=p_pausa and recebimento_id=p_recebimento returning * into p;\n if not found then raise sqlstate 'PT503' using message='pausa_nao_confirmada';end if;\n return to_jsonb(p);\nend$$;\nrevoke all on function public.controlar_timer_recebimento(uuid,boolean),public.revisar_pausa_recebimento(uuid,uuid,text,text,text) from public,anon,authenticated,service_role;\ngrant execute on function public.controlar_timer_recebimento(uuid,boolean),public.revisar_pausa_recebimento(uuid,uuid,text,text,text) to authenticated;\n\n-- DESTINO: PG17 local descartável/network-none do Root. Nunca DEV remoto/PROD.\ndo $guard$ begin\n if current_user<>'postgres' or current_database() not like 'fixture_timer_b_%' then raise exception 'fixture_database_owner_required';end if;\n if (select count(*) from pg_roles where rolname in('anon','authenticated','service_role'))<>3\n  or exists(select 1 from pg_roles where rolname='authenticated'and(rolsuper or rolbypassrls))then raise exception 'fixture_roles_required';end if;\nend $guard$;\ndo $clock$ begin\n if (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.controlar_timer_recebimento(uuid,boolean)'::regprocedure) is distinct from 'f73c751707816cd5b9b1348a2aab5d35'\n or (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.revisar_pausa_recebimento(uuid,uuid,text,text,text)'::regprocedure) is distinct from 'ebc28c71d45fc065b11aa0b1de40a8d1'then raise exception 'original_git_bodies_required_no_clock_shadow';end if;\nend $clock$;\n"
+    },
+    "04-reset-e-baseline.sql": {
+      "sha256Raw": "3409e496b2ca0f77a9d6f274041062f893d55bef568979c3bd94147bacdb726b",
+      "sha256LF": "3409e496b2ca0f77a9d6f274041062f893d55bef568979c3bd94147bacdb726b",
+      "textLF": "-- DESTINO: PG17 local descartável/network-none do Root. Nunca DEV remoto/PROD.\ndo $guard$ begin\n if current_user<>'postgres' or current_database() not like 'fixture_timer_b_%' then raise exception 'fixture_database_owner_required';end if;\n if (select count(*) from pg_roles where rolname in('anon','authenticated','service_role'))<>3\n  or exists(select 1 from pg_roles where rolname='authenticated'and(rolsuper or rolbypassrls))then raise exception 'fixture_roles_required';end if;\nend $guard$;\ndo $clock$ begin\n if (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.controlar_timer_recebimento(uuid,boolean)'::regprocedure) is distinct from 'f73c751707816cd5b9b1348a2aab5d35'\n or (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.revisar_pausa_recebimento(uuid,uuid,text,text,text)'::regprocedure) is distinct from 'ebc28c71d45fc065b11aa0b1de40a8d1'then raise exception 'original_git_bodies_required_no_clock_shadow';end if;\nend $clock$;\nbegin;\n with n as(select date_trunc('milliseconds',clock_timestamp())t)update public.recebimentos set status='aberto',timer_rodando=false,timer_segundos_totais=17,timer_ultima_acao=n.t-interval '2 minutes',ultima_atividade_conferencia=n.t-interval '1 minute'from n where id='00000000-0000-4000-8000-000000000001';\n update public.recebimento_pausas set status='pendente',decisao=null,periodo_trabalhado_inicio=null,periodo_trabalhado_fim=null where id='00000000-0000-4000-8000-000000000002'and recebimento_id='00000000-0000-4000-8000-000000000001';\n commit;\n select jsonb_build_object('kind','baseline_own','parent',(select to_jsonb(r)from public.recebimentos r where id='00000000-0000-4000-8000-000000000001'),'pause',(select to_jsonb(p)from public.recebimento_pausas p where id='00000000-0000-4000-8000-000000000002'));\n"
+    },
+    "10-controle-primeiro-A.sql": {
+      "sha256Raw": "f3cabf576829caf5d32d21b00fb34c4b14a1b0977603d1ef44b696f5f15b4815",
+      "sha256LF": "f3cabf576829caf5d32d21b00fb34c4b14a1b0977603d1ef44b696f5f15b4815",
+      "textLF": "-- DESTINO: PG17 local descartável/network-none do Root. Nunca DEV remoto/PROD.\ndo $guard$ begin\n if current_user<>'postgres' or current_database() not like 'fixture_timer_b_%' then raise exception 'fixture_database_owner_required';end if;\n if (select count(*) from pg_roles where rolname in('anon','authenticated','service_role'))<>3\n  or exists(select 1 from pg_roles where rolname='authenticated'and(rolsuper or rolbypassrls))then raise exception 'fixture_roles_required';end if;\nend $guard$;\ndo $clock$ begin\n if (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.controlar_timer_recebimento(uuid,boolean)'::regprocedure) is distinct from 'f73c751707816cd5b9b1348a2aab5d35'\n or (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.revisar_pausa_recebimento(uuid,uuid,text,text,text)'::regprocedure) is distinct from 'ebc28c71d45fc065b11aa0b1de40a8d1'then raise exception 'original_git_bodies_required_no_clock_shadow';end if;\nend $clock$;\nbegin;set local lock_timeout='8s';set local statement_timeout='30s';set local role authenticated;\ndo $control$declare started timestamptz:=clock_timestamp();finished timestamptz;v jsonb;code text:='OK';reason text;begin\n if current_user<>'authenticated'then raise exception 'caller_role_wrong';end if;\n begin\n  v:=public.controlar_timer_recebimento('00000000-0000-4000-8000-000000000001',true);\n exception when sqlstate 'PT400' then code:=sqlstate;get stacked diagnostics reason=message_text;\n end;\n finished:=clock_timestamp();\n if code is distinct from 'OK'then raise exception 'unexpected_control_outcome';end if;\n \n raise notice '%',jsonb_build_object('kind','timer_control','caller',current_user,'pid',pg_backend_pid(),'started',started,'finished',finished,'code',code,'http_equivalent',case when code='OK'then 200 else 400 end);\nend $control$;\nreset role;\ndo $observe$declare i integer;blocked integer[];begin\n for i in 1..6 loop\n  perform pg_sleep(0.5);\n  select coalesce(array_agg(pid order by pid),'{}'::integer[])into blocked from pg_stat_activity where datname=current_database()and pg_backend_pid()=any(pg_blocking_pids(pid));\n  raise notice '%',jsonb_build_object('kind','own_parent_lock_observation','holder_pid',pg_backend_pid(),'blocked_pids',blocked,'at',clock_timestamp());\n end loop;\nend $observe$;\ncommit;\n"
+    },
+    "11-fechar-concorrente-B.sql": {
+      "sha256Raw": "71792dac59bfff8dd3d37f747663c8dc2d6477a53411c2c48894ef6072ced989",
+      "sha256LF": "71792dac59bfff8dd3d37f747663c8dc2d6477a53411c2c48894ef6072ced989",
+      "textLF": "-- DESTINO: PG17 local descartável/network-none do Root. Nunca DEV remoto/PROD.\ndo $guard$ begin\n if current_user<>'postgres' or current_database() not like 'fixture_timer_b_%' then raise exception 'fixture_database_owner_required';end if;\n if (select count(*) from pg_roles where rolname in('anon','authenticated','service_role'))<>3\n  or exists(select 1 from pg_roles where rolname='authenticated'and(rolsuper or rolbypassrls))then raise exception 'fixture_roles_required';end if;\nend $guard$;\ndo $clock$ begin\n if (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.controlar_timer_recebimento(uuid,boolean)'::regprocedure) is distinct from 'f73c751707816cd5b9b1348a2aab5d35'\n or (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.revisar_pausa_recebimento(uuid,uuid,text,text,text)'::regprocedure) is distinct from 'ebc28c71d45fc065b11aa0b1de40a8d1'then raise exception 'original_git_bodies_required_no_clock_shadow';end if;\nend $clock$;\nbegin;set local lock_timeout='8s';set local statement_timeout='30s';set local role authenticated;\n-- Modelo de fechamento SOMENTE status+timer false. NÃO é finalização/Snapshot conjunto.\ndo $close$declare started timestamptz:=clock_timestamp();n bigint;begin\n if current_user<>'authenticated'then raise exception 'caller_role_wrong';end if;\n update public.recebimentos set status='fechado',timer_rodando=false where id='00000000-0000-4000-8000-000000000001'and status='aberto';get diagnostics n=row_count;\n if n<>1 then raise exception 'fixture_close_row_missing';end if;\n raise notice '%',jsonb_build_object('kind','parent_close_model','pid',pg_backend_pid(),'started',started,'finished',clock_timestamp(),'rows',n);\nend $close$;\ncommit;\n"
+    },
+    "15-verificar.sql": {
+      "sha256Raw": "d0390a589de9740a54534163e1a648e208af0b38827bc3d7b122c9512c76ae88",
+      "sha256LF": "d0390a589de9740a54534163e1a648e208af0b38827bc3d7b122c9512c76ae88",
+      "textLF": "-- DESTINO: PG17 local descartável/network-none do Root. Nunca DEV remoto/PROD.\ndo $guard$ begin\n if current_user<>'postgres' or current_database() not like 'fixture_timer_b_%' then raise exception 'fixture_database_owner_required';end if;\n if (select count(*) from pg_roles where rolname in('anon','authenticated','service_role'))<>3\n  or exists(select 1 from pg_roles where rolname='authenticated'and(rolsuper or rolbypassrls))then raise exception 'fixture_roles_required';end if;\nend $guard$;\ndo $clock$ begin\n if (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.controlar_timer_recebimento(uuid,boolean)'::regprocedure) is distinct from 'f73c751707816cd5b9b1348a2aab5d35'\n or (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.revisar_pausa_recebimento(uuid,uuid,text,text,text)'::regprocedure) is distinct from 'ebc28c71d45fc065b11aa0b1de40a8d1'then raise exception 'original_git_bodies_required_no_clock_shadow';end if;\nend $clock$;\ndo $verify$begin\n if (select status from public.recebimentos where id='00000000-0000-4000-8000-000000000001')is distinct from 'fechado'then raise exception 'parent_not_closed';end if;\n \n end $verify$;select jsonb_build_object('kind','timer_control_then_close_verified','parent_closed',true);\n"
+    },
+    "20-fechar-primeiro-A.sql": {
+      "sha256Raw": "0c78b9ab0cb99df0910f9af838feebb9db178dfc3416be9761b40e34ef832967",
+      "sha256LF": "0c78b9ab0cb99df0910f9af838feebb9db178dfc3416be9761b40e34ef832967",
+      "textLF": "-- DESTINO: PG17 local descartável/network-none do Root. Nunca DEV remoto/PROD.\ndo $guard$ begin\n if current_user<>'postgres' or current_database() not like 'fixture_timer_b_%' then raise exception 'fixture_database_owner_required';end if;\n if (select count(*) from pg_roles where rolname in('anon','authenticated','service_role'))<>3\n  or exists(select 1 from pg_roles where rolname='authenticated'and(rolsuper or rolbypassrls))then raise exception 'fixture_roles_required';end if;\nend $guard$;\ndo $clock$ begin\n if (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.controlar_timer_recebimento(uuid,boolean)'::regprocedure) is distinct from 'f73c751707816cd5b9b1348a2aab5d35'\n or (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.revisar_pausa_recebimento(uuid,uuid,text,text,text)'::regprocedure) is distinct from 'ebc28c71d45fc065b11aa0b1de40a8d1'then raise exception 'original_git_bodies_required_no_clock_shadow';end if;\nend $clock$;\nbegin;set local lock_timeout='8s';set local statement_timeout='30s';set local role authenticated;\n-- Modelo de fechamento SOMENTE status+timer false. NÃO é finalização/Snapshot conjunto.\ndo $close$declare started timestamptz:=clock_timestamp();n bigint;begin\n if current_user<>'authenticated'then raise exception 'caller_role_wrong';end if;\n update public.recebimentos set status='fechado',timer_rodando=false where id='00000000-0000-4000-8000-000000000001'and status='aberto';get diagnostics n=row_count;\n if n<>1 then raise exception 'fixture_close_row_missing';end if;\n raise notice '%',jsonb_build_object('kind','parent_close_model','pid',pg_backend_pid(),'started',started,'finished',clock_timestamp(),'rows',n);\nend $close$;\nreset role;\ndo $observe$declare i integer;blocked integer[];begin\n for i in 1..6 loop\n  perform pg_sleep(0.5);\n  select coalesce(array_agg(pid order by pid),'{}'::integer[])into blocked from pg_stat_activity where datname=current_database()and pg_backend_pid()=any(pg_blocking_pids(pid));\n  raise notice '%',jsonb_build_object('kind','own_parent_lock_observation','holder_pid',pg_backend_pid(),'blocked_pids',blocked,'at',clock_timestamp());\n end loop;\nend $observe$;\ncommit;\n"
+    },
+    "21-controle-concorrente-B.sql": {
+      "sha256Raw": "4f308fe72645e9ef7d30a4bf0ca2cfe3a1cb2cb46b9f33793ef014060dfeeb83",
+      "sha256LF": "4f308fe72645e9ef7d30a4bf0ca2cfe3a1cb2cb46b9f33793ef014060dfeeb83",
+      "textLF": "-- DESTINO: PG17 local descartável/network-none do Root. Nunca DEV remoto/PROD.\ndo $guard$ begin\n if current_user<>'postgres' or current_database() not like 'fixture_timer_b_%' then raise exception 'fixture_database_owner_required';end if;\n if (select count(*) from pg_roles where rolname in('anon','authenticated','service_role'))<>3\n  or exists(select 1 from pg_roles where rolname='authenticated'and(rolsuper or rolbypassrls))then raise exception 'fixture_roles_required';end if;\nend $guard$;\ndo $clock$ begin\n if (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.controlar_timer_recebimento(uuid,boolean)'::regprocedure) is distinct from 'f73c751707816cd5b9b1348a2aab5d35'\n or (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.revisar_pausa_recebimento(uuid,uuid,text,text,text)'::regprocedure) is distinct from 'ebc28c71d45fc065b11aa0b1de40a8d1'then raise exception 'original_git_bodies_required_no_clock_shadow';end if;\nend $clock$;\nbegin;set local lock_timeout='8s';set local statement_timeout='30s';set local role authenticated;\ndo $control$declare started timestamptz:=clock_timestamp();finished timestamptz;v jsonb;code text:='OK';reason text;begin\n if current_user<>'authenticated'then raise exception 'caller_role_wrong';end if;\n begin\n  v:=public.controlar_timer_recebimento('00000000-0000-4000-8000-000000000001',true);\n exception when sqlstate 'PT400' then code:=sqlstate;get stacked diagnostics reason=message_text;\n end;\n finished:=clock_timestamp();\n if code is distinct from 'PT400'then raise exception 'unexpected_control_outcome';end if;\n if reason is distinct from 'recebimento_fechado'then raise exception 'wrong_refusal_reason';end if;\n raise notice '%',jsonb_build_object('kind','timer_control','caller',current_user,'pid',pg_backend_pid(),'started',started,'finished',finished,'code',code,'http_equivalent',case when code='OK'then 200 else 400 end);\nend $control$;\ncommit;\n"
+    },
+    "25-verificar.sql": {
+      "sha256Raw": "14333c82d96e7e8166360151fadc3e9f85a4cf7b2dfecda3c11460f1dc9d7585",
+      "sha256LF": "14333c82d96e7e8166360151fadc3e9f85a4cf7b2dfecda3c11460f1dc9d7585",
+      "textLF": "-- DESTINO: PG17 local descartável/network-none do Root. Nunca DEV remoto/PROD.\ndo $guard$ begin\n if current_user<>'postgres' or current_database() not like 'fixture_timer_b_%' then raise exception 'fixture_database_owner_required';end if;\n if (select count(*) from pg_roles where rolname in('anon','authenticated','service_role'))<>3\n  or exists(select 1 from pg_roles where rolname='authenticated'and(rolsuper or rolbypassrls))then raise exception 'fixture_roles_required';end if;\nend $guard$;\ndo $clock$ begin\n if (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.controlar_timer_recebimento(uuid,boolean)'::regprocedure) is distinct from 'f73c751707816cd5b9b1348a2aab5d35'\n or (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.revisar_pausa_recebimento(uuid,uuid,text,text,text)'::regprocedure) is distinct from 'ebc28c71d45fc065b11aa0b1de40a8d1'then raise exception 'original_git_bodies_required_no_clock_shadow';end if;\nend $clock$;\ndo $verify$begin\n if (select status from public.recebimentos where id='00000000-0000-4000-8000-000000000001')is distinct from 'fechado'then raise exception 'parent_not_closed';end if;\n if (select status from public.recebimento_pausas where id='00000000-0000-4000-8000-000000000002')is distinct from 'pendente'then raise exception 'refused_pause_changed';end if;\n end $verify$;select jsonb_build_object('kind','timer_close_then_refused_verified','parent_closed',true);\n"
+    },
+    "30-controle-primeiro-A.sql": {
+      "sha256Raw": "4ac2a393d72b45d412eac2ff7896d41360a2ea94d7a855c39ffc1ea9ee9c6a71",
+      "sha256LF": "4ac2a393d72b45d412eac2ff7896d41360a2ea94d7a855c39ffc1ea9ee9c6a71",
+      "textLF": "-- DESTINO: PG17 local descartável/network-none do Root. Nunca DEV remoto/PROD.\ndo $guard$ begin\n if current_user<>'postgres' or current_database() not like 'fixture_timer_b_%' then raise exception 'fixture_database_owner_required';end if;\n if (select count(*) from pg_roles where rolname in('anon','authenticated','service_role'))<>3\n  or exists(select 1 from pg_roles where rolname='authenticated'and(rolsuper or rolbypassrls))then raise exception 'fixture_roles_required';end if;\nend $guard$;\ndo $clock$ begin\n if (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.controlar_timer_recebimento(uuid,boolean)'::regprocedure) is distinct from 'f73c751707816cd5b9b1348a2aab5d35'\n or (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.revisar_pausa_recebimento(uuid,uuid,text,text,text)'::regprocedure) is distinct from 'ebc28c71d45fc065b11aa0b1de40a8d1'then raise exception 'original_git_bodies_required_no_clock_shadow';end if;\nend $clock$;\nbegin;set local lock_timeout='8s';set local statement_timeout='30s';set local role authenticated;\ndo $control$declare started timestamptz:=clock_timestamp();finished timestamptz;v jsonb;code text:='OK';reason text;begin\n if current_user<>'authenticated'then raise exception 'caller_role_wrong';end if;\n begin\n  v:=public.revisar_pausa_recebimento('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002','trabalhando',null,null);\n exception when sqlstate 'PT400' then code:=sqlstate;get stacked diagnostics reason=message_text;\n end;\n finished:=clock_timestamp();\n if code is distinct from 'OK'then raise exception 'unexpected_control_outcome';end if;\n \n raise notice '%',jsonb_build_object('kind','pause_control','caller',current_user,'pid',pg_backend_pid(),'started',started,'finished',finished,'code',code,'http_equivalent',case when code='OK'then 200 else 400 end);\nend $control$;\nreset role;\ndo $observe$declare i integer;blocked integer[];begin\n for i in 1..6 loop\n  perform pg_sleep(0.5);\n  select coalesce(array_agg(pid order by pid),'{}'::integer[])into blocked from pg_stat_activity where datname=current_database()and pg_backend_pid()=any(pg_blocking_pids(pid));\n  raise notice '%',jsonb_build_object('kind','own_parent_lock_observation','holder_pid',pg_backend_pid(),'blocked_pids',blocked,'at',clock_timestamp());\n end loop;\nend $observe$;\ncommit;\n"
+    },
+    "31-fechar-concorrente-B.sql": {
+      "sha256Raw": "71792dac59bfff8dd3d37f747663c8dc2d6477a53411c2c48894ef6072ced989",
+      "sha256LF": "71792dac59bfff8dd3d37f747663c8dc2d6477a53411c2c48894ef6072ced989",
+      "textLF": "-- DESTINO: PG17 local descartável/network-none do Root. Nunca DEV remoto/PROD.\ndo $guard$ begin\n if current_user<>'postgres' or current_database() not like 'fixture_timer_b_%' then raise exception 'fixture_database_owner_required';end if;\n if (select count(*) from pg_roles where rolname in('anon','authenticated','service_role'))<>3\n  or exists(select 1 from pg_roles where rolname='authenticated'and(rolsuper or rolbypassrls))then raise exception 'fixture_roles_required';end if;\nend $guard$;\ndo $clock$ begin\n if (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.controlar_timer_recebimento(uuid,boolean)'::regprocedure) is distinct from 'f73c751707816cd5b9b1348a2aab5d35'\n or (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.revisar_pausa_recebimento(uuid,uuid,text,text,text)'::regprocedure) is distinct from 'ebc28c71d45fc065b11aa0b1de40a8d1'then raise exception 'original_git_bodies_required_no_clock_shadow';end if;\nend $clock$;\nbegin;set local lock_timeout='8s';set local statement_timeout='30s';set local role authenticated;\n-- Modelo de fechamento SOMENTE status+timer false. NÃO é finalização/Snapshot conjunto.\ndo $close$declare started timestamptz:=clock_timestamp();n bigint;begin\n if current_user<>'authenticated'then raise exception 'caller_role_wrong';end if;\n update public.recebimentos set status='fechado',timer_rodando=false where id='00000000-0000-4000-8000-000000000001'and status='aberto';get diagnostics n=row_count;\n if n<>1 then raise exception 'fixture_close_row_missing';end if;\n raise notice '%',jsonb_build_object('kind','parent_close_model','pid',pg_backend_pid(),'started',started,'finished',clock_timestamp(),'rows',n);\nend $close$;\ncommit;\n"
+    },
+    "35-verificar.sql": {
+      "sha256Raw": "e0cc3088f7979656dd992732e910d5ef2a65699f69be67c349661bffb5f2bff0",
+      "sha256LF": "e0cc3088f7979656dd992732e910d5ef2a65699f69be67c349661bffb5f2bff0",
+      "textLF": "-- DESTINO: PG17 local descartável/network-none do Root. Nunca DEV remoto/PROD.\ndo $guard$ begin\n if current_user<>'postgres' or current_database() not like 'fixture_timer_b_%' then raise exception 'fixture_database_owner_required';end if;\n if (select count(*) from pg_roles where rolname in('anon','authenticated','service_role'))<>3\n  or exists(select 1 from pg_roles where rolname='authenticated'and(rolsuper or rolbypassrls))then raise exception 'fixture_roles_required';end if;\nend $guard$;\ndo $clock$ begin\n if (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.controlar_timer_recebimento(uuid,boolean)'::regprocedure) is distinct from 'f73c751707816cd5b9b1348a2aab5d35'\n or (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.revisar_pausa_recebimento(uuid,uuid,text,text,text)'::regprocedure) is distinct from 'ebc28c71d45fc065b11aa0b1de40a8d1'then raise exception 'original_git_bodies_required_no_clock_shadow';end if;\nend $clock$;\ndo $verify$begin\n if (select status from public.recebimentos where id='00000000-0000-4000-8000-000000000001')is distinct from 'fechado'then raise exception 'parent_not_closed';end if;\n if (select decisao from public.recebimento_pausas where id='00000000-0000-4000-8000-000000000002')is distinct from 'trabalhando'then raise exception 'accepted_pause_missing';end if;\n end $verify$;select jsonb_build_object('kind','pause_control_then_close_verified','parent_closed',true);\n"
+    },
+    "40-fechar-primeiro-A.sql": {
+      "sha256Raw": "0c78b9ab0cb99df0910f9af838feebb9db178dfc3416be9761b40e34ef832967",
+      "sha256LF": "0c78b9ab0cb99df0910f9af838feebb9db178dfc3416be9761b40e34ef832967",
+      "textLF": "-- DESTINO: PG17 local descartável/network-none do Root. Nunca DEV remoto/PROD.\ndo $guard$ begin\n if current_user<>'postgres' or current_database() not like 'fixture_timer_b_%' then raise exception 'fixture_database_owner_required';end if;\n if (select count(*) from pg_roles where rolname in('anon','authenticated','service_role'))<>3\n  or exists(select 1 from pg_roles where rolname='authenticated'and(rolsuper or rolbypassrls))then raise exception 'fixture_roles_required';end if;\nend $guard$;\ndo $clock$ begin\n if (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.controlar_timer_recebimento(uuid,boolean)'::regprocedure) is distinct from 'f73c751707816cd5b9b1348a2aab5d35'\n or (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.revisar_pausa_recebimento(uuid,uuid,text,text,text)'::regprocedure) is distinct from 'ebc28c71d45fc065b11aa0b1de40a8d1'then raise exception 'original_git_bodies_required_no_clock_shadow';end if;\nend $clock$;\nbegin;set local lock_timeout='8s';set local statement_timeout='30s';set local role authenticated;\n-- Modelo de fechamento SOMENTE status+timer false. NÃO é finalização/Snapshot conjunto.\ndo $close$declare started timestamptz:=clock_timestamp();n bigint;begin\n if current_user<>'authenticated'then raise exception 'caller_role_wrong';end if;\n update public.recebimentos set status='fechado',timer_rodando=false where id='00000000-0000-4000-8000-000000000001'and status='aberto';get diagnostics n=row_count;\n if n<>1 then raise exception 'fixture_close_row_missing';end if;\n raise notice '%',jsonb_build_object('kind','parent_close_model','pid',pg_backend_pid(),'started',started,'finished',clock_timestamp(),'rows',n);\nend $close$;\nreset role;\ndo $observe$declare i integer;blocked integer[];begin\n for i in 1..6 loop\n  perform pg_sleep(0.5);\n  select coalesce(array_agg(pid order by pid),'{}'::integer[])into blocked from pg_stat_activity where datname=current_database()and pg_backend_pid()=any(pg_blocking_pids(pid));\n  raise notice '%',jsonb_build_object('kind','own_parent_lock_observation','holder_pid',pg_backend_pid(),'blocked_pids',blocked,'at',clock_timestamp());\n end loop;\nend $observe$;\ncommit;\n"
+    },
+    "41-controle-concorrente-B.sql": {
+      "sha256Raw": "c4a27d28a64e4bd4e4fcd2b3daeeaf714c78f3de8a960c655597c308c5af05da",
+      "sha256LF": "c4a27d28a64e4bd4e4fcd2b3daeeaf714c78f3de8a960c655597c308c5af05da",
+      "textLF": "-- DESTINO: PG17 local descartável/network-none do Root. Nunca DEV remoto/PROD.\ndo $guard$ begin\n if current_user<>'postgres' or current_database() not like 'fixture_timer_b_%' then raise exception 'fixture_database_owner_required';end if;\n if (select count(*) from pg_roles where rolname in('anon','authenticated','service_role'))<>3\n  or exists(select 1 from pg_roles where rolname='authenticated'and(rolsuper or rolbypassrls))then raise exception 'fixture_roles_required';end if;\nend $guard$;\ndo $clock$ begin\n if (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.controlar_timer_recebimento(uuid,boolean)'::regprocedure) is distinct from 'f73c751707816cd5b9b1348a2aab5d35'\n or (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.revisar_pausa_recebimento(uuid,uuid,text,text,text)'::regprocedure) is distinct from 'ebc28c71d45fc065b11aa0b1de40a8d1'then raise exception 'original_git_bodies_required_no_clock_shadow';end if;\nend $clock$;\nbegin;set local lock_timeout='8s';set local statement_timeout='30s';set local role authenticated;\ndo $control$declare started timestamptz:=clock_timestamp();finished timestamptz;v jsonb;code text:='OK';reason text;begin\n if current_user<>'authenticated'then raise exception 'caller_role_wrong';end if;\n begin\n  v:=public.revisar_pausa_recebimento('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002','trabalhando',null,null);\n exception when sqlstate 'PT400' then code:=sqlstate;get stacked diagnostics reason=message_text;\n end;\n finished:=clock_timestamp();\n if code is distinct from 'PT400'then raise exception 'unexpected_control_outcome';end if;\n if reason is distinct from 'recebimento_fechado'then raise exception 'wrong_refusal_reason';end if;\n raise notice '%',jsonb_build_object('kind','pause_control','caller',current_user,'pid',pg_backend_pid(),'started',started,'finished',finished,'code',code,'http_equivalent',case when code='OK'then 200 else 400 end);\nend $control$;\ncommit;\n"
+    },
+    "45-verificar.sql": {
+      "sha256Raw": "6a26c00543ff515c20a1276b17736d788b8cead24f1c4b562f362a7ce37af938",
+      "sha256LF": "6a26c00543ff515c20a1276b17736d788b8cead24f1c4b562f362a7ce37af938",
+      "textLF": "-- DESTINO: PG17 local descartável/network-none do Root. Nunca DEV remoto/PROD.\ndo $guard$ begin\n if current_user<>'postgres' or current_database() not like 'fixture_timer_b_%' then raise exception 'fixture_database_owner_required';end if;\n if (select count(*) from pg_roles where rolname in('anon','authenticated','service_role'))<>3\n  or exists(select 1 from pg_roles where rolname='authenticated'and(rolsuper or rolbypassrls))then raise exception 'fixture_roles_required';end if;\nend $guard$;\ndo $clock$ begin\n if (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.controlar_timer_recebimento(uuid,boolean)'::regprocedure) is distinct from 'f73c751707816cd5b9b1348a2aab5d35'\n or (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.revisar_pausa_recebimento(uuid,uuid,text,text,text)'::regprocedure) is distinct from 'ebc28c71d45fc065b11aa0b1de40a8d1'then raise exception 'original_git_bodies_required_no_clock_shadow';end if;\nend $clock$;\ndo $verify$begin\n if (select status from public.recebimentos where id='00000000-0000-4000-8000-000000000001')is distinct from 'fechado'then raise exception 'parent_not_closed';end if;\n if (select status from public.recebimento_pausas where id='00000000-0000-4000-8000-000000000002')is distinct from 'pendente'then raise exception 'refused_pause_changed';end if;\n end $verify$;select jsonb_build_object('kind','pause_close_then_refused_verified','parent_closed',true);\n"
+    },
+    "70-rollback-sentinela.sql": {
+      "sha256Raw": "e223a6a393ad19bdc68660ba228a70995a7724c24c1bb2f0e6db2a6867179317",
+      "sha256LF": "e223a6a393ad19bdc68660ba228a70995a7724c24c1bb2f0e6db2a6867179317",
+      "textLF": "-- DESTINO: PG17 local descartável/network-none do Root. Nunca DEV remoto/PROD.\ndo $guard$ begin\n if current_user<>'postgres' or current_database() not like 'fixture_timer_b_%' then raise exception 'fixture_database_owner_required';end if;\n if (select count(*) from pg_roles where rolname in('anon','authenticated','service_role'))<>3\n  or exists(select 1 from pg_roles where rolname='authenticated'and(rolsuper or rolbypassrls))then raise exception 'fixture_roles_required';end if;\nend $guard$;\ndo $clock$ begin\n if (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.controlar_timer_recebimento(uuid,boolean)'::regprocedure) is distinct from 'f73c751707816cd5b9b1348a2aab5d35'\n or (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.revisar_pausa_recebimento(uuid,uuid,text,text,text)'::regprocedure) is distinct from 'ebc28c71d45fc065b11aa0b1de40a8d1'then raise exception 'original_git_bodies_required_no_clock_shadow';end if;\nend $clock$;\nbegin;set local lock_timeout='8s';set local statement_timeout='30s';set local role authenticated;\ndo $rollback$declare antes jsonb;depois jsonb;begin\n antes:=jsonb_build_object('parent',(select to_jsonb(r)from public.recebimentos r where id='00000000-0000-4000-8000-000000000001'),'pause',(select to_jsonb(p)from public.recebimento_pausas p where id='00000000-0000-4000-8000-000000000002'));\n begin\n  perform public.controlar_timer_recebimento('00000000-0000-4000-8000-000000000001',true);\n  perform public.revisar_pausa_recebimento('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002','trabalhando',null,null);\n  raise sqlstate 'P0281' using message='fixture_rollback_sentinel';\n exception when sqlstate 'P0281'then null;end;\n depois:=jsonb_build_object('parent',(select to_jsonb(r)from public.recebimentos r where id='00000000-0000-4000-8000-000000000001'),'pause',(select to_jsonb(p)from public.recebimento_pausas p where id='00000000-0000-4000-8000-000000000002'));\n if antes is distinct from depois then raise exception 'rollback_partial';end if;\n raise notice '%',jsonb_build_object('kind','rollback_own_verified','pid',pg_backend_pid(),'unchanged',true);\nend $rollback$;commit;\n"
+    },
+    "99-cleanup-dirigido.sql": {
+      "sha256Raw": "f3903001236b5ed3cb90f6395ab47108b9f4c871d2d33315e08b14c3504274f2",
+      "sha256LF": "f3903001236b5ed3cb90f6395ab47108b9f4c871d2d33315e08b14c3504274f2",
+      "textLF": "-- DESTINO: PG17 local descartável/network-none do Root. Nunca DEV remoto/PROD.\ndo $guard$ begin\n if current_user<>'postgres' or current_database() not like 'fixture_timer_b_%' then raise exception 'fixture_database_owner_required';end if;\n if (select count(*) from pg_roles where rolname in('anon','authenticated','service_role'))<>3\n  or exists(select 1 from pg_roles where rolname='authenticated'and(rolsuper or rolbypassrls))then raise exception 'fixture_roles_required';end if;\nend $guard$;\ndo $clock$ begin\n if (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.controlar_timer_recebimento(uuid,boolean)'::regprocedure) is distinct from 'f73c751707816cd5b9b1348a2aab5d35'\n or (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.revisar_pausa_recebimento(uuid,uuid,text,text,text)'::regprocedure) is distinct from 'ebc28c71d45fc065b11aa0b1de40a8d1'then raise exception 'original_git_bodies_required_no_clock_shadow';end if;\nend $clock$;\nbegin;delete from public.recebimento_pausas where id='00000000-0000-4000-8000-000000000002'and recebimento_id='00000000-0000-4000-8000-000000000001';delete from public.recebimentos where id in('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000003');commit;\n select jsonb_build_object('kind','cleanup_own','parent',(select count(*)from public.recebimentos where id in('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000003')),'pause',(select count(*)from public.recebimento_pausas where id='00000000-0000-4000-8000-000000000002'));\n"
+    },
+    "extrair.mjs": {
+      "sha256Raw": "85dc8c6d8902bea1e62de185052506133c6a4d0d85630f68e5af37bdfd05714c",
+      "sha256LF": "09d1d33d9e14a304a2bed17d9db9c2019cba5ab8a0ba52d2ca1fa443f56a70af",
+      "textLF": "// Somente geração local de artefatos. Nunca abre conexão/containers/Auth.\nimport fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {execFileSync}from'node:child_process';import ts from 'typescript';\nconst root=process.cwd(),out=path.join(root,'node_modules/.cache/timer-b-native'),ref='4422de003d17bc2374d0d9711efa690ce478815c';\nconst sourceTest='src/lib/recebimento/controles-timer-pausa-sql.test.ts',sourceSQL='supabase/migrations/20261210191534_controles_timer_pausas_recebimento_transacionais.sql';\nconst git=p=>execFileSync('git',['show',ref+':'+p],{cwd:root}),sha=v=>crypto.createHash('sha256').update(v).digest('hex'),md5=v=>crypto.createHash('md5').update(v).digest('hex');\nconst test=git(sourceTest).toString('utf8'),sql=git(sourceSQL).toString('utf8'),id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0'),rId=id(1),pId=id(2);let literal;\nconst ast=ts.createSourceFile(sourceTest,test,ts.ScriptTarget.Latest,true);function visit(n){if(ts.isTemplateExpression(n)&&n.getText(ast).includes('create role anon;create role authenticated;create role service_role;'))literal=n.getText(ast);ts.forEachChild(n,visit)}visit(ast);if(!literal)throw Error('fixture literal absent');\nconst resolved=new Function('rId','pId','id','return '+literal)(rId,pId,id),roles='create role anon;create role authenticated;create role service_role;';if(resolved.split(roles).length!==2)throw Error('role patch mismatch');\nconst fixture=resolved.replace(roles,'-- PATCH LOCAL EXPLÍCITO: três roles preexistentes, sem CREATE/ALTER ROLE.');\nconst bodies=[...sql.matchAll(/as \\$\\$([\\s\\S]*?)\\$\\$;/g)].map(x=>x[1]);if(bodies.length!==2)throw Error('function body extraction mismatch');\nconst guard=`-- DESTINO: PG17 local descartável/network-none do Root. Nunca DEV remoto/PROD.\ndo $guard$ begin\n if current_user<>'postgres' or current_database() not like 'fixture_timer_b_%' then raise exception 'fixture_database_owner_required';end if;\n if (select count(*) from pg_roles where rolname in('anon','authenticated','service_role'))<>3\n  or exists(select 1 from pg_roles where rolname='authenticated'and(rolsuper or rolbypassrls))then raise exception 'fixture_roles_required';end if;\nend $guard$;\n`;\nconst realClockGuard=guard+`do $clock$ begin\n if (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.controlar_timer_recebimento(uuid,boolean)'::regprocedure) is distinct from '${md5(bodies[0])}'\n or (select md5(replace(prosrc,chr(13),'')) from pg_proc where oid='public.revisar_pausa_recebimento(uuid,uuid,text,text,text)'::regprocedure) is distinct from '${md5(bodies[1])}'then raise exception 'original_git_bodies_required_no_clock_shadow';end if;\nend $clock$;\n`;\nconst fresh=`do $fresh$begin if to_regclass('public.recebimentos')is not null or to_regclass('public.recebimento_pausas')is not null or to_regprocedure('public.is_matic_user()')is not null then raise exception 'fresh_fixture_database_required';end if;end $fresh$;\n`;\nconst files={};function emit(name,text){fs.writeFileSync(path.join(out,name),text);files[name]={sha256:sha(Buffer.from(text)),bytes:Buffer.byteLength(text)}}\nemit('00-base-fixture.sql',guard+fresh+fixture+'\\n');emit('01-migration-git.sql',sql);\nconst definitions=sql.slice(sql.indexOf('create function public.controlar_timer_recebimento')).replaceAll('create function public.','create or replace function public.');\nconst clockFixture=`-- OPCIONAL DETERMINISMO: não usar nas corridas; 03 restaura o corpo real.\ncreate function public.fixture_now()returns timestamptz language plpgsql volatile as $$begin\n if current_setting('fixture.revoke_timer',true)='true'then perform set_config('fixture.deny_timer','true',true);end if;\n if current_setting('fixture.revoke_pause',true)='true'then perform set_config('fixture.deny_pause','true',true);end if;\n return current_setting('fixture.now')::timestamptz;end$$;\n`;\nemit('02-clock-fixture-EXPLICITO.sql',guard+clockFixture+definitions.replaceAll('pg_catalog.clock_timestamp()','public.fixture_now()'));\nemit('03-restaurar-clock-real.sql',guard+definitions+'\\n'+realClockGuard);\nemit('04-reset-e-baseline.sql',realClockGuard+`begin;\n with n as(select date_trunc('milliseconds',clock_timestamp())t)update public.recebimentos set status='aberto',timer_rodando=false,timer_segundos_totais=17,timer_ultima_acao=n.t-interval '2 minutes',ultima_atividade_conferencia=n.t-interval '1 minute'from n where id='${rId}';\n update public.recebimento_pausas set status='pendente',decisao=null,periodo_trabalhado_inicio=null,periodo_trabalhado_fim=null where id='${pId}'and recebimento_id='${rId}';\n commit;\n select jsonb_build_object('kind','baseline_own','parent',(select to_jsonb(r)from public.recebimentos r where id='${rId}'),'pause',(select to_jsonb(p)from public.recebimento_pausas p where id='${pId}'));\n`);\nconst observe=`reset role;\ndo $observe$declare i integer;blocked integer[];begin\n for i in 1..6 loop\n  perform pg_sleep(0.5);\n  select coalesce(array_agg(pid order by pid),'{}'::integer[])into blocked from pg_stat_activity where datname=current_database()and pg_backend_pid()=any(pg_blocking_pids(pid));\n  raise notice '%',jsonb_build_object('kind','own_parent_lock_observation','holder_pid',pg_backend_pid(),'blocked_pids',blocked,'at',clock_timestamp());\n end loop;\nend $observe$;\n`;\nconst transactionHead=realClockGuard+\"begin;set local lock_timeout='8s';set local statement_timeout='30s';set local role authenticated;\\n\";\nconst control=(kind,expectedFailure)=>`do $control$declare started timestamptz:=clock_timestamp();finished timestamptz;v jsonb;code text:='OK';reason text;begin\n if current_user<>'authenticated'then raise exception 'caller_role_wrong';end if;\n begin\n  v:=public.${kind==='timer'?`controlar_timer_recebimento('${rId}',true)`:`revisar_pausa_recebimento('${rId}','${pId}','trabalhando',null,null)`};\n exception when sqlstate 'PT400' then code:=sqlstate;get stacked diagnostics reason=message_text;\n end;\n finished:=clock_timestamp();\n if code is distinct from '${expectedFailure?'PT400':'OK'}'then raise exception 'unexpected_control_outcome';end if;\n ${expectedFailure?\"if reason is distinct from 'recebimento_fechado'then raise exception 'wrong_refusal_reason';end if;\":''}\n raise notice '%',jsonb_build_object('kind','${kind}_control','caller',current_user,'pid',pg_backend_pid(),'started',started,'finished',finished,'code',code,'http_equivalent',case when code='OK'then 200 else 400 end);\nend $control$;\n`;\nconst close=`-- Modelo de fechamento SOMENTE status+timer false. NÃO é finalização/Snapshot conjunto.\ndo $close$declare started timestamptz:=clock_timestamp();n bigint;begin\n if current_user<>'authenticated'then raise exception 'caller_role_wrong';end if;\n update public.recebimentos set status='fechado',timer_rodando=false where id='${rId}'and status='aberto';get diagnostics n=row_count;\n if n<>1 then raise exception 'fixture_close_row_missing';end if;\n raise notice '%',jsonb_build_object('kind','parent_close_model','pid',pg_backend_pid(),'started',started,'finished',clock_timestamp(),'rows',n);\nend $close$;\n`;\nfor(const[kind,prefix]of[['timer','10'],['pause','30']]){\n emit(prefix+'-controle-primeiro-A.sql',transactionHead+control(kind,false)+observe+'commit;\\n');\n emit(String(Number(prefix)+1)+'-fechar-concorrente-B.sql',transactionHead+close+'commit;\\n');\n emit(String(Number(prefix)+5)+'-verificar.sql',realClockGuard+`do $verify$begin\n if (select status from public.recebimentos where id='${rId}')is distinct from 'fechado'then raise exception 'parent_not_closed';end if;\n ${kind==='pause'?`if (select decisao from public.recebimento_pausas where id='${pId}')is distinct from 'trabalhando'then raise exception 'accepted_pause_missing';end if;`:''}\n end $verify$;select jsonb_build_object('kind','${kind}_control_then_close_verified','parent_closed',true);\n`);\n const p2=Number(prefix)+10;\n emit(p2+'-fechar-primeiro-A.sql',transactionHead+close+observe+'commit;\\n');\n emit((p2+1)+'-controle-concorrente-B.sql',transactionHead+control(kind,true)+'commit;\\n');\n emit((p2+5)+'-verificar.sql',realClockGuard+`do $verify$begin\n if (select status from public.recebimentos where id='${rId}')is distinct from 'fechado'then raise exception 'parent_not_closed';end if;\n if (select status from public.recebimento_pausas where id='${pId}')is distinct from 'pendente'then raise exception 'refused_pause_changed';end if;\n end $verify$;select jsonb_build_object('kind','${kind}_close_then_refused_verified','parent_closed',true);\n`);\n}\nemit('70-rollback-sentinela.sql',transactionHead+`do $rollback$declare antes jsonb;depois jsonb;begin\n antes:=jsonb_build_object('parent',(select to_jsonb(r)from public.recebimentos r where id='${rId}'),'pause',(select to_jsonb(p)from public.recebimento_pausas p where id='${pId}'));\n begin\n  perform public.controlar_timer_recebimento('${rId}',true);\n  perform public.revisar_pausa_recebimento('${rId}','${pId}','trabalhando',null,null);\n  raise sqlstate 'P0281' using message='fixture_rollback_sentinel';\n exception when sqlstate 'P0281'then null;end;\n depois:=jsonb_build_object('parent',(select to_jsonb(r)from public.recebimentos r where id='${rId}'),'pause',(select to_jsonb(p)from public.recebimento_pausas p where id='${pId}'));\n if antes is distinct from depois then raise exception 'rollback_partial';end if;\n raise notice '%',jsonb_build_object('kind','rollback_own_verified','pid',pg_backend_pid(),'unchanged',true);\nend $rollback$;commit;\n`);\nemit('99-cleanup-dirigido.sql',realClockGuard+`begin;delete from public.recebimento_pausas where id='${pId}'and recebimento_id='${rId}';delete from public.recebimentos where id in('${rId}','${id(3)}');commit;\n select jsonb_build_object('kind','cleanup_own','parent',(select count(*)from public.recebimentos where id in('${rId}','${id(3)}')),'pause',(select count(*)from public.recebimento_pausas where id='${pId}'));\n`);\nconst manifest={sourceRef:ref,sourceTest,sourceTestGitSHA:sha(git(sourceTest)),sourceSQL,sourceSQLGitSHA:sha(git(sourceSQL)),fixtureResolvedSHA:sha(resolved),fixturePatchedRoleSHA:sha(fixture),patches:['remove exactly CREATE ROLE3; require existing3/no Auth super or bypass','clock shadowOPTIONAL separate02 replaces exactly2builtin refs;03 restores Git prosrcMD5;everyrace assertsREAL bodies'],files,runOrder:{setup:['00-base-fixture.sql','01-migration-git.sql'],races:[['04-reset-e-baseline.sql','10-controle-primeiro-A.sql + 11-fechar-concorrente-B.sql PARALLEL','15-verificar.sql'],['04-reset-e-baseline.sql','20-fechar-primeiro-A.sql + 21-controle-concorrente-B.sql PARALLEL','25-verificar.sql'],['04-reset-e-baseline.sql','30-controle-primeiro-A.sql + 31-fechar-concorrente-B.sql PARALLEL','35-verificar.sql'],['04-reset-e-baseline.sql','40-fechar-primeiro-A.sql + 41-controle-concorrente-B.sql PARALLEL','45-verificar.sql']],rollback:['04-reset-e-baseline.sql','70-rollback-sentinela.sql'],cleanup:['99-cleanup-dirigido.sql']},limits:['NÃOEXECUTADO NATIVE/Docker/SQL por agente','fixture local PostgreSQL17 comis_matic simulado;NÃOAuthMaticreal','PIDs A/B distintos+blocked_pids contendo exatamente PID B reportado+overlap temporal paraafirmar concorrência','semoverlap→inconclusivo;semretry/mudançademodeloparaforçarpass','fechamentoMODEL2fields nãoéSnapshot/finalizador/CON005global','nãoinstalaAcore/LAB/horário/cron/pollingnemabreoutrasrotas','Rootúnicoexecutor emDBlocalNOVOfixture_timer_b_*;SQLcanonical clock real protegido porMD5']};fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify(manifest,null,2)+'\\n');console.log(JSON.stringify({out,sqlGitSHA:manifest.sourceSQLGitSHA,files:Object.keys(files).length,manifestSHA:sha(fs.readFileSync(path.join(out,'manifest.json')))}));\n"
+    },
+    "manifest.json": {
+      "sha256Raw": "63503527c3324b6864d17be60351a0358254b20cef9d76faea75df419c98dc8a",
+      "sha256LF": "63503527c3324b6864d17be60351a0358254b20cef9d76faea75df419c98dc8a",
+      "textLF": "{\n  \"sourceRef\": \"4422de003d17bc2374d0d9711efa690ce478815c\",\n  \"sourceTest\": \"src/lib/recebimento/controles-timer-pausa-sql.test.ts\",\n  \"sourceTestGitSHA\": \"bd4c8ed5c9c34903cc105e1312d9260f7665de3816f7f485451d2b501f956d67\",\n  \"sourceSQL\": \"supabase/migrations/20261210191534_controles_timer_pausas_recebimento_transacionais.sql\",\n  \"sourceSQLGitSHA\": \"27850a272ac7152c9be20f1134a746e8bf4ea05fe2192ccde8324f9c4538fdf9\",\n  \"fixtureResolvedSHA\": \"adcf590666d119a8d26118d6311581de53051e221e94cf34d0ff0554a43f992e\",\n  \"fixturePatchedRoleSHA\": \"08d7bcb7569eb5bd141ac4eb87b8b28305af72ef4eaa7db0312a1bbf47bc7a7b\",\n  \"patches\": [\n    \"remove exactly CREATE ROLE3; require existing3/no Auth super or bypass\",\n    \"clock shadowOPTIONAL separate02 replaces exactly2builtin refs;03 restores Git prosrcMD5;everyrace assertsREAL bodies\"\n  ],\n  \"files\": {\n    \"00-base-fixture.sql\": {\n      \"sha256\": \"c6fed612cd41e59ce3e87ef164a81e810a57c3166579cdd26f5c842a56186647\",\n      \"bytes\": 3772\n    },\n    \"01-migration-git.sql\": {\n      \"sha256\": \"27850a272ac7152c9be20f1134a746e8bf4ea05fe2192ccde8324f9c4538fdf9\",\n      \"bytes\": 7775\n    },\n    \"02-clock-fixture-EXPLICITO.sql\": {\n      \"sha256\": \"7e3ee5664a0f4c8fff6ab3de26b3d8caa6101512ade9e56e14f0fa27abc458a1\",\n      \"bytes\": 7285\n    },\n    \"03-restaurar-clock-real.sql\": {\n      \"sha256\": \"c3be92dafbe83e41cc0e0c4feafb09b663ef563cc274105c3c164f7fb2df64de\",\n      \"bytes\": 7814\n    },\n    \"04-reset-e-baseline.sql\": {\n      \"sha256\": \"3409e496b2ca0f77a9d6f274041062f893d55bef568979c3bd94147bacdb726b\",\n      \"bytes\": 1803\n    },\n    \"10-controle-primeiro-A.sql\": {\n      \"sha256\": \"f3cabf576829caf5d32d21b00fb34c4b14a1b0977603d1ef44b696f5f15b4815\",\n      \"bytes\": 2308\n    },\n    \"11-fechar-concorrente-B.sql\": {\n      \"sha256\": \"71792dac59bfff8dd3d37f747663c8dc2d6477a53411c2c48894ef6072ced989\",\n      \"bytes\": 1725\n    },\n    \"15-verificar.sql\": {\n      \"sha256\": \"d0390a589de9740a54534163e1a648e208af0b38827bc3d7b122c9512c76ae88\",\n      \"bytes\": 1274\n    },\n    \"20-fechar-primeiro-A.sql\": {\n      \"sha256\": \"0c78b9ab0cb99df0910f9af838feebb9db178dfc3416be9761b40e34ef832967\",\n      \"bytes\": 2193\n    },\n    \"21-controle-concorrente-B.sql\": {\n      \"sha256\": \"4f308fe72645e9ef7d30a4bf0ca2cfe3a1cb2cb46b9f33793ef014060dfeeb83\",\n      \"bytes\": 1942\n    },\n    \"25-verificar.sql\": {\n      \"sha256\": \"14333c82d96e7e8166360151fadc3e9f85a4cf7b2dfecda3c11460f1dc9d7585\",\n      \"bytes\": 1450\n    },\n    \"30-controle-primeiro-A.sql\": {\n      \"sha256\": \"4ac2a393d72b45d412eac2ff7896d41360a2ea94d7a855c39ffc1ea9ee9c6a71\",\n      \"bytes\": 2364\n    },\n    \"31-fechar-concorrente-B.sql\": {\n      \"sha256\": \"71792dac59bfff8dd3d37f747663c8dc2d6477a53411c2c48894ef6072ced989\",\n      \"bytes\": 1725\n    },\n    \"35-verificar.sql\": {\n      \"sha256\": \"e0cc3088f7979656dd992732e910d5ef2a65699f69be67c349661bffb5f2bff0\",\n      \"bytes\": 1455\n    },\n    \"40-fechar-primeiro-A.sql\": {\n      \"sha256\": \"0c78b9ab0cb99df0910f9af838feebb9db178dfc3416be9761b40e34ef832967\",\n      \"bytes\": 2193\n    },\n    \"41-controle-concorrente-B.sql\": {\n      \"sha256\": \"c4a27d28a64e4bd4e4fcd2b3daeeaf714c78f3de8a960c655597c308c5af05da\",\n      \"bytes\": 1998\n    },\n    \"45-verificar.sql\": {\n      \"sha256\": \"6a26c00543ff515c20a1276b17736d788b8cead24f1c4b562f362a7ce37af938\",\n      \"bytes\": 1450\n    },\n    \"70-rollback-sentinela.sql\": {\n      \"sha256\": \"e223a6a393ad19bdc68660ba228a70995a7724c24c1bb2f0e6db2a6867179317\",\n      \"bytes\": 2192\n    },\n    \"99-cleanup-dirigido.sql\": {\n      \"sha256\": \"f3903001236b5ed3cb90f6395ab47108b9f4c871d2d33315e08b14c3504274f2\",\n      \"bytes\": 1558\n    }\n  },\n  \"runOrder\": {\n    \"setup\": [\n      \"00-base-fixture.sql\",\n      \"01-migration-git.sql\"\n    ],\n    \"races\": [\n      [\n        \"04-reset-e-baseline.sql\",\n        \"10-controle-primeiro-A.sql + 11-fechar-concorrente-B.sql PARALLEL\",\n        \"15-verificar.sql\"\n      ],\n      [\n        \"04-reset-e-baseline.sql\",\n        \"20-fechar-primeiro-A.sql + 21-controle-concorrente-B.sql PARALLEL\",\n        \"25-verificar.sql\"\n      ],\n      [\n        \"04-reset-e-baseline.sql\",\n        \"30-controle-primeiro-A.sql + 31-fechar-concorrente-B.sql PARALLEL\",\n        \"35-verificar.sql\"\n      ],\n      [\n        \"04-reset-e-baseline.sql\",\n        \"40-fechar-primeiro-A.sql + 41-controle-concorrente-B.sql PARALLEL\",\n        \"45-verificar.sql\"\n      ]\n    ],\n    \"rollback\": [\n      \"04-reset-e-baseline.sql\",\n      \"70-rollback-sentinela.sql\"\n    ],\n    \"cleanup\": [\n      \"99-cleanup-dirigido.sql\"\n    ]\n  },\n  \"limits\": [\n    \"NÃOEXECUTADO NATIVE/Docker/SQL por agente\",\n    \"fixture local PostgreSQL17 comis_matic simulado;NÃOAuthMaticreal\",\n    \"PIDs A/B distintos+blocked_pids contendo exatamente PID B reportado+overlap temporal paraafirmar concorrência\",\n    \"semoverlap→inconclusivo;semretry/mudançademodeloparaforçarpass\",\n    \"fechamentoMODEL2fields nãoéSnapshot/finalizador/CON005global\",\n    \"nãoinstalaAcore/LAB/horário/cron/pollingnemabreoutrasrotas\",\n    \"Rootúnicoexecutor emDBlocalNOVOfixture_timer_b_*;SQLcanonical clock real protegido porMD5\"\n  ]\n}\n"
+    },
+    "parser-pg17-initial-guard.json": {
+      "sha256Raw": "77fe1ad6a5a79a8b77ba63bb474b8e75b20a78455ffaa682e51ce42fddd088bb",
+      "sha256LF": "77fe1ad6a5a79a8b77ba63bb474b8e75b20a78455ffaa682e51ce42fddd088bb",
+      "textLF": "{\n  \"engine\": \"170005\",\n  \"checks\": [],\n  \"patches\": [\n    \"somente guard current_database esperado postgres noWASM\",\n    \"somente pg_sleep0 noWASM,semconcorrencia\"\n  ],\n  \"nativeExecuted\": false,\n  \"failure\": {\n    \"file\": \"00-base-fixture.sql\",\n    \"code\": \"P0001\",\n    \"message\": \"fixture_database_owner_required\",\n    \"position\": null\n  },\n  \"fail\": 1\n}\n"
+    },
+    "parser-pg17-proof.json": {
+      "sha256Raw": "18fe06e17e9483c69d85d9a94a412061eeace8d5f5fb4de131495bc87962d897",
+      "sha256LF": "18fe06e17e9483c69d85d9a94a412061eeace8d5f5fb4de131495bc87962d897",
+      "textLF": "{\n  \"engine\": \"170005\",\n  \"checks\": [\n    {\n      \"file\": \"00-base-fixture.sql\",\n      \"ok\": true\n    },\n    {\n      \"file\": \"01-migration-git.sql\",\n      \"ok\": true\n    },\n    {\n      \"file\": \"02-clock-fixture-EXPLICITO.sql\",\n      \"ok\": true\n    },\n    {\n      \"file\": \"03-restaurar-clock-real.sql\",\n      \"ok\": true\n    },\n    {\n      \"file\": \"04-reset-e-baseline.sql\",\n      \"ok\": true\n    },\n    {\n      \"file\": \"10-controle-primeiro-A.sql\",\n      \"ok\": true\n    },\n    {\n      \"file\": \"11-fechar-concorrente-B.sql\",\n      \"ok\": true\n    },\n    {\n      \"file\": \"15-verificar.sql\",\n      \"ok\": true\n    },\n    {\n      \"file\": \"04-reset-e-baseline.sql\",\n      \"ok\": true\n    },\n    {\n      \"file\": \"20-fechar-primeiro-A.sql\",\n      \"ok\": true\n    },\n    {\n      \"file\": \"21-controle-concorrente-B.sql\",\n      \"ok\": true\n    },\n    {\n      \"file\": \"25-verificar.sql\",\n      \"ok\": true\n    },\n    {\n      \"file\": \"04-reset-e-baseline.sql\",\n      \"ok\": true\n    },\n    {\n      \"file\": \"30-controle-primeiro-A.sql\",\n      \"ok\": true\n    },\n    {\n      \"file\": \"31-fechar-concorrente-B.sql\",\n      \"ok\": true\n    },\n    {\n      \"file\": \"35-verificar.sql\",\n      \"ok\": true\n    },\n    {\n      \"file\": \"04-reset-e-baseline.sql\",\n      \"ok\": true\n    },\n    {\n      \"file\": \"40-fechar-primeiro-A.sql\",\n      \"ok\": true\n    },\n    {\n      \"file\": \"41-controle-concorrente-B.sql\",\n      \"ok\": true\n    },\n    {\n      \"file\": \"45-verificar.sql\",\n      \"ok\": true\n    },\n    {\n      \"file\": \"04-reset-e-baseline.sql\",\n      \"ok\": true\n    },\n    {\n      \"file\": \"70-rollback-sentinela.sql\",\n      \"ok\": true\n    },\n    {\n      \"file\": \"99-cleanup-dirigido.sql\",\n      \"ok\": true\n    }\n  ],\n  \"patches\": [\n    \"somente guard current_database esperado template1 noWASM\",\n    \"somente pg_sleep0 noWASM,semconcorrencia\"\n  ],\n  \"nativeExecuted\": false,\n  \"zero\": {\n    \"parent\": 0,\n    \"pausas\": 0\n  },\n  \"pass\": 23,\n  \"fail\": 0\n}\n"
+    },
+    "validar-parser.mjs": {
+      "sha256Raw": "8e94c0d5ae8c7cca44f8f4a64fdd673fc34d5fd94867de3386c2e9c5b7e60ed8",
+      "sha256LF": "f96470de0b0bb4722a5557ad4a21b0d829f019887ff8f06588968683bbe793d6",
+      "textLF": "// Parser/fluxo LOCAL WASM uma conexão; não executa os scripts em PG nativo.\nimport fs from 'node:fs';import path from 'node:path';import {pathToFileURL}from'node:url';\nconst dir=path.resolve('node_modules/.cache/timer-b-native'),report={engine:null,checks:[],patches:['somente guard current_database esperado template1 noWASM','somente pg_sleep0 noWASM,semconcorrencia'],nativeExecuted:false};\nconst {PGlite}=await import(pathToFileURL('C:/workspace/permissoes-pg17-d026/runtime/package/dist/index.js').href);const db=new PGlite();let active='init';\ntry{\n report.engine=(await db.query(\"select current_setting('server_version_num')v\")).rows[0].v;if(report.engine!=='170005')throw Error('PG17.5 required');await db.exec('create role anon;create role authenticated;create role service_role');\n const files=['00-base-fixture.sql','01-migration-git.sql','02-clock-fixture-EXPLICITO.sql','03-restaurar-clock-real.sql','04-reset-e-baseline.sql','10-controle-primeiro-A.sql','11-fechar-concorrente-B.sql','15-verificar.sql','04-reset-e-baseline.sql','20-fechar-primeiro-A.sql','21-controle-concorrente-B.sql','25-verificar.sql','04-reset-e-baseline.sql','30-controle-primeiro-A.sql','31-fechar-concorrente-B.sql','35-verificar.sql','04-reset-e-baseline.sql','40-fechar-primeiro-A.sql','41-controle-concorrente-B.sql','45-verificar.sql','04-reset-e-baseline.sql','70-rollback-sentinela.sql','99-cleanup-dirigido.sql'];\n for(const file of files){active=file;const sql=fs.readFileSync(path.join(dir,file),'utf8').replaceAll(\"current_database() not like 'fixture_timer_b_%'\",\"current_database()<>'template1'\").replaceAll('pg_sleep(0.5)','pg_sleep(0)');await db.exec(sql);report.checks.push({file,ok:true});}\n report.zero=(await db.query('select (select count(*)from public.recebimentos)parent,(select count(*)from public.recebimento_pausas)pausas')).rows[0];report.pass=report.checks.length;report.fail=0;\n}catch(e){report.failure={file:active,code:e.code??null,message:e.message,position:e.position??e.internalPosition??null};report.fail=1;process.exitCode=1;}\nfinally{await db.close();fs.writeFileSync(path.join(dir,'parser-pg17-proof.json'),JSON.stringify(report,null,2)+'\\n');console.log(JSON.stringify(report));}\n"
+    }
+  },
+  "reproducers": {
+    ".env.d028-timer-b-native-run.py": {
+      "sha256Raw": "a96be55d7220c360f359c6900148edc29f7abef66bc8c0404d3c0c431fc6d72f",
+      "sha256LF": "a96be55d7220c360f359c6900148edc29f7abef66bc8c0404d3c0c431fc6d72f",
+      "textLF": "import pathlib,json,subprocess,hashlib,time,re\nr=pathlib.Path.cwd();src=pathlib.Path(r'C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-consumidor-d026\\le-bebe\\node_modules\\.cache\\timer-b-native');s=json.loads((r/'.env.d028-timer-native-pg-state.json').read_text(encoding='utf8'));cid=s['containerId'];c=json.loads(subprocess.check_output(['docker','inspect',cid]))[0];assert c['Id']==cid and c['Config']['Labels']==s['labels'] and c['HostConfig']['NetworkMode']=='none' and c['State']['Running']\nm=json.loads((src/'manifest.json').read_text(encoding='utf-8-sig'));assert hashlib.sha256((src/'manifest.json').read_bytes()).hexdigest()=='63503527c3324b6864d17be60351a0358254b20cef9d76faea75df419c98dc8a'\nfor name,v in m['files'].items():assert hashlib.sha256((src/name).read_bytes()).hexdigest()==v['sha256'],name\nassert hashlib.sha256((r/m['sourceSQL']).read_text(encoding='utf8').encode()).hexdigest()==m['sourceSQLGitSHA']\nout=r/'.env.d028-timer-b-native-proof.json';assert not out.exists();proof={'sourceSQL':'4422de003d17bc2374d0d9711efa690ce478815c','sourceHTTPFinal':'380c01d6c0f858fcbf58cfaaabdb4de24f36847f','manifest':m,'engine':'17.12','cases':[],'limits':['AuthMatic e dominio sao fixtures locais. ParentcloseMODELAduascampos,naoeSnapshotjoint.','DBNOVAporcaso;04aplicadoumaunicavezpara2fixtures,naoRESET/replayhistorico.','Rootmantem8slock_timeoutdoscripts;captura3bloqueiosreaisantesliberarA.','A tem barreira de TX em pipe depoisdocontrole:semmedicaodedesempenho.']}\ndef save():out.write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\\n',encoding='utf8')\ndef base(db):return ['docker','exec','-i',cid,'psql','-X','-q','-h','/tmp','-U','postgres','-d',db,'-At','-v','ON_ERROR_STOP=1']\ndef sql(db,t):\n p=subprocess.run(base(db),input=t.encode('utf8'),capture_output=True,timeout=35);v={'exit':p.returncode,'stdout':p.stdout.decode('utf8'),'stderr':p.stderr.decode('utf8')};assert p.returncode==0,v;return v\ndef read(n):return(src/n).read_text(encoding='utf-8-sig')\ndef state(db):return json.loads(sql(db,\"select jsonb_build_object('parents',(select jsonb_agg(to_jsonb(x) order by id) from public.recebimentos x),'pausas',(select jsonb_agg(to_jsonb(x) order by id) from public.recebimento_pausas x));\")['stdout'])\ndef newdb(suffix):\n db='fixture_timer_b_root_'+suffix;sql('postgres','create database '+db+';');usage=sql(db,\"select has_schema_privilege('authenticated','public','USAGE')\")['stdout'].strip();assert usage=='t'\n sql(db,read('00-base-fixture.sql'));sql(db,read('01-migration-git.sql'));sql(db,read('04-reset-e-baseline.sql'));return db\ndef activity(db):return json.loads(sql(db,\"select coalesce(jsonb_agg(jsonb_build_object('pid',pid,'app',application_name,'state',state,'wait',wait_event_type,'blockers',pg_blocking_pids(pid),'at',clock_timestamp())),'[]'::jsonb) from pg_stat_activity where datname='\"+db+\"' and application_name in('timer_b_A','timer_b_B')\")['stdout'])\ndef ready(db,p,name):\n for _ in range(20):\n  if p.poll() is not None:raise RuntimeError('A_ended_'+p.communicate()[1].decode())\n  a=next((x for x in activity(db) if x['app']==name and x['state']=='idle in transaction'),None)\n  if a:return a\n  time.sleep(.05)\n raise RuntimeError('A_not_ready')\ndef start(db,txt):\n p=subprocess.Popen(base(db),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE);p.stdin.write(txt.encode('utf8'));p.stdin.flush();return p\nassert sql('postgres','show server_version_num')['stdout'].strip()=='170012'\nassert sql('postgres',\"select rolname,rolsuper,rolcanlogin,rolbypassrls from pg_roles where rolname in('anon','authenticated','service_role') order by rolname\")['stdout'].strip()=='anon|f|f|f\\nauthenticated|f|f|f\\nservice_role|f|f|t'\nfor kind,af,bf,vf in [('timer_wins','10-controle-primeiro-A.sql','11-fechar-concorrente-B.sql','15-verificar.sql'),('close_wins_timer','20-fechar-primeiro-A.sql','21-controle-concorrente-B.sql','25-verificar.sql'),('pause_wins','30-controle-primeiro-A.sql','31-fechar-concorrente-B.sql','35-verificar.sql'),('close_wins_pause','40-fechar-primeiro-A.sql','41-controle-concorrente-B.sql','45-verificar.sql')]:\n db=newdb(kind);before=state(db);workers=[];case={'case':kind,'database':db,'passed':False};proof['cases'].append(case);save()\n try:\n  at=read(af);at,n=re.subn(r'do \\$observe\\$[\\s\\S]*?end \\$observe\\$;\\s*commit;\\s*$', '',at,flags=re.I);assert n==1\n  a=start(db,\"set application_name='timer_b_A';\\n\"+at+'\\n');workers.append(a);ar=ready(db,a,'timer_b_A');b=start(db,\"set application_name='timer_b_B';\\n\"+read(bf));workers.append(b);b.stdin.close();b.stdin=None\n  obs=[]\n  for _ in range(20):\n   rows=activity(db);aa=next((x for x in rows if x['app']=='timer_b_A'),None);bb=next((x for x in rows if x['app']=='timer_b_B'),None)\n   if aa and bb and bb['wait']=='Lock' and aa['pid'] in bb['blockers']:\n    obs.append(rows)\n    if len(obs)==3:break\n   assert a.poll() is None and b.poll() is None;time.sleep(.05)\n  assert len(obs)==3\n  case['actualBlockingSamples']=obs;save()\n  a.stdin.write(b'COMMIT;\\n\\\\q\\n');a.stdin.flush();a.stdin.close();a.stdin=None;ao,ae=a.communicate(timeout=20);bo,be=b.communicate(timeout=20)\n  case['workers']=[{'exit':a.returncode,'stdout':ao.decode(),'stderr':ae.decode()},{'exit':b.returncode,'stdout':bo.decode(),'stderr':be.decode()}];save();assert a.returncode==b.returncode==0,case['workers']\n  assert 'lock timeout' not in ae.decode()+be.decode();check=sql(db,read(vf));after=state(db)\n  assert after['parents'][1]==before['parents'][1]\n  if kind.startswith('close_wins'):\n   want=json.loads(json.dumps(before));want['parents'][0]['status']='fechado';want['parents'][0]['timer_rodando']=False;assert after==want\n  elif kind=='timer_wins':\n   assert after['parents'][0]['status']=='fechado' and after['parents'][0]['timer_rodando'] is False and after['parents'][0]['timer_segundos_totais']==17\n   assert after['parents'][0]['timer_ultima_acao']==after['parents'][0]['ultima_atividade_conferencia'] and after['parents'][0]['timer_ultima_acao']!=before['parents'][0]['timer_ultima_acao'] and after['pausas']==before['pausas']\n  else:assert after['parents'][0]['status']=='fechado' and after['pausas'][0]['status']=='revisado' and after['pausas'][0]['decisao']=='editado'\n  case.update({'passed':True,'after':after,'verification':check});save();print(kind,'PASS',flush=True)\n finally:\n  for p in workers:\n   if p.poll() is None:p.terminate();p.wait(timeout=10)\ndb=newdb('rollback');before=state(db);v=sql(db,read('70-rollback-sentinela.sql'));assert state(db)==before;proof['cases'].append({'case':'rollback_sentinela','database':db,'passed':True,'verification':v,'allDataUnchanged':True});proof['summary']={'passed':len(proof['cases']),'failed':0,'blockingSamples':12,'allWorkersClosed':True};save();print(proof['summary'],flush=True)\n"
+    },
+    ".env.d028-timer-b-native-followup-make.py": {
+      "sha256Raw": "6be53562dcbe604e42475768db58fa83cae803b256817444062cccd7d9ed230b",
+      "sha256LF": "6be53562dcbe604e42475768db58fa83cae803b256817444062cccd7d9ed230b",
+      "textLF": "import pathlib,json,ast\nr=pathlib.Path.cwd();raw=(r/'.env.d028-timer-b-native-run.py').read_text(encoding='utf8');tree=ast.parse(raw)\nheader=raw[:raw.index(\"out=r/\")]+\"\\nout=r/'.env.d028-timer-b-native-proof.json';proof=json.loads(out.read_text(encoding='utf8'));assert len(proof['cases'])==3\\n\"\ndefs='\\n\\n'.join(ast.get_source_segment(raw,n) for n in tree.body if isinstance(n,ast.FunctionDef));defs=defs.replace(\"db='fixture_timer_b_root_'+suffix\",\"db='fixture_timer_b_root_followup_'+suffix\")\nverify=\"\"\"\ncase=proof['cases'][2];assert case['case']=='pause_wins' and not case['passed']\nassert all(w['exit']==0 for w in case['workers']) and len(case['actualBlockingSamples'])==3\ncheck=sql(case['database'],read('35-verificar.sql'));after=state(case['database'])\nassert after['parents'][0]['status']=='fechado' and after['pausas'][0]['status']=='revisado' and after['pausas'][0]['decisao']=='trabalhando'\ncase.update({'passed':True,'after':after,'verification':check,'driverExpectationCorrected':'Script30 pediu trabalhando e35verificoutrabalhando; driver equivocadamenteesperavaeditado. Read-onlyverificoudadoscorretos,semrepetirDML.'});save()\n\"\"\"\nloop=raw[raw.index('for kind,af,bf,vf in '):];end=loop.index(']:')+2\nloop=\"for kind,af,bf,vf in [('close_wins_pause','40-fechar-primeiro-A.sql','41-controle-concorrente-B.sql','45-verificar.sql')]:\"+loop[end:]\n(r/'.env.d028-timer-b-native-followup.py').write_text(header+defs+'\\n'+verify+loop,encoding='utf8')\nprint('READONLY_THIRD_CASE_PLUS_TWO_NEW_CASES')\n"
+    },
+    ".env.d028-timer-b-native-followup.py": {
+      "sha256Raw": "9ec0e06c7ba049f49140dbba445bc035e46e9eafa9dbc27e52a4b099c6dc1743",
+      "sha256LF": "c20f38a24d51c3d3828c57518bd4d72291712815ffaaa4d33e75529d09bd279c",
+      "textLF": "import pathlib,json,subprocess,hashlib,time,re\nr=pathlib.Path.cwd();src=pathlib.Path(r'C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-consumidor-d026\\le-bebe\\node_modules\\.cache\\timer-b-native');s=json.loads((r/'.env.d028-timer-native-pg-state.json').read_text(encoding='utf8'));cid=s['containerId'];c=json.loads(subprocess.check_output(['docker','inspect',cid]))[0];assert c['Id']==cid and c['Config']['Labels']==s['labels'] and c['HostConfig']['NetworkMode']=='none' and c['State']['Running']\nm=json.loads((src/'manifest.json').read_text(encoding='utf-8-sig'));assert hashlib.sha256((src/'manifest.json').read_bytes()).hexdigest()=='63503527c3324b6864d17be60351a0358254b20cef9d76faea75df419c98dc8a'\nfor name,v in m['files'].items():assert hashlib.sha256((src/name).read_bytes()).hexdigest()==v['sha256'],name\nassert hashlib.sha256((r/m['sourceSQL']).read_text(encoding='utf8').encode()).hexdigest()==m['sourceSQLGitSHA']\n\nout=r/'.env.d028-timer-b-native-proof.json';proof=json.loads(out.read_text(encoding='utf8'));assert len(proof['cases'])==3\ndef save():out.write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\\n',encoding='utf8')\n\ndef base(db):return ['docker','exec','-i',cid,'psql','-X','-q','-h','/tmp','-U','postgres','-d',db,'-At','-v','ON_ERROR_STOP=1']\n\ndef sql(db,t):\n p=subprocess.run(base(db),input=t.encode('utf8'),capture_output=True,timeout=35);v={'exit':p.returncode,'stdout':p.stdout.decode('utf8'),'stderr':p.stderr.decode('utf8')};assert p.returncode==0,v;return v\n\ndef read(n):return(src/n).read_text(encoding='utf-8-sig')\n\ndef state(db):return json.loads(sql(db,\"select jsonb_build_object('parents',(select jsonb_agg(to_jsonb(x) order by id) from public.recebimentos x),'pausas',(select jsonb_agg(to_jsonb(x) order by id) from public.recebimento_pausas x));\")['stdout'])\n\ndef newdb(suffix):\n db='fixture_timer_b_root_followup_'+suffix;sql('postgres','create database '+db+';');usage=sql(db,\"select has_schema_privilege('authenticated','public','USAGE')\")['stdout'].strip();assert usage=='t'\n sql(db,read('00-base-fixture.sql'));sql(db,read('01-migration-git.sql'));sql(db,read('04-reset-e-baseline.sql'));return db\n\ndef activity(db):return json.loads(sql(db,\"select coalesce(jsonb_agg(jsonb_build_object('pid',pid,'app',application_name,'state',state,'wait',wait_event_type,'blockers',pg_blocking_pids(pid),'at',clock_timestamp())),'[]'::jsonb) from pg_stat_activity where datname='\"+db+\"' and application_name in('timer_b_A','timer_b_B')\")['stdout'])\n\ndef ready(db,p,name):\n for _ in range(20):\n  if p.poll() is not None:raise RuntimeError('A_ended_'+p.communicate()[1].decode())\n  a=next((x for x in activity(db) if x['app']==name and x['state']=='idle in transaction'),None)\n  if a:return a\n  time.sleep(.05)\n raise RuntimeError('A_not_ready')\n\ndef start(db,txt):\n p=subprocess.Popen(base(db),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE);p.stdin.write(txt.encode('utf8'));p.stdin.flush();return p\n\ncase=proof['cases'][2];assert case['case']=='pause_wins' and not case['passed']\nassert all(w['exit']==0 for w in case['workers']) and len(case['actualBlockingSamples'])==3\ncheck=sql(case['database'],read('35-verificar.sql'));after=state(case['database'])\nassert after['parents'][0]['status']=='fechado' and after['pausas'][0]['status']=='revisado' and after['pausas'][0]['decisao']=='trabalhando'\ncase.update({'passed':True,'after':after,'verification':check,'driverExpectationCorrected':'Script30 pediu trabalhando e35verificoutrabalhando; driver equivocadamenteesperavaeditado. Read-onlyverificoudadoscorretos,semrepetirDML.'});save()\nfor kind,af,bf,vf in [('close_wins_pause','40-fechar-primeiro-A.sql','41-controle-concorrente-B.sql','45-verificar.sql')]:\n db=newdb(kind);before=state(db);workers=[];case={'case':kind,'database':db,'passed':False};proof['cases'].append(case);save()\n try:\n  at=read(af);at,n=re.subn(r'do \\$observe\\$[\\s\\S]*?end \\$observe\\$;\\s*commit;\\s*$', '',at,flags=re.I);assert n==1\n  a=start(db,\"set application_name='timer_b_A';\\n\"+at+'\\n');workers.append(a);ar=ready(db,a,'timer_b_A');b=start(db,\"set application_name='timer_b_B';\\n\"+read(bf));workers.append(b);b.stdin.close();b.stdin=None\n  obs=[]\n  for _ in range(20):\n   rows=activity(db);aa=next((x for x in rows if x['app']=='timer_b_A'),None);bb=next((x for x in rows if x['app']=='timer_b_B'),None)\n   if aa and bb and bb['wait']=='Lock' and aa['pid'] in bb['blockers']:\n    obs.append(rows)\n    if len(obs)==3:break\n   assert a.poll() is None and b.poll() is None;time.sleep(.05)\n  assert len(obs)==3\n  case['actualBlockingSamples']=obs;save()\n  a.stdin.write(b'COMMIT;\\n\\\\q\\n');a.stdin.flush();a.stdin.close();a.stdin=None;ao,ae=a.communicate(timeout=20);bo,be=b.communicate(timeout=20)\n  case['workers']=[{'exit':a.returncode,'stdout':ao.decode(),'stderr':ae.decode()},{'exit':b.returncode,'stdout':bo.decode(),'stderr':be.decode()}];save();assert a.returncode==b.returncode==0,case['workers']\n  assert 'lock timeout' not in ae.decode()+be.decode();check=sql(db,read(vf));after=state(db)\n  assert after['parents'][1]==before['parents'][1]\n  if kind.startswith('close_wins'):\n   want=json.loads(json.dumps(before));want['parents'][0]['status']='fechado';want['parents'][0]['timer_rodando']=False;assert after==want\n  elif kind=='timer_wins':\n   assert after['parents'][0]['status']=='fechado' and after['parents'][0]['timer_rodando'] is False and after['parents'][0]['timer_segundos_totais']==17\n   assert after['parents'][0]['timer_ultima_acao']==after['parents'][0]['ultima_atividade_conferencia'] and after['parents'][0]['timer_ultima_acao']!=before['parents'][0]['timer_ultima_acao'] and after['pausas']==before['pausas']\n  else:assert after['parents'][0]['status']=='fechado' and after['pausas'][0]['status']=='revisado' and after['pausas'][0]['decisao']=='editado'\n  case.update({'passed':True,'after':after,'verification':check});save();print(kind,'PASS',flush=True)\n finally:\n  for p in workers:\n   if p.poll() is None:p.terminate();p.wait(timeout=10)\ndb=newdb('rollback');before=state(db);v=sql(db,read('70-rollback-sentinela.sql'));assert state(db)==before;proof['cases'].append({'case':'rollback_sentinela','database':db,'passed':True,'verification':v,'allDataUnchanged':True});proof['summary']={'passed':len(proof['cases']),'failed':0,'blockingSamples':12,'allWorkersClosed':True};save();print(proof['summary'],flush=True)\n"
+    }
+  },
+  "scope": [
+    "Matic/RLS sao fixtures;naoAuthMaticreal/HTTPNext/PROD.",
+    "NativeB5cenarios/12amostras2PIDs+overlap,clock2RPCsrealcomMD5pinned. Fechomodeladostatus+timerfalse,naoSnapshot.",
+    "OriginaldriverpauseWinsesperavaeditado,masScript30usoutrabalhandoeSQL35verificoutrabalhando;correcaosomentereadonly/state,semrepetirDML.",
+    "DBNOVOporcenario. Source00comentouGRANTUSAGEporemissor;USAGEpublicherdadaverificadaTRUEantes,semalteracaodeprivilegioefetivo.",
+    "B aplicado somenteDEV20261210205345 aposQA7199/TS/lint/build eNative5,6negativas e posmetadados/dados identicos;ver verificacoes-controles-timer-pausa-dev-d029.json. Sem novoPROD/ativacao."
+  ]
+}

@@ -5,7 +5,7 @@ import type { FiltrosPedidos } from './validacao-api'
 
 function builder(resultado: unknown, rastreio: { order: Array<[string, unknown]> }) {
   const chain = {
-    select: vi.fn(() => chain),
+    select: vi.fn((_columns?: string) => chain),
     eq: vi.fn(() => chain),
     in: vi.fn(() => chain),
     ilike: vi.fn(() => chain),
@@ -50,6 +50,25 @@ function filtros(overrides: Partial<FiltrosPedidos> = {}): FiltrosPedidos {
 const unidades = [{ id: 'unidade-1', chave: 'bigorrilho' as const, nome: 'BIGORRILHO', nomeExibicao: 'BIGORRILHO' }]
 
 describe('repositório server-only de pedidos personalizados', () => {
+  it.each(['moriah_tapetes','decorisi'])('não consulta anexos nem inclui join quando a capacidade está negada (%s)', async fornecedor => {
+    const selects: Array<{ tabela: string; colunas: string }> = []
+    const from = vi.fn((tabela: string) => {
+      if (tabela === 'pedidos_personalizados_anexos' || tabela === 'pedidos_personalizados_decorisi_anexos') throw Error('anexo_nao_autorizado')
+      const resultado = tabela === 'pedidos_personalizados_pedidos' ? { data: { id: 'p', fornecedor: { chave: fornecedor } }, error: null }
+        : tabela === 'pedidos_personalizados_moriah_tapetes' ? { data: [{ id: 't' }], error: null }
+          : tabela === 'pedidos_personalizados_lebebe_exclusive_sgi' ? { data: null, error: null } : { data: [], error: null }
+      const atual = builder(resultado, { order: [] })
+      atual.select.mockImplementation((colunas?: string) => { selects.push({ tabela, colunas: colunas ?? '' }); return atual })
+      return atual
+    })
+    const repo = new RepositorioPedidosPersonalizados({ from, rpc: vi.fn(async () => ({ data: null, error: null })) } as unknown as SupabaseClient)
+    const detalhe = await repo.carregarDetalhe('p', ['u'], 'ator', { incluirAnexos: false, incluirCusto: false })
+    expect(detalhe.error).toBeNull()
+    expect((detalhe.data?.tapetes[0] as { anexos: unknown[] }).anexos).toEqual([])
+    expect(selects.find(s => s.tabela === 'pedidos_personalizados_decorisi_itens')?.colunas ?? '').not.toContain('pedidos_personalizados_decorisi_anexos')
+    expect(from).not.toHaveBeenCalledWith('pedidos_personalizados_anexos')
+  })
+
   it('confirma a criação em duas consultas fixas e ordena os IDs dos tapetes por ordem', async () => {
     const rastreio = { order: [] as Array<[string, unknown]> }
     const filas: Record<string, unknown[]> = {

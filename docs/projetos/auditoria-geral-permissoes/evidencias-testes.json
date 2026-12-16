@@ -1,0 +1,171 @@
+{
+  "reference": "worktree state ae2823ba150d719eb8f2bb056758d0c29c32b5f2 + preexisting diffs; no application edits",
+  "files": 319,
+  "testCounts": {
+    "numTotalTestSuites": 894,
+    "numPassedTestSuites": 882,
+    "numFailedTestSuites": 12,
+    "numPendingTestSuites": 0,
+    "numTotalTests": 4661,
+    "numPassedTests": 4609,
+    "numFailedTests": 19,
+    "numPendingTests": 33,
+    "numTodoTests": 0,
+    "success": false
+  },
+  "failedFiles": 5,
+  "failures": [
+    {
+      "file": "src/lib/atendimento-automatico/respostas.test.ts",
+      "test": "respostaDataAjustadaD2 exemplo real: hoje 10/07/2026 -> dataMinima 12/07",
+      "messages": [
+        "AssertionError: expected 'Para conseguir verificar automaticame…' to be 'Para conseguir verificar automaticame…' // Object.is equality"
+      ]
+    },
+    {
+      "file": "src/lib/procurar-datas/motor/agenda-real-helper.test.ts",
+      "test": "agenda-real-helper buscarAgendaRealDiagnosticaComDados 2. retorna erro quando aba não é encontrada pelo gid",
+      "messages": [
+        "AssertionError: expected 'Falha ao autenticar com Google Sheets…' to contain 'Aba com gid'"
+      ]
+    },
+    {
+      "file": "src/lib/procurar-datas/motor/agenda-real-helper.test.ts",
+      "test": "agenda-real-helper buscarAgendaRealDiagnosticaComDados 3. retorna sucesso com linhas convertidas corretamente",
+      "messages": [
+        "AssertionError: expected false to be true // Object.is equality"
+      ]
+    },
+    {
+      "file": "src/lib/procurar-datas/motor/agenda-real-helper.test.ts",
+      "test": "agenda-real-helper buscarAgendaRealDiagnosticaComDados 4. aplica limite corretamente",
+      "messages": [
+        "AssertionError: expected false to be true // Object.is equality"
+      ]
+    },
+    {
+      "file": "src/lib/procurar-datas/motor/agenda-real-helper.test.ts",
+      "test": "agenda-real-helper buscarAgendaRealDiagnosticaComDados 5. preenche elementos ausentes com string vazia",
+      "messages": [
+        "AssertionError: expected false to be true // Object.is equality"
+      ]
+    },
+    {
+      "file": "src/lib/procurar-datas/motor/agenda-real-helper.test.ts",
+      "test": "agenda-real-helper buscarAgendaRealDiagnosticaComDados 6. retorna array vazio quando planilha está vazia",
+      "messages": [
+        "AssertionError: expected false to be true // Object.is equality"
+      ]
+    },
+    {
+      "file": "src/lib/procurar-datas/motor/agenda-real-helper.test.ts",
+      "test": "agenda-real-helper buscarAgendaRealDiagnosticaComDados 7. retorna array vazio quando só tem cabeçalho",
+      "messages": [
+        "AssertionError: expected false to be true // Object.is equality"
+      ]
+    },
+    {
+      "file": "src/lib/procurar-datas/motor/agenda-real-helper.test.ts",
+      "test": "agenda-real-helper buscarAgendaRealDiagnosticaComDados 8. retorna erro controlado quando Google Sheets falha",
+      "messages": [
+        "AssertionError: expected 'Falha ao autenticar com Google Sheets…' to contain 'Falha ao ler planilha'"
+      ]
+    },
+    {
+      "file": "src/lib/procurar-datas/motor/agenda-real-helper.test.ts",
+      "test": "agenda-real-helper buscarAgendaRealDiagnostica 9. retorna apenas o bloco diagnostico (backward compatibility)",
+      "messages": [
+        "AssertionError: expected false to be true // Object.is equality"
+      ]
+    },
+    {
+      "file": "src/app/api/procurar-datas/v2/diagnostico/route.test.ts",
+      "test": "POST /api/procurar-datas/v2/diagnostico 1. sem flag usarDisponibilidadeRealDiagnostica, retorna diagnosticoDisponibilidadeReal null",
+      "messages": [
+        "AssertionError: expected { executado: false, …(1) } to be null"
+      ]
+    },
+    {
+      "file": "src/app/api/procurar-datas/v2/diagnostico/route.test.ts",
+      "test": "POST /api/procurar-datas/v2/diagnostico 6. sem flag, todos os diagnósticos sintéticos continuam funcionando",
+      "messages": [
+        "AssertionError: expected { executado: false, …(1) } to be null"
+      ]
+    },
+    {
+      "file": "src/app/api/procurar-datas/v2/diagnostico/route.test.ts",
+      "test": "POST /api/procurar-datas/v2/diagnostico 7. quando leitura falha, retorna diagnosticoDisponibilidadeReal com ok:false",
+      "messages": [
+        "AssertionError: expected { executado: false, …(1) } to be null"
+      ]
+    },
+    {
+      "file": "src/app/api/procurar-datas/v2/diagnostico/route.test.ts",
+      "test": "POST /api/procurar-datas/v2/diagnostico 9. usarDisponibilidadeRealDiagnostica=false não ativa leitura real",
+      "messages": [
+        "AssertionError: expected { executado: false, …(1) } to be null"
+      ]
+    },
+    {
+      "file": "src/app/api/procurar-datas/v2/diagnostico/route.test.ts",
+      "test": "POST /api/procurar-datas/v2/diagnostico 22. diagnosticoCandidatosReaisAdaptados nao executa se disponibilidade real falhou",
+      "messages": [
+        "AssertionError: expected { executado: false, …(1) } to be null"
+      ]
+    },
+    {
+      "file": "src/app/api/procurar-datas/v2/diagnostico/route.test.ts",
+      "test": "POST /api/procurar-datas/v2/diagnostico 31. com novo bloco ativo preserva blocos antigos do diagnostico",
+      "messages": [
+        "AssertionError: expected { executado: false, …(1) } to be null"
+      ]
+    },
+    {
+      "file": "src/app/api/procurar-datas/v2/diagnostico/route.test.ts",
+      "test": "POST /api/procurar-datas/v2/diagnostico 37. bloco comparativo nao altera candidatos nem adaptacao legado",
+      "messages": [
+        "AssertionError: expected { executado: false, …(1) } to be null"
+      ]
+    },
+    {
+      "file": "src/app/api/procurar-datas/v2/diagnostico/route.test.ts",
+      "test": "POST /api/procurar-datas/v2/diagnostico 46. bloco mapa por slot não altera diagnósticos sintéticos existentes",
+      "messages": [
+        "AssertionError: expected { executado: false, …(1) } to be null"
+      ]
+    },
+    {
+      "file": "src/app/api/procurar-datas/v2/pesquisar-compat/route.test.ts",
+      "test": "POST /api/procurar-datas/v2/pesquisar-compat executa rota autorizada com dependencias reais injetadas no orquestrador",
+      "messages": [
+        "AssertionError: expected \"vi.fn()\" to be called with arguments: [ { cep: '81830-020', …(18) } ]\n\nReceived:\n\n  1st vi.fn() call:\n\n@@ -18,6 +18,12 @@\n      \"roupeiro\": \"\",\n      \"tempoNecessario\": \"00:40\",\n      \"tipoBerco\": \"Berco padrao\",\n      \"uf\": \"PR\",\n    },\n+   {\n+     \"diagnosticoDeltaMajorHardy31Jul\": undefined,\n+     \"diagnosticoDeltaSantoAmaro16Jul\": undefined,\n+     \"diagnosticoResultadoTelaV2SantoAmaro\": undefined,\n+     \"modoLogsPerformance\": undefined,\n+   },\n  ]\n\n\nNumber of calls: 1\n"
+      ]
+    },
+    {
+      "file": "src/app/api/atendimento-presencial/atendimentos/[id]/concluir/route.test.ts",
+      "test": "api concluir atendimento presencial conclui v2 nao_cliente apos confirmar persistencia",
+      "messages": [
+        "AssertionError: expected 422 to be 200 // Object.is equality"
+      ]
+    }
+  ],
+  "skippedByFile": {
+    "src/lib/atendimento-automatico/consulta-datas-mere.test.ts": 6,
+    "src/lib/google/drive-xml.integration.test.ts": 1,
+    "src/lib/recebimento/dfe-limites.integration.test.ts": 1,
+    "src/app/api/atendimento-presencial/negociacoes/route.test.ts": 25
+  },
+  "commands": {
+    "test": "npm run test -- --reporter=json --outputFile=../test-result-complete.json",
+    "typecheck": "tsc --noEmit --incremental false --pretty false",
+    "lint": "npm run lint",
+    "build": "npm run build",
+    "dependencyAudit": "npm audit --omit=dev --json"
+  },
+  "safeFlags": {
+    "TESTAR_DRIVE_XML": "0",
+    "DFE_TEST_REDIS": "0",
+    "PRANCHETA_PGLITE_RUNTIME": "nonexistent own temp path"
+  },
+  "isolation": "copy of source, public, migrations, fixtures, Apps Script and SQL test sources; physical copy of installed dependencies; no .env files copied. Unit agenda helper attempted OAuth with fake test credentials due incomplete mock; no real secret supplied."
+}

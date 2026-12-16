@@ -1,3 +1,5 @@
+import type { ChavePermissao } from '@/lib/auth/permissoes-app'
+import { exigirCapacidade, gatesConsulta } from '@/lib/auth/permissoes/migracao-servidor'
 import { normalizarNomeConsultora } from './ficha-schema'
 import { NextResponse } from 'next/server'
 import { checkAccessWindowForUser } from '@/lib/auth/access-window'
@@ -137,7 +139,7 @@ export function serializarAtendimentoPresencial(row: AtendimentoPresencialRow): 
   }
 }
 
-export async function requireAtendimentoPresencialFichaAccess() {
+export async function requireAtendimentoPresencialFichaAccess(capacidade: ChavePermissao = 'atendimento_presencial_ficha.visualizar') {
   const auth = await requireModuleAccess('atendimento_presencial_ficha')
 
   if (!auth.ok) return auth
@@ -157,6 +159,8 @@ export async function requireAtendimentoPresencialFichaAccess() {
     }
   }
 
+  const negado = await exigirCapacidade(auth, capacidade, gatesConsulta(true), { modulo: 'atendimento_presencial_ficha', rota: '/atendimento-presencial/prancheta' })
+  if (negado) return { ok: false as const, response: negado }
   return {
     ...auth,
     windowAccess,

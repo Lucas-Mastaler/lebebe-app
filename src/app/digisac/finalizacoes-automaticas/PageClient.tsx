@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import { usePermissoes } from '@/lib/hooks/usePermissoes';
 import { ExternalLink, AlertCircle, Bot, CheckCircle2, Clock, XCircle, Loader2, FilePlus2, Lock, RefreshCw, Search, Wifi, WifiOff, ChevronDown, ChevronRight, Play, History } from 'lucide-react';
 import type { RegistroFechamentoAutomatico, StatusFechamento, TipoChamadoFechamento, UltimaMensagemPor } from '@/lib/digisac/finalizacoesAutomaticas';
 import { Alert, Badge, Button, Card, CardContent, CardHeader, ConfirmDialog, FilterFieldGroup, FilterPanel, Input, KpiCard, PageContainer, PageHeader, ResponsiveTable, type ResponsiveTableColumn, useFilterState } from '@/components/design-system';
@@ -116,6 +117,14 @@ function formatarData(iso: string | null): string {
 }
 
 export default function FinalizacoesAutomaticasPageClient() {
+  const { loading: carregandoPermissoes, error: erroPermissoes, capacidades } = usePermissoes();
+  const podeConsultar = !erroPermissoes && capacidades['digisac_finalizacoes_automaticas.visualizar'] !== false;
+  const podeFechar = !carregandoPermissoes && !erroPermissoes && capacidades['digisac_finalizacoes_automaticas.fechar'] !== false;
+  const podeFecharLote = !carregandoPermissoes && !erroPermissoes && capacidades['digisac_finalizacoes_automaticas.fechar_lote'] !== false;
+  const podeVerificar = !carregandoPermissoes && !erroPermissoes && capacidades['digisac_finalizacoes_automaticas.verificar'] !== false;
+  const podeSincronizar = !carregandoPermissoes && !erroPermissoes && capacidades['digisac_finalizacoes_automaticas.sincronizar'] !== false;
+  const podeExecutar = !carregandoPermissoes && !erroPermissoes && capacidades['digisac_finalizacoes_automaticas.executar'] !== false;
+  const podeConfigurar = !carregandoPermissoes && !erroPermissoes && capacidades['digisac_finalizacoes_automaticas.configurar'] !== false;
   const [data, setData] = useState<ListagemResponse | null>(null);
   const [resumo, setResumo] = useState<Resumo | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -193,6 +202,7 @@ export default function FinalizacoesAutomaticasPageClient() {
   };
 
   const handleFecharChamado = async (id: string) => {
+    if (!podeFechar) return;
     setFechandoId(id);
     setErroFechar(null);
     setSucessoFechar(null);
@@ -216,6 +226,7 @@ export default function FinalizacoesAutomaticasPageClient() {
   };
 
   const handleVerificarStatus = async (id: string) => {
+    if (!podeVerificar) return;
     setVerificandoId(id);
     setErroVerificar(null);
     setSucessoVerificar(null);
@@ -241,6 +252,7 @@ export default function FinalizacoesAutomaticasPageClient() {
   };
 
   const handleFecharSelecionados = async () => {
+    if (!podeFecharLote) return;
     if (selecionados.size === 0) return;
     setIsFechandoLote(true);
     setResultadoLote(null);
@@ -269,6 +281,7 @@ export default function FinalizacoesAutomaticasPageClient() {
   };
 
   const handleRegistrarPendentes = async () => {
+    if (!podeSincronizar) return;
     setIsRegistrando(true);
     setResultadoRegistro(null);
     setErroRegistro(null);
@@ -315,6 +328,7 @@ export default function FinalizacoesAutomaticasPageClient() {
   }, []);
 
   const handleExecutarManual = async () => {
+    if (!podeExecutar) return;
     setIsExecutandoManual(true);
     setResultadoExecucaoManual(null);
     setErroExecucaoManual(null);
@@ -359,6 +373,7 @@ export default function FinalizacoesAutomaticasPageClient() {
   }, [carregarConexoes, carregarExecucoes]);
 
   const handleToggleConexao = async (serviceId: string, serviceName: string, ativoAtual: boolean) => {
+    if (!podeConfigurar) return;
     setToggleConexaoId(serviceId);
     setErroConexao(null);
     setSucessoConexao(null);
@@ -443,8 +458,10 @@ export default function FinalizacoesAutomaticasPageClient() {
     { key: 'horas', header: 'Horas sem int.', width: 'compact', render: (item) => item.horas_sem_interacao != null ? `${item.horas_sem_interacao}h` : '—' },
     { key: 'status', header: 'Status', width: 'compact', render: (item) => <BadgeStatus status={item.status} /> },
     { key: 'erro', header: 'Erro', width: 'wide', className: 'text-destructive', render: (item) => item.erro ?? '—' },
-    { key: 'acao', header: 'Ação', width: 'compact', render: (item) => <div className="flex flex-col items-start gap-2">{(item.status === 'pendente' || item.status === 'erro') && <Checkbox checked={selecionados.has(item.id)} onCheckedChange={() => toggleSelecionado(item.id)} aria-label={`Selecionar ${item.protocolo ?? item.id}`} />}{item.status === 'pendente' ? <Button size="sm" variant="destructive" loading={fechandoId === item.id} disabled={isFechandoLote} onClick={() => setConfirmacao({ title: 'Fechar chamado?', description: 'Esta ação fecha o chamado real no Digisac.', confirmLabel: 'Fechar chamado', onConfirm: () => handleFecharChamado(item.id) })}><Lock className="size-3" />Fechar</Button> : item.status === 'erro' ? <div className="flex flex-col gap-1"><Button size="sm" variant="destructive" loading={fechandoId === item.id} disabled={isFechandoLote || verificandoId === item.id} onClick={() => setConfirmacao({ title: 'Tentar novamente?', description: 'Esta ação tenta fechar o chamado real no Digisac.', confirmLabel: 'Tentar fechar', onConfirm: () => handleFecharChamado(item.id) })}><RefreshCw className="size-3" />Tentar</Button><Button size="sm" variant="secondary" loading={verificandoId === item.id} disabled={isFechandoLote || fechandoId === item.id} onClick={() => handleVerificarStatus(item.id)}><Search className="size-3" />Verificar</Button></div> : '—'}</div> },
+    { key: 'acao', header: 'Ação', width: 'compact', render: (item) => <div className="flex flex-col items-start gap-2">{podeFecharLote && (item.status === 'pendente' || item.status === 'erro') && <Checkbox checked={selecionados.has(item.id)} onCheckedChange={() => toggleSelecionado(item.id)} aria-label={`Selecionar ${item.protocolo ?? item.id}`} />}{item.status === 'pendente' ? <Button size="sm" variant="destructive" loading={fechandoId === item.id} disabled={!podeFechar || isFechandoLote} onClick={() => setConfirmacao({ title: 'Fechar chamado?', description: 'Esta ação fecha o chamado real no Digisac.', confirmLabel: 'Fechar chamado', onConfirm: () => handleFecharChamado(item.id) })}><Lock className="size-3" />Fechar</Button> : item.status === 'erro' ? <div className="flex flex-col gap-1"><Button size="sm" variant="destructive" loading={fechandoId === item.id} disabled={!podeFechar || isFechandoLote || verificandoId === item.id} onClick={() => setConfirmacao({ title: 'Tentar novamente?', description: 'Esta ação tenta fechar o chamado real no Digisac.', confirmLabel: 'Tentar fechar', onConfirm: () => handleFecharChamado(item.id) })}><RefreshCw className="size-3" />Tentar</Button><Button size="sm" variant="secondary" loading={verificandoId === item.id} disabled={!podeVerificar || isFechandoLote || fechandoId === item.id} onClick={() => handleVerificarStatus(item.id)}><Search className="size-3" />Verificar</Button></div> : '—'}</div> },
   ];
+
+  if (!podeConsultar) return <PageContainer><Alert tone="danger">Acesso às finalizações não disponível.</Alert></PageContainer>;
 
   return (
     <PageContainer className="space-y-6">
@@ -460,7 +477,7 @@ export default function FinalizacoesAutomaticasPageClient() {
               <Button
                 variant="destructive"
                 loading={isFechandoLote}
-                disabled={selecionados.size === 0}
+                disabled={!podeFecharLote || selecionados.size === 0}
                 onClick={() => setConfirmacao({
                   title: 'Fechar chamados selecionados?',
                   description: `Esta ação fecha ${selecionados.size} chamado(s) real(is) no Digisac.`,
@@ -471,7 +488,7 @@ export default function FinalizacoesAutomaticasPageClient() {
                 <Lock className="size-4" />
                 Fechar selecionados{selecionados.size > 0 && ` (${selecionados.size})`}
               </Button>
-              <Button variant="secondary" loading={isRegistrando} onClick={handleRegistrarPendentes}>
+              <Button variant="secondary" loading={isRegistrando} disabled={!podeSincronizar} onClick={handleRegistrarPendentes}>
                 <RefreshCw className="size-4" />
                 Atualizar chamados
               </Button>
@@ -486,7 +503,7 @@ export default function FinalizacoesAutomaticasPageClient() {
             icon={<History className="size-4" />}
             title="Status da automação"
             action={<div className="flex items-center gap-2">
-              <Button size="sm" loading={isExecutandoManual} onClick={() => setConfirmacao({
+              <Button size="sm" loading={isExecutandoManual} disabled={!podeExecutar} onClick={() => setConfirmacao({
                 title: 'Executar finalizações automáticas?',
                 description: 'A ação busca chamados elegíveis no Digisac e finaliza os pendentes.',
                 confirmLabel: 'Executar agora',
@@ -586,7 +603,7 @@ export default function FinalizacoesAutomaticasPageClient() {
         {sucessoConexao && <Alert tone="success">{sucessoConexao}</Alert>}
 
         {/* Conexoes Digisac */}
-        <Card className="p-4">
+        {podeConfigurar && <Card className="p-4">
           <button
             onClick={() => setConexoesExpandido(v => !v)}
             className="flex items-center gap-2 w-full text-left"
@@ -617,7 +634,7 @@ export default function FinalizacoesAutomaticasPageClient() {
                   )}
                   <button
                     onClick={() => handleToggleConexao(c.serviceId, c.serviceName, c.habilitada)}
-                    disabled={toggleConexaoId === c.serviceId}
+                    disabled={!podeConfigurar || toggleConexaoId === c.serviceId}
                     className={
                       c.habilitada
                         ? 'inline-flex items-center gap-1 px-2.5 py-1 bg-slate-200 text-slate-700 rounded text-xs font-medium hover:bg-slate-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors'
@@ -630,7 +647,7 @@ export default function FinalizacoesAutomaticasPageClient() {
               ))}
             </div>
           )}
-        </Card>
+        </Card>}
 
         {/* Cards resumo */}
         {resumo && (
@@ -733,7 +750,7 @@ export default function FinalizacoesAutomaticasPageClient() {
             ) : (
               <>
                 <div className="flex flex-wrap items-center gap-2 text-sm text-slate-600 mb-2">
-                  {itensSeleccionaveis.length > 0 && <Button variant="ghost" size="sm" onClick={toggleTodos}>{todosSeleccionados ? 'Desselecionar todos da página' : 'Selecionar todos da página'}</Button>}
+                  {podeFecharLote && itensSeleccionaveis.length > 0 && <Button variant="ghost" size="sm" onClick={toggleTodos}>{todosSeleccionados ? 'Desselecionar todos da página' : 'Selecionar todos da página'}</Button>}
                   {selecionados.size > 0 && <><span className="font-medium">{selecionados.size} selecionado{selecionados.size > 1 ? 's' : ''}</span><Button variant="ghost" size="sm" onClick={() => setSelecionados(new Set())}>Limpar seleção</Button></>}
                 </div>
                 <ResponsiveTable
@@ -829,7 +846,7 @@ export default function FinalizacoesAutomaticasPageClient() {
                           {item.status === 'pendente' && (
                             <button
                               onClick={() => handleFecharChamado(item.id)}
-                              disabled={fechandoId === item.id || isFechandoLote}
+                              disabled={!podeFechar || fechandoId === item.id || isFechandoLote}
                               className="inline-flex items-center gap-1 px-2.5 py-1 bg-red-600 text-white rounded text-xs font-medium hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                             >
                               {fechandoId === item.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <Lock className="w-3 h-3" />}
@@ -840,7 +857,7 @@ export default function FinalizacoesAutomaticasPageClient() {
                             <div className="flex flex-col gap-1">
                               <button
                                 onClick={() => handleFecharChamado(item.id)}
-                                disabled={fechandoId === item.id || isFechandoLote || verificandoId === item.id}
+                                disabled={!podeVerificar || fechandoId === item.id || isFechandoLote || verificandoId === item.id}
                                 className="inline-flex items-center gap-1 px-2.5 py-1 bg-orange-500 text-white rounded text-xs font-medium hover:bg-orange-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                               >
                                 {fechandoId === item.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <RefreshCw className="w-3 h-3" />}
@@ -848,7 +865,7 @@ export default function FinalizacoesAutomaticasPageClient() {
                               </button>
                               <button
                                 onClick={() => handleVerificarStatus(item.id)}
-                                disabled={fechandoId === item.id || isFechandoLote || verificandoId === item.id}
+                                disabled={!podeVerificar || fechandoId === item.id || isFechandoLote || verificandoId === item.id}
                                 className="inline-flex items-center gap-1 px-2.5 py-1 bg-slate-500 text-white rounded text-xs font-medium hover:bg-slate-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                               >
                                 {verificandoId === item.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <Search className="w-3 h-3" />}

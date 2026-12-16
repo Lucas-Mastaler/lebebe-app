@@ -61,6 +61,8 @@ function mobileValue(label: string, value: React.ReactNode) {
 }
 
 interface TabelaVendasProps {
+  podeConversas?: boolean
+  podeIa?: boolean
   vendas: SgiDocumento[]
   total: number
   page: number
@@ -70,7 +72,7 @@ interface TabelaVendasProps {
   onObsClick?: (venda: SgiDocumento) => void
 }
 
-export function TabelaVendas({ vendas, total, page, isLoading, onPageChange, onVerDetalhe, onObsClick }: TabelaVendasProps) {
+export function TabelaVendas({ podeConversas = true, podeIa = true, vendas, total, page, isLoading, onPageChange, onVerDetalhe, onObsClick }: TabelaVendasProps) {
   const totalPages = Math.max(1, Math.ceil(total / TABLE_PAGE_SIZE))
   const columns = [
     { key: 'lancamento', header: 'Nº Lanç.', width: 'compact' as const, render: (v: SgiDocumento) => <Button variant="ghost" size="sm" className="h-auto cursor-pointer px-0 font-mono text-primary" onClick={() => onVerDetalhe(v)}>#{v.numero_lancamento}</Button> },
@@ -101,9 +103,9 @@ export function TabelaVendas({ vendas, total, page, isLoading, onPageChange, onV
 
   return <div className="space-y-3">
     <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-sm text-slate-600">{total === 0 ? 'Nenhuma venda encontrada' : `${total.toLocaleString('pt-BR')} venda${total !== 1 ? 's' : ''} encontrada${total !== 1 ? 's' : ''}`}</p>{total > 0 && <p className="text-xs text-slate-500">Página {page} de {totalPages}</p>}</div>
-    <ResponsiveTable columns={columns} rows={vendas} rowKey={(v) => v.id} firstColumnSticky loading={isLoading} emptyTitle="Nenhuma venda encontrada" emptyDescription="Não há vendas para os filtros selecionados." rowTone={getDigisacRowTone}
+    <ResponsiveTable columns={columns.filter(coluna => (podeConversas || !['chamados','interacoes','contato','dias','digisac'].includes(coluna.key)) && (podeIa || !['influentes','bebe','nascimento'].includes(coluna.key)))} rows={vendas} rowKey={(v) => v.id} firstColumnSticky loading={isLoading} emptyTitle="Nenhuma venda encontrada" emptyDescription="Não há vendas para os filtros selecionados." rowTone={getDigisacRowTone}
       rowActions={(v) => <div className="flex justify-end gap-1"><Button variant="ghost" size="icon" aria-label="Observações" onClick={() => onObsClick?.(v)}><MessageSquare /></Button><Button variant="ghost" size="icon" aria-label="Ver detalhes" onClick={() => onVerDetalhe(v)}><Eye /></Button></div>}
-      renderMobileCard={(v) => <article className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"><div className="flex items-start justify-between gap-3"><div><p className="font-mono font-semibold text-primary">#{v.numero_lancamento}</p><p className="mt-1 font-medium text-slate-900">{v.cliente ?? '—'}</p></div>{statusBadge(v.status)}</div><div className="mt-4 grid grid-cols-2 gap-3">{mobileValue('Fechamento', formatData(v.data_fechamento))}{mobileValue('Valor total', brl(v.valor_total))}{mobileValue('Filial', v.filial ?? '—')}{mobileValue('Digisac', <DigisacStatusCell venda={v} />)}</div><div className="mt-4 flex justify-end gap-2"><Button variant="ghost" size="sm" onClick={() => onObsClick?.(v)}><MessageSquare />Observações</Button><Button variant="secondary" size="sm" onClick={() => onVerDetalhe(v)}><Eye />Detalhes</Button></div></article>}
+      renderMobileCard={(v) => <article className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"><div className="flex items-start justify-between gap-3"><div><p className="font-mono font-semibold text-primary">#{v.numero_lancamento}</p><p className="mt-1 font-medium text-slate-900">{v.cliente ?? '—'}</p></div>{statusBadge(v.status)}</div><div className="mt-4 grid grid-cols-2 gap-3">{mobileValue('Fechamento', formatData(v.data_fechamento))}{mobileValue('Valor total', brl(v.valor_total))}{mobileValue('Filial', v.filial ?? '—')}{podeConversas && mobileValue('Digisac', <DigisacStatusCell venda={v} />)}</div><div className="mt-4 flex justify-end gap-2"><Button variant="ghost" size="sm" onClick={() => onObsClick?.(v)}><MessageSquare />Observações</Button><Button variant="secondary" size="sm" onClick={() => onVerDetalhe(v)}><Eye />Detalhes</Button></div></article>}
     />
     {totalPages > 1 && <div className="flex items-center justify-between"><Button variant="secondary" size="sm" disabled={page <= 1} onClick={() => onPageChange(page - 1)}><ChevronLeft />Anterior</Button><span className="text-xs text-slate-500">{page} / {totalPages}</span><Button variant="secondary" size="sm" disabled={page >= totalPages} onClick={() => onPageChange(page + 1)}>Próxima<ChevronRight /></Button></div>}
   </div>

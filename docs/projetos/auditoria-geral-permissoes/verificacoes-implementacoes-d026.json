@@ -1,0 +1,984 @@
+{
+  "dataOperacional": "2026-12-10",
+  "decisao": "D-026",
+  "estado": "QA941_PG17_APROVADA_UI_PREPARATORIA_SQL609_DEV12_SEM_ATIVACAO_REAL",
+  "ativacaoReal": false,
+  "migrationsProd": 4,
+  "pedidos": {
+    "commit": "2e42c783d32824ec0e7357ac2475a606bc514bc8",
+    "allowlist": [
+      {
+        "file": "src/components/pedidos-personalizados/GestaoPedidosPersonalizados.tsx",
+        "sha256": "a26dcc384090168bcfd722d594750294af22dc7fc1685457d6757135ad9b7a2b",
+        "gitBlob": "a0b82c7f462563261800777008f1e7ed8a06ee64"
+      },
+      {
+        "file": "src/lib/pedidos-personalizados/server/avanco-status.test.ts",
+        "sha256": "6a3fa2ce2985084eb0e36740c2c72aa704a1e0766577534ca05859e61485be9e",
+        "gitBlob": "e416d94474efc69d6a44783b93ca3aa3d29a87b1"
+      },
+      {
+        "file": "src/lib/pedidos-personalizados/server/avanco-status.ts",
+        "sha256": "4c652ba0a18840e955aa4717921b1f0806ff25ef8e8210ece5f30004448c05e4",
+        "gitBlob": "952c91892c26caf8e14f92f1ba69b3910836a0f4"
+      },
+      {
+        "file": "src/lib/pedidos-personalizados/server/decorisi-handlers.test.ts",
+        "sha256": "dbe6608bce1cab9574bcbc0f476a3864e868ac8299d2fdda928ba88148014c02",
+        "gitBlob": "e652ce1aabecffc6b0ead57f12008c9c49cece87"
+      },
+      {
+        "file": "src/lib/pedidos-personalizados/server/status-handlers.test.ts",
+        "sha256": "c8de4ca179a911f1e2187e23009d158dd85e38ef2f1235bafe00564ccd2a4458",
+        "gitBlob": "51182bce11287f85204d158f0c47c48c8ad2ca39"
+      },
+      {
+        "file": "src/lib/pedidos-personalizados/server/status-handlers.ts",
+        "sha256": "65b1fd76e495ca7e24831e00790c09c248b7aee6584c3fd455085132e4775769",
+        "gitBlob": "1f86c0714725ae50a074f442ad1142e001397711"
+      },
+      {
+        "file": "src/lib/pedidos-personalizados/status-fluxo.ts",
+        "sha256": "55ae95f0d59fae258f7a42a5b1d1cb55798bbd1db034b375bbc8a85abc72e86b",
+        "gitBlob": "b9fe813684f6c3a2531860c518efa0b0920a78d6"
+      }
+    ],
+    "contrato": {
+      "draft": "vendedores autorizados conservam fechamento RASCUNHO→VENDA FECHADA",
+      "postSale": "somente perfil ativo gestao/pos_venda ou role superadmin, com demais gates preservados",
+      "profileSource": "app_usuarios_perfis→app_perfis_acesso!inner(chave,ativo), ator vindo do Auth/contexto; não do body",
+      "profileReadFailure": 503,
+      "cancel": "capacidade própria cancelar, fora do filtro de perfil do avanço",
+      "decorisiDraft": "mantém decorisi_fechar/cotação no endpoint próprio, sem AND com status_alterar",
+      "functionalEntry": {
+        "chave": "pedidos_personalizados.status_alterar",
+        "modulo": "pedidos_personalizados_gestao",
+        "rota": "/pedidos-personalizados",
+        "gates": "gatesConsulta(true)"
+      },
+      "initialSixGrantListsHardcoded": false,
+      "registryCoreChanges": false,
+      "DDL": false,
+      "serviceRPCsUnchanged": true,
+      "scopeStateVersionSupplierWhitelistCostsPreserved": true
+    },
+    "checks": {
+      "dirigidos": {
+        "passed": 282,
+        "failed": 0,
+        "skipped": 0,
+        "files": 10,
+        "workers": 1
+      },
+      "typecheckFinal": {
+        "exitCode": 0
+      },
+      "lint": {
+        "errors": 0,
+        "warnings": 1,
+        "baselineWarningMatch": true
+      },
+      "diffCheck": true,
+      "polling": {
+        "effects": 5,
+        "byteEquivalent": true
+      },
+      "peer": {
+        "agent": "comercial_datas",
+        "findingCount": 0,
+        "method": "RO fonte congelada, sem QA pesado ou escrita"
+      },
+      "geral": "NAO_EXECUTADA_POR_COORDENACAO",
+      "build": "NAO_EXECUTADO_POR_COORDENACAO"
+    },
+    "limits": [
+      "Revogação do perfil entre este preflight e commit não é serializada; sem enforcement DB global alegado",
+      "RPCs serviço-only/comandos de serviço existentes permanecem no contrato anterior",
+      "Testes HTTP/DB de transporte são mocks representativos; sem pessoa real/provedor/fluxo comercial executado",
+      "Nenhum browser novo nesta rodada; layout/polling preservados por diff e testes de regressão"
+    ]
+  },
+  "seisCapacidades": {
+    "commitGit": "3e718cad33fae5c14d65384152c3a65f153fe3b1",
+    "allowlist": [
+      {
+        "arquivo": "src/app/api/configuracoes/procurar-datas/[chave]/route.ts",
+        "tipo": "fonte",
+        "blobGit": "aabf2f1ecf906bf4f2547d82c3049fee6f7d12e2",
+        "sha256Arquivo": "9bd03a45e522cfe4a8eec4554938e7b6b69cce9cb2bb930fe72ee71402102fc5"
+      },
+      {
+        "arquivo": "src/app/api/configuracoes/procurar-datas/importar/route.ts",
+        "tipo": "fonte",
+        "blobGit": "c8867ce4c706406e675c7b08568323add265278b",
+        "sha256Arquivo": "6afdbd33679e114ad00dd2032242b55f107208262e5cc4b042e81846eafec257"
+      },
+      {
+        "arquivo": "src/app/api/usuarios-info/route.ts",
+        "tipo": "fonte",
+        "blobGit": "57109878a41fd58487046cf207494730eb87c738",
+        "sha256Arquivo": "f43431a73cf20e52e8c2328c95d3beae09da4392f9e1262f53b490902ed2a02f"
+      },
+      {
+        "arquivo": "src/app/configuracoes/procurar-datas/PageClient.tsx",
+        "tipo": "fonte",
+        "blobGit": "ee569a56d4454127ef92a9ffa00181003d38c356",
+        "sha256Arquivo": "675e71436f8fd9c4019a9a7cc5fa147b145678f3a4fbaf605667c644d26827c5"
+      },
+      {
+        "arquivo": "src/app/pos-venda/atendimento-automatico/PageClient.tsx",
+        "tipo": "fonte",
+        "blobGit": "ca30dc4d2671ec77377de835173f8f0895805d47",
+        "sha256Arquivo": "1c71cd9d0005791511ea807da54772d9286c7f5a98c9a8eae837e13230f1630b"
+      },
+      {
+        "arquivo": "src/components/chamados/CelulaObservacao.tsx",
+        "tipo": "fonte",
+        "blobGit": "c0b849234f505e9f8ce2d15bf0d61a1d28b2f931",
+        "sha256Arquivo": "5c21a52faf838b0134238b07f9004906d18432e7b129ec14c22ac05b334c9dc1"
+      },
+      {
+        "arquivo": "src/lib/atendimento-automatico/controle-administrativo.ts",
+        "tipo": "fonte",
+        "blobGit": "0e2db85b9730ef4eacd623e064ca0b3d1ee99469",
+        "sha256Arquivo": "e1ed23adc66332162d23bcc96c419e0967a65820d96582c3e077c7f919bee85f"
+      },
+      {
+        "arquivo": "src/lib/atendimento-automatico/permissoes-controle.ts",
+        "tipo": "fonte",
+        "blobGit": "3d7108c58a75c67fb8ee464bf13a5e358d6fd4f3",
+        "sha256Arquivo": "5f8220c27a19f2e60faaadf432dac935c9b2804b41bce33441bfab803f81c1f7"
+      },
+      {
+        "arquivo": "src/lib/atendimento-automatico/permissoes-d026-cliente.test.ts",
+        "tipo": "teste",
+        "blobGit": "a16544f18507b119facaab186ba64f01e8db3158",
+        "sha256Arquivo": "9ad8f4beecfec0456008a6577198291190d37be0ff5762273ca0ebf7772730cc"
+      },
+      {
+        "arquivo": "src/lib/atendimento-automatico/permissoes-d026-http.test.ts",
+        "tipo": "teste",
+        "blobGit": "f088b1761eddee8e97e447d2ca22e62dc6ab0f4d",
+        "sha256Arquivo": "92f53f6b605beac9fa6e029cabf97567c686f0e8f079b926c74315692a12eb8b"
+      }
+    ],
+    "chavesEEntradas": [
+      {
+        "chave": "chamados_finalizados.observacoes_editar",
+        "modulo": "chamados_finalizados",
+        "rota": "/chamados-finalizados"
+      },
+      {
+        "chave": "configuracoes_procurar_datas.editar",
+        "modulo": "configuracoes_procurar_datas",
+        "rota": "/configuracoes/procurar-datas"
+      },
+      {
+        "chave": "configuracoes_procurar_datas.importar",
+        "modulo": "configuracoes_procurar_datas",
+        "rota": "/configuracoes/procurar-datas"
+      },
+      {
+        "chave": "pos_venda_atendimento_automatico.bloqueio_cliente",
+        "modulo": "pos_venda_atendimento_automatico",
+        "rota": "/pos-venda/atendimento-automatico"
+      },
+      {
+        "chave": "pos_venda_atendimento_automatico.bloqueio_temporario",
+        "modulo": "pos_venda_atendimento_automatico",
+        "rota": "/pos-venda/atendimento-automatico"
+      },
+      {
+        "chave": "pos_venda_atendimento_automatico.parar",
+        "modulo": "pos_venda_atendimento_automatico",
+        "rota": "/pos-venda/atendimento-automatico"
+      }
+    ],
+    "checks": {
+      "regressao": {
+        "exitCode": 0,
+        "logIgnorado": ".env.d026-regressao.log",
+        "sha256": "87194cbca2ddbd81f4d48402a6a164fb32dae7a14c92bc60e7f41f1104c5fb1b",
+        "aprovados": 161,
+        "falhos": 0,
+        "skips": 0,
+        "arquivos": 9,
+        "workers": 1,
+        "runtimePglite": "C:/workspace/pglite-runtime/package/dist/index.js",
+        "jsonIgnorado": ".env.d026-regressao.json",
+        "sha256Json": "eaf6f79cc919661b29d53ef6674b8f82257ef147f81e820b0653ed55c0daf975"
+      },
+      "typecheck": {
+        "exitCode": 0,
+        "logIgnorado": ".env.d026-typecheck.log",
+        "sha256": "c1e97067c5f479a44a6f57297a0a8f87a59d181c3c529910f8bf059094bc3abb",
+        "tentativaInicial": {
+          "exitCode": 2,
+          "logIgnorado": ".env.d026-typecheck-inicial.log",
+          "sha256": "ded2b285918a4aa56d8c94dfc7adde4d0420bbaee9a333590a946e4e9e9a3ce0",
+          "diagnostico": "Três TS2345 na tipagem de fixture; corrigido Record para Partial<Record>, sem mudança JavaScript."
+        }
+      },
+      "lint": {
+        "exitCode": 0,
+        "logIgnorado": ".env.d026-lint.log",
+        "sha256": "c1e97067c5f479a44a6f57297a0a8f87a59d181c3c529910f8bf059094bc3abb"
+      },
+      "clienteReteste": {
+        "exitCode": 0,
+        "logIgnorado": ".env.d026-cliente-final.log",
+        "sha256": "9a4bbfea0d7dbdf093eff226efa24c45bfa28c878a6772dc9d6db6db282f839a",
+        "aprovados": 21
+      },
+      "lintFixtureReteste": {
+        "exitCode": 0,
+        "logIgnorado": ".env.d026-lint-fixture-final.log",
+        "sha256": "c1e97067c5f479a44a6f57297a0a8f87a59d181c3c529910f8bf059094bc3abb"
+      }
+    },
+    "invariantes": {
+      "observacoesGetIntacto": true,
+      "configHelpersValidacaoWhitelistIntactos": true,
+      "fluxosConfigAposGateByteIdenticos": true,
+      "rpcCON011AposGateByteIdentica": true,
+      "idempotenciaClienteIntacta": true,
+      "semHardcodeDeConcessoesPorPerfil": true,
+      "modoProdLegadoPreservado": true,
+      "frontDatas": "0/Controle"
+    },
+    "limites": [
+      "Registro/projeção central das6chaves fica sob reserva do coordenador e ainda não integra este commit.",
+      "Sem grants, modos de aplicação reais, DDL, escrita remota, Auth real, provedores ou efeitos comerciais.",
+      "Testes HTTP em memória usam handlers/resolvedor reais, Auth/snapshot/persistência simulados; UI usa renderização SSR com hook simulado, não browser autenticado.",
+      "RLS/DML direto legado e outros writers não foram alterados ou homologados por este recorte.",
+      "Geral/build não executados nesta frente; dependem de coordenação posterior.",
+      "Config-db conserva comportamento legado de importação parcial e auditoria separada, sem atomicização adicional."
+    ]
+  },
+  "laboratorios": {
+    "commits": [
+      "fdd558a74",
+      "12aa3e23d"
+    ],
+    "rotas": [
+      "/design-system",
+      "/preview-pv-batido",
+      "/atendimento-presencial/prancheta/teste-produtos-essenciais",
+      "/procurar-datas/dev-v2"
+    ],
+    "casos": 44,
+    "falhas": 0,
+    "skips": 0,
+    "lintErros": 0,
+    "lintAvisos": 0,
+    "peer": "pedidos_atendimento: revisao somente leitura, sem outra regressao concreta; achado middleware corrigido",
+    "componentePvBlobPreservado": "545898c4c4d6dc5b59c287f2619deaedc8b839bc",
+    "limite": "Testes de wrapper/middleware com Auth simulada. Ainda sem browser/HTTP da nova release."
+  },
+  "catalogo": {
+    "commit": "6aaa58ea9",
+    "casos": 70,
+    "falhas": 0,
+    "skips": 0,
+    "decisoesResolvidas": [
+      "D-013",
+      "D-007"
+    ]
+  },
+  "scriptsNode": {
+    "passaram": 42,
+    "falhas": 0,
+    "skips": 0,
+    "log": ".env.d026-final-node.log",
+    "logSha256": "6d439169778b5b65450545ffb4e3d847208afce282c6c90084442d867c5d4dac",
+    "comandoProveniencia": "Coleta Root; comando anterior de41casos preservado em scriptsNodeHistorico.",
+    "marcoHistorico": "602907e4b;42casos não foram apresentados como nova execução na pipeline941."
+  },
+  "limites": [
+    "Baterias dirigidas e repetições se sobrepõem; não somar à geral ou dobrar61SQL.",
+    "6316/0/8 refere-se a941PG17.5;6254/6029 e5869/062PG18 são históricos preservados.",
+    "UI preparatória152focais/58browser usa fixtures e não ativa consumidor/cron ou usuários reais.",
+    "C permanece com quatro migrations PROD e sete pacotes; A3 não publicado/URL pública pendente; A6 positivo nativo/A7 ensaio nativo e preflight próprios.",
+    "SQL609 posterior à geral aplicado sóDEV12; trigger e app intactos, não A7PROD.",
+    "Logs pós-C são amostrais com janela15min; não observação contínua.",
+    "Ativação em funcionários continua reservada à revisão posterior."
+  ],
+  "consultaConfiguracoes": {
+    "commitGit": "98a67e73846bd7ffd0f6cd81c918d1977e4e2b06",
+    "allowlist": [
+      {
+        "arquivo": "src/app/api/configuracoes/procurar-datas/auditoria/route.ts",
+        "tipo": "fonte",
+        "blobGit": "78125f10179a1df79588a4619c0b2359a1bfe0e3",
+        "sha256Arquivo": "d964a3ed5ccbfea96ee2fe1c60e9b4b8629fac22d319912fa7bca052f309b64a"
+      },
+      {
+        "arquivo": "src/app/api/configuracoes/procurar-datas/config-normalizada/route.ts",
+        "tipo": "fonte",
+        "blobGit": "05f06f77686c23b64d0c92ec3e530678b61f3331",
+        "sha256Arquivo": "8454d5e00c6d84230e38c7d3f7fc490d8097dfc25de927b3b0970854c4c0aebb"
+      },
+      {
+        "arquivo": "src/app/api/configuracoes/procurar-datas/route.ts",
+        "tipo": "fonte",
+        "blobGit": "20a55d54b14d350cfed37be9417b456d044d3880",
+        "sha256Arquivo": "4ff8cd7fff078bd89c70415c3d6073245d8ad9255400702945e3ddc1f4c73d00"
+      },
+      {
+        "arquivo": "src/app/api/configuracoes/procurar-datas/snapshot/route.ts",
+        "tipo": "fonte",
+        "blobGit": "676a4cc19455a0680711ed4f2d08523debbf63b8",
+        "sha256Arquivo": "1f19b635321e30929e23d6b5c2b9be90398c3b71c9eb7fd22c7d0046a4c4db44"
+      },
+      {
+        "arquivo": "src/app/configuracoes/procurar-datas/PageClient.tsx",
+        "tipo": "fonte",
+        "blobGit": "9a0ca18f08e12b60d1019f0ac34877a8e8d8a6b9",
+        "sha256Arquivo": "9a755f7cdbe61e417872aa6da104a8bfa4b997ff1448b35b8b46e66dc91411cc"
+      },
+      {
+        "arquivo": "src/app/configuracoes/procurar-datas/page.tsx",
+        "tipo": "fonte",
+        "blobGit": "1ca4f60b7531797e7630c5a58a2ba49d37d3768d",
+        "sha256Arquivo": "68e957f017c21c0bd64e3be7b6f83c174e206f72a3fe044f9caefef176bf2554"
+      },
+      {
+        "arquivo": "src/app/configuracoes/procurar-datas/permissoes-leitura.test.ts",
+        "tipo": "teste",
+        "blobGit": "75655b781b9abac6fdad8c9c5ad542693251e1cc",
+        "sha256Arquivo": "6a4feb7cd09dfcf6f5ac23eb4c55c2598bd31a3df8158a7fdd28a807fda0c09f"
+      },
+      {
+        "arquivo": "src/lib/atendimento-automatico/permissoes-d026-cliente.test.ts",
+        "tipo": "teste",
+        "blobGit": "97e56e7f46c06f53252be46b11fcf14915ef33d3",
+        "sha256Arquivo": "2425df7c04a597dcc0c25c22ae83ec83249ad1afea0d347f1b56569f1542c6e1"
+      }
+    ],
+    "checks": {
+      "testes": {
+        "exitCode": 0,
+        "logIgnorado": ".env.d026-config-leitura-testes.log",
+        "sha256": "4335c99183fcafede3301efe4088dbe564aaeabddda78926511ccdbdf50133db",
+        "aprovados": 205,
+        "falhos": 0,
+        "skips": 0,
+        "arquivos": 10,
+        "workers": 1,
+        "runtimePglite": "C:/workspace/pglite-runtime/package/dist/index.js",
+        "jsonIgnorado": ".env.d026-config-leitura-testes.json",
+        "sha256Json": "7c1a99724f33de8625a1de3ca3ada20484e5fcacbdd36db317b22013c6626569"
+      },
+      "typecheck": {
+        "exitCode": 0,
+        "logIgnorado": ".env.d026-config-leitura-typecheck.log",
+        "sha256": "c1e97067c5f479a44a6f57297a0a8f87a59d181c3c529910f8bf059094bc3abb"
+      },
+      "lint": {
+        "exitCode": 0,
+        "logIgnorado": ".env.d026-config-leitura-lint.log",
+        "sha256": "c1e97067c5f479a44a6f57297a0a8f87a59d181c3c529910f8bf059094bc3abb"
+      }
+    },
+    "invariantes": {
+      "frontDatas": "0/Controle",
+      "guardsLegadosPreservados": true,
+      "quatroGetsSemDiferencaAlemDeImportEGate": true,
+      "helpersConfigDbConfigServiceSheetsValidarWhitelistIntactos": true,
+      "sessaoProviderCompartilhada": true,
+      "modosProdLegadosSemMudanca": true,
+      "semPerfilHardcodedParaConcessao": true,
+      "nenhumCampoOuQueryAlterado": true
+    },
+    "limites": [
+      "Registro e projeção central para91 capacidades ficam sob reserva do coordenador, fora deste commit.",
+      "A matriz/concessões/modos em usuários reais não foram aplicados; nenhum DDL, banco remoto, Auth ou provedor real exercitado.",
+      "UI validada por SSR com hook simulado (24 casos); não houve browser nem Provider real nesta frente.",
+      "41 novos casos de leitura usam handlers/wrapper/resolvedor reais, com Auth/snapshot/dados simulados.205 é total dirigido com regressões, não somar à rodada anterior161.",
+      "Geral/build e QA visual/autenticada integradas ficam com o coordenador.",
+      "RLS/DML direto e outros writers não são cobertos pela autorização funcional dos handlers."
+    ]
+  },
+  "custos": {
+    "commit": "59c4f5b0a",
+    "casosDirigidos": 91,
+    "falhas": 0,
+    "skips": 0,
+    "lintErros": 0,
+    "lintAvisos": 1,
+    "contrato": "GestaoPedido: flag DTO = sigilo fixo AND capacidade; deny/falha omitem custo sem bloquear leitura. Novo preservado; preco/totalVenda intocados. Comparacao recebe baseline sigilo fixo.",
+    "peer": "pedidos_atendimento RO sem regressao concreta; sem HTTP/browser desse recorte ainda."
+  },
+  "registro": {
+    "commit": "5403754e2",
+    "capacidadesIntegradas": 92,
+    "catalogo": 92,
+    "aplicarAoBanco": false,
+    "proposta": {
+      "perfisAtivos": 4,
+      "valoresDefinidosPorPerfil": 88,
+      "pendentesTecnicosPorPerfil": 4,
+      "dependenciasInvalidasPorPerfil": 0,
+      "falseNaoEGrantPositivo": true
+    }
+  },
+  "checksConjunto": {
+    "codigoBase": "941c340f50d00164c73f3167315261ed50c60ffc",
+    "geral": {
+      "success": true,
+      "aprovados": 6316,
+      "falhas": 0,
+      "skips": 8,
+      "arquivos": 397,
+      "inicioEpochMs": 1796886284547,
+      "PGliteRuntime": "C:/workspace/permissoes-pg17-d026/runtime/package/dist/index.js",
+      "postgresSimuladoVersion": "17.5",
+      "workers": 2,
+      "skipsDetalhados": [
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere resolve coordenadas por CEP + numero e nao tenta outras estrategias"
+        },
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere usa endereco completo quando CEP + numero nao encontra"
+        },
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere usa logradouro + numero + cidade + UF quando endereco completo nao encontra"
+        },
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere nao escolhe aleatoriamente quando CEP retorna multiplos candidatos"
+        },
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere rejeita lat/lng invalidos do geo_cache"
+        },
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere retorna geo_cache_nao_resolvido quando nenhuma estrategia encontra"
+        },
+        {
+          "arquivo": "drive-xml.integration.test.ts",
+          "caso": "Drive real: grava, verifica bytes, repete e reconhece FEITO sem duplicar"
+        },
+        {
+          "arquivo": "dfe-limites.integration.test.ts",
+          "caso": "Lua em Redis real isolado bloqueia concorrência, repetições, 21ª consulta e CNPJ bloqueado"
+        }
+      ],
+      "limiteVersao": "PGlite0.3.16/PG17.5 WASM um backend; não equivale a Auth/concorrência/cluster nativo PROD17.6.",
+      "arquivosProveniencia": "397 entradas testResults; numTotalTestSuites do reporter também conta suítes aninhadas."
+    },
+    "TypeScriptExitCode": 0,
+    "lint": {
+      "erros": 0,
+      "avisos": 59
+    },
+    "build": {
+      "exitCode": 0,
+      "next": "16.5.1",
+      "log": ".env.d026-horarios-recuperacao-build.log",
+      "TypeScriptIncluido": true
+    },
+    "pipeline": ".env.d026-horarios-recuperacao-qa.json",
+    "hashes": {
+      ".env.d026-horarios-recuperacao-build.log": "a3bc6dd6867c34f949bdafe9e0dc80b1d083d60a3828b55f1ed6d08f5aa31cbe",
+      ".env.d026-horarios-recuperacao-geral.json": "30d5cbea856e7b15852fc26c2c22727787d3cf350e59521fa4dc26fdf30706f8",
+      ".env.d026-horarios-recuperacao-geral.log": "20e6c4f616c5879b6fedf1a91a1411b0cc088be19a33a56b6f8ab185ff85e3ac",
+      ".env.d026-horarios-recuperacao-lint.json": "1df1902c04a5ca2bfbaeb4c74e8ef30e9937d8e677aaff9d5fe360d75d9c3dd2",
+      ".env.d026-horarios-recuperacao-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      ".env.d026-horarios-recuperacao-qa.json": "f103d17a8188d492b3292bd9734dd1a38772004181a68ad6f14d338e9fb627df",
+      ".env.d026-horarios-recuperacao-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "limiteEscopo": "Última geral941 inclui A3/UI preparatória; SQL609 posterior tem QA dirigida própria, não nova geral.",
+    "naoSomarHistoricosOuDirigidos": true,
+    "provaRoot": "verificacoes-integrado-horarios-recuperacao-d026.json"
+  },
+  "temporalPuro": {
+    "commits": [
+      "052b22a28",
+      "062d2bbf4"
+    ],
+    "dirigidos": 87,
+    "falhas": 0,
+    "skips": 0,
+    "consumidoresOperacionais": 0,
+    "limites": "Recibo confiavel futuro de inicio deve ser persistido/autenticado. Contexto nao nasce por pagina aberta/GET; origem ativa/identificada revalidada, snapshot preserva aceite sem revogacao retroativa por edicao normal."
+  },
+  "integracaoMainA4": {
+    "commit": "3a61e25198e5c2bbfec9e6f57ae9a10387ff79d7",
+    "arvoresSrcSupabaseScriptsIdenticas": true
+  },
+  "fixCelula": {
+    "origem": "4bd57b429b9e66c8fb50b168c47cadfae5936c4a",
+    "integrado": "4bc438041",
+    "escopo": "Uma linha data-no-drag apenas em celula editavel. DS/guards/teclado/readonly preservados.",
+    "browser": "Seis pares de tela/viewport reais em fixture; Auth/transporte em RAM;14 comandos interceptados, nenhum negativo/pageError/externo.",
+    "buildFinal": {
+      "codigoBase": "3a61e25198e5c2bbfec9e6f57ae9a10387ff79d7",
+      "exitCode": 0,
+      "TypeScriptIncluido": true,
+      "logSha256": "bfa4eed14421f5c525892e0ce6932bdc633bf1261d63926c07bf35989cedb918"
+    },
+    "retesteSSR": {
+      "aprovados": 24,
+      "falhas": 0,
+      "skips": 0,
+      "jsonSha256": "4a9f0ae78c415dcf6f621641e76a43adae91b62ac80ce9a7f9b2af520c6ef374"
+    }
+  },
+  "migrationsDEVContinuidade": 12,
+  "pacotesPublicados": 7,
+  "migrationsProdEscopo": "Somente quatro SQL C desta continuidade; não é contagem histórica total do projeto.",
+  "checksConjuntoHistoricoPG18": {
+    "codigoBase": "062d2bbf4",
+    "geral": {
+      "success": true,
+      "aprovados": 5869,
+      "falhas": 0,
+      "skips": 8,
+      "arquivos": 388,
+      "inicioEpochMs": 1796873234184,
+      "PGliteRuntime": "C:/workspace/pglite-runtime/package/dist/index.js",
+      "workers": 1,
+      "skipsDetalhados": [
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere resolve coordenadas por CEP + numero e nao tenta outras estrategias"
+        },
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere usa endereco completo quando CEP + numero nao encontra"
+        },
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere usa logradouro + numero + cidade + UF quando endereco completo nao encontra"
+        },
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere nao escolhe aleatoriamente quando CEP retorna multiplos candidatos"
+        },
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere rejeita lat/lng invalidos do geo_cache"
+        },
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere retorna geo_cache_nao_resolvido quando nenhuma estrategia encontra"
+        },
+        {
+          "arquivo": "drive-xml.integration.test.ts",
+          "caso": "Drive real: grava, verifica bytes, repete e reconhece FEITO sem duplicar"
+        },
+        {
+          "arquivo": "dfe-limites.integration.test.ts",
+          "caso": "Lua em Redis real isolado bloqueia concorrência, repetições, 21ª consulta e CNPJ bloqueado"
+        }
+      ],
+      "postgresSimuladoVersion": "18.3",
+      "limiteVersao": "PGliteatual0.5.8 e PostgreSQL18.3; nao equivale a ensaio17.6PROD. DEVreal17.12 ensaiado separadamente nas migrations aplicadas."
+    },
+    "TypeScriptExitCode": 0,
+    "lint": {
+      "erros": 0,
+      "avisos": 59
+    },
+    "build": {
+      "exitCode": 0,
+      "next": "16.5.1",
+      "compilacaoSegundos": 26.1
+    },
+    "hashes": {
+      ".env.d026-geral.json": "efe622231c4dc256da1dc585f9f7fd0cf3e0dd73cd803164c345bfb601d16896",
+      ".env.d026-geral.log": "8f5ad0103981b41100946e5f1988eb3f693bec02287746299be653fc03667782",
+      ".env.d026-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      ".env.d026-lint.json": "509b713cdd58d1eafed3e3c6acbaedd94874a658b8d350b61d092376b5773a8d",
+      ".env.d026-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      ".env.d026-build.log": "caac65ff65b0c788bf72654b53da34c9ded117356c3a5594ab743e398985263d"
+    }
+  },
+  "scriptsNodeHistorico": {
+    "passaram": 41,
+    "falhas": 0,
+    "comando": "node --test scripts/permissoes/gerar-matriz-operacional.test.mjs scripts/permissoes/con001-concorrencia-http.test.mjs scripts/dev-safety/policy.test.mjs scripts/dev-safety/synthetic-policy.test.mjs scripts/dev-safety/promocoes-policy.test.mjs scripts/dev-safety/con001-concorrencia-policy.test.mjs scripts/dev-safety/catalog.test.mjs",
+    "matrizCheck": {
+      "semDrift": true,
+      "celulas": 460,
+      "somenteLeitura": true
+    }
+  },
+  "publicacaoC": {
+    "pr": 11,
+    "candidato": "8c6160fa84d2607d1dc1d1386bc7af8ad794d1c4",
+    "arvore": "0599940126d78764c2e752bc36af038b563b19f5",
+    "merge": "a0c904edc5b77d9d153fa5b46dc0af1e087a46b2",
+    "mergeUTC": "2026-12-10T06:07:38Z",
+    "deployment": "dpl_7gNp2gWwFXuz3ZLqEvntMJJi2g5S",
+    "url": "lebebe-jubmd81e5-lebebes-projects.vercel.app",
+    "alias": "lebebe.cloud",
+    "estado": "READY_PRODUCTION_POS_CHECK_AMOSTRAL",
+    "arquivosSQL": 4,
+    "registrosProd": [
+      "20261210055940",
+      "20261210060216",
+      "20261210060240",
+      "20261210060308"
+    ],
+    "QA": {
+      "geral": {
+        "aprovados": 4731,
+        "falhas": 0,
+        "skips": 8,
+        "postgresSimuladoVersion": "17.5"
+      },
+      "SQL": {
+        "aprovados": 60,
+        "falhas": 0,
+        "skips": 0,
+        "decisoesGuardPorFase": 208,
+        "dependencias": 112,
+        "blobsGitLFExatos": true,
+        "rawCRLFNormalizadoIdentico": true,
+        "naoSomarRepeticoes": true
+      },
+      "TypeScriptExitCode": 0,
+      "lint": {
+        "erros": 0,
+        "avisos": 60
+      },
+      "buildExitCode": 0
+    },
+    "concessoesFuncionais": 0,
+    "modosAplicacao": 0,
+    "rollbackExecutado": false,
+    "consumidorHTTPouUIdeC": false,
+    "postCheck": {
+      "login": 200,
+      "apiAnon": 401,
+      "labs404": 4,
+      "InicioMeSessaoLegitimaLeituras": 2,
+      "meStatuses": [
+        200,
+        200
+      ],
+      "recebimentoGET": 200,
+      "consoleErros": 0,
+      "DMLComercialTeste": false,
+      "contagensFingerprintsLegadosPreservados": true,
+      "funcoesSGIPreservadas": 6,
+      "logs": {
+        "janelaConsultaMinutos": 15,
+        "linhasErrorFatal": 0,
+        "amostral": true,
+        "observacaoContinua": false,
+        "ultimaConsultaUTC": "2026-12-10T06:39:18Z"
+      }
+    },
+    "provas": [
+      "manifesto-release-c-d026.json",
+      "verificacoes-fundacao-c-prod-d026.json",
+      "verificacoes-pos-publicacao-c-d026.json"
+    ]
+  },
+  "frentesPendentes": {
+    "horario": {
+      "SQLCasos": 61,
+      "APICasos": 114,
+      "sessaoHelperCasos": 53,
+      "isolados": true,
+      "consumidorOperacionalContinuidade": false,
+      "UI": "Implementada e integrada941;152focais/58browser fixtures desktop/mobile,0chamadas reais,2capturas Root inspecionadas. Sem consumidor operacional.",
+      "semConcessaoOuAtivacaoReal": true,
+      "provaUI": "verificacoes-horarios-ui-d026.json",
+      "UICommitOrigem": "6fce5d14692d5c1370366ccdc8515d4179df947c",
+      "UIIntegrada": "941c340f5",
+      "casosFocaisUI": 152,
+      "browserCenariosFixture": 58,
+      "chamadasReaisBrowser": 0
+    },
+    "A6": {
+      "commit": "641563999112e2badec05582dd637dba5be3f9da",
+      "QA": {
+        "aprovados": 4888,
+        "falhas": 0,
+        "skips": 8,
+        "TypeScriptExitCode": 0,
+        "lint": {
+          "erros": 0,
+          "avisos": 60
+        },
+        "buildExitCode": 0
+      },
+      "SQL40IncluidoSemSomar": true,
+      "gateAberto": "Positivo nativo com whitelist legítima; não equivale a testes core/negações DEV.",
+      "publicado": false,
+      "precondicaoAtual": "Conta técnica Auth disponível/ativa, sem correspondência na whitelist estática; reader DEV false. Não ampliar whitelist ou mudar conta para forçar teste.",
+      "alinhamentoMainC": {
+        "head": "771f3fcd18e4de9bb0213fb0f01212f616de85f3",
+        "baseIncorporada": "a0c904edc5b77d9d153fa5b46dc0af1e087a46b2",
+        "somenteQuatroSQLCJaPublicados": true,
+        "runtimeInalterado": true,
+        "deltaContraMainCPaths": 29,
+        "qaContinuaFonte": "641563999112e2badec05582dd637dba5be3f9da",
+        "naoSomarOuAlegarNovaQA": true,
+        "provaLocalA6": ".env.a6-base-c.json"
+      }
+    },
+    "A3": {
+      "AuthUIProdSiteUrlHost": "lebebe.cloud",
+      "AuthUIProdAllowlistRotas": [
+        "/resetar-senha",
+        "/definir-senha"
+      ],
+      "URLRuntimeEfetivaConfirmada": false,
+      "LEBEBE_APP_URLValor": "não confirmado",
+      "NEXT_PUBLIC_APP_URL": "não apareceu na metadata listada; não prova ausência no runtime/build",
+      "semResetReal": true,
+      "proximoCandidato": "Canônico3bf concluído e integrado3fc; QA própria4779/0/8 e geral941 distintas, publicação/URL pública continuam pendentes.",
+      "setupPreTypecheckExitCode": 0,
+      "canonizacaoEnv": "Implementada e testada; origem runtime pública Production ainda não confirmada.",
+      "manifesto": "manifesto-release-a3-d026.json",
+      "candidato": "3bf89e0ba14af8919b823231d53bd4a74ccda166",
+      "integrado": "3fc779873",
+      "qaIsolada": {
+        "aprovados": 4779,
+        "falhas": 0,
+        "skips": 8,
+        "arquivos": 328,
+        "focaisIncluidos": 66,
+        "TypeScriptExitCode": 0,
+        "lint": {
+          "erros": 0,
+          "avisos": 60
+        },
+        "buildExitCode": 0
+      },
+      "publicado": false,
+      "emailRealEnviado": false,
+      "gateURLPublicaAsync": "Pergunta do Root sem resposta; não inferir valor, hardcode ou alterar env/settings."
+    },
+    "roleStatus": {
+      "historicoD025": "Migration inicial DEV20261210024906 e prova original preservadas; path vazio herdado era incompatível com triggerPROD.",
+      "compatibilidadePosterior": {
+        "commit": "609c2f671a6dc45f239c23d624b0f6493c0eb8b6",
+        "arquivos": 2,
+        "SQLDirigidosPG17_5": 37,
+        "TypeScriptEscopadoExitCode": 0,
+        "lintErros": 0,
+        "peerAchados": 0,
+        "aplicacaoDEV": "20261210071635",
+        "RPCs": 2,
+        "security": "INVOKER",
+        "owner": "postgres",
+        "execute": "somente service_role",
+        "searchPath": [
+          "pg_catalog",
+          "public",
+          "pg_temp"
+        ],
+        "corposCanonicosPreservados": true,
+        "triggerLegadoIntacto": true,
+        "estadoUsuariosPreservado": true,
+        "SGI": {
+          "digestAntesDepois": "f51ea4d5a004948043fdddd9995a5d20",
+          "formula": "nova expanded; comparar somente antes/depois deste recorte, não45cc/bd49/C PROD"
+        },
+        "ensaioNativoRollback": {
+          "estado": "APROVADO_DEV17.12",
+          "escritasSinteticas": 2,
+          "auditoriasSinteticas": 2,
+          "rollbackSubtransacaoP0268": true,
+          "rollbackTotal": true,
+          "cleanupIndependenteZero": true,
+          "AuthHTTPReal": false,
+          "prova": "verificacoes-role-status-path-dev-d026.json"
+        },
+        "deltaFuncionalApp": false,
+        "sqlSha256GitLF": "316c9c28a9afb2325f5dd5c90a6be9b3cbc099e178f347a972b02d9e37d632ec"
+      },
+      "funcoesExistemPROD": false,
+      "aplicadoPROD": false,
+      "publicadoA7": false,
+      "proximoPasso": "QA/preflight da release A7 e preparação de AuthHTTP sintético autorizado com transporte e cleanup fechados; nenhum A7 PROD ainda.",
+      "provaCompatibilidadeDEV": "verificacoes-role-status-path-dev-d026.json",
+      "candidatoA7": {
+        "commit": "6c03686e7b8ff858fd560bd87573d8608519e37d",
+        "tree": "4445f418d4be6e5837430e26c7826e15e2f5ecb8",
+        "base": "a0c904edc5b77d9d153fa5b46dc0af1e087a46b2",
+        "paths": 6,
+        "focal": 116,
+        "geral": {
+          "pass": 4787,
+          "fail": 0,
+          "skip": 8,
+          "files": 328
+        },
+        "SQLExterno": {
+          "pass": 38,
+          "fail": 0,
+          "skip": 0,
+          "engine": "PG17.5",
+          "separadoDaGeral": true
+        },
+        "lint": {
+          "errors": 0,
+          "warnings": 60,
+          "baselineIdentica": true
+        },
+        "TypeScriptExit": 0,
+        "buildExit": 0,
+        "AuthHTTPReal": false,
+        "publicado": false
+      }
+    }
+  },
+  "integracaoMainC": {
+    "commit": "d59140f98",
+    "arvoresSrcScriptsSupabaseConfigIdenticas": true,
+    "prova": "verificacoes-integrado-final-d026.json"
+  },
+  "runnerCVersionado": {
+    "origem": "41ebe70bb276cf265dd18954de1a2892d5adb911",
+    "integracao": "1f4c2a40a",
+    "somenteOptIn": true,
+    "nodeCheckExitCode": 0,
+    "lint": {
+      "erros": 0,
+      "avisos": 0
+    },
+    "semRepetirQAApp": true
+  },
+  "checksConjuntoHistoricoPG17": {
+    "codigoBase": "602907e4b89875998ac82b4eef0bb47b44084946",
+    "geral": {
+      "success": true,
+      "aprovados": 6254,
+      "falhas": 0,
+      "skips": 8,
+      "arquivos": 396,
+      "inicioEpochMs": 1796880320773,
+      "PGliteRuntime": "C:/workspace/permissoes-pg17-d026/runtime/package/dist/index.js",
+      "postgresSimuladoVersion": "17.5",
+      "workers": 1,
+      "skipsDetalhados": [
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere resolve coordenadas por CEP + numero e nao tenta outras estrategias"
+        },
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere usa endereco completo quando CEP + numero nao encontra"
+        },
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere usa logradouro + numero + cidade + UF quando endereco completo nao encontra"
+        },
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere nao escolhe aleatoriamente quando CEP retorna multiplos candidatos"
+        },
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere rejeita lat/lng invalidos do geo_cache"
+        },
+        {
+          "arquivo": "consulta-datas-mere.test.ts",
+          "caso": "consulta-datas-mere retorna geo_cache_nao_resolvido quando nenhuma estrategia encontra"
+        },
+        {
+          "arquivo": "drive-xml.integration.test.ts",
+          "caso": "Drive real: grava, verifica bytes, repete e reconhece FEITO sem duplicar"
+        },
+        {
+          "arquivo": "dfe-limites.integration.test.ts",
+          "caso": "Lua em Redis real isolado bloqueia concorrência, repetições, 21ª consulta e CNPJ bloqueado"
+        }
+      ],
+      "limiteVersao": "PGlite0.3.16/PG17.5 WASM um backend; não equivale a Auth/concorrência/cluster nativo PROD17.6."
+    },
+    "TypeScriptExitCode": 0,
+    "lint": {
+      "erros": 0,
+      "avisos": 59
+    },
+    "build": {
+      "exitCode": 0,
+      "next": "16.5.1",
+      "log": ".env.d026-final-integrado-build.log",
+      "TypeScriptIncluido": true
+    },
+    "hashes": {
+      ".env.d026-final-geral-pg17.json": "49b0fad151917e4ce7284c85d22633424bd7c9d9cabb7bfb606ec426a8942c37",
+      ".env.d026-final-geral-pg17.log": "5556d78646b78749f48d3209e7197fc97a6b94a2e6b43f41bccfdc315e7ea478",
+      ".env.d026-final-lint.json": "64160600cd97de7195e9cfe07040566ed61d977bfb4e91ca989f5eaef062dcd1",
+      ".env.d026-final-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      ".env.d026-final-node.log": "6d439169778b5b65450545ffb4e3d847208afce282c6c90084442d867c5d4dac",
+      ".env.d026-final-integrado-build.log": "f5d0296b0620049955a32d98cad1aea57ce890769d29c28e2e2a593a7894720f"
+    },
+    "tentativaPreliminarPG18": {
+      "resultado": "Falhou no assert de versão SQL/engine; preservada como histórico, não falha funcional demonstrada nem ensaio17.5.",
+      "naoSomarBaterias": true,
+      "falhas": 1,
+      "classe": "Assert engine17 do ensaio AUT002, não falha funcional demonstrada."
+    },
+    "limiteEscopo": "Código602907e4b; UIhorários posterior em implementação DEV não é automaticamente coberta.",
+    "provaRoot": "verificacoes-integrado-final-d026.json"
+  },
+  "horariosUI": {
+    "prova": "verificacoes-horarios-ui-d026.json",
+    "origem": "6fce5d14692d5c1370366ccdc8515d4179df947c",
+    "integracao": "941c340f5",
+    "qaFocal": {
+      "suites": 7,
+      "pass": 152,
+      "fail": 0,
+      "skip": 0,
+      "maxWorkers": 1,
+      "log": ".env.janelas-ui-test-final.log"
+    },
+    "browser": {
+      "exit": 0,
+      "cenarios": 58,
+      "desktop": 29,
+      "mobile": 29,
+      "errosJS": 0,
+      "chamadasReais": 0,
+      "proof": ".env.janelas-ui-browser.json",
+      "sha256": "5b1cbc3b45ed5df0249afc53f700d06d4e40bcfeffe387223a03dce825c3fbe5",
+      "log": ".env.janelas-ui-browser-final.log"
+    },
+    "RootInspecionouCapturas": 2,
+    "ativacaoOperacional": false
+  },
+  "dependenciasA3A7": {
+    "provaIgnorada": ".env.a3-dependencias-ro.json",
+    "sha256": "5b365c552f307a0c131566b1c2c2104bdfd9d995b381f7d61fa141af575f5675",
+    "lockSha256": "eb567bec6f09c4e619266c21710585fe7395e4a5672eee23274b2a9114d476de",
+    "auditProd": {
+      "info": 0,
+      "low": 0,
+      "moderate": 9,
+      "high": 8,
+      "critical": 0,
+      "total": 17
+    },
+    "auditCompleto": {
+      "info": 0,
+      "low": 1,
+      "moderate": 12,
+      "high": 15,
+      "critical": 0,
+      "total": 28
+    },
+    "URLsRemanescentesComparados": 67,
+    "URLsNovos": 0,
+    "URLsRemovidos": 0,
+    "atualizacoesExecutadas": false,
+    "riscoResidualAberto": true,
+    "limite": "Não contar escopos diferentes como alertas novos; zeroCritical não autoriza release/upgrade. Candidatas exigem aprovação e ensaio próprios.",
+    "refinamento": "Resend6.12.3 troca parser por postal-mime; mailparser3.9.11 ainda fixa transitivas afetadas. Nenhum DFE/Recebimento alterado.",
+    "prova": "verificacoes-dependencias-a3-a7-d026.json"
+  }
+}

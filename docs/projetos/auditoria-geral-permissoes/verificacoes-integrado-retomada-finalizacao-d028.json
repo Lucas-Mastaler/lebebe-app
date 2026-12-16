@@ -1,0 +1,354 @@
+{
+  "source": "0fe2d8f1017b249ab59bd9bf4a1647be18c22879",
+  "startedUTC": "2026-12-10T15:32:43.279715+00:00",
+  "checks": [
+    {
+      "name": "geral",
+      "exit": 0,
+      "log": ".env.d028-retomada-finalizacao-geral.log"
+    },
+    {
+      "name": "lint",
+      "exit": 0,
+      "log": ".env.d028-retomada-finalizacao-lint.log"
+    },
+    {
+      "name": "typecheck",
+      "exit": 0,
+      "log": ".env.d028-retomada-finalizacao-typecheck.log"
+    },
+    {
+      "name": "build",
+      "exit": 0,
+      "log": ".env.d028-retomada-finalizacao-build.log"
+    }
+  ],
+  "vitest": {
+    "passed": 6834,
+    "failed": 0,
+    "skipped": 8,
+    "files": 409,
+    "skips": [
+      "consulta-datas-mere resolve coordenadas por CEP + numero e nao tenta outras estrategias",
+      "consulta-datas-mere usa endereco completo quando CEP + numero nao encontra",
+      "consulta-datas-mere usa logradouro + numero + cidade + UF quando endereco completo nao encontra",
+      "consulta-datas-mere nao escolhe aleatoriamente quando CEP retorna multiplos candidatos",
+      "consulta-datas-mere rejeita lat/lng invalidos do geo_cache",
+      "consulta-datas-mere retorna geo_cache_nao_resolvido quando nenhuma estrategia encontra",
+      "Drive real: grava, verifica bytes, repete e reconhece FEITO sem duplicar",
+      "Lua em Redis real isolado bloqueia concorrência, repetições, 21ª consulta e CNPJ bloqueado"
+    ]
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 59
+  },
+  "engine": "PG17.5 WASM/PGlite, nativeDEV17.12 separated",
+  "evidenceHashes": {
+    ".env.d028-retomada-finalizacao-qa.json": "e738580a28b5783180db212141e20ed3da650e0fe8d82e2da7e5001d4e14308a",
+    ".env.d028-retomada-finalizacao-geral.json": "ecc29262da15ce0635db569a0845c2b537a3c26b45e1c323ffff4cf1e87984f3",
+    ".env.d028-retomada-finalizacao-lint.json": "0928364db43dd8f4486dbf684a4dc6887e54772f52ff6d0ec22ff5f9dfe4939f",
+    ".env.d028-retomada-finalizacao-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".env.d028-retomada-finalizacao-build.log": "4dfffd17afbdf0b580b41014f0cfe4e491ad15dba766fd6aa26880d2d6d74e75"
+  },
+  "trees": {
+    "src": {
+      "tested": "f22a4f7849725182cf290b0528554f5e83663c88",
+      "current": "f22a4f7849725182cf290b0528554f5e83663c88",
+      "identical": true
+    },
+    "supabase": {
+      "tested": "80d9f326014139070901362c0aab3fcdbf7c1e05",
+      "current": "80d9f326014139070901362c0aab3fcdbf7c1e05",
+      "identical": true
+    },
+    "scripts": {
+      "tested": "8f90afb50033e1c12fe82bc45e6e81d5ad2e5bc8",
+      "current": "8f90afb50033e1c12fe82bc45e6e81d5ad2e5bc8",
+      "identical": true
+    }
+  },
+  "scopes": {
+    "finalizacao": "77 route fixtures, including24before-failure cases; realreadmetadata DEV/PROD only",
+    "retomada": "400 directed SDK/SSR fixtures and93 SQL fixtures, included/overlapping general; not extra counts",
+    "nativeReader": "20261210153412 DEV OFF,4negative calls plus unchanged baseline/ACL",
+    "nativeAuthLogout": "NOT_EXECUTED; dedicated tooling being prepared",
+    "realEmployeePermissions": "NOT_ENABLED"
+  },
+  "verdict": "Checks pass for disabled DEV preparation. Production activation/nativeMatic/nativeconcurrency/cron-directRPC-RLS boundary remain gates.",
+  "ownerProofs": {
+    "ssr": {
+      "path": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-consumidor-d026\\le-bebe\\.env.retomada-entrega.json",
+      "sha256": "7f87caf9ba436d09418a5d2b5f61315f2737031c9edc385375072f4355bfd714",
+      "data": {
+        "commit": "514e01b4dc7abad563abafdb40d30ecfaa204ebc",
+        "base": "f69166d0cb46c89677490e0486110f0fe16adfba",
+        "rootBase": "21211db2ff97fd58d9b3baeb1d55b303e73089d5",
+        "controlledMerge": {
+          "runtimeEqualToRootBeforeWork": true,
+          "mergeCommit": "f69166d0cb46c89677490e0486110f0fe16adfba"
+        },
+        "paths": [
+          {
+            "path": "src/app/recebimento/[id]/page-piloto.test.ts",
+            "sha256Lf": "99d9c8c7f368310bf415db8f1697c206476c8d01b8cf5ea297d7699a16a396db",
+            "workingLfSha256": "99d9c8c7f368310bf415db8f1697c206476c8d01b8cf5ea297d7699a16a396db"
+          },
+          {
+            "path": "src/app/recebimento/[id]/page.tsx",
+            "sha256Lf": "2c48f9d16ca1e7d79a90a154f742cb77e989526fde69d3fdd83b082473d8d6ca",
+            "workingLfSha256": "2c48f9d16ca1e7d79a90a154f742cb77e989526fde69d3fdd83b082473d8d6ca"
+          },
+          {
+            "path": "src/lib/auth/sessao-confiavel.ts",
+            "sha256Lf": "5f682b96783f72b0913f4a233b467ee5e14c121f4589d9db98efd6c4f79bc0c6",
+            "workingLfSha256": "5f682b96783f72b0913f4a233b467ee5e14c121f4589d9db98efd6c4f79bc0c6"
+          },
+          {
+            "path": "src/lib/auth/sessao-retomada-recebimento.test.ts",
+            "sha256Lf": "7f95ead3b0060da7a8709513423b88ae8cf3078597e105989b484aef314f42ba",
+            "workingLfSha256": "7f95ead3b0060da7a8709513423b88ae8cf3078597e105989b484aef314f42ba"
+          }
+        ],
+        "checks": {
+          "focused": {
+            "passed": 400,
+            "failed": 0,
+            "skipped": 0,
+            "files": 10,
+            "new": 54,
+            "baseline": 346,
+            "perFile": [
+              {
+                "path": "C:/Users/lebeb/.codex/worktrees/lebebe-recebimento-consumidor-d026/le-bebe/src/lib/auth/matic-auth-callers.test.ts",
+                "cases": 93
+              },
+              {
+                "path": "C:/Users/lebeb/.codex/worktrees/lebebe-recebimento-consumidor-d026/le-bebe/src/lib/auth/sessao-confiavel-transporte.test.ts",
+                "cases": 40
+              },
+              {
+                "path": "C:/Users/lebeb/.codex/worktrees/lebebe-recebimento-consumidor-d026/le-bebe/src/lib/auth/sessao-confiavel.test.ts",
+                "cases": 53
+              },
+              {
+                "path": "C:/Users/lebeb/.codex/worktrees/lebebe-recebimento-consumidor-d026/le-bebe/src/lib/auth/sessao-delta-continuidade.test.ts",
+                "cases": 36
+              },
+              {
+                "path": "C:/Users/lebeb/.codex/worktrees/lebebe-recebimento-consumidor-d026/le-bebe/src/lib/auth/sessao-retomada-recebimento.test.ts",
+                "cases": 36
+              },
+              {
+                "path": "C:/Users/lebeb/.codex/worktrees/lebebe-recebimento-consumidor-d026/le-bebe/src/lib/recebimento/comando-delta-cliente.test.ts",
+                "cases": 38
+              },
+              {
+                "path": "C:/Users/lebeb/.codex/worktrees/lebebe-recebimento-consumidor-d026/le-bebe/src/lib/recebimento/conferencia-volumes-piloto.test.ts",
+                "cases": 40
+              },
+              {
+                "path": "C:/Users/lebeb/.codex/worktrees/lebebe-recebimento-consumidor-d026/le-bebe/src/lib/recebimento/conferencia-volumes.test.ts",
+                "cases": 13
+              },
+              {
+                "path": "C:/Users/lebeb/.codex/worktrees/lebebe-recebimento-consumidor-d026/le-bebe/src/lib/recebimento/permissoes-rotas.test.ts",
+                "cases": 26
+              },
+              {
+                "path": "C:/Users/lebeb/.codex/worktrees/lebebe-recebimento-consumidor-d026/le-bebe/src/app/recebimento/[id]/page-piloto.test.ts",
+                "cases": 25
+              }
+            ],
+            "report": ".env.retomada-focais.json"
+          },
+          "typescript": {
+            "exit": 0,
+            "scope": ".env.retomada-tsconfig.json",
+            "log": ".env.retomada-tsc.log"
+          },
+          "lint": {
+            "exit": 0,
+            "errors": 0,
+            "warnings": 0,
+            "files": 4,
+            "log": ".env.retomada-lint.log"
+          },
+          "diffCheck": 0,
+          "legacyByteParity": {
+            "oldFiveArgsCopierByteIdentical": true,
+            "oldFiveArgsMethodByteIdentical": true,
+            "oldFiveArgsTransportByteIdentical": true,
+            "oldSixArgsTransportByteIdentical": true,
+            "oldAuthReaderByteIdentical": true
+          },
+          "legacySameJwtCases": 93
+        },
+        "protocol": {
+          "rpc": "consultar_retomada_recebimento",
+          "params": [
+            "p_recebimento"
+          ],
+          "dto": [
+            "recebimento_id",
+            "permitido"
+          ],
+          "sameJwt": true,
+          "privateClientPublicKey": true,
+          "requestLocalLifetime": true,
+          "noSharedMutableState": true,
+          "sqlErrors403503HttpPaired": true,
+          "falseNeverFallback": true,
+          "ssrOrder": "module/window first; only window+DEV -> fresh module -> own fresh identity/whitelist -> factual RPC -> TRUE -> capability with gatesConsulta(true) -> entity page",
+          "statusMapping": {
+            "401": "login",
+            "403": "acesso-negado",
+            "503": "identified error",
+            "false": "fora-do-horario"
+          }
+        },
+        "review": {
+          "peer": "comercial_datas",
+          "commit": "514e01b4dc7abad563abafdb40d30ecfaa204ebc",
+          "findings": 0,
+          "workingAndGitLfManifestParity": true,
+          "manifestSha256": "227727a11ebce8611e2046c7a4909f2769028e9ed4e00fa98486d80e258c576b",
+          "executedByPeer": false,
+          "sqlReviewPendingWithReceiver": true
+        },
+        "intermediate": {
+          "testOnlyFixtureFailure": "Initial page test asserted wrong cap argument index; corrected1->2, runtime unchanged",
+          "log": ".env.retomada-focal-1-fixture-index.log",
+          "passed": 59,
+          "failed": 1
+        },
+        "effects": {
+          "remoteSql": 0,
+          "authReal": 0,
+          "nativeHttp": 0,
+          "server": 0,
+          "mint": 0,
+          "push": 0,
+          "wholeAppQa": 0
+        },
+        "limits": [
+          "RPC is a forward contract owned by Receiver; no native positive SQL/Auth/SSR tested by this child.",
+          "Middleware and auto-logout cron remain unchanged gates before activation.",
+          "Factual TRUE does not freeze future actor/session/domain state; every subsequent mutation still revalidates.",
+          "SDK real with fetch/Auth fixtures; SSR tests invoke real Server Component with mocked guards/reader/client child.",
+          "Production/SA/default paths remain legacy; no flags, grants or matrix activated.",
+          "SSR maps internal503 to identified thrown error; an actual Next HTTP503 status has not been tested or asserted."
+        ]
+      }
+    },
+    "sql": {
+      "path": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-continuidade-delta-normal-d026\\le-bebe\\.env.retomada-auth-boundary-proof.json",
+      "sha256": "2d5ae20f154b480fa04f6e3f3f5eabdd6bdf2d722a960489f72e661eb80fdace",
+      "data": {
+        "commit": "20689fc99dd543435c196bd948d447754c09319a",
+        "base": "a59c5b35ab85a5d295996dd5dca9ab0023f68787",
+        "source": {
+          "supabase/migrations/20261210150938_leitura_factual_retomada_recebimento.sql": {
+            "sha256": "79913732e42487083bf0373638054a59b740ee9865fc7d8d0de062b4fa545188",
+            "blob": "5fcc47b8d2c997e027ad387353c52350320d420d"
+          },
+          "src/lib/recebimento/continuidade-delta-normal-sql.test.ts": {
+            "sha256": "7a2654e774ffd64eab6f3977e52b9c828deb4b71495f13f4af3bf869b87491ef",
+            "blob": "05e34afb017177fe223bddec0d7be01f40d1c281"
+          }
+        },
+        "coreAplicadoIntocado": true,
+        "qa": {
+          "sql": {
+            "passed": 93,
+            "failed": 0,
+            "skips": 0,
+            "regressaoOriginal": 60,
+            "readerBaseline": 29,
+            "authBoundaryNovos": 4,
+            "engine": "PostgreSQL17.5-WASM/PGlite0.3.16",
+            "maxWorkers": 1,
+            "log": ".env.retomada-auth-boundary-after.log",
+            "sha256": "213788730aa4a0aeb4a593fb8d5c5bbb32f5c45d716c95641893fe78a3bd3fd9"
+          },
+          "typescript": {
+            "exit": 0,
+            "scope": ".env.continuidade-core-tsconfig.json",
+            "log": ".env.retomada-auth-boundary-tsc.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "lint": {
+            "exit": 0,
+            "errors": 0,
+            "warnings": 0,
+            "files": 1,
+            "log": ".env.retomada-auth-boundary-lint.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "diffCheck": 0
+        },
+        "contrato": {
+          "rpc": "public.consultar_retomada_recebimento(p_recebimento uuid)",
+          "helper": "recebimento_continuidade_privado.ler_retomada_recebimento(uuid)",
+          "dto": "EXATO {recebimento_id:uuid,permitido:boolean}; sem IDsctx/Auth/histórico.",
+          "true": "Contexto próprio persistido:ator/Auth/sessão/perfil/recebimento/etapa/epoch atuais,nãoencerrado/revogado,inícionãofuturo,snapshotBRTcoerente;primeirocomando/recibo/auditoria correlacionados com mesmo aceite;parentaberto;origemperfil/ampliação ativa,nãorevogada.",
+          "false": "Ausência/foreign/fechado/origeminvalida/epoch/configOFF uniformes, semmint/renovação/atividade.",
+          "erros": "Whitelist+ator_atual atuais PT403/PT503 preservados, nenhum erro viraBooleanFalse. NULLargumentoPT400.",
+          "readHint": "Não reserva direito nem trava domínio. Mutadores continuam revalidando no commit. ator_atual mantém os próprios locks de identidade/gates existentes.",
+          "expiracao": "Fimnatural dafaixa/vigência não invalida ctxaceito. Origemeditada não sobrescreve snapshot histórico."
+        },
+        "checks": [
+          "Core funções corpo/ACL/config/owner e canônica comparados antes/depois da nova migration.",
+          "AuthSELECT/UPDATEprivileges anon/authenticated/service_role antes/depois iguais.",
+          "DTO exato emtrue/false; repetição não altera domínio/contexto/recibo/auditoria/config.",
+          "OFF/origem/perfil/sessão/parentclose+tombstone/epoch/futureStart/ausência deprimeirorecibo ouauditoria/gates atuais testados.",
+          "INVOCERpública,SECDEFprivado,pathsvazios,EXECauthonly e negaçãoanon/service."
+        ],
+        "efeitos": {
+          "DBreal": 0,
+          "AuthReal": 0,
+          "HTTPReal": 0,
+          "DDLremoto": 0,
+          "configRealOn": 0,
+          "push": 0,
+          "publicacao": 0
+        },
+        "limites": [
+          "Uma conexão PGlite17.5, não concorrência nativaDEV17.12/PROD17.6.",
+          "Auth/GUC/clock/whitelist e dados de domínio são fixtures descartáveis; nunca provisionados no DEV/PROD.",
+          "SQL de retomada não autentica JWT por assinatura: SAMEJWT/getClaims+getUser fresco continuam ANDs servidor externo.",
+          "Reusa locks existentes de ator_atual, inclusive ponto de serialização no módulo; nenhum novo lock de domínio.",
+          "Nenhum consumidor/cron/middleware alterado nesta lease; Root/Pedidos têm frente de consumo.",
+          "Não ensaiado RPC configOFF positivo nativo sem personaMatic legítima."
+        ],
+        "harnessHistorico": "Primeira passagem84/89:5casos de corrupção dafixture tentaram ALTERTABLE com triggeragregado deferido pendente. Harness agora validaSETCONSTRAINTSALLIMMEDIATE antes de corromper somentefixture;89finais aprovados, nenhuma regra/constraint real relaxada.",
+        "peer": {
+          "status": "APROVADO_RO_0_ACHADOS",
+          "agente": "comercial_datas",
+          "commit": "20689fc99dd543435c196bd948d447754c09319a",
+          "rawHashesAndBlobsConferem": true,
+          "executouTestesOuRede": false,
+          "escopo": "2paths; check Auth no mesmo instante antesOFFfalse, sem locks/AuthACL/core alterações; DTO e contexto/evidência/origem preservados."
+        },
+        "historicoBoundary": {
+          "baseline": {
+            "commit": "a59c5b35ab85a5d295996dd5dca9ab0023f68787",
+            "casos": 89,
+            "proof": ".env.retomada-factual-proof.json",
+            "sha256": "e039390ff70ccd97f9af0920377565b6c5a890e72351f13f48d149f80bde5dae"
+          },
+          "reproAntes": {
+            "selecionados": 2,
+            "falhas": 2,
+            "demais89": "filtrados por -t, não skips funcionais",
+            "log": ".env.retomada-auth-boundary-before.log",
+            "sha256": "d4b8e7e89e9c4f82f1b9a06393f2d23f28f8184b4c4a1bcb1a19214d3211c758",
+            "resultado": "exp/not_after depois do bridge retornavam permitido:true."
+          },
+          "correcao": "Amostrar instante após ator_atual, revalidarJWTexp+ownsession.not_after noMESMOinstante antes deOFFfalse/SELECT. PT403, semnewlocks/AuthACL/corechanges.",
+          "regressaoOff": "Duas variantesOFF adicionais impedem que configuração esconda403 comBooleanFalse."
+        }
+      }
+    }
+  }
+}

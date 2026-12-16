@@ -1,3 +1,4 @@
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor'
 import { NextResponse } from 'next/server'
 import { requireHubVendasManageAccess } from '@/lib/auth/module-access'
 import { reativarAutomacaoHubVendas } from '@/lib/digisac/hub-vendas/gestao'
@@ -12,6 +13,9 @@ export async function POST(request: Request) {
   try {
     const auth = await requireHubVendasManageAccess()
     if (!auth.ok) return auth.response
+
+    const negada = await exigirCapacidade(auth, 'hub_vendas_gestao.estado_alterar')
+    if (negada) return negada
 
     const body = await request.json().catch(() => null)
     if (!body || typeof body !== 'object') {

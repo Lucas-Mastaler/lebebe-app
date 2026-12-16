@@ -3,8 +3,9 @@ import { NextRequest } from 'next/server'
 import { GET as listar } from './route'
 import { GET as detalhar } from './[id]/route'
 
-const mocks = vi.hoisted(() => ({ auth: vi.fn(), client: vi.fn() }))
+const mocks = vi.hoisted(() => ({ auth: vi.fn(), capacidade: vi.fn(), client: vi.fn() }))
 vi.mock('@/lib/auth/matic-auth', () => ({ validateMaticUser: mocks.auth }))
+vi.mock('@/lib/recebimento/permissoes-servidor', () => ({ exigirPermissaoRecebimento: mocks.capacidade }))
 vi.mock('@/lib/supabase/server', () => ({ createClient: mocks.client }))
 
 type Linha = Record<string, unknown>
@@ -87,6 +88,7 @@ function bancoComDetalhe(fixture: ReturnType<typeof cenario>) {
 beforeEach(() => {
   vi.clearAllMocks()
   mocks.auth.mockResolvedValue({ authorized: true, userId: 'matic-sintetico' })
+  mocks.capacidade.mockResolvedValue(null)
   vi.spyOn(console, 'log').mockImplementation(() => {})
 })
 afterEach(() => vi.restoreAllMocks())
@@ -106,6 +108,7 @@ describe('DES001 — resumo de divergências na listagem de Recebimento', () => 
     const campos = db.consultas[0].select.mock.calls[0][0] as string
     expect(campos).toContain('recebimento_os')
     expect(campos.match(/divergencia_tipo/g)).toHaveLength(2)
+    expect(mocks.capacidade).toHaveBeenCalledWith('recebimento.visualizar', '/recebimento')
   })
 
   it.each([

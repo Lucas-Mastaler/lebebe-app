@@ -1,0 +1,1141 @@
+{
+  "views": [
+    {
+      "name": "vw_economia_mensal",
+      "options": null,
+      "definition": " SELECT date_trunc('month'::text, ga.created_at) AS mes,\n    count(*) AS total_requests,\n    count(*) FILTER (WHERE ga.cache_hit = true) AS cache_hits,\n    count(*) FILTER (WHERE ga.cache_hit = false) AS api_calls,\n    round(count(*) FILTER (WHERE ga.cache_hit = true)::numeric / NULLIF(count(*), 0)::numeric * 100::numeric, 2) AS cache_hit_rate_pct,\n    round(sum(\n        CASE\n            WHEN ga.cache_hit = false THEN COALESCE(pc.custo_usd_por_request, 0.002000)\n            ELSE 0::numeric\n        END), 2) AS custo_real_usd,\n    round(sum(\n        CASE\n            WHEN ga.cache_hit = true THEN COALESCE(pc.custo_usd_por_request, 0.002000)\n            ELSE 0::numeric\n        END), 2) AS economia_real_usd,\n    round(sum(\n        CASE\n            WHEN ga.cache_hit = true THEN COALESCE(pc.custo_usd_por_request, 0.002000)\n            ELSE 0::numeric\n        END) * max(fx.cotacao_usd_brl), 2) AS economia_real_brl\n   FROM geocoding_audit ga\n     LEFT JOIN provider_costs pc ON ga.provider::text = pc.provider::text\n     CROSS JOIN forex_config fx\n  GROUP BY (date_trunc('month'::text, ga.created_at))\n  ORDER BY (date_trunc('month'::text, ga.created_at)) DESC;"
+    },
+    {
+      "name": "vw_economia_por_provider",
+      "options": null,
+      "definition": " SELECT date(ga.created_at) AS data,\n    ga.provider,\n    count(*) AS total_requests,\n    count(*) FILTER (WHERE ga.cache_hit = true) AS cache_hits,\n    count(*) FILTER (WHERE ga.cache_hit = false) AS api_calls,\n    round(count(*) FILTER (WHERE ga.cache_hit = true)::numeric / NULLIF(count(*), 0)::numeric * 100::numeric, 2) AS cache_hit_rate_pct,\n    COALESCE(pc.custo_usd_por_request, 0.002000) AS custo_unitario_usd,\n    round(count(*) FILTER (WHERE ga.cache_hit = false)::numeric * COALESCE(pc.custo_usd_por_request, 0.002000), 4) AS custo_real_usd,\n    round(count(*) FILTER (WHERE ga.cache_hit = true)::numeric * COALESCE(pc.custo_usd_por_request, 0.002000), 4) AS economia_real_usd,\n    round(count(*) FILTER (WHERE ga.cache_hit = true)::numeric * COALESCE(pc.custo_usd_por_request, 0.002000) * max(fx.cotacao_usd_brl), 2) AS economia_real_brl\n   FROM geocoding_audit ga\n     LEFT JOIN provider_costs pc ON ga.provider::text = pc.provider::text\n     CROSS JOIN forex_config fx\n  GROUP BY (date(ga.created_at)), ga.provider, pc.custo_usd_por_request\n  ORDER BY (date(ga.created_at)) DESC, (count(*)) DESC;"
+    },
+    {
+      "name": "vw_bairros_atendidos",
+      "options": null,
+      "definition": " SELECT bairro,\n    cidade,\n    uf,\n    count(*) AS total_buscas,\n    count(DISTINCT date(updated_at)) AS dias_ativos,\n    avg(confidence) AS confianca_media,\n    min(updated_at) AS primeira_busca,\n    max(updated_at) AS ultima_busca\n   FROM geo_cache\n  WHERE bairro IS NOT NULL AND bairro <> ''::text\n  GROUP BY bairro, cidade, uf\n  ORDER BY (count(*)) DESC;"
+    },
+    {
+      "name": "vw_performance_geocoding",
+      "options": null,
+      "definition": " SELECT date(updated_at) AS data,\n    provider,\n    count(*) AS total_requests,\n    avg(confidence) AS confianca_media,\n    count(\n        CASE\n            WHEN confidence >= 0.8 THEN 1\n            ELSE NULL::integer\n        END) AS alta_confianca,\n    count(\n        CASE\n            WHEN confidence < 0.8 THEN 1\n            ELSE NULL::integer\n        END) AS baixa_confianca,\n    round(count(\n        CASE\n            WHEN confidence >= 0.8 THEN 1\n            ELSE NULL::integer\n        END)::numeric / NULLIF(count(*)::numeric, 0::numeric) * 100::numeric, 2) AS taxa_sucesso_pct\n   FROM geo_cache\n  WHERE updated_at >= (CURRENT_DATE - '90 days'::interval)\n  GROUP BY (date(updated_at)), provider\n  ORDER BY (date(updated_at)) DESC, provider;"
+    },
+    {
+      "name": "vw_cache_speedup",
+      "options": null,
+      "definition": " WITH cache_stats AS (\n         SELECT geocoding_audit.provider,\n            avg(geocoding_audit.duration_ms) AS avg_cache_ms\n           FROM geocoding_audit\n          WHERE geocoding_audit.cache_hit = true AND geocoding_audit.duration_ms IS NOT NULL\n          GROUP BY geocoding_audit.provider\n        ), api_stats AS (\n         SELECT geocoding_audit.provider,\n            avg(geocoding_audit.duration_ms) AS avg_api_ms\n           FROM geocoding_audit\n          WHERE geocoding_audit.cache_hit = false AND geocoding_audit.duration_ms IS NOT NULL\n          GROUP BY geocoding_audit.provider\n        )\n SELECT COALESCE(c.provider, a.provider) AS provider,\n    round(c.avg_cache_ms, 2) AS avg_cache_ms,\n    round(a.avg_api_ms, 2) AS avg_api_ms,\n    round(a.avg_api_ms / NULLIF(c.avg_cache_ms, 0::numeric), 2) AS speedup_factor,\n    round(a.avg_api_ms - c.avg_cache_ms, 2) AS time_saved_ms,\n    round((a.avg_api_ms - c.avg_cache_ms) / 1000::numeric, 2) AS time_saved_sec\n   FROM cache_stats c\n     FULL JOIN api_stats a ON c.provider::text = a.provider::text\n  ORDER BY (round(a.avg_api_ms / NULLIF(c.avg_cache_ms, 0::numeric), 2)) DESC NULLS LAST;"
+    },
+    {
+      "name": "vw_mapa_calor",
+      "options": null,
+      "definition": " SELECT lat,\n    lng,\n    endereco_completo,\n    bairro,\n    cidade,\n    cep,\n    count(*) AS frequencia,\n    max(updated_at) AS ultima_busca\n   FROM geo_cache\n  WHERE lat IS NOT NULL AND lng IS NOT NULL\n  GROUP BY lat, lng, endereco_completo, bairro, cidade, cep\n  ORDER BY (count(*)) DESC;"
+    },
+    {
+      "name": "vw_top_logradouros",
+      "options": null,
+      "definition": " SELECT logradouro,\n    bairro,\n    cidade,\n    count(*) AS total_buscas,\n    count(DISTINCT cep) AS ceps_unicos,\n    avg(confidence) AS confianca_media\n   FROM geo_cache\n  WHERE logradouro IS NOT NULL AND logradouro <> ''::text\n  GROUP BY logradouro, bairro, cidade\n  ORDER BY (count(*)) DESC\n LIMIT 100;"
+    },
+    {
+      "name": "vw_search_capacidade_resultado",
+      "options": null,
+      "definition": " SELECT date(created_at) AS data,\n    round(avg(total_duration_ms), 2) AS avg_total_duration_ms,\n    round(avg(total_duration_ms) / 1000.0, 2) AS avg_total_duration_sec,\n    round(avg(total_candidates), 2) AS avg_total_candidates,\n    round(avg(total_candidates_normal), 2) AS avg_candidates_normal,\n    round(avg(total_candidates_especial), 2) AS avg_candidates_especial,\n    round(avg(total_candidates_premium), 2) AS avg_candidates_premium,\n    round(avg(total_candidates_hora_marcada), 2) AS avg_candidates_hora_marcada,\n    round(avg(total_slots_processed), 2) AS avg_slots_processed,\n    round(avg(\n        CASE\n            WHEN total_slots_available > 0 THEN total_slots_processed::numeric / total_slots_available::numeric * 100::numeric\n            ELSE NULL::numeric\n        END), 2) AS avg_slots_processed_pct\n   FROM search_execution_audit\n  WHERE created_at >= (now() - '90 days'::interval) AND status = 'success'::text\n  GROUP BY (date(created_at))\n  ORDER BY (date(created_at)) DESC;"
+    },
+    {
+      "name": "vw_search_execucoes_lentas",
+      "options": null,
+      "definition": " SELECT id,\n    created_at,\n    origin,\n    status,\n    cep,\n    endereco_pesquisado,\n    endereco_curto,\n    total_duration_ms,\n    round(total_duration_ms::numeric / 1000.0, 2) AS total_duration_sec,\n    total_candidates,\n    total_candidates_normal,\n    total_candidates_especial,\n    total_candidates_premium,\n    total_candidates_hora_marcada,\n    total_slots_processed,\n    total_slots_available,\n    early_stop,\n    error_message\n   FROM search_execution_audit\n  WHERE total_duration_ms IS NOT NULL\n  ORDER BY total_duration_ms DESC, created_at DESC;"
+    },
+    {
+      "name": "vw_search_performance_origem",
+      "options": null,
+      "definition": " SELECT origin,\n    status,\n    count(*) AS total_searches,\n    round(avg(total_duration_ms), 2) AS avg_total_duration_ms,\n    round(avg(total_duration_ms) / 1000.0, 2) AS avg_total_duration_sec,\n    round(percentile_cont(0.5::double precision) WITHIN GROUP (ORDER BY (total_duration_ms::double precision))::numeric, 2) AS median_total_duration_ms,\n    round(percentile_cont(0.95::double precision) WITHIN GROUP (ORDER BY (total_duration_ms::double precision))::numeric, 2) AS p95_total_duration_ms,\n    round(avg(total_candidates), 2) AS avg_total_candidates,\n    round(avg(total_slots_processed), 2) AS avg_slots_processed,\n    round(100.0 * avg(\n        CASE\n            WHEN early_stop THEN 1\n            ELSE 0\n        END), 2) AS early_stop_rate_pct\n   FROM search_execution_audit\n  WHERE created_at >= (now() - '30 days'::interval)\n  GROUP BY origin, status\n  ORDER BY origin, status;"
+    },
+    {
+      "name": "vw_economia_real_diaria",
+      "options": null,
+      "definition": " SELECT date(ga.created_at) AS data,\n    count(*) AS total_requests,\n    count(*) FILTER (WHERE ga.cache_hit = true) AS cache_hits,\n    count(*) FILTER (WHERE ga.cache_hit = false) AS api_calls,\n    round(count(*) FILTER (WHERE ga.cache_hit = true)::numeric / NULLIF(count(*), 0)::numeric * 100::numeric, 2) AS cache_hit_rate_pct,\n    round(sum(\n        CASE\n            WHEN ga.cache_hit = false THEN COALESCE(pc.custo_usd_por_request, 0.002000)\n            ELSE 0::numeric\n        END), 4) AS custo_real_usd,\n    round(sum(COALESCE(pc.custo_usd_por_request, 0.002000)), 4) AS custo_sem_cache_usd,\n    round(sum(\n        CASE\n            WHEN ga.cache_hit = true THEN COALESCE(pc.custo_usd_por_request, 0.002000)\n            ELSE 0::numeric\n        END), 4) AS economia_real_usd,\n    round(sum(\n        CASE\n            WHEN ga.cache_hit = true THEN COALESCE(pc.custo_usd_por_request, 0.002000)\n            ELSE 0::numeric\n        END) * max(fx.cotacao_usd_brl), 2) AS economia_real_brl\n   FROM geocoding_audit ga\n     LEFT JOIN provider_costs pc ON ga.provider::text = pc.provider::text\n     CROSS JOIN forex_config fx\n  GROUP BY (date(ga.created_at))\n  ORDER BY (date(ga.created_at)) DESC;"
+    },
+    {
+      "name": "vw_economia_ultimos_30_dias",
+      "options": null,
+      "definition": " SELECT count(*) AS total_requests,\n    count(*) FILTER (WHERE ga.cache_hit = true) AS cache_hits,\n    count(*) FILTER (WHERE ga.cache_hit = false) AS api_calls,\n    round(count(*) FILTER (WHERE ga.cache_hit = true)::numeric / NULLIF(count(*), 0)::numeric * 100::numeric, 2) AS cache_hit_rate_pct,\n    round(sum(\n        CASE\n            WHEN ga.cache_hit = false THEN COALESCE(pc.custo_usd_por_request, 0.002000)\n            ELSE 0::numeric\n        END), 2) AS custo_real_usd,\n    round(sum(\n        CASE\n            WHEN ga.cache_hit = true THEN COALESCE(pc.custo_usd_por_request, 0.002000)\n            ELSE 0::numeric\n        END), 2) AS economia_real_usd,\n    round(sum(\n        CASE\n            WHEN ga.cache_hit = true THEN COALESCE(pc.custo_usd_por_request, 0.002000)\n            ELSE 0::numeric\n        END) * max(fx.cotacao_usd_brl), 2) AS economia_real_brl\n   FROM geocoding_audit ga\n     LEFT JOIN provider_costs pc ON ga.provider::text = pc.provider::text\n     CROSS JOIN forex_config fx\n  WHERE ga.created_at >= (now() - '30 days'::interval);"
+    },
+    {
+      "name": "vw_enderecos_lentos",
+      "options": null,
+      "definition": " SELECT endereco_completo,\n    provider,\n    cache_hit,\n    count(*) AS total_buscas,\n    round(avg(duration_ms), 2) AS avg_duration_ms,\n    max(duration_ms) AS max_duration_ms,\n    max(created_at) AS ultima_busca\n   FROM geocoding_audit\n  WHERE duration_ms IS NOT NULL\n  GROUP BY endereco_completo, provider, cache_hit\n HAVING count(*) >= 2\n  ORDER BY (round(avg(duration_ms), 2)) DESC\n LIMIT 100;"
+    },
+    {
+      "name": "vw_performance_30_dias",
+      "options": null,
+      "definition": " SELECT count(*) AS total_requests,\n    count(*) FILTER (WHERE cache_hit = true) AS cache_hits,\n    count(*) FILTER (WHERE cache_hit = false) AS api_calls,\n    round(100.0 * count(*) FILTER (WHERE cache_hit = true)::numeric / NULLIF(count(*)::numeric, 0::numeric), 2) AS cache_hit_rate_pct,\n    round(avg(duration_ms), 2) AS avg_duration_ms,\n    round(percentile_cont(0.5::double precision) WITHIN GROUP (ORDER BY (duration_ms::double precision))::numeric, 2) AS median_duration_ms,\n    round(avg(duration_ms) FILTER (WHERE cache_hit = true), 2) AS avg_cache_duration_ms,\n    round(avg(duration_ms) FILTER (WHERE cache_hit = false), 2) AS avg_api_duration_ms,\n    round(COALESCE(sum(duration_ms) FILTER (WHERE cache_hit = false)::numeric, 0::numeric) / 1000::numeric, 2) AS total_api_time_sec,\n    round(COALESCE(avg(duration_ms) FILTER (WHERE cache_hit = false), 0::numeric) * count(*)::numeric / 1000::numeric, 2) AS estimated_time_without_cache_sec,\n    round(COALESCE(sum(duration_ms)::numeric, 0::numeric) / 1000::numeric, 2) AS actual_total_time_sec,\n    round((COALESCE(avg(duration_ms) FILTER (WHERE cache_hit = false), 0::numeric) * count(*)::numeric - COALESCE(sum(duration_ms), 0::bigint)::numeric) / 1000::numeric, 2) AS time_saved_by_cache_sec\n   FROM geocoding_audit\n  WHERE created_at >= (now() - '30 days'::interval) AND duration_ms IS NOT NULL;"
+    },
+    {
+      "name": "vw_performance_diaria",
+      "options": null,
+      "definition": " SELECT date(created_at) AS data,\n    provider,\n    cache_hit,\n    count(*) AS total_requests,\n    round(avg(duration_ms), 2) AS avg_duration_ms,\n    round(percentile_cont(0.5::double precision) WITHIN GROUP (ORDER BY (duration_ms::double precision))::numeric, 2) AS median_duration_ms,\n    round(100.0 * count(*) FILTER (WHERE duration_ms < 500)::numeric / NULLIF(count(*)::numeric, 0::numeric), 2) AS pct_fast_requests,\n    round(100.0 * count(*) FILTER (WHERE duration_ms > 2000)::numeric / NULLIF(count(*)::numeric, 0::numeric), 2) AS pct_slow_requests\n   FROM geocoding_audit\n  WHERE duration_ms IS NOT NULL\n  GROUP BY (date(created_at)), provider, cache_hit\n  ORDER BY (date(created_at)) DESC, (round(avg(duration_ms), 2));"
+    },
+    {
+      "name": "vw_performance_por_provider",
+      "options": null,
+      "definition": " SELECT provider,\n    cache_hit,\n    count(*) AS total_requests,\n    round(avg(duration_ms), 2) AS avg_duration_ms,\n    round(percentile_cont(0.5::double precision) WITHIN GROUP (ORDER BY (duration_ms::double precision))::numeric, 2) AS median_duration_ms,\n    round(percentile_cont(0.95::double precision) WITHIN GROUP (ORDER BY (duration_ms::double precision))::numeric, 2) AS p95_duration_ms,\n    round(percentile_cont(0.99::double precision) WITHIN GROUP (ORDER BY (duration_ms::double precision))::numeric, 2) AS p99_duration_ms,\n    min(duration_ms) AS min_duration_ms,\n    max(duration_ms) AS max_duration_ms,\n    round(avg(duration_ms) / 1000::numeric, 2) AS avg_duration_sec\n   FROM geocoding_audit\n  WHERE duration_ms IS NOT NULL\n  GROUP BY provider, cache_hit\n  ORDER BY cache_hit DESC, (round(avg(duration_ms), 2));"
+    },
+    {
+      "name": "vw_search_performance_30_dias",
+      "options": null,
+      "definition": " SELECT count(*) AS total_searches,\n    round(avg(total_duration_ms), 2) AS avg_total_duration_ms,\n    round(avg(total_duration_ms) / 1000.0, 2) AS avg_total_duration_sec,\n    round(percentile_cont(0.5::double precision) WITHIN GROUP (ORDER BY (total_duration_ms::double precision))::numeric, 2) AS median_total_duration_ms,\n    round(percentile_cont(0.95::double precision) WITHIN GROUP (ORDER BY (total_duration_ms::double precision))::numeric, 2) AS p95_total_duration_ms,\n    round(percentile_cont(0.99::double precision) WITHIN GROUP (ORDER BY (total_duration_ms::double precision))::numeric, 2) AS p99_total_duration_ms,\n    min(total_duration_ms) AS min_total_duration_ms,\n    max(total_duration_ms) AS max_total_duration_ms,\n    round(avg(total_candidates), 2) AS avg_total_candidates,\n    round(avg(total_slots_processed), 2) AS avg_slots_processed,\n    round(avg(\n        CASE\n            WHEN total_slots_available > 0 THEN total_slots_processed::numeric / total_slots_available::numeric * 100::numeric\n            ELSE NULL::numeric\n        END), 2) AS avg_slots_processed_pct,\n    round(100.0 * avg(\n        CASE\n            WHEN early_stop THEN 1\n            ELSE 0\n        END), 2) AS early_stop_rate_pct,\n    round(100.0 * avg(\n        CASE\n            WHEN status = 'success'::text THEN 1\n            ELSE 0\n        END), 2) AS success_rate_pct\n   FROM search_execution_audit\n  WHERE created_at >= (now() - '30 days'::interval);"
+    },
+    {
+      "name": "vw_search_performance_diaria",
+      "options": null,
+      "definition": " SELECT date(created_at) AS data,\n    count(*) AS total_searches,\n    round(avg(total_duration_ms), 2) AS avg_total_duration_ms,\n    round(avg(total_duration_ms) / 1000.0, 2) AS avg_total_duration_sec,\n    round(percentile_cont(0.5::double precision) WITHIN GROUP (ORDER BY (total_duration_ms::double precision))::numeric, 2) AS median_total_duration_ms,\n    round(percentile_cont(0.95::double precision) WITHIN GROUP (ORDER BY (total_duration_ms::double precision))::numeric, 2) AS p95_total_duration_ms,\n    min(total_duration_ms) AS min_total_duration_ms,\n    max(total_duration_ms) AS max_total_duration_ms,\n    round(avg(total_candidates), 2) AS avg_total_candidates,\n    round(avg(total_slots_processed), 2) AS avg_slots_processed,\n    round(100.0 * avg(\n        CASE\n            WHEN early_stop THEN 1\n            ELSE 0\n        END), 2) AS early_stop_rate_pct,\n    round(100.0 * avg(\n        CASE\n            WHEN status = 'success'::text THEN 1\n            ELSE 0\n        END), 2) AS success_rate_pct\n   FROM search_execution_audit\n  WHERE created_at >= (now() - '90 days'::interval)\n  GROUP BY (date(created_at))\n  ORDER BY (date(created_at)) DESC;"
+    },
+    {
+      "name": "vw_top_enderecos_cacheados",
+      "options": null,
+      "definition": " SELECT ga.chave_endereco,\n    max(ga.endereco_completo) AS endereco_completo,\n    count(*) AS total_buscas,\n    count(*) FILTER (WHERE ga.cache_hit = true) AS cache_hits,\n    count(*) FILTER (WHERE ga.cache_hit = false) AS api_calls,\n    max(ga.created_at) AS ultima_busca,\n    round(count(*) FILTER (WHERE ga.cache_hit = true)::numeric * avg(COALESCE(pc.custo_usd_por_request, 0.002000)), 4) AS economia_usd,\n    round(count(*) FILTER (WHERE ga.cache_hit = true)::numeric * avg(COALESCE(pc.custo_usd_por_request, 0.002000)) * max(fx.cotacao_usd_brl), 2) AS economia_brl\n   FROM geocoding_audit ga\n     LEFT JOIN provider_costs pc ON ga.provider::text = pc.provider::text\n     CROSS JOIN forex_config fx\n  GROUP BY ga.chave_endereco\n HAVING count(*) > 1\n  ORDER BY (count(*) FILTER (WHERE ga.cache_hit = true)) DESC, (count(*)) DESC\n LIMIT 100;"
+    },
+    {
+      "name": "vw_evolucao_temporal",
+      "options": null,
+      "definition": " SELECT date(updated_at) AS data,\n    count(*) AS total_buscas,\n    count(DISTINCT bairro) AS bairros_unicos,\n    count(DISTINCT cidade) AS cidades_unicas,\n    avg(confidence) AS confianca_media,\n    count(\n        CASE\n            WHEN provider = 'locationiq'::text THEN 1\n            ELSE NULL::integer\n        END) AS locationiq,\n    count(\n        CASE\n            WHEN provider = 'photon'::text THEN 1\n            ELSE NULL::integer\n        END) AS photon,\n    count(\n        CASE\n            WHEN provider = 'mapsco'::text THEN 1\n            ELSE NULL::integer\n        END) AS mapsco\n   FROM geo_cache\n  WHERE updated_at >= (CURRENT_DATE - '90 days'::interval)\n  GROUP BY (date(updated_at))\n  ORDER BY (date(updated_at)) DESC;"
+    },
+    {
+      "name": "vw_distribuicao_cep",
+      "options": null,
+      "definition": " SELECT cep,\n    bairro,\n    cidade,\n    count(*) AS total_buscas,\n    avg(lat) AS lat_media,\n    avg(lng) AS lng_media\n   FROM geo_cache\n  WHERE cep IS NOT NULL AND cep::text <> ''::text\n  GROUP BY cep, bairro, cidade\n  ORDER BY (count(*)) DESC\n LIMIT 50;"
+    },
+    {
+      "name": "vw_cache_stats",
+      "options": null,
+      "definition": " SELECT date(updated_at) AS data,\n    count(*) AS total_enderecos_cacheados,\n    count(DISTINCT bairro) AS bairros_unicos,\n    round(count(*)::numeric * 0.002 * 5.00, 2) AS economia_estimada_brl\n   FROM geo_cache\n  GROUP BY (date(updated_at))\n  ORDER BY (date(updated_at)) DESC;"
+    }
+  ],
+  "modules": [
+    {
+      "id": "92bfea3c-d1bb-4be5-a68d-fb0d498f6386",
+      "nome": "DASHBOARD",
+      "ativo": true,
+      "chave": "dashboard",
+      "ordem": 10,
+      "publico": false,
+      "categoria": "interno",
+      "descricao": "Painel principal do sistema",
+      "rota_base": "/dashboard",
+      "created_at": "2026-06-29T14:02:18.583969+00:00",
+      "updated_at": "2026-06-29T14:02:18.583969+00:00",
+      "somente_superadmin": false
+    },
+    {
+      "id": "ab770587-805d-4910-b2a9-8ce73a6e06eb",
+      "nome": "AGENDAMENTOS",
+      "ativo": true,
+      "chave": "agendamentos",
+      "ordem": 20,
+      "publico": false,
+      "categoria": "interno",
+      "descricao": "Consulta e gestao de agendamentos",
+      "rota_base": "/agendamentos",
+      "created_at": "2026-06-29T14:02:18.583969+00:00",
+      "updated_at": "2026-06-29T14:02:18.583969+00:00",
+      "somente_superadmin": false
+    },
+    {
+      "id": "afc45029-dda5-422d-93c0-5b406a664d52",
+      "nome": "CHAMADOS FINALIZADOS",
+      "ativo": true,
+      "chave": "chamados_finalizados",
+      "ordem": 40,
+      "publico": false,
+      "categoria": "interno",
+      "descricao": "Listagem e pesquisa de chamados encerrados",
+      "rota_base": "/chamados-finalizados",
+      "created_at": "2026-06-29T14:02:18.583969+00:00",
+      "updated_at": "2026-06-29T14:02:18.583969+00:00",
+      "somente_superadmin": false
+    },
+    {
+      "id": "76354dcf-8501-48e1-ad59-c6e7f34b4333",
+      "nome": "INTELIGENCIA COMERCIAL",
+      "ativo": true,
+      "chave": "inteligencia_comercial",
+      "ordem": 50,
+      "publico": false,
+      "categoria": "interno",
+      "descricao": "Analise comercial de vendas e clientes",
+      "rota_base": "/inteligencia-comercial",
+      "created_at": "2026-06-29T14:02:18.583969+00:00",
+      "updated_at": "2026-06-29T14:02:18.583969+00:00",
+      "somente_superadmin": false
+    },
+    {
+      "id": "bf03b2d3-e0c9-41a7-bfa2-e4379a3037dd",
+      "nome": "NOVO PEDIDO PERSONALIZADO",
+      "ativo": true,
+      "chave": "pedidos_personalizados_novo",
+      "ordem": 66,
+      "publico": false,
+      "categoria": "pedidos_personalizados",
+      "descricao": "Cadastro de pedidos personalizados",
+      "rota_base": "/pedidos-personalizados/novo",
+      "created_at": "2026-08-05T18:49:29.594355+00:00",
+      "updated_at": "2026-08-05T18:49:29.594355+00:00",
+      "somente_superadmin": false
+    },
+    {
+      "id": "f2545e8a-a63c-403b-a0f6-d54798bb3cbb",
+      "nome": "PEDIDOS PERSONALIZADOS",
+      "ativo": true,
+      "chave": "pedidos_personalizados_gestao",
+      "ordem": 67,
+      "publico": false,
+      "categoria": "pedidos_personalizados",
+      "descricao": "Gestao de pedidos personalizados",
+      "rota_base": "/pedidos-personalizados",
+      "created_at": "2026-08-05T18:49:29.594355+00:00",
+      "updated_at": "2026-08-05T18:49:29.594355+00:00",
+      "somente_superadmin": false
+    },
+    {
+      "id": "ff47506a-c13f-4cf7-a4fe-2858f292e0dc",
+      "nome": "HORARIOS AGENDAMENTOS",
+      "ativo": true,
+      "chave": "horarios_agendamentos",
+      "ordem": 30,
+      "publico": false,
+      "categoria": "interno",
+      "descricao": "Consulta de horarios disponiveis",
+      "rota_base": "/horarios-agendamentos",
+      "created_at": "2026-06-29T14:02:18.583969+00:00",
+      "updated_at": "2026-07-15T15:41:26.704818+00:00",
+      "somente_superadmin": false
+    },
+    {
+      "id": "7b85c9ca-1f1d-4717-a722-73d1b22c0405",
+      "nome": "FINALIZACOES AUTOMATICAS DIGISAC",
+      "ativo": true,
+      "chave": "digisac_finalizacoes_automaticas",
+      "ordem": 60,
+      "publico": false,
+      "categoria": "digisac",
+      "descricao": "Automacao de finalizacoes Digisac",
+      "rota_base": "/digisac/finalizacoes-automaticas",
+      "created_at": "2026-07-03T21:15:57.898231+00:00",
+      "updated_at": "2026-07-15T15:41:26.704818+00:00",
+      "somente_superadmin": false
+    },
+    {
+      "id": "88f9e772-e2d6-4e60-b4db-6bdd6b7861a5",
+      "nome": "PROCURAR DATAS",
+      "ativo": true,
+      "chave": "procurar_datas",
+      "ordem": 70,
+      "publico": false,
+      "categoria": "interno",
+      "descricao": "Motor de busca de datas de entrega disponiveis",
+      "rota_base": "/procurar-datas",
+      "created_at": "2026-06-29T14:02:18.583969+00:00",
+      "updated_at": "2026-07-15T15:41:26.704818+00:00",
+      "somente_superadmin": false
+    },
+    {
+      "id": "a34ad3a4-5748-4819-87dd-cd15a51b13dd",
+      "nome": "AUDITORIA PROCURAR DATAS",
+      "ativo": true,
+      "chave": "procurar_datas_auditoria",
+      "ordem": 80,
+      "publico": false,
+      "categoria": "interno",
+      "descricao": "Consulta read-only de pesquisas e pre-agendamentos auditados da tela Procurar Datas",
+      "rota_base": "/procurar-datas/auditoria",
+      "created_at": "2026-06-29T21:12:20.904255+00:00",
+      "updated_at": "2026-07-15T15:41:26.704818+00:00",
+      "somente_superadmin": false
+    },
+    {
+      "id": "bab2858d-1692-49e8-abd3-bceb67a8b3ca",
+      "nome": "PERFORMANCE DATAS",
+      "ativo": true,
+      "chave": "procurar_datas_performance",
+      "ordem": 90,
+      "publico": false,
+      "categoria": "interno",
+      "descricao": "Diagnostico de performance do Procurar Datas",
+      "rota_base": "/procurar-datas/performance",
+      "created_at": "2026-06-30T13:38:35.513429+00:00",
+      "updated_at": "2026-07-15T15:41:26.704818+00:00",
+      "somente_superadmin": false
+    },
+    {
+      "id": "dcca36ea-7c4b-4069-87b1-7e7d71450713",
+      "nome": "CONFIG BUSCA",
+      "ativo": true,
+      "chave": "configuracoes_procurar_datas",
+      "ordem": 100,
+      "publico": false,
+      "categoria": "interno",
+      "descricao": "Configuracoes operacionais do Procurar Datas",
+      "rota_base": "/configuracoes/procurar-datas",
+      "created_at": "2026-07-15T15:26:50.42016+00:00",
+      "updated_at": "2026-07-15T15:41:26.704818+00:00",
+      "somente_superadmin": false
+    },
+    {
+      "id": "2d5f66e4-ce06-40f3-a957-aa60daf4b7d0",
+      "nome": "RECEBIMENTO",
+      "ativo": true,
+      "chave": "recebimento",
+      "ordem": 110,
+      "publico": false,
+      "categoria": "interno",
+      "descricao": "Recebimento de mercadorias (Matic). Controle futuro.",
+      "rota_base": "/recebimento",
+      "created_at": "2026-06-29T14:02:18.583969+00:00",
+      "updated_at": "2026-07-15T15:41:26.704818+00:00",
+      "somente_superadmin": false
+    },
+    {
+      "id": "b0e8630e-3663-4074-910c-6dc165ca51b3",
+      "nome": "POS VENDA",
+      "ativo": true,
+      "chave": "pos_venda",
+      "ordem": 120,
+      "publico": false,
+      "categoria": "interno",
+      "descricao": "Modulo de pos-venda",
+      "rota_base": "/pos-venda",
+      "created_at": "2026-06-29T14:02:18.583969+00:00",
+      "updated_at": "2026-07-15T15:41:26.704818+00:00",
+      "somente_superadmin": false
+    },
+    {
+      "id": "6d8ef153-f06c-46c2-918e-f74e4ecb2271",
+      "nome": "ATENDIMENTO AUTOMATICO POS-VENDA",
+      "ativo": true,
+      "chave": "pos_venda_atendimento_automatico",
+      "ordem": 130,
+      "publico": false,
+      "categoria": "interno",
+      "descricao": "Atendimento automatico de pos-venda",
+      "rota_base": "/pos-venda/atendimento-automatico",
+      "created_at": "2026-07-07T20:17:10.642181+00:00",
+      "updated_at": "2026-07-15T15:41:26.704818+00:00",
+      "somente_superadmin": false
+    },
+    {
+      "id": "f3ee1b1b-d71d-4260-8c17-bdd87990f535",
+      "nome": "USUARIOS",
+      "ativo": true,
+      "chave": "superadmin_usuarios",
+      "ordem": 140,
+      "publico": false,
+      "categoria": "admin",
+      "descricao": "Gestao limitada de usuarios permitidos e unidades",
+      "rota_base": "/superadmin?tab=usuarios",
+      "created_at": "2026-07-15T15:04:05.406927+00:00",
+      "updated_at": "2026-07-15T15:41:26.704818+00:00",
+      "somente_superadmin": false
+    },
+    {
+      "id": "1ae05ee4-3cc6-4354-92ef-af289088749d",
+      "nome": "SUPERADMIN",
+      "ativo": true,
+      "chave": "superadmin",
+      "ordem": 150,
+      "publico": false,
+      "categoria": "admin",
+      "descricao": "Gestao de usuarios e auditoria do sistema",
+      "rota_base": "/superadmin",
+      "created_at": "2026-06-29T14:02:18.583969+00:00",
+      "updated_at": "2026-07-15T15:41:26.704818+00:00",
+      "somente_superadmin": true
+    },
+    {
+      "id": "2f67031e-359b-4d23-9899-f60da608b0c9",
+      "nome": "CONFIGURACOES",
+      "ativo": true,
+      "chave": "configuracoes",
+      "ordem": 160,
+      "publico": false,
+      "categoria": "admin",
+      "descricao": "Configuracoes avancadas do sistema",
+      "rota_base": "/configuracoes",
+      "created_at": "2026-06-29T14:02:18.583969+00:00",
+      "updated_at": "2026-07-15T15:41:26.704818+00:00",
+      "somente_superadmin": true
+    },
+    {
+      "id": "cc1a10be-00fe-4c50-a25f-207dbd375f38",
+      "nome": "Ficha de Atendimento",
+      "ativo": true,
+      "chave": "atendimento_presencial_ficha",
+      "ordem": 61,
+      "publico": false,
+      "categoria": "atendimento_presencial",
+      "descricao": "Placeholder protegido da ficha de atendimento presencial",
+      "rota_base": "/atendimento-presencial/ficha",
+      "created_at": "2026-07-15T17:53:45.747311+00:00",
+      "updated_at": "2026-07-15T17:53:45.747311+00:00",
+      "somente_superadmin": false
+    },
+    {
+      "id": "117f5a6d-3946-4bd0-bfb2-bccdd73bea14",
+      "nome": "Registros de Atendimentos",
+      "ativo": true,
+      "chave": "atendimento_presencial_registros",
+      "ordem": 62,
+      "publico": false,
+      "categoria": "atendimento_presencial",
+      "descricao": "Placeholder protegido dos registros de atendimentos presenciais",
+      "rota_base": "/atendimento-presencial/registros",
+      "created_at": "2026-07-15T17:53:45.747311+00:00",
+      "updated_at": "2026-07-15T17:53:45.747311+00:00",
+      "somente_superadmin": false
+    },
+    {
+      "id": "ba283995-9103-4cac-969c-a1f869124aec",
+      "nome": "Clientes",
+      "ativo": true,
+      "chave": "atendimento_presencial_clientes",
+      "ordem": 63,
+      "publico": false,
+      "categoria": "atendimento_presencial",
+      "descricao": "Placeholder protegido de clientes do atendimento presencial",
+      "rota_base": "/atendimento-presencial/clientes",
+      "created_at": "2026-07-15T17:53:45.747311+00:00",
+      "updated_at": "2026-07-15T17:53:45.747311+00:00",
+      "somente_superadmin": false
+    },
+    {
+      "id": "7ffdad91-fc24-4041-8455-ee7d07aa6609",
+      "nome": "HUB VENDAS — VISUALIZAÇÃO",
+      "ativo": true,
+      "chave": "hub_vendas_recuperacao",
+      "ordem": 64,
+      "publico": false,
+      "categoria": "digisac",
+      "descricao": "Consulta de indicadores, status, filas, detalhes e alertas do Hub Vendas",
+      "rota_base": "/hub-vendas",
+      "created_at": "2026-07-24T20:01:59.189261+00:00",
+      "updated_at": "2026-10-15T20:18:36.44483+00:00",
+      "somente_superadmin": false
+    },
+    {
+      "id": "c4d0e94d-375a-4a66-9c9b-5b870dae9619",
+      "nome": "HUB VENDAS — GERENCIAMENTO",
+      "ativo": true,
+      "chave": "hub_vendas_gestao",
+      "ordem": 65,
+      "publico": false,
+      "categoria": "digisac",
+      "descricao": "Pausa, reativação, limites, ações de fila e testes de alerta do Hub Vendas",
+      "rota_base": "/hub-vendas",
+      "created_at": "2026-08-06T14:03:16.660848+00:00",
+      "updated_at": "2026-10-15T20:18:36.44483+00:00",
+      "somente_superadmin": false
+    },
+    {
+      "id": "40b08700-5fe4-43f9-8245-ea954ab9bc56",
+      "nome": "Fluxo das lojas",
+      "ativo": true,
+      "chave": "atendimento_presencial_fluxo_lojas",
+      "ordem": 64,
+      "publico": false,
+      "categoria": "atendimento_presencial",
+      "descricao": "Comparação de grupos AlterVision e Pranchetas concluídas",
+      "rota_base": "/atendimento-presencial/fluxo-lojas",
+      "created_at": "2026-10-21T13:08:33.997023+00:00",
+      "updated_at": "2026-10-21T13:08:33.997023+00:00",
+      "somente_superadmin": false
+    },
+    {
+      "id": "ebae29e3-7b0c-4e29-9b1e-0cc369634c00",
+      "nome": "PROMOCOES DO MES",
+      "ativo": true,
+      "chave": "promocoes_mes",
+      "ordem": 68,
+      "publico": false,
+      "categoria": "interno",
+      "descricao": "Cadastro e gestao das promocoes do mes exibidas na Prancheta Virtual",
+      "rota_base": "/promocoes-do-mes",
+      "created_at": "2026-11-09T17:50:21.990952+00:00",
+      "updated_at": "2026-11-09T17:50:21.990952+00:00",
+      "somente_superadmin": false
+    },
+    {
+      "id": "db7e2695-8b93-46d6-8acb-d085b607cecd",
+      "nome": "Promoção do mês - Visualização",
+      "ativo": true,
+      "chave": "promocoes_mes_view",
+      "ordem": 69,
+      "publico": false,
+      "categoria": "interno",
+      "descricao": "Consulta de promoções vigentes para usuários autenticados",
+      "rota_base": "/promocoes-mes/view",
+      "created_at": "2026-12-02T18:51:25.866175+00:00",
+      "updated_at": "2026-12-02T18:51:25.866175+00:00",
+      "somente_superadmin": false
+    }
+  ],
+  "windows": [
+    {
+      "tipo": "seg_sex",
+      "ativo": true,
+      "perfil": "recebimento",
+      "hora_fim": "18:00:00",
+      "timezone": "America/Sao_Paulo",
+      "hora_inicio": "08:00:00"
+    },
+    {
+      "tipo": "sabado",
+      "ativo": true,
+      "perfil": "recebimento",
+      "hora_fim": "13:00:00",
+      "timezone": "America/Sao_Paulo",
+      "hora_inicio": "09:00:00"
+    },
+    {
+      "tipo": "domingo",
+      "ativo": false,
+      "perfil": "recebimento",
+      "hora_fim": null,
+      "timezone": "America/Sao_Paulo",
+      "hora_inicio": null
+    },
+    {
+      "tipo": "seg_sex",
+      "ativo": true,
+      "perfil": "pos_venda",
+      "hora_fim": "22:00:00",
+      "timezone": "America/Sao_Paulo",
+      "hora_inicio": "08:00:00"
+    },
+    {
+      "tipo": "sabado",
+      "ativo": true,
+      "perfil": "pos_venda",
+      "hora_fim": "22:00:00",
+      "timezone": "America/Sao_Paulo",
+      "hora_inicio": "09:00:00"
+    },
+    {
+      "tipo": "domingo",
+      "ativo": true,
+      "perfil": "pos_venda",
+      "hora_fim": "22:00:00",
+      "timezone": "America/Sao_Paulo",
+      "hora_inicio": "12:00:00"
+    },
+    {
+      "tipo": "seg_sex",
+      "ativo": true,
+      "perfil": "consultora",
+      "hora_fim": "22:00:00",
+      "timezone": "America/Sao_Paulo",
+      "hora_inicio": "09:30:00"
+    },
+    {
+      "tipo": "sabado",
+      "ativo": true,
+      "perfil": "consultora",
+      "hora_fim": "22:00:00",
+      "timezone": "America/Sao_Paulo",
+      "hora_inicio": "09:30:00"
+    },
+    {
+      "tipo": "domingo",
+      "ativo": true,
+      "perfil": "consultora",
+      "hora_fim": "22:00:00",
+      "timezone": "America/Sao_Paulo",
+      "hora_inicio": "12:00:00"
+    },
+    {
+      "tipo": "seg_sex",
+      "ativo": true,
+      "perfil": "supervisora_loja",
+      "hora_fim": "22:00:00",
+      "timezone": "America/Sao_Paulo",
+      "hora_inicio": "09:00:00"
+    },
+    {
+      "tipo": "sabado",
+      "ativo": true,
+      "perfil": "supervisora_loja",
+      "hora_fim": "22:00:00",
+      "timezone": "America/Sao_Paulo",
+      "hora_inicio": "09:00:00"
+    },
+    {
+      "tipo": "domingo",
+      "ativo": true,
+      "perfil": "supervisora_loja",
+      "hora_fim": "22:00:00",
+      "timezone": "America/Sao_Paulo",
+      "hora_inicio": "12:00:00"
+    },
+    {
+      "tipo": "seg_sex",
+      "ativo": true,
+      "perfil": "gestao",
+      "hora_fim": "22:00:00",
+      "timezone": "America/Sao_Paulo",
+      "hora_inicio": "08:00:00"
+    },
+    {
+      "tipo": "sabado",
+      "ativo": true,
+      "perfil": "gestao",
+      "hora_fim": "22:00:00",
+      "timezone": "America/Sao_Paulo",
+      "hora_inicio": "08:00:00"
+    },
+    {
+      "tipo": "domingo",
+      "ativo": true,
+      "perfil": "gestao",
+      "hora_fim": "22:00:00",
+      "timezone": "America/Sao_Paulo",
+      "hora_inicio": "12:00:00"
+    }
+  ],
+  "activity": [
+    {
+      "state": "idle",
+      "connections": 1,
+      "application_name": ""
+    },
+    {
+      "state": "active",
+      "connections": 1,
+      "application_name": "mgmt-api"
+    },
+    {
+      "state": null,
+      "connections": 1,
+      "application_name": "pg_cron scheduler"
+    },
+    {
+      "state": null,
+      "connections": 1,
+      "application_name": "pg_net 0.19.5"
+    },
+    {
+      "state": "idle",
+      "connections": 1,
+      "application_name": "postgres_exporter"
+    },
+    {
+      "state": "idle",
+      "connections": 11,
+      "application_name": "postgrest"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "4a5dff4d-1063-413b-bb82-ad64b914eca7",
+      "nome": "Consultora",
+      "ativo": true,
+      "chave": "consultora"
+    },
+    {
+      "id": "786111f1-fa6c-44bf-b2f1-3b77e615bbd5",
+      "nome": "Supervisora Loja",
+      "ativo": true,
+      "chave": "supervisora_loja"
+    },
+    {
+      "id": "753257fd-6543-4642-ad2f-984632e6a807",
+      "nome": "Pos-venda",
+      "ativo": true,
+      "chave": "pos_venda"
+    },
+    {
+      "id": "080186c1-504e-46a2-8b28-146286af9454",
+      "nome": "Gestao",
+      "ativo": true,
+      "chave": "gestao"
+    },
+    {
+      "id": "9bd8e489-cb42-4821-b3ab-0b83d940aba4",
+      "nome": "Recebimento",
+      "ativo": false,
+      "chave": "recebimento"
+    }
+  ],
+  "extensions": [
+    {
+      "name": "plpgsql",
+      "version": "1.0"
+    },
+    {
+      "name": "unaccent",
+      "version": "1.1"
+    },
+    {
+      "name": "pg_stat_statements",
+      "version": "1.11"
+    },
+    {
+      "name": "uuid-ossp",
+      "version": "1.1"
+    },
+    {
+      "name": "pgcrypto",
+      "version": "1.3"
+    },
+    {
+      "name": "supabase_vault",
+      "version": "0.3.1"
+    }
+  ],
+  "overrides_count": 0,
+  "user_windows_count": 0,
+  "association_summary": {
+    "users": 16,
+    "active": 15,
+    "superadmins": 2
+  },
+  "profile_permissions": [
+    {
+      "modulo": "procurar_datas",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "procurar_datas_auditoria",
+      "perfil": "supervisora_loja",
+      "permitido": false
+    },
+    {
+      "modulo": "procurar_datas_performance",
+      "perfil": "supervisora_loja",
+      "permitido": false
+    },
+    {
+      "modulo": "configuracoes_procurar_datas",
+      "perfil": "supervisora_loja",
+      "permitido": false
+    },
+    {
+      "modulo": "recebimento",
+      "perfil": "supervisora_loja",
+      "permitido": false
+    },
+    {
+      "modulo": "pos_venda",
+      "perfil": "supervisora_loja",
+      "permitido": false
+    },
+    {
+      "modulo": "pos_venda_atendimento_automatico",
+      "perfil": "supervisora_loja",
+      "permitido": false
+    },
+    {
+      "modulo": "superadmin_usuarios",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "dashboard",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "agendamentos",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "chamados_finalizados",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "inteligencia_comercial",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "procurar_datas",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "procurar_datas_auditoria",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "recebimento",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "pos_venda",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "dashboard",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "agendamentos",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "dashboard",
+      "perfil": "pos_venda",
+      "permitido": false
+    },
+    {
+      "modulo": "agendamentos",
+      "perfil": "pos_venda",
+      "permitido": false
+    },
+    {
+      "modulo": "horarios_agendamentos",
+      "perfil": "pos_venda",
+      "permitido": false
+    },
+    {
+      "modulo": "chamados_finalizados",
+      "perfil": "pos_venda",
+      "permitido": false
+    },
+    {
+      "modulo": "inteligencia_comercial",
+      "perfil": "pos_venda",
+      "permitido": false
+    },
+    {
+      "modulo": "digisac_finalizacoes_automaticas",
+      "perfil": "pos_venda",
+      "permitido": false
+    },
+    {
+      "modulo": "horarios_agendamentos",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "chamados_finalizados",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "inteligencia_comercial",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "digisac_finalizacoes_automaticas",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "atendimento_presencial_ficha",
+      "perfil": "consultora",
+      "permitido": true
+    },
+    {
+      "modulo": "atendimento_presencial_registros",
+      "perfil": "consultora",
+      "permitido": true
+    },
+    {
+      "modulo": "dashboard",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "agendamentos",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "procurar_datas",
+      "perfil": "pos_venda",
+      "permitido": true
+    },
+    {
+      "modulo": "procurar_datas_auditoria",
+      "perfil": "pos_venda",
+      "permitido": true
+    },
+    {
+      "modulo": "procurar_datas_performance",
+      "perfil": "pos_venda",
+      "permitido": true
+    },
+    {
+      "modulo": "configuracoes_procurar_datas",
+      "perfil": "pos_venda",
+      "permitido": true
+    },
+    {
+      "modulo": "recebimento",
+      "perfil": "pos_venda",
+      "permitido": true
+    },
+    {
+      "modulo": "pos_venda",
+      "perfil": "pos_venda",
+      "permitido": false
+    },
+    {
+      "modulo": "horarios_agendamentos",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "chamados_finalizados",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "inteligencia_comercial",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "digisac_finalizacoes_automaticas",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "pos_venda_atendimento_automatico",
+      "perfil": "pos_venda",
+      "permitido": true
+    },
+    {
+      "modulo": "superadmin_usuarios",
+      "perfil": "pos_venda",
+      "permitido": false
+    },
+    {
+      "modulo": "atendimento_presencial_fluxo_lojas",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "atendimento_presencial_fluxo_lojas",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "promocoes_mes",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "promocoes_mes",
+      "perfil": "supervisora_loja",
+      "permitido": false
+    },
+    {
+      "modulo": "promocoes_mes",
+      "perfil": "pos_venda",
+      "permitido": false
+    },
+    {
+      "modulo": "promocoes_mes",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "hub_vendas_recuperacao",
+      "perfil": "pos_venda",
+      "permitido": false
+    },
+    {
+      "modulo": "horarios_agendamentos",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "digisac_finalizacoes_automaticas",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "pedidos_personalizados_novo",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "pedidos_personalizados_gestao",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "atendimento_presencial_ficha",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "atendimento_presencial_registros",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "atendimento_presencial_clientes",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "procurar_datas_performance",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "configuracoes_procurar_datas",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "pos_venda_atendimento_automatico",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "superadmin_usuarios",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "hub_vendas_recuperacao",
+      "perfil": "gestao",
+      "permitido": true
+    },
+    {
+      "modulo": "hub_vendas_recuperacao",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "hub_vendas_gestao",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "pedidos_personalizados_novo",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "pedidos_personalizados_gestao",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "atendimento_presencial_ficha",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "atendimento_presencial_registros",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "atendimento_presencial_clientes",
+      "perfil": "supervisora_loja",
+      "permitido": true
+    },
+    {
+      "modulo": "hub_vendas_recuperacao",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "hub_vendas_gestao",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "pedidos_personalizados_novo",
+      "perfil": "consultora",
+      "permitido": true
+    },
+    {
+      "modulo": "pedidos_personalizados_gestao",
+      "perfil": "consultora",
+      "permitido": true
+    },
+    {
+      "modulo": "atendimento_presencial_clientes",
+      "perfil": "consultora",
+      "permitido": true
+    },
+    {
+      "modulo": "procurar_datas",
+      "perfil": "consultora",
+      "permitido": true
+    },
+    {
+      "modulo": "procurar_datas_auditoria",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "pedidos_personalizados_novo",
+      "perfil": "pos_venda",
+      "permitido": true
+    },
+    {
+      "modulo": "pedidos_personalizados_gestao",
+      "perfil": "pos_venda",
+      "permitido": true
+    },
+    {
+      "modulo": "atendimento_presencial_ficha",
+      "perfil": "pos_venda",
+      "permitido": true
+    },
+    {
+      "modulo": "atendimento_presencial_registros",
+      "perfil": "pos_venda",
+      "permitido": true
+    },
+    {
+      "modulo": "atendimento_presencial_clientes",
+      "perfil": "pos_venda",
+      "permitido": true
+    },
+    {
+      "modulo": "procurar_datas_performance",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "configuracoes_procurar_datas",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "recebimento",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "pos_venda",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "pos_venda_atendimento_automatico",
+      "perfil": "consultora",
+      "permitido": false
+    },
+    {
+      "modulo": "superadmin_usuarios",
+      "perfil": "consultora",
+      "permitido": false
+    }
+  ]
+}

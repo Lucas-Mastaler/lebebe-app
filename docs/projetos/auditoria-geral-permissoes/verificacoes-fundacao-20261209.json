@@ -1,0 +1,84 @@
+{
+  "data": "2026-12-09",
+  "base": "e897895b10d8ee0b0e1880d5422a8107e0c4ce5c",
+  "typecheck": {
+    "exit": 0,
+    "erros": 0
+  },
+  "lint": {
+    "exit": 0,
+    "erros": 0,
+    "avisos": 60
+  },
+  "suite": {
+    "total": 4646,
+    "aprovados": 4638,
+    "falhas": 0,
+    "naoExecutados": 8,
+    "arquivos": 316
+  },
+  "regressaoFinal": {
+    "total": 81,
+    "aprovados": 81,
+    "falhas": 0
+  },
+  "sql": {
+    "anteriores": 25,
+    "novos": 17,
+    "ambiente": "PostgreSQL/PGlite 0.5.8 em memória, fixtures sintéticas"
+  },
+  "build": {
+    "aprovado": false,
+    "turbopack": "Rede indisponível para Google Fonts",
+    "webpackCacheReal": "Compilou; validador gerado rejeita Request opcional preexistente na rota de rascunhos",
+    "turbopackCacheReal": "Subprocesso de fontes recusado pelo guard de cwd",
+    "checksDesativados": false
+  },
+  "consumidoresPreservados": [
+    {
+      "arquivo": "src/lib/auth/module-access.ts",
+      "antes": "71e22e5670589e8bc37d15fa61141a0c545ce0b8",
+      "depois": "71e22e5670589e8bc37d15fa61141a0c545ce0b8"
+    },
+    {
+      "arquivo": "src/lib/auth/api-auth.ts",
+      "antes": "8e72404a44f7ea6135eea50b85a0e9908cf916a2",
+      "depois": "8e72404a44f7ea6135eea50b85a0e9908cf916a2"
+    },
+    {
+      "arquivo": "src/lib/auth/access-window.ts",
+      "antes": "9f02f044c1463d9744a21430035a3a5523e02fbe",
+      "depois": "9f02f044c1463d9744a21430035a3a5523e02fbe"
+    },
+    {
+      "arquivo": "src/lib/hooks/usePermissoes.ts",
+      "antes": "ed0c02eb807e4fd1a81e559744df9f6902b60b25",
+      "depois": "ed0c02eb807e4fd1a81e559744df9f6902b60b25"
+    },
+    {
+      "arquivo": "src/components/Sidebar.tsx",
+      "antes": "31bf7b16c7a00d878e390cf1166a37b3989b2d07",
+      "depois": "31bf7b16c7a00d878e390cf1166a37b3989b2d07"
+    },
+    {
+      "arquivo": "src/app/api/me/permissoes/route.ts",
+      "antes": "2f72e7035c04a4c05810a95c8a521334a841ff5b",
+      "depois": "2f72e7035c04a4c05810a95c8a521334a841ff5b"
+    },
+    {
+      "arquivo": "package.json",
+      "antes": "84caf596b5de7d0cf8a75a2e16df2726fae95d55",
+      "depois": "84caf596b5de7d0cf8a75a2e16df2726fae95d55"
+    },
+    {
+      "arquivo": "package-lock.json",
+      "antes": "986c361686e13a028cc9366af835cb498367f75d",
+      "depois": "986c361686e13a028cc9366af835cb498367f75d"
+    },
+    {
+      "arquivo": "vercel.json",
+      "antes": "a0f80a0ed3e51f686a0fcd163f96912b0e839eec",
+      "depois": "a0f80a0ed3e51f686a0fcd163f96912b0e839eec"
+    }
+  ]
+}

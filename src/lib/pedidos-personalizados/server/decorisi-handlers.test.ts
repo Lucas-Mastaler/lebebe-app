@@ -78,6 +78,17 @@ describe('Decorisi backend: autorização e validação', () => {
     expect(response.status).toBe(409)
     expect((await response.json()).cotacao).toEqual(nova)
   })
+  it('D-013 conserva fechamento de rascunho Decorisi pelo vendedor sem consultar perfil de avanço posterior', async () => {
+    const from = vi.fn(() => { throw Error('perfil_pos_venda_nao_e_gate_do_fechamento') })
+    contexto.supabase = { from } as never
+    repo.fechar.mockResolvedValue({ data: { ok: true, status: 'VENDA FECHADA', version: 2 }, error: null })
+    const cotacao = { totalCentavos: '1000' }
+    const response = await executarApiDecorisi(request({ expectedVersion: 1, numeroLancamento: '123', cotacaoConfirmada: cotacao }), 'fechar', pedido, deps)
+    expect(response.status).toBe(200)
+    expect(repo.fechar).toHaveBeenCalledExactlyOnceWith(pedido, usuario, 1, '123', cotacao)
+    expect(from).not.toHaveBeenCalled()
+    expect(deps.carregarContexto).toHaveBeenCalledWith(['pedidos_personalizados_gestao', 'pedidos_personalizados_novo'], expect.objectContaining({ capacidadePorModulo: { pedidos_personalizados_gestao: 'pedidos_personalizados.decorisi_fechar' } }))
+  })
   it('versão conflitante preserva HTTP 409', async () => {
     repo.atualizar.mockResolvedValue({ error: { code: 'P0003', message: 'CONFLITO_VERSAO' }, data: null })
     expect((await executarApiDecorisi(request({ expectedVersion: 1, itens }), 'atualizar', pedido, deps)).status).toBe(409)

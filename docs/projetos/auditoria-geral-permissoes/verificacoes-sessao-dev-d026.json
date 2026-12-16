@@ -1,0 +1,41 @@
+{
+  "project": "lwsahhiivxewvwlctppx",
+  "guardCommit": "8766b2be034afd894147f95dccf1cb64749d62d5",
+  "guardPrimaryCommit": "133ea3ff4",
+  "casesNode": 23,
+  "peerROFindings": 0,
+  "before": {
+    "getUser": true,
+    "getClaims": true,
+    "alg": "ES256",
+    "sameSubject": true
+  },
+  "afterLocalLogout": {
+    "getUserValid": false,
+    "getUserErrorStatus": 400,
+    "getClaimsValid": true
+  },
+  "mcpBeforeCleanup": {
+    "syntheticAuthUserPresent": 1,
+    "syntheticSessionRemaining": 0,
+    "syntheticPublicUsers": 0
+  },
+  "cleanup": {
+    "adminDeleteSuccess": true,
+    "independentMcpAuth": 0,
+    "independentMcpSessions": 0,
+    "independentMcpPublic": 0
+  },
+  "proofSha256": "caa97ef0e52e03fa28ba6eb7a88ecde9cb801d527284d103f73181041aaa1691",
+  "emailsSent": 0,
+  "grants": 0,
+  "credentialsPersisted": false,
+  "applicationConsumers": 0,
+  "productionActions": 0,
+  "limits": [
+    "Somente um JWT ES256/instante no DEV, sem SSR/refresh/cron/fluxo completo.",
+    "Logout local usou exclusivamente token da identidade sintética em RAM; não testa demais sessões/contas.",
+    "Leitura getUser obrigatória no futuro adapter; validade de claims local sozinha não prova sessão ativa.",
+    "Pausa stdin não pôde receber newline; timer de30s executou cleanup e MCP independente confirmou zero."
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "purpose": "Transporte SDK e limites de revogacao seletiva: prova offline, sem mudanca de logout",
+  "sourceCommit": "21211db2ff97fd58d9b3baeb1d55b303e73089d5",
+  "packages": [
+    {
+      "name": "@supabase/supabase-js",
+      "version": "2.93.3",
+      "packageJsonSha256": "d5850300b2c16784c9d2b827207831c4bd63d3d39a0ec468e3e92e38f2baaab8"
+    },
+    {
+      "name": "@supabase/auth-js",
+      "version": "2.93.3",
+      "packageJsonSha256": "a26856061d7f60432af85ed2442668383c10661c5019bd2a5c96c08c282dc35c"
+    },
+    {
+      "name": "@supabase/ssr",
+      "version": "0.5.2",
+      "packageJsonSha256": "3690f292f434fe523c705f796fe470803159fd3533610c055b6937467d1c2518"
+    }
+  ],
+  "sourceHashes": [
+    {
+      "path": "node_modules/@supabase/auth-js/src/GoTrueAdminApi.ts",
+      "sha256LF": "0751c1270482ab7dc207adf932c8ec00172ecad4010498ed2042d284eb37de37"
+    },
+    {
+      "path": "src/middleware.ts",
+      "sha256LF": "4149d80ac5103dc849ce40a693e71b586406dc46cbf4557029d63646890159c3"
+    },
+    {
+      "path": "src/lib/auth/auto-logout.ts",
+      "sha256LF": "09ee97cff336afb6888ee36b817fd9f1fbdc3065d95001918f68bf0f2a042f54"
+    },
+    {
+      "path": "src/app/api/cron/auto-logout/route.ts",
+      "sha256LF": "60aecf75bf9f6149aeea34bf078b44f94eaed0cd1d43a9612e5f97421dae3a4f"
+    },
+    {
+      "path": "src/lib/recebimento/permissoes-servidor.ts",
+      "sha256LF": "a915fb0fe8eff004c86ca3acc2e340abf3da84d633d29e43cf604de505123211"
+    }
+  ],
+  "experiment": {
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/auth/v1/logout",
+        "scope": "local",
+        "authorizationMatchesFixtureJwt": true,
+        "body": null
+      },
+      {
+        "method": "POST",
+        "path": "/auth/v1/logout",
+        "scope": "global",
+        "authorizationMatchesFixtureJwt": true,
+        "body": null
+      },
+      {
+        "method": "POST",
+        "path": "/auth/v1/logout",
+        "scope": "others",
+        "authorizationMatchesFixtureJwt": true,
+        "body": null
+      },
+      {
+        "method": "PUT",
+        "path": "/auth/v1/admin/users/:own-fixture-id",
+        "scope": null,
+        "authorizationMatchesFixtureJwt": false,
+        "body": {
+          "ban_duration": "1s"
+        }
+      },
+      {
+        "method": "PUT",
+        "path": "/auth/v1/admin/users/:own-fixture-id",
+        "scope": null,
+        "authorizationMatchesFixtureJwt": false,
+        "body": {
+          "ban_duration": "none"
+        }
+      }
+    ],
+    "sessionNamedAdminMethods": [],
+    "passed": true,
+    "network": false,
+    "authServer": false,
+    "sql": false,
+    "credentials": "Somente constantes sinteticas internas ao fakeFetch; nenhum header/token cru projetado"
+  },
+  "findings": [
+    "SDK instalado oferece signOut(jwt,scope); nao oferece revogacao por session_id sem token.",
+    "logout local/global/others sao POST/logout com o JWT fornecido; ban/unban sao PUT/admin/users/id.",
+    "Middleware temporal atual chama signOut() sem scope; default SDK global nao preserva outra sessao autorizada.",
+    "OpenAPI/router oficiais atuais consultados nao expuseram endpoint admin de revogacao por session_id.",
+    "Documentacao e fonte oficial atuais descrevem ban temporario como banned_until, sem revogar sessoes; nao provar por comentario local.",
+    "API HTTP temporal isolada nao fecha RPC canonica authenticated/diretoRLS sem horario; trigger piloto aceita legado sem marcador."
+  ],
+  "officialSources": [
+    {
+      "url": "https://supabase.com/docs/reference/javascript/auth-admin-signout",
+      "supports": "jwt obrigatorio"
+    },
+    {
+      "url": "https://supabase.com/docs/guides/auth/signout",
+      "supports": "escopos local/global/others e limite JWT"
+    },
+    {
+      "url": "https://supabase.com/docs/guides/auth/sessions",
+      "supports": "session_id e presenca isolada nao provam toda validade"
+    },
+    {
+      "url": "https://supabase.com/docs/guides/auth/managing-user-data?language=js",
+      "supports": "ban temporario nao substitui revogacao de sessao"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/supabase/auth/master/internal/api/api.go",
+      "supports": "rotas publicas/admin atuais; logout requer autenticacao"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/supabase/auth/master/openapi.yaml",
+      "supports": "API publica logout baseada em UserAuth; sem endpoint SID identificado"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/supabase/auth/master/internal/api/admin.go",
+      "supports": "adminUserUpdate chama user.Ban"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/supabase/auth/master/internal/models/user.go",
+      "supports": "Ban altera banned_until"
+    }
+  ],
+  "decision": "Nao alterar nem excepcionar cron/middleware neste lote; primeiro fechar guards de recurso/sessao e caminhos diretos. Nenhum skip global por existir contexto.",
+  "limits": [
+    "Mock prova somente formato de transporte do SDK instalado, nao semantica real de logout/ban.",
+    "Versao/comportamento do Auth server DEV/PROD nao consultados nem ensaiados aqui.",
+    "Fontes oficiais master/docs sao a consulta publica atual, nao prova de mesma versao dos projetos.",
+    "Nenhuma nova API, grant, migration, DELETE em auth.sessions, token cron ou excecao por usuario implementados.",
+    "Acessos fora de Recebimento nao foram auditados; preservar sessao nao autoriza outras rotas.",
+    "Revogacao administrativa e configuracoes Auth mantidas; nao propor novo TTL/expiracao global."
+  ],
+  "scriptSha256": "da49b6587a3688043d387131801850cf3128ad60348ce5f3e8b7fee876c53661",
+  "artifacts": {
+    "scriptSha256": "da49b6587a3688043d387131801850cf3128ad60348ce5f3e8b7fee876c53661",
+    "proofOwnerSha256": "693c046a4429aef73f15c842dc558bdf0f2ce25887a31cc6764004dd89c58ef6",
+    "scriptSource": "// Ensaio de transporte do SDK instalado. Não faz rede, Auth ou SQL reais.\n// node .env.logout-sdk-offline.mjs CHECKOUT_COM_DEPENDENCIAS\nimport assert from 'node:assert/strict';\nimport fs from 'node:fs';\nimport { resolve, dirname } from 'node:path';\nimport { fileURLToPath } from 'node:url';\nimport { createRequire } from 'node:module';\nimport { createHash } from 'node:crypto';\nimport { execFileSync } from 'node:child_process';\nconst own = dirname(fileURLToPath(import.meta.url));\nconst source = resolve(process.argv[2] ?? own);\nconst requireSource = createRequire(resolve(source, 'package.json'));\nconst { createClient } = requireSource('@supabase/supabase-js');\nconst hash = value => createHash('sha256').update(value).digest('hex');\nconst calls = [], token = 'fixture-not-a-real-jwt', id = '00000000-0000-4000-8000-000000000001';\nconst fakeFetch = async (input, init) => {\n  const url = new URL(input instanceof Request ? input.url : String(input));\n  assert.equal(url.origin, 'https://fixture-sdk.invalid');\n  calls.push({ method: init.method, path: url.pathname.replace(id, ':own-fixture-id'), scope: url.searchParams.get('scope'),\n    authorizationMatchesFixtureJwt: new Headers(init.headers).get('Authorization') === 'Bearer ' + token,\n    body: init.body ? JSON.parse(init.body) : null });\n  if (url.pathname === '/auth/v1/logout') return new Response(null, { status: 204 });\n  assert.equal(url.pathname, '/auth/v1/admin/users/' + id);\n  return new Response(JSON.stringify({ id }), { status: 200, headers: { 'Content-Type': 'application/json' } });\n};\nconst client = createClient('https://fixture-sdk.invalid', 'fixture-public-key', {\n  auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false }, global: { fetch: fakeFetch },\n});\nfor (const scope of ['local', 'global', 'others']) assert.equal((await client.auth.admin.signOut(token, scope)).error, null);\nassert.equal((await client.auth.admin.updateUserById(id, { ban_duration: '1s' })).error, null);\nassert.equal((await client.auth.admin.updateUserById(id, { ban_duration: 'none' })).error, null);\nconst sessionNamedAdminMethods = Object.getOwnPropertyNames(Object.getPrototypeOf(client.auth.admin)).filter(name => /session/i.test(name));\nassert.deepEqual(sessionNamedAdminMethods, []); assert.equal(calls.length, 5);\nassert.deepEqual(calls.slice(0, 3).map(c => [c.method, c.path, c.scope, c.authorizationMatchesFixtureJwt]),\n  ['local', 'global', 'others'].map(scope => ['POST', '/auth/v1/logout', scope, true]));\nconst packages = ['@supabase/supabase-js', '@supabase/auth-js', '@supabase/ssr'].map(name => {\n  const contents = fs.readFileSync(resolve(source, 'node_modules', name, 'package.json'));\n  return { name, version: JSON.parse(contents).version, packageJsonSha256: hash(contents) };\n});\nconst sourcePaths = ['node_modules/@supabase/auth-js/src/GoTrueAdminApi.ts', 'src/middleware.ts',\n  'src/lib/auth/auto-logout.ts', 'src/app/api/cron/auto-logout/route.ts', 'src/lib/recebimento/permissoes-servidor.ts'];\nconst proof = {\n  purpose: 'Transporte SDK e limites de revogacao seletiva: prova offline, sem mudanca de logout',\n  sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: source, encoding: 'utf8', windowsHide: true }).trim(),\n  packages, sourceHashes: sourcePaths.map(path => ({ path, sha256LF: hash(fs.readFileSync(resolve(source, path), 'utf8').replaceAll('\\r\\n', '\\n')) })),\n  experiment: { requests: calls, sessionNamedAdminMethods, passed: true, network: false, authServer: false, sql: false,\n    credentials: 'Somente constantes sinteticas internas ao fakeFetch; nenhum header/token cru projetado' },\n  findings: [\n    'SDK instalado oferece signOut(jwt,scope); nao oferece revogacao por session_id sem token.',\n    'logout local/global/others sao POST/logout com o JWT fornecido; ban/unban sao PUT/admin/users/id.',\n    'Middleware temporal atual chama signOut() sem scope; default SDK global nao preserva outra sessao autorizada.',\n    'OpenAPI/router oficiais atuais consultados nao expuseram endpoint admin de revogacao por session_id.',\n    'Documentacao e fonte oficial atuais descrevem ban temporario como banned_until, sem revogar sessoes; nao provar por comentario local.',\n    'API HTTP temporal isolada nao fecha RPC canonica authenticated/diretoRLS sem horario; trigger piloto aceita legado sem marcador.',\n  ],\n  officialSources: [\n    { url: 'https://supabase.com/docs/reference/javascript/auth-admin-signout', supports: 'jwt obrigatorio' },\n    { url: 'https://supabase.com/docs/guides/auth/signout', supports: 'escopos local/global/others e limite JWT' },\n    { url: 'https://supabase.com/docs/guides/auth/sessions', supports: 'session_id e presenca isolada nao provam toda validade' },\n    { url: 'https://supabase.com/docs/guides/auth/managing-user-data?language=js', supports: 'ban temporario nao substitui revogacao de sessao' },\n    { url: 'https://raw.githubusercontent.com/supabase/auth/master/internal/api/api.go', supports: 'rotas publicas/admin atuais; logout requer autenticacao' },\n    { url: 'https://raw.githubusercontent.com/supabase/auth/master/openapi.yaml', supports: 'API publica logout baseada em UserAuth; sem endpoint SID identificado' },\n    { url: 'https://raw.githubusercontent.com/supabase/auth/master/internal/api/admin.go', supports: 'adminUserUpdate chama user.Ban' },\n    { url: 'https://raw.githubusercontent.com/supabase/auth/master/internal/models/user.go', supports: 'Ban altera banned_until' },\n  ],\n  decision: 'Nao alterar nem excepcionar cron/middleware neste lote; primeiro fechar guards de recurso/sessao e caminhos diretos. Nenhum skip global por existir contexto.',\n  limits: ['Mock prova somente formato de transporte do SDK instalado, nao semantica real de logout/ban.',\n    'Versao/comportamento do Auth server DEV/PROD nao consultados nem ensaiados aqui.',\n    'Fontes oficiais master/docs sao a consulta publica atual, nao prova de mesma versao dos projetos.',\n    'Nenhuma nova API, grant, migration, DELETE em auth.sessions, token cron ou excecao por usuario implementados.',\n    'Acessos fora de Recebimento nao foram auditados; preservar sessao nao autoriza outras rotas.',\n    'Revogacao administrativa e configuracoes Auth mantidas; nao propor novo TTL/expiracao global.'],\n  scriptSha256: hash(fs.readFileSync(fileURLToPath(import.meta.url))),\n};\nconst output = resolve(own, '.env.logout-sdk-offline-proof.json');\nfs.writeFileSync(output, JSON.stringify(proof, null, 2));\nconsole.log(JSON.stringify({ proof: output, proofSha256: hash(fs.readFileSync(output)), scriptSha256: proof.scriptSha256,\n  packages: packages.map(({ name, version }) => ({ name, version })), requests: calls.length, network: false, authServer: false, sql: false }));\n"
+  },
+  "rootVerification": {
+    "codeSearch": "sessoes_logout_automatico/ultimo_logout_automatico found only cron writer and types; no current reader identified in src",
+    "docsRead": [
+      "https://supabase.com/docs/guides/auth/managing-user-data?language=js",
+      "https://supabase.com/docs/reference/javascript/auth-admin-signout"
+    ],
+    "effect": "No cron/middleware change, no synthetic JWT presented to an actual service, no Auth/SQL mutations"
+  }
+}

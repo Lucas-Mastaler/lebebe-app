@@ -1,3 +1,4 @@
+vi.mock('server-only', () => ({}))
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { conferirVolumes } from './conferencia-volumes'
 import { validateMaticUser } from '@/lib/auth/matic-auth'

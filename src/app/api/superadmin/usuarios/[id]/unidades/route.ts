@@ -1,6 +1,8 @@
+import { exigirCapacidadeUsuarios } from '@/lib/superadmin/permissoes-usuarios'
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/service'
 import { requireSuperadminUsersAccess } from '@/lib/auth/superadmin-users-access'
+import { substituirUnidadesUsuarioLegado } from '@/lib/superadmin/unidades-usuario-legado'
 
 export const runtime = 'nodejs'
 
@@ -14,6 +16,8 @@ export async function PUT(
     if (!auth.ok) {
       return auth.response
     }
+    const negada = await exigirCapacidadeUsuarios(auth, 'usuarios.unidades_atribuir')
+    if (negada) return negada
 
     const { id } = await params
     if (!id?.trim()) {
@@ -97,54 +101,8 @@ export async function PUT(
       }
     }
 
-    const { data: vinculosAnteriores } = await supabaseAdmin
-      .from('app_usuarios_unidades')
-      .select('unidade_id')
-      .eq('usuario_id', id)
-
-    const { error: deleteError } = await supabaseAdmin
-      .from('app_usuarios_unidades')
-      .delete()
-      .eq('usuario_id', id)
-
-    if (deleteError) {
-      console.error('[SUPERADMIN USUARIOS UNIDADES] Erro ao remover vínculos anteriores:', deleteError)
-      return NextResponse.json(
-        { ok: false, message: 'Erro ao processar requisição' },
-        { status: 500 }
-      )
-    }
-
-    if (unidadeIdsUnicos.length > 0) {
-      const { error: insertError } = await supabaseAdmin
-        .from('app_usuarios_unidades')
-        .insert(unidadeIdsUnicos.map((unidadeId) => ({
-          usuario_id: id,
-          unidade_id: unidadeId,
-          atribuido_por: auth.allowedUser.id,
-        })))
-
-      if (insertError) {
-        console.error('[SUPERADMIN USUARIOS UNIDADES] Erro ao inserir vínculos:', insertError)
-        return NextResponse.json(
-          { ok: false, message: 'Erro ao processar requisição' },
-          { status: 500 }
-        )
-      }
-    }
-
-    await supabaseAdmin
-      .from('app_auditoria_permissoes')
-      .insert({
-        ator_usuario_id: auth.allowedUser.id,
-        alvo_usuario_id: id,
-        acao: 'alterar_unidades_usuario',
-        entidade: 'app_usuarios_unidades',
-        entidade_id: id,
-        antes: { unidade_ids: (vinculosAnteriores ?? []).map((v) => v.unidade_id) },
-        depois: { unidade_ids: unidadeIdsUnicos },
-        metadata: { usuario_email: usuarioAlvo.email },
-      })
+    const resultado = await substituirUnidadesUsuarioLegado(auth.allowedUser.id, id, unidadeIdsUnicos)
+    if (!resultado.ok) return resultado.response
 
     return NextResponse.json({ ok: true, message: 'Unidades atualizadas com sucesso' })
   } catch (error) {

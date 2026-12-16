@@ -1,0 +1,778 @@
+{
+  "data": "2026-12-09",
+  "destino": "DEV lwsahhiivxewvwlctppx",
+  "prodAlterado": false,
+  "antes": {
+    "verificacao": {
+      "columns": [
+        {
+          "c": "id",
+          "t": "app_modulos",
+          "type": "uuid",
+          "nullable": "NO"
+        },
+        {
+          "c": "chave",
+          "t": "app_modulos",
+          "type": "text",
+          "nullable": "NO"
+        },
+        {
+          "c": "nome",
+          "t": "app_modulos",
+          "type": "text",
+          "nullable": "NO"
+        },
+        {
+          "c": "descricao",
+          "t": "app_modulos",
+          "type": "text",
+          "nullable": "YES"
+        },
+        {
+          "c": "rota_base",
+          "t": "app_modulos",
+          "type": "text",
+          "nullable": "YES"
+        },
+        {
+          "c": "categoria",
+          "t": "app_modulos",
+          "type": "text",
+          "nullable": "YES"
+        },
+        {
+          "c": "publico",
+          "t": "app_modulos",
+          "type": "boolean",
+          "nullable": "NO"
+        },
+        {
+          "c": "somente_superadmin",
+          "t": "app_modulos",
+          "type": "boolean",
+          "nullable": "NO"
+        },
+        {
+          "c": "ativo",
+          "t": "app_modulos",
+          "type": "boolean",
+          "nullable": "NO"
+        },
+        {
+          "c": "ordem",
+          "t": "app_modulos",
+          "type": "integer",
+          "nullable": "YES"
+        },
+        {
+          "c": "created_at",
+          "t": "app_modulos",
+          "type": "timestamp with time zone",
+          "nullable": "NO"
+        },
+        {
+          "c": "updated_at",
+          "t": "app_modulos",
+          "type": "timestamp with time zone",
+          "nullable": "NO"
+        },
+        {
+          "c": "id",
+          "t": "app_perfis_acesso",
+          "type": "uuid",
+          "nullable": "NO"
+        },
+        {
+          "c": "chave",
+          "t": "app_perfis_acesso",
+          "type": "text",
+          "nullable": "NO"
+        },
+        {
+          "c": "nome",
+          "t": "app_perfis_acesso",
+          "type": "text",
+          "nullable": "NO"
+        },
+        {
+          "c": "descricao",
+          "t": "app_perfis_acesso",
+          "type": "text",
+          "nullable": "YES"
+        },
+        {
+          "c": "ativo",
+          "t": "app_perfis_acesso",
+          "type": "boolean",
+          "nullable": "NO"
+        },
+        {
+          "c": "sistema",
+          "t": "app_perfis_acesso",
+          "type": "boolean",
+          "nullable": "NO"
+        },
+        {
+          "c": "ordem",
+          "t": "app_perfis_acesso",
+          "type": "integer",
+          "nullable": "YES"
+        },
+        {
+          "c": "created_at",
+          "t": "app_perfis_acesso",
+          "type": "timestamp with time zone",
+          "nullable": "NO"
+        },
+        {
+          "c": "updated_at",
+          "t": "app_perfis_acesso",
+          "type": "timestamp with time zone",
+          "nullable": "NO"
+        },
+        {
+          "c": "id",
+          "t": "app_permissoes_perfil",
+          "type": "uuid",
+          "nullable": "NO"
+        },
+        {
+          "c": "perfil_id",
+          "t": "app_permissoes_perfil",
+          "type": "uuid",
+          "nullable": "NO"
+        },
+        {
+          "c": "modulo_id",
+          "t": "app_permissoes_perfil",
+          "type": "uuid",
+          "nullable": "NO"
+        },
+        {
+          "c": "permitido",
+          "t": "app_permissoes_perfil",
+          "type": "boolean",
+          "nullable": "NO"
+        },
+        {
+          "c": "created_at",
+          "t": "app_permissoes_perfil",
+          "type": "timestamp with time zone",
+          "nullable": "NO"
+        },
+        {
+          "c": "updated_at",
+          "t": "app_permissoes_perfil",
+          "type": "timestamp with time zone",
+          "nullable": "NO"
+        },
+        {
+          "c": "id",
+          "t": "app_permissoes_usuario",
+          "type": "uuid",
+          "nullable": "NO"
+        },
+        {
+          "c": "usuario_id",
+          "t": "app_permissoes_usuario",
+          "type": "uuid",
+          "nullable": "NO"
+        },
+        {
+          "c": "modulo_id",
+          "t": "app_permissoes_usuario",
+          "type": "uuid",
+          "nullable": "NO"
+        },
+        {
+          "c": "permitido",
+          "t": "app_permissoes_usuario",
+          "type": "boolean",
+          "nullable": "NO"
+        },
+        {
+          "c": "concedido_por",
+          "t": "app_permissoes_usuario",
+          "type": "uuid",
+          "nullable": "YES"
+        },
+        {
+          "c": "motivo",
+          "t": "app_permissoes_usuario",
+          "type": "text",
+          "nullable": "YES"
+        },
+        {
+          "c": "created_at",
+          "t": "app_permissoes_usuario",
+          "type": "timestamp with time zone",
+          "nullable": "NO"
+        },
+        {
+          "c": "updated_at",
+          "t": "app_permissoes_usuario",
+          "type": "timestamp with time zone",
+          "nullable": "NO"
+        },
+        {
+          "c": "id",
+          "t": "app_usuarios_perfis",
+          "type": "uuid",
+          "nullable": "NO"
+        },
+        {
+          "c": "usuario_id",
+          "t": "app_usuarios_perfis",
+          "type": "uuid",
+          "nullable": "NO"
+        },
+        {
+          "c": "perfil_id",
+          "t": "app_usuarios_perfis",
+          "type": "uuid",
+          "nullable": "NO"
+        },
+        {
+          "c": "atribuido_por",
+          "t": "app_usuarios_perfis",
+          "type": "uuid",
+          "nullable": "YES"
+        },
+        {
+          "c": "created_at",
+          "t": "app_usuarios_perfis",
+          "type": "timestamp with time zone",
+          "nullable": "NO"
+        },
+        {
+          "c": "updated_at",
+          "t": "app_usuarios_perfis",
+          "type": "timestamp with time zone",
+          "nullable": "NO"
+        },
+        {
+          "c": "id",
+          "t": "usuarios_permitidos",
+          "type": "uuid",
+          "nullable": "NO"
+        },
+        {
+          "c": "email",
+          "t": "usuarios_permitidos",
+          "type": "text",
+          "nullable": "NO"
+        },
+        {
+          "c": "role",
+          "t": "usuarios_permitidos",
+          "type": "text",
+          "nullable": "NO"
+        },
+        {
+          "c": "ativo",
+          "t": "usuarios_permitidos",
+          "type": "boolean",
+          "nullable": "NO"
+        },
+        {
+          "c": "created_at",
+          "t": "usuarios_permitidos",
+          "type": "timestamp with time zone",
+          "nullable": "NO"
+        },
+        {
+          "c": "created_by",
+          "t": "usuarios_permitidos",
+          "type": "uuid",
+          "nullable": "YES"
+        },
+        {
+          "c": "updated_at",
+          "t": "usuarios_permitidos",
+          "type": "timestamp with time zone",
+          "nullable": "YES"
+        },
+        {
+          "c": "last_invite_sent_at",
+          "t": "usuarios_permitidos",
+          "type": "timestamp with time zone",
+          "nullable": "YES"
+        },
+        {
+          "c": "invite_status",
+          "t": "usuarios_permitidos",
+          "type": "text",
+          "nullable": "YES"
+        },
+        {
+          "c": "invite_token",
+          "t": "usuarios_permitidos",
+          "type": "text",
+          "nullable": "YES"
+        },
+        {
+          "c": "invite_token_expires_at",
+          "t": "usuarios_permitidos",
+          "type": "timestamp with time zone",
+          "nullable": "YES"
+        },
+        {
+          "c": "invite_token_used_at",
+          "t": "usuarios_permitidos",
+          "type": "timestamp with time zone",
+          "nullable": "YES"
+        }
+      ],
+      "new_count": 0,
+      "legacy_acl_md5": "1402d32680bcaedb4acf8063215c8a9f",
+      "sgi_indexes_md5": "5b7453b2b73cda4c0d06df4cf21b739e",
+      "user_grants_md5": "d41d8cd98f00b204e9800998ecf8427e",
+      "legacy_grants_md5": "2c09112ef9172ee4b2fe147de9ee44eb"
+    }
+  },
+  "depois": {
+    "verificacao": {
+      "columns": [
+        {
+          "c": "id",
+          "t": "app_modulos",
+          "type": "uuid",
+          "nullable": "NO"
+        },
+        {
+          "c": "chave",
+          "t": "app_modulos",
+          "type": "text",
+          "nullable": "NO"
+        },
+        {
+          "c": "nome",
+          "t": "app_modulos",
+          "type": "text",
+          "nullable": "NO"
+        },
+        {
+          "c": "descricao",
+          "t": "app_modulos",
+          "type": "text",
+          "nullable": "YES"
+        },
+        {
+          "c": "rota_base",
+          "t": "app_modulos",
+          "type": "text",
+          "nullable": "YES"
+        },
+        {
+          "c": "categoria",
+          "t": "app_modulos",
+          "type": "text",
+          "nullable": "YES"
+        },
+        {
+          "c": "publico",
+          "t": "app_modulos",
+          "type": "boolean",
+          "nullable": "NO"
+        },
+        {
+          "c": "somente_superadmin",
+          "t": "app_modulos",
+          "type": "boolean",
+          "nullable": "NO"
+        },
+        {
+          "c": "ativo",
+          "t": "app_modulos",
+          "type": "boolean",
+          "nullable": "NO"
+        },
+        {
+          "c": "ordem",
+          "t": "app_modulos",
+          "type": "integer",
+          "nullable": "YES"
+        },
+        {
+          "c": "created_at",
+          "t": "app_modulos",
+          "type": "timestamp with time zone",
+          "nullable": "NO"
+        },
+        {
+          "c": "updated_at",
+          "t": "app_modulos",
+          "type": "timestamp with time zone",
+          "nullable": "NO"
+        },
+        {
+          "c": "id",
+          "t": "app_perfis_acesso",
+          "type": "uuid",
+          "nullable": "NO"
+        },
+        {
+          "c": "chave",
+          "t": "app_perfis_acesso",
+          "type": "text",
+          "nullable": "NO"
+        },
+        {
+          "c": "nome",
+          "t": "app_perfis_acesso",
+          "type": "text",
+          "nullable": "NO"
+        },
+        {
+          "c": "descricao",
+          "t": "app_perfis_acesso",
+          "type": "text",
+          "nullable": "YES"
+        },
+        {
+          "c": "ativo",
+          "t": "app_perfis_acesso",
+          "type": "boolean",
+          "nullable": "NO"
+        },
+        {
+          "c": "sistema",
+          "t": "app_perfis_acesso",
+          "type": "boolean",
+          "nullable": "NO"
+        },
+        {
+          "c": "ordem",
+          "t": "app_perfis_acesso",
+          "type": "integer",
+          "nullable": "YES"
+        },
+        {
+          "c": "created_at",
+          "t": "app_perfis_acesso",
+          "type": "timestamp with time zone",
+          "nullable": "NO"
+        },
+        {
+          "c": "updated_at",
+          "t": "app_perfis_acesso",
+          "type": "timestamp with time zone",
+          "nullable": "NO"
+        },
+        {
+          "c": "id",
+          "t": "app_permissoes_perfil",
+          "type": "uuid",
+          "nullable": "NO"
+        },
+        {
+          "c": "perfil_id",
+          "t": "app_permissoes_perfil",
+          "type": "uuid",
+          "nullable": "NO"
+        },
+        {
+          "c": "modulo_id",
+          "t": "app_permissoes_perfil",
+          "type": "uuid",
+          "nullable": "NO"
+        },
+        {
+          "c": "permitido",
+          "t": "app_permissoes_perfil",
+          "type": "boolean",
+          "nullable": "NO"
+        },
+        {
+          "c": "created_at",
+          "t": "app_permissoes_perfil",
+          "type": "timestamp with time zone",
+          "nullable": "NO"
+        },
+        {
+          "c": "updated_at",
+          "t": "app_permissoes_perfil",
+          "type": "timestamp with time zone",
+          "nullable": "NO"
+        },
+        {
+          "c": "id",
+          "t": "app_permissoes_usuario",
+          "type": "uuid",
+          "nullable": "NO"
+        },
+        {
+          "c": "usuario_id",
+          "t": "app_permissoes_usuario",
+          "type": "uuid",
+          "nullable": "NO"
+        },
+        {
+          "c": "modulo_id",
+          "t": "app_permissoes_usuario",
+          "type": "uuid",
+          "nullable": "NO"
+        },
+        {
+          "c": "permitido",
+          "t": "app_permissoes_usuario",
+          "type": "boolean",
+          "nullable": "NO"
+        },
+        {
+          "c": "concedido_por",
+          "t": "app_permissoes_usuario",
+          "type": "uuid",
+          "nullable": "YES"
+        },
+        {
+          "c": "motivo",
+          "t": "app_permissoes_usuario",
+          "type": "text",
+          "nullable": "YES"
+        },
+        {
+          "c": "created_at",
+          "t": "app_permissoes_usuario",
+          "type": "timestamp with time zone",
+          "nullable": "NO"
+        },
+        {
+          "c": "updated_at",
+          "t": "app_permissoes_usuario",
+          "type": "timestamp with time zone",
+          "nullable": "NO"
+        },
+        {
+          "c": "id",
+          "t": "app_usuarios_perfis",
+          "type": "uuid",
+          "nullable": "NO"
+        },
+        {
+          "c": "usuario_id",
+          "t": "app_usuarios_perfis",
+          "type": "uuid",
+          "nullable": "NO"
+        },
+        {
+          "c": "perfil_id",
+          "t": "app_usuarios_perfis",
+          "type": "uuid",
+          "nullable": "NO"
+        },
+        {
+          "c": "atribuido_por",
+          "t": "app_usuarios_perfis",
+          "type": "uuid",
+          "nullable": "YES"
+        },
+        {
+          "c": "created_at",
+          "t": "app_usuarios_perfis",
+          "type": "timestamp with time zone",
+          "nullable": "NO"
+        },
+        {
+          "c": "updated_at",
+          "t": "app_usuarios_perfis",
+          "type": "timestamp with time zone",
+          "nullable": "NO"
+        },
+        {
+          "c": "id",
+          "t": "usuarios_permitidos",
+          "type": "uuid",
+          "nullable": "NO"
+        },
+        {
+          "c": "email",
+          "t": "usuarios_permitidos",
+          "type": "text",
+          "nullable": "NO"
+        },
+        {
+          "c": "role",
+          "t": "usuarios_permitidos",
+          "type": "text",
+          "nullable": "NO"
+        },
+        {
+          "c": "ativo",
+          "t": "usuarios_permitidos",
+          "type": "boolean",
+          "nullable": "NO"
+        },
+        {
+          "c": "created_at",
+          "t": "usuarios_permitidos",
+          "type": "timestamp with time zone",
+          "nullable": "NO"
+        },
+        {
+          "c": "created_by",
+          "t": "usuarios_permitidos",
+          "type": "uuid",
+          "nullable": "YES"
+        },
+        {
+          "c": "updated_at",
+          "t": "usuarios_permitidos",
+          "type": "timestamp with time zone",
+          "nullable": "YES"
+        },
+        {
+          "c": "last_invite_sent_at",
+          "t": "usuarios_permitidos",
+          "type": "timestamp with time zone",
+          "nullable": "YES"
+        },
+        {
+          "c": "invite_status",
+          "t": "usuarios_permitidos",
+          "type": "text",
+          "nullable": "YES"
+        },
+        {
+          "c": "invite_token",
+          "t": "usuarios_permitidos",
+          "type": "text",
+          "nullable": "YES"
+        },
+        {
+          "c": "invite_token_expires_at",
+          "t": "usuarios_permitidos",
+          "type": "timestamp with time zone",
+          "nullable": "YES"
+        },
+        {
+          "c": "invite_token_used_at",
+          "t": "usuarios_permitidos",
+          "type": "timestamp with time zone",
+          "nullable": "YES"
+        }
+      ],
+      "new_count": 6,
+      "legacy_acl_md5": "1402d32680bcaedb4acf8063215c8a9f",
+      "sgi_indexes_md5": "5b7453b2b73cda4c0d06df4cf21b739e",
+      "user_grants_md5": "d41d8cd98f00b204e9800998ecf8427e",
+      "legacy_grants_md5": "2c09112ef9172ee4b2fe147de9ee44eb"
+    }
+  },
+  "validacao": {
+    "validacao": {
+      "modos": {
+        "legado": 24
+      },
+      "funcoes": [
+        {
+          "nome": "alterar_permissoes_funcionais",
+          "config": [
+            "search_path=\"\""
+          ],
+          "schema": "public",
+          "definer": false,
+          "anon_execute": false,
+          "service_execute": true,
+          "authenticated_execute": false
+        },
+        {
+          "nome": "alterar_permissoes_funcionais",
+          "config": [
+            "search_path=\"\""
+          ],
+          "schema": "permissoes_privado",
+          "definer": true,
+          "anon_execute": false,
+          "service_execute": true,
+          "authenticated_execute": false
+        },
+        {
+          "nome": "consultar_contexto_permissoes",
+          "config": [
+            "search_path=\"\""
+          ],
+          "schema": "public",
+          "definer": false,
+          "anon_execute": false,
+          "service_execute": true,
+          "authenticated_execute": false
+        }
+      ],
+      "tabelas": [
+        {
+          "rls": true,
+          "tabela": "app_permissoes",
+          "anon_select": false,
+          "service_insert": false,
+          "service_select": true,
+          "authenticated_select": false
+        },
+        {
+          "rls": true,
+          "tabela": "app_permissoes_auditoria",
+          "anon_select": false,
+          "service_insert": false,
+          "service_select": true,
+          "authenticated_select": false
+        },
+        {
+          "rls": true,
+          "tabela": "app_permissoes_funcionais_perfil",
+          "anon_select": false,
+          "service_insert": false,
+          "service_select": true,
+          "authenticated_select": false
+        },
+        {
+          "rls": true,
+          "tabela": "app_permissoes_funcionais_usuario",
+          "anon_select": false,
+          "service_insert": false,
+          "service_select": true,
+          "authenticated_select": false
+        },
+        {
+          "rls": true,
+          "tabela": "app_permissoes_migracao",
+          "anon_select": false,
+          "service_insert": false,
+          "service_select": true,
+          "authenticated_select": false
+        },
+        {
+          "rls": true,
+          "tabela": "app_permissoes_versoes",
+          "anon_select": false,
+          "service_insert": false,
+          "service_select": true,
+          "authenticated_select": false
+        }
+      ],
+      "versoes": 0,
+      "catalogo": 92,
+      "auditoria": 0,
+      "modulos_ausentes": [
+        "promocoes_mes.criar",
+        "promocoes_mes.editar",
+        "promocoes_mes.excluir",
+        "promocoes_mes.vigentes_visualizar",
+        "promocoes_mes.visualizar"
+      ],
+      "usuario_excecoes": 0,
+      "perfil_concessoes": 0,
+      "bloqueio_aplicacao": "CHECK ((modo <> 'aplicacao'::text))"
+    }
+  },
+  "migrations": [
+    {
+      "version": "20261209130331",
+      "name": "fundacao_permissoes_funcionais"
+    },
+    {
+      "version": "20261209130347",
+      "name": "catalogo_permissoes_funcionais"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor'
 import { NextResponse } from 'next/server'
 import { requireHubVendasViewAccess } from '@/lib/auth/module-access'
 import { obterResumoAlertasTela } from '@/lib/digisac/hub-vendas/alertas'
@@ -12,6 +13,9 @@ export async function GET() {
   try {
     const auth = await requireHubVendasViewAccess()
     if (!auth.ok) return auth.response
+
+    const negada = await exigirCapacidade(auth, 'hub_vendas_recuperacao.visualizar')
+    if (negada) return negada
 
     const alertas = await obterResumoAlertasTela()
     return NextResponse.json({ ok: true, alertas })

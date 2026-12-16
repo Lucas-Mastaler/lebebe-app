@@ -1,3 +1,4 @@
+import { exigirCapacidadeUsuarios } from '@/lib/superadmin/permissoes-usuarios'
 import { createServiceClient } from '@/lib/supabase/service'
 import { registrarAuditoria } from '@/lib/auth/auditoria-servidor'
 import { requireSuperadminUsersAccess } from '@/lib/auth/superadmin-users-access'
@@ -90,6 +91,8 @@ export async function POST(request: Request) {
     if (!auth.ok) {
       return auth.response
     }
+    const negada = await exigirCapacidadeUsuarios(auth, 'usuarios.criar')
+    if (negada) return negada
 
     const supabaseAdmin = createServiceClient()
 

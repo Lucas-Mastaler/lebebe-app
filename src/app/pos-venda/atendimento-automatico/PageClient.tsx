@@ -1,6 +1,9 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
+import { usePermissoes } from '@/lib/hooks/usePermissoes'
+import { criarSolicitadorControle } from '@/lib/atendimento-automatico/solicitar-controle'
+import { CAPACIDADES_CONTROLE, type AcaoControleAdministrativo } from '@/lib/atendimento-automatico/permissoes-controle'
 import { Bot, Ban, Unlock, Square, RefreshCw, Search } from 'lucide-react'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import {
@@ -205,6 +208,10 @@ function formatarData(data: string | null): string {
 }
 
 export function PageClient() {
+  const permissoes = usePermissoes({ modulo: 'pos_venda_atendimento_automatico', rota: '/pos-venda/atendimento-automatico' })
+  const podeVisualizar = !permissoes.loading && !permissoes.error && permissoes.capacidades['pos_venda_atendimento_automatico.visualizar'] !== false
+  const podeExecutar = (acao: AcaoControleAdministrativo) => podeVisualizar && permissoes.capacidades[CAPACIDADES_CONTROLE[acao]] !== false
+  const solicitarControle = useRef(criarSolicitadorControle())
   const [sessoes, setSessoes] = useState<Sessao[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -212,6 +219,7 @@ export function PageClient() {
   const filtros = useFilterState<FiltrosAtendimentoAutomatico>(FILTROS_VAZIOS)
 
   const buscar = useCallback(async (valores: FiltrosAtendimentoAutomatico) => {
+    if (!podeVisualizar) return
     setLoading(true)
     setError(null)
     try {
@@ -229,14 +237,14 @@ export function PageClient() {
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [podeVisualizar])
 
   const carregar = useCallback(() => buscar(filtros.applied), [buscar, filtros.applied])
 
   useEffect(() => {
-    carregar()
+    if (podeVisualizar) void carregar()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [podeVisualizar])
 
   function aplicarFiltros() {
     filtros.apply()
@@ -248,16 +256,11 @@ export function PageClient() {
     void buscar(FILTROS_VAZIOS)
   }
 
-  async function executarAcao(sessaoId: string, acao: string) {
+  async function executarAcao(sessaoId: string, acao: AcaoControleAdministrativo) {
+    if (!podeExecutar(acao)) return
     setActionLoading(`${sessaoId}-${acao}`)
     try {
-      const res = await fetch(`/api/pos-venda/atendimento-automatico/${sessaoId}/${acao}`, {
-        method: 'POST',
-      })
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}))
-        throw new Error(data.message ?? 'Erro ao executar acao')
-      }
+      await solicitarControle.current(sessaoId, acao)
       await carregar()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Erro desconhecido')
@@ -265,6 +268,9 @@ export function PageClient() {
       setActionLoading(null)
     }
   }
+
+  if (permissoes.loading) return null
+  if (!podeVisualizar) return <Alert tone="danger">Acesso ao atendimento automático não confirmado.</Alert>
 
   return (
     <PageContainer>
@@ -420,7 +426,7 @@ export function PageClient() {
           emptyTitle="Nenhuma sessão encontrada"
           rowActions={(s) => (
             <div className="flex items-center justify-end gap-1">
-              {s.status !== 'finalizado' && (
+              {podeExecutar('parar') && s.status !== 'finalizado' && (
                 <IconButton
                   variant="ghost"
                   aria-label="Parar atendimento"
@@ -431,7 +437,7 @@ export function PageClient() {
                   <Square className="size-4" />
                 </IconButton>
               )}
-              {s.status !== 'bloqueado_24h' && s.status !== 'bloqueado_permanente' && s.status !== 'finalizado' && (
+              {podeExecutar('bloquear-24h') && s.status !== 'bloqueado_24h' && s.status !== 'bloqueado_permanente' && s.status !== 'finalizado' && (
                 <IconButton
                   variant="ghost"
                   aria-label="Bloquear 24h"
@@ -443,7 +449,7 @@ export function PageClient() {
                   <Ban className="size-4" />
                 </IconButton>
               )}
-              {!s.bloqueio_permanente && s.status !== 'finalizado' && (
+              {podeExecutar('bloquear-cliente') && !s.bloqueio_permanente && s.status !== 'finalizado' && (
                 <IconButton
                   variant="ghost"
                   aria-label="Bloquear cliente permanentemente"
@@ -455,7 +461,7 @@ export function PageClient() {
                   <Ban className="size-4" />
                 </IconButton>
               )}
-              {(s.bloqueio_permanente || s.status === 'bloqueado_24h') && (
+              {podeExecutar('desbloquear-cliente') && (s.bloqueio_permanente || s.status === 'bloqueado_24h') && (
                 <IconButton
                   variant="ghost"
                   aria-label="Desbloquear cliente"

@@ -1,5 +1,7 @@
 'use client'
 
+import { usePermissoes } from '@/lib/hooks/usePermissoes'
+import type { ChavePermissao } from '@/lib/auth/permissoes-app'
 import { ComemoracaoPv } from '@/components/atendimento-presencial/ComemoracaoPv'
 import { useComemoracaoPv } from '@/components/atendimento-presencial/useComemoracaoPv'
 
@@ -359,6 +361,14 @@ function primeiroErroPorSecao(erros: ErroValidacaoFicha[], sectionId: string) {
 }
 
 export default function FichaPageClient({ usuarioId, contextoInicial, unidadeIdInicial, rascunhoIdInicial }: Props) {
+  const permissoes = usePermissoes({ modulo: 'atendimento_presencial_ficha', rota: '/atendimento-presencial/prancheta' })
+  const permissoesRef = useRef(permissoes)
+  permissoesRef.current = permissoes
+  const podeOperarRascunho = !permissoes.loading && !permissoes.error && permissoes.capacidades['atendimento_presencial.rascunhos_operar'] !== false
+  function podeCapacidade(chave: ChavePermissao) {
+    return !permissoes.loading && !permissoes.error && permissoes.capacidades[chave] !== false
+  }
+
   const router = useRouter()
   const [consultorasRecentes, setConsultorasRecentes] = useState<string[]>([])
   const [erroSugestoes, setErroSugestoes] = useState<string | null>(null)
@@ -518,7 +528,7 @@ export default function FichaPageClient({ usuarioId, contextoInicial, unidadeIdI
   const etapaNumero = etapaAtual === 'resultado' ? 2 : 1
   const camposComerciaisVisiveis = ficha.tipoAtendimento === 'cliente'
   const etapaLabelAtual = modoDigital ? 'Venda fechada digitalmente' : etapaLabels[etapaAtual]
-  const acaoResultadoOcupada = concluindo || resultadoEmValidacao !== null
+  const acaoResultadoOcupada = concluindo || resultadoEmValidacao !== null || !podeCapacidade('atendimento_presencial.concluir')
   const barraAcaoVisivel = rodapeVisivel || acaoResultadoOcupada || Boolean(mensagemConclusao)
   const unidadesParaSelecao = useMemo(() => contexto?.unidadesPermitidas ?? [], [contexto])
 
@@ -618,22 +628,24 @@ export default function FichaPageClient({ usuarioId, contextoInicial, unidadeIdI
   const rascunhoIdParam = rascunhoIdInicial === rascunhoEncerrado ? null : rascunhoIdInicial
 
   const podeCriarRascunho = useMemo(() => {
-    if (!contexto || iniciando || ativo) return false
+    if (!podeOperarRascunho || !contexto || iniciando || ativo) return false
     if (unidadesParaSelecao.length === 0) return false
     if (!unidadeId || !unidadesParaSelecao.some((unidade) => unidade.id === unidadeId)) return false
     if (!consultoraNomeNormalizado || !validarNomeConsultora(consultoraNomeNormalizado)) return false
     if (!ficha.tipoAtendimento) return false
     if (rascunhoIdParam) return false
     return true
-  }, [ativo, contexto, iniciando, consultoraNomeNormalizado, unidadeId, unidadesParaSelecao, rascunhoIdParam, ficha.tipoAtendimento])
+  }, [podeOperarRascunho, ativo, contexto, iniciando, consultoraNomeNormalizado, unidadeId, unidadesParaSelecao, rascunhoIdParam, ficha.tipoAtendimento])
 
 
   function atualizarFicha(mutator: (atual: FichaDadosRascunho) => FichaDadosRascunho) {
+    if (!podeCapacidade('atendimento_presencial.rascunhos_operar')) return
     setMensagemConclusao(null)
     setFicha((atual) => mutator(atual))
   }
 
   async function carregarClientePorId(id: string | null) {
+    if (!podeCapacidade('atendimento_presencial.clientes_visualizar')) return
     const requestId = ++clienteRequestRef.current
     setClienteSelecionada(null)
     setErroCliente(null)
@@ -649,7 +661,7 @@ export default function FichaPageClient({ usuarioId, contextoInicial, unidadeIdI
   }
 
   useEffect(() => {
-    if (!rascunhoIdParam) return
+    if (!podeOperarRascunho || !rascunhoIdParam) return
     const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
     if (!UUID_RE.test(rascunhoIdParam)) {
       setErroRascunhoInicial('ID do rascunho invalido')
@@ -677,7 +689,7 @@ export default function FichaPageClient({ usuarioId, contextoInicial, unidadeIdI
     void carregar()
     return () => { cancelled = true }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rascunhoIdParam])
+  }, [rascunhoIdParam, podeOperarRascunho])
 
   useEffect(() => {
     mountedRef.current = true
@@ -709,7 +721,7 @@ export default function FichaPageClient({ usuarioId, contextoInicial, unidadeIdI
     const unidadeValida = !!unidadeId && unidadesParaSelecao.some((unidade) => unidade.id === unidadeId)
     const nomeValido = !!consultoraNomeNormalizado && validarNomeConsultora(consultoraNomeNormalizado)
     const pode =
-      !ativo &&
+      podeOperarRascunho && !ativo &&
       !iniciando &&
       !concluindo &&
       !carregandoRascunhoInicial &&
@@ -728,7 +740,7 @@ export default function FichaPageClient({ usuarioId, contextoInicial, unidadeIdI
       autoIniciandoRef.current = false
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ativo, iniciando, concluindo, carregandoRascunhoInicial, rascunhoIdParam, unidadeId, unidadesParaSelecao, consultoraNomeNormalizado, ficha.tipoAtendimento, onlineTick])
+  }, [podeOperarRascunho, ativo, iniciando, concluindo, carregandoRascunhoInicial, rascunhoIdParam, unidadeId, unidadesParaSelecao, consultoraNomeNormalizado, ficha.tipoAtendimento, onlineTick])
 
   useEffect(() => {
     setErroCriacao(null)
@@ -1034,6 +1046,7 @@ export default function FichaPageClient({ usuarioId, contextoInicial, unidadeIdI
   }
 
   async function salvarTelefoneCliente(cliente: ClientePresencialDTO, telefone: string, requestId: number, onError?: (message: string) => void): Promise<boolean> {
+    if (!podeCapacidade('atendimento_presencial.clientes_editar')) return false
     if (telefone === (cliente.telefoneFormatado ?? cliente.telefone ?? '')) { setTelefonePendente(null); return true }
     if (telefone && mensagemTelefoneCliente(telefone)) { setErroTelefone(mensagemTelefoneCliente(telefone)); return false }
     const anterior = telefoneSaveRef.current
@@ -1104,6 +1117,7 @@ export default function FichaPageClient({ usuarioId, contextoInicial, unidadeIdI
   }
 
   async function buscarClientes() {
+    if (!podeCapacidade('atendimento_presencial.clientes_visualizar')) return
     const termo = buscaCliente.trim()
     if (termo.length < 2) {
       setClientesEncontradas([])
@@ -1174,6 +1188,7 @@ export default function FichaPageClient({ usuarioId, contextoInicial, unidadeIdI
   }, [novoCliente.telefone, clienteId])
 
   async function cadastrarCliente() {
+    if (!podeCapacidade('atendimento_presencial.clientes_criar')) return
     if (cadastroEmCursoRef.current) return
     const validacao = validarPayloadCliente({ nome: novoCliente.nome, telefone: novoCliente.telefone })
     if (!validacao.ok) {
@@ -1452,6 +1467,7 @@ export default function FichaPageClient({ usuarioId, contextoInicial, unidadeIdI
   function voltar() { irParaEtapa('ficha') }
 
   function adicionarCrianca() {
+    if (!podeCapacidade('atendimento_presencial.criancas_gerenciar')) return
     if (fichaRef.current.criancas.length >= FICHA_CRIANCAS_MAX_ITENS) {
       setErroEtapa('O atendimento permite no maximo oito criancas.')
       return
@@ -1476,6 +1492,7 @@ export default function FichaPageClient({ usuarioId, contextoInicial, unidadeIdI
   }
 
   function removerCrianca(id: string) {
+    if (!podeCapacidade('atendimento_presencial.criancas_gerenciar')) return
     atualizarFicha((atual) => ({
       ...atual,
       criancas: atual.criancas.filter((crianca) => crianca.id !== id),
@@ -1733,6 +1750,7 @@ export default function FichaPageClient({ usuarioId, contextoInicial, unidadeIdI
     manterModalTelefoneAteConcluir = false,
     concluirIndependente = false,
   ) {
+    if (!podeCapacidade('atendimento_presencial.concluir')) { setErroConclusao('Acesso à conclusão não confirmado.'); return }
     if (concluindoRef.current) return
     if (fichaConclusao.resultadoAtendimento === 'sim') void prepararSom()
     concluindoRef.current = true
@@ -1920,6 +1938,8 @@ export default function FichaPageClient({ usuarioId, contextoInicial, unidadeIdI
     ? 'erro'
     : iniciando || alteracoesNaoConfirmadas ? 'salvando' : ativo ? 'salvo' : 'ocioso'
   const telefonePendenteInvalido = Boolean(telefonePendente && mensagemTelefoneCliente(telefonePendente.valor))
+
+  if (permissoes.error || permissoes.capacidades['atendimento_presencial_ficha.visualizar'] === false) return <Alert tone="danger">Acesso à Prancheta não confirmado.</Alert>
 
   return (
     <>
@@ -2221,11 +2241,11 @@ export default function FichaPageClient({ usuarioId, contextoInicial, unidadeIdI
                       <p className="mt-2 text-base font-semibold text-slate-950">{clienteSelecionada.nome.toLocaleUpperCase('pt-BR')}</p>
                       {clienteSelecionada.telefoneFormatado && <p className="text-sm text-slate-700">{clienteSelecionada.telefoneFormatado}</p>}
                       <div className="mt-3 flex flex-wrap gap-2">
-                        <Button type="button" variant="secondary" size="sm" disabled={Boolean(telefonePendente) || salvandoTelefone} onClick={() => setEditandoCliente(true)}>Editar cliente</Button>
+                        <Button type="button" variant="secondary" size="sm" disabled={!podeCapacidade('atendimento_presencial.clientes_editar') || Boolean(telefonePendente) || salvandoTelefone} onClick={() => setEditandoCliente(true)}>Editar cliente</Button>
                         <Button type="button" variant="secondary" size="sm" disabled={modoDigital} onClick={trocarCliente}>
                           Trocar cliente
                         </Button>
-                        <Button type="button" variant="secondary" size="sm" onClick={() => setHistoricoAberto(true)}>
+                        <Button type="button" variant="secondary" size="sm" disabled={!podeCapacidade('atendimento_presencial.historico_visualizar')} onClick={() => setHistoricoAberto(true)}>
                           <History className="size-4" aria-hidden="true" />
                           Ver historico
                         </Button>
@@ -2264,7 +2284,7 @@ export default function FichaPageClient({ usuarioId, contextoInicial, unidadeIdI
                           className="h-12 flex-1 text-base"
                           placeholder="Nome ou telefone"
                         />
-                        <Button type="button" onClick={buscarClientes} disabled={buscandoCliente} loading={buscandoCliente} size="lg" className="px-4">
+                        <Button type="button" onClick={buscarClientes} disabled={!podeCapacidade('atendimento_presencial.clientes_visualizar') || buscandoCliente} loading={buscandoCliente} size="lg" className="px-4">
                           <Search className="size-4" aria-hidden="true" />
                         </Button>
                       </div>
@@ -2327,7 +2347,7 @@ export default function FichaPageClient({ usuarioId, contextoInicial, unidadeIdI
                             <p>Cliente já cadastrado: {duplicidade.cliente.nome.toLocaleUpperCase('pt-BR')}.</p>
                             <Button type="button" variant="secondary" className="mt-2 min-h-12" disabled={cadastrandoCliente} onClick={() => { if (duplicidade.cliente) selecionarCliente(duplicidade.cliente) }}>Usar cadastro existente</Button>
                           </Alert>}
-                          <Button type="button" onClick={cadastrarCliente} disabled={cadastrandoCliente || conferindoDuplicidade || !!duplicidade?.cliente || !!duplicidade?.ambiguo} loading={cadastrandoCliente} size="lg" className="h-12">
+                          <Button type="button" onClick={cadastrarCliente} disabled={!podeCapacidade('atendimento_presencial.clientes_criar') || cadastrandoCliente || conferindoDuplicidade || !!duplicidade?.cliente || !!duplicidade?.ambiguo} loading={cadastrandoCliente} size="lg" className="h-12">
                             Cadastrar e vincular
                           </Button>
                         </div>
@@ -2476,11 +2496,11 @@ export default function FichaPageClient({ usuarioId, contextoInicial, unidadeIdI
                     </CardContent>
                   </Card>
                 ))}
-                {clienteId ? <CriancasCadastradas key={clienteId} clienteId={clienteId} rascunhoId={ativo?.id ?? null} selecionadas={ficha.criancas} sincronizar={garantirRascunhoSalvoAntesDeConcluir} cadastrar={adicionarCrianca} selecionar={(crianca) => {
+                {clienteId && podeCapacidade('atendimento_presencial.criancas_gerenciar') ? <CriancasCadastradas key={clienteId} clienteId={clienteId} rascunhoId={ativo?.id ?? null} selecionadas={ficha.criancas} sincronizar={garantirRascunhoSalvoAntesDeConcluir} cadastrar={adicionarCrianca} selecionar={(crianca) => {
                   if (fichaRef.current.criancas.length >= FICHA_CRIANCAS_MAX_ITENS || fichaRef.current.criancas.some((c) => c.criancaPermanenteId === crianca.criancaPermanenteId)) return
                   focoCriancaSelecionadaRef.current = `crianca-selecionada-${crianca.id}`
                   atualizarFicha((atual) => ({ ...atual, criancas: atual.criancas.length >= FICHA_CRIANCAS_MAX_ITENS || atual.criancas.some((c) => c.criancaPermanenteId === crianca.criancaPermanenteId) ? atual.criancas : [...atual.criancas, crianca] }))
-                }} /> : <Button type="button" variant="secondary" disabled={ficha.criancas.length >= FICHA_CRIANCAS_MAX_ITENS} onClick={adicionarCrianca} size="lg" className="h-12">
+                }} /> : <Button type="button" variant="secondary" disabled={!podeCapacidade('atendimento_presencial.criancas_gerenciar') || ficha.criancas.length >= FICHA_CRIANCAS_MAX_ITENS} onClick={adicionarCrianca} size="lg" className="h-12">
                   <Plus className="size-4" aria-hidden="true" />
                   {ficha.criancas.length >= FICHA_CRIANCAS_MAX_ITENS ? 'Limite de oito criancas atingido' : 'Adicionar outra crianca'}
                 </Button>}
@@ -2743,16 +2763,16 @@ export default function FichaPageClient({ usuarioId, contextoInicial, unidadeIdI
                   <Button type="button" variant="secondary" onClick={() => void escolherResultado('nao')} disabled={acaoResultadoOcupada} loading={resultadoEmValidacao === 'nao'} className="min-h-12 flex-1">{resultadoEmValidacao !== 'nao' && <X className="size-4" aria-hidden="true" />}{resultadoEmValidacao === 'nao' ? 'Validando...' : 'Venda perdida'}</Button>
                 </>
               ) : (
-                <Button type="button" onClick={() => void concluirAtendimento()} disabled={concluindo} loading={concluindo} className="min-h-[3.3rem] flex-1">{!concluindo && <Check className="size-4" aria-hidden="true" />}{concluindo ? 'Finalizando...' : 'Finalizar atendimento'}</Button>
+                <Button type="button" onClick={() => void concluirAtendimento()} disabled={concluindo || !podeCapacidade('atendimento_presencial.concluir')} loading={concluindo} className="min-h-[3.3rem] flex-1">{!concluindo && <Check className="size-4" aria-hidden="true" />}{concluindo ? 'Finalizando...' : 'Finalizar atendimento'}</Button>
               )}
             </div>
           </div>
         </div>
       )}
 
-      {editandoCliente && clienteSelecionada && <EditarClienteDialog key={clienteSelecionada.id} cliente={clienteSelecionada} onClose={() => setEditandoCliente(false)} onSaved={(atualizada) => { clienteSelecionadaRef.current = atualizada; setClienteSelecionada(atualizada); setTelefoneClienteEdicao(atualizada.telefoneFormatado ?? atualizada.telefone ?? '') }} />}
+      {podeCapacidade('atendimento_presencial.clientes_editar') && editandoCliente && clienteSelecionada && <EditarClienteDialog key={clienteSelecionada.id} cliente={clienteSelecionada} onClose={() => setEditandoCliente(false)} onSaved={(atualizada) => { clienteSelecionadaRef.current = atualizada; setClienteSelecionada(atualizada); setTelefoneClienteEdicao(atualizada.telefoneFormatado ?? atualizada.telefone ?? '') }} />}
       <HistoricoClienteModal
-        open={historicoAberto}
+        open={historicoAberto && podeCapacidade('atendimento_presencial.historico_visualizar')}
         onOpenChange={setHistoricoAberto}
         cliente={clienteSelecionada ? {
           id: clienteSelecionada.id,

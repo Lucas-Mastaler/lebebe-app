@@ -1,0 +1,1290 @@
+{
+  "prod": {
+    "issues": [
+      {
+        "id": "anon_security_definer_function_executable",
+        "title": "Public Can Execute SECURITY DEFINER Function",
+        "description": "Detects `SECURITY DEFINER` functions that are callable without signing in. Revoke `EXECUTE`, switch the function to `SECURITY INVOKER`, or move it out of your exposed API schema if it is not meant to be public.",
+        "severity": "warning",
+        "category": "security",
+        "source": "lint",
+        "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable",
+        "affected_count": 7,
+        "affected": [
+          {
+            "id": "anon_security_definer_function_executable_public_can_resend_invite_p_email text",
+            "resource": {
+              "type": "function",
+              "name": "can_resend_invite(p_email text)",
+              "schema": "public"
+            },
+            "detail": "Function `public.can_resend_invite(p_email text)` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/can_resend_invite`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "severity": "warning"
+          },
+          {
+            "id": "anon_security_definer_function_executable_public_is_comercial_user_",
+            "resource": {
+              "type": "function",
+              "name": "is_comercial_user()",
+              "schema": "public"
+            },
+            "detail": "Function `public.is_comercial_user()` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/is_comercial_user`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "severity": "warning"
+          },
+          {
+            "id": "anon_security_definer_function_executable_public_is_matic_user_",
+            "resource": {
+              "type": "function",
+              "name": "is_matic_user()",
+              "schema": "public"
+            },
+            "detail": "Function `public.is_matic_user()` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/is_matic_user`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "severity": "warning"
+          },
+          {
+            "id": "anon_security_definer_function_executable_public_is_own_record_record_email text",
+            "resource": {
+              "type": "function",
+              "name": "is_own_record(record_email text)",
+              "schema": "public"
+            },
+            "detail": "Function `public.is_own_record(record_email text)` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/is_own_record`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "severity": "warning"
+          },
+          {
+            "id": "anon_security_definer_function_executable_public_is_superadmin_",
+            "resource": {
+              "type": "function",
+              "name": "is_superadmin()",
+              "schema": "public"
+            },
+            "detail": "Function `public.is_superadmin()` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/is_superadmin`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "severity": "warning"
+          },
+          {
+            "id": "anon_security_definer_function_executable_public_obter_role_usuario_user_email text",
+            "resource": {
+              "type": "function",
+              "name": "obter_role_usuario(user_email text)",
+              "schema": "public"
+            },
+            "detail": "Function `public.obter_role_usuario(user_email text)` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/obter_role_usuario`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "severity": "warning"
+          },
+          {
+            "id": "anon_security_definer_function_executable_public_pode_acessar_sistema_user_email text",
+            "resource": {
+              "type": "function",
+              "name": "pode_acessar_sistema(user_email text)",
+              "schema": "public"
+            },
+            "detail": "Function `public.pode_acessar_sistema(user_email text)` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/pode_acessar_sistema`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "severity": "warning"
+          }
+        ]
+      },
+      {
+        "id": "auth_leaked_password_protection",
+        "title": "Leaked Password Protection Disabled",
+        "description": "Leaked password protection is currently disabled.",
+        "severity": "warning",
+        "category": "security",
+        "source": "lint",
+        "docs_url": "https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection",
+        "affected_count": 1,
+        "affected": [
+          {
+            "id": "auth_leaked_password_protection",
+            "resource": {
+              "type": "auth",
+              "name": "Auth",
+              "schema": null
+            },
+            "detail": "Supabase Auth prevents the use of compromised passwords by checking against HaveIBeenPwned.org. Enable this feature to enhance security.",
+            "severity": "warning"
+          }
+        ]
+      },
+      {
+        "id": "auth_rls_initplan",
+        "title": "Auth RLS Initialization Plan",
+        "description": "Detects if calls to `current_setting()` and `auth.<function>()` in RLS policies are being unnecessarily re-evaluated for each row",
+        "severity": "warning",
+        "category": "performance",
+        "source": "lint",
+        "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0003_auth_rls_initplan",
+        "affected_count": 3,
+        "affected": [
+          {
+            "id": "auth_rls_init_plan_public_digisac_conexoes_automacao_digisac_conexoes_automacao_insert_superadmin",
+            "resource": {
+              "type": "table",
+              "name": "digisac_conexoes_automacao",
+              "schema": "public"
+            },
+            "detail": "Table `public.digisac_conexoes_automacao` has a row level security policy `digisac_conexoes_automacao_insert_superadmin` that re-evaluates current_setting() or auth.<function>() for each row. This produces suboptimal query performance at scale. Resolve the issue by replacing `auth.<function>()` with `(select auth.<function>())`. See [docs](https://supabase.com/docs/guides/database/postgres/row-level-security#call-functions-with-select) for more info.",
+            "severity": "warning"
+          },
+          {
+            "id": "auth_rls_init_plan_public_digisac_conexoes_automacao_digisac_conexoes_automacao_select_superadmin",
+            "resource": {
+              "type": "table",
+              "name": "digisac_conexoes_automacao",
+              "schema": "public"
+            },
+            "detail": "Table `public.digisac_conexoes_automacao` has a row level security policy `digisac_conexoes_automacao_select_superadmin` that re-evaluates current_setting() or auth.<function>() for each row. This produces suboptimal query performance at scale. Resolve the issue by replacing `auth.<function>()` with `(select auth.<function>())`. See [docs](https://supabase.com/docs/guides/database/postgres/row-level-security#call-functions-with-select) for more info.",
+            "severity": "warning"
+          },
+          {
+            "id": "auth_rls_init_plan_public_digisac_conexoes_automacao_digisac_conexoes_automacao_update_superadmin",
+            "resource": {
+              "type": "table",
+              "name": "digisac_conexoes_automacao",
+              "schema": "public"
+            },
+            "detail": "Table `public.digisac_conexoes_automacao` has a row level security policy `digisac_conexoes_automacao_update_superadmin` that re-evaluates current_setting() or auth.<function>() for each row. This produces suboptimal query performance at scale. Resolve the issue by replacing `auth.<function>()` with `(select auth.<function>())`. See [docs](https://supabase.com/docs/guides/database/postgres/row-level-security#call-functions-with-select) for more info.",
+            "severity": "warning"
+          }
+        ]
+      },
+      {
+        "id": "authenticated_security_definer_function_executable",
+        "title": "Signed-In Users Can Execute SECURITY DEFINER Function",
+        "description": "Detects `SECURITY DEFINER` functions that are callable by signed-in users. Revoke `EXECUTE`, switch the function to `SECURITY INVOKER`, or move it out of your exposed API schema if signed-in users should not call it.",
+        "severity": "warning",
+        "category": "security",
+        "source": "lint",
+        "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable",
+        "affected_count": 7,
+        "affected": [
+          {
+            "id": "authenticated_security_definer_function_executable_public_can_resend_invite_p_email text",
+            "resource": {
+              "type": "function",
+              "name": "can_resend_invite(p_email text)",
+              "schema": "public"
+            },
+            "detail": "Function `public.can_resend_invite(p_email text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/can_resend_invite`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "severity": "warning"
+          },
+          {
+            "id": "authenticated_security_definer_function_executable_public_is_comercial_user_",
+            "resource": {
+              "type": "function",
+              "name": "is_comercial_user()",
+              "schema": "public"
+            },
+            "detail": "Function `public.is_comercial_user()` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/is_comercial_user`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "severity": "warning"
+          },
+          {
+            "id": "authenticated_security_definer_function_executable_public_is_matic_user_",
+            "resource": {
+              "type": "function",
+              "name": "is_matic_user()",
+              "schema": "public"
+            },
+            "detail": "Function `public.is_matic_user()` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/is_matic_user`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "severity": "warning"
+          },
+          {
+            "id": "authenticated_security_definer_function_executable_public_is_own_record_record_email text",
+            "resource": {
+              "type": "function",
+              "name": "is_own_record(record_email text)",
+              "schema": "public"
+            },
+            "detail": "Function `public.is_own_record(record_email text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/is_own_record`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "severity": "warning"
+          },
+          {
+            "id": "authenticated_security_definer_function_executable_public_is_superadmin_",
+            "resource": {
+              "type": "function",
+              "name": "is_superadmin()",
+              "schema": "public"
+            },
+            "detail": "Function `public.is_superadmin()` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/is_superadmin`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "severity": "warning"
+          },
+          {
+            "id": "authenticated_security_definer_function_executable_public_obter_role_usuario_user_email text",
+            "resource": {
+              "type": "function",
+              "name": "obter_role_usuario(user_email text)",
+              "schema": "public"
+            },
+            "detail": "Function `public.obter_role_usuario(user_email text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/obter_role_usuario`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "severity": "warning"
+          },
+          {
+            "id": "authenticated_security_definer_function_executable_public_pode_acessar_sistema_user_email text",
+            "resource": {
+              "type": "function",
+              "name": "pode_acessar_sistema(user_email text)",
+              "schema": "public"
+            },
+            "detail": "Function `public.pode_acessar_sistema(user_email text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/pode_acessar_sistema`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "severity": "warning"
+          }
+        ]
+      },
+      {
+        "id": "duplicate_index",
+        "title": "Duplicate Index",
+        "description": "Detects cases where two ore more identical indexes exist.",
+        "severity": "warning",
+        "category": "performance",
+        "source": "lint",
+        "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0009_duplicate_index",
+        "affected_count": 3,
+        "affected": [
+          {
+            "id": "duplicate_index_public_sgi_produtos_classificacao_referencia_{idx_sgi_produtos_classificacao_ativo,idx_sgi_ref_ativo}",
+            "resource": {
+              "type": "table",
+              "name": "sgi_produtos_classificacao_referencia",
+              "schema": "public"
+            },
+            "detail": "Table `public.sgi_produtos_classificacao_referencia` has identical indexes {idx_sgi_produtos_classificacao_ativo,idx_sgi_ref_ativo}. Drop all except one of them",
+            "severity": "warning"
+          },
+          {
+            "id": "duplicate_index_public_sgi_produtos_classificacao_referencia_{idx_sgi_produtos_classificacao_departamento,idx_sgi_ref_departamento}",
+            "resource": {
+              "type": "table",
+              "name": "sgi_produtos_classificacao_referencia",
+              "schema": "public"
+            },
+            "detail": "Table `public.sgi_produtos_classificacao_referencia` has identical indexes {idx_sgi_produtos_classificacao_departamento,idx_sgi_ref_departamento}. Drop all except one of them",
+            "severity": "warning"
+          },
+          {
+            "id": "duplicate_index_public_sgi_produtos_classificacao_referencia_{idx_sgi_produtos_classificacao_subgrupo,idx_sgi_ref_subgrupo}",
+            "resource": {
+              "type": "table",
+              "name": "sgi_produtos_classificacao_referencia",
+              "schema": "public"
+            },
+            "detail": "Table `public.sgi_produtos_classificacao_referencia` has identical indexes {idx_sgi_produtos_classificacao_subgrupo,idx_sgi_ref_subgrupo}. Drop all except one of them",
+            "severity": "warning"
+          }
+        ]
+      },
+      {
+        "id": "function_search_path_mutable",
+        "title": "Function Search Path Mutable",
+        "description": "Detects functions where the search_path parameter is not set.",
+        "severity": "warning",
+        "category": "security",
+        "source": "lint",
+        "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0011_function_search_path_mutable",
+        "affected_count": 12,
+        "affected": [
+          {
+            "id": "function_search_path_mutable_public_atendimento_presencial_clientes_touch_c687560cda2ad5b1da589d840975c8dd",
+            "resource": {
+              "type": "function",
+              "name": "atendimento_presencial_clientes_touch",
+              "schema": "public"
+            },
+            "detail": "Function `public.atendimento_presencial_clientes_touch` has a role mutable search_path",
+            "severity": "warning"
+          },
+          {
+            "id": "function_search_path_mutable_public_atualizar_updated_at_digisac_triagem_loja_749d6e72e457701152e365704cde3807",
+            "resource": {
+              "type": "function",
+              "name": "atualizar_updated_at_digisac_triagem_loja",
+              "schema": "public"
+            },
+            "detail": "Function `public.atualizar_updated_at_digisac_triagem_loja` has a role mutable search_path",
+            "severity": "warning"
+          },
+          {
+            "id": "function_search_path_mutable_public_atualizar_updated_at_sgi_produtos_classificacao_749d6e72e457701152e365704cde3807",
+            "resource": {
+              "type": "function",
+              "name": "atualizar_updated_at_sgi_produtos_classificacao",
+              "schema": "public"
+            },
+            "detail": "Function `public.atualizar_updated_at_sgi_produtos_classificacao` has a role mutable search_path",
+            "severity": "warning"
+          },
+          {
+            "id": "function_search_path_mutable_public_can_resend_invite_a09ee38c10d4217ddcfe7c78141f258b",
+            "resource": {
+              "type": "function",
+              "name": "can_resend_invite",
+              "schema": "public"
+            },
+            "detail": "Function `public.can_resend_invite` has a role mutable search_path",
+            "severity": "warning"
+          },
+          {
+            "id": "function_search_path_mutable_public_is_matic_user_c9f4a3918604b6c7fb76fa7592b8973c",
+            "resource": {
+              "type": "function",
+              "name": "is_matic_user",
+              "schema": "public"
+            },
+            "detail": "Function `public.is_matic_user` has a role mutable search_path",
+            "severity": "warning"
+          },
+          {
+            "id": "function_search_path_mutable_public_is_own_record_c264cd1c101ea7448255aaaf396364f2",
+            "resource": {
+              "type": "function",
+              "name": "is_own_record",
+              "schema": "public"
+            },
+            "detail": "Function `public.is_own_record` has a role mutable search_path",
+            "severity": "warning"
+          },
+          {
+            "id": "function_search_path_mutable_public_is_superadmin_d91162eb4534597f6c8de953f7f0e7f0",
+            "resource": {
+              "type": "function",
+              "name": "is_superadmin",
+              "schema": "public"
+            },
+            "detail": "Function `public.is_superadmin` has a role mutable search_path",
+            "severity": "warning"
+          },
+          {
+            "id": "function_search_path_mutable_public_obter_role_usuario_f0f73a69b9492333801d5cbaf1d98ae9",
+            "resource": {
+              "type": "function",
+              "name": "obter_role_usuario",
+              "schema": "public"
+            },
+            "detail": "Function `public.obter_role_usuario` has a role mutable search_path",
+            "severity": "warning"
+          },
+          {
+            "id": "function_search_path_mutable_public_pode_acessar_sistema_60bcdbec7b3e801b85b1a485bdd76f7d",
+            "resource": {
+              "type": "function",
+              "name": "pode_acessar_sistema",
+              "schema": "public"
+            },
+            "detail": "Function `public.pode_acessar_sistema` has a role mutable search_path",
+            "severity": "warning"
+          },
+          {
+            "id": "function_search_path_mutable_public_set_pdc_updated_at_749d6e72e457701152e365704cde3807",
+            "resource": {
+              "type": "function",
+              "name": "set_pdc_updated_at",
+              "schema": "public"
+            },
+            "detail": "Function `public.set_pdc_updated_at` has a role mutable search_path",
+            "severity": "warning"
+          },
+          {
+            "id": "function_search_path_mutable_public_update_updated_at_column_f8e60420464fcae4aadb3052672979ef",
+            "resource": {
+              "type": "function",
+              "name": "update_updated_at_column",
+              "schema": "public"
+            },
+            "detail": "Function `public.update_updated_at_column` has a role mutable search_path",
+            "severity": "warning"
+          },
+          {
+            "id": "function_search_path_mutable_public_validar_superadmin_ativo_99141af5be4660ff1965a7b142bd727a",
+            "resource": {
+              "type": "function",
+              "name": "validar_superadmin_ativo",
+              "schema": "public"
+            },
+            "detail": "Function `public.validar_superadmin_ativo` has a role mutable search_path",
+            "severity": "warning"
+          }
+        ]
+      },
+      {
+        "id": "multiple_permissive_policies",
+        "title": "Multiple Permissive Policies",
+        "description": "Detects if multiple permissive row level security policies are present on a table for the same `role` and `action` (e.g. insert). Multiple permissive policies are suboptimal for performance as each policy must be executed for every relevant query.",
+        "severity": "warning",
+        "category": "performance",
+        "source": "lint",
+        "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0006_multiple_permissive_policies",
+        "affected_count": 21,
+        "affected": [
+          {
+            "id": "multiple_permissive_policies_public_inteligencia_comercial_clientes_authenticated_SELECT",
+            "resource": {
+              "type": "table",
+              "name": "inteligencia_comercial_clientes",
+              "schema": "public"
+            },
+            "detail": "Table `public.inteligencia_comercial_clientes` has multiple permissive policies for role `authenticated` for action `SELECT`. Policies include `{escrita_comercial_icc,leitura_comercial_icc}`",
+            "severity": "warning"
+          },
+          {
+            "id": "multiple_permissive_policies_public_sgi_produtos_classificacao_referencia_anon_DELETE",
+            "resource": {
+              "type": "table",
+              "name": "sgi_produtos_classificacao_referencia",
+              "schema": "public"
+            },
+            "detail": "Table `public.sgi_produtos_classificacao_referencia` has multiple permissive policies for role `anon` for action `DELETE`. Policies include `{ref_delete_superadmin,sgi_produtos_classificacao_delete_superadmin}`",
+            "severity": "warning"
+          },
+          {
+            "id": "multiple_permissive_policies_public_sgi_produtos_classificacao_referencia_anon_INSERT",
+            "resource": {
+              "type": "table",
+              "name": "sgi_produtos_classificacao_referencia",
+              "schema": "public"
+            },
+            "detail": "Table `public.sgi_produtos_classificacao_referencia` has multiple permissive policies for role `anon` for action `INSERT`. Policies include `{ref_insert_superadmin,sgi_produtos_classificacao_insert_superadmin}`",
+            "severity": "warning"
+          },
+          {
+            "id": "multiple_permissive_policies_public_sgi_produtos_classificacao_referencia_anon_SELECT",
+            "resource": {
+              "type": "table",
+              "name": "sgi_produtos_classificacao_referencia",
+              "schema": "public"
+            },
+            "detail": "Table `public.sgi_produtos_classificacao_referencia` has multiple permissive policies for role `anon` for action `SELECT`. Policies include `{ref_select_comercial,sgi_produtos_classificacao_select_comercial}`",
+            "severity": "warning"
+          },
+          {
+            "id": "multiple_permissive_policies_public_sgi_produtos_classificacao_referencia_anon_UPDATE",
+            "resource": {
+              "type": "table",
+              "name": "sgi_produtos_classificacao_referencia",
+              "schema": "public"
+            },
+            "detail": "Table `public.sgi_produtos_classificacao_referencia` has multiple permissive policies for role `anon` for action `UPDATE`. Policies include `{ref_update_superadmin,sgi_produtos_classificacao_update_superadmin}`",
+            "severity": "warning"
+          },
+          {
+            "id": "multiple_permissive_policies_public_sgi_produtos_classificacao_referencia_authenticated_DELETE",
+            "resource": {
+              "type": "table",
+              "name": "sgi_produtos_classificacao_referencia",
+              "schema": "public"
+            },
+            "detail": "Table `public.sgi_produtos_classificacao_referencia` has multiple permissive policies for role `authenticated` for action `DELETE`. Policies include `{ref_delete_superadmin,sgi_produtos_classificacao_delete_superadmin}`",
+            "severity": "warning"
+          },
+          {
+            "id": "multiple_permissive_policies_public_sgi_produtos_classificacao_referencia_authenticated_INSERT",
+            "resource": {
+              "type": "table",
+              "name": "sgi_produtos_classificacao_referencia",
+              "schema": "public"
+            },
+            "detail": "Table `public.sgi_produtos_classificacao_referencia` has multiple permissive policies for role `authenticated` for action `INSERT`. Policies include `{ref_insert_superadmin,sgi_produtos_classificacao_insert_superadmin}`",
+            "severity": "warning"
+          },
+          {
+            "id": "multiple_permissive_policies_public_sgi_produtos_classificacao_referencia_authenticated_SELECT",
+            "resource": {
+              "type": "table",
+              "name": "sgi_produtos_classificacao_referencia",
+              "schema": "public"
+            },
+            "detail": "Table `public.sgi_produtos_classificacao_referencia` has multiple permissive policies for role `authenticated` for action `SELECT`. Policies include `{ref_select_comercial,sgi_produtos_classificacao_select_comercial}`",
+            "severity": "warning"
+          },
+          {
+            "id": "multiple_permissive_policies_public_sgi_produtos_classificacao_referencia_authenticated_UPDATE",
+            "resource": {
+              "type": "table",
+              "name": "sgi_produtos_classificacao_referencia",
+              "schema": "public"
+            },
+            "detail": "Table `public.sgi_produtos_classificacao_referencia` has multiple permissive policies for role `authenticated` for action `UPDATE`. Policies include `{ref_update_superadmin,sgi_produtos_classificacao_update_superadmin}`",
+            "severity": "warning"
+          },
+          {
+            "id": "multiple_permissive_policies_public_sgi_produtos_classificacao_referencia_authenticator_DELETE",
+            "resource": {
+              "type": "table",
+              "name": "sgi_produtos_classificacao_referencia",
+              "schema": "public"
+            },
+            "detail": "Table `public.sgi_produtos_classificacao_referencia` has multiple permissive policies for role `authenticator` for action `DELETE`. Policies include `{ref_delete_superadmin,sgi_produtos_classificacao_delete_superadmin}`",
+            "severity": "warning"
+          },
+          {
+            "id": "multiple_permissive_policies_public_sgi_produtos_classificacao_referencia_authenticator_INSERT",
+            "resource": {
+              "type": "table",
+              "name": "sgi_produtos_classificacao_referencia",
+              "schema": "public"
+            },
+            "detail": "Table `public.sgi_produtos_classificacao_referencia` has multiple permissive policies for role `authenticator` for action `INSERT`. Policies include `{ref_insert_superadmin,sgi_produtos_classificacao_insert_superadmin}`",
+            "severity": "warning"
+          },
+          {
+            "id": "multiple_permissive_policies_public_sgi_produtos_classificacao_referencia_authenticator_SELECT",
+            "resource": {
+              "type": "table",
+              "name": "sgi_produtos_classificacao_referencia",
+              "schema": "public"
+            },
+            "detail": "Table `public.sgi_produtos_classificacao_referencia` has multiple permissive policies for role `authenticator` for action `SELECT`. Policies include `{ref_select_comercial,sgi_produtos_classificacao_select_comercial}`",
+            "severity": "warning"
+          },
+          {
+            "id": "multiple_permissive_policies_public_sgi_produtos_classificacao_referencia_authenticator_UPDATE",
+            "resource": {
+              "type": "table",
+              "name": "sgi_produtos_classificacao_referencia",
+              "schema": "public"
+            },
+            "detail": "Table `public.sgi_produtos_classificacao_referencia` has multiple permissive policies for role `authenticator` for action `UPDATE`. Policies include `{ref_update_superadmin,sgi_produtos_classificacao_update_superadmin}`",
+            "severity": "warning"
+          },
+          {
+            "id": "multiple_permissive_policies_public_sgi_produtos_classificacao_referencia_dashboard_user_DELETE",
+            "resource": {
+              "type": "table",
+              "name": "sgi_produtos_classificacao_referencia",
+              "schema": "public"
+            },
+            "detail": "Table `public.sgi_produtos_classificacao_referencia` has multiple permissive policies for role `dashboard_user` for action `DELETE`. Policies include `{ref_delete_superadmin,sgi_produtos_classificacao_delete_superadmin}`",
+            "severity": "warning"
+          },
+          {
+            "id": "multiple_permissive_policies_public_sgi_produtos_classificacao_referencia_dashboard_user_INSERT",
+            "resource": {
+              "type": "table",
+              "name": "sgi_produtos_classificacao_referencia",
+              "schema": "public"
+            },
+            "detail": "Table `public.sgi_produtos_classificacao_referencia` has multiple permissive policies for role `dashboard_user` for action `INSERT`. Policies include `{ref_insert_superadmin,sgi_produtos_classificacao_insert_superadmin}`",
+            "severity": "warning"
+          },
+          {
+            "id": "multiple_permissive_policies_public_sgi_produtos_classificacao_referencia_dashboard_user_SELECT",
+            "resource": {
+              "type": "table",
+              "name": "sgi_produtos_classificacao_referencia",
+              "schema": "public"
+            },
+            "detail": "Table `public.sgi_produtos_classificacao_referencia` has multiple permissive policies for role `dashboard_user` for action `SELECT`. Policies include `{ref_select_comercial,sgi_produtos_classificacao_select_comercial}`",
+            "severity": "warning"
+          },
+          {
+            "id": "multiple_permissive_policies_public_sgi_produtos_classificacao_referencia_dashboard_user_UPDATE",
+            "resource": {
+              "type": "table",
+              "name": "sgi_produtos_classificacao_referencia",
+              "schema": "public"
+            },
+            "detail": "Table `public.sgi_produtos_classificacao_referencia` has multiple permissive policies for role `dashboard_user` for action `UPDATE`. Policies include `{ref_update_superadmin,sgi_produtos_classificacao_update_superadmin}`",
+            "severity": "warning"
+          },
+          {
+            "id": "multiple_permissive_policies_public_sgi_produtos_classificacao_referencia_supabase_privileged_role_DELETE",
+            "resource": {
+              "type": "table",
+              "name": "sgi_produtos_classificacao_referencia",
+              "schema": "public"
+            },
+            "detail": "Table `public.sgi_produtos_classificacao_referencia` has multiple permissive policies for role `supabase_privileged_role` for action `DELETE`. Policies include `{ref_delete_superadmin,sgi_produtos_classificacao_delete_superadmin}`",
+            "severity": "warning"
+          },
+          {
+            "id": "multiple_permissive_policies_public_sgi_produtos_classificacao_referencia_supabase_privileged_role_INSERT",
+            "resource": {
+              "type": "table",
+              "name": "sgi_produtos_classificacao_referencia",
+              "schema": "public"
+            },
+            "detail": "Table `public.sgi_produtos_classificacao_referencia` has multiple permissive policies for role `supabase_privileged_role` for action `INSERT`. Policies include `{ref_insert_superadmin,sgi_produtos_classificacao_insert_superadmin}`",
+            "severity": "warning"
+          },
+          {
+            "id": "multiple_permissive_policies_public_sgi_produtos_classificacao_referencia_supabase_privileged_role_SELECT",
+            "resource": {
+              "type": "table",
+              "name": "sgi_produtos_classificacao_referencia",
+              "schema": "public"
+            },
+            "detail": "Table `public.sgi_produtos_classificacao_referencia` has multiple permissive policies for role `supabase_privileged_role` for action `SELECT`. Policies include `{ref_select_comercial,sgi_produtos_classificacao_select_comercial}`",
+            "severity": "warning"
+          }
+        ]
+      },
+      {
+        "id": "rls_enabled_no_policy",
+        "title": "RLS Enabled No Policy",
+        "description": "Detects cases where row level security (RLS) has been enabled on a table but no RLS policies have been created.",
+        "severity": "info",
+        "category": "security",
+        "source": "lint",
+        "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy",
+        "affected_count": 62,
+        "affected": [
+          {
+            "id": "rls_enabled_no_policy_public_app_auditoria_permissoes",
+            "resource": {
+              "type": "table",
+              "name": "app_auditoria_permissoes",
+              "schema": "public"
+            },
+            "detail": "Table `public.app_auditoria_permissoes` has RLS enabled, but no policies exist",
+            "severity": "info"
+          },
+          {
+            "id": "rls_enabled_no_policy_public_app_janelas_acesso_perfil",
+            "resource": {
+              "type": "table",
+              "name": "app_janelas_acesso_perfil",
+              "schema": "public"
+            },
+            "detail": "Table `public.app_janelas_acesso_perfil` has RLS enabled, but no policies exist",
+            "severity": "info"
+          },
+          {
+            "id": "rls_enabled_no_policy_public_app_janelas_acesso_usuario",
+            "resource": {
+              "type": "table",
+              "name": "app_janelas_acesso_usuario",
+              "schema": "public"
+            },
+            "detail": "Table `public.app_janelas_acesso_usuario` has RLS enabled, but no policies exist",
+            "severity": "info"
+          },
+          {
+            "id": "rls_enabled_no_policy_public_app_modulos",
+            "resource": {
+              "type": "table",
+              "name": "app_modulos",
+              "schema": "public"
+            },
+            "detail": "Table `public.app_modulos` has RLS enabled, but no policies exist",
+            "severity": "info"
+          },
+          {
+            "id": "rls_enabled_no_policy_public_app_perfis_acesso",
+            "resource": {
+              "type": "table",
+              "name": "app_perfis_acesso",
+              "schema": "public"
+            },
+            "detail": "Table `public.app_perfis_acesso` has RLS enabled, but no policies exist",
+            "severity": "info"
+          },
+          {
+            "id": "rls_enabled_no_policy_public_app_permissoes_perfil",
+            "resource": {
+              "type": "table",
+              "name": "app_permissoes_perfil",
+              "schema": "public"
+            },
+            "detail": "Table `public.app_permissoes_perfil` has RLS enabled, but no policies exist",
+            "severity": "info"
+          },
+          {
+            "id": "rls_enabled_no_policy_public_app_permissoes_usuario",
+            "resource": {
+              "type": "table",
+              "name": "app_permissoes_usuario",
+              "schema": "public"
+            },
+            "detail": "Table `public.app_permissoes_usuario` has RLS enabled, but no policies exist",
+            "severity": "info"
+          },
+          {
+            "id": "rls_enabled_no_policy_public_app_unidades",
+            "resource": {
+              "type": "table",
+              "name": "app_unidades",
+              "schema": "public"
+            },
+            "detail": "Table `public.app_unidades` has RLS enabled, but no policies exist",
+            "severity": "info"
+          },
+          {
+            "id": "rls_enabled_no_policy_public_app_usuarios_perfis",
+            "resource": {
+              "type": "table",
+              "name": "app_usuarios_perfis",
+              "schema": "public"
+            },
+            "detail": "Table `public.app_usuarios_perfis` has RLS enabled, but no policies exist",
+            "severity": "info"
+          },
+          {
+            "id": "rls_enabled_no_policy_public_app_usuarios_unidades",
+            "resource": {
+              "type": "table",
+              "name": "app_usuarios_unidades",
+              "schema": "public"
+            },
+            "detail": "Table `public.app_usuarios_unidades` has RLS enabled, but no policies exist",
+            "severity": "info"
+          },
+          {
+            "id": "rls_enabled_no_policy_public_atendimento_presencial_clientes_criancas",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_clientes_criancas",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_clientes_criancas` has RLS enabled, but no policies exist",
+            "severity": "info"
+          },
+          {
+            "id": "rls_enabled_no_policy_public_atendimento_presencial_criancas_cadastro",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_criancas_cadastro",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_criancas_cadastro` has RLS enabled, but no policies exist",
+            "severity": "info"
+          },
+          {
+            "id": "rls_enabled_no_policy_public_atendimento_presencial_criancas_correspondencias",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_criancas_correspondencias",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_criancas_correspondencias` has RLS enabled, but no policies exist",
+            "severity": "info"
+          },
+          {
+            "id": "rls_enabled_no_policy_public_atendimento_presencial_digital_config",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_digital_config",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_digital_config` has RLS enabled, but no policies exist",
+            "severity": "info"
+          },
+          {
+            "id": "rls_enabled_no_policy_public_atendimento_presencial_essenciais_config",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_essenciais_config",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_essenciais_config` has RLS enabled, but no policies exist",
+            "severity": "info"
+          },
+          {
+            "id": "rls_enabled_no_policy_public_atendimento_presencial_essenciais_estado",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_essenciais_estado",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_essenciais_estado` has RLS enabled, but no policies exist",
+            "severity": "info"
+          },
+          {
+            "id": "rls_enabled_no_policy_public_atendimento_presencial_essenciais_eventos",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_essenciais_eventos",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_essenciais_eventos` has RLS enabled, but no policies exist",
+            "severity": "info"
+          },
+          {
+            "id": "rls_enabled_no_policy_public_atendimento_presencial_essenciais_revisoes",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_essenciais_revisoes",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_essenciais_revisoes` has RLS enabled, but no policies exist",
+            "severity": "info"
+          },
+          {
+            "id": "rls_enabled_no_policy_public_atendimento_presencial_essenciais_snapshots",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_essenciais_snapshots",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_essenciais_snapshots` has RLS enabled, but no policies exist",
+            "severity": "info"
+          },
+          {
+            "id": "rls_enabled_no_policy_public_atendimento_presencial_negociacao_encerramentos",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_negociacao_encerramentos",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_negociacao_encerramentos` has RLS enabled, but no policies exist",
+            "severity": "info"
+          }
+        ]
+      },
+      {
+        "id": "unindexed_foreign_keys",
+        "title": "Unindexed foreign keys",
+        "description": "Identifies foreign key constraints without a covering index, which can impact database performance.",
+        "severity": "info",
+        "category": "performance",
+        "source": "lint",
+        "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0001_unindexed_foreign_keys",
+        "affected_count": 38,
+        "affected": [
+          {
+            "id": "unindexed_foreign_keys_public_app_permissoes_usuario_app_permissoes_usuario_concedido_por_fkey",
+            "resource": {
+              "type": "table",
+              "name": "app_permissoes_usuario",
+              "schema": "public"
+            },
+            "detail": "Table `public.app_permissoes_usuario` has a foreign key `app_permissoes_usuario_concedido_por_fkey` without a covering index. This can lead to suboptimal query performance.",
+            "severity": "info"
+          },
+          {
+            "id": "unindexed_foreign_keys_public_app_usuarios_perfis_app_usuarios_perfis_atribuido_por_fkey",
+            "resource": {
+              "type": "table",
+              "name": "app_usuarios_perfis",
+              "schema": "public"
+            },
+            "detail": "Table `public.app_usuarios_perfis` has a foreign key `app_usuarios_perfis_atribuido_por_fkey` without a covering index. This can lead to suboptimal query performance.",
+            "severity": "info"
+          },
+          {
+            "id": "unindexed_foreign_keys_public_app_usuarios_unidades_app_usuarios_unidades_atribuido_por_fkey",
+            "resource": {
+              "type": "table",
+              "name": "app_usuarios_unidades",
+              "schema": "public"
+            },
+            "detail": "Table `public.app_usuarios_unidades` has a foreign key `app_usuarios_unidades_atribuido_por_fkey` without a covering index. This can lead to suboptimal query performance.",
+            "severity": "info"
+          },
+          {
+            "id": "unindexed_foreign_keys_public_atendimento_presencial_atendimentos_atendimento_presencial_atendimentos_negociacao_origem_id_fkey",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_atendimentos",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_atendimentos` has a foreign key `atendimento_presencial_atendimentos_negociacao_origem_id_fkey` without a covering index. This can lead to suboptimal query performance.",
+            "severity": "info"
+          },
+          {
+            "id": "unindexed_foreign_keys_public_atendimento_presencial_clientes_atendimento_presencial_client_origem_consultora_usuario_id_fkey",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_clientes",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_clientes` has a foreign key `atendimento_presencial_client_origem_consultora_usuario_id_fkey` without a covering index. This can lead to suboptimal query performance.",
+            "severity": "info"
+          },
+          {
+            "id": "unindexed_foreign_keys_public_atendimento_presencial_clientes_atendimento_presencial_clientes_atualizado_por_fkey",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_clientes",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_clientes` has a foreign key `atendimento_presencial_clientes_atualizado_por_fkey` without a covering index. This can lead to suboptimal query performance.",
+            "severity": "info"
+          },
+          {
+            "id": "unindexed_foreign_keys_public_atendimento_presencial_clientes_atendimento_presencial_clientes_origem_atendimento_id_fkey",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_clientes",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_clientes` has a foreign key `atendimento_presencial_clientes_origem_atendimento_id_fkey` without a covering index. This can lead to suboptimal query performance.",
+            "severity": "info"
+          },
+          {
+            "id": "unindexed_foreign_keys_public_atendimento_presencial_clientes_criancas_atendimento_presencial_clientes_criancas_criado_por_fkey",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_clientes_criancas",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_clientes_criancas` has a foreign key `atendimento_presencial_clientes_criancas_criado_por_fkey` without a covering index. This can lead to suboptimal query performance.",
+            "severity": "info"
+          },
+          {
+            "id": "unindexed_foreign_keys_public_atendimento_presencial_criancas_cadastro_atendimento_presencial_criancas_cadastro_criado_por_fkey",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_criancas_cadastro",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_criancas_cadastro` has a foreign key `atendimento_presencial_criancas_cadastro_criado_por_fkey` without a covering index. This can lead to suboptimal query performance.",
+            "severity": "info"
+          },
+          {
+            "id": "unindexed_foreign_keys_public_atendimento_presencial_criancas_correspondencias_atendimento_presencial_criancas_corr_atendimento_origem_id_fkey",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_criancas_correspondencias",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_criancas_correspondencias` has a foreign key `atendimento_presencial_criancas_corr_atendimento_origem_id_fkey` without a covering index. This can lead to suboptimal query performance.",
+            "severity": "info"
+          },
+          {
+            "id": "unindexed_foreign_keys_public_atendimento_presencial_criancas_correspondencias_atendimento_presencial_criancas_corr_cliente_id_crianca_id_fkey",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_criancas_correspondencias",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_criancas_correspondencias` has a foreign key `atendimento_presencial_criancas_corr_cliente_id_crianca_id_fkey` without a covering index. This can lead to suboptimal query performance.",
+            "severity": "info"
+          },
+          {
+            "id": "unindexed_foreign_keys_public_atendimento_presencial_criancas_correspondencias_atendimento_presencial_criancas_corresponde_confirmado_por_fkey",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_criancas_correspondencias",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_criancas_correspondencias` has a foreign key `atendimento_presencial_criancas_corresponde_confirmado_por_fkey` without a covering index. This can lead to suboptimal query performance.",
+            "severity": "info"
+          },
+          {
+            "id": "unindexed_foreign_keys_public_atendimento_presencial_essenciais_revisoes_atendimento_presencial_essenciais_revisoes_executor_id_fkey",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_essenciais_revisoes",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_essenciais_revisoes` has a foreign key `atendimento_presencial_essenciais_revisoes_executor_id_fkey` without a covering index. This can lead to suboptimal query performance.",
+            "severity": "info"
+          },
+          {
+            "id": "unindexed_foreign_keys_public_atendimento_presencial_essenciais_revisoes_atendimento_presencial_essenciais_revisoes_snapshot_fk",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_essenciais_revisoes",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_essenciais_revisoes` has a foreign key `atendimento_presencial_essenciais_revisoes_snapshot_fk` without a covering index. This can lead to suboptimal query performance.",
+            "severity": "info"
+          },
+          {
+            "id": "unindexed_foreign_keys_public_atendimento_presencial_negociacao_encerramentos_atendimento_presencial_negociacao_encerramento_executor_id_fkey",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_negociacao_encerramentos",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_negociacao_encerramentos` has a foreign key `atendimento_presencial_negociacao_encerramento_executor_id_fkey` without a covering index. This can lead to suboptimal query performance.",
+            "severity": "info"
+          },
+          {
+            "id": "unindexed_foreign_keys_public_atendimento_presencial_negociacao_retornos_atendimento_presencial_negociacao_retornos_criado_por_fkey",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_negociacao_retornos",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_negociacao_retornos` has a foreign key `atendimento_presencial_negociacao_retornos_criado_por_fkey` without a covering index. This can lead to suboptimal query performance.",
+            "severity": "info"
+          },
+          {
+            "id": "unindexed_foreign_keys_public_atendimento_presencial_negociacoes_atendimento_presencial_negociacoes_criado_por_fkey",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_negociacoes",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_negociacoes` has a foreign key `atendimento_presencial_negociacoes_criado_por_fkey` without a covering index. This can lead to suboptimal query performance.",
+            "severity": "info"
+          },
+          {
+            "id": "unindexed_foreign_keys_public_atendimento_presencial_vendas_digitais_atendimento_presencial_vendas_digitais_cliente_id_fkey",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_vendas_digitais",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_vendas_digitais` has a foreign key `atendimento_presencial_vendas_digitais_cliente_id_fkey` without a covering index. This can lead to suboptimal query performance.",
+            "severity": "info"
+          },
+          {
+            "id": "unindexed_foreign_keys_public_atendimento_presencial_vendas_digitais_atendimento_presencial_vendas_digitais_responsavel_id_fkey",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_vendas_digitais",
+              "schema": "public"
+            },
+            "detail": "Table `public.atendimento_presencial_vendas_digitais` has a foreign key `atendimento_presencial_vendas_digitais_responsavel_id_fkey` without a covering index. This can lead to suboptimal query performance.",
+            "severity": "info"
+          },
+          {
+            "id": "unindexed_foreign_keys_public_digisac_chamados_analise_ia_digisac_chamados_analise_ia_fila_id_fkey",
+            "resource": {
+              "type": "table",
+              "name": "digisac_chamados_analise_ia",
+              "schema": "public"
+            },
+            "detail": "Table `public.digisac_chamados_analise_ia` has a foreign key `digisac_chamados_analise_ia_fila_id_fkey` without a covering index. This can lead to suboptimal query performance.",
+            "severity": "info"
+          }
+        ]
+      },
+      {
+        "id": "unused_index",
+        "title": "Unused Index",
+        "description": "Detects if an index has never been used and may be a candidate for removal.",
+        "severity": "info",
+        "category": "performance",
+        "source": "lint",
+        "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0005_unused_index",
+        "affected_count": 89,
+        "affected": [
+          {
+            "id": "unused_index_public_app_auditoria_permissoes_idx_app_auditoria_perm_acao",
+            "resource": {
+              "type": "table",
+              "name": "app_auditoria_permissoes",
+              "schema": "public"
+            },
+            "detail": "Index `idx_app_auditoria_perm_acao` on table `public.app_auditoria_permissoes` has not been used",
+            "severity": "info"
+          },
+          {
+            "id": "unused_index_public_app_auditoria_permissoes_idx_app_auditoria_perm_ator",
+            "resource": {
+              "type": "table",
+              "name": "app_auditoria_permissoes",
+              "schema": "public"
+            },
+            "detail": "Index `idx_app_auditoria_perm_ator` on table `public.app_auditoria_permissoes` has not been used",
+            "severity": "info"
+          },
+          {
+            "id": "unused_index_public_app_auditoria_permissoes_idx_app_auditoria_perm_created_at",
+            "resource": {
+              "type": "table",
+              "name": "app_auditoria_permissoes",
+              "schema": "public"
+            },
+            "detail": "Index `idx_app_auditoria_perm_created_at` on table `public.app_auditoria_permissoes` has not been used",
+            "severity": "info"
+          },
+          {
+            "id": "unused_index_public_app_janelas_acesso_usuario_idx_app_janelas_ativo",
+            "resource": {
+              "type": "table",
+              "name": "app_janelas_acesso_usuario",
+              "schema": "public"
+            },
+            "detail": "Index `idx_app_janelas_ativo` on table `public.app_janelas_acesso_usuario` has not been used",
+            "severity": "info"
+          },
+          {
+            "id": "unused_index_public_app_perfis_acesso_idx_app_perfis_ativo",
+            "resource": {
+              "type": "table",
+              "name": "app_perfis_acesso",
+              "schema": "public"
+            },
+            "detail": "Index `idx_app_perfis_ativo` on table `public.app_perfis_acesso` has not been used",
+            "severity": "info"
+          },
+          {
+            "id": "unused_index_public_app_permissoes_usuario_idx_app_permissoes_permitido",
+            "resource": {
+              "type": "table",
+              "name": "app_permissoes_usuario",
+              "schema": "public"
+            },
+            "detail": "Index `idx_app_permissoes_permitido` on table `public.app_permissoes_usuario` has not been used",
+            "severity": "info"
+          },
+          {
+            "id": "unused_index_public_app_usuarios_unidades_idx_app_usuarios_unidades_unidade",
+            "resource": {
+              "type": "table",
+              "name": "app_usuarios_unidades",
+              "schema": "public"
+            },
+            "detail": "Index `idx_app_usuarios_unidades_unidade` on table `public.app_usuarios_unidades` has not been used",
+            "severity": "info"
+          },
+          {
+            "id": "unused_index_public_atendimento_automatico_bloqueios_idx_atendimento_auto_bloqueios_ativo",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_automatico_bloqueios",
+              "schema": "public"
+            },
+            "detail": "Index `idx_atendimento_auto_bloqueios_ativo` on table `public.atendimento_automatico_bloqueios` has not been used",
+            "severity": "info"
+          },
+          {
+            "id": "unused_index_public_atendimento_automatico_mensagens_idx_atendimento_auto_msgs_status",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_automatico_mensagens",
+              "schema": "public"
+            },
+            "detail": "Index `idx_atendimento_auto_msgs_status` on table `public.atendimento_automatico_mensagens` has not been used",
+            "severity": "info"
+          },
+          {
+            "id": "unused_index_public_atendimento_presencial_atendimentos_idx_atendimento_presencial_atendimentos_criado_por",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_atendimentos",
+              "schema": "public"
+            },
+            "detail": "Index `idx_atendimento_presencial_atendimentos_criado_por` on table `public.atendimento_presencial_atendimentos` has not been used",
+            "severity": "info"
+          },
+          {
+            "id": "unused_index_public_atendimento_presencial_clientes_idx_atendimento_presencial_clientes_criado_por",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_clientes",
+              "schema": "public"
+            },
+            "detail": "Index `idx_atendimento_presencial_clientes_criado_por` on table `public.atendimento_presencial_clientes` has not been used",
+            "severity": "info"
+          },
+          {
+            "id": "unused_index_public_atendimento_presencial_clientes_idx_atendimento_presencial_clientes_nome",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_clientes",
+              "schema": "public"
+            },
+            "detail": "Index `idx_atendimento_presencial_clientes_nome` on table `public.atendimento_presencial_clientes` has not been used",
+            "severity": "info"
+          },
+          {
+            "id": "unused_index_public_atendimento_presencial_clientes_idx_atendimento_presencial_clientes_origem_consultora_nome",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_clientes",
+              "schema": "public"
+            },
+            "detail": "Index `idx_atendimento_presencial_clientes_origem_consultora_nome` on table `public.atendimento_presencial_clientes` has not been used",
+            "severity": "info"
+          },
+          {
+            "id": "unused_index_public_atendimento_presencial_clientes_idx_atendimento_presencial_clientes_origem_unidade",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_clientes",
+              "schema": "public"
+            },
+            "detail": "Index `idx_atendimento_presencial_clientes_origem_unidade` on table `public.atendimento_presencial_clientes` has not been used",
+            "severity": "info"
+          },
+          {
+            "id": "unused_index_public_atendimento_presencial_criancas_atendimento_presencial_criancas_permanente",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_criancas",
+              "schema": "public"
+            },
+            "detail": "Index `atendimento_presencial_criancas_permanente` on table `public.atendimento_presencial_criancas` has not been used",
+            "severity": "info"
+          },
+          {
+            "id": "unused_index_public_atendimento_presencial_essenciais_eventos_atendimento_presencial_essenc_crianca_id_produto_registrado_idx",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_essenciais_eventos",
+              "schema": "public"
+            },
+            "detail": "Index `atendimento_presencial_essenc_crianca_id_produto_registrado_idx` on table `public.atendimento_presencial_essenciais_eventos` has not been used",
+            "severity": "info"
+          },
+          {
+            "id": "unused_index_public_atendimento_presencial_essenciais_eventos_atendimento_presencial_essenciais_eventos_executor_id_idx",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_essenciais_eventos",
+              "schema": "public"
+            },
+            "detail": "Index `atendimento_presencial_essenciais_eventos_executor_id_idx` on table `public.atendimento_presencial_essenciais_eventos` has not been used",
+            "severity": "info"
+          },
+          {
+            "id": "unused_index_public_atendimento_presencial_historico_idx_atendimento_presencial_historico_usuario",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_historico",
+              "schema": "public"
+            },
+            "detail": "Index `idx_atendimento_presencial_historico_usuario` on table `public.atendimento_presencial_historico` has not been used",
+            "severity": "info"
+          },
+          {
+            "id": "unused_index_public_atendimento_presencial_negociacoes_atendimento_presencial_negociacoes_cliente_id_criado_em_idx",
+            "resource": {
+              "type": "table",
+              "name": "atendimento_presencial_negociacoes",
+              "schema": "public"
+            },
+            "detail": "Index `atendimento_presencial_negociacoes_cliente_id_criado_em_idx` on table `public.atendimento_presencial_negociacoes` has not been used",
+            "severity": "info"
+          },
+          {
+            "id": "unused_index_public_auditoria_acessos_idx_auditoria_acao",
+            "resource": {
+              "type": "table",
+              "name": "auditoria_acessos",
+              "schema": "public"
+            },
+            "detail": "Index `idx_auditoria_acao` on table `public.auditoria_acessos` has not been used",
+            "severity": "info"
+          }
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "security",
+        "status": "complete"
+      },
+      {
+        "type": "performance",
+        "status": "complete"
+      },
+      {
+        "type": "health",
+        "status": "complete"
+      }
+    ]
+  },
+  "dev": {
+    "issues": [],
+    "checks": [
+      {
+        "type": "security",
+        "status": "unavailable",
+        "reason": "Project 62012519 is currently hibernated and will wake on next supported request"
+      },
+      {
+        "type": "performance",
+        "status": "unavailable",
+        "reason": "Project 62012519 is currently hibernated and will wake on next supported request"
+      },
+      {
+        "type": "health",
+        "status": "unavailable",
+        "reason": "Project 62012519 is currently hibernated and will wake on next supported request"
+      }
+    ]
+  }
+}

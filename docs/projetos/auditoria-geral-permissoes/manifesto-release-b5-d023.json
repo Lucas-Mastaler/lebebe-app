@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "estado": "APROVADO_LOCALMENTE_CANDIDATO_NAO_PUBLICADO",
+  "base": "ad7ea5442574cb9f450aa64b9a6202e059e4637e",
+  "origem_recorte": "eb5dcdf8e5f5dcd2992359f2938d061bc878f538",
+  "branch": "codex/release-b5-recebimento",
+  "atualizado_em_utc": "2026-12-09T23:55:21.484020+00:00",
+  "tree_stage": "04db656d24b5bd4967d774b54aec7c27c46db1a1",
+  "arquivos": [
+    {
+      "arquivo": "src/app/api/recebimento/route.ts",
+      "git_blob_stage": "464d11667015fe5fb2df5894ae65768b339ca2b8",
+      "sha256_stage": "7eb0e3a468260f7870c74f91b581e9e86bcb1b37939cfa2038aa3f10a44908f2"
+    },
+    {
+      "arquivo": "src/app/api/recebimento/route-lista.test.ts",
+      "git_blob_stage": "e961fc7f1266c27e2dc3bbed61824de7725a8380",
+      "sha256_stage": "6eb788a8b4f3fdc0b7ada8b42265b5459e5376f4a22657732b7264cc315eae45"
+    },
+    {
+      "arquivo": "src/app/recebimento/PageClient.tsx",
+      "git_blob_stage": "3f19737b8ac55b7532e3e07151a24f61ccd5baab",
+      "sha256_stage": "649f92bb3cc5e1bf24781847c0f1064428dda7f5eeb749df50a59645cdd8e06d"
+    }
+  ],
+  "escopo": {
+    "get_lista_e_card_lazy": true,
+    "auth_legada_preservada": true,
+    "post_byte_identico": true,
+    "post_sha256": "a5948f072dd1782bc9e0cd96808bdc83910a5878ac910439eab9f23e8c30afdd",
+    "criacao_e_resto_da_pagina_byte_identicos": true,
+    "sem_con003_os_pending_con012_rpc_4g_ddl_dependencias": true
+  },
+  "mcp_ro": {
+    "dev_e_prod_metadata_confirmados": true,
+    "campos": 13,
+    "fks": 4,
+    "tabelas_com_rls_e_select_is_matic_user": 5,
+    "linhas_operacionais_lidas": 0,
+    "escritas": 0
+  },
+  "versoes": {
+    "next": "16.5.1",
+    "eslint": "9.39.2",
+    "eslint-config-next": "16.1.4",
+    "eslint-plugin-react-hooks": "7.0.1",
+    "typescript": "5.9.3",
+    "sharp": "0.35.6"
+  },
+  "checks": {
+    "dirigidos": {
+      "aprovados": 17,
+      "falhas": 0
+    },
+    "geral": {
+      "aprovados": 4603,
+      "falhas": 0,
+      "skips": 8,
+      "workers": 1,
+      "pglite": true
+    },
+    "typecheck": {
+      "resultado": "aprovado",
+      "exit_code": 0,
+      "log_ignorado": ".env.release-b5-typecheck.log"
+    },
+    "lint": {
+      "resultado": "aprovado_com_avisos_existentes",
+      "exit_code": 0,
+      "erros": 0,
+      "avisos": 60,
+      "regras_relaxadas": 0,
+      "log_ignorado": ".env.release-b5-lint.log"
+    },
+    "build": {
+      "resultado": "aprovado",
+      "exit_code": 0,
+      "next": "16.5.1",
+      "log_ignorado": ".env.release-b5-build.log",
+      "avisos": [
+        "Hint middleware/proxy observado, sem codemod nem mudanca de configuracao.",
+        "Upstash ausente no DEV restrito e logs de descoberta estatica com cookies; build concluiu."
+      ],
+      "compilacao_segundos": 26.0,
+      "typescript_interno_segundos": 66.0
+    },
+    "diff_check": 0
+  },
+  "tentativas": {
+    "typecheck_inicial": {
+      "exit_code": -1,
+      "motivo": "Interrompido somente o processo proprio por recurso: 2,9GB livres antes e1,8GB com outros2TS; sem erro de codigo emitido.",
+      "prova_ignorada": ".env.release-b5-typecheck-interrompido-recursos.log",
+      "equivale_a_aprovacao": false
+    }
+  },
+  "browser_antes": {
+    "auth": "simulada, sem sessao real",
+    "transporte": "HTTP interceptado local",
+    "componente": "PageClient real da base ad7ea5442, carregado do blob Git sem alterar a worktree",
+    "produtoFixture": false,
+    "bancoConsultadoPeloBrowser": false,
+    "resultados": [
+      {
+        "viewport": 1365,
+        "cardsFechados": 20,
+        "getLista": 1,
+        "getDetalheAoMontar": 20,
+        "getDetalheAposAbrir": 20,
+        "produtosFixture": 0,
+        "escritas": 0,
+        "pageErrors": 0
+      },
+      {
+        "viewport": 390,
+        "cardsFechados": 20,
+        "getLista": 1,
+        "getDetalheAoMontar": 20,
+        "getDetalheAposAbrir": 20,
+        "produtosFixture": 0,
+        "escritas": 0,
+        "pageErrors": 0
+      }
+    ]
+  },
+  "browser_depois": {
+    "auth": "simulada, sem sessao real",
+    "transporte": "HTTP interceptado local",
+    "componente": "PageClient real da candidata B5",
+    "produtoFixture": false,
+    "bancoConsultadoPeloBrowser": false,
+    "resultados": [
+      {
+        "viewport": 1365,
+        "cardsFechados": 20,
+        "getLista": 1,
+        "getDetalheAoMontar": 0,
+        "getDetalheAposAbrir": 1,
+        "produtosFixture": 0,
+        "escritas": 0,
+        "pageErrors": 0
+      },
+      {
+        "viewport": 390,
+        "cardsFechados": 20,
+        "getLista": 1,
+        "getDetalheAoMontar": 0,
+        "getDetalheAposAbrir": 1,
+        "produtosFixture": 0,
+        "escritas": 0,
+        "pageErrors": 0
+      }
+    ]
+  },
+  "limites": [
+    "Browser usa Auth/HTTP simulados e envelopes NFe sem produtos/SKU/itens, sem DB; nao e homologacao Matic real.",
+    "17 testes usam resultados de banco simulados; MCP comprova metadata, nao o fluxo Auth real.",
+    "Zero migrations/escritas DB, CUA, provedor, push ou deployment nesta frente.",
+    "Aviso Radix Description do dialogo observado tambem no baseline; nao corrigido por este recorte.",
+    "Candidato local sem push/deployment; nenhuma validacao Auth real ou homologacao operacional Matic foi acrescentada."
+  ],
+  "prova_fechada_antes_do_commit": true,
+  "commit_candidato": "48d6a09e205c73101f7d45fecad62cbd420252f6",
+  "checkout_limpo_apos_commit": true
+}

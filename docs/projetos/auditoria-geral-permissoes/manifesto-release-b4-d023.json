@@ -1,0 +1,111 @@
+{
+  "data": "2026-12-09",
+  "criado_em_utc": "2026-12-10T00:20:11.867Z",
+  "candidato": "B4 DES-007",
+  "estado": "CANDIDATO_LOCAL_NAO_PUBLICADO",
+  "base": "ad7ea5442574cb9f450aa64b9a6202e059e4637e",
+  "commit": "8705f4f99c682bec3fcbf530e21dd41d96447b73",
+  "branch": "codex/release-b4-polling",
+  "allowlist": [
+    {
+      "arquivo": "src/components/pedidos-personalizados/GestaoPedidosPersonalizados.tsx",
+      "git_blob": "4b01c1499f15b1d37ee7f12660de4fe56eb08f78",
+      "sha256": "f83282ba6d7209135fce2c9ba8c24c73794577c706b866ab0baab0bb4a1e2834"
+    },
+    {
+      "arquivo": "src/components/pedidos-personalizados/gestao-modelo.test.ts",
+      "git_blob": "35669b793317b2c5a474ad3459b87a62cf312faa",
+      "sha256": "46ee8612c4ce899a50bc4e0876d8ab6dbd51221db3b5ab1b62cced5d5c2c7ea2"
+    },
+    {
+      "arquivo": "src/components/pedidos-personalizados/polling-pedidos.test.ts",
+      "git_blob": "21f5661d6be2a932a7d226d00a62668b0744aa9f",
+      "sha256": "bc6d001e0af92b27936055cb58fb4d932322f2e5eae4bb54967060b94fca3079"
+    },
+    {
+      "arquivo": "src/components/pedidos-personalizados/polling-pedidos.ts",
+      "git_blob": "f10f644988f8d13a1a65cae8c38ac7987a6b3561",
+      "sha256": "7925ec9388416d07dc912c6eaaa04801252a4bb5514892aaa9e66ca17d4924d3"
+    }
+  ],
+  "checks": {
+    "geral": {
+      "aprovados": 4590,
+      "falhas": 0,
+      "nao_executados": 8,
+      "workers": 1,
+      "pglite": true
+    },
+    "dirigidos": 48,
+    "lint": {
+      "erros": 0,
+      "avisos": 60
+    },
+    "build": {
+      "exit_code": 0,
+      "typescript_incluido": true,
+      "sha256_log": "67fd25ef9293032a6503d785517dc7e04e8a3ea4bed3c2037a1559e89824d423"
+    },
+    "browser_estavel_final": {
+      "metodo": "componente real, HTTP/Auth simulados, apenas GET loopback",
+      "resultados": [
+        {
+          "caso": "estavel",
+          "listas": 13,
+          "detalhes": 1,
+          "pageErrors": 0
+        },
+        {
+          "caso": "versao-lenta",
+          "listas": 2,
+          "detalhes": 2,
+          "detalheAtualizado": true,
+          "pageErrors": 0
+        }
+      ]
+    },
+    "browser_erros_edicao_final": {
+      "metodo": "componentes reais + fixtures locais, sem Auth real",
+      "resultados": [],
+      "versoes": [
+        {
+          "caso": "versao-lenta",
+          "listas": 2,
+          "detalhes": 2,
+          "pageErrors": 0
+        },
+        {
+          "caso": "edicao-preservada",
+          "listas": 2,
+          "detalhes": 1,
+          "pageErrors": 0
+        },
+        {
+          "caso": "falha-detalhe-recuperavel",
+          "listas": 3,
+          "detalhes": 3,
+          "pageErrors": 0
+        }
+      ],
+      "polling60s": null,
+      "negadosSemConsultas": null
+    }
+  },
+  "invariantes": {
+    "intervalo_ms": 5000,
+    "single_flight": true,
+    "auth_custos_layout_escritas_byte_identicos_fora_import_e_effect": 104198,
+    "sem_4D_RPC_DDL_DEPS": true,
+    "sem_grants_ativacao": true
+  },
+  "regressoes_corrigidas": [
+    "Detalhe lento válido descartado ao publicar lista antes do await.",
+    "Falha do detalhe retinha lista válida; agora erro específico com atualização independente e limpeza após recuperação."
+  ],
+  "limites": [
+    "Browser HTTP/Auth simulados em loopback; nenhum provedor, banco ou Auth operacional.",
+    "Mesma API de respostas completas; não é endpoint leve nem medida TTFB/p95 PROD.",
+    "Artefato .next de QA DEV não será promovido prebuilt.",
+    "Sem push, deploy, migration ou validação pós-publicação; gate autenticado do B publicado ainda pendente."
+  ]
+}

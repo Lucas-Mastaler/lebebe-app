@@ -1,0 +1,228 @@
+{
+  "data": "2026-12-09",
+  "metodo": "Supabase MCP, BEGIN READ ONLY / ROLLBACK, configuração sem usuários",
+  "perfis": [
+    {
+      "ativo": true,
+      "perfil": "consultora",
+      "modulos": [
+        "atendimento_presencial_clientes",
+        "atendimento_presencial_ficha",
+        "atendimento_presencial_registros",
+        "pedidos_personalizados_gestao",
+        "pedidos_personalizados_novo",
+        "procurar_datas"
+      ]
+    },
+    {
+      "ativo": true,
+      "perfil": "gestao",
+      "modulos": [
+        "agendamentos",
+        "atendimento_presencial_clientes",
+        "atendimento_presencial_ficha",
+        "atendimento_presencial_fluxo_lojas",
+        "atendimento_presencial_registros",
+        "chamados_finalizados",
+        "configuracoes_procurar_datas",
+        "dashboard",
+        "digisac_finalizacoes_automaticas",
+        "horarios_agendamentos",
+        "hub_vendas_recuperacao",
+        "inteligencia_comercial",
+        "pedidos_personalizados_gestao",
+        "pedidos_personalizados_novo",
+        "pos_venda",
+        "pos_venda_atendimento_automatico",
+        "procurar_datas",
+        "procurar_datas_auditoria",
+        "procurar_datas_performance",
+        "promocoes_mes",
+        "recebimento",
+        "superadmin_usuarios"
+      ]
+    },
+    {
+      "ativo": true,
+      "perfil": "pos_venda",
+      "modulos": [
+        "atendimento_presencial_clientes",
+        "atendimento_presencial_ficha",
+        "atendimento_presencial_registros",
+        "configuracoes_procurar_datas",
+        "pedidos_personalizados_gestao",
+        "pedidos_personalizados_novo",
+        "pos_venda_atendimento_automatico",
+        "procurar_datas",
+        "procurar_datas_auditoria",
+        "procurar_datas_performance",
+        "recebimento"
+      ]
+    },
+    {
+      "ativo": false,
+      "perfil": "recebimento",
+      "modulos": []
+    },
+    {
+      "ativo": true,
+      "perfil": "supervisora_loja",
+      "modulos": [
+        "agendamentos",
+        "atendimento_presencial_clientes",
+        "atendimento_presencial_ficha",
+        "atendimento_presencial_fluxo_lojas",
+        "atendimento_presencial_registros",
+        "chamados_finalizados",
+        "dashboard",
+        "digisac_finalizacoes_automaticas",
+        "horarios_agendamentos",
+        "hub_vendas_gestao",
+        "hub_vendas_recuperacao",
+        "inteligencia_comercial",
+        "pedidos_personalizados_gestao",
+        "pedidos_personalizados_novo",
+        "procurar_datas",
+        "superadmin_usuarios"
+      ]
+    }
+  ],
+  "colunas": [
+    {
+      "tipo": "uuid",
+      "coluna": "id",
+      "tabela": "app_modulos"
+    },
+    {
+      "tipo": "text",
+      "coluna": "chave",
+      "tabela": "app_modulos"
+    },
+    {
+      "tipo": "text",
+      "coluna": "nome",
+      "tabela": "app_modulos"
+    },
+    {
+      "tipo": "text",
+      "coluna": "descricao",
+      "tabela": "app_modulos"
+    },
+    {
+      "tipo": "text",
+      "coluna": "rota_base",
+      "tabela": "app_modulos"
+    },
+    {
+      "tipo": "text",
+      "coluna": "categoria",
+      "tabela": "app_modulos"
+    },
+    {
+      "tipo": "boolean",
+      "coluna": "publico",
+      "tabela": "app_modulos"
+    },
+    {
+      "tipo": "boolean",
+      "coluna": "somente_superadmin",
+      "tabela": "app_modulos"
+    },
+    {
+      "tipo": "boolean",
+      "coluna": "ativo",
+      "tabela": "app_modulos"
+    },
+    {
+      "tipo": "integer",
+      "coluna": "ordem",
+      "tabela": "app_modulos"
+    },
+    {
+      "tipo": "timestamp with time zone",
+      "coluna": "created_at",
+      "tabela": "app_modulos"
+    },
+    {
+      "tipo": "timestamp with time zone",
+      "coluna": "updated_at",
+      "tabela": "app_modulos"
+    },
+    {
+      "tipo": "uuid",
+      "coluna": "id",
+      "tabela": "app_perfis_acesso"
+    },
+    {
+      "tipo": "text",
+      "coluna": "chave",
+      "tabela": "app_perfis_acesso"
+    },
+    {
+      "tipo": "text",
+      "coluna": "nome",
+      "tabela": "app_perfis_acesso"
+    },
+    {
+      "tipo": "text",
+      "coluna": "descricao",
+      "tabela": "app_perfis_acesso"
+    },
+    {
+      "tipo": "boolean",
+      "coluna": "ativo",
+      "tabela": "app_perfis_acesso"
+    },
+    {
+      "tipo": "boolean",
+      "coluna": "sistema",
+      "tabela": "app_perfis_acesso"
+    },
+    {
+      "tipo": "integer",
+      "coluna": "ordem",
+      "tabela": "app_perfis_acesso"
+    },
+    {
+      "tipo": "timestamp with time zone",
+      "coluna": "created_at",
+      "tabela": "app_perfis_acesso"
+    },
+    {
+      "tipo": "timestamp with time zone",
+      "coluna": "updated_at",
+      "tabela": "app_perfis_acesso"
+    },
+    {
+      "tipo": "uuid",
+      "coluna": "id",
+      "tabela": "app_permissoes_perfil"
+    },
+    {
+      "tipo": "uuid",
+      "coluna": "perfil_id",
+      "tabela": "app_permissoes_perfil"
+    },
+    {
+      "tipo": "uuid",
+      "coluna": "modulo_id",
+      "tabela": "app_permissoes_perfil"
+    },
+    {
+      "tipo": "boolean",
+      "coluna": "permitido",
+      "tabela": "app_permissoes_perfil"
+    },
+    {
+      "tipo": "timestamp with time zone",
+      "coluna": "created_at",
+      "tabela": "app_permissoes_perfil"
+    },
+    {
+      "tipo": "timestamp with time zone",
+      "coluna": "updated_at",
+      "tabela": "app_permissoes_perfil"
+    }
+  ],
+  "excecoesIndividuaisExistentes": 0
+}

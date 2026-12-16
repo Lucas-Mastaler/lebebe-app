@@ -1,3 +1,4 @@
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor'
 import { NextResponse } from 'next/server';
 import { requireModuleAccess } from '@/lib/auth/module-access';
 import { createServiceClient } from '@/lib/supabase/service';
@@ -14,6 +15,9 @@ export const dynamic = 'force-dynamic';
 export async function GET() {
   const auth = await requireModuleAccess('digisac_finalizacoes_automaticas');
   if (!auth.ok) return auth.response;
+
+  const negada = await exigirCapacidade(auth, 'digisac_finalizacoes_automaticas.visualizar')
+  if (negada) return negada
 
   try {
     const supabase = createServiceClient();

@@ -1,0 +1,81 @@
+{
+  "dataOperacional": "2026-12-10",
+  "pacote": "A4 laboratorios",
+  "pr": "https://github.com/Lucas-Mastaler/lebebe-app/pull/9",
+  "shaCandidato": "b7ab9933d5b93f3489e2b8ac7bc7b81965163294",
+  "shaMerge": "f564724aabefa90606b7fedc06c8a280e2d889ca",
+  "mergeUtc": "2026-12-10T03:35:28Z",
+  "deployment": {
+    "id": "dpl_FmWPsa6zyUY9p7ra8Q89PKEFjFkj",
+    "url": "lebebe-5gnd1c1we-lebebes-projects.vercel.app",
+    "state": "READY",
+    "target": "production",
+    "aliasCanonico": "lebebe.cloud"
+  },
+  "arvoreCandidatoEMerge": "e5aa4f04c855c3be194be261558752e7c557171e",
+  "httpCanonico": [
+    {
+      "path": "/login",
+      "status": 200,
+      "success": true
+    },
+    {
+      "path": "/api/me/permissoes",
+      "status": 401,
+      "success": true
+    },
+    {
+      "path": "/design-system",
+      "status": 404,
+      "success": true
+    },
+    {
+      "path": "/preview-pv-batido",
+      "status": 404,
+      "success": true
+    },
+    {
+      "path": "/atendimento-presencial/prancheta/teste-produtos-essenciais",
+      "status": 404,
+      "success": true
+    },
+    {
+      "path": "/procurar-datas/dev-v2",
+      "status": 404,
+      "success": true
+    }
+  ],
+  "amostraAutenticada": {
+    "navegador": "Chrome4 sessao legitima existente",
+    "inicioVisivel": true,
+    "menuCarregado": true,
+    "mePermissoes": [
+      200,
+      200
+    ],
+    "consoleErros": 0,
+    "imagensQuebradas": 0,
+    "designSystem404Visivel": true,
+    "timeoutDeNavegacao": "Primeira navegacao reportou timeout da ferramenta; AX posterior confirmou Inicio carregado. Reload posterior e rede200 conferidos; sem inferir regressao por timeout isolado.",
+    "semBootstrap": true,
+    "semCookiesExtraidos": true,
+    "abasTemporariasEncerradas": true
+  },
+  "monitor": {
+    "coletaUTC": "2026-12-10T03:41:08Z",
+    "filtro": "deployment/production/error+fatal/group_by requestPath/since15m/limit25",
+    "linhasRetornadas": 0,
+    "limite": "Consulta amostral filtrada; deployment tem menos de15min na primeira coleta, nao equivale a15min continuos nem todos funcionarios/integracoes."
+  },
+  "migrationsProd": 0,
+  "grantsFuncionaisAplicados": 0,
+  "operacoesComerciaisDeTeste": 0,
+  "rollback": {
+    "deployment": "dpl_3gUm5ESi6V2v5D31oeXfmGsGARXp",
+    "sha": "c5acb6e9b01f47f5fbb011c24c5d7a116577061d",
+    "isRollbackCandidate": true,
+    "necessitaReverterDados": false,
+    "executado": false
+  },
+  "estado": "PUBLICADO_READY_POS_CHECK_AMOSTRAL_APROVADO"
+}

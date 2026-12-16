@@ -1,5 +1,6 @@
 'use client'
 
+import { usePermissoes } from '@/lib/hooks/usePermissoes'
 import { useRef, useState } from 'react'
 import { Alert, Button, Dialog, DialogContent, DialogFooter, DialogHeader } from '@/components/design-system'
 import { apiFormularioDecorisi, ErroApiFormularioDecorisi } from '@/lib/pedidos-personalizados/decorisi/formulario'
@@ -14,6 +15,9 @@ export function AnexosGestaoDecorisi({ pedido, item, onAtualizado }: {
   item: DecorisiItemDetalhe
   onAtualizado: () => Promise<void>
 }) {
+  const { capacidades, loading, error } = usePermissoes({ modulo: 'pedidos_personalizados_gestao', rota: '/pedidos-personalizados' })
+  const podeGerir = !loading && !error && capacidades['pedidos_personalizados.anexos_gerenciar'] !== false
+  const podeAbrir = !loading && !error && capacidades['pedidos_personalizados.anexos_visualizar'] !== false
   const [ocupado, setOcupado] = useState(false)
   const [erro, setErro] = useState('')
   const [remover, setRemover] = useState<string | null>(null)
@@ -31,6 +35,7 @@ export function AnexosGestaoDecorisi({ pedido, item, onAtualizado }: {
     } finally { trava.current = false; setOcupado(false) }
   }
   async function enviar(arquivo: File, slot: number, id?: string) {
+    if (!podeGerir) return
     await executar(async () => {
       const upload = pendente.current ?? { arquivo, slot, id, chave: crypto.randomUUID(), version: pedido.version }
       pendente.current = upload
@@ -49,7 +54,7 @@ export function AnexosGestaoDecorisi({ pedido, item, onAtualizado }: {
     })
   }
   function abrir(id: string) {
-    if (trava.current) return
+    if (!podeAbrir || trava.current) return
     const janela = window.open('about:blank', '_blank')
     if (janela) janela.opener = null
     void executar(async () => {
@@ -64,8 +69,8 @@ export function AnexosGestaoDecorisi({ pedido, item, onAtualizado }: {
     {erro && <Alert tone="danger" title="Anexo não concluído">{erro}</Alert>}
     {reenvio && <Alert tone="warning" title="Confirmação pendente">Repita o mesmo envio para confirmar o resultado sem duplicar o arquivo.<Button disabled={ocupado} onClick={() => { const p = pendente.current; if (p) void enviar(p.arquivo, p.slot, p.id) }}>Confirmar envio</Button></Alert>}
     {url && <a href={url} target="_blank" rel="noopener noreferrer">Abrir anexo autorizado</a>}
-    <AnexosDecorisi artigo={{ anexos: item.anexos.map(a => ({ id: a.id, slot: a.slot, nome_original: a.nomeOriginal, mime_type: a.mime, tamanho_bytes: a.tamanho })) }} bloqueado={ocupado || reenvio} salvo operacoes={operacoesAnexoGestao(pedido.status)} onArquivo={enviar} onAbrir={abrir} onExcluir={setRemover} />
-    <Dialog open={remover !== null} onOpenChange={aberto => { if (!aberto && !ocupado) setRemover(null) }}>
+    {podeAbrir && <AnexosDecorisi artigo={{ anexos: item.anexos.map(a => ({ id: a.id, slot: a.slot, nome_original: a.nomeOriginal, mime_type: a.mime, tamanho_bytes: a.tamanho })) }} bloqueado={ocupado || reenvio} salvo operacoes={podeGerir ? operacoesAnexoGestao(pedido.status) : { adicionar: false, substituir: false, remover: false }} onArquivo={enviar} onAbrir={abrir} onExcluir={setRemover} />}
+    <Dialog open={remover !== null && podeGerir} onOpenChange={aberto => { if (!aberto && !ocupado) setRemover(null) }}>
       <DialogContent><DialogHeader title="Remover anexo?" description="O arquivo será removido deste produto." /><DialogFooter><Button variant="secondary" disabled={ocupado} onClick={() => setRemover(null)}>Cancelar</Button><Button variant="destructive" loading={ocupado} onClick={() => void executar(async () => { await apiFormularioDecorisi(`${base}/${remover}`, { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ expectedVersion: pedido.version }) }); setRemover(null); await onAtualizado() })}>Remover</Button></DialogFooter></DialogContent>
     </Dialog>
   </>

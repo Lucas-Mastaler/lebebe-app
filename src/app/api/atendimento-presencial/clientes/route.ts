@@ -334,7 +334,7 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
-    const auth = await requireAtendimentoPresencialClientesAccess()
+    const auth = await requireAtendimentoPresencialClientesAccess('atendimento_presencial.clientes_criar')
     if (!auth.ok) return auth.response
 
     let body: unknown

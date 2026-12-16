@@ -1,3 +1,4 @@
+import { exigirCapacidade, gatesConsulta } from '@/lib/auth/permissoes/migracao-servidor'
 import { filtrarDadosListagem, lerFiltrosListagem, lerPaginas } from '@/lib/atendimento-presencial/filtros-listagem'
 import { normalizarNomeConsultora as nomeConsultoraCanonico } from '@/lib/atendimento-presencial/ficha-schema'
 import { NextResponse } from 'next/server'
@@ -113,6 +114,10 @@ async function carregarContextoRegistros() {
     role: auth.allowedUser.role as 'user' | 'superadmin',
   })
   if (!windowAccess.ok) return { ok: false as const, response: jsonErro('Fora da janela de acesso', 403) }
+
+  const negado = await exigirCapacidade(auth, 'atendimento_presencial_registros.visualizar', gatesConsulta(true), { modulo: 'atendimento_presencial_registros', rota: '/atendimento-presencial/registros' })
+  if (negado) return { ok: false as const, response: negado }
+
 
   const supabase = createServiceClient()
   const perfil = await carregarPerfilAtendimento(supabase, auth.allowedUser)

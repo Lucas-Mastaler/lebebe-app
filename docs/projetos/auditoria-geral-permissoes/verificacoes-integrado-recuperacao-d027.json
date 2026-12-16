@@ -1,0 +1,94 @@
+{
+  "source": "85130bb889a73eab2acb9fd152197c0cabffd22a",
+  "startedUTC": "2026-12-10T14:46:05.470235+00:00",
+  "checks": [
+    {
+      "name": "geral",
+      "exit": 0,
+      "log": ".env.d027-contexto-recuperacao-geral.log"
+    },
+    {
+      "name": "lint",
+      "exit": 0,
+      "log": ".env.d027-contexto-recuperacao-lint.log"
+    },
+    {
+      "name": "typecheck",
+      "exit": 0,
+      "log": ".env.d027-contexto-recuperacao-typecheck.log"
+    },
+    {
+      "name": "build",
+      "exit": 0,
+      "log": ".env.d027-contexto-recuperacao-build.log"
+    }
+  ],
+  "verdict": "APROVADO para preparação DEV desativada; rollout operacional e publicação crítica continuam pendentes",
+  "vitest": {
+    "passed": 6723,
+    "failed": 0,
+    "skipped": 8,
+    "files": 408,
+    "skips": [
+      "consulta-datas-mere resolve coordenadas por CEP + numero e nao tenta outras estrategias",
+      "consulta-datas-mere usa endereco completo quando CEP + numero nao encontra",
+      "consulta-datas-mere usa logradouro + numero + cidade + UF quando endereco completo nao encontra",
+      "consulta-datas-mere nao escolhe aleatoriamente quando CEP retorna multiplos candidatos",
+      "consulta-datas-mere rejeita lat/lng invalidos do geo_cache",
+      "consulta-datas-mere retorna geo_cache_nao_resolvido quando nenhuma estrategia encontra",
+      "Drive real: grava, verifica bytes, repete e reconhece FEITO sem duplicar",
+      "Lua em Redis real isolado bloqueia concorrência, repetições, 21ª consulta e CNPJ bloqueado"
+    ]
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 59
+  },
+  "engine": "PostgreSQL17.5 WASM/PGlite; nativeDEV17.12 metadata and negatives separate",
+  "evidenceHashes": {
+    ".env.d027-contexto-recuperacao-qa.json": "76560486435ce2072ecf009079c90d3556efc2b3821838d102ede838c7c7f4d6",
+    ".env.d027-contexto-recuperacao-geral.json": "d11de53dfd352295c82e5505e3a146db5a961942058e13201c3cb7b2b3ac1d0b",
+    ".env.d027-contexto-recuperacao-lint.json": "a79e779485de6bb4a063698edb7b8440449ffe9c8bab46637337ebf598e9e25d",
+    ".env.d027-contexto-recuperacao-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".env.d027-contexto-recuperacao-build.log": "90394dfd2ac616ecbd2fee96c88127adeee3b0912dfa01014a48c6ffc1c13fe1"
+  },
+  "browser": {
+    "passed": 30,
+    "failed": 0,
+    "backendAuthSimulated": true,
+    "rootNewImagesViewed": 2,
+    "separateProof": "verificacoes-recuperacao-contexto-d027.json"
+  },
+  "nativeDev": {
+    "remoteVersion": "20261210144441",
+    "enabled": false,
+    "epoch": 1,
+    "negativeCallsPassed": 4,
+    "positiveMaticNotTested": true,
+    "proof": "verificacoes-core-continuidade-dev-d027.json"
+  },
+  "afterQA": {
+    "scriptRootCommit": "fac7f9f854eb3b1d1bf774f148143a98994bf693",
+    "scriptOrigin": "5e5a071082889e0b451d2f8026efd6eea178ffd9",
+    "syntaxExit": 0,
+    "lintExit": 0,
+    "trees": {
+      "src": {
+        "tested": "150efeda7edb492b18758576b67e76333609f324",
+        "current": "150efeda7edb492b18758576b67e76333609f324",
+        "identical": true
+      },
+      "supabase": {
+        "tested": "17daa6e797e6c0c8b6d983508b946162a41b6f1b",
+        "current": "17daa6e797e6c0c8b6d983508b946162a41b6f1b",
+        "identical": true
+      }
+    }
+  },
+  "limits": [
+    "Employee activation reserved for later owner review.",
+    "Legitimate Matic DEV identity/public account and native concurrency remain unverified.",
+    "Cron/middleware/page and auxiliary writers not integrated; continuation is not operationally complete.",
+    "No new production release or database action in this checkpoint."
+  ]
+}

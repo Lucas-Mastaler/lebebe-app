@@ -537,7 +537,7 @@ export async function criarPedido(
   deps: DependenciasApiPedidos = dependenciasPadrao
 ) {
   const log: ContextoLogPedidos = { rota: '/api/pedidos-personalizados/pedidos', operacao: 'criar', inicio: Date.now() }
-  const acesso = await carregar(['pedidos_personalizados_novo'], log, deps)
+  const acesso = await carregar(['pedidos_personalizados_novo'], log, deps, { capacidade: 'pedidos_personalizados.criar' })
   if (!acesso.ok) return acesso.response
 
   const corpo = await lerJsonLimitado(request)
@@ -686,7 +686,7 @@ export async function obterDetalhePedido(
   deps: DependenciasApiPedidos = dependenciasPadrao
 ) {
   const log: ContextoLogPedidos = { rota: '/api/pedidos-personalizados/pedidos/[id]', operacao: 'detalhar', inicio: Date.now(), pedidoId }
-  const acesso = await carregar(['pedidos_personalizados_gestao'], log, deps)
+  const acesso = await carregar(['pedidos_personalizados_gestao'], log, deps, { consultarAnexos: true })
   if (!acesso.ok) return acesso.response
   if (!ehUuid(pedidoId)) {
     registrarResultado(log, 'erro', 'ID_INVALIDO')
@@ -695,7 +695,7 @@ export async function obterDetalhePedido(
 
   const repo = deps.criarRepositorio(acesso.contexto)
   const incluirCusto = acesso.contexto.podeVerCustoInterno === true
-  const detalhe = await repo.carregarDetalhe(pedidoId, acesso.contexto.unidades.map((item) => item.id), acesso.contexto.allowedUser.id, { incluirCusto })
+  const detalhe = await repo.carregarDetalhe(pedidoId, acesso.contexto.unidades.map((item) => item.id), acesso.contexto.allowedUser.id, { incluirCusto, incluirAnexos: acesso.contexto.podeConsultarAnexos !== false })
   if (detalhe.error) return falhaBanco(log, detalhe.error)
   if (!detalhe.data) {
     registrarResultado(log, 'erro', 'PEDIDO_NAO_ENCONTRADO')
@@ -712,7 +712,7 @@ export async function adicionarObservacao(
   deps: DependenciasApiPedidos = dependenciasPadrao
 ) {
   const log: ContextoLogPedidos = { rota: '/api/pedidos-personalizados/pedidos/[id]/observacoes', operacao: 'adicionar_observacao', inicio: Date.now(), pedidoId }
-  const acesso = await carregar(['pedidos_personalizados_gestao'], log, deps)
+  const acesso = await carregar(['pedidos_personalizados_gestao'], log, deps, { capacidade: 'pedidos_personalizados.observacoes_criar' })
   if (!acesso.ok) return acesso.response
   if (!ehUuid(pedidoId)) {
     registrarResultado(log, 'erro', 'ID_INVALIDO')
@@ -760,7 +760,7 @@ export async function atualizarDadosComerciais(
   deps: DependenciasApiPedidos = dependenciasPadrao
 ) {
   const log: ContextoLogPedidos = { rota: '/api/pedidos-personalizados/pedidos/[id]/comercial', operacao: 'atualizar_dados_comerciais', inicio: Date.now(), pedidoId }
-  const acesso = await carregar(['pedidos_personalizados_gestao'], log, deps)
+  const acesso = await carregar(['pedidos_personalizados_gestao'], log, deps, { capacidade: 'pedidos_personalizados.comercial_editar' })
   if (!acesso.ok) return acesso.response
   if (!ehUuid(pedidoId)) return jsonErro('ID_INVALIDO', 'ID do pedido inválido.', 400)
 
@@ -846,7 +846,7 @@ export async function atualizarProdutos(
   deps: DependenciasApiPedidos = dependenciasPadrao
 ) {
   const log: ContextoLogPedidos = { rota: '/api/pedidos-personalizados/pedidos/[id]/produtos', operacao: 'atualizar_produtos', inicio: Date.now(), pedidoId }
-  const acesso = await carregar(['pedidos_personalizados_gestao'], log, deps)
+  const acesso = await carregar(['pedidos_personalizados_gestao'], log, deps, { capacidade: 'pedidos_personalizados.produtos_editar' })
   if (!acesso.ok) return acesso.response
   if (!ehUuid(pedidoId)) return jsonErro('ID_INVALIDO', 'ID do pedido inválido.', 400)
 
@@ -944,7 +944,7 @@ export async function atualizarAdministrativo(
   deps: DependenciasApiPedidos = dependenciasPadrao
 ) {
   const log: ContextoLogPedidos = { rota: '/api/pedidos-personalizados/pedidos/[id]/administrativo', operacao: 'atualizar_administrativo', inicio: Date.now(), pedidoId }
-  const acesso = await carregar(['pedidos_personalizados_gestao'], log, deps)
+  const acesso = await carregar(['pedidos_personalizados_gestao'], log, deps, { capacidade: 'pedidos_personalizados.administrativo_editar' })
   if (!acesso.ok) return acesso.response
   if (!ehUuid(pedidoId)) return jsonErro('ID_INVALIDO', 'ID do pedido inválido.', 400)
 

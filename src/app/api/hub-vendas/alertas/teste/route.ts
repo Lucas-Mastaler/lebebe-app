@@ -1,3 +1,4 @@
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor'
 import { NextResponse } from 'next/server'
 import { requireHubVendasManageAccess } from '@/lib/auth/module-access'
 import { alertarTesteManual } from '@/lib/digisac/hub-vendas/alertas'
@@ -16,6 +17,9 @@ export async function POST() {
   try {
     const auth = await requireHubVendasManageAccess()
     if (!auth.ok) return auth.response
+
+    const negada = await exigirCapacidade(auth, 'hub_vendas_gestao.alerta_testar')
+    if (negada) return negada
 
     const resultado = await alertarTesteManual()
 

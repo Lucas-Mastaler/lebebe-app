@@ -1,0 +1,94 @@
+{
+  "data_operacional": "2026-12-09",
+  "verificado_utc": "2026-12-10T01:44:48Z",
+  "pacote": "A2 transporte auditoria",
+  "pr": "https://github.com/Lucas-Mastaler/lebebe-app/pull/7",
+  "candidato": "050f1f514a8814df0721b08b49b792072d612ab2",
+  "merge": "c7466f4a232f6e336cbcc9f135a707f312e08c09",
+  "deployment": "dpl_Enx4r1sCPYBZVRvLYMPTd9DJH6z5",
+  "estado": "READY",
+  "target": "production",
+  "alias_canonico": "lebebe.cloud",
+  "arvore_merge_igual_candidato": true,
+  "migrations_prod": 0,
+  "browser": {
+    "sessao": "Sessao legitima existente no mesmo navegador; aba temporaria propria encerrada ao final. Nenhum novo login/bootstrap ou cookie/credencial extraido.",
+    "inicio": {
+      "carregado": true,
+      "imagens_quebradas": 0
+    },
+    "superadmin": {
+      "carregado": true,
+      "tabela_visivel": true,
+      "erro_visivel": false
+    },
+    "rede_observada_cdp": [
+      {
+        "rota": "/superadmin",
+        "status": 200
+      },
+      {
+        "rota": "/api/superadmin/usuarios",
+        "status": 200
+      },
+      {
+        "rota": "/api/superadmin/usuarios/perfis-disponiveis",
+        "status": 200
+      },
+      {
+        "rota": "/api/superadmin/unidades",
+        "status": 200
+      },
+      {
+        "rota": "/api/me/permissoes",
+        "status": 200
+      },
+      {
+        "rota": "/inicio",
+        "status": 200
+      }
+    ],
+    "me_json_ok": true,
+    "erros_console_observados": 0,
+    "recuperar_senha": "Sessao autenticada redirecionou para inicio; formulario anonimo nao exercido em PROD. Nenhum email enviado.",
+    "operacoes_administrativas_comerciais_fake": false,
+    "sincronizacao_ia_ou_mensagens": false,
+    "dados_pessoais_em_capturas_persistidas": false,
+    "ocorrencia_ferramenta": "Handles antigos indisponiveis; aba nova no mesmo navegador validou sessao. Nao foi erro do aplicativo."
+  },
+  "monitoramento_mcp": {
+    "deployment_filtrado": true,
+    "ambiente": "production",
+    "janela": "15m",
+    "niveis": [
+      "error",
+      "fatal"
+    ],
+    "agrupamento": "requestPath",
+    "linhas_retornadas": 0,
+    "limite_grupos": 25
+  },
+  "integridade": {
+    "sink": "public.auditoria_acessos",
+    "schema_e_acl_mcp_ro": true,
+    "rls": true,
+    "service_insert": true,
+    "triggers_usuario": 0,
+    "ddl_executado": false,
+    "config_env_crons_webhooks_alterada": false
+  },
+  "rollback": {
+    "executado": false,
+    "destino_verificado": "dpl_A61C7KRPYj23b9m2tYq5rSNUpDKF",
+    "banco_sem_mudanca": true,
+    "observacao": "Estratégia identificada e deployment anterior READY; tráfego não foi revertido como ensaio."
+  },
+  "regressao_relevante_identificada": false,
+  "resultado": "Pos-check amostral aprovado; novos pacotes dependem dos proprios gates e estabilidade reavaliada.",
+  "limites": [
+    "Uma sessao e rotas de leitura; nao valida todos os funcionarios ou providers.",
+    "Writer positivo real de servidor nao foi provocado por operacao ficticia em PROD; persistencia/erros/order foram ensaiados com DB/Auth/provedores em memoria, sink conferido MCPRO.",
+    "Logout, convites, role/status e recuperacao com email real nao foram disparados como teste de producao.",
+    "Logs filtrados sao amostra, nao prova absoluta de ausencia de incidentes."
+  ]
+}

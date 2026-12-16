@@ -1,0 +1,14 @@
+{
+ "tarefa":"R-03",
+ "recorte":"Classificação, localização e volume avulso no detalhe após o corte",
+ "migration":"20261210231455_recebimento_catalogo_detalhe_por_entidade.sql",
+ "causa":"O detalhe usava SELECT global de matic_sku, corretamente vazio fora da janela. Sem projeção ligada à entidade, SKU/localização e volume avulso perderiam a associação legada apesar de HTTP200.",
+ "mcp":"Campos/tipos/nulabilidade de matic_sku e nfe_itens confirmados no DEV antes de escrever SQL; nenhuma DDL remota pelo agente.",
+ "solucao":"Getter fechado SAMEJWT retorna exatamente os oito campos legados, apenas SKUs referenciados pelas notas/itens da entidade visível. Role NOLOGIN/NOBYPASSRLS e policies originais AND preservadas; não libera catálogo bruto/global. Normalização de refs preserva String.trim e remoção de zeros do JavaScript.",
+ "pg17_5":{"aprovados":9,"falhas":0,"auth":"fixture","clock":"fixture"},
+ "native_pg17_12":{"aprovados":5,"falhas":0,"read_only_real":true,"cleanup":true,"network":"none","ports_mounts":false,"auth":"fixture","clock":"fixture"},
+ "vitest":{"aprovados":28,"falhas":0,"escopo":"Transporte SDK SAMEJWT e HTTP detalhe; SKU relacionado, localização sugerida e volume avulso preservados; catálogo bruto não consultado no piloto."},
+ "negativos":["Entidade sem contexto","Outra sessão","SKU estrangeiro","Policy original adicional SKU/pai/notas","Revogação explícita","Core OFF","Payload extra/DTO inválido","Sessão revogada","Sem retry/fallback bruto"],
+ "reversao":"Flags/core OFF restauram o caminho legado; nenhuma carga ou configuração é ativada pela migration. Reversão estrutural aditiva posterior pode remover apenas os três novos helpers/RPC, após OFF e rollback do consumidor.",
+ "pendente":"Aplicação DEV e Auth real com SKU relacionado coordenados pelo root; não equivale a aceite humano ou produção."
+}

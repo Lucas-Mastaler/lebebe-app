@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { requireModuleAccess } from '@/lib/auth/module-access'
 import { requireAuthenticatedUser } from '@/lib/auth/api-auth'
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor'
 import { createServiceClient } from '@/lib/supabase/service'
 import { ErroFormularioPromocao, lerFormularioPromocao } from './formulario'
 import {
@@ -44,6 +45,8 @@ const exigirLeitura = () => requireAuthenticatedUser({ requireAllowedUser: true,
 export async function listarAdmin(request?: Request) {
   const acesso = await exigirAdmin()
   if (!acesso.ok) return acesso.response
+  const negada = await exigirCapacidade(acesso,'promocoes_mes.visualizar')
+  if (negada) return negada
   try {
     const hoje = hojeOperacional()
     const filtros = lerFiltrosPromocoes(request ? new URL(request.url).searchParams : new URLSearchParams())
@@ -55,6 +58,8 @@ export async function listarAdmin(request?: Request) {
 export async function criar(request: Request) {
   const acesso = await exigirAdmin()
   if (!acesso.ok) return acesso.response
+  const negada = await exigirCapacidade(acesso,'promocoes_mes.criar')
+  if (negada) return negada
   try {
     const form = await lerFormularioPromocao(request)
     return ok({ promocao: await criarPromocao(createServiceClient(), form, acesso.email, hojeOperacional()) }, 201)
@@ -64,6 +69,8 @@ export async function criar(request: Request) {
 export async function obter(id: string) {
   const acesso = await exigirAdmin()
   if (!acesso.ok) return acesso.response
+  const negada = await exigirCapacidade(acesso,'promocoes_mes.visualizar')
+  if (negada) return negada
   if (!UUID.test(id)) return naoEncontrada()
   try {
     return ok({ promocao: await obterPromocaoComUrls(createServiceClient(), id, hojeOperacional()) })
@@ -73,6 +80,8 @@ export async function obter(id: string) {
 export async function atualizar(request: Request, id: string) {
   const acesso = await exigirAdmin()
   if (!acesso.ok) return acesso.response
+  const negada = await exigirCapacidade(acesso,'promocoes_mes.editar')
+  if (negada) return negada
   if (!UUID.test(id)) return naoEncontrada()
   try {
     const form = await lerFormularioPromocao(request)
@@ -83,6 +92,8 @@ export async function atualizar(request: Request, id: string) {
 export async function excluir(id: string) {
   const acesso = await exigirAdmin()
   if (!acesso.ok) return acesso.response
+  const negada = await exigirCapacidade(acesso,'promocoes_mes.excluir')
+  if (negada) return negada
   if (!UUID.test(id)) return naoEncontrada()
   try {
     return ok(await excluirPromocao(createServiceClient(), id))
@@ -92,6 +103,8 @@ export async function excluir(id: string) {
 export async function vigentes() {
   const acesso = await exigirLeitura()
   if (!acesso.ok) return acesso.response
+  const negada = await exigirCapacidade(acesso,'promocoes_mes.vigentes_visualizar')
+  if (negada) return negada
   try {
     return ok({ promocoes: await listarVigentes(createServiceClient(), hojeOperacional()) })
   } catch (e) { return erro(e) }

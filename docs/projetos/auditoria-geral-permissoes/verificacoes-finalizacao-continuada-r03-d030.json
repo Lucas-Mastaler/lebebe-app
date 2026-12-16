@@ -1,0 +1,2532 @@
+{
+  "task": "R03 finalizacao continuada por entidade e SAMEJWT",
+  "dateUTC": "2026-12-10T22:22:00.675349+00:00",
+  "baseCommit": "3edd9ff65",
+  "migration": "supabase/migrations/20261210220228_recebimento_finalizacao_continuidade_comprovada.sql",
+  "migrationSHA256": "d6f26bf4dd532ffc4ceb8462771d556ff9c6d72eab3768f3bf2ef42cb13f2419",
+  "remoteApplied": false,
+  "prodChanged": false,
+  "flagsChanged": false,
+  "MCP": {
+    "target": "lwsahhiivxewvwlctppx",
+    "version": "17.12",
+    "validated": [
+      "SKU11colunas/defaults/tipos/PK/RLS/ACL/policies/restricaoUsuario",
+      "Pendencias7colunas/defaults/tipos/FKs/RLS/ACL/policies/restricaoUsuario",
+      "Snapshotoriginal body9f0afd4dbafb826033c73ebf43512394",
+      "Outbox bodycccd1706cefe01a25ea34b5f6f1b18f1",
+      "Prerequisito fronteira controlesf42c0cfce4884578c62e705546f118fa"
+    ]
+  },
+  "ABI": {
+    "mutator": "finalizar_recebimento_com_continuidade(p_recebimento uuid,p_data_fim timestamptz,p_duracao_segundos integer,p_correcao_manual boolean,p_manual_inicio timestamptz,p_manual_fim timestamptz,p_problema text,p_snapshot jsonb,p_integracoes jsonb default null)",
+    "newResult": {
+      "status": "fechado",
+      "efeito_novo": true
+    },
+    "identicalReplayResult": {
+      "status": "fechado",
+      "efeito_novo": false
+    },
+    "differentPayload": "PT409 finalizacao_ja_confirmada_consultar_fato; sem novo efeito",
+    "getter": "consultar_finalizacao_recebimento(p_recebimento uuid)",
+    "getterResult": "{recebimento_id:uuid,confirmado:boolean}; factual own only, never new authorization"
+  },
+  "contract": {
+    "identity": "CoreOFF nega503; SAMEJWT Auth/session/ator/gates atuais. Sem transferir contexto entre entidades/sessoes/perfis. Whitelist real is_matic mantida.",
+    "domain": "Mutador publico INVOKER chama Snapshot9f INVOKER original e opcional outbox original. SECDEF apenas leituras/validacao/caps/recibos privados; nao DMLdominio.",
+    "proof": "Prepara sob locks/comparacao literal do Snapshot; exige fullOLD/fullNEW cache/pai; SKU segue mesma ordem e loop/normalizador canonicos; BEFORE valida campos+alvo, AFTER real comprova. Ordem cache→SKU→fecho→pendencia preservada. Outbox3provadas na mesmaTX quando payload.",
+    "commit": "Deferred revalida identidade, origem e estado final completo, recibo natural e encerramento acoplado do contexto. Falha reverte dominio/SKU/pendencia/outbox/recibo.",
+    "cutoff": "Cap sem contexto factual exige janela no prepare, em cada efeito e no commit. Prepare antes corte nao autoriza novo efeito depois. Contexto proprio existente pode concluir apos corte; pagina/GET nao minta.",
+    "receipt": "Unico por recebimento e vinculado ator/Auth/sessao; payloadjsonb natural. Replay identico so devolve resultado original; payload divergente409. Getter exige gates atuais/origem nao revogada e fechamento factual original. Metadata legitima posterior nao apaga fato.",
+    "timezone": "UTC em serializadores/wrapper/checkers; protege fingerprint/fullrow contra timezone do caller.",
+    "private": "RLS e ACL fechadas em duas tabelas; cliente nao le dados privados/Auth nem executa checkers. Novos objetos nao possuem FK Auth que bloqueie lifecycle."
+  },
+  "tests": {
+    "PGlite": {
+      "engine": "17.5",
+      "pass": 35,
+      "fail": 0,
+      "skip": 0,
+      "command": "PRANCHETA_PGLITE_RUNTIME=<PG17.5> node --test scripts/permissoes/ensaiar-finalizacao-continuada.test.mjs",
+      "logSHA256": "842da77ded80fd68c37ccc4d0655e2c85f2a17df3dbbdd5e52bb88acabcd8c86",
+      "coverage": [
+        "Snapshot+SKU+pendencia+outboxcom/semPayload e recibo",
+        "cache divergente/SKU existente/duplicados mesma ordem/OS/manualConstraintDEV",
+        "resposta perdida/getter/replay identico/fingerprint divergente",
+        "revogacoes usuario/modulo/origem/contexto/sessao, foreign session",
+        "OFF503/canonical leave-additive recovery/SAsemperfil/ordinarysemMint",
+        "RETURNNULL4tabelas, prepara semefeito COMMIT real, expirydeferred",
+        "timezone crosscaller/cutoff durantecap semctx/PRIVATEACL",
+        "quatro negativas reais RLS de dominio sem estado parcial"
+      ]
+    },
+    "native": {
+      "engine": "170012",
+      "fixtureAuth": true,
+      "remote": false,
+      "startedUTC": "2026-12-10T22:15:43.693244+00:00",
+      "cases": [
+        {
+          "name": "complete_commit_lost_response_replay",
+          "passed": true,
+          "first": {
+            "exit": 0,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n{\"status\": \"fechado\", \"efeito_novo\": true}\n",
+            "stderr": ""
+          },
+          "reconciled": {
+            "exit": 0,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n{\"confirmado\": true, \"recebimento_id\": \"00000000-0000-4000-8000-000000000006\"}\n{\"status\": \"fechado\", \"efeito_novo\": false}\n",
+            "stderr": ""
+          },
+          "state": {
+            "public.matic_sku": [
+              {
+                "ativo": true,
+                "ref_meia": "42",
+                "descricao": "",
+                "created_at": "2026-12-10T22:15:48.779566+00:00",
+                "updated_at": "2026-12-10T22:15:48.888786+00:00",
+                "ref_inteira": null,
+                "codigo_produto": "42",
+                "nivel_sugerido": null,
+                "volumes_por_item": 1,
+                "corredor_sugerido": null,
+                "prateleira_sugerida": null
+              }
+            ],
+            "public.recebimentos": [
+              {
+                "id": "00000000-0000-4000-8000-000000000006",
+                "obs": null,
+                "status": "fechado",
+                "data_fim": "2026-12-09T21:00:00+00:00",
+                "motorista": null,
+                "created_at": "2026-12-10T22:15:46.702476+00:00",
+                "criado_por": "00000000-0000-4000-8000-000000000090",
+                "data_inicio": "2026-12-10T22:15:46.702476+00:00",
+                "periodo_fim": "2026-12-09",
+                "timer_rodando": false,
+                "periodo_inicio": "2026-12-09",
+                "quantos_chapas": null,
+                "tempo_manual_fim": null,
+                "timer_ultima_acao": "2026-12-09T21:00:00+00:00",
+                "numero_recebimento": 1,
+                "tempo_manual_inicio": null,
+                "tempo_correcao_manual": false,
+                "timer_segundos_totais": 120,
+                "ultima_atividade_conferencia": "2026-12-09T20:59:59+00:00"
+              }
+            ],
+            "public.recebimento_itens": [
+              {
+                "id": "00000000-0000-4000-8000-000000000007",
+                "created_at": "2026-12-10T22:15:46.72302+00:00",
+                "nfe_item_id": "00000000-0000-4000-8000-000000000013",
+                "nivel_final": null,
+                "refs_display": null,
+                "corredor_final": null,
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "avaria_foto_url": null,
+                "divergencia_obs": null,
+                "divergencia_tipo": null,
+                "prateleira_final": null,
+                "volumes_por_item": 1,
+                "volumes_previstos_total": 10,
+                "volumes_recebidos_total": 10
+              }
+            ],
+            "public.recebimento_pausas": [
+              {
+                "id": "00000000-0000-4000-8000-000000000060",
+                "status": "revisado",
+                "decisao": "trabalhando",
+                "fim_pausa": "2026-12-09T18:20:00+00:00",
+                "created_at": "2026-12-10T22:15:47.165131+00:00",
+                "updated_at": "2026-12-10T22:15:47.165131+00:00",
+                "inicio_pausa": "2026-12-09T18:05:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "ultima_atividade": "2026-12-09T18:00:00+00:00",
+                "duracao_pausa_segundos": 900,
+                "periodo_trabalhado_fim": null,
+                "periodo_trabalhado_inicio": null
+              }
+            ],
+            "public.recebimento_item_volumes": [
+              {
+                "id": "00000000-0000-4000-8000-000000000014",
+                "qtd_prevista": 10,
+                "qtd_recebida": 10,
+                "volume_numero": 1,
+                "recebimento_item_id": "00000000-0000-4000-8000-000000000007"
+              }
+            ],
+            "public.recebimento_problemas_pendentes": [
+              {
+                "id": "6807e58c-06e9-4e3c-af2e-bfd01ad49373",
+                "descricao": "HOMOLOGACAO",
+                "resolvido": false,
+                "created_at": "2026-12-10T22:15:48.779566+00:00",
+                "resolvido_em": null,
+                "resolvido_por": null,
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              }
+            ],
+            "recebimento_integracoes_privado.entregas": [
+              {
+                "ator": "00000000-0000-4000-8000-000000000002",
+                "ordem": 1,
+                "estado": "pendente",
+                "destino": "sheets",
+                "payload": {
+                  "itens": []
+                },
+                "tentativa": null,
+                "transacao": "2282",
+                "referencia": null,
+                "atualizado_em": "2026-12-10T22:15:48.919283+00:00",
+                "finalizado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              },
+              {
+                "ator": "00000000-0000-4000-8000-000000000002",
+                "ordem": 2,
+                "estado": "pendente",
+                "destino": "vps",
+                "payload": {
+                  "finalizadoEm": "2026-12-09T21:00:00Z",
+                  "recebimentoId": "00000000-0000-4000-8000-000000000006"
+                },
+                "tentativa": null,
+                "transacao": "2282",
+                "referencia": null,
+                "atualizado_em": "2026-12-10T22:15:48.921439+00:00",
+                "finalizado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              },
+              {
+                "ator": "00000000-0000-4000-8000-000000000002",
+                "ordem": 3,
+                "estado": "pendente",
+                "destino": "calendar",
+                "payload": {
+                  "recebimentoId": "00000000-0000-4000-8000-000000000006"
+                },
+                "tentativa": null,
+                "transacao": "2282",
+                "referencia": null,
+                "atualizado_em": "2026-12-10T22:15:48.921505+00:00",
+                "finalizado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              }
+            ],
+            "recebimento_continuidade_privado.comandos": [
+              {
+                "id": "00000000-0000-4000-8000-000000000009",
+                "delta": 1,
+                "item_id": "00000000-0000-4000-8000-000000000007",
+                "aceito_em": "2026-12-09T20:59:59+00:00",
+                "resultado": {
+                  "volumes": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000000014",
+                      "qtd_prevista": 10,
+                      "qtd_recebida": 10,
+                      "volume_numero": 1
+                    }
+                  ],
+                  "item_status": "concluido",
+                  "item_total_previsto": 10,
+                  "item_total_recebido": 10
+                },
+                "contexto_id": "00000000-0000-4000-8000-000000000008",
+                "fingerprint": "f5e2d69916f85840d732078c5d2fd468",
+                "volume_numero": 1,
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              }
+            ],
+            "recebimento_continuidade_privado.auditoria": [
+              {
+                "id": "71564206-692a-43c4-a6ae-62b7ae6aa542",
+                "acao": "contexto_encerrado",
+                "criado_em": "2026-12-09T21:00:00+00:00",
+                "comando_id": null,
+                "contexto_id": "00000000-0000-4000-8000-000000000008"
+              },
+              {
+                "id": "9a60afe9-4e2b-4bd8-b3d6-d8fe64265ed0",
+                "acao": "delta_aceito",
+                "criado_em": "2026-12-09T20:59:59+00:00",
+                "comando_id": "00000000-0000-4000-8000-000000000009",
+                "contexto_id": "00000000-0000-4000-8000-000000000008"
+              }
+            ],
+            "recebimento_continuidade_privado.operacoes": [
+              {
+                "id": "00000000-0000-4000-8000-000000000008",
+                "epoch": 2,
+                "etapa": "conferencia_delta_normal",
+                "ator_id": "00000000-0000-4000-8000-000000000001",
+                "data_brt": "2026-12-09",
+                "hora_fim": "18:00:00",
+                "timezone": "America/Sao_Paulo",
+                "origem_id": "00000000-0000-4000-8000-000000000005",
+                "perfil_id": "00000000-0000-4000-8000-000000000004",
+                "sessao_id": "00000000-0000-4000-8000-000000000003",
+                "hora_inicio": "08:00:00",
+                "iniciado_em": "2026-12-09T20:59:59+00:00",
+                "origem_tipo": "perfil",
+                "revogado_em": null,
+                "auth_user_id": "00000000-0000-4000-8000-000000000002",
+                "encerrado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "inicio_comando_id": "00000000-0000-4000-8000-000000000009"
+              }
+            ],
+            "recebimento_fronteira_privado.finalizacoes": [
+              {
+                "pai": {
+                  "id": "00000000-0000-4000-8000-000000000006",
+                  "obs": null,
+                  "status": "fechado",
+                  "data_fim": "2026-12-09T21:00:00+00:00",
+                  "motorista": null,
+                  "created_at": "2026-12-10T22:15:46.702476+00:00",
+                  "criado_por": "00000000-0000-4000-8000-000000000090",
+                  "data_inicio": "2026-12-10T22:15:46.702476+00:00",
+                  "periodo_fim": "2026-12-09",
+                  "timer_rodando": false,
+                  "periodo_inicio": "2026-12-09",
+                  "quantos_chapas": null,
+                  "tempo_manual_fim": null,
+                  "timer_ultima_acao": "2026-12-09T21:00:00+00:00",
+                  "numero_recebimento": 1,
+                  "tempo_manual_inicio": null,
+                  "tempo_correcao_manual": false,
+                  "timer_segundos_totais": 120,
+                  "ultima_atividade_conferencia": "2026-12-09T20:59:59+00:00"
+                },
+                "ator": "00000000-0000-4000-8000-000000000001",
+                "sessao": "00000000-0000-4000-8000-000000000003",
+                "payload": {
+                  "manual": false,
+                  "duracao": 120,
+                  "data_fim": "2026-12-09T21:00:00+00:00",
+                  "problema": "HOMOLOGACAO",
+                  "snapshot": {
+                    "os": [],
+                    "nfes": [
+                      {
+                        "nfe": {
+                          "numero_nf": null,
+                          "peso_total": null,
+                          "volumes_total": null
+                        }
+                      }
+                    ],
+                    "itens": [
+                      {
+                        "id": "00000000-0000-4000-8000-000000000007",
+                        "nfe_item_id": "00000000-0000-4000-8000-000000000013",
+                        "divergencia_tipo": null,
+                        "volumes_previstos_total": 10,
+                        "volumes_recebidos_total": 10
+                      }
+                    ],
+                    "links": [
+                      {
+                        "nfe": {
+                          "is_os": false,
+                          "numero_nf": null,
+                          "volumes_total": null,
+                          "nfe_assistencias": []
+                        },
+                        "nfe_id": "00000000-0000-4000-8000-000000000012"
+                      }
+                    ],
+                    "pausas": [
+                      {
+                        "id": "00000000-0000-4000-8000-000000000060",
+                        "status": "revisado",
+                        "decisao": "trabalhando",
+                        "fim_pausa": "2026-12-09T18:20:00+00:00",
+                        "created_at": "2026-12-10T22:15:47.165131+00:00",
+                        "updated_at": "2026-12-10T22:15:47.165131+00:00",
+                        "inicio_pausa": "2026-12-09T18:05:00+00:00",
+                        "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                        "ultima_atividade": "2026-12-09T18:00:00+00:00",
+                        "duracao_pausa_segundos": 900,
+                        "periodo_trabalhado_fim": null,
+                        "periodo_trabalhado_inicio": null
+                      }
+                    ],
+                    "totais": [
+                      {
+                        "volumes_recebidos_total": 10
+                      }
+                    ],
+                    "volumes": [
+                      {
+                        "id": "00000000-0000-4000-8000-000000000014",
+                        "qtd_prevista": 10,
+                        "qtd_recebida": 10,
+                        "volume_numero": 1,
+                        "recebimento_item_id": "00000000-0000-4000-8000-000000000007"
+                      }
+                    ],
+                    "aprendizado": [
+                      {
+                        "nfe_itens": {
+                          "codigo_produto": "00042"
+                        },
+                        "nfe_item_id": "00000000-0000-4000-8000-000000000013",
+                        "nivel_final": null,
+                        "corredor_final": null,
+                        "prateleira_final": null,
+                        "volumes_por_item": 1
+                      }
+                    ],
+                    "recebimento": [
+                      {
+                        "status": "aberto",
+                        "data_inicio": "2026-12-10T22:15:46.702476+00:00",
+                        "timer_rodando": true,
+                        "timer_ultima_acao": "2026-12-09T20:59:59+00:00",
+                        "timer_segundos_totais": 0,
+                        "ultima_atividade_conferencia": "2026-12-09T20:59:59+00:00"
+                      }
+                    ],
+                    "divergencias": [],
+                    "mapeamento_os": [],
+                    "classificacao_sku": [],
+                    "classificacao_itens": [
+                      {
+                        "id": "00000000-0000-4000-8000-000000000013",
+                        "nfe_id": "00000000-0000-4000-8000-000000000012",
+                        "descricao": "PRODUTO",
+                        "quantidade": null,
+                        "codigo_produto": "00042"
+                      }
+                    ],
+                    "codigos_divergencias": []
+                  },
+                  "manual_fim": null,
+                  "integracoes": {
+                    "vps": {
+                      "finalizadoEm": "2026-12-09T21:00:00Z",
+                      "recebimentoId": "00000000-0000-4000-8000-000000000006"
+                    },
+                    "sheets": {
+                      "itens": []
+                    },
+                    "calendar": {
+                      "recebimentoId": "00000000-0000-4000-8000-000000000006"
+                    }
+                  },
+                  "manual_inicio": null
+                },
+                "auth_user": "00000000-0000-4000-8000-000000000002",
+                "resultado": {
+                  "status": "fechado"
+                },
+                "recebimento": "00000000-0000-4000-8000-000000000006",
+                "confirmado_em": "2026-12-10T22:15:48.95725+00:00",
+                "contexto_original": {
+                  "id": "00000000-0000-4000-8000-000000000008",
+                  "epoch": 2,
+                  "etapa": "conferencia_delta_normal",
+                  "ator_id": "00000000-0000-4000-8000-000000000001",
+                  "data_brt": "2026-12-09",
+                  "hora_fim": "18:00:00",
+                  "timezone": "America/Sao_Paulo",
+                  "origem_id": "00000000-0000-4000-8000-000000000005",
+                  "perfil_id": "00000000-0000-4000-8000-000000000004",
+                  "sessao_id": "00000000-0000-4000-8000-000000000003",
+                  "hora_inicio": "08:00:00",
+                  "iniciado_em": "2026-12-09T20:59:59+00:00",
+                  "origem_tipo": "perfil",
+                  "revogado_em": null,
+                  "auth_user_id": "00000000-0000-4000-8000-000000000002",
+                  "encerrado_em": null,
+                  "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                  "inicio_comando_id": "00000000-0000-4000-8000-000000000009"
+                }
+              }
+            ],
+            "recebimento_fronteira_privado.finalizacoes_tx": []
+          }
+        },
+        {
+          "name": "missing_effect",
+          "passed": true,
+          "result": {
+            "exit": 3,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n{\"status\": \"preparado\"}\n",
+            "stderr": "ERROR:  finalizacao_sem_cadeia_completa\nCONTEXT:  PL/pgSQL function recebimento_fronteira_privado.validar_finalizacao() line 9 at RAISE\nSQL statement \"SELECT recebimento_fronteira_privado.validar_finalizacao()\"\nPL/pgSQL function recebimento_fronteira_privado.finalizacao_commit() line 4 at PERFORM\n"
+          }
+        },
+        {
+          "name": "expired_commit",
+          "passed": true,
+          "result": {
+            "exit": 3,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n{\"status\": \"fechado\", \"efeito_novo\": true}\n",
+            "stderr": "ERROR:  sessao_nao_confirmada\nCONTEXT:  PL/pgSQL function recebimento_fronteira_privado.inicio_permitido() line 35 at RAISE\nPL/pgSQL function recebimento_fronteira_privado.identidade_finalizacao() line 5 at assignment\nPL/pgSQL function recebimento_fronteira_privado.validar_finalizacao() line 6 at assignment\nSQL statement \"SELECT recebimento_fronteira_privado.validar_finalizacao()\"\nPL/pgSQL function recebimento_fronteira_privado.finalizacao_commit() line 4 at PERFORM\n"
+          }
+        },
+        {
+          "name": "null_parent",
+          "passed": true,
+          "result": {
+            "exit": 3,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n",
+            "stderr": "ERROR:  Fechamento local não persistido\nCONTEXT:  PL/pgSQL function public.fechar_recebimento_com_pendencia(uuid,timestamp with time zone,integer,boolean,timestamp with time zone,timestamp with time zone,text) line 27 at RAISE\nPL/pgSQL function public.finalizar_recebimento_local_validado(uuid,timestamp with time zone,integer,boolean,timestamp with time zone,timestamp with time zone,text,jsonb) line 183 at assignment\nPL/pgSQL function public.finalizar_recebimento_com_integracoes(uuid,timestamp with time zone,integer,boolean,timestamp with time zone,timestamp with time zone,text,jsonb,jsonb) line 4 at assignment\nPL/pgSQL function public.finalizar_recebimento_com_continuidade(uuid,timestamp with time zone,integer,boolean,timestamp with time zone,timestamp with time zone,text,jsonb,jsonb) line 8 at assignment\n"
+          }
+        },
+        {
+          "name": "two_finalizers",
+          "passed": true,
+          "blockingSamples": [
+            [
+              {
+                "app": "fin_A",
+                "pid": 8669,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "app": "fin_B",
+                "pid": 8691,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  8669
+                ]
+              }
+            ],
+            [
+              {
+                "app": "fin_A",
+                "pid": 8669,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "app": "fin_B",
+                "pid": 8691,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  8669
+                ]
+              }
+            ],
+            [
+              {
+                "app": "fin_A",
+                "pid": 8669,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "app": "fin_B",
+                "pid": 8691,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  8669
+                ]
+              }
+            ]
+          ],
+          "A": {
+            "exit": 0,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n{\"status\": \"fechado\", \"efeito_novo\": true}\n",
+            "stderr": ""
+          },
+          "B": {
+            "exit": 0,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n{\"status\": \"fechado\", \"efeito_novo\": false}\n",
+            "stderr": ""
+          },
+          "state": {
+            "public.matic_sku": [
+              {
+                "ativo": true,
+                "ref_meia": "42",
+                "descricao": "",
+                "created_at": "2026-12-10T22:16:09.923718+00:00",
+                "updated_at": "2026-12-10T22:16:10.116836+00:00",
+                "ref_inteira": null,
+                "codigo_produto": "42",
+                "nivel_sugerido": null,
+                "volumes_por_item": 1,
+                "corredor_sugerido": null,
+                "prateleira_sugerida": null
+              }
+            ],
+            "public.recebimentos": [
+              {
+                "id": "00000000-0000-4000-8000-000000000006",
+                "obs": null,
+                "status": "fechado",
+                "data_fim": "2026-12-09T21:00:00+00:00",
+                "motorista": null,
+                "created_at": "2026-12-10T22:16:07.722448+00:00",
+                "criado_por": "00000000-0000-4000-8000-000000000090",
+                "data_inicio": "2026-12-10T22:16:07.722448+00:00",
+                "periodo_fim": "2026-12-09",
+                "timer_rodando": false,
+                "periodo_inicio": "2026-12-09",
+                "quantos_chapas": null,
+                "tempo_manual_fim": null,
+                "timer_ultima_acao": "2026-12-09T21:00:00+00:00",
+                "numero_recebimento": 1,
+                "tempo_manual_inicio": null,
+                "tempo_correcao_manual": false,
+                "timer_segundos_totais": 120,
+                "ultima_atividade_conferencia": "2026-12-09T20:59:59+00:00"
+              }
+            ],
+            "public.recebimento_itens": [
+              {
+                "id": "00000000-0000-4000-8000-000000000007",
+                "created_at": "2026-12-10T22:16:07.730187+00:00",
+                "nfe_item_id": "00000000-0000-4000-8000-000000000013",
+                "nivel_final": null,
+                "refs_display": null,
+                "corredor_final": null,
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "avaria_foto_url": null,
+                "divergencia_obs": null,
+                "divergencia_tipo": null,
+                "prateleira_final": null,
+                "volumes_por_item": 1,
+                "volumes_previstos_total": 10,
+                "volumes_recebidos_total": 10
+              }
+            ],
+            "public.recebimento_pausas": [
+              {
+                "id": "00000000-0000-4000-8000-000000000060",
+                "status": "revisado",
+                "decisao": "trabalhando",
+                "fim_pausa": "2026-12-09T18:20:00+00:00",
+                "created_at": "2026-12-10T22:16:08.04505+00:00",
+                "updated_at": "2026-12-10T22:16:08.04505+00:00",
+                "inicio_pausa": "2026-12-09T18:05:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "ultima_atividade": "2026-12-09T18:00:00+00:00",
+                "duracao_pausa_segundos": 900,
+                "periodo_trabalhado_fim": null,
+                "periodo_trabalhado_inicio": null
+              }
+            ],
+            "public.recebimento_item_volumes": [
+              {
+                "id": "00000000-0000-4000-8000-000000000014",
+                "qtd_prevista": 10,
+                "qtd_recebida": 10,
+                "volume_numero": 1,
+                "recebimento_item_id": "00000000-0000-4000-8000-000000000007"
+              }
+            ],
+            "public.recebimento_problemas_pendentes": [
+              {
+                "id": "8386c00b-8de4-44ce-b9a1-f7e236e78459",
+                "descricao": "HOMOLOGACAO",
+                "resolvido": false,
+                "created_at": "2026-12-10T22:16:09.923718+00:00",
+                "resolvido_em": null,
+                "resolvido_por": null,
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              }
+            ],
+            "recebimento_integracoes_privado.entregas": [
+              {
+                "ator": "00000000-0000-4000-8000-000000000002",
+                "ordem": 1,
+                "estado": "pendente",
+                "destino": "sheets",
+                "payload": {
+                  "itens": []
+                },
+                "tentativa": null,
+                "transacao": "2947",
+                "referencia": null,
+                "atualizado_em": "2026-12-10T22:16:10.162778+00:00",
+                "finalizado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              },
+              {
+                "ator": "00000000-0000-4000-8000-000000000002",
+                "ordem": 2,
+                "estado": "pendente",
+                "destino": "vps",
+                "payload": {
+                  "finalizadoEm": "2026-12-09T21:00:00Z",
+                  "recebimentoId": "00000000-0000-4000-8000-000000000006"
+                },
+                "tentativa": null,
+                "transacao": "2947",
+                "referencia": null,
+                "atualizado_em": "2026-12-10T22:16:10.163893+00:00",
+                "finalizado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              },
+              {
+                "ator": "00000000-0000-4000-8000-000000000002",
+                "ordem": 3,
+                "estado": "pendente",
+                "destino": "calendar",
+                "payload": {
+                  "recebimentoId": "00000000-0000-4000-8000-000000000006"
+                },
+                "tentativa": null,
+                "transacao": "2947",
+                "referencia": null,
+                "atualizado_em": "2026-12-10T22:16:10.163923+00:00",
+                "finalizado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              }
+            ],
+            "recebimento_continuidade_privado.comandos": [
+              {
+                "id": "00000000-0000-4000-8000-000000000009",
+                "delta": 1,
+                "item_id": "00000000-0000-4000-8000-000000000007",
+                "aceito_em": "2026-12-09T20:59:59+00:00",
+                "resultado": {
+                  "volumes": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000000014",
+                      "qtd_prevista": 10,
+                      "qtd_recebida": 10,
+                      "volume_numero": 1
+                    }
+                  ],
+                  "item_status": "concluido",
+                  "item_total_previsto": 10,
+                  "item_total_recebido": 10
+                },
+                "contexto_id": "00000000-0000-4000-8000-000000000008",
+                "fingerprint": "f5e2d69916f85840d732078c5d2fd468",
+                "volume_numero": 1,
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              }
+            ],
+            "recebimento_continuidade_privado.auditoria": [
+              {
+                "id": "b993fa64-01c7-43a6-a8bd-ee379b410481",
+                "acao": "contexto_encerrado",
+                "criado_em": "2026-12-09T21:00:00+00:00",
+                "comando_id": null,
+                "contexto_id": "00000000-0000-4000-8000-000000000008"
+              },
+              {
+                "id": "f4fe0b2b-0b52-4332-99a7-5378f76f5dcb",
+                "acao": "delta_aceito",
+                "criado_em": "2026-12-09T20:59:59+00:00",
+                "comando_id": "00000000-0000-4000-8000-000000000009",
+                "contexto_id": "00000000-0000-4000-8000-000000000008"
+              }
+            ],
+            "recebimento_continuidade_privado.operacoes": [
+              {
+                "id": "00000000-0000-4000-8000-000000000008",
+                "epoch": 2,
+                "etapa": "conferencia_delta_normal",
+                "ator_id": "00000000-0000-4000-8000-000000000001",
+                "data_brt": "2026-12-09",
+                "hora_fim": "18:00:00",
+                "timezone": "America/Sao_Paulo",
+                "origem_id": "00000000-0000-4000-8000-000000000005",
+                "perfil_id": "00000000-0000-4000-8000-000000000004",
+                "sessao_id": "00000000-0000-4000-8000-000000000003",
+                "hora_inicio": "08:00:00",
+                "iniciado_em": "2026-12-09T20:59:59+00:00",
+                "origem_tipo": "perfil",
+                "revogado_em": null,
+                "auth_user_id": "00000000-0000-4000-8000-000000000002",
+                "encerrado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "inicio_comando_id": "00000000-0000-4000-8000-000000000009"
+              }
+            ],
+            "recebimento_fronteira_privado.finalizacoes": [
+              {
+                "pai": {
+                  "id": "00000000-0000-4000-8000-000000000006",
+                  "obs": null,
+                  "status": "fechado",
+                  "data_fim": "2026-12-09T21:00:00+00:00",
+                  "motorista": null,
+                  "created_at": "2026-12-10T22:16:07.722448+00:00",
+                  "criado_por": "00000000-0000-4000-8000-000000000090",
+                  "data_inicio": "2026-12-10T22:16:07.722448+00:00",
+                  "periodo_fim": "2026-12-09",
+                  "timer_rodando": false,
+                  "periodo_inicio": "2026-12-09",
+                  "quantos_chapas": null,
+                  "tempo_manual_fim": null,
+                  "timer_ultima_acao": "2026-12-09T21:00:00+00:00",
+                  "numero_recebimento": 1,
+                  "tempo_manual_inicio": null,
+                  "tempo_correcao_manual": false,
+                  "timer_segundos_totais": 120,
+                  "ultima_atividade_conferencia": "2026-12-09T20:59:59+00:00"
+                },
+                "ator": "00000000-0000-4000-8000-000000000001",
+                "sessao": "00000000-0000-4000-8000-000000000003",
+                "payload": {
+                  "manual": false,
+                  "duracao": 120,
+                  "data_fim": "2026-12-09T21:00:00+00:00",
+                  "problema": "HOMOLOGACAO",
+                  "snapshot": {
+                    "os": [],
+                    "nfes": [
+                      {
+                        "nfe": {
+                          "numero_nf": null,
+                          "peso_total": null,
+                          "volumes_total": null
+                        }
+                      }
+                    ],
+                    "itens": [
+                      {
+                        "id": "00000000-0000-4000-8000-000000000007",
+                        "nfe_item_id": "00000000-0000-4000-8000-000000000013",
+                        "divergencia_tipo": null,
+                        "volumes_previstos_total": 10,
+                        "volumes_recebidos_total": 10
+                      }
+                    ],
+                    "links": [
+                      {
+                        "nfe": {
+                          "is_os": false,
+                          "numero_nf": null,
+                          "volumes_total": null,
+                          "nfe_assistencias": []
+                        },
+                        "nfe_id": "00000000-0000-4000-8000-000000000012"
+                      }
+                    ],
+                    "pausas": [
+                      {
+                        "id": "00000000-0000-4000-8000-000000000060",
+                        "status": "revisado",
+                        "decisao": "trabalhando",
+                        "fim_pausa": "2026-12-09T18:20:00+00:00",
+                        "created_at": "2026-12-10T22:16:08.04505+00:00",
+                        "updated_at": "2026-12-10T22:16:08.04505+00:00",
+                        "inicio_pausa": "2026-12-09T18:05:00+00:00",
+                        "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                        "ultima_atividade": "2026-12-09T18:00:00+00:00",
+                        "duracao_pausa_segundos": 900,
+                        "periodo_trabalhado_fim": null,
+                        "periodo_trabalhado_inicio": null
+                      }
+                    ],
+                    "totais": [
+                      {
+                        "volumes_recebidos_total": 10
+                      }
+                    ],
+                    "volumes": [
+                      {
+                        "id": "00000000-0000-4000-8000-000000000014",
+                        "qtd_prevista": 10,
+                        "qtd_recebida": 10,
+                        "volume_numero": 1,
+                        "recebimento_item_id": "00000000-0000-4000-8000-000000000007"
+                      }
+                    ],
+                    "aprendizado": [
+                      {
+                        "nfe_itens": {
+                          "codigo_produto": "00042"
+                        },
+                        "nfe_item_id": "00000000-0000-4000-8000-000000000013",
+                        "nivel_final": null,
+                        "corredor_final": null,
+                        "prateleira_final": null,
+                        "volumes_por_item": 1
+                      }
+                    ],
+                    "recebimento": [
+                      {
+                        "status": "aberto",
+                        "data_inicio": "2026-12-10T22:16:07.722448+00:00",
+                        "timer_rodando": true,
+                        "timer_ultima_acao": "2026-12-09T20:59:59+00:00",
+                        "timer_segundos_totais": 0,
+                        "ultima_atividade_conferencia": "2026-12-09T20:59:59+00:00"
+                      }
+                    ],
+                    "divergencias": [],
+                    "mapeamento_os": [],
+                    "classificacao_sku": [],
+                    "classificacao_itens": [
+                      {
+                        "id": "00000000-0000-4000-8000-000000000013",
+                        "nfe_id": "00000000-0000-4000-8000-000000000012",
+                        "descricao": "PRODUTO",
+                        "quantidade": null,
+                        "codigo_produto": "00042"
+                      }
+                    ],
+                    "codigos_divergencias": []
+                  },
+                  "manual_fim": null,
+                  "integracoes": {
+                    "vps": {
+                      "finalizadoEm": "2026-12-09T21:00:00Z",
+                      "recebimentoId": "00000000-0000-4000-8000-000000000006"
+                    },
+                    "sheets": {
+                      "itens": []
+                    },
+                    "calendar": {
+                      "recebimentoId": "00000000-0000-4000-8000-000000000006"
+                    }
+                  },
+                  "manual_inicio": null
+                },
+                "auth_user": "00000000-0000-4000-8000-000000000002",
+                "resultado": {
+                  "status": "fechado"
+                },
+                "recebimento": "00000000-0000-4000-8000-000000000006",
+                "confirmado_em": "2026-12-10T22:16:10.247562+00:00",
+                "contexto_original": {
+                  "id": "00000000-0000-4000-8000-000000000008",
+                  "epoch": 2,
+                  "etapa": "conferencia_delta_normal",
+                  "ator_id": "00000000-0000-4000-8000-000000000001",
+                  "data_brt": "2026-12-09",
+                  "hora_fim": "18:00:00",
+                  "timezone": "America/Sao_Paulo",
+                  "origem_id": "00000000-0000-4000-8000-000000000005",
+                  "perfil_id": "00000000-0000-4000-8000-000000000004",
+                  "sessao_id": "00000000-0000-4000-8000-000000000003",
+                  "hora_inicio": "08:00:00",
+                  "iniciado_em": "2026-12-09T20:59:59+00:00",
+                  "origem_tipo": "perfil",
+                  "revogado_em": null,
+                  "auth_user_id": "00000000-0000-4000-8000-000000000002",
+                  "encerrado_em": null,
+                  "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                  "inicio_comando_id": "00000000-0000-4000-8000-000000000009"
+                }
+              }
+            ],
+            "recebimento_fronteira_privado.finalizacoes_tx": []
+          }
+        },
+        {
+          "name": "late_delta",
+          "passed": true,
+          "blockingSamples": [
+            [
+              {
+                "app": "fin_A",
+                "pid": 8786,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "app": "fin_B",
+                "pid": 8816,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  8786
+                ]
+              }
+            ],
+            [
+              {
+                "app": "fin_A",
+                "pid": 8786,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "app": "fin_B",
+                "pid": 8816,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  8786
+                ]
+              }
+            ],
+            [
+              {
+                "app": "fin_A",
+                "pid": 8786,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              },
+              {
+                "app": "fin_B",
+                "pid": 8816,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  8786
+                ]
+              }
+            ]
+          ],
+          "A": {
+            "exit": 0,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n{\"status\": \"fechado\", \"efeito_novo\": true}\n",
+            "stderr": ""
+          },
+          "B": {
+            "exit": 3,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n",
+            "stderr": "ERROR:  recebimento_nao_aberto\nCONTEXT:  PL/pgSQL function recebimento_fronteira_privado.preparar_delta(uuid,uuid,uuid,uuid,integer,integer) line 10 at RAISE\nSQL statement \"SELECT recebimento_fronteira_privado.preparar_delta(p_contexto,p_comando,p_recebimento,p_item,p_volume,p_delta)\"\nPL/pgSQL function public.conferir_delta_recebimento_com_continuidade(uuid,uuid,uuid,uuid,integer,integer) line 19 at PERFORM\n"
+          },
+          "state": {
+            "public.matic_sku": [
+              {
+                "ativo": true,
+                "ref_meia": "42",
+                "descricao": "",
+                "created_at": "2026-12-10T22:16:16.953126+00:00",
+                "updated_at": "2026-12-10T22:16:17.191106+00:00",
+                "ref_inteira": null,
+                "codigo_produto": "42",
+                "nivel_sugerido": null,
+                "volumes_por_item": 1,
+                "corredor_sugerido": null,
+                "prateleira_sugerida": null
+              }
+            ],
+            "public.recebimentos": [
+              {
+                "id": "00000000-0000-4000-8000-000000000006",
+                "obs": null,
+                "status": "fechado",
+                "data_fim": "2026-12-09T21:00:00+00:00",
+                "motorista": null,
+                "created_at": "2026-12-10T22:16:14.407916+00:00",
+                "criado_por": "00000000-0000-4000-8000-000000000090",
+                "data_inicio": "2026-12-10T22:16:14.407916+00:00",
+                "periodo_fim": "2026-12-09",
+                "timer_rodando": false,
+                "periodo_inicio": "2026-12-09",
+                "quantos_chapas": null,
+                "tempo_manual_fim": null,
+                "timer_ultima_acao": "2026-12-09T21:00:00+00:00",
+                "numero_recebimento": 1,
+                "tempo_manual_inicio": null,
+                "tempo_correcao_manual": false,
+                "timer_segundos_totais": 120,
+                "ultima_atividade_conferencia": "2026-12-09T20:59:59+00:00"
+              }
+            ],
+            "public.recebimento_itens": [
+              {
+                "id": "00000000-0000-4000-8000-000000000007",
+                "created_at": "2026-12-10T22:16:14.416981+00:00",
+                "nfe_item_id": "00000000-0000-4000-8000-000000000013",
+                "nivel_final": null,
+                "refs_display": null,
+                "corredor_final": null,
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "avaria_foto_url": null,
+                "divergencia_obs": null,
+                "divergencia_tipo": null,
+                "prateleira_final": null,
+                "volumes_por_item": 1,
+                "volumes_previstos_total": 10,
+                "volumes_recebidos_total": 10
+              }
+            ],
+            "public.recebimento_pausas": [
+              {
+                "id": "00000000-0000-4000-8000-000000000060",
+                "status": "revisado",
+                "decisao": "trabalhando",
+                "fim_pausa": "2026-12-09T18:20:00+00:00",
+                "created_at": "2026-12-10T22:16:14.983293+00:00",
+                "updated_at": "2026-12-10T22:16:14.983293+00:00",
+                "inicio_pausa": "2026-12-09T18:05:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "ultima_atividade": "2026-12-09T18:00:00+00:00",
+                "duracao_pausa_segundos": 900,
+                "periodo_trabalhado_fim": null,
+                "periodo_trabalhado_inicio": null
+              }
+            ],
+            "public.recebimento_item_volumes": [
+              {
+                "id": "00000000-0000-4000-8000-000000000014",
+                "qtd_prevista": 10,
+                "qtd_recebida": 10,
+                "volume_numero": 1,
+                "recebimento_item_id": "00000000-0000-4000-8000-000000000007"
+              }
+            ],
+            "public.recebimento_problemas_pendentes": [
+              {
+                "id": "1ae56cb8-00bc-4c56-8a94-27a62423ca46",
+                "descricao": "HOMOLOGACAO",
+                "resolvido": false,
+                "created_at": "2026-12-10T22:16:16.953126+00:00",
+                "resolvido_em": null,
+                "resolvido_por": null,
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              }
+            ],
+            "recebimento_integracoes_privado.entregas": [
+              {
+                "ator": "00000000-0000-4000-8000-000000000002",
+                "ordem": 1,
+                "estado": "pendente",
+                "destino": "sheets",
+                "payload": {
+                  "itens": []
+                },
+                "tentativa": null,
+                "transacao": "3117",
+                "referencia": null,
+                "atualizado_em": "2026-12-10T22:16:17.240389+00:00",
+                "finalizado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              },
+              {
+                "ator": "00000000-0000-4000-8000-000000000002",
+                "ordem": 2,
+                "estado": "pendente",
+                "destino": "vps",
+                "payload": {
+                  "finalizadoEm": "2026-12-09T21:00:00Z",
+                  "recebimentoId": "00000000-0000-4000-8000-000000000006"
+                },
+                "tentativa": null,
+                "transacao": "3117",
+                "referencia": null,
+                "atualizado_em": "2026-12-10T22:16:17.245268+00:00",
+                "finalizado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              },
+              {
+                "ator": "00000000-0000-4000-8000-000000000002",
+                "ordem": 3,
+                "estado": "pendente",
+                "destino": "calendar",
+                "payload": {
+                  "recebimentoId": "00000000-0000-4000-8000-000000000006"
+                },
+                "tentativa": null,
+                "transacao": "3117",
+                "referencia": null,
+                "atualizado_em": "2026-12-10T22:16:17.245367+00:00",
+                "finalizado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              }
+            ],
+            "recebimento_continuidade_privado.comandos": [
+              {
+                "id": "00000000-0000-4000-8000-000000000009",
+                "delta": 1,
+                "item_id": "00000000-0000-4000-8000-000000000007",
+                "aceito_em": "2026-12-09T20:59:59+00:00",
+                "resultado": {
+                  "volumes": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000000014",
+                      "qtd_prevista": 10,
+                      "qtd_recebida": 10,
+                      "volume_numero": 1
+                    }
+                  ],
+                  "item_status": "concluido",
+                  "item_total_previsto": 10,
+                  "item_total_recebido": 10
+                },
+                "contexto_id": "00000000-0000-4000-8000-000000000008",
+                "fingerprint": "f5e2d69916f85840d732078c5d2fd468",
+                "volume_numero": 1,
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              }
+            ],
+            "recebimento_continuidade_privado.auditoria": [
+              {
+                "id": "9e281f14-c7e6-496e-a3bc-5f7fe4a07445",
+                "acao": "contexto_encerrado",
+                "criado_em": "2026-12-09T21:00:00+00:00",
+                "comando_id": null,
+                "contexto_id": "00000000-0000-4000-8000-000000000008"
+              },
+              {
+                "id": "bc5901d2-3351-49a6-8f9d-ed9c0f589dfb",
+                "acao": "delta_aceito",
+                "criado_em": "2026-12-09T20:59:59+00:00",
+                "comando_id": "00000000-0000-4000-8000-000000000009",
+                "contexto_id": "00000000-0000-4000-8000-000000000008"
+              }
+            ],
+            "recebimento_continuidade_privado.operacoes": [
+              {
+                "id": "00000000-0000-4000-8000-000000000008",
+                "epoch": 2,
+                "etapa": "conferencia_delta_normal",
+                "ator_id": "00000000-0000-4000-8000-000000000001",
+                "data_brt": "2026-12-09",
+                "hora_fim": "18:00:00",
+                "timezone": "America/Sao_Paulo",
+                "origem_id": "00000000-0000-4000-8000-000000000005",
+                "perfil_id": "00000000-0000-4000-8000-000000000004",
+                "sessao_id": "00000000-0000-4000-8000-000000000003",
+                "hora_inicio": "08:00:00",
+                "iniciado_em": "2026-12-09T20:59:59+00:00",
+                "origem_tipo": "perfil",
+                "revogado_em": null,
+                "auth_user_id": "00000000-0000-4000-8000-000000000002",
+                "encerrado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "inicio_comando_id": "00000000-0000-4000-8000-000000000009"
+              }
+            ],
+            "recebimento_fronteira_privado.finalizacoes": [
+              {
+                "pai": {
+                  "id": "00000000-0000-4000-8000-000000000006",
+                  "obs": null,
+                  "status": "fechado",
+                  "data_fim": "2026-12-09T21:00:00+00:00",
+                  "motorista": null,
+                  "created_at": "2026-12-10T22:16:14.407916+00:00",
+                  "criado_por": "00000000-0000-4000-8000-000000000090",
+                  "data_inicio": "2026-12-10T22:16:14.407916+00:00",
+                  "periodo_fim": "2026-12-09",
+                  "timer_rodando": false,
+                  "periodo_inicio": "2026-12-09",
+                  "quantos_chapas": null,
+                  "tempo_manual_fim": null,
+                  "timer_ultima_acao": "2026-12-09T21:00:00+00:00",
+                  "numero_recebimento": 1,
+                  "tempo_manual_inicio": null,
+                  "tempo_correcao_manual": false,
+                  "timer_segundos_totais": 120,
+                  "ultima_atividade_conferencia": "2026-12-09T20:59:59+00:00"
+                },
+                "ator": "00000000-0000-4000-8000-000000000001",
+                "sessao": "00000000-0000-4000-8000-000000000003",
+                "payload": {
+                  "manual": false,
+                  "duracao": 120,
+                  "data_fim": "2026-12-09T21:00:00+00:00",
+                  "problema": "HOMOLOGACAO",
+                  "snapshot": {
+                    "os": [],
+                    "nfes": [
+                      {
+                        "nfe": {
+                          "numero_nf": null,
+                          "peso_total": null,
+                          "volumes_total": null
+                        }
+                      }
+                    ],
+                    "itens": [
+                      {
+                        "id": "00000000-0000-4000-8000-000000000007",
+                        "nfe_item_id": "00000000-0000-4000-8000-000000000013",
+                        "divergencia_tipo": null,
+                        "volumes_previstos_total": 10,
+                        "volumes_recebidos_total": 10
+                      }
+                    ],
+                    "links": [
+                      {
+                        "nfe": {
+                          "is_os": false,
+                          "numero_nf": null,
+                          "volumes_total": null,
+                          "nfe_assistencias": []
+                        },
+                        "nfe_id": "00000000-0000-4000-8000-000000000012"
+                      }
+                    ],
+                    "pausas": [
+                      {
+                        "id": "00000000-0000-4000-8000-000000000060",
+                        "status": "revisado",
+                        "decisao": "trabalhando",
+                        "fim_pausa": "2026-12-09T18:20:00+00:00",
+                        "created_at": "2026-12-10T22:16:14.983293+00:00",
+                        "updated_at": "2026-12-10T22:16:14.983293+00:00",
+                        "inicio_pausa": "2026-12-09T18:05:00+00:00",
+                        "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                        "ultima_atividade": "2026-12-09T18:00:00+00:00",
+                        "duracao_pausa_segundos": 900,
+                        "periodo_trabalhado_fim": null,
+                        "periodo_trabalhado_inicio": null
+                      }
+                    ],
+                    "totais": [
+                      {
+                        "volumes_recebidos_total": 10
+                      }
+                    ],
+                    "volumes": [
+                      {
+                        "id": "00000000-0000-4000-8000-000000000014",
+                        "qtd_prevista": 10,
+                        "qtd_recebida": 10,
+                        "volume_numero": 1,
+                        "recebimento_item_id": "00000000-0000-4000-8000-000000000007"
+                      }
+                    ],
+                    "aprendizado": [
+                      {
+                        "nfe_itens": {
+                          "codigo_produto": "00042"
+                        },
+                        "nfe_item_id": "00000000-0000-4000-8000-000000000013",
+                        "nivel_final": null,
+                        "corredor_final": null,
+                        "prateleira_final": null,
+                        "volumes_por_item": 1
+                      }
+                    ],
+                    "recebimento": [
+                      {
+                        "status": "aberto",
+                        "data_inicio": "2026-12-10T22:16:14.407916+00:00",
+                        "timer_rodando": true,
+                        "timer_ultima_acao": "2026-12-09T20:59:59+00:00",
+                        "timer_segundos_totais": 0,
+                        "ultima_atividade_conferencia": "2026-12-09T20:59:59+00:00"
+                      }
+                    ],
+                    "divergencias": [],
+                    "mapeamento_os": [],
+                    "classificacao_sku": [],
+                    "classificacao_itens": [
+                      {
+                        "id": "00000000-0000-4000-8000-000000000013",
+                        "nfe_id": "00000000-0000-4000-8000-000000000012",
+                        "descricao": "PRODUTO",
+                        "quantidade": null,
+                        "codigo_produto": "00042"
+                      }
+                    ],
+                    "codigos_divergencias": []
+                  },
+                  "manual_fim": null,
+                  "integracoes": {
+                    "vps": {
+                      "finalizadoEm": "2026-12-09T21:00:00Z",
+                      "recebimentoId": "00000000-0000-4000-8000-000000000006"
+                    },
+                    "sheets": {
+                      "itens": []
+                    },
+                    "calendar": {
+                      "recebimentoId": "00000000-0000-4000-8000-000000000006"
+                    }
+                  },
+                  "manual_inicio": null
+                },
+                "auth_user": "00000000-0000-4000-8000-000000000002",
+                "resultado": {
+                  "status": "fechado"
+                },
+                "recebimento": "00000000-0000-4000-8000-000000000006",
+                "confirmado_em": "2026-12-10T22:16:17.294903+00:00",
+                "contexto_original": {
+                  "id": "00000000-0000-4000-8000-000000000008",
+                  "epoch": 2,
+                  "etapa": "conferencia_delta_normal",
+                  "ator_id": "00000000-0000-4000-8000-000000000001",
+                  "data_brt": "2026-12-09",
+                  "hora_fim": "18:00:00",
+                  "timezone": "America/Sao_Paulo",
+                  "origem_id": "00000000-0000-4000-8000-000000000005",
+                  "perfil_id": "00000000-0000-4000-8000-000000000004",
+                  "sessao_id": "00000000-0000-4000-8000-000000000003",
+                  "hora_inicio": "08:00:00",
+                  "iniciado_em": "2026-12-09T20:59:59+00:00",
+                  "origem_tipo": "perfil",
+                  "revogado_em": null,
+                  "auth_user_id": "00000000-0000-4000-8000-000000000002",
+                  "encerrado_em": null,
+                  "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                  "inicio_comando_id": "00000000-0000-4000-8000-000000000009"
+                }
+              }
+            ],
+            "recebimento_fronteira_privado.finalizacoes_tx": []
+          }
+        },
+        {
+          "name": "admin_revoke",
+          "passed": true,
+          "blockingSamples": [
+            [
+              {
+                "app": "fin_B",
+                "pid": 8925,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  8905
+                ]
+              },
+              {
+                "app": "fin_A",
+                "pid": 8905,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              }
+            ],
+            [
+              {
+                "app": "fin_B",
+                "pid": 8925,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  8905
+                ]
+              },
+              {
+                "app": "fin_A",
+                "pid": 8905,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              }
+            ],
+            [
+              {
+                "app": "fin_B",
+                "pid": 8925,
+                "wait": "Lock",
+                "state": "active",
+                "blockers": [
+                  8905
+                ]
+              },
+              {
+                "app": "fin_A",
+                "pid": 8905,
+                "wait": "Client",
+                "state": "idle in transaction",
+                "blockers": []
+              }
+            ]
+          ],
+          "A": {
+            "exit": 0,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n{\"status\": \"fechado\", \"efeito_novo\": true}\n",
+            "stderr": ""
+          },
+          "B": {
+            "exit": 0,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n",
+            "stderr": ""
+          },
+          "state": {
+            "public.matic_sku": [
+              {
+                "ativo": true,
+                "ref_meia": "42",
+                "descricao": "",
+                "created_at": "2026-12-10T22:16:23.092008+00:00",
+                "updated_at": "2026-12-10T22:16:23.216376+00:00",
+                "ref_inteira": null,
+                "codigo_produto": "42",
+                "nivel_sugerido": null,
+                "volumes_por_item": 1,
+                "corredor_sugerido": null,
+                "prateleira_sugerida": null
+              }
+            ],
+            "public.recebimentos": [
+              {
+                "id": "00000000-0000-4000-8000-000000000006",
+                "obs": null,
+                "status": "fechado",
+                "data_fim": "2026-12-09T21:00:00+00:00",
+                "motorista": null,
+                "created_at": "2026-12-10T22:16:21.137187+00:00",
+                "criado_por": "00000000-0000-4000-8000-000000000090",
+                "data_inicio": "2026-12-10T22:16:21.137187+00:00",
+                "periodo_fim": "2026-12-09",
+                "timer_rodando": false,
+                "periodo_inicio": "2026-12-09",
+                "quantos_chapas": null,
+                "tempo_manual_fim": null,
+                "timer_ultima_acao": "2026-12-09T21:00:00+00:00",
+                "numero_recebimento": 1,
+                "tempo_manual_inicio": null,
+                "tempo_correcao_manual": false,
+                "timer_segundos_totais": 120,
+                "ultima_atividade_conferencia": "2026-12-09T20:59:59+00:00"
+              }
+            ],
+            "public.recebimento_itens": [
+              {
+                "id": "00000000-0000-4000-8000-000000000007",
+                "created_at": "2026-12-10T22:16:21.14932+00:00",
+                "nfe_item_id": "00000000-0000-4000-8000-000000000013",
+                "nivel_final": null,
+                "refs_display": null,
+                "corredor_final": null,
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "avaria_foto_url": null,
+                "divergencia_obs": null,
+                "divergencia_tipo": null,
+                "prateleira_final": null,
+                "volumes_por_item": 1,
+                "volumes_previstos_total": 10,
+                "volumes_recebidos_total": 10
+              }
+            ],
+            "public.recebimento_pausas": [
+              {
+                "id": "00000000-0000-4000-8000-000000000060",
+                "status": "revisado",
+                "decisao": "trabalhando",
+                "fim_pausa": "2026-12-09T18:20:00+00:00",
+                "created_at": "2026-12-10T22:16:21.460046+00:00",
+                "updated_at": "2026-12-10T22:16:21.460046+00:00",
+                "inicio_pausa": "2026-12-09T18:05:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "ultima_atividade": "2026-12-09T18:00:00+00:00",
+                "duracao_pausa_segundos": 900,
+                "periodo_trabalhado_fim": null,
+                "periodo_trabalhado_inicio": null
+              }
+            ],
+            "public.recebimento_item_volumes": [
+              {
+                "id": "00000000-0000-4000-8000-000000000014",
+                "qtd_prevista": 10,
+                "qtd_recebida": 10,
+                "volume_numero": 1,
+                "recebimento_item_id": "00000000-0000-4000-8000-000000000007"
+              }
+            ],
+            "public.recebimento_problemas_pendentes": [
+              {
+                "id": "525a2ae4-243f-4dc7-baf6-64508e613579",
+                "descricao": "HOMOLOGACAO",
+                "resolvido": false,
+                "created_at": "2026-12-10T22:16:23.092008+00:00",
+                "resolvido_em": null,
+                "resolvido_por": null,
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              }
+            ],
+            "recebimento_integracoes_privado.entregas": [
+              {
+                "ator": "00000000-0000-4000-8000-000000000002",
+                "ordem": 1,
+                "estado": "pendente",
+                "destino": "sheets",
+                "payload": {
+                  "itens": []
+                },
+                "tentativa": null,
+                "transacao": "3286",
+                "referencia": null,
+                "atualizado_em": "2026-12-10T22:16:23.241621+00:00",
+                "finalizado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              },
+              {
+                "ator": "00000000-0000-4000-8000-000000000002",
+                "ordem": 2,
+                "estado": "pendente",
+                "destino": "vps",
+                "payload": {
+                  "finalizadoEm": "2026-12-09T21:00:00Z",
+                  "recebimentoId": "00000000-0000-4000-8000-000000000006"
+                },
+                "tentativa": null,
+                "transacao": "3286",
+                "referencia": null,
+                "atualizado_em": "2026-12-10T22:16:23.242158+00:00",
+                "finalizado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              },
+              {
+                "ator": "00000000-0000-4000-8000-000000000002",
+                "ordem": 3,
+                "estado": "pendente",
+                "destino": "calendar",
+                "payload": {
+                  "recebimentoId": "00000000-0000-4000-8000-000000000006"
+                },
+                "tentativa": null,
+                "transacao": "3286",
+                "referencia": null,
+                "atualizado_em": "2026-12-10T22:16:23.242183+00:00",
+                "finalizado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              }
+            ],
+            "recebimento_continuidade_privado.comandos": [
+              {
+                "id": "00000000-0000-4000-8000-000000000009",
+                "delta": 1,
+                "item_id": "00000000-0000-4000-8000-000000000007",
+                "aceito_em": "2026-12-09T20:59:59+00:00",
+                "resultado": {
+                  "volumes": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000000014",
+                      "qtd_prevista": 10,
+                      "qtd_recebida": 10,
+                      "volume_numero": 1
+                    }
+                  ],
+                  "item_status": "concluido",
+                  "item_total_previsto": 10,
+                  "item_total_recebido": 10
+                },
+                "contexto_id": "00000000-0000-4000-8000-000000000008",
+                "fingerprint": "f5e2d69916f85840d732078c5d2fd468",
+                "volume_numero": 1,
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              }
+            ],
+            "recebimento_continuidade_privado.auditoria": [
+              {
+                "id": "1d7ede67-8403-46fa-92c9-30b4350bf516",
+                "acao": "contexto_encerrado",
+                "criado_em": "2026-12-09T21:00:00+00:00",
+                "comando_id": null,
+                "contexto_id": "00000000-0000-4000-8000-000000000008"
+              },
+              {
+                "id": "73e75db8-4389-4072-b2e6-11305410a5e5",
+                "acao": "delta_aceito",
+                "criado_em": "2026-12-09T20:59:59+00:00",
+                "comando_id": "00000000-0000-4000-8000-000000000009",
+                "contexto_id": "00000000-0000-4000-8000-000000000008"
+              }
+            ],
+            "recebimento_continuidade_privado.operacoes": [
+              {
+                "id": "00000000-0000-4000-8000-000000000008",
+                "epoch": 2,
+                "etapa": "conferencia_delta_normal",
+                "ator_id": "00000000-0000-4000-8000-000000000001",
+                "data_brt": "2026-12-09",
+                "hora_fim": "18:00:00",
+                "timezone": "America/Sao_Paulo",
+                "origem_id": "00000000-0000-4000-8000-000000000005",
+                "perfil_id": "00000000-0000-4000-8000-000000000004",
+                "sessao_id": "00000000-0000-4000-8000-000000000003",
+                "hora_inicio": "08:00:00",
+                "iniciado_em": "2026-12-09T20:59:59+00:00",
+                "origem_tipo": "perfil",
+                "revogado_em": null,
+                "auth_user_id": "00000000-0000-4000-8000-000000000002",
+                "encerrado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "inicio_comando_id": "00000000-0000-4000-8000-000000000009"
+              }
+            ],
+            "recebimento_fronteira_privado.finalizacoes": [
+              {
+                "pai": {
+                  "id": "00000000-0000-4000-8000-000000000006",
+                  "obs": null,
+                  "status": "fechado",
+                  "data_fim": "2026-12-09T21:00:00+00:00",
+                  "motorista": null,
+                  "created_at": "2026-12-10T22:16:21.137187+00:00",
+                  "criado_por": "00000000-0000-4000-8000-000000000090",
+                  "data_inicio": "2026-12-10T22:16:21.137187+00:00",
+                  "periodo_fim": "2026-12-09",
+                  "timer_rodando": false,
+                  "periodo_inicio": "2026-12-09",
+                  "quantos_chapas": null,
+                  "tempo_manual_fim": null,
+                  "timer_ultima_acao": "2026-12-09T21:00:00+00:00",
+                  "numero_recebimento": 1,
+                  "tempo_manual_inicio": null,
+                  "tempo_correcao_manual": false,
+                  "timer_segundos_totais": 120,
+                  "ultima_atividade_conferencia": "2026-12-09T20:59:59+00:00"
+                },
+                "ator": "00000000-0000-4000-8000-000000000001",
+                "sessao": "00000000-0000-4000-8000-000000000003",
+                "payload": {
+                  "manual": false,
+                  "duracao": 120,
+                  "data_fim": "2026-12-09T21:00:00+00:00",
+                  "problema": "HOMOLOGACAO",
+                  "snapshot": {
+                    "os": [],
+                    "nfes": [
+                      {
+                        "nfe": {
+                          "numero_nf": null,
+                          "peso_total": null,
+                          "volumes_total": null
+                        }
+                      }
+                    ],
+                    "itens": [
+                      {
+                        "id": "00000000-0000-4000-8000-000000000007",
+                        "nfe_item_id": "00000000-0000-4000-8000-000000000013",
+                        "divergencia_tipo": null,
+                        "volumes_previstos_total": 10,
+                        "volumes_recebidos_total": 10
+                      }
+                    ],
+                    "links": [
+                      {
+                        "nfe": {
+                          "is_os": false,
+                          "numero_nf": null,
+                          "volumes_total": null,
+                          "nfe_assistencias": []
+                        },
+                        "nfe_id": "00000000-0000-4000-8000-000000000012"
+                      }
+                    ],
+                    "pausas": [
+                      {
+                        "id": "00000000-0000-4000-8000-000000000060",
+                        "status": "revisado",
+                        "decisao": "trabalhando",
+                        "fim_pausa": "2026-12-09T18:20:00+00:00",
+                        "created_at": "2026-12-10T22:16:21.460046+00:00",
+                        "updated_at": "2026-12-10T22:16:21.460046+00:00",
+                        "inicio_pausa": "2026-12-09T18:05:00+00:00",
+                        "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                        "ultima_atividade": "2026-12-09T18:00:00+00:00",
+                        "duracao_pausa_segundos": 900,
+                        "periodo_trabalhado_fim": null,
+                        "periodo_trabalhado_inicio": null
+                      }
+                    ],
+                    "totais": [
+                      {
+                        "volumes_recebidos_total": 10
+                      }
+                    ],
+                    "volumes": [
+                      {
+                        "id": "00000000-0000-4000-8000-000000000014",
+                        "qtd_prevista": 10,
+                        "qtd_recebida": 10,
+                        "volume_numero": 1,
+                        "recebimento_item_id": "00000000-0000-4000-8000-000000000007"
+                      }
+                    ],
+                    "aprendizado": [
+                      {
+                        "nfe_itens": {
+                          "codigo_produto": "00042"
+                        },
+                        "nfe_item_id": "00000000-0000-4000-8000-000000000013",
+                        "nivel_final": null,
+                        "corredor_final": null,
+                        "prateleira_final": null,
+                        "volumes_por_item": 1
+                      }
+                    ],
+                    "recebimento": [
+                      {
+                        "status": "aberto",
+                        "data_inicio": "2026-12-10T22:16:21.137187+00:00",
+                        "timer_rodando": true,
+                        "timer_ultima_acao": "2026-12-09T20:59:59+00:00",
+                        "timer_segundos_totais": 0,
+                        "ultima_atividade_conferencia": "2026-12-09T20:59:59+00:00"
+                      }
+                    ],
+                    "divergencias": [],
+                    "mapeamento_os": [],
+                    "classificacao_sku": [],
+                    "classificacao_itens": [
+                      {
+                        "id": "00000000-0000-4000-8000-000000000013",
+                        "nfe_id": "00000000-0000-4000-8000-000000000012",
+                        "descricao": "PRODUTO",
+                        "quantidade": null,
+                        "codigo_produto": "00042"
+                      }
+                    ],
+                    "codigos_divergencias": []
+                  },
+                  "manual_fim": null,
+                  "integracoes": {
+                    "vps": {
+                      "finalizadoEm": "2026-12-09T21:00:00Z",
+                      "recebimentoId": "00000000-0000-4000-8000-000000000006"
+                    },
+                    "sheets": {
+                      "itens": []
+                    },
+                    "calendar": {
+                      "recebimentoId": "00000000-0000-4000-8000-000000000006"
+                    }
+                  },
+                  "manual_inicio": null
+                },
+                "auth_user": "00000000-0000-4000-8000-000000000002",
+                "resultado": {
+                  "status": "fechado"
+                },
+                "recebimento": "00000000-0000-4000-8000-000000000006",
+                "confirmado_em": "2026-12-10T22:16:23.282453+00:00",
+                "contexto_original": {
+                  "id": "00000000-0000-4000-8000-000000000008",
+                  "epoch": 2,
+                  "etapa": "conferencia_delta_normal",
+                  "ator_id": "00000000-0000-4000-8000-000000000001",
+                  "data_brt": "2026-12-09",
+                  "hora_fim": "18:00:00",
+                  "timezone": "America/Sao_Paulo",
+                  "origem_id": "00000000-0000-4000-8000-000000000005",
+                  "perfil_id": "00000000-0000-4000-8000-000000000004",
+                  "sessao_id": "00000000-0000-4000-8000-000000000003",
+                  "hora_inicio": "08:00:00",
+                  "iniciado_em": "2026-12-09T20:59:59+00:00",
+                  "origem_tipo": "perfil",
+                  "revogado_em": null,
+                  "auth_user_id": "00000000-0000-4000-8000-000000000002",
+                  "encerrado_em": null,
+                  "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                  "inicio_comando_id": "00000000-0000-4000-8000-000000000009"
+                }
+              }
+            ],
+            "recebimento_fronteira_privado.finalizacoes_tx": []
+          }
+        },
+        {
+          "name": "OFF_legacy_recovery",
+          "passed": true,
+          "newWrapperDenied": {
+            "exit": 3,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n",
+            "stderr": "ERROR:  piloto_desligado\nCONTEXT:  PL/pgSQL function recebimento_fronteira_privado.identidade_finalizacao() line 4 at RAISE\nPL/pgSQL function recebimento_fronteira_privado.preparar_finalizacao(uuid,timestamp with time zone,integer,boolean,timestamp with time zone,timestamp with time zone,text,jsonb,jsonb) line 16 at assignment\nPL/pgSQL function public.finalizar_recebimento_com_continuidade(uuid,timestamp with time zone,integer,boolean,timestamp with time zone,timestamp with time zone,text,jsonb,jsonb) line 4 at assignment\n"
+          },
+          "oldCaller": {
+            "exit": 0,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n{\"status\": \"fechado\"}\n",
+            "stderr": ""
+          },
+          "state": {
+            "public.matic_sku": [
+              {
+                "ativo": true,
+                "ref_meia": "42",
+                "descricao": "",
+                "created_at": "2026-12-10T22:17:20.67774+00:00",
+                "updated_at": "2026-12-10T22:17:20.714899+00:00",
+                "ref_inteira": null,
+                "codigo_produto": "42",
+                "nivel_sugerido": null,
+                "volumes_por_item": 1,
+                "corredor_sugerido": null,
+                "prateleira_sugerida": null
+              }
+            ],
+            "public.recebimentos": [
+              {
+                "id": "00000000-0000-4000-8000-000000000006",
+                "obs": null,
+                "status": "fechado",
+                "data_fim": "2026-12-09T21:00:00+00:00",
+                "motorista": null,
+                "created_at": "2026-12-10T22:17:17.87383+00:00",
+                "criado_por": "00000000-0000-4000-8000-000000000090",
+                "data_inicio": "2026-12-10T22:17:17.87383+00:00",
+                "periodo_fim": "2026-12-09",
+                "timer_rodando": false,
+                "periodo_inicio": "2026-12-09",
+                "quantos_chapas": null,
+                "tempo_manual_fim": null,
+                "timer_ultima_acao": "2026-12-09T21:00:00+00:00",
+                "numero_recebimento": 1,
+                "tempo_manual_inicio": null,
+                "tempo_correcao_manual": false,
+                "timer_segundos_totais": 120,
+                "ultima_atividade_conferencia": "2026-12-09T20:59:59+00:00"
+              }
+            ],
+            "public.recebimento_itens": [
+              {
+                "id": "00000000-0000-4000-8000-000000000007",
+                "created_at": "2026-12-10T22:17:17.881069+00:00",
+                "nfe_item_id": "00000000-0000-4000-8000-000000000013",
+                "nivel_final": null,
+                "refs_display": null,
+                "corredor_final": null,
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "avaria_foto_url": null,
+                "divergencia_obs": null,
+                "divergencia_tipo": null,
+                "prateleira_final": null,
+                "volumes_por_item": 1,
+                "volumes_previstos_total": 10,
+                "volumes_recebidos_total": 10
+              }
+            ],
+            "public.recebimento_pausas": [
+              {
+                "id": "00000000-0000-4000-8000-000000000060",
+                "status": "revisado",
+                "decisao": "trabalhando",
+                "fim_pausa": "2026-12-09T18:20:00+00:00",
+                "created_at": "2026-12-10T22:17:18.151385+00:00",
+                "updated_at": "2026-12-10T22:17:18.151385+00:00",
+                "inicio_pausa": "2026-12-09T18:05:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "ultima_atividade": "2026-12-09T18:00:00+00:00",
+                "duracao_pausa_segundos": 900,
+                "periodo_trabalhado_fim": null,
+                "periodo_trabalhado_inicio": null
+              }
+            ],
+            "public.recebimento_item_volumes": [
+              {
+                "id": "00000000-0000-4000-8000-000000000014",
+                "qtd_prevista": 10,
+                "qtd_recebida": 10,
+                "volume_numero": 1,
+                "recebimento_item_id": "00000000-0000-4000-8000-000000000007"
+              }
+            ],
+            "public.recebimento_problemas_pendentes": [
+              {
+                "id": "bb0b1967-3663-45fc-a8d5-aabd01d3080c",
+                "descricao": "HOMOLOGACAO",
+                "resolvido": false,
+                "created_at": "2026-12-10T22:17:20.67774+00:00",
+                "resolvido_em": null,
+                "resolvido_por": null,
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              }
+            ],
+            "recebimento_integracoes_privado.entregas": [
+              {
+                "ator": "00000000-0000-4000-8000-000000000002",
+                "ordem": 1,
+                "estado": "pendente",
+                "destino": "sheets",
+                "payload": null,
+                "tentativa": null,
+                "transacao": "3637",
+                "referencia": null,
+                "atualizado_em": "2026-12-10T22:17:20.731539+00:00",
+                "finalizado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              },
+              {
+                "ator": "00000000-0000-4000-8000-000000000002",
+                "ordem": 2,
+                "estado": "pendente",
+                "destino": "vps",
+                "payload": null,
+                "tentativa": null,
+                "transacao": "3637",
+                "referencia": null,
+                "atualizado_em": "2026-12-10T22:17:20.732081+00:00",
+                "finalizado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              },
+              {
+                "ator": "00000000-0000-4000-8000-000000000002",
+                "ordem": 3,
+                "estado": "pendente",
+                "destino": "calendar",
+                "payload": null,
+                "tentativa": null,
+                "transacao": "3637",
+                "referencia": null,
+                "atualizado_em": "2026-12-10T22:17:20.732102+00:00",
+                "finalizado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              }
+            ],
+            "recebimento_continuidade_privado.comandos": [
+              {
+                "id": "00000000-0000-4000-8000-000000000009",
+                "delta": 1,
+                "item_id": "00000000-0000-4000-8000-000000000007",
+                "aceito_em": "2026-12-09T20:59:59+00:00",
+                "resultado": {
+                  "volumes": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000000014",
+                      "qtd_prevista": 10,
+                      "qtd_recebida": 10,
+                      "volume_numero": 1
+                    }
+                  ],
+                  "item_status": "concluido",
+                  "item_total_previsto": 10,
+                  "item_total_recebido": 10
+                },
+                "contexto_id": "00000000-0000-4000-8000-000000000008",
+                "fingerprint": "f5e2d69916f85840d732078c5d2fd468",
+                "volume_numero": 1,
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              }
+            ],
+            "recebimento_continuidade_privado.auditoria": [
+              {
+                "id": "28645e60-f65a-4028-9ac3-a81a0ba34986",
+                "acao": "delta_aceito",
+                "criado_em": "2026-12-09T20:59:59+00:00",
+                "comando_id": "00000000-0000-4000-8000-000000000009",
+                "contexto_id": "00000000-0000-4000-8000-000000000008"
+              }
+            ],
+            "recebimento_continuidade_privado.operacoes": [
+              {
+                "id": "00000000-0000-4000-8000-000000000008",
+                "epoch": 2,
+                "etapa": "conferencia_delta_normal",
+                "ator_id": "00000000-0000-4000-8000-000000000001",
+                "data_brt": "2026-12-09",
+                "hora_fim": "18:00:00",
+                "timezone": "America/Sao_Paulo",
+                "origem_id": "00000000-0000-4000-8000-000000000005",
+                "perfil_id": "00000000-0000-4000-8000-000000000004",
+                "sessao_id": "00000000-0000-4000-8000-000000000003",
+                "hora_inicio": "08:00:00",
+                "iniciado_em": "2026-12-09T20:59:59+00:00",
+                "origem_tipo": "perfil",
+                "revogado_em": null,
+                "auth_user_id": "00000000-0000-4000-8000-000000000002",
+                "encerrado_em": null,
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "inicio_comando_id": "00000000-0000-4000-8000-000000000009"
+              }
+            ],
+            "recebimento_fronteira_privado.finalizacoes": [],
+            "recebimento_fronteira_privado.finalizacoes_tx": []
+          }
+        }
+      ],
+      "fixtureSHA256": "63c8da3db92c4878f6d60b54da38332a1b298e30b271e7cfc903e9bf83d4ee0e",
+      "summary": {
+        "passed": 8,
+        "failed": 0,
+        "blockingSamples": 9
+      },
+      "initialReversalDriverNote": "Discarded redundant first old-caller invocation in initial reversal driver; repeated only reversal in fresh DB9 with one exact8arg call and required statusfechado. Runtime SQL unchanged."
+    },
+    "nativeFinalRLS": {
+      "engine": "170012",
+      "fixtureAuth": true,
+      "remote": false,
+      "startedUTC": "2026-12-10T22:19:41.415818+00:00",
+      "cases": [
+        {
+          "name": "finalFixtureRLS4positive",
+          "passed": true,
+          "result": {
+            "exit": 0,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n{\"status\": \"fechado\", \"efeito_novo\": true}\n",
+            "stderr": ""
+          },
+          "rls": [
+            {
+              "rls": true,
+              "table": "matic_sku"
+            },
+            {
+              "rls": true,
+              "table": "recebimento_itens"
+            },
+            {
+              "rls": true,
+              "table": "recebimento_problemas_pendentes"
+            },
+            {
+              "rls": true,
+              "table": "recebimentos"
+            }
+          ],
+          "state": {
+            "public.matic_sku": [
+              {
+                "ativo": true,
+                "ref_meia": "42",
+                "descricao": "",
+                "created_at": "2026-12-10T22:19:45.47142+00:00",
+                "updated_at": "2026-12-10T22:19:45.55809+00:00",
+                "ref_inteira": null,
+                "codigo_produto": "42",
+                "nivel_sugerido": null,
+                "volumes_por_item": 1,
+                "corredor_sugerido": null,
+                "prateleira_sugerida": null
+              }
+            ],
+            "public.recebimentos": [
+              {
+                "id": "00000000-0000-4000-8000-000000000006",
+                "obs": null,
+                "status": "fechado",
+                "data_fim": "2026-12-09T21:00:00+00:00",
+                "motorista": null,
+                "created_at": "2026-12-10T22:19:43.388862+00:00",
+                "criado_por": "00000000-0000-4000-8000-000000000090",
+                "data_inicio": "2026-12-10T22:19:43.388862+00:00",
+                "periodo_fim": "2026-12-09",
+                "timer_rodando": false,
+                "periodo_inicio": "2026-12-09",
+                "quantos_chapas": null,
+                "tempo_manual_fim": null,
+                "timer_ultima_acao": "2026-12-09T21:00:00+00:00",
+                "numero_recebimento": 1,
+                "tempo_manual_inicio": null,
+                "tempo_correcao_manual": false,
+                "timer_segundos_totais": 120,
+                "ultima_atividade_conferencia": "2026-12-09T20:59:59+00:00"
+              }
+            ],
+            "public.recebimento_itens": [
+              {
+                "id": "00000000-0000-4000-8000-000000000007",
+                "created_at": "2026-12-10T22:19:43.405128+00:00",
+                "nfe_item_id": "00000000-0000-4000-8000-000000000013",
+                "nivel_final": null,
+                "refs_display": null,
+                "corredor_final": null,
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "avaria_foto_url": null,
+                "divergencia_obs": null,
+                "divergencia_tipo": null,
+                "prateleira_final": null,
+                "volumes_por_item": 1,
+                "volumes_previstos_total": 10,
+                "volumes_recebidos_total": 10
+              }
+            ],
+            "public.recebimento_pausas": [
+              {
+                "id": "00000000-0000-4000-8000-000000000060",
+                "status": "revisado",
+                "decisao": "trabalhando",
+                "fim_pausa": "2026-12-09T18:20:00+00:00",
+                "created_at": "2026-12-10T22:19:43.738135+00:00",
+                "updated_at": "2026-12-10T22:19:43.738135+00:00",
+                "inicio_pausa": "2026-12-09T18:05:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "ultima_atividade": "2026-12-09T18:00:00+00:00",
+                "duracao_pausa_segundos": 900,
+                "periodo_trabalhado_fim": null,
+                "periodo_trabalhado_inicio": null
+              }
+            ],
+            "public.recebimento_item_volumes": [
+              {
+                "id": "00000000-0000-4000-8000-000000000014",
+                "qtd_prevista": 10,
+                "qtd_recebida": 10,
+                "volume_numero": 1,
+                "recebimento_item_id": "00000000-0000-4000-8000-000000000007"
+              }
+            ],
+            "public.recebimento_problemas_pendentes": [
+              {
+                "id": "e72b6696-c4e7-4b96-8035-c99c0b0c1bca",
+                "descricao": "HOMOLOGACAO",
+                "resolvido": false,
+                "created_at": "2026-12-10T22:19:45.47142+00:00",
+                "resolvido_em": null,
+                "resolvido_por": null,
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              }
+            ],
+            "recebimento_integracoes_privado.entregas": [
+              {
+                "ator": "00000000-0000-4000-8000-000000000002",
+                "ordem": 1,
+                "estado": "pendente",
+                "destino": "sheets",
+                "payload": {
+                  "itens": []
+                },
+                "tentativa": null,
+                "transacao": "3814",
+                "referencia": null,
+                "atualizado_em": "2026-12-10T22:19:45.572238+00:00",
+                "finalizado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              },
+              {
+                "ator": "00000000-0000-4000-8000-000000000002",
+                "ordem": 2,
+                "estado": "pendente",
+                "destino": "vps",
+                "payload": {
+                  "finalizadoEm": "2026-12-09T21:00:00Z",
+                  "recebimentoId": "00000000-0000-4000-8000-000000000006"
+                },
+                "tentativa": null,
+                "transacao": "3814",
+                "referencia": null,
+                "atualizado_em": "2026-12-10T22:19:45.572733+00:00",
+                "finalizado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              },
+              {
+                "ator": "00000000-0000-4000-8000-000000000002",
+                "ordem": 3,
+                "estado": "pendente",
+                "destino": "calendar",
+                "payload": {
+                  "recebimentoId": "00000000-0000-4000-8000-000000000006"
+                },
+                "tentativa": null,
+                "transacao": "3814",
+                "referencia": null,
+                "atualizado_em": "2026-12-10T22:19:45.57281+00:00",
+                "finalizado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              }
+            ],
+            "recebimento_continuidade_privado.comandos": [
+              {
+                "id": "00000000-0000-4000-8000-000000000009",
+                "delta": 1,
+                "item_id": "00000000-0000-4000-8000-000000000007",
+                "aceito_em": "2026-12-09T20:59:59+00:00",
+                "resultado": {
+                  "volumes": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000000014",
+                      "qtd_prevista": 10,
+                      "qtd_recebida": 10,
+                      "volume_numero": 1
+                    }
+                  ],
+                  "item_status": "concluido",
+                  "item_total_previsto": 10,
+                  "item_total_recebido": 10
+                },
+                "contexto_id": "00000000-0000-4000-8000-000000000008",
+                "fingerprint": "f5e2d69916f85840d732078c5d2fd468",
+                "volume_numero": 1,
+                "recebimento_id": "00000000-0000-4000-8000-000000000006"
+              }
+            ],
+            "recebimento_continuidade_privado.auditoria": [
+              {
+                "id": "4714796d-dbd9-4ae4-918d-745c8d0bcd94",
+                "acao": "contexto_encerrado",
+                "criado_em": "2026-12-09T21:00:00+00:00",
+                "comando_id": null,
+                "contexto_id": "00000000-0000-4000-8000-000000000008"
+              },
+              {
+                "id": "defee247-f476-4917-9abb-1779c576fb72",
+                "acao": "delta_aceito",
+                "criado_em": "2026-12-09T20:59:59+00:00",
+                "comando_id": "00000000-0000-4000-8000-000000000009",
+                "contexto_id": "00000000-0000-4000-8000-000000000008"
+              }
+            ],
+            "recebimento_continuidade_privado.operacoes": [
+              {
+                "id": "00000000-0000-4000-8000-000000000008",
+                "epoch": 2,
+                "etapa": "conferencia_delta_normal",
+                "ator_id": "00000000-0000-4000-8000-000000000001",
+                "data_brt": "2026-12-09",
+                "hora_fim": "18:00:00",
+                "timezone": "America/Sao_Paulo",
+                "origem_id": "00000000-0000-4000-8000-000000000005",
+                "perfil_id": "00000000-0000-4000-8000-000000000004",
+                "sessao_id": "00000000-0000-4000-8000-000000000003",
+                "hora_inicio": "08:00:00",
+                "iniciado_em": "2026-12-09T20:59:59+00:00",
+                "origem_tipo": "perfil",
+                "revogado_em": null,
+                "auth_user_id": "00000000-0000-4000-8000-000000000002",
+                "encerrado_em": "2026-12-09T21:00:00+00:00",
+                "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                "inicio_comando_id": "00000000-0000-4000-8000-000000000009"
+              }
+            ],
+            "recebimento_fronteira_privado.finalizacoes": [
+              {
+                "pai": {
+                  "id": "00000000-0000-4000-8000-000000000006",
+                  "obs": null,
+                  "status": "fechado",
+                  "data_fim": "2026-12-09T21:00:00+00:00",
+                  "motorista": null,
+                  "created_at": "2026-12-10T22:19:43.388862+00:00",
+                  "criado_por": "00000000-0000-4000-8000-000000000090",
+                  "data_inicio": "2026-12-10T22:19:43.388862+00:00",
+                  "periodo_fim": "2026-12-09",
+                  "timer_rodando": false,
+                  "periodo_inicio": "2026-12-09",
+                  "quantos_chapas": null,
+                  "tempo_manual_fim": null,
+                  "timer_ultima_acao": "2026-12-09T21:00:00+00:00",
+                  "numero_recebimento": 1,
+                  "tempo_manual_inicio": null,
+                  "tempo_correcao_manual": false,
+                  "timer_segundos_totais": 120,
+                  "ultima_atividade_conferencia": "2026-12-09T20:59:59+00:00"
+                },
+                "ator": "00000000-0000-4000-8000-000000000001",
+                "sessao": "00000000-0000-4000-8000-000000000003",
+                "payload": {
+                  "manual": false,
+                  "duracao": 120,
+                  "data_fim": "2026-12-09T21:00:00+00:00",
+                  "problema": "HOMOLOGACAO",
+                  "snapshot": {
+                    "os": [],
+                    "nfes": [
+                      {
+                        "nfe": {
+                          "numero_nf": null,
+                          "peso_total": null,
+                          "volumes_total": null
+                        }
+                      }
+                    ],
+                    "itens": [
+                      {
+                        "id": "00000000-0000-4000-8000-000000000007",
+                        "nfe_item_id": "00000000-0000-4000-8000-000000000013",
+                        "divergencia_tipo": null,
+                        "volumes_previstos_total": 10,
+                        "volumes_recebidos_total": 10
+                      }
+                    ],
+                    "links": [
+                      {
+                        "nfe": {
+                          "is_os": false,
+                          "numero_nf": null,
+                          "volumes_total": null,
+                          "nfe_assistencias": []
+                        },
+                        "nfe_id": "00000000-0000-4000-8000-000000000012"
+                      }
+                    ],
+                    "pausas": [
+                      {
+                        "id": "00000000-0000-4000-8000-000000000060",
+                        "status": "revisado",
+                        "decisao": "trabalhando",
+                        "fim_pausa": "2026-12-09T18:20:00+00:00",
+                        "created_at": "2026-12-10T22:19:43.738135+00:00",
+                        "updated_at": "2026-12-10T22:19:43.738135+00:00",
+                        "inicio_pausa": "2026-12-09T18:05:00+00:00",
+                        "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                        "ultima_atividade": "2026-12-09T18:00:00+00:00",
+                        "duracao_pausa_segundos": 900,
+                        "periodo_trabalhado_fim": null,
+                        "periodo_trabalhado_inicio": null
+                      }
+                    ],
+                    "totais": [
+                      {
+                        "volumes_recebidos_total": 10
+                      }
+                    ],
+                    "volumes": [
+                      {
+                        "id": "00000000-0000-4000-8000-000000000014",
+                        "qtd_prevista": 10,
+                        "qtd_recebida": 10,
+                        "volume_numero": 1,
+                        "recebimento_item_id": "00000000-0000-4000-8000-000000000007"
+                      }
+                    ],
+                    "aprendizado": [
+                      {
+                        "nfe_itens": {
+                          "codigo_produto": "00042"
+                        },
+                        "nfe_item_id": "00000000-0000-4000-8000-000000000013",
+                        "nivel_final": null,
+                        "corredor_final": null,
+                        "prateleira_final": null,
+                        "volumes_por_item": 1
+                      }
+                    ],
+                    "recebimento": [
+                      {
+                        "status": "aberto",
+                        "data_inicio": "2026-12-10T22:19:43.388862+00:00",
+                        "timer_rodando": true,
+                        "timer_ultima_acao": "2026-12-09T20:59:59+00:00",
+                        "timer_segundos_totais": 0,
+                        "ultima_atividade_conferencia": "2026-12-09T20:59:59+00:00"
+                      }
+                    ],
+                    "divergencias": [],
+                    "mapeamento_os": [],
+                    "classificacao_sku": [],
+                    "classificacao_itens": [
+                      {
+                        "id": "00000000-0000-4000-8000-000000000013",
+                        "nfe_id": "00000000-0000-4000-8000-000000000012",
+                        "descricao": "PRODUTO",
+                        "quantidade": null,
+                        "codigo_produto": "00042"
+                      }
+                    ],
+                    "codigos_divergencias": []
+                  },
+                  "manual_fim": null,
+                  "integracoes": {
+                    "vps": {
+                      "finalizadoEm": "2026-12-09T21:00:00Z",
+                      "recebimentoId": "00000000-0000-4000-8000-000000000006"
+                    },
+                    "sheets": {
+                      "itens": []
+                    },
+                    "calendar": {
+                      "recebimentoId": "00000000-0000-4000-8000-000000000006"
+                    }
+                  },
+                  "manual_inicio": null
+                },
+                "auth_user": "00000000-0000-4000-8000-000000000002",
+                "resultado": {
+                  "status": "fechado"
+                },
+                "recebimento": "00000000-0000-4000-8000-000000000006",
+                "confirmado_em": "2026-12-10T22:19:45.593544+00:00",
+                "contexto_original": {
+                  "id": "00000000-0000-4000-8000-000000000008",
+                  "epoch": 2,
+                  "etapa": "conferencia_delta_normal",
+                  "ator_id": "00000000-0000-4000-8000-000000000001",
+                  "data_brt": "2026-12-09",
+                  "hora_fim": "18:00:00",
+                  "timezone": "America/Sao_Paulo",
+                  "origem_id": "00000000-0000-4000-8000-000000000005",
+                  "perfil_id": "00000000-0000-4000-8000-000000000004",
+                  "sessao_id": "00000000-0000-4000-8000-000000000003",
+                  "hora_inicio": "08:00:00",
+                  "iniciado_em": "2026-12-09T20:59:59+00:00",
+                  "origem_tipo": "perfil",
+                  "revogado_em": null,
+                  "auth_user_id": "00000000-0000-4000-8000-000000000002",
+                  "encerrado_em": null,
+                  "recebimento_id": "00000000-0000-4000-8000-000000000006",
+                  "inicio_comando_id": "00000000-0000-4000-8000-000000000009"
+                }
+              }
+            ],
+            "recebimento_fronteira_privado.finalizacoes_tx": []
+          }
+        },
+        {
+          "name": "finalRLSdeny_recebimentos",
+          "passed": true,
+          "result": {
+            "exit": 3,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n",
+            "stderr": "ERROR:  finalizacao_nao_confirmada\nCONTEXT:  PL/pgSQL function public.finalizar_recebimento_com_continuidade(uuid,timestamp with time zone,integer,boolean,timestamp with time zone,timestamp with time zone,text,jsonb,jsonb) line 9 at RAISE\n"
+          }
+        },
+        {
+          "name": "finalRLSdeny_recebimento_itens",
+          "passed": true,
+          "result": {
+            "exit": 3,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n",
+            "stderr": "ERROR:  Cache não persistido\nCONTEXT:  PL/pgSQL function public.finalizar_recebimento_local_validado(uuid,timestamp with time zone,integer,boolean,timestamp with time zone,timestamp with time zone,text,jsonb) line 143 at RAISE\nPL/pgSQL function public.finalizar_recebimento_com_integracoes(uuid,timestamp with time zone,integer,boolean,timestamp with time zone,timestamp with time zone,text,jsonb,jsonb) line 4 at assignment\nPL/pgSQL function public.finalizar_recebimento_com_continuidade(uuid,timestamp with time zone,integer,boolean,timestamp with time zone,timestamp with time zone,text,jsonb,jsonb) line 8 at assignment\n"
+          }
+        },
+        {
+          "name": "finalRLSdeny_matic_sku",
+          "passed": true,
+          "result": {
+            "exit": 3,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n",
+            "stderr": "ERROR:  new row violates row-level security policy \"fixture_final_deny\" for table \"matic_sku\"\nCONTEXT:  SQL statement \"insert into public.matic_sku as s(codigo_produto,ref_meia,ativo,updated_at,volumes_por_item,corredor_sugerido,nivel_sugerido,prateleira_sugerida)\n\n   values(coalesce(sku_codigo,codigo),codigo,true,clock_timestamp(),coalesce(nullif((linha->>'volumes_por_item')::integer,0),1),nullif(linha->>'corredor_final',''),nullif(linha->>'nivel_final',''),nullif(linha->>'prateleira_final',''))\n\n   on conflict(codigo_produto) do update set ref_meia=excluded.ref_meia,ativo=true,updated_at=excluded.updated_at,\n\n    volumes_por_item=case when coalesce((linha->>'volumes_por_item')::integer,0)<>0 then excluded.volumes_por_item else s.volumes_por_item end,\n\n    corredor_sugerido=coalesce(excluded.corredor_sugerido,s.corredor_sugerido),nivel_sugerido=coalesce(excluded.nivel_sugerido,s.nivel_sugerido),prateleira_sugerida=coalesce(excluded.prateleira_sugerida,s.prateleira_sugerida)\"\nPL/pgSQL function public.finalizar_recebimento_local_validado(uuid,timestamp with time zone,integer,boolean,timestamp with time zone,timestamp with time zone,text,jsonb) line 169 at SQL statement\nPL/pgSQL function public.finalizar_recebimento_com_integracoes(uuid,timestamp with time zone,integer,boolean,timestamp with time zone,timestamp with time zone,text,jsonb,jsonb) line 4 at assignment\nPL/pgSQL function public.finalizar_recebimento_com_continuidade(uuid,timestamp with time zone,integer,boolean,timestamp with time zone,timestamp with time zone,text,jsonb,jsonb) line 8 at assignment\n"
+          }
+        },
+        {
+          "name": "finalRLSdeny_recebimento_problemas_pendentes",
+          "passed": true,
+          "result": {
+            "exit": 3,
+            "stdout": "true\n{\"role\": \"authenticated\", \"sub\": \"00000000-0000-4000-8000-000000000002\", \"session_id\": \"00000000-0000-4000-8000-000000000003\", \"email\": \"ator@example.invalid\", \"exp\": 2208988800}\n2026-12-09T21:00:00Z\n",
+            "stderr": "ERROR:  new row violates row-level security policy \"fixture_final_deny\" for table \"recebimento_problemas_pendentes\"\nCONTEXT:  SQL statement \"insert into public.recebimento_problemas_pendentes(recebimento_id, descricao)\n      values (p_recebimento, p_problema)\"\nPL/pgSQL function public.fechar_recebimento_com_pendencia(uuid,timestamp with time zone,integer,boolean,timestamp with time zone,timestamp with time zone,text) line 33 at SQL statement\nPL/pgSQL function public.finalizar_recebimento_local_validado(uuid,timestamp with time zone,integer,boolean,timestamp with time zone,timestamp with time zone,text,jsonb) line 183 at assignment\nPL/pgSQL function public.finalizar_recebimento_com_integracoes(uuid,timestamp with time zone,integer,boolean,timestamp with time zone,timestamp with time zone,text,jsonb,jsonb) line 4 at assignment\nPL/pgSQL function public.finalizar_recebimento_com_continuidade(uuid,timestamp with time zone,integer,boolean,timestamp with time zone,timestamp with time zone,text,jsonb,jsonb) line 8 at assignment\n"
+          }
+        }
+      ],
+      "fixtureSHA256": "e0b75363a0ec49a2fed9d17e91edb0cf55f1dd4246e45171b142f7b7894d478a",
+      "summary": {
+        "passed": 5,
+        "failed": 0,
+        "positiveFinalFixtureRLS": true
+      }
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "syntax": 0,
+    "diffCheck": 0
+  },
+  "peer": {
+    "reviewer": "r03_continuidade",
+    "sourceRawSHA256": "d6f26bf4dd532ffc4ceb8462771d556ff9c6d72eab3768f3bf2ef42cb13f2419",
+    "finalMaterialFindings": 0,
+    "scope": "SourceRO/ABI/HTTPcontract; nao executou testes deste artefato",
+    "corrected": "TimezoneUTC explicito e teste replaycrossTZ. Revisao intermediaria revogacao conferiu snapshot antigo; arquivo atual ja possui guardlinha83 e teste exato aprovado."
+  },
+  "historical": [
+    "First runtime aliasr ambiguous with copied Snapshot local record; renamed SQLalias only.",
+    "Outbox check alias e collided local record; renamed ent.",
+    "OS/multipleitems fixture initially included wrong volumes projection; fixture now builds volumes by same normalitems rule.",
+    "Native reversal driver redundant firstoldcall discarded; only reversal repeated freshDB9/exact8args, actual statusfechado required.",
+    "Final fixture addsSKU RLS mirrors known policy;8native core cases plus5additional native finalRLS checks retained separately, do not sum as general regression."
+  ],
+  "nativeReproducers": {
+    "mainText": "import json,subprocess,pathlib,time,hashlib,datetime\nr=pathlib.Path.cwd();cid=json.loads((r/'.env.r02-native/container.json').read_text())['containerId'];ci=json.loads(subprocess.check_output(['docker','inspect',cid]))[0]\nassert ci['Id']==cid and ci['State']['Running']and ci['HostConfig']['NetworkMode']=='none'and ci['Config']['Labels']['lebebe.task']=='R02-D030'\nproof={'engine':'170012','fixtureAuth':True,'remote':False,'startedUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'cases':[]};out=r/'.env.r03-final-native.json'\ndef save():out.write_text(json.dumps(proof,indent=2)+'\\n',encoding='utf8')\ndef base(db):return['docker','exec','-i',cid,'psql','-X','-q','-U','postgres','-h','/run/postgresql','-d',db,'-At','-v','ON_ERROR_STOP=1']\ndef run(db,t,ok=True):\n p=subprocess.run(base(db),input=t.encode(),capture_output=True,timeout=45);v={'exit':p.returncode,'stdout':p.stdout.decode(),'stderr':p.stderr.decode()};\n if ok:assert p.returncode==0,v\n return v\nfixture=subprocess.check_output(['node','scripts/permissoes/ensaiar-finalizacao-continuada.test.mjs','--emit-fixture']).decode().replace('create role anon;','').replace('create role authenticated;','').replace('create role service_role bypassrls;','');proof['fixtureSHA256']=hashlib.sha256(fixture.encode()).hexdigest()\nid=lambda n:f'00000000-0000-4000-8000-{n:012}';rec=id(6)\nclaims=json.dumps({'role':'authenticated','sub':id(2),'session_id':id(3),'email':'ator@example.invalid','exp':2208988800})\ndef settings(clock='2026-12-09T21:00:00Z'):return f\"select set_config('laboratorio.matic','true',true);select set_config('request.jwt.claims','{claims}',true);select set_config('fixture.agora','{clock}',true);set role authenticated;\"\ndef lit(s):return\"'\"+s.replace(\"'\",\"''\")+\"'\"\ndef init(n):\n db='lebebe_r03_fin_'+str(n);run('postgres','create database '+db);run(db,fixture)\n run(db,f\"begin;update public.recebimento_item_volumes set qtd_recebida=9;update public.recebimento_itens set volumes_recebidos_total=9;update public.recebimento_pausas set status='revisado',decisao='trabalhando';update recebimento_continuidade_privado.configuracao set habilitado=true;\"+settings('2026-12-09T20:59:59Z')+f\"select public.conferir_delta_recebimento_com_continuidade('{id(8)}','{id(9)}','{rec}','{id(7)}',1,1);commit;\")\n return db\ndef snapshot(db):\n keys=['recebimento','links','itens','mapeamento_os','volumes','os','classificacao_itens','classificacao_sku','pausas','aprendizado','divergencias','codigos_divergencias','nfes','totais'];ks=','.join(lit(k)for k in keys)\n o=run(db,'begin;'+settings()+f\"select jsonb_object_agg(k,public.ler_dados_finalizacao_recebimento('{rec}',k,case when k='volumes'then'{id(7)}'::uuid else null end))from unnest(array[{ks}]::text[])k;rollback;\")['stdout'].splitlines();return next(json.loads(x)for x in o if x.startswith('{')and'\"recebimento\"'in x)\ndef args(db):\n payload={'sheets':{'itens':[]},'vps':{'recebimentoId':rec,'finalizadoEm':'2026-12-09T21:00:00Z'},'calendar':{'recebimentoId':rec}}\n return f\"'{rec}','2026-12-09T21:00:00Z',120,false,null,null,'HOMOLOGACAO',\"+lit(json.dumps(snapshot(db)))+'::jsonb,'+lit(json.dumps(payload))+'::jsonb'\ndef call(arg):return'select public.finalizar_recebimento_com_continuidade('+arg+');'\ndef state(db):\n tables=['public.recebimentos','public.recebimento_itens','public.recebimento_item_volumes','public.recebimento_pausas','public.matic_sku','public.recebimento_problemas_pendentes','recebimento_continuidade_privado.operacoes','recebimento_continuidade_privado.comandos','recebimento_continuidade_privado.auditoria','recebimento_integracoes_privado.entregas','recebimento_fronteira_privado.finalizacoes','recebimento_fronteira_privado.finalizacoes_tx']\n parts=','.join(lit(t)+f\",(select coalesce(jsonb_agg(to_jsonb(x)order by to_jsonb(x)::text),'[]')from {t}x)\".replace(t+'x',t+' x')for t in tables)\n return json.loads(run(db,'select jsonb_build_object('+parts+');')['stdout'])\nassert run('postgres','show server_version_num')['stdout'].strip()=='170012';save()\n# Complete Snapshot+SKU+pending/outbox/receipt actual commit, replay and lost response.\ndb=init(1);a=args(db);first=run(db,'begin;'+settings()+call(a)+'commit;');s=state(db);assert len(s['recebimento_fronteira_privado.finalizacoes'])==1 and len(s['recebimento_fronteira_privado.finalizacoes_tx'])==0 and len(s['recebimento_integracoes_privado.entregas'])==3\nsecond=run(db,'begin;'+settings()+f\"select public.consultar_finalizacao_recebimento('{rec}');\"+call(a)+'commit;');assert state(db)==s and '\"efeito_novo\": false'in second['stdout'];proof['cases'].append({'name':'complete_commit_lost_response_replay','passed':True,'first':first,'reconciled':second,'state':s});save();print('complete_commit_lost_response_replay PASS',flush=True)\n# Any missing effect or late expiry rolls back all business changes, outbox, receipt.\nfor n,kind in[(2,'missing_effect'),(3,'expired_commit'),(4,'null_parent')]:\n db=init(n);a=args(db);s=state(db)\n if kind=='missing_effect':txt='begin;'+settings()+'select recebimento_fronteira_privado.preparar_finalizacao('+a+');commit;';expected='finalizacao_sem_cadeia_completa'\n elif kind=='expired_commit':txt='begin;'+settings()+call(a)+f\"reset role;update auth.sessions set not_after='2026-12-09T21:00:00Z';commit;\";expected='sessao_nao_confirmada'\n else:\n  run(db,'create function public.fixture_null_parent()returns trigger language plpgsql as $$begin return null;end$$;create trigger zzz_fixture_null_parent before update on public.recebimentos for each row execute function public.fixture_null_parent();');txt='begin;'+settings()+call(a)+'commit;';expected='Fechamento local'\n v=run(db,txt,False);assert v['exit']!=0 and expected in v['stderr'],v;assert state(db)==s;proof['cases'].append({'name':kind,'passed':True,'result':v});save();print(kind,'PASS',flush=True)\n# Concurrent finalizers: same actor/session/entity, only first creates effects/receipt.\ndef concurrent(n,kind):\n db=init(n);a=args(db);workers=[]\n def activity():return json.loads(run(db,\"select coalesce(jsonb_agg(jsonb_build_object('pid',pid,'app',application_name,'state',state,'wait',wait_event_type,'blockers',pg_blocking_pids(pid))),'[]')from pg_stat_activity where datname='\"+db+\"'and application_name in('fin_A','fin_B')\")['stdout'])\n def start(t):\n  p=subprocess.Popen(base(db),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE);p.stdin.write(t.encode());p.stdin.flush();workers.append(p);return p\n try:\n  pa=start(\"set application_name='fin_A';begin;\"+settings()+call(a)+'\\n')\n  for _ in range(70):\n   if any(x['app']=='fin_A'and x['state']=='idle in transaction'for x in activity()):break\n   assert pa.poll()is None;time.sleep(.05)\n  else:raise RuntimeError('A not ready')\n  if kind=='two_finalizers':btxt=call(a)\n  elif kind=='late_delta':btxt=f\"select public.conferir_delta_recebimento_com_continuidade('{id(8)}','{id(79)}','{rec}','{id(7)}',1,-1);\"\n  else:btxt=\"reset role;update public.app_perfis_acesso set ativo=false;\"\n  pb=start(\"set application_name='fin_B';begin;\"+settings()+btxt+'commit;\\n');pb.stdin.close();pb.stdin=None;obs=[]\n  for _ in range(70):\n   st=activity();aa=next((x for x in st if x['app']=='fin_A'),None);bb=next((x for x in st if x['app']=='fin_B'),None)\n   if aa and bb and bb['wait']=='Lock'and aa['pid']in bb['blockers']:\n    obs.append(st)\n    if len(obs)==3:break\n   assert pa.poll()is None and pb.poll()is None;time.sleep(.05)\n  assert len(obs)==3;pa.stdin.write(b'commit;\\n');pa.stdin.close();pa.stdin=None;ao,ae=pa.communicate(timeout=30);bo,be=pb.communicate(timeout=30);assert pa.returncode==0,(ao,ae)\n  if kind=='late_delta':assert pb.returncode!=0 and('contexto_obsoleto'in be.decode()or'recebimento_nao_aberto'in be.decode()),(bo,be)\n  else:assert pb.returncode==0,(bo,be)\n  if kind=='two_finalizers':assert '\"efeito_novo\": false'in bo.decode(),bo\n  s=state(db);assert len(s['recebimento_fronteira_privado.finalizacoes'])==1 and len(s['recebimento_fronteira_privado.finalizacoes_tx'])==0 and len(s['public.matic_sku'])==1 and len(s['public.recebimento_problemas_pendentes'])==1 and len(s['recebimento_integracoes_privado.entregas'])==3\n  proof['cases'].append({'name':kind,'passed':True,'blockingSamples':obs,'A':{'exit':pa.returncode,'stdout':ao.decode(),'stderr':ae.decode()},'B':{'exit':pb.returncode,'stdout':bo.decode(),'stderr':be.decode()},'state':s});save();print(kind,'PASS',flush=True)\n finally:\n  for p in workers:\n   if p.poll()is None:p.terminate();p.wait(timeout=10)\nfor n,k in[(5,'two_finalizers'),(6,'late_delta'),(7,'admin_revoke')]:concurrent(n,k)\n# Reversal OFF: only old canonical caller, leave all tables/receipts in place.\ndb=init(8);a=args(db);run(db,'update recebimento_continuidade_privado.configuracao set habilitado=false;');new=run(db,'begin;'+settings()+call(a)+'commit;',False);assert 'piloto_desligado'in new['stderr'];old=run(db,'begin;'+settings()+'select public.finalizar_recebimento_local_validado('+a.rsplit(',\\'{\"sheets\"',1)[0]+');commit;',False)\n# Build old8args without fragile splitting: direct snapshot source at current state.\na8=f\"'{rec}','2026-12-09T21:00:00Z',120,false,null,null,'HOMOLOGACAO',\"+lit(json.dumps(snapshot(db)))+'::jsonb'\nold=run(db,'begin;'+settings()+'select public.finalizar_recebimento_local_validado('+a8+');commit;');s=state(db);assert len(s['recebimento_fronteira_privado.finalizacoes'])==0 and s['public.recebimentos'][0]['status']=='fechado';proof['cases'].append({'name':'OFF_legacy_recovery','passed':True,'newWrapperDenied':new,'oldCaller':old,'state':s});proof['summary']={'passed':len(proof['cases']),'failed':0,'blockingSamples':9};save();print(proof['summary'])\n",
+    "reversalCorrectionText": "import json,subprocess,pathlib,time,hashlib,datetime\nr=pathlib.Path.cwd();cid=json.loads((r/'.env.r02-native/container.json').read_text())['containerId'];ci=json.loads(subprocess.check_output(['docker','inspect',cid]))[0]\nassert ci['Id']==cid and ci['State']['Running']and ci['HostConfig']['NetworkMode']=='none'and ci['Config']['Labels']['lebebe.task']=='R02-D030'\nproof={'engine':'170012','fixtureAuth':True,'remote':False,'startedUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'cases':[]};out=r/'.env.r03-final-native-reversal.json'\ndef save():out.write_text(json.dumps(proof,indent=2)+'\\n',encoding='utf8')\ndef base(db):return['docker','exec','-i',cid,'psql','-X','-q','-U','postgres','-h','/run/postgresql','-d',db,'-At','-v','ON_ERROR_STOP=1']\ndef run(db,t,ok=True):\n p=subprocess.run(base(db),input=t.encode(),capture_output=True,timeout=45);v={'exit':p.returncode,'stdout':p.stdout.decode(),'stderr':p.stderr.decode()};\n if ok:assert p.returncode==0,v\n return v\nfixture=subprocess.check_output(['node','scripts/permissoes/ensaiar-finalizacao-continuada.test.mjs','--emit-fixture']).decode().replace('create role anon;','').replace('create role authenticated;','').replace('create role service_role bypassrls;','');proof['fixtureSHA256']=hashlib.sha256(fixture.encode()).hexdigest()\nid=lambda n:f'00000000-0000-4000-8000-{n:012}';rec=id(6)\nclaims=json.dumps({'role':'authenticated','sub':id(2),'session_id':id(3),'email':'ator@example.invalid','exp':2208988800})\ndef settings(clock='2026-12-09T21:00:00Z'):return f\"select set_config('laboratorio.matic','true',true);select set_config('request.jwt.claims','{claims}',true);select set_config('fixture.agora','{clock}',true);set role authenticated;\"\ndef lit(s):return\"'\"+s.replace(\"'\",\"''\")+\"'\"\ndef init(n):\n db='lebebe_r03_fin_'+str(n);run('postgres','create database '+db);run(db,fixture)\n run(db,f\"begin;update public.recebimento_item_volumes set qtd_recebida=9;update public.recebimento_itens set volumes_recebidos_total=9;update public.recebimento_pausas set status='revisado',decisao='trabalhando';update recebimento_continuidade_privado.configuracao set habilitado=true;\"+settings('2026-12-09T20:59:59Z')+f\"select public.conferir_delta_recebimento_com_continuidade('{id(8)}','{id(9)}','{rec}','{id(7)}',1,1);commit;\")\n return db\ndef snapshot(db):\n keys=['recebimento','links','itens','mapeamento_os','volumes','os','classificacao_itens','classificacao_sku','pausas','aprendizado','divergencias','codigos_divergencias','nfes','totais'];ks=','.join(lit(k)for k in keys)\n o=run(db,'begin;'+settings()+f\"select jsonb_object_agg(k,public.ler_dados_finalizacao_recebimento('{rec}',k,case when k='volumes'then'{id(7)}'::uuid else null end))from unnest(array[{ks}]::text[])k;rollback;\")['stdout'].splitlines();return next(json.loads(x)for x in o if x.startswith('{')and'\"recebimento\"'in x)\ndef args(db):\n payload={'sheets':{'itens':[]},'vps':{'recebimentoId':rec,'finalizadoEm':'2026-12-09T21:00:00Z'},'calendar':{'recebimentoId':rec}}\n return f\"'{rec}','2026-12-09T21:00:00Z',120,false,null,null,'HOMOLOGACAO',\"+lit(json.dumps(snapshot(db)))+'::jsonb,'+lit(json.dumps(payload))+'::jsonb'\ndef call(arg):return'select public.finalizar_recebimento_com_continuidade('+arg+');'\ndef state(db):\n tables=['public.recebimentos','public.recebimento_itens','public.recebimento_item_volumes','public.recebimento_pausas','public.matic_sku','public.recebimento_problemas_pendentes','recebimento_continuidade_privado.operacoes','recebimento_continuidade_privado.comandos','recebimento_continuidade_privado.auditoria','recebimento_integracoes_privado.entregas','recebimento_fronteira_privado.finalizacoes','recebimento_fronteira_privado.finalizacoes_tx']\n parts=','.join(lit(t)+f\",(select coalesce(jsonb_agg(to_jsonb(x)order by to_jsonb(x)::text),'[]')from {t}x)\".replace(t+'x',t+' x')for t in tables)\n return json.loads(run(db,'select jsonb_build_object('+parts+');')['stdout'])\nassert run('postgres','show server_version_num')['stdout'].strip()=='170012';save()\n\ndb=init(9);run(db,'update recebimento_continuidade_privado.configuracao set habilitado=false;');a=args(db);new=run(db,'begin;'+settings()+call(a)+'commit;',False);assert new['exit']!=0 and 'piloto_desligado'in new['stderr'];a8=f\"'{rec}','2026-12-09T21:00:00Z',120,false,null,null,'HOMOLOGACAO',\"+lit(json.dumps(snapshot(db)))+'::jsonb';old=run(db,'begin;'+settings()+'select public.finalizar_recebimento_local_validado('+a8+');commit;');assert '\"status\": \"fechado\"'in old['stdout'];st=state(db);assert len(st['recebimento_fronteira_privado.finalizacoes'])==0 and st['public.recebimentos'][0]['status']=='fechado';case={'name':'OFF_legacy_recovery','passed':True,'newWrapperDenied':new,'oldCaller':old,'state':st};proof['cases']=[case];proof['summary']={'passed':1,'failed':0};save();original=json.loads((r/'.env.r03-final-native.json').read_text(encoding='utf8'));original['initialReversalDriverNote']='Discarded redundant first old-caller invocation in initial reversal driver; repeated only reversal in fresh DB9 with one exact8arg call and required statusfechado. Runtime SQL unchanged.';original['cases'][-1]=case;(r/'.env.r03-final-native.json').write_text(json.dumps(original,indent=2)+'\\n',encoding='utf8');print('OFF reversal exact8args firstfecho PASS')\n",
+    "finalRLSText": "import json,subprocess,pathlib,time,hashlib,datetime\nr=pathlib.Path.cwd();cid=json.loads((r/'.env.r02-native/container.json').read_text())['containerId'];ci=json.loads(subprocess.check_output(['docker','inspect',cid]))[0]\nassert ci['Id']==cid and ci['State']['Running']and ci['HostConfig']['NetworkMode']=='none'and ci['Config']['Labels']['lebebe.task']=='R02-D030'\nproof={'engine':'170012','fixtureAuth':True,'remote':False,'startedUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'cases':[]};out=r/'.env.r03-final-native-rls.json'\ndef save():out.write_text(json.dumps(proof,indent=2)+'\\n',encoding='utf8')\ndef base(db):return['docker','exec','-i',cid,'psql','-X','-q','-U','postgres','-h','/run/postgresql','-d',db,'-At','-v','ON_ERROR_STOP=1']\ndef run(db,t,ok=True):\n p=subprocess.run(base(db),input=t.encode(),capture_output=True,timeout=45);v={'exit':p.returncode,'stdout':p.stdout.decode(),'stderr':p.stderr.decode()};\n if ok:assert p.returncode==0,v\n return v\nfixture=subprocess.check_output(['node','scripts/permissoes/ensaiar-finalizacao-continuada.test.mjs','--emit-fixture']).decode().replace('create role anon;','').replace('create role authenticated;','').replace('create role service_role bypassrls;','');proof['fixtureSHA256']=hashlib.sha256(fixture.encode()).hexdigest()\nid=lambda n:f'00000000-0000-4000-8000-{n:012}';rec=id(6)\nclaims=json.dumps({'role':'authenticated','sub':id(2),'session_id':id(3),'email':'ator@example.invalid','exp':2208988800})\ndef settings(clock='2026-12-09T21:00:00Z'):return f\"select set_config('laboratorio.matic','true',true);select set_config('request.jwt.claims','{claims}',true);select set_config('fixture.agora','{clock}',true);set role authenticated;\"\ndef lit(s):return\"'\"+s.replace(\"'\",\"''\")+\"'\"\ndef init(n):\n db='lebebe_r03_fin_'+str(n);run('postgres','create database '+db);run(db,fixture)\n run(db,f\"begin;update public.recebimento_item_volumes set qtd_recebida=9;update public.recebimento_itens set volumes_recebidos_total=9;update public.recebimento_pausas set status='revisado',decisao='trabalhando';update recebimento_continuidade_privado.configuracao set habilitado=true;\"+settings('2026-12-09T20:59:59Z')+f\"select public.conferir_delta_recebimento_com_continuidade('{id(8)}','{id(9)}','{rec}','{id(7)}',1,1);commit;\")\n return db\ndef snapshot(db):\n keys=['recebimento','links','itens','mapeamento_os','volumes','os','classificacao_itens','classificacao_sku','pausas','aprendizado','divergencias','codigos_divergencias','nfes','totais'];ks=','.join(lit(k)for k in keys)\n o=run(db,'begin;'+settings()+f\"select jsonb_object_agg(k,public.ler_dados_finalizacao_recebimento('{rec}',k,case when k='volumes'then'{id(7)}'::uuid else null end))from unnest(array[{ks}]::text[])k;rollback;\")['stdout'].splitlines();return next(json.loads(x)for x in o if x.startswith('{')and'\"recebimento\"'in x)\ndef args(db):\n payload={'sheets':{'itens':[]},'vps':{'recebimentoId':rec,'finalizadoEm':'2026-12-09T21:00:00Z'},'calendar':{'recebimentoId':rec}}\n return f\"'{rec}','2026-12-09T21:00:00Z',120,false,null,null,'HOMOLOGACAO',\"+lit(json.dumps(snapshot(db)))+'::jsonb,'+lit(json.dumps(payload))+'::jsonb'\ndef call(arg):return'select public.finalizar_recebimento_com_continuidade('+arg+');'\ndef state(db):\n tables=['public.recebimentos','public.recebimento_itens','public.recebimento_item_volumes','public.recebimento_pausas','public.matic_sku','public.recebimento_problemas_pendentes','recebimento_continuidade_privado.operacoes','recebimento_continuidade_privado.comandos','recebimento_continuidade_privado.auditoria','recebimento_integracoes_privado.entregas','recebimento_fronteira_privado.finalizacoes','recebimento_fronteira_privado.finalizacoes_tx']\n parts=','.join(lit(t)+f\",(select coalesce(jsonb_agg(to_jsonb(x)order by to_jsonb(x)::text),'[]')from {t}x)\".replace(t+'x',t+' x')for t in tables)\n return json.loads(run(db,'select jsonb_build_object('+parts+');')['stdout'])\nassert run('postgres','show server_version_num')['stdout'].strip()=='170012';save()\n\ndb=init(10);a=args(db);before=state(db);result=run(db,'begin;'+settings()+call(a)+'commit;');st=state(db);assert len(st['recebimento_fronteira_privado.finalizacoes'])==1 and len(st['recebimento_fronteira_privado.finalizacoes_tx'])==0\nmetadata=run(db,\"select jsonb_agg(jsonb_build_object('table',relname,'rls',relrowsecurity)order by relname)from pg_class where oid in('public.recebimentos'::regclass,'public.recebimento_itens'::regclass,'public.matic_sku'::regclass,'public.recebimento_problemas_pendentes'::regclass);\")['stdout'];assert all(x['rls']for x in json.loads(metadata));proof['cases'].append({'name':'finalFixtureRLS4positive','passed':True,'result':result,'rls':json.loads(metadata),'state':st});save()\nfor n,(table,op)in enumerate([('recebimentos','update'),('recebimento_itens','update'),('matic_sku','insert'),('recebimento_problemas_pendentes','insert')],11):\n db=init(n)\n if table=='recebimento_itens':run(db,'update public.recebimento_itens set volumes_recebidos_total=8;')\n a=args(db);st=state(db);run(db,f\"create policy fixture_final_deny on public.{table} as restrictive for {op} to authenticated \"+('using(false)'if op=='update'else'with check(false)')+';');p=run(db,'begin;'+settings()+call(a)+'commit;',False);assert p['exit']!=0,p;assert state(db)==st;proof['cases'].append({'name':'finalRLSdeny_'+table,'passed':True,'result':p});save()\nproof['summary']={'passed':5,'failed':0,'positiveFinalFixtureRLS':True};save();print(proof['summary'])\n"
+  },
+  "rollback": {
+    "preferred": "Core/consumerflagsOFF. Manter dados/schema/recibos. Callers8antigos ainda executam Snapshotoriginal; novasRPCs503. Nao reabrir recebimentos, reexecutar integracoes ou restaurar dados.",
+    "nativeConfirmed": true
+  },
+  "remainingIntegrationGates": [
+    "Root unico executor DDL DEV com OFF/preposMCP.",
+    "SQL readRLS temporal de R03 precisa capREAD estreita do Snapshot: loop SKU INVOKER nao pode perder catalogo dentro finalizacao comprovada.",
+    "Auxiliares R04 tem capabilities especificas separadas; nao herdam desta cap.",
+    "HTTP consumidor deve distinguir novo efeito/recibo factual e nao rodar cauda no replay.",
+    "Sem Auth Supabase real/HTTP/browser/aceite operacional ou PROD nesta evidencia; fixtures explicitas e cenarios nativos locais."
+  ]
+}

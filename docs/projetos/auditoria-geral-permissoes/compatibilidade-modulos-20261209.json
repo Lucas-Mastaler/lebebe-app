@@ -1,0 +1,11 @@
+{
+  "fonte": "Supabase MCP PROD, leitura de configuração em 09/12/2026; sem usuários ou dados comerciais",
+  "excecoesIndividuaisExistentes": 0,
+  "perfis": [
+    { "perfil": "consultora", "ativo": true, "modulos": ["atendimento_presencial_clientes", "atendimento_presencial_ficha", "atendimento_presencial_registros", "pedidos_personalizados_gestao", "pedidos_personalizados_novo", "procurar_datas"] },
+    { "perfil": "gestao", "ativo": true, "modulos": ["agendamentos", "atendimento_presencial_clientes", "atendimento_presencial_ficha", "atendimento_presencial_fluxo_lojas", "atendimento_presencial_registros", "chamados_finalizados", "configuracoes_procurar_datas", "dashboard", "digisac_finalizacoes_automaticas", "horarios_agendamentos", "hub_vendas_recuperacao", "inteligencia_comercial", "pedidos_personalizados_gestao", "pedidos_personalizados_novo", "pos_venda", "pos_venda_atendimento_automatico", "procurar_datas", "procurar_datas_auditoria", "procurar_datas_performance", "promocoes_mes", "recebimento", "superadmin_usuarios"] },
+    { "perfil": "pos_venda", "ativo": true, "modulos": ["atendimento_presencial_clientes", "atendimento_presencial_ficha", "atendimento_presencial_registros", "configuracoes_procurar_datas", "pedidos_personalizados_gestao", "pedidos_personalizados_novo", "pos_venda_atendimento_automatico", "procurar_datas", "procurar_datas_auditoria", "procurar_datas_performance", "recebimento"] },
+    { "perfil": "recebimento", "ativo": false, "modulos": [] },
+    { "perfil": "supervisora_loja", "ativo": true, "modulos": ["agendamentos", "atendimento_presencial_clientes", "atendimento_presencial_ficha", "atendimento_presencial_fluxo_lojas", "atendimento_presencial_registros", "chamados_finalizados", "dashboard", "digisac_finalizacoes_automaticas", "horarios_agendamentos", "hub_vendas_gestao", "hub_vendas_recuperacao", "inteligencia_comercial", "pedidos_personalizados_gestao", "pedidos_personalizados_novo", "procurar_datas", "superadmin_usuarios"] }
+  ]
+}

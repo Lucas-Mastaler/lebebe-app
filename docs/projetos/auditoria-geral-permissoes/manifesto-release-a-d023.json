@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "projeto": "auditoria-geral-permissoes",
+  "decisao": "D-023",
+  "data": "2026-12-09",
+  "base": "9ea091ef7b4970efdf671c96f8a062eb03083238",
+  "commit_release": "f536a611d3d9a9bba4c2eabc3457c095534d9ed3",
+  "branch": "codex/release-a-runtime",
+  "pull_request": {
+    "numero": 5,
+    "url": "https://github.com/Lucas-Mastaler/lebebe-app/pull/5",
+    "estado": "merged"
+  },
+  "coletado_em_utc": "2026-12-09T22:39:07.056Z",
+  "metodo": "Diff Git exato base→release, sem renomes. SHA-256 calculado sobre os bytes dos blobs de cada commit, sem conversão de final de linha da worktree.",
+  "quantidade_arquivos": 23,
+  "contagens": {
+    "adicionados": 4,
+    "modificados": 19,
+    "testes": 14,
+    "fontes_aplicacao": 7,
+    "dependencias": 2
+  },
+  "parent_release": "e3c8481d718cdb372bd70f92851883e53f413663",
+  "delta_sobre_a1": [
+    "package-lock.json",
+    "package.json"
+  ],
+  "checkout_release_limpo_na_coleta": true,
+  "entradas": [
+    {
+      "arquivo": "package-lock.json",
+      "status": "modificado",
+      "tipo": "dependencias",
+      "bytes_release": 420839,
+      "sha256_release": "d507cadf5aef4e1e61985a7242dda1540903cf345f79826987051f05d09ce97a",
+      "sha256_base": "89754f04a261d24862a6881cc6b27de6936433d25cbe5b05b1c82960ba05224b",
+      "git_blob_release": "b8923cd14ae28b332c46ee36ebcab45aaa826c4d",
+      "git_blob_base": "986c361686e13a028cc9366af835cb498367f75d"
+    },
+    {
+      "arquivo": "package.json",
+      "status": "modificado",
+      "tipo": "dependencias",
+      "bytes_release": 1651,
+      "sha256_release": "18ca97c419afda90a0bae3bf3f813f7a5494a15f17e630112c536f59626c1c80",
+      "sha256_base": "6762ff7bcdadc3942506addc97c3c75a1f76cb5885ffe8740f10aff27d33e84d",
+      "git_blob_release": "32618ea2b8ce04e81d4619f9bb19ab4dfa7e2276",
+      "git_blob_base": "354d07220313939e8e845ba5743dd128cfed9452"
+    },
+    {
+      "arquivo": "src/app/api/atendimento-presencial/atendimentos/[id]/concluir/route.test.ts",
+      "status": "modificado",
+      "tipo": "teste",
+      "bytes_release": 15222,
+      "sha256_release": "9ff8615d000d6b54bd6513d4506254a17b707aaf8ac2151f61b944ee2170f004",
+      "sha256_base": "ad4c7d975377b865dad088dc04b955feb29bb14cc539dbd06c74b6b3bf968dd0",
+      "git_blob_release": "c3c3985df8efb419d83607125b85c5932f509606",
+      "git_blob_base": "f6c0b0117abcb5e386537f205d4b6a1f965808f0"
+    },
+    {
+      "arquivo": "src/app/api/auth/agente/route.test.ts",
+      "status": "modificado",
+      "tipo": "teste",
+      "bytes_release": 2689,
+      "sha256_release": "aa6151fd7c2d532db5789ca2418eed784fe5b0b873ef3d727e7029abbca3ebf3",
+      "sha256_base": "e3eeb280a9da4bfc196e55cb1c9ed4b3ffbcb1c30a4fc465b55872f452433fe7",
+      "git_blob_release": "fd9854608e19f507ab4d4c329d367cab40ba05e2",
+      "git_blob_base": "cb4ef51c75c421dc7691bd28137ad9061b2f7428"
+    },
+    {
+      "arquivo": "src/app/api/hub-vendas/alertas/teste/route.test.ts",
+      "status": "modificado",
+      "tipo": "teste",
+      "bytes_release": 5817,
+      "sha256_release": "c05385aa5b970f7df81921dc12567d240959d8fb18ecca8463bcf43454a218f9",
+      "sha256_base": "ded4cf2d7f41642227e03f8f53a00faa3b72bd069a5dab79ed6c1cbc71771432",
+      "git_blob_release": "e6c9386dcdda784b2616884cbed0135d2c9d4533",
+      "git_blob_base": "7b4b2768d2563a28bfbdd911ebfedd43edb47352"
+    },
+    {
+      "arquivo": "src/app/api/procurar-datas/v2/diagnostico/route.test.ts",
+      "status": "modificado",
+      "tipo": "teste",
+      "bytes_release": 131322,
+      "sha256_release": "f2e3fa59ed9c3d3ab01beb5d6b514752f3b49bd445b665dc62d383130cf21d79",
+      "sha256_base": "db9c882eedd198157e1f6eb0fed8a1e95832d651f5277bc309190095cf18ca8d",
+      "git_blob_release": "51d0906fb7fffda3e29249ddce078fa3ece0e4e7",
+      "git_blob_base": "bd79a1ece6435f40d9835e94388e6d8229df5b43"
+    },
+    {
+      "arquivo": "src/app/api/procurar-datas/v2/pesquisar-compat/route.test.ts",
+      "status": "modificado",
+      "tipo": "teste",
+      "bytes_release": 6142,
+      "sha256_release": "4c949fdf1796d8b004a157c34614f412d25520cdf921185f43f609aca686661d",
+      "sha256_base": "e5927b6b06e0c02efc69f6a5b6764c65410273664c44f96b1ee741aa2140b1c3",
+      "git_blob_release": "8ef15fd7db864a1fda3001ba70079066136a92d0",
+      "git_blob_base": "8d1692906dc42b8490406cd3251fd364e768087b"
+    },
+    {
+      "arquivo": "src/components/inteligencia-comercial/ModalObservacoes.tsx",
+      "status": "modificado",
+      "tipo": "fonte_aplicacao",
+      "bytes_release": 8883,
+      "sha256_release": "4c11888d5130baa0f4be583ce49bd4654c83a7d68720705001b778b46d43eabf",
+      "sha256_base": "78e51ea00ea6e952745183914059cd539c9e540653df50c80e79199f535c507c",
+      "git_blob_release": "0e95dfb06fff1f66f59cbfc3dd01d8e30538f7a3",
+      "git_blob_base": "7b45bdd6b2f2919f932ec14a52d023a3ef60c444"
+    },
+    {
+      "arquivo": "src/components/pedidos-personalizados/SeletorCores.tsx",
+      "status": "modificado",
+      "tipo": "fonte_aplicacao",
+      "bytes_release": 5460,
+      "sha256_release": "3c736ca16f0ded28ac5248992dcbe4ee0b92ab113703a4370caaf0b880fc974f",
+      "sha256_base": "81afb7d3fd080ff24878e53600dce694a461c8b5646cbc10cc8b72987a4e1be0",
+      "git_blob_release": "1b9bba1bfd8b760cd2d24fdd24406d0fe6c27fef",
+      "git_blob_base": "267efccdbc46f389dedec3e87bcd20a2b7f02166"
+    },
+    {
+      "arquivo": "src/lib/atendimento-automatico/respostas.test.ts",
+      "status": "modificado",
+      "tipo": "teste",
+      "bytes_release": 19578,
+      "sha256_release": "9d480f1230957f2710c4efa68d1fa25ace228dd745a5bf5a234945cc92c2d95e",
+      "sha256_base": "4f4971ba8a2b831f91ead40f02fc5b0b110549088d5a50f731bafd7b8eaa0895",
+      "git_blob_release": "a43e555dcaed535ff6b394e727573bb5abd5acbd",
+      "git_blob_base": "2041cdf88406c76cc78c18e342feb421d2ef568b"
+    },
+    {
+      "arquivo": "src/lib/auth/agent-bootstrap.test.ts",
+      "status": "modificado",
+      "tipo": "teste",
+      "bytes_release": 1906,
+      "sha256_release": "7b070eed68f550759eca3bbe2d406e8e150ba2d2986eabb04850e75480d76d3f",
+      "sha256_base": "b13d8b36be7035557d0085ecdd16fccc281573bcfe19844173765a0434fbe972",
+      "git_blob_release": "769547a13dc3c0da583ca8822565ae2e556d962b",
+      "git_blob_base": "c9b1b2e387ce562a307f5eccd6f9025dfdabb463"
+    },
+    {
+      "arquivo": "src/lib/auth/module-access.test.ts",
+      "status": "adicionado",
+      "tipo": "teste",
+      "bytes_release": 4241,
+      "sha256_release": "93c6eeb37cc376f1b5a7bf8749dfdef4591893910b9c3a40c57e59e9f3d43fb4",
+      "sha256_base": null,
+      "git_blob_release": "822bf9dde7a4465c9fb78802ca701ce43ea1ba8a",
+      "git_blob_base": null
+    },
+    {
+      "arquivo": "src/lib/auth/module-access.ts",
+      "status": "modificado",
+      "tipo": "fonte_aplicacao",
+      "bytes_release": 16591,
+      "sha256_release": "b487a6151f33539f6e45965f11a40762703ba26b2e6750c7d77a96da47e775c6",
+      "sha256_base": "14bd3193d54a27cd92a5cbcfc8de10ef81ccbdff2b1b62348628b562418f587f",
+      "git_blob_release": "0cae45c5fa65f73a23299fda069598387592fd48",
+      "git_blob_base": "71e22e5670589e8bc37d15fa61141a0c545ce0b8"
+    },
+    {
+      "arquivo": "src/lib/digisac/finalizacoesAutomaticas.ts",
+      "status": "modificado",
+      "tipo": "fonte_aplicacao",
+      "bytes_release": 29097,
+      "sha256_release": "72668b6873fc71858331daa69b9bcba88c143d0f1be334f48cdee8337cf6160d",
+      "sha256_base": "6cc849210857510f854e9fe680541c4eb121fb5c1370ef137907f01d6dfcf884",
+      "git_blob_release": "37e35907103eda99f54c7948d3d3d02bcdfef752",
+      "git_blob_base": "1fd00da49604d1b9c620fc8890f8c06160d2a270"
+    },
+    {
+      "arquivo": "src/lib/digisac/transferencia-pos-venda.test.ts",
+      "status": "modificado",
+      "tipo": "teste",
+      "bytes_release": 13253,
+      "sha256_release": "cc81cce752ae52860f16cb3ec6668b5fd0f3e722f1a536dd795da5e4d63bdc03",
+      "sha256_base": "0a454482104213fffb1757e25bec71087cbf2ff056bdf2ed1a4dcbb37cb051a8",
+      "git_blob_release": "3f026a934378451a50abef0f3f8ecc735ce16321",
+      "git_blob_base": "e3d360e193e1f1f65764edae79cdbf6c7a872166"
+    },
+    {
+      "arquivo": "src/lib/email/resend.test.ts",
+      "status": "adicionado",
+      "tipo": "teste",
+      "bytes_release": 1642,
+      "sha256_release": "6cf6ab04d1c0ebfb5970dce5a4ec3d24e263ffb95ff61cf5b238e24fd34e75a8",
+      "sha256_base": null,
+      "git_blob_release": "b043e9090269be1deaca4e959e456ab12adb1f6f",
+      "git_blob_base": null
+    },
+    {
+      "arquivo": "src/lib/email/resend.ts",
+      "status": "modificado",
+      "tipo": "fonte_aplicacao",
+      "bytes_release": 8971,
+      "sha256_release": "c984c35cdb73240b08c2942db6880426673ecbf7d539da58a3422f63ddf00564",
+      "sha256_base": "a08269c226e9cb35bceb75591c9c81731e20daae1ec2a0ad629f1ad94d02bd06",
+      "git_blob_release": "52f1aceeb1f8cd5ac2b9878cd32fb93a3df5885f",
+      "git_blob_base": "769dc894e36e69b19a10a3a63839e947ee78b18d"
+    },
+    {
+      "arquivo": "src/lib/inteligencia-comercial/excluir-observacao.test.ts",
+      "status": "adicionado",
+      "tipo": "teste",
+      "bytes_release": 1134,
+      "sha256_release": "5fb04075a800c40c2ac607ac84a23021f54cba75997ac43d262e03073e0b7f21",
+      "sha256_base": null,
+      "git_blob_release": "1409588ff561e979f24aba11dff092ad0ae87233",
+      "git_blob_base": null
+    },
+    {
+      "arquivo": "src/lib/inteligencia-comercial/excluir-observacao.ts",
+      "status": "adicionado",
+      "tipo": "fonte_aplicacao",
+      "bytes_release": 411,
+      "sha256_release": "b2f68ada51a8fcd5bfa25f0f41b0e9887d445ff2b46e558c4ab54258baecb8e7",
+      "sha256_base": null,
+      "git_blob_release": "f755880e71f46cb5f9f428da171b426c9567bf8e",
+      "git_blob_base": null
+    },
+    {
+      "arquivo": "src/lib/procurar-datas/motor/agenda-real-helper.test.ts",
+      "status": "modificado",
+      "tipo": "teste",
+      "bytes_release": 11339,
+      "sha256_release": "7a2fff74c647e769278e7f837c8a5395304d3bc602d9e3b7dc6aa89723dfccd9",
+      "sha256_base": "db36230abd46d9ad85f1ff76182b8561d6467b3141b325bd88f49115678ad044",
+      "git_blob_release": "b54b0f86fdb852973a2094392b8141eaf003efa1",
+      "git_blob_base": "5327f72df71f48dbcd9874ef941e6a71629ef3aa"
+    },
+    {
+      "arquivo": "src/lib/procurar-datas/motor/resolver-origem-operacional.test.ts",
+      "status": "modificado",
+      "tipo": "teste",
+      "bytes_release": 13005,
+      "sha256_release": "55526eabf4a278cf00efbadae0e9cdccd358c3883e17b1d26541671f19b8b6cb",
+      "sha256_base": "e5c0f4f342c2fa5f33789aa70542feb9bacafc8691328808eea409db270180d6",
+      "git_blob_release": "67b6948e49550afdaaf0dd463de8f04a705276b9",
+      "git_blob_base": "6f71b8d261abba67d874d745b171561bbb9823ce"
+    },
+    {
+      "arquivo": "src/lib/superadmin/usuarios.test.ts",
+      "status": "modificado",
+      "tipo": "teste",
+      "bytes_release": 2132,
+      "sha256_release": "95da971b6c245b562d9c05dc358f6b1d370cd62bbfe9ee606b1a8636a8eddab0",
+      "sha256_base": "916a8897bdfa9b1d5767646e6d21b1d9edf450414aef7307439a98d6ba3dec2b",
+      "git_blob_release": "7bf6e65efefe028a0c105c2401f6cb02c6e3d847",
+      "git_blob_base": "cc01a98e2abdcd84bfaacda7cf144f13d08b098c"
+    },
+    {
+      "arquivo": "src/lib/superadmin/usuarios.ts",
+      "status": "modificado",
+      "tipo": "fonte_aplicacao",
+      "bytes_release": 2073,
+      "sha256_release": "91da5f8a35c73b0527e6813a1b2c899b02646d57c478aac34bdf441748bbd56b",
+      "sha256_base": "362c4b5f1d0e33c506deeb5c846eac4384604d81ba26dc3f275813c17a3ceed4",
+      "git_blob_release": "cf664db24f6d0032318ebedfc8b29e5f21a4ed1b",
+      "git_blob_base": "d0e240272d18431558f2c14b4d3db0d1a03cd969"
+    }
+  ],
+  "limites": [
+    "Manifesto descreve somente a release A; não incorpora o restante do candidato D-021/D-022.",
+    "Integridade de arquivos não comprova comportamento funcional nem aprova publicação."
+  ],
+  "merge_commit": "b1a8dafc9e522513639d644bf4550bfab8079a2e",
+  "merged_at_utc": "2026-12-09T22:36:58Z",
+  "deployment_producao": {
+    "id": "dpl_2zfQG8rVszd3bNZGza8TGawmcbMr",
+    "url": "https://lebebe-peho53jvm-lebebes-projects.vercel.app",
+    "estado": "READY",
+    "alias": "https://lebebe.cloud",
+    "git_sha": "b1a8dafc9e522513639d644bf4550bfab8079a2e",
+    "arvore_igual_ao_candidato": true
+  },
+  "pos_publicacao": {
+    "auth": "sessao normal existente, sem extrair credenciais",
+    "rotas_autenticadas": [
+      "/inicio",
+      "/pedidos-personalizados/novo",
+      "/inteligencia-comercial"
+    ],
+    "menu_e_cards_legados_preservados_na_sessao": true,
+    "erros_console_observados": 0,
+    "imagens_quebradas_observadas": 0,
+    "http_anonimo": {
+      "/login": 200,
+      "/api/me/permissoes": 401,
+      "/api/superadmin/perfis": 401,
+      "/agente": 404,
+      "/api/recebimento": 403,
+      "/api/sgi/filtros": 403
+    },
+    "runtime_logs_error_fatal": "Sem linhas error/fatal agrupadas em multiplas leituras filtradas no deployment A; ao menos duas leituras com janela de 15 minutos. Nao se afirma janela continua de 30 minutos.",
+    "migrations_prod": 0,
+    "operacoes_comerciais_de_teste": 0,
+    "rollback_executado": false,
+    "limites": "uma sessao legitima; sem CRUD administrativo/comercial ou comandos de integracao; monitoramento e amostra nao provam todos os usuarios/fluxos"
+  },
+  "atualizado_em_utc": "2026-12-09T23:26:08Z",
+  "fonte_atualizacao": "Fatos pos-publicacao informados pelo coordenador root; esta revisao documental nao executou novos checks operacionais.",
+  "commit_release_papel": "Candidato testado; o SHA publicado consta em merge_commit e deployment_producao.git_sha.",
+  "estado_publicacao": "PUBLICADA_READY_POS_CHECKS_AMOSTRA_CONCLUIDOS",
+  "marco_pos_publicacao": "Registro historico de A, anterior a B; o alias confirmado nesse marco nao significa que A continue sendo o deployment ativo apos B."
+}

@@ -1,3 +1,4 @@
+import { exigirCapacidade, criarMigracaoServidor, gatesConsulta } from '@/lib/auth/permissoes/migracao-servidor'
 import { NextRequest, NextResponse } from 'next/server';
 import { requireModuleAccess } from '@/lib/auth/module-access';
 import { createServiceClient } from '@/lib/supabase/service';
@@ -18,6 +19,9 @@ interface ConexaoDisponivel {
 export async function POST(request: NextRequest) {
   const auth = await requireModuleAccess('digisac_finalizacoes_automaticas');
   if (!auth.ok) return auth.response;
+
+  const negada = await exigirCapacidade(auth, 'digisac_finalizacoes_automaticas.configurar')
+  if (negada) return negada
 
   console.log('[CONEXOES-AUTOMACAO] POST recebido.');
 
@@ -120,9 +124,28 @@ export async function GET() {
   const auth = await requireModuleAccess('digisac_finalizacoes_automaticas');
   if (!auth.ok) return auth.response;
 
+  const migracao = criarMigracaoServidor(auth)
+  const negada = await migracao.exigir('digisac_finalizacoes_automaticas.visualizar')
+  if (negada) return negada
+
   console.log('[CONEXOES-AUTOMACAO] Buscando conexoes disponiveis e habilitadas.');
 
   try {
+    const configurar = await migracao.consultar('digisac_finalizacoes_automaticas.configurar',gatesConsulta())
+    if (configurar && !configurar.permitido) {
+      const [servicos, nomes] = await Promise.all([
+        listarServicosDigisac(),
+        createServiceClient().from('digisac_conexoes_automacao').select('service_id, service_name').eq('ativo',true),
+      ])
+      if (nomes.error) throw Error('nomes_conexoes_nao_confirmados')
+      const conexoes = servicos.map(s=>({serviceId:s.id,serviceName:s.name,type:s.type}))
+      for (const nome of nomes.data ?? []) {
+        if (!conexoes.some(c=>c.serviceId===nome.service_id)) conexoes.push({serviceId:nome.service_id,serviceName:nome.service_name ?? nome.service_id.slice(0,8),type:'whatsapp'})
+      }
+      // Nomes para o filtro pertencem à consulta. Configuração exclusiva não
+      // é consultada no banco nem enviada a um leitor sem essa capacidade.
+      return NextResponse.json({ok:true,conexoes,totalDisponiveis:servicos.length}, {headers:{'Cache-Control':'no-store'}})
+    }
     const supabase = createServiceClient();
 
     const [servicosDigisac, conexoesHabilitadas] = await Promise.all([

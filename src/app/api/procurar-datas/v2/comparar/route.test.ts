@@ -119,7 +119,11 @@ describe('gerarDiagnosticoAdapterV2Comparar', () => {
 describe('GET /api/procurar-datas/v2/comparar', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    validarAcessoMock.mockResolvedValue({ auth: { authorized: true }, response: null })
+    validarAcessoMock.mockResolvedValue({ auth: { authorized: true, userId: 'auth-sintetico', email: 'sintetico@example.invalid', autenticacao: {
+      ok: true, email: 'sintetico@example.invalid',
+      user: { id: 'auth-sintetico', email: 'sintetico@example.invalid', app_metadata: {}, user_metadata: {}, aud: 'authenticated', created_at: '2026-12-09T12:00:00Z' },
+      allowedUser: { id: 'permitido-sintetico', email: 'sintetico@example.invalid', role: 'user', ativo: true },
+    } }, response: null })
   })
 
   it('preserva comparacao estrutural das duas fixtures e adiciona diagnosticoAdapterV2', async () => {

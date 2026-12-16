@@ -1,7 +1,14 @@
-import { describe, expect, it, vi, beforeEach } from 'vitest'
+import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest'
 import { GET } from './route'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
+import { exigirPermissaoRecebimento } from '@/lib/recebimento/permissoes-servidor'
 import { createClient } from '@/lib/supabase/server'
+
+const catalogo=vi.hoisted(()=>({call:vi.fn()}))
+vi.mock('@/lib/auth/sessao-confiavel',()=>({criarLeitorSessaoConfiavelPorRequisicao:()=>({comCatalogoAutenticado:catalogo.call})}))
+afterEach(()=>vi.unstubAllEnvs())
+
+vi.mock('@/lib/recebimento/permissoes-servidor',()=>({exigirPermissaoRecebimento:vi.fn().mockResolvedValue(null)}))
 
 vi.mock('@/lib/auth/matic-auth', () => ({
   validateMaticUser: vi.fn(),
@@ -73,8 +80,22 @@ async function obterItensOs() {
 const recebimentoId = '123e4567-e89b-12d3-a456-426614174000'
 
 describe('GET /api/recebimento/[id]', () => {
+  it('diagnostica código da leitura sem expor erro, mensagem ou detalhes', async () => {
+    vi.mocked(validateMaticUser).mockResolvedValue({ authorized: true } as never)
+    vi.mocked(exigirPermissaoRecebimento).mockResolvedValue(null)
+    mockSupabase({ recebimentos: [{ data: null, error: { code: '42501', message: 'segredo', details: 'token privado' } }] })
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {})
+    try {
+      const response = await GET(new Request('https://example.com') as never, { params: Promise.resolve({ id: recebimentoId }) })
+      expect(response.status).toBe(404)
+      expect(log).toHaveBeenCalledExactlyOnceWith('[recebimento:detalhe]', { etapa: 'recebimento_select', code: '42501', recebimentoId })
+      expect(JSON.stringify(log.mock.calls)).not.toContain('segredo')
+      expect(JSON.stringify(log.mock.calls)).not.toContain('token privado')
+    } finally { log.mockRestore() }
+  })
   beforeEach(() => {
     vi.clearAllMocks()
+    vi.mocked(exigirPermissaoRecebimento).mockResolvedValue(null)
     vi.mocked(validateMaticUser).mockResolvedValue({ authorized: true } as never)
   })
 
@@ -436,4 +457,23 @@ describe('GET /api/recebimento/[id]', () => {
     expect(body.total_previsto).toBe(2)
     expect(body.total_recebido).toBe(0)
   })
+})
+
+it('GETdetalhe passa entidadeEXATAàfronteira e negaantesqualquerquery',async()=>{
+ vi.mocked(validateMaticUser).mockResolvedValue({authorized:true});vi.mocked(exigirPermissaoRecebimento).mockResolvedValue(Response.json({error:'fora'},{status:403}) as never);vi.mocked(createClient).mockClear()
+ const r=await GET(new Request('https://example.invalid/api/recebimento/'+recebimentoId) as never,{params:Promise.resolve({id:recebimentoId})});expect(r.status).toBe(403);expect(exigirPermissaoRecebimento).toHaveBeenCalledWith('recebimento.visualizar','/recebimento/[id]',{tipo:'detailentity',recebimentoId},undefined);expect(createClient).not.toHaveBeenCalled()
+})
+it('GETdetalhe Authnegada impedeconsulta temporal/domínio',async()=>{
+ vi.mocked(validateMaticUser).mockResolvedValue({authorized:false,status:403});vi.mocked(exigirPermissaoRecebimento).mockClear();vi.mocked(createClient).mockClear();const r=await GET(new Request('https://example.invalid') as never,{params:Promise.resolve({id:recebimentoId})});expect(r.status).toBe(403);expect(exigirPermissaoRecebimento).not.toHaveBeenCalled();expect(createClient).not.toHaveBeenCalled()
+})
+
+it('piloto detalhe preserva SKU/localização/volume avulso usando só projeção da entidade',async()=>{
+ for(const[k,v]of Object.entries({NODE_ENV:'development',VERCEL:'',VERCEL_ENV:'',LEBEBE_ENV:'development',LEBEBE_EXPECTED_SUPABASE_REF:'lwsahhiivxewvwlctppx',NEXT_PUBLIC_SUPABASE_URL:'https://lwsahhiivxewvwlctppx.supabase.co',LEBEBE_CONTINUIDADE_RECEBIMENTO_LAB:'true'}))vi.stubEnv(k,v)
+ vi.mocked(validateMaticUser).mockResolvedValue({authorized:true});vi.mocked(exigirPermissaoRecebimento).mockResolvedValue(null)
+ catalogo.call.mockResolvedValue({ok:true,valor:{ok:true,dados:[{codigo_produto:'SKU_HOM',ref_meia:'00042',ref_inteira:null,descricao:'CADEIRA HOM',corredor_sugerido:'A',nivel_sugerido:'2',prateleira_sugerida:'3',volumes_por_item:2}]}})
+ mockSupabase({recebimentos:[{data:{id:recebimentoId,status:'aberto'}}],recebimento_nfes:[{data:[{nfe_id:'nf-own',nfe:{numero_nf:'123',is_os:false,nfe_assistencias:[]}}]}],recebimento_itens:[{data:[{id:'normal',nfe_item_id:'ni-own',nfe_item:{codigo_produto:'42',descricao:'CADEIRA',quantidade:1},recebimento_item_volumes:[],volumes_previstos_total:2,volumes_recebidos_total:0}]}],nfe_itens:[{data:[{id:'ni-own',nfe_id:'nf-own',nfe:{numero_nf:'123'}}]},{data:[{id:'ni-own',nfe_id:'nf-own',codigo_produto:'42',descricao:'CADEIRA',quantidade:1},{id:'ni-avulso',nfe_id:'nf-own',codigo_produto:'42',descricao:'VOLUME 01 BRANCO',quantidade:2}]}],recebimento_os:[{data:[]}],recebimento_pausas:[{data:[]}]})
+ const response=await GET(new Request('http://localhost')as never,{params:Promise.resolve({id:recebimentoId})}),body=await response.json()
+ expect(response.status).toBe(200);expect(catalogo.call).toHaveBeenCalledWith(recebimentoId,expect.any(Function))
+ expect(body.itens.find((v:{id:string})=>v.id==='normal')).toMatchObject({sku_existe:true,sku_codigo_produto:'SKU_HOM',sku_corredor_sugerido:'A',sku_descricao:'CADEIRA HOM (00042)'})
+ expect(body.itens.find((v:{os_numero:string})=>v.os_numero==='os-vol-ni-avulso')).toMatchObject({is_os:true,volumes_previstos_total:2,sku_descricao:'Volume avulso — CADEIRA HOM'})
 })

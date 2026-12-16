@@ -8,7 +8,7 @@ import type { TipoJanelaPerfil } from '@/types/supabase'
 export type TipoJanelaAtual = 'seg_sex' | 'sabado' | 'domingo'
 
 export type JanelaAplicada = {
-  origem: 'perfil'
+  origem: 'perfil' | 'ampliacao'
   id: string
   horaInicio: string
   horaFim: string
@@ -27,7 +27,7 @@ export type AccessWindowCheckResult =
   | {
       ok: false
       permitido: false
-      motivo: 'sem_perfil' | 'sem_janela_ativa' | 'fora_da_janela' | 'usuario_invalido'
+      motivo: 'sem_perfil' | 'sem_janela_ativa' | 'fora_da_janela' | 'usuario_invalido' | 'falha_leitura_temporal'
       tipoJanelaAtual: TipoJanelaAtual
       agoraLocal: string
       janelaAplicada: JanelaAplicada | null
@@ -99,6 +99,86 @@ function dentroDoIntervalo(horaAtual: string, horaInicio: string, horaFim: strin
   return horaAtual >= horaInicio && horaAtual < horaFim
 }
 
+export function ampliacoesIndividuaisDevHabilitadas(env = process.env): boolean {
+  return env.NODE_ENV === 'development' && !env.VERCEL && !env.VERCEL_ENV
+    && env.LEBEBE_ENV === 'development'
+    && env.LEBEBE_EXPECTED_SUPABASE_REF === 'lwsahhiivxewvwlctppx'
+    && env.NEXT_PUBLIC_SUPABASE_URL === 'https://lwsahhiivxewvwlctppx.supabase.co'
+    && env.LEBEBE_JANELAS_INDIVIDUAIS_DEV === 'true'
+}
+
+// Predicado temporal, sem criar atividade/grant. Chamado só depois de confirmar
+// perfil ativo; Auth, módulo e demais restrições continuam nos callers atuais.
+async function considerarAmpliacaoIndividual(
+  legado: AccessWindowCheckResult,
+  usuarioId: string,
+  now: Date,
+  supabaseAdmin: ReturnType<typeof createServiceClient>,
+): Promise<AccessWindowCheckResult> {
+  if (!ampliacoesIndividuaisDevHabilitadas()) return legado
+  const negarLeitura = (): AccessWindowCheckResult => ({
+    ok: false, permitido: false, motivo: 'falha_leitura_temporal',
+    tipoJanelaAtual: legado.tipoJanelaAtual, agoraLocal: legado.agoraLocal, janelaAplicada: null,
+  })
+  try {
+    // Lazy import evita ciclo de inicialização: o avaliador reutiliza os
+    // helpers BRT deste módulo e já distingue fim exclusivo e meia-noite.
+    const { avaliarAcessoTemporal } = await import('./avaliador-temporal')
+    const entrada = {
+      agora: now, atorId: usuarioId, leitura: 'ok' as const,
+      requisitos: { autenticado: true, usuarioAtivo: true, perfilAtivo: true,
+        moduloAtivo: true, moduloPermitido: true, restricoesOperacionaisAtendidas: true },
+      janelasPerfil: legado.janelaAplicada ? [{
+        ...legado.janelaAplicada, tipo: legado.tipoJanelaAtual, ativo: true,
+      }] : [],
+      pedido: { tipo: 'iniciar' as const,
+        escopo: { modulo: 'janela', atividade: 'acesso', entidadeId: usuarioId, etapa: 'inicio' } },
+      contexto: null,
+    }
+    const perfil = avaliarAcessoTemporal({ ...entrada, ampliacoes: [] })
+    if (perfil.permitido) return {
+      ...legado, ok: true, permitido: true, motivo: 'dentro_da_janela',
+    }
+    const { data, error } = await supabaseAdmin.from('app_janelas_acesso_usuario')
+      .select('id,usuario_id,dias_semana,hora_inicio,hora_fim,timezone,ativo,vigencia_inicio,vigencia_fim,autorizado_por,autorizado_em,revogado_em')
+      .eq('usuario_id', usuarioId).eq('ativo', true)
+    if (error || !Array.isArray(data)) {
+      console.error('[ACCESS WINDOW D026] Ampliação não confirmada', { codigo: error ? 'consulta_erro' : 'resposta_invalida' })
+      return negarLeitura()
+    }
+    const instante = (v: unknown) => typeof v === 'string' && Number.isFinite(Date.parse(v)) ? new Date(v).toISOString() : v
+    // Linhas legadas sem contrato completo não ganham datas/autor por default.
+    const ampliacoes = data.filter(a => a.vigencia_inicio !== null && a.vigencia_fim !== null
+      && a.autorizado_por !== null && a.autorizado_em !== null).map(a => ({
+      id: a.id, usuarioId: a.usuario_id, ativo: a.ativo,
+      dataInicio: a.vigencia_inicio, dataFim: a.vigencia_fim, diasSemana: a.dias_semana,
+      horaInicio: a.hora_inicio, horaFim: a.hora_fim, timezone: a.timezone,
+      autorizadorId: a.autorizado_por, autorizadaEm: instante(a.autorizado_em),
+      revogadaEm: a.revogado_em === null ? null : instante(a.revogado_em),
+    }))
+    const decisao = avaliarAcessoTemporal({ ...entrada, ampliacoes })
+    if (!decisao.permitido) {
+      if (decisao.motivo === 'dados_invalidos' || decisao.motivo === 'falha_leitura') {
+        console.error('[ACCESS WINDOW D026] Ampliação não confirmada', { codigo: 'contrato_temporal_invalido' })
+        return negarLeitura()
+      }
+      return legado
+    }
+    if (decisao.modo !== 'ampliacao') return negarLeitura()
+    const aplicada = ampliacoes.find(a => a.id === decisao.referenciaId)
+    if (!aplicada) return negarLeitura()
+    return {
+      ok: true, permitido: true, motivo: 'dentro_da_janela',
+      tipoJanelaAtual: legado.tipoJanelaAtual, agoraLocal: legado.agoraLocal,
+      janelaAplicada: { origem: 'ampliacao', id: aplicada.id, horaInicio: aplicada.horaInicio,
+        horaFim: aplicada.horaFim, timezone: aplicada.timezone },
+    }
+  } catch {
+    console.error('[ACCESS WINDOW D026] Ampliação não confirmada', { codigo: 'consulta_falhou' })
+    return negarLeitura()
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Função principal
 // ---------------------------------------------------------------------------
@@ -113,9 +193,9 @@ function dentroDoIntervalo(horaAtual: string, horaInicio: string, horaFim: strin
  * - Fora do intervalo da janela: bloqueado (motivo: 'fora_da_janela').
  * - Dentro do intervalo: permitido (motivo: 'dentro_da_janela').
  *
- * NOTA: Janelas individuais por usuário (app_janelas_acesso_usuario) NÃO são avaliadas
- * nesta fase. A tabela está modelada mas sem linhas em uso e sem regra de precedência
- * definida. Ver pendência em docs/ia/log_progress.md.
+ * Padrão legado: janelas individuais não são avaliadas. O piloto DEV fechado
+ * LEBEBE_JANELAS_INDIVIDUAIS_DEV soma ampliações completas à janela do perfil,
+ * sem criar contexto de continuidade ou alterar middleware/cron.
  *
  * @param params.usuarioId  ID do usuário em usuarios_permitidos
  * @param params.role       Role do usuário ('user' | 'superadmin')
@@ -199,14 +279,14 @@ export async function checkAccessWindowForUser(params: {
 
   // Sem linha ou linha inativa → sem janela ativa para este tipo de dia
   if (!janelaRow || !janelaRow.ativo || !janelaRow.hora_inicio || !janelaRow.hora_fim) {
-    return {
+    return considerarAmpliacaoIndividual({
       ok: false,
       permitido: false,
       motivo: 'sem_janela_ativa',
       tipoJanelaAtual,
       agoraLocal,
       janelaAplicada: null,
-    }
+    }, params.usuarioId, now, supabaseAdmin)
   }
 
   const janelaAplicada: JanelaAplicada = {
@@ -232,12 +312,12 @@ export async function checkAccessWindowForUser(params: {
     }
   }
 
-  return {
+  return considerarAmpliacaoIndividual({
     ok: false,
     permitido: false,
     motivo: 'fora_da_janela',
     tipoJanelaAtual,
     agoraLocal,
     janelaAplicada,
-  }
+  }, params.usuarioId, now, supabaseAdmin)
 }

@@ -1,17 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createServiceClient } from '@/lib/supabase/service'
-import { validateComercialUser } from '@/lib/auth/sgi-auth'
+import { validarAcessoComercial } from '@/lib/inteligencia-comercial/acesso'
 
 export const runtime = 'nodejs'
 
 const CACHE_24H_MS = 24 * 60 * 60 * 1000
 
 export async function POST(request: NextRequest) {
-  const auth = await validateComercialUser()
-  if (!auth.authorized) {
-    return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
-  }
+  const acesso = await validarAcessoComercial('inteligencia_comercial.sincronizar')
+  if (!acesso.ok) return acesso.response
+  const auth = acesso.auth
 
   let body: { numeroLancamento?: string; forcarAtualizacao?: boolean }
   try {

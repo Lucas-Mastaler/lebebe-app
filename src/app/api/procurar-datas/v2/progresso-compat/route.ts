@@ -26,7 +26,7 @@ export const runtime = 'nodejs'
 
 export async function GET(request: NextRequest) {
   try {
-    const acesso = await validarAcessoProcurarDatas()
+    const acesso = await validarAcessoProcurarDatas('procurar_datas.pesquisar')
     if (acesso.response) return acesso.response
 
     const { searchParams } = new URL(request.url)

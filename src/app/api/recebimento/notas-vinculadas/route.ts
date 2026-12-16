@@ -1,3 +1,4 @@
+import { exigirPermissaoRecebimento } from '@/lib/recebimento/permissoes-servidor'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
@@ -12,8 +13,10 @@ function normalizarPagina(value: string | null): number {
 export async function GET(request: NextRequest) {
   const auth = await validateMaticUser()
   if (!auth.authorized) {
-    return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
+    return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
   }
+  const negativa = await exigirPermissaoRecebimento('recebimento.notas_visualizar','/recebimento')
+  if (negativa) return negativa
 
   const { searchParams } = new URL(request.url)
   const pagina = normalizarPagina(searchParams.get('page'))

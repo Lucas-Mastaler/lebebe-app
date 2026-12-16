@@ -1,0 +1,16 @@
+{
+  "state":"BASE_IMPLANTADA_DEV_OFF_EXTENSOES_EM_EXECUCAO",
+  "sourceMigration":"20261210213858_recebimento_fronteira_transacional.sql",
+  "appliedMigration":"20261210215106_recebimento_fronteira_transacional",
+  "project":"lwsahhiivxewvwlctppx",
+  "engine":"17.12",
+  "rootLocalRecheck":{"command":"node --test scripts/permissoes/ensaiar-fronteira-definitiva-recebimento.test.mjs scripts/permissoes/ensaiar-fronteira-compatibilidade.test.mjs","engine":"PGlite PG17.5","passed":111,"failed":0,"skipped":0},
+  "nativeEvidence":"verificacoes-fronteira-definitiva-r02-d030.json",
+  "preAndPost":{"core":{"habilitado":false,"epoch":1},"activeOperations":0,"domainCounts":{"recebimentos":0,"itens":0,"volumes":0,"pausas":0},"otherPublicFunctionsHash":"7eeaf20cf5f145a720ed194f76d39af4","historyBefore":62,"historyAfter":63},
+  "post":{"privateTableRls":true,"privateTableAcl":"postgres only","wrapper6Invoker":true,"wrapper6Hash":"da6b8f41226a4038c5ffb2918e47fd15","newFunctions":11,"reviewedAclAndSearchPaths":true},
+  "negativeMcp":[{"role":"anon","target":"consultar_janela_recebimento","code":"42501"},{"role":"authenticated sem claims","target":"wrapper6","code":"PT403"},{"role":"authenticated","target":"private.intencoes SELECT","code":"42501"}],
+  "afterNegatives":{"privateIntentions":0,"coreOffEpoch1":true,"otherPublicFunctionsHashUnchanged":true},
+  "productionWrites":0,
+  "operationalFlagsEnabled":false,
+  "limits":["Base somente delta possui continuidade fora do corte", "Controles e finalizacao exigem extensoes proprias", "LAB original nao aplicado", "Homologacao Auth integrada em R01 ainda em curso"]
+}

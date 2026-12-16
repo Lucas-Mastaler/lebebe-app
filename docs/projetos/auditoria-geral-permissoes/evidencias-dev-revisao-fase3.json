@@ -1,0 +1,305 @@
+{
+  "data": "2026-12-09",
+  "alvo": "lwsahhiivxewvwlctppx",
+  "somenteLeitura": true,
+  "contagens": {
+    "versoes": 0,
+    "catalogo": 92,
+    "excecoes": 0,
+    "auditorias": 0,
+    "concessoes": 0
+  },
+  "modos": {
+    "quantidade": 24,
+    "todosLegado": true
+  },
+  "constraints": [
+    {
+      "nome": "app_permissoes_fundacao_sem_aplicacao",
+      "definicao": "CHECK ((modo <> 'aplicacao'::text))"
+    },
+    {
+      "nome": "app_permissoes_migracao_modo_check",
+      "definicao": "CHECK ((modo = ANY (ARRAY['legado'::text, 'comparacao'::text, 'aplicacao'::text])))"
+    },
+    {
+      "nome": "app_permissoes_migracao_modulo_id_fkey",
+      "definicao": "FOREIGN KEY (modulo_id) REFERENCES app_modulos(id) ON DELETE RESTRICT"
+    },
+    {
+      "nome": "app_permissoes_migracao_pkey",
+      "definicao": "PRIMARY KEY (modulo_id)"
+    },
+    {
+      "nome": "app_permissoes_migracao_versao_check",
+      "definicao": "CHECK ((versao >= 0))"
+    }
+  ],
+  "funcoes": [
+    {
+      "schema": "public",
+      "nome": "alterar_permissoes_funcionais",
+      "definer": false,
+      "acl": [
+        "postgres=X/postgres",
+        "service_role=X/postgres"
+      ]
+    },
+    {
+      "schema": "permissoes_privado",
+      "nome": "alterar_permissoes_funcionais",
+      "definer": true,
+      "acl": [
+        "postgres=X/postgres",
+        "service_role=X/postgres"
+      ]
+    },
+    {
+      "schema": "public",
+      "nome": "consultar_contexto_permissoes",
+      "definer": false,
+      "acl": [
+        "postgres=X/postgres",
+        "service_role=X/postgres"
+      ]
+    }
+  ],
+  "colunas": [
+    {
+      "data_type": "text",
+      "table_name": "app_permissoes",
+      "column_name": "chave"
+    },
+    {
+      "data_type": "text",
+      "table_name": "app_permissoes",
+      "column_name": "nome"
+    },
+    {
+      "data_type": "text",
+      "table_name": "app_permissoes",
+      "column_name": "descricao"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "app_permissoes",
+      "column_name": "modulo_id"
+    },
+    {
+      "data_type": "text",
+      "table_name": "app_permissoes",
+      "column_name": "categoria"
+    },
+    {
+      "data_type": "text",
+      "table_name": "app_permissoes",
+      "column_name": "sensibilidade"
+    },
+    {
+      "data_type": "integer",
+      "table_name": "app_permissoes",
+      "column_name": "ordem"
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "app_permissoes",
+      "column_name": "entradas"
+    },
+    {
+      "data_type": "integer",
+      "table_name": "app_permissoes",
+      "column_name": "versao_catalogo"
+    },
+    {
+      "data_type": "boolean",
+      "table_name": "app_permissoes",
+      "column_name": "ativo"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "app_permissoes_auditoria",
+      "column_name": "id"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "app_permissoes_auditoria",
+      "column_name": "configuracao_id"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "app_permissoes_auditoria",
+      "column_name": "ator_usuario_id"
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "app_permissoes_auditoria",
+      "column_name": "antes"
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "app_permissoes_auditoria",
+      "column_name": "depois"
+    },
+    {
+      "data_type": "ARRAY",
+      "table_name": "app_permissoes_auditoria",
+      "column_name": "adicionadas"
+    },
+    {
+      "data_type": "ARRAY",
+      "table_name": "app_permissoes_auditoria",
+      "column_name": "removidas"
+    },
+    {
+      "data_type": "bigint",
+      "table_name": "app_permissoes_auditoria",
+      "column_name": "versao_anterior"
+    },
+    {
+      "data_type": "bigint",
+      "table_name": "app_permissoes_auditoria",
+      "column_name": "versao_resultante"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "app_permissoes_auditoria",
+      "column_name": "criado_em"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "app_permissoes_funcionais_perfil",
+      "column_name": "perfil_id"
+    },
+    {
+      "data_type": "text",
+      "table_name": "app_permissoes_funcionais_perfil",
+      "column_name": "permissao_chave"
+    },
+    {
+      "data_type": "boolean",
+      "table_name": "app_permissoes_funcionais_perfil",
+      "column_name": "permitido"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "app_permissoes_funcionais_usuario",
+      "column_name": "usuario_id"
+    },
+    {
+      "data_type": "text",
+      "table_name": "app_permissoes_funcionais_usuario",
+      "column_name": "permissao_chave"
+    },
+    {
+      "data_type": "boolean",
+      "table_name": "app_permissoes_funcionais_usuario",
+      "column_name": "permitido"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "app_permissoes_migracao",
+      "column_name": "modulo_id"
+    },
+    {
+      "data_type": "text",
+      "table_name": "app_permissoes_migracao",
+      "column_name": "modo"
+    },
+    {
+      "data_type": "bigint",
+      "table_name": "app_permissoes_migracao",
+      "column_name": "versao"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "app_permissoes_perfil",
+      "column_name": "id"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "app_permissoes_perfil",
+      "column_name": "perfil_id"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "app_permissoes_perfil",
+      "column_name": "modulo_id"
+    },
+    {
+      "data_type": "boolean",
+      "table_name": "app_permissoes_perfil",
+      "column_name": "permitido"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "app_permissoes_perfil",
+      "column_name": "created_at"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "app_permissoes_perfil",
+      "column_name": "updated_at"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "app_permissoes_usuario",
+      "column_name": "id"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "app_permissoes_usuario",
+      "column_name": "usuario_id"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "app_permissoes_usuario",
+      "column_name": "modulo_id"
+    },
+    {
+      "data_type": "boolean",
+      "table_name": "app_permissoes_usuario",
+      "column_name": "permitido"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "app_permissoes_usuario",
+      "column_name": "concedido_por"
+    },
+    {
+      "data_type": "text",
+      "table_name": "app_permissoes_usuario",
+      "column_name": "motivo"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "app_permissoes_usuario",
+      "column_name": "created_at"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "app_permissoes_usuario",
+      "column_name": "updated_at"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "app_permissoes_versoes",
+      "column_name": "id"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "app_permissoes_versoes",
+      "column_name": "perfil_id"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "app_permissoes_versoes",
+      "column_name": "usuario_id"
+    },
+    {
+      "data_type": "bigint",
+      "table_name": "app_permissoes_versoes",
+      "column_name": "versao"
+    }
+  ],
+  "drift": "Consulta separada de perfis retornou somente gestao ativo, nome Gestao DEV e descricao de fixture; não foi tentada restauração ou alteração de dados."
+}

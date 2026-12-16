@@ -1,3 +1,4 @@
+import type { ChavePermissao } from '@/lib/auth/permissoes-app'
 import { NextResponse } from 'next/server'
 import { carregarContextoPedidosPersonalizados, type ContextoPedidosPersonalizados } from './contexto'
 import { ehObjeto, ehUuid, jsonErro, lerJsonLimitado, registrarResultado, type ContextoLogPedidos } from './http'
@@ -47,9 +48,10 @@ async function contexto(
   modulos: Parameters<typeof carregarContextoPedidosPersonalizados>[0] = [
     'pedidos_personalizados_gestao',
     'pedidos_personalizados_novo',
-  ]
+  ],
+  capacidade: ChavePermissao = 'pedidos_personalizados.anexos_gerenciar',
 ) {
-  const acesso = await deps.carregarContexto(modulos)
+  const acesso = await deps.carregarContexto(modulos, { capacidade })
   if (!acesso.ok) return acesso
   log.usuarioId = acesso.contexto.allowedUser.id
   return acesso

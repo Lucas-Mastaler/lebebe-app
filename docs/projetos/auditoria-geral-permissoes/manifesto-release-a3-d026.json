@@ -1,0 +1,313 @@
+{
+  "objetivo": "Candidato A3 recuperação anônima por serviço + origem canônica de servidor, QA LOCAL completa semAuth/emailreais",
+  "branch": "codex/release-a3-canonica",
+  "baseMainC": "a0c904edc5b77d9d153fa5b46dc0af1e087a46b2",
+  "commitA3Anterior": "590e3b48010909cbffedba3e2868cb8bfaa3d828",
+  "head": "3bf89e0ba14af8919b823231d53bd4a74ccda166",
+  "tree": "28ee5ba57008bcfb2f0f685a76dbe2fd4bcda6ea",
+  "allowlist": [
+    {
+      "path": "src/app/api/auth/recuperar-senha/route.test.ts",
+      "gitBlob": "04518d72706fb21ae787ba4877e221cd157586b8",
+      "sha256Trabalho": "063f861f3c07260df19afac00ee3afec2806b39b99be43cd73d06d0425aa1298"
+    },
+    {
+      "path": "src/app/api/auth/recuperar-senha/route.ts",
+      "gitBlob": "85f95272ecbbdc4f6df2a1afb3fddb1205233cc2",
+      "sha256Trabalho": "81440d7d448e15b9d5f8f3038711c7501c7f41d3a2b3a77d23d036b2442bced4"
+    },
+    {
+      "path": "src/lib/auth/auditoria-callers.test.ts",
+      "gitBlob": "6b9f31ab91dc79c68726146b87f9e33113dae366",
+      "sha256Trabalho": "fd81e4385e0cba9fc2b78714e67172f7020ce04636f5658889a131a3b7849705"
+    }
+  ],
+  "comportamento": {
+    "eligibilidade": "Input/rate anteslookup de usuarios_permitidos viaServiceClient; não abrepolicyanônima. Ativo apenas; ausente/inativo mantêm200sememail/auditoria.",
+    "origem": "LEBEBE_APP_URL de servidor autoritativa. Presenteinválida não usafallback; foraDEVlocal requerHTTPS. Não usaOrigin/Host/x-forwarded-host.",
+    "validacao": "FormaoriginalsomenteorigemHTTPs/HTTPautorizado; semuserinfo/query/hash/pathprefix/backslash/whitespace. ParserURLretornaorigin, redirectTo exato origin+/resetar-senha.",
+    "dev": "NEXT_PUBLIC_APP_URL somenteseLEBEBE_APP_URLausente eNODE_ENVdevelopment semVERCEL/VERCEL_ENV;HTTP somente localhost/127.0.0.1/[::1] explícito; semlocalhostimplícito.",
+    "configFalha": "Apósrate/elegibilidadeativa:200/no-store/mesmomessage, nãoGenerateLink/email; logestáticoetapaconfig eRESET_EMAIL_FAILED metadataapenas{etapa:config}. Nãoauditadesconhecido/inativo sóporconfig.",
+    "ordem": "Lookup→generateLink→email→RESET_EMAIL_SENT→RESET_SOLICITADO preservados emsucesso. Link/emailfalha preservametadadodeetapa/200;convites/settings/role/status intocados."
+  },
+  "checks": {
+    "Focal": {
+      "pass": 66,
+      "fail": 0,
+      "skip": 0,
+      "files": 2,
+      "comando": "node .env.a3-qa/qa.mjs test src/app/api/auth/recuperar-senha/route.test.ts src/lib/auth/auditoria-callers.test.ts --maxWorkers=1 --reporter=json --outputFile=.env.a3-focal.json",
+      "limite": "Handlersreais+writerrealauditoriainmemory;SupabaseAuth/lookup/Resend/rate/Authsãomocks, nenhumemail/linkAuthreal"
+    },
+    "TypeScript": {
+      "exit": 0,
+      "logVazio": true,
+      "comando": "node .env.a3-qa/qa.mjs typecheck"
+    },
+    "LintFocal": {
+      "files": 3,
+      "errors": 0,
+      "warnings": 0
+    },
+    "Geral": {
+      "pass": 4779,
+      "fail": 0,
+      "skip": 8,
+      "files": 328,
+      "workers": 2,
+      "focal66Incluido": true,
+      "SQL25Incluido": true,
+      "skips": [
+        {
+          "path": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "name": "consulta-datas-mere resolve coordenadas por CEP + numero e nao tenta outras estrategias",
+          "reason": "it.skip legado explícito"
+        },
+        {
+          "path": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "name": "consulta-datas-mere usa endereco completo quando CEP + numero nao encontra",
+          "reason": "it.skip legado explícito"
+        },
+        {
+          "path": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "name": "consulta-datas-mere usa logradouro + numero + cidade + UF quando endereco completo nao encontra",
+          "reason": "it.skip legado explícito"
+        },
+        {
+          "path": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "name": "consulta-datas-mere nao escolhe aleatoriamente quando CEP retorna multiplos candidatos",
+          "reason": "it.skip legado explícito"
+        },
+        {
+          "path": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "name": "consulta-datas-mere rejeita lat/lng invalidos do geo_cache",
+          "reason": "it.skip legado explícito"
+        },
+        {
+          "path": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "name": "consulta-datas-mere retorna geo_cache_nao_resolvido quando nenhuma estrategia encontra",
+          "reason": "it.skip legado explícito"
+        },
+        {
+          "path": "src/lib/google/drive-xml.integration.test.ts",
+          "name": "Drive real: grava, verifica bytes, repete e reconhece FEITO sem duplicar",
+          "reason": "Drive realopt-in desativado, semenvio/arquivoreal"
+        },
+        {
+          "path": "src/lib/recebimento/dfe-limites.integration.test.ts",
+          "name": "Lua em Redis real isolado bloqueia concorrência, repetições, 21ª consulta e CNPJ bloqueado",
+          "reason": "Redis realopt-in desativado"
+        }
+      ],
+      "comando": "PRANCHETA_PGLITE_RUNTIME=C:/workspace/permissoes-pg17-d026/runtime/package/dist/index.js node .env.a3-qa/qa.mjs test --reporter=json --outputFile=.env.a3-geral.json --maxWorkers=2",
+      "nota": "4779 são casosVitest, não4779Postgres. SuíteSQLopcionalnegociaçõesexecutou25casosrealPGlite;C60éprovaSQLseparadaforadestageral."
+    },
+    "SQLlocal": {
+      "suite": "src/app/api/atendimento-presencial/negociacoes/route.test.ts",
+      "pass": 25,
+      "source": "runtimeSql=PRANCHETA_PGLITE_RUNTIME; beforeAllchamacriarBancoP1(runtimeSql);scripts/prancheta/banco-sintetico-p1.mjs importaPGlitedessemesmopath",
+      "engineProbe": {
+        "runtime": "C:/workspace/permissoes-pg17-d026/runtime/package/dist/index.js",
+        "sha256Entry": "a68b156366361ff971db4776f8ef3bb1904ca91b4f2a0c1a378fec319ad9208c",
+        "package": "@electric-sql/pglite@0.3.16",
+        "engine": {
+          "engine": "PostgreSQL 17.5 on aarch64-unknown-linux-gnu, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.74 (1092ec30a3fb1d46b1782ff1b4db5094d3d06ae5), 32-bit",
+          "numero": "170005"
+        },
+        "medicao": "probe real LOCAL depois da geral, mesmo runtimeSql passado ao criarBancoP1; não é somente inferência porprefixo/env",
+        "suite": "src/app/api/atendimento-presencial/negociacoes/route.test.ts",
+        "helper": "scripts/prancheta/banco-sintetico-p1.mjs",
+        "generalCasesSQLPassed": 25,
+        "limites": "WASM17.5 nãoPROD17.6nativo/semconcorrênciareal;C60SQLfora desta geral",
+        "utc": "2026-12-10T07:03:09.248Z"
+      },
+      "probeArtifact": ".env.a3-pg17-runtime-probe.json",
+      "semSQLRecoveryReal": true
+    },
+    "LintGeral": {
+      "exit": 0,
+      "files": 1123,
+      "errors": 0,
+      "warnings": 60,
+      "diagnosticosIdenticosBaseline": true,
+      "eslintPackageLockConfigIguais": true,
+      "baseline": "mainA5/mainC runtimeequivalente, JSONQA946; todas60linhas/regras/textos iguais"
+    },
+    "Build": {
+      "exit": 0,
+      "next": "16.5.1",
+      "compile": "68s",
+      "typescriptNext": "99s",
+      "paginas": "128/128",
+      "comando": "node .env.a3-qa/qa.mjs build",
+      "middlewareAviso": true,
+      "diagnosticosCookiesDynamic": [
+        "/dashboard",
+        "/digisac/finalizacoes-automaticas",
+        "/horarios-agendamentos",
+        "/hub-vendas",
+        "/inicio",
+        "/inteligencia-comercial",
+        "/chamados-finalizados",
+        "/agendamentos",
+        "/pos-venda/importar-nfe-matic",
+        "/pos-venda/atendimento-automatico",
+        "/pos-venda",
+        "/pos-venda/importar-nfe",
+        "/procurar-datas/auditoria",
+        "/promocoes-do-mes",
+        "/configuracoes/procurar-datas",
+        "/procurar-datas",
+        "/promocoes-mes/view"
+      ],
+      "nota": "DEVguardexterno semmutá-lo; leiturasfontesprevistas, provedoresoperacionaisbloqueados. Artefato local nãoaprovado deployPROD. Nãoalegarlogs0ouAuth/emailreal."
+    },
+    "Escopo": {
+      "diffCheck": "PASS",
+      "gitLimpo": true,
+      "sourceFreezeAntesHeavy": true,
+      "nenhumProcessoProprio": true,
+      "semAlteracoesFora3Paths": true
+    }
+  },
+  "auditoriasDependenciasRoot": {
+    "fullInclDev": {
+      "info": 0,
+      "low": 1,
+      "moderate": 12,
+      "high": 15,
+      "critical": 0,
+      "total": 28
+    },
+    "productionOnly": {
+      "info": 0,
+      "low": 0,
+      "moderate": 9,
+      "high": 8,
+      "critical": 0,
+      "total": 17
+    },
+    "origem": "Comandosnpmaudit executadosRoot, nãoagente;28inclDEVvs17Prod nãodriftlock. Recebimentotriagemseparada, nenhumupgradeforaescopo."
+  },
+  "evidenciaProdROInformadaRoot": {
+    "naoExecutadaPorEsteAgente": true,
+    "emailText": true,
+    "ativoBoolNotNull": true,
+    "RLS": true,
+    "ownerPostgres": true,
+    "serviceSELECT": true,
+    "serviceBYPASS": true,
+    "mixedcaseEmails": 0,
+    "casefoldGroupsDuplicados": 0,
+    "limite": "Metadados/contagensnão são fluxoAuthouemailreal; semrowsPII/DML/DDL."
+  },
+  "integracaoPrimarioInformadaRoot": {
+    "commit": "3fc779873",
+    "focal66pass": true,
+    "routeETestCanonicosIguais": true,
+    "auditoriaCallers": "Conflitos comD025 resolvidosRootpreservandoRPC/guards+6casosCON009writerreal;esseprimárioéoutrocontexto, nãoa geral4779desteSHA."
+  },
+  "historicoSetup": "Tentativa1focal nãoiniciouVitest: NODE_ENVtest ignorou.env.local eguardassertDevUrlfalhou. Rootinjetou4constantesDEVpúblicas no wrapperignorado,preservouguard,semreduzirchecks; repetiçãofocal66/0/0. Logpreliminarpreservado.",
+  "gatesPublicacao": [
+    "ConfirmarvalorpublicoLEBEBE_APP_URLProduction viaRoot/decisãohumana aindaasync; nenhumaURLprod hardcoded/inferida ouenv/settingsalterada.",
+    "RedirectToargumentovalidadoexatamentenosmocks;SupabaseURLefetiva/site_url/redirectallowliste entregaAuth/Resendreal nãoexercidosaqui.",
+    "Nenhumenvioemail,Authreal,recoverytoken,URLassinada,OAuth,logout,convite,SQLremoto,grant,proddeploy,push ouPRexecutado nesteensaio."
+  ],
+  "limites": [
+    "PGlite17.5WASM nãoPROD17.6nativo/nenhumaconcorrênciarealdessessões; apenas25testesSQLexistentes eprobeengineLOCALreais.",
+    "Anti-enumeração validastatus/body/cacheuniformes, não égarantiadetimingconstante.",
+    "FunçãoURLprivadaderota, semabstraçãoglobal/consumidoresnovos; localhost nãoéfallbackemProd; DEVexceçãoéexplícita/local.",
+    "Semmudardeps/configversionados, policies/DB/cron/escopos/settings/convites oudocsprimárias. QA/Harness/envignoradospreparadosRoot;conteúdossecretsnãoincluídos."
+  ],
+  "artifacts": [
+    {
+      "path": ".env.a3-focal.json",
+      "sha256": "18cf4f1a5f45c12f0889202ea82993bc66b8ee4cf28ddb544e3403981add533d"
+    },
+    {
+      "path": ".env.a3-focal.log",
+      "sha256": "99aa094354a6074a6f3d3e0081d22e24113d28e244f4297bd78bfe04feb78004"
+    },
+    {
+      "path": ".env.a3-focal-setup-inicial.log",
+      "sha256": "d2ff9d5e07fd8b18bc97e0ddb65ced3aaed54dd6a629e6b6eff0a17b09f5615f"
+    },
+    {
+      "path": ".env.a3-typecheck-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".env.a3-lint-focal.json",
+      "sha256": "ed4db6a5c7d1cd629ebedb81a9a1e6ca2c007b6796b6577f0bd9f23a72b59282"
+    },
+    {
+      "path": ".env.a3-geral.json",
+      "sha256": "17818e09c9c2fc71f581de3cb8d9507d8e7e6cc98f90ed2471e6a35012b262c1"
+    },
+    {
+      "path": ".env.a3-geral.log",
+      "sha256": "9f50793dc3fafa8ee90296a6474e92253c20d5d04d2b6f5bfbdfea0ad7cf0e12"
+    },
+    {
+      "path": ".env.a3-lint-geral.json",
+      "sha256": "3bca52815bbc911f74299e502b32bc1a94f04db205ee6b579ea344e79ab91160"
+    },
+    {
+      "path": ".env.a3-lint-baseline.json",
+      "sha256": "0aa31533478a4736b44de5ea88881d6b561194f42d1d1d573404e797745f551b"
+    },
+    {
+      "path": ".env.a3-build.log",
+      "sha256": "73ca730c248f0a970df7f96eb1665388f6bf138fa1d7638d00590b65ed7f6eec"
+    },
+    {
+      "path": ".env.a3-pg17-runtime-probe.json",
+      "sha256": "29c64d8fb7b7d6ec9cd53654195a403afb1f870f5aa941683e3e55ecdfd8818c"
+    },
+    {
+      "path": ".env.a3-audit.json",
+      "sha256": "568f82944b7dfced768c3d602446218c775dedafc9c99cca4731f6df6f2a1830"
+    },
+    {
+      "path": ".env.a3-audit-prod.json",
+      "sha256": "e6dd45c6cb1ee815d8fe85cebd0b2cfa00a8c9e77d18a1fe48a1a53cf0379cf2"
+    }
+  ],
+  "estado": "Fonte congelada eQApreparatóriaLOCAL concluídas; publicação aguardagatesExternos/Root",
+  "fimUTC": "2026-12-10T07:07:00.067Z",
+  "manifestoOrigemSha256": "1330c6942b7dc174cf1e5806da01732a1abb85f3327be24f1e7d90c69a61d5df",
+  "integracaoRoot": {
+    "sha": "3fc779873",
+    "focal": {
+      "pass": 66,
+      "fail": 0,
+      "skip": 0
+    },
+    "lintFocalExit": 0,
+    "conflitoResolvido": "Somente teste auditoria-callers: preservar RPCs atomicos/guards D025 e restaurar cobertura CON009 com origem canonica. Nenhum caller voltou a DML separado.",
+    "publicado": false,
+    "qaIntegradaEmCurso": "941c340f50d00164c73f3167315261ed50c60ffc"
+  },
+  "productionCanonicalUrlConfirmation": {
+    "key": "LEBEBE_APP_URL",
+    "environment": "Production",
+    "value": "https://lebebe.cloud",
+    "source": "confirmacao explicita do usuario nesta conversa",
+    "secretsIncluded": false
+  },
+  "releaseAfterA7": {
+    "state": "PUBLICADO_E_POS_CHECADO",
+    "productionBase": "52039856e980b9c802c59336bd0802935cf8a7ff",
+    "noProductionEmailSent": true,
+    "candidate": "22354eed2e46b3153b15c90a78aa5ec5dfb6d524",
+    "tree": "178b8c8c97460b70d659783481fcc2b7e9e5bc8f",
+    "pr": 13,
+    "merge": "51b41f142fcc04633a2c56b076c202784bffe96a",
+    "deployment": "dpl_3Y8zitYQiJPRXGJGgEgjTfUjRZBv",
+    "qaProof": "verificacoes-release-a3-d026.json",
+    "testsPassed": 4835,
+    "published": true,
+    "postProof": "verificacoes-pos-publicacao-a3-d026.json",
+    "noNewMigration": true
+  }
+}

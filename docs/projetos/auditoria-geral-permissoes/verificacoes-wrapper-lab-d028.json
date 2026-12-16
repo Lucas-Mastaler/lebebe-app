@@ -1,0 +1,65 @@
+{
+  "base": "894a2159f4a80af67983a2f14142a962ecfb299f",
+  "commit": "0e983d7257c8b3c3b16ab326a3ccce94f442cb01",
+  "tree": "cf02dc69921b93a8d6101b7d0e86979f81937c48",
+  "paths": {
+    "scripts/permissoes/sql/continuidade-recebimento-dev/fronteira-escrita-lab.sql": {
+      "rawSHA256": "9876c68a21fc8189ad2af658b70284e7f57c8b755f656f7293a78a38140eeb49",
+      "gitLFSHA256": "ccfb5943748e5eea32b4c9da32078460e204de0f20cd8d7a7a65156db591e347",
+      "blob": "8d39a57da027f2e56ea1409634813f5947b9dee2"
+    },
+    "scripts/permissoes/ensaiar-fronteira-escrita-recebimento.test.mjs": {
+      "rawSHA256": "87b27ab12134cfd470f59da40093f647428321f8c501e71a280245b437b4ecc1",
+      "gitLFSHA256": "5e786a09532ccb650734670280b5cca8574b4a62d00d774de5f7985b39e66dfb",
+      "blob": "4f83a955337a02f8c7c6ef1abccd519d3bac72a8"
+    }
+  },
+  "sourceParity": {
+    "LABExceptTwoGuardLines": true,
+    "wrapper6OriginalMD5LF": "7dd908dbc283279e22226fddc7430018",
+    "canonical4AndProtocolUnchanged": true
+  },
+  "tests": {
+    "red": {
+      "pass": 0,
+      "fail": 1,
+      "reason": "Missing expected rejection: LAB baseline aceitava wrapper6 alterado"
+    },
+    "green": {
+      "pass": 42,
+      "fail": 0,
+      "skip": 0
+    },
+    "engine": "PostgreSQL17.5/PGlite; suite consulta server_version_num e exige170005",
+    "runtime": "C:/workspace/permissoes-pg17-d026/runtime/package/dist/index.js",
+    "syntaxExit": 0,
+    "lint": {
+      "exit": 0,
+      "errors": 0,
+      "warnings": 0
+    },
+    "diffcheckExit": 0,
+    "typecheck": "NA, somente SQL e JS"
+  },
+  "logs": {
+    ".env.wrapper-preflight-red.tap": {
+      "sha256": "4970c84a426e14a0180632f81aba4680db643407035615fc2e7ec87a8bb99d40"
+    },
+    ".env.wrapper-preflight-green.tap": {
+      "sha256": "bfe111e10f78d32fe82eea2c52511078c8ecd61c8236c0ac560ec8457e35c502"
+    },
+    ".env.wrapper-preflight-lint.json": {
+      "sha256": "c366316f91ce9355aef4c5f4d7889b81dd9f5b9e22a33fcc31ef2b777cd1dff1"
+    }
+  },
+  "limits": [
+    "LAB descartavel, nao migration",
+    "Nao adapta wrapper/envelope novo timerA",
+    "Sem remoto/Docker/Auth/DDL real",
+    "Native8Directed/5Concurrent pertencem fonte3b778 anterior, nao este novo guard"
+  ],
+  "rootSourcePeer": {
+    "materialFindings": 0,
+    "read": "gitshow0e983,2paths;ISDISTINCTFROMguardbeforeCREATE;rollbackfixturecatalogo"
+  }
+}

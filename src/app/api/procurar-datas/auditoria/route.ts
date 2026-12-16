@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { consultarResumoConsumoLocalizacao } from '@/lib/procurar-datas/consumo-localizacao'
 import { createServiceClient } from '@/lib/supabase/service'
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor'
 import { requireModuleAccess } from '@/lib/auth/module-access'
 
 export const runtime = 'nodejs'
@@ -167,6 +168,9 @@ export async function GET(request: NextRequest) {
     console.warn('[PROCURAR_DATAS][auditoria] acesso negado na API')
     return access.response
   }
+
+  const negada = await exigirCapacidade(access, 'procurar_datas_auditoria.visualizar')
+  if (negada) return negada
 
   const { searchParams } = new URL(request.url)
   const id = searchParams.get('id')?.trim()

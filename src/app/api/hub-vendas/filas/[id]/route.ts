@@ -1,3 +1,4 @@
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor'
 import { NextResponse } from 'next/server'
 import { requireHubVendasViewAccess } from '@/lib/auth/module-access'
 import { obterDetalheFilaHubVendas } from '@/lib/digisac/hub-vendas/gestao'
@@ -15,6 +16,9 @@ export async function GET(
   try {
     const auth = await requireHubVendasViewAccess()
     if (!auth.ok) return auth.response
+
+    const negada = await exigirCapacidade(auth, 'hub_vendas_recuperacao.visualizar')
+    if (negada) return negada
 
     const { id } = await params
     if (!id || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {

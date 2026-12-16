@@ -1,3 +1,4 @@
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor'
 import { NextRequest, NextResponse } from 'next/server';
 import { requireModuleAccess } from '@/lib/auth/module-access';
 import { createServiceClient } from '@/lib/supabase/service';
@@ -44,6 +45,9 @@ interface DiagnosticoResponse {
 export async function POST(request: NextRequest) {
   const auth = await requireModuleAccess('digisac_finalizacoes_automaticas');
   if (!auth.ok) return auth.response;
+
+  const negada = await exigirCapacidade(auth, 'digisac_finalizacoes_automaticas.executar')
+  if (negada) return negada
 
   const horarioInicioUTC = new Date().toISOString();
   const horarioInicioBRT = new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });

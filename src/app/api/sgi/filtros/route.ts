@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { SupabaseClient } from '@supabase/supabase-js'
 import { createClient } from '@/lib/supabase/server'
-import { validateComercialUser } from '@/lib/auth/sgi-auth'
+import { validarAcessoComercial } from '@/lib/inteligencia-comercial/acesso'
 import { FILIAIS_VENDAS_SGI } from '@/lib/sgi/filiais-vendas-sgi'
 
 export const runtime = 'nodejs'
@@ -43,10 +43,8 @@ async function fetchDistinct(supabase: SupabaseClient, column: string): Promise<
 }
 
 export async function GET() {
-  const auth = await validateComercialUser()
-  if (!auth.authorized) {
-    return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
-  }
+  const acesso = await validarAcessoComercial('inteligencia_comercial.visualizar')
+  if (!acesso.ok) return acesso.response
 
   const supabase = await createClient()
 

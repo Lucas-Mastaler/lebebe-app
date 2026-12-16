@@ -1,0 +1,278 @@
+{
+  "dataUTC": "2026-12-10T06:39:18Z",
+  "pacote": "C fundacao inerte",
+  "estado": "PUBLICADO_READY_POS_CHECK_APROVADO_AMOSTRAL",
+  "pr": 11,
+  "candidato": "8c6160fa84d2607d1dc1d1386bc7af8ad794d1c4",
+  "merge": "a0c904edc5b77d9d153fa5b46dc0af1e087a46b2",
+  "mergeUTC": "2026-12-10T06:07:38Z",
+  "arvoreCandidatoEMerge": "0599940126d78764c2e752bc36af038b563b19f5",
+  "deployment": "dpl_7gNp2gWwFXuz3ZLqEvntMJJi2g5S",
+  "url": "https://lebebe-jubmd81e5-lebebes-projects.vercel.app",
+  "canonico": "https://lebebe.cloud",
+  "ready": true,
+  "target": "production",
+  "http": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": "/login",
+        "status": 200,
+        "success": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": "/api/me/permissoes",
+        "status": 401,
+        "success": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": "/design-system",
+        "status": 404,
+        "success": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": "/preview-pv-batido",
+        "status": 404,
+        "success": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": "/atendimento-presencial/prancheta/teste-produtos-essenciais",
+        "status": 404,
+        "success": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "path": "/procurar-datas/dev-v2",
+        "status": 404,
+        "success": true
+      }
+    }
+  ],
+  "bancoPos": {
+    "current_user": "postgres",
+    "catalog_entries": 112,
+    "legacy_fingerprints": {
+      "links": "571937b60c9c9bd4b74083d5595abced",
+      "users": "4b2121b78b66b5254fbaa44e6d6d82c6",
+      "modules": "571f5ccbb2700f134b0299f19fa29a9f",
+      "profiles": "e04c964429279ea179abad416f703b66",
+      "userGrants": "d751713988987e9331980363e24189ce",
+      "profileGrants": "3626e5f99784f41725eb14e09276468f"
+    },
+    "counts": {
+      "modes": 26,
+      "audits": 0,
+      "catalog": 92,
+      "versions": 0,
+      "userGrants": 0,
+      "profileGrants": 0,
+      "nonLegacyModes": 0
+    },
+    "table_acl": [
+      {
+        "rls": true,
+        "owner": "postgres",
+        "table": "app_permissoes",
+        "anonAny": false,
+        "authAny": false,
+        "serviceDml": false,
+        "serviceSelect": true
+      },
+      {
+        "rls": true,
+        "owner": "postgres",
+        "table": "app_permissoes_auditoria",
+        "anonAny": false,
+        "authAny": false,
+        "serviceDml": false,
+        "serviceSelect": true
+      },
+      {
+        "rls": true,
+        "owner": "postgres",
+        "table": "app_permissoes_funcionais_perfil",
+        "anonAny": false,
+        "authAny": false,
+        "serviceDml": false,
+        "serviceSelect": true
+      },
+      {
+        "rls": true,
+        "owner": "postgres",
+        "table": "app_permissoes_funcionais_usuario",
+        "anonAny": false,
+        "authAny": false,
+        "serviceDml": false,
+        "serviceSelect": true
+      },
+      {
+        "rls": true,
+        "owner": "postgres",
+        "table": "app_permissoes_migracao",
+        "anonAny": false,
+        "authAny": false,
+        "serviceDml": false,
+        "serviceSelect": true
+      },
+      {
+        "rls": true,
+        "owner": "postgres",
+        "table": "app_permissoes_versoes",
+        "anonAny": false,
+        "authAny": false,
+        "serviceDml": false,
+        "serviceSelect": true
+      }
+    ],
+    "functions": [
+      {
+        "anon": false,
+        "auth": false,
+        "name": "permissoes_privado.alterar_permissoes_funcionais",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": true,
+        "service": true,
+        "md5Prosrc": "17f4d6865a78a7ffe4dbd664086d1ae6",
+        "volatility": "v"
+      },
+      {
+        "anon": false,
+        "auth": false,
+        "name": "permissoes_privado.dependencias_satisfeitas",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "service": true,
+        "md5Prosrc": "537dae8674016774ee6a10bd921ce0b1",
+        "volatility": "s"
+      },
+      {
+        "anon": false,
+        "auth": false,
+        "name": "public.alterar_permissoes_funcionais",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "service": true,
+        "md5Prosrc": "b3f507ad8458d5691e6dad8e3bd48ddc",
+        "volatility": "v"
+      },
+      {
+        "anon": false,
+        "auth": false,
+        "name": "public.consultar_contexto_permissoes",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "service": true,
+        "md5Prosrc": "27323851f11943384f93a57c8b2c4b9b",
+        "volatility": "s"
+      }
+    ],
+    "private_acl": {
+      "anonUsage": false,
+      "authUsage": false,
+      "serviceUsage": true
+    },
+    "application_blocked": true,
+    "d013_metadata": true,
+    "history": [
+      {
+        "name": "fundacao_permissoes_funcionais",
+        "version": "20261210055940"
+      },
+      {
+        "name": "catalogo_permissoes_funcionais",
+        "version": "20261210060216"
+      },
+      {
+        "name": "validar_dependencias_permissoes_funcionais",
+        "version": "20261210060240"
+      },
+      {
+        "name": "atualizar_metadados_d013_catalogo_permissoes",
+        "version": "20261210060308"
+      }
+    ],
+    "sgi_hash": "e4d26e53e576e0e94b6fa94836c68db4"
+  },
+  "advisorsDelta": [
+    {
+      "name": "rls_enabled_no_policy",
+      "level": "INFO",
+      "before": 62,
+      "after": 68
+    },
+    {
+      "name": "function_search_path_mutable",
+      "level": "WARN",
+      "before": 12,
+      "after": 12
+    },
+    {
+      "name": "anon_security_definer_function_executable",
+      "level": "WARN",
+      "before": 7,
+      "after": 7
+    },
+    {
+      "name": "authenticated_security_definer_function_executable",
+      "level": "WARN",
+      "before": 7,
+      "after": 7
+    },
+    {
+      "name": "auth_leaked_password_protection",
+      "level": "WARN",
+      "before": 1,
+      "after": 1
+    }
+  ],
+  "browser": {
+    "sessaoLegitimaExistente": true,
+    "inicioRenderizado": true,
+    "mePermissoes200": 2,
+    "recebimentoTituloReal": true,
+    "recebimentoGET": 200,
+    "consoleErros": 0,
+    "comandosComerciais": 0,
+    "tabTemporariaFechada": true
+  },
+  "monitoramento": {
+    "inicial": "amostra error/fatal por deployment, since15m, sem linhas; nao observacao continua de15min",
+    "posteriorUTC": "2026-12-10T06:39:18Z",
+    "posterior": "error/fatal por deployment, agrupado requestPath, since15m, sem grupos; READY e aliases confirmados",
+    "limites": "amostragem dos logs disponiveis, sem prova de todos os fluxos/funcionarios/integracoes"
+  },
+  "rollback": {
+    "executado": false,
+    "alvo": "dpl_CqCiPt4UDuaDdyapxwaHautf5yRi",
+    "mainAnterior": "bfeb7b1f4023280f9b87aece2e10e43bd50cfb64",
+    "estrategia": "voltar app A5 e manter estruturas aditivas inertes; sem restore/drop/replay"
+  },
+  "ativacaoReal": false,
+  "novasConcessoes": 0
+}

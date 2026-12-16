@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "data": "2026-12-09",
+  "coletado_em_utc": "2026-12-09T23:26:55.288Z",
+  "projeto": "auditoria-geral-permissoes",
+  "decisao": "D-023",
+  "recorte": "4B: Auth positivo e CRUD/upload Promoções pelo HTTP Next real",
+  "fonte_base": "eb5dcdf8e5f5dcd2992359f2938d061bc878f538",
+  "branch_fixture": "codex/teste-promocoes-d023",
+  "ambiente": "Somente DEV em worktree isolada; sem produção ou deploy",
+  "next": "16.5.1",
+  "transporte": "Next dev real em loopback; rotas originais; cookies SSR criados pelo Supabase Auth real e mantidos somente em RAM",
+  "sem_mocks_de_auth_permissoes_clientes_repo_storage": true,
+  "sem_workstores_privados_next": true,
+  "guard_dev_inalterado": true,
+  "operador": "Identidade sintética comum role=user, perfil e concessões reais DEV com reserva exata e TTL, coordenados por MCP",
+  "modulo": "promocoes_mes",
+  "rota_catalogo": "/promocoes-do-mes",
+  "capacidades": [
+    "promocoes_mes.visualizar",
+    "promocoes_mes.criar",
+    "promocoes_mes.editar",
+    "promocoes_mes.excluir"
+  ],
+  "fixture_ids": {
+    "quantidade": 3,
+    "papeis": [
+      "promoção",
+      "primeiro PDF",
+      "PDF substituto"
+    ],
+    "gerador_privado_server_only": true,
+    "crypto_global_inalterado": true,
+    "escopo_fechado": true,
+    "prova_local_testes_aprovados": 14,
+    "alteracao_temporaria": "Somente import e duas chamadas de geração de UUID no repositório da worktree de teste; fonte restaurada ao HEAD após parar o servidor",
+    "helpers_ignorados_nao_publicados": true
+  },
+  "anonimo": {
+    "resultado": "aprovado",
+    "chamadas": [
+      {
+        "metodo": "GET",
+        "caminho": "/api/me/permissoes",
+        "status": 401
+      },
+      {
+        "metodo": "GET",
+        "caminho": "/api/promocoes-mes",
+        "status": 401
+      },
+      {
+        "metodo": "POST",
+        "caminho": "/api/promocoes-mes",
+        "status": 401
+      },
+      {
+        "metodo": "GET",
+        "caminho": "/api/promocoes-mes/{id_reservado}",
+        "status": 401
+      },
+      {
+        "metodo": "PATCH",
+        "caminho": "/api/promocoes-mes/{id_reservado}",
+        "status": 401
+      },
+      {
+        "metodo": "DELETE",
+        "caminho": "/api/promocoes-mes/{id_reservado}",
+        "status": 401
+      }
+    ]
+  },
+  "autenticado": {
+    "resultado": "aprovado",
+    "exit_code": 0,
+    "chamadas": [
+      {
+        "metodo": "GET",
+        "caminho": "/api/me/permissoes",
+        "status": 200
+      },
+      {
+        "metodo": "POST",
+        "caminho": "/api/promocoes-mes",
+        "status": 201
+      },
+      {
+        "metodo": "GET",
+        "caminho": "/api/promocoes-mes/{id_reservado}",
+        "status": 200
+      },
+      {
+        "metodo": "PATCH",
+        "caminho": "/api/promocoes-mes/{id_reservado}",
+        "status": 200
+      },
+      {
+        "metodo": "PATCH",
+        "caminho": "/api/promocoes-mes/{id_reservado}",
+        "status": 200
+      },
+      {
+        "metodo": "DELETE",
+        "caminho": "/api/promocoes-mes/{id_reservado}",
+        "status": 200
+      },
+      {
+        "metodo": "GET",
+        "caminho": "/api/promocoes-mes/{id_reservado}",
+        "status": 404
+      }
+    ],
+    "criar_consultar_editar_substituir_excluir": true,
+    "criado_por_conferido_com_actor": true,
+    "arquivo_antigo_ausente_apos_substituicao": true,
+    "pdf_privado_bytes_conferidos": true,
+    "pdf_sha256": "ff77270a04111598840092aeed9f1060cf0fc00ba5f5b28d179c303c1bc28b1f",
+    "ids_de_resposta_conferidos_com_fila_reservada": true
+  },
+  "limpeza_local": {
+    "promocoes_arquivos_pendencias_storage_verificados_zero_pelo_runner": true,
+    "auth_sintetica_removida_pelo_helper_guardado": true,
+    "auth_cleanup_exit_code": 0,
+    "tabelas_permissoes_nao_alteradas_por_este_agente": true,
+    "escopo_expirado_confirmado": true,
+    "servidor_proprio_encerrado": true,
+    "listener_3104_apos_encerramento": 0,
+    "fonte_repositorio_restaurada": true,
+    "git_status_limpo": true
+  },
+  "limpeza_mcp_coordenador": {
+    "fonte": "Confirmação MCP fornecida pelo Root após o runner e a remoção Auth; não repetida por este agente",
+    "contadores": {
+      "auth": 0,
+      "perfil": 0,
+      "usuario": 0,
+      "reservas_globais": 0,
+      "grants_funcionais_globais": 0,
+      "promocoes": 0,
+      "arquivos": 0,
+      "pendencias": 0,
+      "storage": 0
+    }
+  },
+  "limites": [
+    "Gerador de IDs determinístico e privado foi usado exclusivamente para obedecer à reserva; não foi publicado nem é comportamento de produção.",
+    "Teste HTTP de integração real DEV com operador sintético; não é validação visual/UI, perfil operacional real ou homologação comercial.",
+    "Não comprova comportamento em produção nem autoriza merge, deploy ou ativação de permissões operacionais.",
+    "Nenhum cookie, token, hash de login, URL assinada, header, conteúdo de ambiente ou escopo foi copiado para esta prova."
+  ]
+}

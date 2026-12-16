@@ -1,0 +1,2355 @@
+{
+  "rootAppSource": "85130bb889a73eab2acb9fd152197c0cabffd22a",
+  "sqlOrigin": "522985793061dc4577c61a6d44894ce1ee0870dd",
+  "consumerOrigin": "5236e589c801461ab9c182e9b6f3182587aa271d",
+  "browserScriptCommit": "5e5a071082889e0b451d2f8026efd6eea178ffd9",
+  "sourceFiles": {
+    "src/lib/recebimento/continuidade-delta-normal-sql.test.ts": {
+      "blob": "d3704703ceb9f3563be2d8c07e26e4cbb66cf39c",
+      "sha256LF": "d77350041589b13c7ce7b4ec923e7fef43222a27771c9f09e4a9090e4c3daac2"
+    },
+    "supabase/migrations/20261210132852_continuidade_delta_normal_recebimento.sql": {
+      "blob": "d9cd7431ef2c3dd90ca81d68b4d511bc9e70f87e",
+      "sha256LF": "fbfa8618c0f2fbd811e5b2ce1c1f58ecaec110a8d87a222c6ffb6d40ef31214d"
+    },
+    "src/app/recebimento/[id]/PageClient.tsx": {
+      "blob": "0461b892e6d514ac472da4fab18bcc82d32f301b",
+      "sha256LF": "509b30d66322bd25dc4883df9eb0f7b271f1c13cb36f19f2789f3ef398f59c26"
+    },
+    "src/lib/auth/sessao-confiavel.ts": {
+      "blob": "9e6c1707672c5a9b16651da2e21254eb8c661241",
+      "sha256LF": "f8434611ef77c92b707571fa68192a3e6f4e539dd9cb117082ccede083a2e6e6"
+    },
+    "src/lib/auth/sessao-delta-continuidade.test.ts": {
+      "blob": "2c4181f85d0bdf54d9fa15d449832bbdb3eaccbd",
+      "sha256LF": "fd6690626f6d3f5f28555195a31c5273d4e45eb7277493ed17264577cfce9d11"
+    },
+    "src/lib/recebimento/comando-delta-cliente.test.ts": {
+      "blob": "4d66dd7c95e83027dfbb04cd4bfd8fe0369f51d7",
+      "sha256LF": "3dea27085cd4ccfd58ea1087495affd1790ed61bde9c8a560a34cb95f3fad295"
+    },
+    "src/lib/recebimento/comando-delta-cliente.ts": {
+      "blob": "69e6af3a0ccb65248c4ec2ecc01abb542072cc19",
+      "sha256LF": "2fa05ddf2d2178c183f55c1803e993a275e630dff4edc9b526fdbe573acd4981"
+    },
+    "src/lib/recebimento/conferencia-volumes-piloto.test.ts": {
+      "blob": "c0eec03ccdd9b2c47642944dbfcbe9a92ec68702",
+      "sha256LF": "78db096cba435db59636da6156b434eaf6de169d977c16a182d7b959db9f32f3"
+    },
+    "src/lib/recebimento/conferencia-volumes.ts": {
+      "blob": "48b38313147a1926b492236677cd2cf23b6cf725",
+      "sha256LF": "cf3962ed8897259a95b3f1fcdfb08e348d5129cbd18471d54326143a301c9df9"
+    }
+  },
+  "evidence": {
+    "consumer": {
+      "path": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-consumidor-d026\\le-bebe\\.env.consumer-pt410-entrega.json",
+      "sha256": "130b0017ebb40a95ffc3ca0094d082b3f57fb2cbade926dbc5221d33a199aed1",
+      "data": {
+        "commit": "5236e589c801461ab9c182e9b6f3182587aa271d",
+        "base": "5097417961a189d064ea31f0d579250fb7bdbc3b",
+        "paths": [
+          {
+            "path": "src/app/recebimento/[id]/PageClient.tsx",
+            "sha256Lf": "509b30d66322bd25dc4883df9eb0f7b271f1c13cb36f19f2789f3ef398f59c26",
+            "workingNormalizedSha256": "509b30d66322bd25dc4883df9eb0f7b271f1c13cb36f19f2789f3ef398f59c26"
+          },
+          {
+            "path": "src/lib/auth/sessao-confiavel.ts",
+            "sha256Lf": "f8434611ef77c92b707571fa68192a3e6f4e539dd9cb117082ccede083a2e6e6",
+            "workingNormalizedSha256": "f8434611ef77c92b707571fa68192a3e6f4e539dd9cb117082ccede083a2e6e6"
+          },
+          {
+            "path": "src/lib/auth/sessao-delta-continuidade.test.ts",
+            "sha256Lf": "fd6690626f6d3f5f28555195a31c5273d4e45eb7277493ed17264577cfce9d11",
+            "workingNormalizedSha256": "fd6690626f6d3f5f28555195a31c5273d4e45eb7277493ed17264577cfce9d11"
+          },
+          {
+            "path": "src/lib/recebimento/comando-delta-cliente.test.ts",
+            "sha256Lf": "3dea27085cd4ccfd58ea1087495affd1790ed61bde9c8a560a34cb95f3fad295",
+            "workingNormalizedSha256": "3dea27085cd4ccfd58ea1087495affd1790ed61bde9c8a560a34cb95f3fad295"
+          },
+          {
+            "path": "src/lib/recebimento/comando-delta-cliente.ts",
+            "sha256Lf": "2fa05ddf2d2178c183f55c1803e993a275e630dff4edc9b526fdbe573acd4981",
+            "workingNormalizedSha256": "2fa05ddf2d2178c183f55c1803e993a275e630dff4edc9b526fdbe573acd4981"
+          },
+          {
+            "path": "src/lib/recebimento/conferencia-volumes-piloto.test.ts",
+            "sha256Lf": "78db096cba435db59636da6156b434eaf6de169d977c16a182d7b959db9f32f3",
+            "workingNormalizedSha256": "78db096cba435db59636da6156b434eaf6de169d977c16a182d7b959db9f32f3"
+          },
+          {
+            "path": "src/lib/recebimento/conferencia-volumes.ts",
+            "sha256Lf": "cf3962ed8897259a95b3f1fcdfb08e348d5129cbd18471d54326143a301c9df9",
+            "workingNormalizedSha256": "cf3962ed8897259a95b3f1fcdfb08e348d5129cbd18471d54326143a301c9df9"
+          }
+        ],
+        "checks": {
+          "focals": {
+            "pass": 346,
+            "fail": 0,
+            "skip": 0,
+            "files": 9,
+            "new": 22,
+            "baseline": 324,
+            "perFile": [
+              {
+                "path": "C:/Users/lebeb/.codex/worktrees/lebebe-recebimento-consumidor-d026/le-bebe/src/lib/auth/matic-auth-callers.test.ts",
+                "cases": 93
+              },
+              {
+                "path": "C:/Users/lebeb/.codex/worktrees/lebebe-recebimento-consumidor-d026/le-bebe/src/lib/auth/sessao-confiavel-transporte.test.ts",
+                "cases": 40
+              },
+              {
+                "path": "C:/Users/lebeb/.codex/worktrees/lebebe-recebimento-consumidor-d026/le-bebe/src/lib/auth/sessao-confiavel.test.ts",
+                "cases": 53
+              },
+              {
+                "path": "C:/Users/lebeb/.codex/worktrees/lebebe-recebimento-consumidor-d026/le-bebe/src/lib/auth/sessao-delta-continuidade.test.ts",
+                "cases": 36
+              },
+              {
+                "path": "C:/Users/lebeb/.codex/worktrees/lebebe-recebimento-consumidor-d026/le-bebe/src/lib/recebimento/comando-delta-cliente.test.ts",
+                "cases": 38
+              },
+              {
+                "path": "C:/Users/lebeb/.codex/worktrees/lebebe-recebimento-consumidor-d026/le-bebe/src/lib/recebimento/conferencia-volumes-piloto.test.ts",
+                "cases": 40
+              },
+              {
+                "path": "C:/Users/lebeb/.codex/worktrees/lebebe-recebimento-consumidor-d026/le-bebe/src/lib/recebimento/conferencia-volumes.test.ts",
+                "cases": 13
+              },
+              {
+                "path": "C:/Users/lebeb/.codex/worktrees/lebebe-recebimento-consumidor-d026/le-bebe/src/lib/recebimento/permissoes-rotas.test.ts",
+                "cases": 26
+              },
+              {
+                "path": "C:/Users/lebeb/.codex/worktrees/lebebe-recebimento-consumidor-d026/le-bebe/src/app/recebimento/[id]/page-piloto.test.ts",
+                "cases": 7
+              }
+            ],
+            "result": ".env.consumer-pt410-focais.json"
+          },
+          "typescript": {
+            "exit": 0,
+            "log": ".env.consumer-pt410-tsc.log",
+            "config": ".env.consumer-tsconfig.json"
+          },
+          "lint": {
+            "exit": 0,
+            "errors": 0,
+            "warnings": 9,
+            "baselineWarnings": 9,
+            "files": 7,
+            "log": ".env.consumer-pt410-lint.log"
+          },
+          "diffcheck": true,
+          "oldFiveArgsByteIdentical": true,
+          "oldFiveArgsCases": 93,
+          "legacyConferirVolumesIdentical": true,
+          "peer": {
+            "agent": "comercial_datas",
+            "previousProtocolReviewFindings": 0,
+            "finalHttpStatusAliasAndNullUiReviewPending": true,
+            "browserAfterRootIntegrationPending": true
+          }
+        },
+        "ramReproduction": {
+          "file": ".env.consumer-pt410-ram.json",
+          "sha256": "c3e6ba1f93260eaa8941194acb9cdca1bd57e9a3225d65ef435655b161770bbc",
+          "note": "Actual old/new controllers in RAM. SQL denial/epoch simulated; no SQL/Auth/HTTP."
+        },
+        "intermediateFailure": {
+          "file": ".env.consumer-pt410-focais-status-shadow.json",
+          "pass": 345,
+          "fail": 1,
+          "typescript": ".env.consumer-pt410-tsc-status-shadow.log",
+          "cause": "HTTP status variable shadowed by historical mapped status; corrected alias httpStatus before final QA"
+        },
+        "effects": {
+          "remoteSql": 0,
+          "auth": 0,
+          "http": 0,
+          "server": 0,
+          "push": 0,
+          "globalQa": 0
+        },
+        "limits": [
+          "PT410 means this original POST attempt rolled back; no new server tombstone or historical receipt modification is asserted.",
+          "Only POST HTTP410 plus exact statuswire marker resets local context/pending. Getter absent/410 or transport uncertainty stays pending.",
+          "Reset generates no IDs or request; the next deliberate action must pass fresh SQL start authorization.",
+          "Profile/origin may become valid again; local reset does not claim irreversible server invalidation.",
+          "Uncertain first command without confirmed context still has no generic TTL or automatic escape.",
+          "SQL and native validation are Root-owned; browser is separately mocked by peer."
+        ]
+      }
+    },
+    "ram": {
+      "path": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-consumidor-d026\\le-bebe\\.env.consumer-pt410-ram.json",
+      "sha256": "c3e6ba1f93260eaa8941194acb9cdca1bd57e9a3225d65ef435655b161770bbc",
+      "data": {
+        "base": "5097417961a189d064ea31f0d579250fb7bdbc3b",
+        "beforeSha256": "8c91440f92c1821b712f61a26cbb191aa0450c0e00457c4e2fd001a1da9575f9",
+        "afterSha256": "2fa05ddf2d2178c183f55c1803e993a275e630dff4edc9b526fdbe573acd4981",
+        "execution": "Actual controllers before/after transpiled/imported in RAM; SQL epoch/rejection supplied as a simulated outcome, no SQL/Auth/HTTP execution",
+        "before": {
+          "confirmedContextReusedAfterDefinitiveRejection": true,
+          "newCommandIdButStuckContext": true
+        },
+        "after": {
+          "matchingOriginalPost410ResetsLocalReferenceOnly": true,
+          "noUuidGeneratedByResetOrReload": true,
+          "nextDeliberateActionCreatesNewContextAndCommand": true,
+          "http410UnexpectedBodyPreservesPending": true,
+          "quantity400PreservesConfirmedContext": true,
+          "unknownFirstCommandSurvivesReloadWithOnlyTwoIds": true
+        },
+        "limits": [
+          "No server tombstone or historical receipt was changed by local reset.",
+          "No TTL or getter-absence shortcut was introduced.",
+          "SQL temporal authorization on the next new context remains mandatory."
+        ],
+        "effects": {
+          "nativeSql": 0,
+          "http": 0,
+          "auth": 0,
+          "remote": 0
+        }
+      }
+    },
+    "sql": {
+      "path": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-continuidade-delta-normal-d026\\le-bebe\\.env.continuidade-core-410-proof.json",
+      "sha256": "6b192730b020142afa7c08530363847fcf119723e18d703fec10fa21866e4c58",
+      "data": {
+        "commit": "522985793061dc4577c61a6d44894ce1ee0870dd",
+        "base": "6d0e21278c476a0ed72d615642f2716fdacd6b66",
+        "source": {
+          "supabase/migrations/20261210132852_continuidade_delta_normal_recebimento.sql": {
+            "sha256": "fbfa8618c0f2fbd811e5b2ce1c1f58ecaec110a8d87a222c6ffb6d40ef31214d",
+            "blob": "d9cd7431ef2c3dd90ca81d68b4d511bc9e70f87e"
+          },
+          "src/lib/recebimento/continuidade-delta-normal-sql.test.ts": {
+            "sha256": "d77350041589b13c7ce7b4ec923e7fef43222a27771c9f09e4a9090e4c3daac2",
+            "blob": "d3704703ceb9f3563be2d8c07e26e4cbb66cf39c"
+          }
+        },
+        "qa": {
+          "sql": {
+            "passed": 60,
+            "failed": 0,
+            "skips": 0,
+            "engine": "PostgreSQL17.5-WASM/PGlite0.3.16",
+            "maxWorkers": 1,
+            "log": ".env.continuidade-core-410-test.log",
+            "sha256": "273b3f8d9baf61148d640d6200390e98160bf39cb6730363767162401a51b9e2"
+          },
+          "typescript": {
+            "exit": 0,
+            "scope": ".env.continuidade-core-tsconfig.json",
+            "log": ".env.continuidade-core-410-tsc.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "lint": {
+            "exit": 0,
+            "errors": 0,
+            "warnings": 0,
+            "files": 1,
+            "log": ".env.continuidade-core-410-lint.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "diffCheck": 0
+        },
+        "contrato": {
+          "PT403": "Binding ator/Auth/sessão/recebimento/etapa estrangeiro; demaisAuth/legado continuam403.",
+          "PT410": "Somente escrita de contexto próprio obsoleto porperfil/epoch/encerrado/revogado/origem depois do binding. Exceção reverte delta/cache/recibo/audit.",
+          "replayGetter": "Recibo confirmado antecede guardsctx; replay/getter efeito_novo=false. Getter ausente não libera incerto e nunca retorna410.",
+          "limite": "410 é terminal apenas para AQUELA tentativa recusada; não persiste novo tombstone numaTXabortada. Perfil/origem podem mudar depois. Invalidações parent/epoch já são duráveis.",
+          "paiFechado": "Canônica preservada pode negar409 antes do trigger. Apósreabertura, tombstone doctx gera410 e rollback.",
+          "novoInicio": "Depoisde410, novocontexto+ncommand sópassam dentro dajanela atual. Fora nega403 semmint."
+        },
+        "efeitos": {
+          "DBreal": 0,
+          "AuthReal": 0,
+          "HTTPReal": 0,
+          "DDLRemoto": 0,
+          "configRealOn": 0,
+          "push": 0,
+          "publicacao": 0
+        },
+        "limites": [
+          "Uma conexãoPGlite17.5, fixturesdeAuth/whitelist/clock; sem prova nativa17.12/concorrência.",
+          "FORUPDATE módulo/perfil serializa pilotos; gate de contenção/escala antesPROD.",
+          "Nenhuma modificação emgetter/wrapper/ACL/canônica/timer ou5JSconsumer.",
+          "Root aplicou exclusivamenteDEV/OFF após revisão; nenhuma aplicaçãoPROD ou habilitação. Evidência nativa referida porRoot, distinta dos60casos isolados."
+        ],
+        "scriptsNativos": {
+          "executadosPorEsteAgente": false,
+          "pre": {
+            "path": ".env.continuidade-native-off/01-pre-off.sql",
+            "sha256": "25b0c3027318992ab309a13f70c79aac44426af14a6b41e8ed87764edcfdcc24",
+            "observacao": "Root relatou pré somenteleituraDEV executado e guardado emverificacoes-preflight-core-off-d027.json; não liberaDDL."
+          },
+          "post": {
+            "path": ".env.continuidade-native-off/02-post-off.sql",
+            "sha256": "b6af3cfd447bb7d82aa3a0993600d8617fb79578ecfe8b1c2d91113847865cec",
+            "observacao": "12bodyMD5 derivados dafonte atual; substituirREMOTE_VERSION apenasapósapplyRoot.0fixtures/OFFepoch1."
+          },
+          "negativos": {
+            "path": ".env.continuidade-native-off/03-negativos-sem-identidade.sql",
+            "sha256": "493bc3d3aeadd85c1e1966771488d2f2822bfa0f274e51483fc6354782648b03",
+            "observacao": "2RPC×anon42501/authsemclaims403. ConfigOFF503nãoalcançávelsemMatic+Authownpair, explicitamente não alegado."
+          }
+        },
+        "peer": {
+          "status": "Fonte congelada revisada RO porComercial:0achados; commit exato informado, semedição posterior.",
+          "executouTestesOuRede": false
+        },
+        "nativeRootReport": {
+          "source": "MensagemRoot, nenhuma execução remota por este agente",
+          "remoteVersion": "20261210144441",
+          "destino": "DEV somente",
+          "habilitado": false,
+          "epoch": 1,
+          "funcoesNovasHashAclOk": 12,
+          "tabelasPrivadasRls": 4,
+          "triggersDominioNovos": 2,
+          "operacoes": 0,
+          "comandos": 0,
+          "auditoria": 0,
+          "negativos": {
+            "anon42501": 2,
+            "authenticatedSemClaimsPT403": 2
+          },
+          "baseComparavel": "Root informou comparação pré/pós inteira idêntica: Authgrants/canônica/dados/SGIfns.",
+          "naoAlegado": [
+            "PT503 configOFF end-to-end sempersonaMatic",
+            "AuthHTTPpositivoMatic",
+            "continuidade operacional foraCorte",
+            "concorrência nativa"
+          ],
+          "producao": 0,
+          "turnOn": 0,
+          "authRowsCriadas": 0
+        }
+      }
+    },
+    "browserDelivery": {
+      "path": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\entrega.json",
+      "sha256": "d961463ac7e03c4a40825fe407749965b796493bfcc43f883d9f76981241059c",
+      "data": {
+        "rootCommit": "85130bb889a73eab2acb9fd152197c0cabffd22a",
+        "sqlCommit": "522985793061dc4577c61a6d44894ce1ee0870dd",
+        "consumerCommit": "5236e589c801461ab9c182e9b6f3182587aa271d",
+        "sqlBlobs": [
+          {
+            "path": "supabase/migrations/20261210132852_continuidade_delta_normal_recebimento.sql",
+            "rootBlob": "d9cd7431ef2c3dd90ca81d68b4d511bc9e70f87e",
+            "reviewedBlob": "d9cd7431ef2c3dd90ca81d68b4d511bc9e70f87e"
+          },
+          {
+            "path": "src/lib/recebimento/continuidade-delta-normal-sql.test.ts",
+            "rootBlob": "d3704703ceb9f3563be2d8c07e26e4cbb66cf39c",
+            "reviewedBlob": "d3704703ceb9f3563be2d8c07e26e4cbb66cf39c"
+          }
+        ],
+        "peer": {
+          "sqlPendingFindings": 0,
+          "consumerPendingFindings": 0,
+          "rootSevenBlobsIdentical": true,
+          "post410BodyRecusadoExplicitlyVerified": true,
+          "sdkNeedsHttp410AndPt410AndMutation": true
+        },
+        "harness": {
+          "path": "scripts/recebimento/validar-continuidade-delta-browser.mjs",
+          "sha256": "443a3cc9f053405d3664efc59bf48d7c1b27487d08c2e6821e43b4cf50a6aa64",
+          "syntaxExit": 0,
+          "lintErrors": 0,
+          "lintWarnings": 0
+        },
+        "proof": {
+          "path": "node_modules/.cache/continuidade-delta-browser/pt410/proof.json",
+          "sha256": "2f60d6c8b3d26b3fd5d8f0a54c85ee6f92b063fa88ff3a4de6bc4d76f9ef84b4"
+        },
+        "validation": {
+          "passed": 30,
+          "failed": 0,
+          "pageErrors": 0,
+          "outsideOriginRequests": 0,
+          "sourceHashesUnchanged": true
+        },
+        "screenshots": [
+          {
+            "path": "node_modules/.cache/continuidade-delta-browser/pt410/post410-legitimo-erro-1365.png",
+            "sha256": "449d02c094fcb718478a1203d3f54d493e8963c049de6ae48b575cebacf859e2",
+            "reviewedLocally": true
+          },
+          {
+            "path": "node_modules/.cache/continuidade-delta-browser/pt410/post410-legitimo-erro-390.png",
+            "sha256": "859a37bc576f9f2c87b0e0f2af96ed158512fadcbe508615d4da493aecc9f961",
+            "reviewedLocally": true
+          }
+        ],
+        "historical18": {
+          "path": "node_modules/.cache/continuidade-delta-browser/proof.json",
+          "sha256": "c38f014b3643da1250afc56c62a893a15ddc7740c4e433c3aa4349451c5cf8b4",
+          "expectedSha256": "c38f014b3643da1250afc56c62a893a15ddc7740c4e433c3aa4349451c5cf8b4"
+        },
+        "limits": [
+          "Sem Next SSR/Page server/API handlers/SQL/Auth reais",
+          "Props piloto são fixture; flagoff cobre propsnull, não homologação env servidor",
+          "Mount dispara check-inactivity legado; 0POST refere-se a comandos delta, discriminados",
+          "UUID wrapper só observa crypto.randomUUID real na fixture",
+          "Backend/Auth/whitelist/recibos inteiramente simulados; semSQLnativo/Next/Auth",
+          "30casos incluem18anteriores; não somar rodadas",
+          "PT410legítimo representa sórollback da tentativa recusada; não tombstone novo nemliberação dehorário",
+          "UISDKpair revisado porblobs; SDK/APIhandlers não são executados pelo browserfixture"
+        ]
+      }
+    },
+    "browserProof": {
+      "path": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\proof.json",
+      "sha256": "2f60d6c8b3d26b3fd5d8f0a54c85ee6f92b063fa88ff3a4de6bc4d76f9ef84b4",
+      "data": {
+        "suite": "pt410-30",
+        "source": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-auditoria-documentacao",
+        "sourceCommit": "85130bb889a73eab2acb9fd152197c0cabffd22a",
+        "hashes": [
+          {
+            "path": "src/app/api/recebimento/[id]/item/[itemId]/volume/[volumeNumero]/route.ts",
+            "sha256LF": "8e40b2797f0106596234dbdbb5a200484d583c8fbdf2560efb201368883477de"
+          },
+          {
+            "path": "src/app/recebimento/[id]/PageClient.tsx",
+            "sha256LF": "509b30d66322bd25dc4883df9eb0f7b271f1c13cb36f19f2789f3ef398f59c26"
+          },
+          {
+            "path": "src/app/recebimento/[id]/page.tsx",
+            "sha256LF": "1d0eac69557e15ebbf7c74b26fb87acf74654f75f42be04e430b2bb8358219d8"
+          },
+          {
+            "path": "src/lib/auth/matic-auth-callers.test.ts",
+            "sha256LF": "3766649b13e084590fc8e65ca2ac2abba3385458c274caac5dff3d316f75e503"
+          },
+          {
+            "path": "src/lib/auth/sessao-confiavel.ts",
+            "sha256LF": "f8434611ef77c92b707571fa68192a3e6f4e539dd9cb117082ccede083a2e6e6"
+          },
+          {
+            "path": "src/lib/recebimento/conferencia-volumes.test.ts",
+            "sha256LF": "861ff9864df969c293bf9fe32dbc74d48ad80e1c172f0a8c8e540dbc41011ef0"
+          },
+          {
+            "path": "src/lib/recebimento/conferencia-volumes.ts",
+            "sha256LF": "cf3962ed8897259a95b3f1fcdfb08e348d5129cbd18471d54326143a301c9df9"
+          },
+          {
+            "path": "src/lib/recebimento/permissoes-rotas.test.ts",
+            "sha256LF": "91cca44a114b8f4446a19ce23a75a7b38af95f9ca85918ed9c176ce06705d815"
+          },
+          {
+            "path": "src/app/recebimento/[id]/page-piloto.test.ts",
+            "sha256LF": "d8f690ca5c6e3f360dc30cd2a6f17ade048bd63a5564948db51a8ac3457aaa95"
+          },
+          {
+            "path": "src/lib/auth/sessao-delta-continuidade.test.ts",
+            "sha256LF": "fd6690626f6d3f5f28555195a31c5273d4e45eb7277493ed17264577cfce9d11"
+          },
+          {
+            "path": "src/lib/recebimento/comando-delta-cliente.test.ts",
+            "sha256LF": "3dea27085cd4ccfd58ea1087495affd1790ed61bde9c8a560a34cb95f3fad295"
+          },
+          {
+            "path": "src/lib/recebimento/comando-delta-cliente.ts",
+            "sha256LF": "2fa05ddf2d2178c183f55c1803e993a275e630dff4edc9b526fdbe573acd4981"
+          },
+          {
+            "path": "src/lib/recebimento/conferencia-volumes-piloto.test.ts",
+            "sha256LF": "78db096cba435db59636da6156b434eaf6de169d977c16a182d7b959db9f32f3"
+          }
+        ],
+        "harnessSha256": "443a3cc9f053405d3664efc59bf48d7c1b27487d08c2e6821e43b4cf50a6aa64",
+        "sourceHashesUnchanged": true,
+        "real": [
+          "PageClient React",
+          "ProviderPermissoes",
+          "usePermissoes",
+          "controlador delta",
+          "DOM/eventos browser/sessionStorage"
+        ],
+        "simulated": [
+          "Auth/whitelist/transporte/backend/recibos"
+        ],
+        "limits": [
+          "Sem Next SSR/Page server/API handlers/SQL/Auth reais",
+          "Props piloto são fixture; flagoff cobre propsnull, não homologação env servidor",
+          "Mount dispara check-inactivity legado; 0POST refere-se a comandos delta, discriminados",
+          "UUID wrapper só observa crypto.randomUUID real na fixture"
+        ],
+        "results": [
+          {
+            "case": "mount",
+            "viewport": 1365,
+            "passed": true,
+            "uuidCalls": 0,
+            "deltaPosts": 0,
+            "receiptGets": 0,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\mount-1365.png"
+          },
+          {
+            "case": "legado",
+            "viewport": 1365,
+            "passed": true,
+            "uuidCalls": 0,
+            "deltaPosts": 1,
+            "receiptGets": 0,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1
+                }
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\legado-1365.png"
+          },
+          {
+            "case": "ids",
+            "viewport": 1365,
+            "passed": true,
+            "uuidCalls": 3,
+            "deltaPosts": 2,
+            "receiptGets": 0,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "5d89cf3e-013a-465d-9edb-169f73642e0d",
+                  "operationContextId": "6a8246f2-99ae-4138-b09f-bb5e88a0665a"
+                }
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "9f4ab773-74ab-4ae6-983f-af97949ad1f4",
+                  "operationContextId": "6a8246f2-99ae-4138-b09f-bb5e88a0665a"
+                }
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\ids-1365.png"
+          },
+          {
+            "case": "double",
+            "viewport": 1365,
+            "passed": true,
+            "uuidCalls": 2,
+            "deltaPosts": 1,
+            "receiptGets": 0,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "1feb1144-c205-4dcd-92ca-e5e71b7e4f45",
+                  "operationContextId": "dbc4cd9a-e69f-4314-bc0e-02f175dd9312"
+                }
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\double-1365.png"
+          },
+          {
+            "case": "lost-confirmado",
+            "viewport": 1365,
+            "passed": true,
+            "uuidCalls": 2,
+            "deltaPosts": 1,
+            "receiptGets": 1,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "2bba1971-26e2-4c7c-a76b-457bfd1f129a",
+                  "operationContextId": "3d385bf7-7f38-4b9d-a2cf-5395cc79ba33"
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "2bba1971-26e2-4c7c-a76b-457bfd1f129a",
+                  "operationContextId": "3d385bf7-7f38-4b9d-a2cf-5395cc79ba33",
+                  "delta": "1"
+                },
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\lost-confirmado-1365.png"
+          },
+          {
+            "case": "lost-ausente",
+            "viewport": 1365,
+            "passed": true,
+            "uuidCalls": 2,
+            "deltaPosts": 1,
+            "receiptGets": 1,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "c9786af8-ad19-4fa3-b7c6-4669b166fa1f",
+                  "operationContextId": "8b00694b-07d1-45ed-baa6-4d862bd99bef"
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "c9786af8-ad19-4fa3-b7c6-4669b166fa1f",
+                  "operationContextId": "8b00694b-07d1-45ed-baa6-4d862bd99bef",
+                  "delta": "1"
+                },
+                "body": null
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\lost-ausente-1365.png"
+          },
+          {
+            "case": "lost-erro",
+            "viewport": 1365,
+            "passed": true,
+            "uuidCalls": 2,
+            "deltaPosts": 1,
+            "receiptGets": 1,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "9fa911b9-940f-47b1-947d-5c4a58606ee4",
+                  "operationContextId": "d59d34d8-8f2b-4348-a0a6-98f7c5d21401"
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "9fa911b9-940f-47b1-947d-5c4a58606ee4",
+                  "operationContextId": "d59d34d8-8f2b-4348-a0a6-98f7c5d21401",
+                  "delta": "1"
+                },
+                "body": null
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\lost-erro-1365.png"
+          },
+          {
+            "case": "reload",
+            "viewport": 1365,
+            "passed": true,
+            "uuidCalls": 2,
+            "deltaPosts": 1,
+            "receiptGets": 2,
+            "initialAutomaticInactivityPosts": 2,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "2c8e83bc-f637-4fb1-9cd6-e16a1056ba94",
+                  "operationContextId": "da6f1660-270d-44e6-a7ad-168343a36ca5"
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "2c8e83bc-f637-4fb1-9cd6-e16a1056ba94",
+                  "operationContextId": "da6f1660-270d-44e6-a7ad-168343a36ca5",
+                  "delta": "1"
+                },
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "2c8e83bc-f637-4fb1-9cd6-e16a1056ba94",
+                  "operationContextId": "da6f1660-270d-44e6-a7ad-168343a36ca5",
+                  "delta": "1"
+                },
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\reload-1365.png"
+          },
+          {
+            "case": "bulk-os",
+            "viewport": 1365,
+            "passed": true,
+            "uuidCalls": 0,
+            "deltaPosts": 0,
+            "receiptGets": 0,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/conferir-todos",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "PATCH",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/os/OS-SINTETICA",
+                "query": {},
+                "body": {
+                  "volumes_recebidos": 1,
+                  "volumes_previstos": 1,
+                  "volumes_recebidos_esperado": 0,
+                  "atualizado_em_esperado": null
+                }
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\bulk-os-1365.png"
+          },
+          {
+            "case": "post410-legitimo",
+            "viewport": 1365,
+            "passed": true,
+            "uuidCalls": 5,
+            "deltaPosts": 3,
+            "receiptGets": 0,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "2c52e092-693b-4f5e-ab43-c71f9b524096",
+                  "operationContextId": "c91c3a89-8395-4e69-9cdf-b0f9b6c3feb9"
+                }
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "2107ed64-0486-42d1-9935-41921f91db51",
+                  "operationContextId": "c91c3a89-8395-4e69-9cdf-b0f9b6c3feb9"
+                }
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "5d614453-0ed1-4809-90ce-dfb78ad2fec0",
+                  "operationContextId": "c453c3db-ec4b-4833-ae2e-579dcc76cf16"
+                }
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\post410-legitimo-1365.png"
+          },
+          {
+            "case": "post410-recusado",
+            "viewport": 1365,
+            "passed": true,
+            "uuidCalls": 3,
+            "deltaPosts": 2,
+            "receiptGets": 2,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "b6abc212-d0b5-492f-aee9-6f9e35101cfd",
+                  "operationContextId": "5866c85f-0e5f-42eb-ac38-071464b4a233"
+                }
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "4a93ba2d-59c3-472d-9ecc-0520ebc56922",
+                  "operationContextId": "5866c85f-0e5f-42eb-ac38-071464b4a233"
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "4a93ba2d-59c3-472d-9ecc-0520ebc56922",
+                  "operationContextId": "5866c85f-0e5f-42eb-ac38-071464b4a233",
+                  "delta": "1"
+                },
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "4a93ba2d-59c3-472d-9ecc-0520ebc56922",
+                  "operationContextId": "5866c85f-0e5f-42eb-ac38-071464b4a233",
+                  "delta": "1"
+                },
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\post410-recusado-1365.png"
+          },
+          {
+            "case": "post410-marker",
+            "viewport": 1365,
+            "passed": true,
+            "uuidCalls": 3,
+            "deltaPosts": 2,
+            "receiptGets": 2,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "1927e13f-be17-49a5-b837-488e0a311f47",
+                  "operationContextId": "c4cd5966-6269-4e17-ade3-8542c8c12c27"
+                }
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "98b6ca84-ad4f-47ef-8edd-88b477c27dfd",
+                  "operationContextId": "c4cd5966-6269-4e17-ade3-8542c8c12c27"
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "98b6ca84-ad4f-47ef-8edd-88b477c27dfd",
+                  "operationContextId": "c4cd5966-6269-4e17-ade3-8542c8c12c27",
+                  "delta": "1"
+                },
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "98b6ca84-ad4f-47ef-8edd-88b477c27dfd",
+                  "operationContextId": "c4cd5966-6269-4e17-ade3-8542c8c12c27",
+                  "delta": "1"
+                },
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\post410-marker-1365.png"
+          },
+          {
+            "case": "post410-vazio",
+            "viewport": 1365,
+            "passed": true,
+            "uuidCalls": 3,
+            "deltaPosts": 2,
+            "receiptGets": 2,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "b8336aaa-c63f-42b4-b6ea-d966d73f87fb",
+                  "operationContextId": "15a27a0d-4e0f-4bbd-9677-206492d96957"
+                }
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "1e45637c-8753-4776-9b6a-2077c1df5cf4",
+                  "operationContextId": "15a27a0d-4e0f-4bbd-9677-206492d96957"
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "1e45637c-8753-4776-9b6a-2077c1df5cf4",
+                  "operationContextId": "15a27a0d-4e0f-4bbd-9677-206492d96957",
+                  "delta": "1"
+                },
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "1e45637c-8753-4776-9b6a-2077c1df5cf4",
+                  "operationContextId": "15a27a0d-4e0f-4bbd-9677-206492d96957",
+                  "delta": "1"
+                },
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\post410-vazio-1365.png"
+          },
+          {
+            "case": "get410",
+            "viewport": 1365,
+            "passed": true,
+            "uuidCalls": 3,
+            "deltaPosts": 2,
+            "receiptGets": 2,
+            "initialAutomaticInactivityPosts": 2,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "98561aa6-1c12-49fd-b0d0-8647e63718d0",
+                  "operationContextId": "e7e7bd46-a189-4a5c-a024-ce8c71fb64fe"
+                }
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "6095edcc-46ef-4fba-95f6-2a427da786ef",
+                  "operationContextId": "e7e7bd46-a189-4a5c-a024-ce8c71fb64fe"
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "6095edcc-46ef-4fba-95f6-2a427da786ef",
+                  "operationContextId": "e7e7bd46-a189-4a5c-a024-ce8c71fb64fe",
+                  "delta": "1"
+                },
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "6095edcc-46ef-4fba-95f6-2a427da786ef",
+                  "operationContextId": "e7e7bd46-a189-4a5c-a024-ce8c71fb64fe",
+                  "delta": "1"
+                },
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\get410-1365.png"
+          },
+          {
+            "case": "foreign403",
+            "viewport": 1365,
+            "passed": true,
+            "uuidCalls": 4,
+            "deltaPosts": 3,
+            "receiptGets": 0,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "049c976f-3f3e-461f-89b4-1ce1ea9d21d3",
+                  "operationContextId": "17cd36e4-cbda-4366-ad2c-4d902f8948e1"
+                }
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "71dfd83f-471c-45d7-9a9b-8752bc8f0fd1",
+                  "operationContextId": "17cd36e4-cbda-4366-ad2c-4d902f8948e1"
+                }
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "56855a76-1fa6-4790-80a4-b8c7781c665e",
+                  "operationContextId": "17cd36e4-cbda-4366-ad2c-4d902f8948e1"
+                }
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\foreign403-1365.png"
+          },
+          {
+            "case": "mount",
+            "viewport": 390,
+            "passed": true,
+            "uuidCalls": 0,
+            "deltaPosts": 0,
+            "receiptGets": 0,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\mount-390.png"
+          },
+          {
+            "case": "legado",
+            "viewport": 390,
+            "passed": true,
+            "uuidCalls": 0,
+            "deltaPosts": 1,
+            "receiptGets": 0,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1
+                }
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\legado-390.png"
+          },
+          {
+            "case": "ids",
+            "viewport": 390,
+            "passed": true,
+            "uuidCalls": 3,
+            "deltaPosts": 2,
+            "receiptGets": 0,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "40882ce9-1778-473f-ab81-aba29be5d2e5",
+                  "operationContextId": "6820fa75-650b-4f42-b887-5aff8d17803e"
+                }
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "8be57c30-75dd-4de3-a143-2eccfa711422",
+                  "operationContextId": "6820fa75-650b-4f42-b887-5aff8d17803e"
+                }
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\ids-390.png"
+          },
+          {
+            "case": "double",
+            "viewport": 390,
+            "passed": true,
+            "uuidCalls": 2,
+            "deltaPosts": 1,
+            "receiptGets": 0,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "69d8c297-b9d7-4e31-9a17-73925fa1265b",
+                  "operationContextId": "9cf5fc86-ed89-4800-8e2f-6d3bc26c95dd"
+                }
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\double-390.png"
+          },
+          {
+            "case": "lost-confirmado",
+            "viewport": 390,
+            "passed": true,
+            "uuidCalls": 2,
+            "deltaPosts": 1,
+            "receiptGets": 1,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "2942a547-272c-4896-a7a2-c7cc0bb0eb45",
+                  "operationContextId": "b57ee68a-ed9a-4db5-9f76-c79eaaa6c103"
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "2942a547-272c-4896-a7a2-c7cc0bb0eb45",
+                  "operationContextId": "b57ee68a-ed9a-4db5-9f76-c79eaaa6c103",
+                  "delta": "1"
+                },
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\lost-confirmado-390.png"
+          },
+          {
+            "case": "lost-ausente",
+            "viewport": 390,
+            "passed": true,
+            "uuidCalls": 2,
+            "deltaPosts": 1,
+            "receiptGets": 1,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "18dd6cb3-b0b9-4527-8866-d06a5091f75b",
+                  "operationContextId": "9649b3a1-24ec-44e9-ba76-2457e7b25c0f"
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "18dd6cb3-b0b9-4527-8866-d06a5091f75b",
+                  "operationContextId": "9649b3a1-24ec-44e9-ba76-2457e7b25c0f",
+                  "delta": "1"
+                },
+                "body": null
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\lost-ausente-390.png"
+          },
+          {
+            "case": "lost-erro",
+            "viewport": 390,
+            "passed": true,
+            "uuidCalls": 2,
+            "deltaPosts": 1,
+            "receiptGets": 1,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "90f84bae-af2a-49e2-8954-b2b37c860ffd",
+                  "operationContextId": "49303649-b036-4fcf-b96b-189d2d9053f8"
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "90f84bae-af2a-49e2-8954-b2b37c860ffd",
+                  "operationContextId": "49303649-b036-4fcf-b96b-189d2d9053f8",
+                  "delta": "1"
+                },
+                "body": null
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\lost-erro-390.png"
+          },
+          {
+            "case": "reload",
+            "viewport": 390,
+            "passed": true,
+            "uuidCalls": 2,
+            "deltaPosts": 1,
+            "receiptGets": 2,
+            "initialAutomaticInactivityPosts": 2,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "2ee27e27-29ad-4947-aaa9-0a05b428a4aa",
+                  "operationContextId": "e2a5ccdf-4410-46ca-9339-2491e6b4db35"
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "2ee27e27-29ad-4947-aaa9-0a05b428a4aa",
+                  "operationContextId": "e2a5ccdf-4410-46ca-9339-2491e6b4db35",
+                  "delta": "1"
+                },
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "2ee27e27-29ad-4947-aaa9-0a05b428a4aa",
+                  "operationContextId": "e2a5ccdf-4410-46ca-9339-2491e6b4db35",
+                  "delta": "1"
+                },
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\reload-390.png"
+          },
+          {
+            "case": "bulk-os",
+            "viewport": 390,
+            "passed": true,
+            "uuidCalls": 0,
+            "deltaPosts": 0,
+            "receiptGets": 0,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/conferir-todos",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "PATCH",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/os/OS-SINTETICA",
+                "query": {},
+                "body": {
+                  "volumes_recebidos": 1,
+                  "volumes_previstos": 1,
+                  "volumes_recebidos_esperado": 0,
+                  "atualizado_em_esperado": null
+                }
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\bulk-os-390.png"
+          },
+          {
+            "case": "post410-legitimo",
+            "viewport": 390,
+            "passed": true,
+            "uuidCalls": 5,
+            "deltaPosts": 3,
+            "receiptGets": 0,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "efb74c3b-05de-49cc-830a-af7c1fc4a5f2",
+                  "operationContextId": "b55cebfe-2963-4b12-9ec6-7d939e86f625"
+                }
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "e114b6a2-6acf-4f2c-a641-7e67973a3bd6",
+                  "operationContextId": "b55cebfe-2963-4b12-9ec6-7d939e86f625"
+                }
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "bfb16bef-7b56-4a0b-a978-e9f1c1fdf964",
+                  "operationContextId": "31bd1d18-1666-4a06-ab85-502b612abdbf"
+                }
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\post410-legitimo-390.png"
+          },
+          {
+            "case": "post410-recusado",
+            "viewport": 390,
+            "passed": true,
+            "uuidCalls": 3,
+            "deltaPosts": 2,
+            "receiptGets": 2,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "21e0423e-e02a-4b49-af16-e23aecee47f0",
+                  "operationContextId": "c82561cd-2db4-4c4a-b63d-71ff9d167645"
+                }
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "05239b2c-cc12-41a6-afa8-6a3c09d86f0a",
+                  "operationContextId": "c82561cd-2db4-4c4a-b63d-71ff9d167645"
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "05239b2c-cc12-41a6-afa8-6a3c09d86f0a",
+                  "operationContextId": "c82561cd-2db4-4c4a-b63d-71ff9d167645",
+                  "delta": "1"
+                },
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "05239b2c-cc12-41a6-afa8-6a3c09d86f0a",
+                  "operationContextId": "c82561cd-2db4-4c4a-b63d-71ff9d167645",
+                  "delta": "1"
+                },
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\post410-recusado-390.png"
+          },
+          {
+            "case": "post410-marker",
+            "viewport": 390,
+            "passed": true,
+            "uuidCalls": 3,
+            "deltaPosts": 2,
+            "receiptGets": 2,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "982fe6bb-bf1b-4cf7-9622-6a35f9db3c5d",
+                  "operationContextId": "5507523d-fe72-4cff-b0ff-7a1d5eb34ecd"
+                }
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "9d18b203-fe7e-42cf-b838-48801c397965",
+                  "operationContextId": "5507523d-fe72-4cff-b0ff-7a1d5eb34ecd"
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "9d18b203-fe7e-42cf-b838-48801c397965",
+                  "operationContextId": "5507523d-fe72-4cff-b0ff-7a1d5eb34ecd",
+                  "delta": "1"
+                },
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "9d18b203-fe7e-42cf-b838-48801c397965",
+                  "operationContextId": "5507523d-fe72-4cff-b0ff-7a1d5eb34ecd",
+                  "delta": "1"
+                },
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\post410-marker-390.png"
+          },
+          {
+            "case": "post410-vazio",
+            "viewport": 390,
+            "passed": true,
+            "uuidCalls": 3,
+            "deltaPosts": 2,
+            "receiptGets": 2,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "e4e28fda-9dae-4be5-af39-bf3e5ece5c09",
+                  "operationContextId": "7c343f76-b00f-48cb-bc19-3d8f74966433"
+                }
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "9fd2007e-b678-4d7d-907e-7096ccb886f8",
+                  "operationContextId": "7c343f76-b00f-48cb-bc19-3d8f74966433"
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "9fd2007e-b678-4d7d-907e-7096ccb886f8",
+                  "operationContextId": "7c343f76-b00f-48cb-bc19-3d8f74966433",
+                  "delta": "1"
+                },
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "9fd2007e-b678-4d7d-907e-7096ccb886f8",
+                  "operationContextId": "7c343f76-b00f-48cb-bc19-3d8f74966433",
+                  "delta": "1"
+                },
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\post410-vazio-390.png"
+          },
+          {
+            "case": "get410",
+            "viewport": 390,
+            "passed": true,
+            "uuidCalls": 3,
+            "deltaPosts": 2,
+            "receiptGets": 2,
+            "initialAutomaticInactivityPosts": 2,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "a3c87d61-c483-48a7-a8a4-4c6aad10038d",
+                  "operationContextId": "c20001df-cc4c-4977-8cda-9e17a409b2c0"
+                }
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "997c8f26-50d6-4dc2-b1e9-7c78dd09c7aa",
+                  "operationContextId": "c20001df-cc4c-4977-8cda-9e17a409b2c0"
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "997c8f26-50d6-4dc2-b1e9-7c78dd09c7aa",
+                  "operationContextId": "c20001df-cc4c-4977-8cda-9e17a409b2c0",
+                  "delta": "1"
+                },
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {
+                  "commandId": "997c8f26-50d6-4dc2-b1e9-7c78dd09c7aa",
+                  "operationContextId": "c20001df-cc4c-4977-8cda-9e17a409b2c0",
+                  "delta": "1"
+                },
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\get410-390.png"
+          },
+          {
+            "case": "foreign403",
+            "viewport": 390,
+            "passed": true,
+            "uuidCalls": 4,
+            "deltaPosts": 3,
+            "receiptGets": 0,
+            "initialAutomaticInactivityPosts": 1,
+            "pageErrors": [],
+            "blockedOrigins": [],
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/me/permissoes",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "GET",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/check-inactivity",
+                "query": {},
+                "body": null
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "f4c68adf-b987-4207-8972-b9e2f4844897",
+                  "operationContextId": "d6f9d289-0452-4410-b4b9-79e892cfbbd9"
+                }
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "74a3af9f-df9b-44db-a08c-7cea33da0d8e",
+                  "operationContextId": "d6f9d289-0452-4410-b4b9-79e892cfbbd9"
+                }
+              },
+              {
+                "method": "POST",
+                "path": "/api/recebimento/00000000-0000-4000-8000-000000000001/item/00000000-0000-4000-8000-000000000004/volume/1",
+                "query": {},
+                "body": {
+                  "delta": 1,
+                  "commandId": "82b5f087-5021-4d9a-b082-8a116687a84e",
+                  "operationContextId": "d6f9d289-0452-4410-b4b9-79e892cfbbd9"
+                }
+              }
+            ],
+            "screenshot": "C:\\Users\\lebeb\\.codex\\worktrees\\lebebe-recebimento-fechamento-local-d026\\le-bebe\\node_modules\\.cache\\continuidade-delta-browser\\pt410\\foreign403-390.png"
+          }
+        ]
+      }
+    }
+  },
+  "peer": {
+    "agent": "comercial_datas",
+    "findings": 0,
+    "rootReadRuntimeDiff": true,
+    "rootImagesViewed": 2
+  },
+  "qaIntegrated": {
+    "source": "85130bb889a73eab2acb9fd152197c0cabffd22a",
+    "passed": 6723,
+    "failed": 0,
+    "skipped": 8,
+    "files": 408,
+    "typescriptExit": 0,
+    "lintErrors": 0,
+    "lintWarnings": 59,
+    "buildExit": 0,
+    "proof": "verificacoes-integrado-recuperacao-d027.json"
+  },
+  "limits": [
+    "Browser Auth/backend simulated; no native positive Matic or concurrent domain writers.",
+    "PT410 confirms rollback of that attempt, not a newly persisted tombstone in an aborted transaction.",
+    "Unknown pending command is never cleared by absent receipt, GET410 or lost response.",
+    "SQL installed DEV OFF as20261210144441; no production enablement or employee grants."
+  ],
+  "interpretation": "Nested owner proofs preserve their preparation-time scope and statuses. The authoritative later native DEV state is verificacoes-core-continuidade-dev-d027.json: migration20261210144441 installed OFF; no positive Auth/operator/ON or native concurrency claimed. Root QA source85130 is distinct from historical sourceea324."
+}

@@ -11,7 +11,7 @@ export const runtime = 'nodejs'
 
 export async function POST(request: NextRequest) {
   const inicio = Date.now()
-  const acesso = await validarAcessoProcurarDatas()
+  const acesso = await validarAcessoProcurarDatas('procurar_datas.visualizar')
   if (acesso.response) return acesso.response
   try {
     const body = await request.json().catch(() => { throw new ErroLocalizacaoMaps('entrada-invalida', 'Envie um JSON válido com o campo entrada.') })

@@ -184,7 +184,7 @@ describe('confidencialidade de custo nos retornos de pedidos personalizados', ()
     expect(corpo.detalhe.pedido.produtoSgi.etapa).toBe('CUSTO_FINALIZADO')
     expect(corpo.produto.produtoSgi).toMatchObject({ etapa: 'CUSTO_FINALIZADO', preco: PRECO_SGI })
     expect(corpo.repo.listar).toHaveBeenCalledWith(expect.any(Object), expect.any(Array), { incluirCusto: false })
-    expect(corpo.repo.carregarDetalhe).toHaveBeenCalledWith(PEDIDO_ID, [UNIDADE_ID], USUARIO_ID, { incluirCusto: false })
+    expect(corpo.repo.carregarDetalhe).toHaveBeenCalledWith(PEDIDO_ID, [UNIDADE_ID], USUARIO_ID, { incluirCusto: false, incluirAnexos: true })
   })
 
   it.each(['gestao', 'pos_venda', 'superadmin'])('%s continua recebendo custo', async () => {
@@ -214,7 +214,7 @@ describe('confidencialidade de custo nos retornos de pedidos personalizados', ()
     expect(corpo.listagem.itens[0].produtoSgi.preco).toBe(PRECO_SGI)
     expect(corpo.listagem.itens[0].status).toBe('VENDA FECHADA')
     expect(corpo.repo.listar).toHaveBeenCalledWith(expect.any(Object), expect.any(Array), { incluirCusto: false })
-    expect(corpo.repo.carregarDetalhe).toHaveBeenCalledWith(PEDIDO_ID, [UNIDADE_ID], USUARIO_ID, { incluirCusto: false })
+    expect(corpo.repo.carregarDetalhe).toHaveBeenCalledWith(PEDIDO_ID, [UNIDADE_ID], USUARIO_ID, { incluirCusto: false, incluirAnexos: true })
   })
 })
 
@@ -257,7 +257,7 @@ describe('consultas de pedidos personalizados sem custo para perfil restrito', (
       dataEntregaInicial: null, dataEntregaFinal: null, situacaoPrazo: null, codigoProduto: null, tipoTapete: null,
     }
     await repo.listar(filtros, [{ id: UNIDADE_ID, chave: 'bigorrilho', nome: 'BIGORRILHO', nomeExibicao: 'BIGORRILHO' }], { incluirCusto: false })
-    await repo.carregarDetalhe(PEDIDO_ID, [UNIDADE_ID], USUARIO_ID, { incluirCusto: false })
+    await repo.carregarDetalhe(PEDIDO_ID, [UNIDADE_ID], USUARIO_ID, { incluirCusto: false, incluirAnexos: true })
     const texto = restrito.selects.join('\n')
     expect(texto).not.toContain('custo_enviado')
     expect(texto).not.toContain('custo_unitario_snapshot')

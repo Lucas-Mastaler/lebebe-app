@@ -1,0 +1,5274 @@
+{
+  "index_stats": [
+    {
+      "index": "users_pkey",
+      "table": "users",
+      "schema": "auth",
+      "idx_scan": 270258
+    },
+    {
+      "index": "users_instance_id_idx",
+      "table": "users",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "refresh_tokens_pkey",
+      "table": "refresh_tokens",
+      "schema": "auth",
+      "idx_scan": 5218
+    },
+    {
+      "index": "refresh_tokens_instance_id_idx",
+      "table": "refresh_tokens",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "refresh_tokens_instance_id_user_id_idx",
+      "table": "refresh_tokens",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "instances_pkey",
+      "table": "instances",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "audit_log_entries_pkey",
+      "table": "audit_log_entries",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "audit_logs_instance_id_idx",
+      "table": "audit_log_entries",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "schema_migrations_pkey",
+      "table": "schema_migrations",
+      "schema": "auth",
+      "idx_scan": 65
+    },
+    {
+      "index": "secrets_pkey",
+      "table": "secrets",
+      "schema": "vault",
+      "idx_scan": 0
+    },
+    {
+      "index": "secrets_name_idx",
+      "table": "secrets",
+      "schema": "vault",
+      "idx_scan": 0
+    },
+    {
+      "index": "refresh_tokens_token_unique",
+      "table": "refresh_tokens",
+      "schema": "auth",
+      "idx_scan": 33689
+    },
+    {
+      "index": "refresh_tokens_parent_idx",
+      "table": "refresh_tokens",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "identities_user_id_idx",
+      "table": "identities",
+      "schema": "auth",
+      "idx_scan": 4712
+    },
+    {
+      "index": "users_instance_id_email_idx",
+      "table": "users",
+      "schema": "auth",
+      "idx_scan": 634
+    },
+    {
+      "index": "confirmation_token_idx",
+      "table": "users",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "recovery_token_idx",
+      "table": "users",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "email_change_token_current_idx",
+      "table": "users",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "email_change_token_new_idx",
+      "table": "users",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "reauthentication_token_idx",
+      "table": "users",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "sessions_pkey",
+      "table": "sessions",
+      "schema": "auth",
+      "idx_scan": 106323
+    },
+    {
+      "index": "mfa_factors_pkey",
+      "table": "mfa_factors",
+      "schema": "auth",
+      "idx_scan": 1
+    },
+    {
+      "index": "mfa_factors_user_friendly_name_unique",
+      "table": "mfa_factors",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "mfa_challenges_pkey",
+      "table": "mfa_challenges",
+      "schema": "auth",
+      "idx_scan": 1
+    },
+    {
+      "index": "mfa_amr_claims_session_id_authentication_method_pkey",
+      "table": "mfa_amr_claims",
+      "schema": "auth",
+      "idx_scan": 1443
+    },
+    {
+      "index": "amr_id_pk",
+      "table": "mfa_amr_claims",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "user_id_created_at_idx",
+      "table": "sessions",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "factor_id_created_at_idx",
+      "table": "mfa_factors",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "sessions_user_id_idx",
+      "table": "sessions",
+      "schema": "auth",
+      "idx_scan": 45
+    },
+    {
+      "index": "refresh_tokens_session_id_revoked_idx",
+      "table": "refresh_tokens",
+      "schema": "auth",
+      "idx_scan": 4377
+    },
+    {
+      "index": "sso_providers_pkey",
+      "table": "sso_providers",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "sso_providers_resource_id_idx",
+      "table": "sso_providers",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "sso_domains_pkey",
+      "table": "sso_domains",
+      "schema": "auth",
+      "idx_scan": 1
+    },
+    {
+      "index": "sso_domains_sso_provider_id_idx",
+      "table": "sso_domains",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "sso_domains_domain_idx",
+      "table": "sso_domains",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "saml_providers_pkey",
+      "table": "saml_providers",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "saml_providers_entity_id_key",
+      "table": "saml_providers",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "saml_providers_sso_provider_id_idx",
+      "table": "saml_providers",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "saml_relay_states_pkey",
+      "table": "saml_relay_states",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "saml_relay_states_sso_provider_id_idx",
+      "table": "saml_relay_states",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "saml_relay_states_for_email_idx",
+      "table": "saml_relay_states",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "users_email_partial_key",
+      "table": "users",
+      "schema": "auth",
+      "idx_scan": 5
+    },
+    {
+      "index": "identities_email_idx",
+      "table": "identities",
+      "schema": "auth",
+      "idx_scan": 9
+    },
+    {
+      "index": "users_phone_key",
+      "table": "users",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "flow_state_pkey",
+      "table": "flow_state",
+      "schema": "auth",
+      "idx_scan": 1865
+    },
+    {
+      "index": "idx_auth_code",
+      "table": "flow_state",
+      "schema": "auth",
+      "idx_scan": 433
+    },
+    {
+      "index": "idx_user_id_auth_method",
+      "table": "flow_state",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "refresh_tokens_updated_at_idx",
+      "table": "refresh_tokens",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "flow_state_created_at_idx",
+      "table": "flow_state",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "saml_relay_states_created_at_idx",
+      "table": "saml_relay_states",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "sessions_not_after_idx",
+      "table": "sessions",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "mfa_challenge_created_at_idx",
+      "table": "mfa_challenges",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "mfa_factors_user_id_idx",
+      "table": "mfa_factors",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "identities_pkey",
+      "table": "identities",
+      "schema": "auth",
+      "idx_scan": 27
+    },
+    {
+      "index": "identities_provider_id_provider_unique",
+      "table": "identities",
+      "schema": "auth",
+      "idx_scan": 28
+    },
+    {
+      "index": "users_is_anonymous_idx",
+      "table": "users",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "one_time_tokens_pkey",
+      "table": "one_time_tokens",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "one_time_tokens_token_hash_hash_idx",
+      "table": "one_time_tokens",
+      "schema": "auth",
+      "idx_scan": 11
+    },
+    {
+      "index": "one_time_tokens_relates_to_hash_idx",
+      "table": "one_time_tokens",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "one_time_tokens_user_id_token_type_key",
+      "table": "one_time_tokens",
+      "schema": "auth",
+      "idx_scan": 43
+    },
+    {
+      "index": "unique_phone_factor_per_user",
+      "table": "mfa_factors",
+      "schema": "auth",
+      "idx_scan": 262453
+    },
+    {
+      "index": "mfa_factors_last_challenged_at_key",
+      "table": "mfa_factors",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "sso_providers_resource_id_pattern_idx",
+      "table": "sso_providers",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "oauth_clients_pkey",
+      "table": "oauth_clients",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "oauth_clients_deleted_at_idx",
+      "table": "oauth_clients",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "oauth_authorizations_pkey",
+      "table": "oauth_authorizations",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "oauth_authorizations_authorization_id_key",
+      "table": "oauth_authorizations",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "oauth_authorizations_authorization_code_key",
+      "table": "oauth_authorizations",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "oauth_auth_pending_exp_idx",
+      "table": "oauth_authorizations",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "oauth_consents_pkey",
+      "table": "oauth_consents",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "oauth_consents_user_client_unique",
+      "table": "oauth_consents",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "oauth_consents_active_user_client_idx",
+      "table": "oauth_consents",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "oauth_consents_user_order_idx",
+      "table": "oauth_consents",
+      "schema": "auth",
+      "idx_scan": 9
+    },
+    {
+      "index": "oauth_consents_active_client_idx",
+      "table": "oauth_consents",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "sessions_oauth_client_id_idx",
+      "table": "sessions",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "oauth_client_states_pkey",
+      "table": "oauth_client_states",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_oauth_client_states_created_at",
+      "table": "oauth_client_states",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "schema_migrations_pkey",
+      "table": "schema_migrations",
+      "schema": "realtime",
+      "idx_scan": 0
+    },
+    {
+      "index": "pk_subscription",
+      "table": "subscription",
+      "schema": "realtime",
+      "idx_scan": 0
+    },
+    {
+      "index": "migrations_pkey",
+      "table": "migrations",
+      "schema": "storage",
+      "idx_scan": 36
+    },
+    {
+      "index": "migrations_name_key",
+      "table": "migrations",
+      "schema": "storage",
+      "idx_scan": 1
+    },
+    {
+      "index": "buckets_pkey",
+      "table": "buckets",
+      "schema": "storage",
+      "idx_scan": 5138
+    },
+    {
+      "index": "bname",
+      "table": "buckets",
+      "schema": "storage",
+      "idx_scan": 9
+    },
+    {
+      "index": "objects_pkey",
+      "table": "objects",
+      "schema": "storage",
+      "idx_scan": 1435
+    },
+    {
+      "index": "name_prefix_search",
+      "table": "objects",
+      "schema": "storage",
+      "idx_scan": 2
+    },
+    {
+      "index": "idx_objects_bucket_id_name",
+      "table": "objects",
+      "schema": "storage",
+      "idx_scan": 0
+    },
+    {
+      "index": "s3_multipart_uploads_pkey",
+      "table": "s3_multipart_uploads",
+      "schema": "storage",
+      "idx_scan": 0
+    },
+    {
+      "index": "s3_multipart_uploads_parts_pkey",
+      "table": "s3_multipart_uploads_parts",
+      "schema": "storage",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_multipart_uploads_list",
+      "table": "s3_multipart_uploads",
+      "schema": "storage",
+      "idx_scan": 0
+    },
+    {
+      "index": "search_execution_audit_pkey",
+      "table": "search_execution_audit",
+      "schema": "public",
+      "idx_scan": 16
+    },
+    {
+      "index": "idx_search_execution_audit_created_at",
+      "table": "search_execution_audit",
+      "schema": "public",
+      "idx_scan": 139
+    },
+    {
+      "index": "idx_search_execution_audit_status_created_at",
+      "table": "search_execution_audit",
+      "schema": "public",
+      "idx_scan": 3
+    },
+    {
+      "index": "idx_search_execution_audit_origin_created_at",
+      "table": "search_execution_audit",
+      "schema": "public",
+      "idx_scan": 1
+    },
+    {
+      "index": "idx_search_execution_audit_duration",
+      "table": "search_execution_audit",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_pedidos_personalizados_status_historico_usuario_id",
+      "table": "pedidos_personalizados_status_historico",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_pedidos_personalizados_status_historico_unidade_id",
+      "table": "pedidos_personalizados_status_historico",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "vector_indexes_name_bucket_id_idx",
+      "table": "vector_indexes",
+      "schema": "storage",
+      "idx_scan": 0
+    },
+    {
+      "index": "buckets_vectors_pkey",
+      "table": "buckets_vectors",
+      "schema": "storage",
+      "idx_scan": 0
+    },
+    {
+      "index": "vector_indexes_pkey",
+      "table": "vector_indexes",
+      "schema": "storage",
+      "idx_scan": 0
+    },
+    {
+      "index": "buckets_analytics_pkey",
+      "table": "buckets_analytics",
+      "schema": "storage",
+      "idx_scan": 0
+    },
+    {
+      "index": "buckets_analytics_unique_name_idx",
+      "table": "buckets_analytics",
+      "schema": "storage",
+      "idx_scan": 0
+    },
+    {
+      "index": "ix_realtime_subscription_entity",
+      "table": "subscription",
+      "schema": "realtime",
+      "idx_scan": 0
+    },
+    {
+      "index": "usuarios_permitidos_pkey",
+      "table": "usuarios_permitidos",
+      "schema": "public",
+      "idx_scan": 372
+    },
+    {
+      "index": "usuarios_permitidos_email_key",
+      "table": "usuarios_permitidos",
+      "schema": "public",
+      "idx_scan": 7
+    },
+    {
+      "index": "idx_usuarios_email",
+      "table": "usuarios_permitidos",
+      "schema": "public",
+      "idx_scan": 380
+    },
+    {
+      "index": "idx_usuarios_ativo",
+      "table": "usuarios_permitidos",
+      "schema": "public",
+      "idx_scan": 1
+    },
+    {
+      "index": "idx_usuarios_role",
+      "table": "usuarios_permitidos",
+      "schema": "public",
+      "idx_scan": 523
+    },
+    {
+      "index": "auditoria_acessos_pkey",
+      "table": "auditoria_acessos",
+      "schema": "public",
+      "idx_scan": 24
+    },
+    {
+      "index": "idx_auditoria_acao",
+      "table": "auditoria_acessos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_auditoria_email",
+      "table": "auditoria_acessos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_auditoria_created_at",
+      "table": "auditoria_acessos",
+      "schema": "public",
+      "idx_scan": 37
+    },
+    {
+      "index": "idx_usuarios_permitidos_invite_status",
+      "table": "usuarios_permitidos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_usuarios_permitidos_last_invite_sent_at",
+      "table": "usuarios_permitidos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "usuarios_permitidos_invite_token_key",
+      "table": "usuarios_permitidos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_usuarios_permitidos_invite_token",
+      "table": "usuarios_permitidos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_usuarios_permitidos_invite_token_used_at",
+      "table": "usuarios_permitidos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_chave_created",
+      "table": "geo_cache",
+      "schema": "public",
+      "idx_scan": 30266
+    },
+    {
+      "index": "idx_auditoria_acessos_acao_created_at",
+      "table": "auditoria_acessos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "sessoes_logout_automatico_pkey",
+      "table": "sessoes_logout_automatico",
+      "schema": "public",
+      "idx_scan": 5
+    },
+    {
+      "index": "idx_sessoes_logout_email",
+      "table": "sessoes_logout_automatico",
+      "schema": "public",
+      "idx_scan": 105
+    },
+    {
+      "index": "idx_sessoes_logout_data",
+      "table": "sessoes_logout_automatico",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "sessoes_logout_automatico_email_key",
+      "table": "sessoes_logout_automatico",
+      "schema": "public",
+      "idx_scan": 2596
+    },
+    {
+      "index": "usuarios_info_pkey",
+      "table": "usuarios_info",
+      "schema": "public",
+      "idx_scan": 17
+    },
+    {
+      "index": "usuarios_info_contact_id_key",
+      "table": "usuarios_info",
+      "schema": "public",
+      "idx_scan": 152
+    },
+    {
+      "index": "idx_usuarios_info_contact_id",
+      "table": "usuarios_info",
+      "schema": "public",
+      "idx_scan": 228
+    },
+    {
+      "index": "idx_recebimentos_numero",
+      "table": "recebimentos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_digisac_triagem_loja_status",
+      "table": "digisac_triagem_loja",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "sgi_importacoes_documentos_saida_pkey",
+      "table": "sgi_importacoes_documentos_saida",
+      "schema": "public",
+      "idx_scan": 3921
+    },
+    {
+      "index": "sgi_documentos_saida_pkey",
+      "table": "sgi_documentos_saida",
+      "schema": "public",
+      "idx_scan": 23456
+    },
+    {
+      "index": "sgi_documentos_saida_numero_lancamento_unique",
+      "table": "sgi_documentos_saida",
+      "schema": "public",
+      "idx_scan": 8232
+    },
+    {
+      "index": "sgi_documentos_saida_contatos_pkey",
+      "table": "sgi_documentos_saida_contatos",
+      "schema": "public",
+      "idx_scan": 8
+    },
+    {
+      "index": "sgi_documentos_saida_produtos_pkey",
+      "table": "sgi_documentos_saida_produtos",
+      "schema": "public",
+      "idx_scan": 7310
+    },
+    {
+      "index": "sgi_documentos_saida_pagamentos_pkey",
+      "table": "sgi_documentos_saida_pagamentos",
+      "schema": "public",
+      "idx_scan": 8
+    },
+    {
+      "index": "idx_sgi_docs_saida_importacao_id",
+      "table": "sgi_documentos_saida",
+      "schema": "public",
+      "idx_scan": 703
+    },
+    {
+      "index": "idx_sgi_docs_saida_data_fechamento",
+      "table": "sgi_documentos_saida",
+      "schema": "public",
+      "idx_scan": 3314
+    },
+    {
+      "index": "idx_sgi_docs_saida_telefone_principal",
+      "table": "sgi_documentos_saida",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_sgi_docs_saida_telefone_normalizado",
+      "table": "sgi_documentos_saida",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_sgi_docs_saida_filial",
+      "table": "sgi_documentos_saida",
+      "schema": "public",
+      "idx_scan": 1195
+    },
+    {
+      "index": "idx_sgi_docs_saida_vendedor",
+      "table": "sgi_documentos_saida",
+      "schema": "public",
+      "idx_scan": 341
+    },
+    {
+      "index": "idx_sgi_docs_saida_status",
+      "table": "sgi_documentos_saida",
+      "schema": "public",
+      "idx_scan": 240
+    },
+    {
+      "index": "idx_sgi_contatos_documento_saida_id",
+      "table": "sgi_documentos_saida_contatos",
+      "schema": "public",
+      "idx_scan": 6029
+    },
+    {
+      "index": "webauthn_credentials_pkey",
+      "table": "webauthn_credentials",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "custom_oauth_providers_pkey",
+      "table": "custom_oauth_providers",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "custom_oauth_providers_identifier_key",
+      "table": "custom_oauth_providers",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "custom_oauth_providers_identifier_idx",
+      "table": "custom_oauth_providers",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "custom_oauth_providers_provider_type_idx",
+      "table": "custom_oauth_providers",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "custom_oauth_providers_enabled_idx",
+      "table": "custom_oauth_providers",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "custom_oauth_providers_created_at_idx",
+      "table": "custom_oauth_providers",
+      "schema": "auth",
+      "idx_scan": 1
+    },
+    {
+      "index": "webauthn_credentials_credential_id_key",
+      "table": "webauthn_credentials",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "webauthn_credentials_user_id_idx",
+      "table": "webauthn_credentials",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "matic_sku_pkey",
+      "table": "matic_sku",
+      "schema": "public",
+      "idx_scan": 2660
+    },
+    {
+      "index": "nfe_pkey",
+      "table": "nfe",
+      "schema": "public",
+      "idx_scan": 731364
+    },
+    {
+      "index": "nfe_numero_nf_key",
+      "table": "nfe",
+      "schema": "public",
+      "idx_scan": 454
+    },
+    {
+      "index": "nfe_itens_pkey",
+      "table": "nfe_itens",
+      "schema": "public",
+      "idx_scan": 1109835
+    },
+    {
+      "index": "idx_nfe_itens_nfe_id",
+      "table": "nfe_itens",
+      "schema": "public",
+      "idx_scan": 24012
+    },
+    {
+      "index": "idx_nfe_itens_codigo",
+      "table": "nfe_itens",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "nfe_assistencias_pkey",
+      "table": "nfe_assistencias",
+      "schema": "public",
+      "idx_scan": 29
+    },
+    {
+      "index": "idx_nfe_assistencias_nfe_id",
+      "table": "nfe_assistencias",
+      "schema": "public",
+      "idx_scan": 1
+    },
+    {
+      "index": "recebimentos_pkey",
+      "table": "recebimentos",
+      "schema": "public",
+      "idx_scan": 35652
+    },
+    {
+      "index": "recebimento_nfes_pkey",
+      "table": "recebimento_nfes",
+      "schema": "public",
+      "idx_scan": 40637
+    },
+    {
+      "index": "recebimento_itens_pkey",
+      "table": "recebimento_itens",
+      "schema": "public",
+      "idx_scan": 11918
+    },
+    {
+      "index": "idx_recebimento_itens_rec",
+      "table": "recebimento_itens",
+      "schema": "public",
+      "idx_scan": 34827
+    },
+    {
+      "index": "idx_recebimento_itens_nfe_item",
+      "table": "recebimento_itens",
+      "schema": "public",
+      "idx_scan": 98
+    },
+    {
+      "index": "recebimento_item_volumes_pkey",
+      "table": "recebimento_item_volumes",
+      "schema": "public",
+      "idx_scan": 4122
+    },
+    {
+      "index": "recebimento_item_volumes_recebimento_item_id_volume_numero_key",
+      "table": "recebimento_item_volumes",
+      "schema": "public",
+      "idx_scan": 4316
+    },
+    {
+      "index": "idx_rec_item_vol",
+      "table": "recebimento_item_volumes",
+      "schema": "public",
+      "idx_scan": 878334
+    },
+    {
+      "index": "idx_nfe_itens_nfe_nitem",
+      "table": "nfe_itens",
+      "schema": "public",
+      "idx_scan": 1310
+    },
+    {
+      "index": "idx_nfe_assistencias_nfe_os",
+      "table": "nfe_assistencias",
+      "schema": "public",
+      "idx_scan": 291404
+    },
+    {
+      "index": "idx_objects_bucket_id_name_lower",
+      "table": "objects",
+      "schema": "storage",
+      "idx_scan": 1136
+    },
+    {
+      "index": "recebimento_os_pkey",
+      "table": "recebimento_os",
+      "schema": "public",
+      "idx_scan": 17
+    },
+    {
+      "index": "recebimento_os_recebimento_id_os_numero_key",
+      "table": "recebimento_os",
+      "schema": "public",
+      "idx_scan": 225
+    },
+    {
+      "index": "idx_recebimento_os_recebimento_id",
+      "table": "recebimento_os",
+      "schema": "public",
+      "idx_scan": 28489
+    },
+    {
+      "index": "google_oauth_setup_pkey",
+      "table": "google_oauth_setup",
+      "schema": "public",
+      "idx_scan": 35
+    },
+    {
+      "index": "geo_cache_pkey",
+      "table": "geo_cache",
+      "schema": "public",
+      "idx_scan": 1078
+    },
+    {
+      "index": "geo_cache_chave_endereco_key",
+      "table": "geo_cache",
+      "schema": "public",
+      "idx_scan": 828
+    },
+    {
+      "index": "idx_geo_cache_chave",
+      "table": "geo_cache",
+      "schema": "public",
+      "idx_scan": 95835
+    },
+    {
+      "index": "webauthn_challenges_pkey",
+      "table": "webauthn_challenges",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "webauthn_challenges_user_id_idx",
+      "table": "webauthn_challenges",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "webauthn_challenges_expires_at_idx",
+      "table": "webauthn_challenges",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "recebimento_problemas_pendentes_pkey",
+      "table": "recebimento_problemas_pendentes",
+      "schema": "public",
+      "idx_scan": 13
+    },
+    {
+      "index": "idx_problemas_pendentes_recebimento",
+      "table": "recebimento_problemas_pendentes",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_problemas_pendentes_resolvido",
+      "table": "recebimento_problemas_pendentes",
+      "schema": "public",
+      "idx_scan": 102
+    },
+    {
+      "index": "provider_costs_pkey",
+      "table": "provider_costs",
+      "schema": "public",
+      "idx_scan": 5692
+    },
+    {
+      "index": "forex_config_pkey",
+      "table": "forex_config",
+      "schema": "public",
+      "idx_scan": 22
+    },
+    {
+      "index": "geocoding_audit_pkey",
+      "table": "geocoding_audit",
+      "schema": "public",
+      "idx_scan": 33
+    },
+    {
+      "index": "idx_geocoding_audit_created_at",
+      "table": "geocoding_audit",
+      "schema": "public",
+      "idx_scan": 20
+    },
+    {
+      "index": "idx_geocoding_audit_cache_hit",
+      "table": "geocoding_audit",
+      "schema": "public",
+      "idx_scan": 25
+    },
+    {
+      "index": "idx_geocoding_audit_provider",
+      "table": "geocoding_audit",
+      "schema": "public",
+      "idx_scan": 6
+    },
+    {
+      "index": "idx_geocoding_audit_chave_endereco",
+      "table": "geocoding_audit",
+      "schema": "public",
+      "idx_scan": 15
+    },
+    {
+      "index": "idx_geocoding_audit_created_at_provider",
+      "table": "geocoding_audit",
+      "schema": "public",
+      "idx_scan": 7
+    },
+    {
+      "index": "idx_geocoding_audit_duration",
+      "table": "geocoding_audit",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_geocoding_audit_created_duration",
+      "table": "geocoding_audit",
+      "schema": "public",
+      "idx_scan": 58
+    },
+    {
+      "index": "digisac_triagem_loja_pkey",
+      "table": "digisac_triagem_loja",
+      "schema": "public",
+      "idx_scan": 3
+    },
+    {
+      "index": "digisac_triagem_loja_message_unique",
+      "table": "digisac_triagem_loja",
+      "schema": "public",
+      "idx_scan": 3
+    },
+    {
+      "index": "idx_digisac_triagem_loja_ticket",
+      "table": "digisac_triagem_loja",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_digisac_triagem_loja_contact",
+      "table": "digisac_triagem_loja",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_sgi_contatos_numero_lancamento",
+      "table": "sgi_documentos_saida_contatos",
+      "schema": "public",
+      "idx_scan": 1418
+    },
+    {
+      "index": "idx_sgi_contatos_telefone_normalizado",
+      "table": "sgi_documentos_saida_contatos",
+      "schema": "public",
+      "idx_scan": 1427
+    },
+    {
+      "index": "idx_sgi_contatos_telefone_ddi",
+      "table": "sgi_documentos_saida_contatos",
+      "schema": "public",
+      "idx_scan": 2576
+    },
+    {
+      "index": "idx_sgi_produtos_documento_saida_id",
+      "table": "sgi_documentos_saida_produtos",
+      "schema": "public",
+      "idx_scan": 6180
+    },
+    {
+      "index": "idx_sgi_produtos_numero_lancamento",
+      "table": "sgi_documentos_saida_produtos",
+      "schema": "public",
+      "idx_scan": 630
+    },
+    {
+      "index": "idx_sgi_produtos_codigo",
+      "table": "sgi_documentos_saida_produtos",
+      "schema": "public",
+      "idx_scan": 4
+    },
+    {
+      "index": "idx_sgi_pagamentos_documento_saida_id",
+      "table": "sgi_documentos_saida_pagamentos",
+      "schema": "public",
+      "idx_scan": 6168
+    },
+    {
+      "index": "idx_sgi_pagamentos_numero_lancamento",
+      "table": "sgi_documentos_saida_pagamentos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_sgi_pagamentos_forma_pagamento",
+      "table": "sgi_documentos_saida_pagamentos",
+      "schema": "public",
+      "idx_scan": 1
+    },
+    {
+      "index": "schema_migrations_pkey",
+      "table": "schema_migrations",
+      "schema": "supabase_migrations",
+      "idx_scan": 111
+    },
+    {
+      "index": "schema_migrations_idempotency_key_key",
+      "table": "schema_migrations",
+      "schema": "supabase_migrations",
+      "idx_scan": 0
+    },
+    {
+      "index": "digisac_conversas_resumo_pkey",
+      "table": "digisac_conversas_resumo",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "digisac_conversas_resumo_digisac_ticket_id_key",
+      "table": "digisac_conversas_resumo",
+      "schema": "public",
+      "idx_scan": 3955
+    },
+    {
+      "index": "idx_dcr_telefone",
+      "table": "digisac_conversas_resumo",
+      "schema": "public",
+      "idx_scan": 87
+    },
+    {
+      "index": "idx_dcr_telefone_ddi",
+      "table": "digisac_conversas_resumo",
+      "schema": "public",
+      "idx_scan": 1059
+    },
+    {
+      "index": "idx_dcr_started_at",
+      "table": "digisac_conversas_resumo",
+      "schema": "public",
+      "idx_scan": 158
+    },
+    {
+      "index": "idx_dcr_department",
+      "table": "digisac_conversas_resumo",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_dcr_user",
+      "table": "digisac_conversas_resumo",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_dcr_inicio",
+      "table": "digisac_conversas_resumo",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "digisac_cliente_historico_resumo_pkey",
+      "table": "digisac_cliente_historico_resumo",
+      "schema": "public",
+      "idx_scan": 1
+    },
+    {
+      "index": "digisac_cliente_historico_resumo_telefone_normalizado_ddi_key",
+      "table": "digisac_cliente_historico_resumo",
+      "schema": "public",
+      "idx_scan": 1779
+    },
+    {
+      "index": "idx_dchr_telefone",
+      "table": "digisac_cliente_historico_resumo",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_dchr_atualizado",
+      "table": "digisac_cliente_historico_resumo",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_dchr_ultima",
+      "table": "digisac_cliente_historico_resumo",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "venda_conversa_vinculos_pkey",
+      "table": "venda_conversa_vinculos",
+      "schema": "public",
+      "idx_scan": 4
+    },
+    {
+      "index": "venda_conversa_vinculos_numero_lancamento_digisac_ticket_id_key",
+      "table": "venda_conversa_vinculos",
+      "schema": "public",
+      "idx_scan": 1365
+    },
+    {
+      "index": "idx_vcv_lancamento",
+      "table": "venda_conversa_vinculos",
+      "schema": "public",
+      "idx_scan": 1074
+    },
+    {
+      "index": "idx_vcv_ticket",
+      "table": "venda_conversa_vinculos",
+      "schema": "public",
+      "idx_scan": 132
+    },
+    {
+      "index": "idx_vcv_tel_ddi",
+      "table": "venda_conversa_vinculos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_vcv_janela",
+      "table": "venda_conversa_vinculos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "digisac_sync_fila_pkey",
+      "table": "digisac_sync_fila",
+      "schema": "public",
+      "idx_scan": 1355
+    },
+    {
+      "index": "idx_dsf_lancamento",
+      "table": "digisac_sync_fila",
+      "schema": "public",
+      "idx_scan": 934
+    },
+    {
+      "index": "idx_dsf_status",
+      "table": "digisac_sync_fila",
+      "schema": "public",
+      "idx_scan": 412
+    },
+    {
+      "index": "idx_dsf_solicitado",
+      "table": "digisac_sync_fila",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_dsf_created",
+      "table": "digisac_sync_fila",
+      "schema": "public",
+      "idx_scan": 4
+    },
+    {
+      "index": "inteligencia_comercial_observacoes_pkey",
+      "table": "inteligencia_comercial_observacoes",
+      "schema": "public",
+      "idx_scan": 1
+    },
+    {
+      "index": "idx_obs_numero_lancamento",
+      "table": "inteligencia_comercial_observacoes",
+      "schema": "public",
+      "idx_scan": 72
+    },
+    {
+      "index": "idx_obs_documento_saida_id",
+      "table": "inteligencia_comercial_observacoes",
+      "schema": "public",
+      "idx_scan": 1046
+    },
+    {
+      "index": "sgi_produtos_classificacao_referencia_pkey",
+      "table": "sgi_produtos_classificacao_referencia",
+      "schema": "public",
+      "idx_scan": 23
+    },
+    {
+      "index": "idx_sgi_ref_departamento",
+      "table": "sgi_produtos_classificacao_referencia",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_sgi_ref_subgrupo",
+      "table": "sgi_produtos_classificacao_referencia",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_sgi_ref_ativo",
+      "table": "sgi_produtos_classificacao_referencia",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_sgi_produtos_classificacao_departamento",
+      "table": "sgi_produtos_classificacao_referencia",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_sgi_produtos_classificacao_subgrupo",
+      "table": "sgi_produtos_classificacao_referencia",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_sgi_produtos_classificacao_ativo",
+      "table": "sgi_produtos_classificacao_referencia",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "ia_analise_comercial_fila_pkey",
+      "table": "ia_analise_comercial_fila",
+      "schema": "public",
+      "idx_scan": 34215
+    },
+    {
+      "index": "ia_fila_unica_ativa",
+      "table": "ia_analise_comercial_fila",
+      "schema": "public",
+      "idx_scan": 79
+    },
+    {
+      "index": "digisac_chamados_analise_ia_pkey",
+      "table": "digisac_chamados_analise_ia",
+      "schema": "public",
+      "idx_scan": 389
+    },
+    {
+      "index": "digisac_chamados_analise_ia_numero_lancamento_digisac_ticke_key",
+      "table": "digisac_chamados_analise_ia",
+      "schema": "public",
+      "idx_scan": 817
+    },
+    {
+      "index": "venda_analise_comercial_ia_pkey",
+      "table": "venda_analise_comercial_ia",
+      "schema": "public",
+      "idx_scan": 2
+    },
+    {
+      "index": "venda_analise_comercial_ia_numero_lancamento_key",
+      "table": "venda_analise_comercial_ia",
+      "schema": "public",
+      "idx_scan": 536
+    },
+    {
+      "index": "inteligencia_comercial_clientes_pkey",
+      "table": "inteligencia_comercial_clientes",
+      "schema": "public",
+      "idx_scan": 1
+    },
+    {
+      "index": "uq_icc_telefone_ddi",
+      "table": "inteligencia_comercial_clientes",
+      "schema": "public",
+      "idx_scan": 128
+    },
+    {
+      "index": "idx_icc_telefone_normalizado",
+      "table": "inteligencia_comercial_clientes",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "subscription_subscription_id_entity_filters_action_filter_selec",
+      "table": "subscription",
+      "schema": "realtime",
+      "idx_scan": 161173
+    },
+    {
+      "index": "procurar_datas_config_pkey",
+      "table": "procurar_datas_config",
+      "schema": "public",
+      "idx_scan": 45
+    },
+    {
+      "index": "pdc_chave_upper_unique",
+      "table": "procurar_datas_config",
+      "schema": "public",
+      "idx_scan": 56
+    },
+    {
+      "index": "idx_pdc_grupo",
+      "table": "procurar_datas_config",
+      "schema": "public",
+      "idx_scan": 1
+    },
+    {
+      "index": "idx_pdc_ativo",
+      "table": "procurar_datas_config",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "procurar_datas_config_snapshots_pkey",
+      "table": "procurar_datas_config_snapshots",
+      "schema": "public",
+      "idx_scan": 41
+    },
+    {
+      "index": "idx_pdcs_created_at",
+      "table": "procurar_datas_config_snapshots",
+      "schema": "public",
+      "idx_scan": 37
+    },
+    {
+      "index": "idx_pdcs_status",
+      "table": "procurar_datas_config_snapshots",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "procurar_datas_config_auditoria_pkey",
+      "table": "procurar_datas_config_auditoria",
+      "schema": "public",
+      "idx_scan": 2
+    },
+    {
+      "index": "idx_pdca_config_id",
+      "table": "procurar_datas_config_auditoria",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_pdca_created_at",
+      "table": "procurar_datas_config_auditoria",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_pdca_chave",
+      "table": "procurar_datas_config_auditoria",
+      "schema": "public",
+      "idx_scan": 24
+    },
+    {
+      "index": "idx_search_execution_audit_motor_created_at",
+      "table": "search_execution_audit",
+      "schema": "public",
+      "idx_scan": 7
+    },
+    {
+      "index": "procurar_datas_pesquisas_auditoria_pkey",
+      "table": "procurar_datas_pesquisas_auditoria",
+      "schema": "public",
+      "idx_scan": 631
+    },
+    {
+      "index": "procurar_datas_pre_agendamentos_auditoria_pkey",
+      "table": "procurar_datas_pre_agendamentos_auditoria",
+      "schema": "public",
+      "idx_scan": 1
+    },
+    {
+      "index": "idx_procurar_datas_pesquisas_auditoria_created_at",
+      "table": "procurar_datas_pesquisas_auditoria",
+      "schema": "public",
+      "idx_scan": 1010
+    },
+    {
+      "index": "idx_procurar_datas_pesquisas_auditoria_usuario_email",
+      "table": "procurar_datas_pesquisas_auditoria",
+      "schema": "public",
+      "idx_scan": 1
+    },
+    {
+      "index": "idx_procurar_datas_pesquisas_auditoria_cep",
+      "table": "procurar_datas_pesquisas_auditoria",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_procurar_datas_pesquisas_auditoria_cidade",
+      "table": "procurar_datas_pesquisas_auditoria",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_procurar_datas_pesquisas_auditoria_uf",
+      "table": "procurar_datas_pesquisas_auditoria",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_procurar_datas_pesquisas_auditoria_client_token",
+      "table": "procurar_datas_pesquisas_auditoria",
+      "schema": "public",
+      "idx_scan": 5
+    },
+    {
+      "index": "idx_procurar_datas_pesquisas_auditoria_run_id",
+      "table": "procurar_datas_pesquisas_auditoria",
+      "schema": "public",
+      "idx_scan": 46
+    },
+    {
+      "index": "idx_procurar_datas_pesquisas_auditoria_status",
+      "table": "procurar_datas_pesquisas_auditoria",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_procurar_datas_pre_agendamentos_auditoria_created_at",
+      "table": "procurar_datas_pre_agendamentos_auditoria",
+      "schema": "public",
+      "idx_scan": 9
+    },
+    {
+      "index": "idx_procurar_datas_pre_agendamentos_auditoria_pesquisa_auditori",
+      "table": "procurar_datas_pre_agendamentos_auditoria",
+      "schema": "public",
+      "idx_scan": 480
+    },
+    {
+      "index": "idx_procurar_datas_pre_agendamentos_auditoria_usuario_email",
+      "table": "procurar_datas_pre_agendamentos_auditoria",
+      "schema": "public",
+      "idx_scan": 2
+    },
+    {
+      "index": "idx_procurar_datas_pre_agendamentos_auditoria_data_pre_agendada",
+      "table": "procurar_datas_pre_agendamentos_auditoria",
+      "schema": "public",
+      "idx_scan": 10
+    },
+    {
+      "index": "idx_procurar_datas_pre_agendamentos_auditoria_status",
+      "table": "procurar_datas_pre_agendamentos_auditoria",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_procurar_datas_pre_agendamentos_auditoria_client_token",
+      "table": "procurar_datas_pre_agendamentos_auditoria",
+      "schema": "public",
+      "idx_scan": 4
+    },
+    {
+      "index": "idx_procurar_datas_pre_agendamentos_auditoria_run_id",
+      "table": "procurar_datas_pre_agendamentos_auditoria",
+      "schema": "public",
+      "idx_scan": 11
+    },
+    {
+      "index": "app_modulos_pkey",
+      "table": "app_modulos",
+      "schema": "public",
+      "idx_scan": 286
+    },
+    {
+      "index": "app_modulos_chave_key",
+      "table": "app_modulos",
+      "schema": "public",
+      "idx_scan": 40
+    },
+    {
+      "index": "idx_app_modulos_chave",
+      "table": "app_modulos",
+      "schema": "public",
+      "idx_scan": 58451
+    },
+    {
+      "index": "idx_app_modulos_ativo",
+      "table": "app_modulos",
+      "schema": "public",
+      "idx_scan": 15
+    },
+    {
+      "index": "idx_app_modulos_publico",
+      "table": "app_modulos",
+      "schema": "public",
+      "idx_scan": 27
+    },
+    {
+      "index": "idx_app_modulos_ordem",
+      "table": "app_modulos",
+      "schema": "public",
+      "idx_scan": 21
+    },
+    {
+      "index": "app_permissoes_usuario_pkey",
+      "table": "app_permissoes_usuario",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "app_permissoes_usuario_usuario_id_modulo_id_key",
+      "table": "app_permissoes_usuario",
+      "schema": "public",
+      "idx_scan": 58339
+    },
+    {
+      "index": "idx_app_permissoes_usuario_id",
+      "table": "app_permissoes_usuario",
+      "schema": "public",
+      "idx_scan": 4253
+    },
+    {
+      "index": "idx_app_permissoes_modulo_id",
+      "table": "app_permissoes_usuario",
+      "schema": "public",
+      "idx_scan": 20
+    },
+    {
+      "index": "idx_app_permissoes_permitido",
+      "table": "app_permissoes_usuario",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "app_janelas_acesso_usuario_pkey",
+      "table": "app_janelas_acesso_usuario",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_app_janelas_usuario_id",
+      "table": "app_janelas_acesso_usuario",
+      "schema": "public",
+      "idx_scan": 4241
+    },
+    {
+      "index": "idx_app_janelas_ativo",
+      "table": "app_janelas_acesso_usuario",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "app_auditoria_permissoes_pkey",
+      "table": "app_auditoria_permissoes",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_app_auditoria_perm_ator",
+      "table": "app_auditoria_permissoes",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_app_auditoria_perm_alvo",
+      "table": "app_auditoria_permissoes",
+      "schema": "public",
+      "idx_scan": 1
+    },
+    {
+      "index": "idx_app_auditoria_perm_acao",
+      "table": "app_auditoria_permissoes",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_app_auditoria_perm_created_at",
+      "table": "app_auditoria_permissoes",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "app_perfis_acesso_pkey",
+      "table": "app_perfis_acesso",
+      "schema": "public",
+      "idx_scan": 141975
+    },
+    {
+      "index": "app_perfis_acesso_chave_key",
+      "table": "app_perfis_acesso",
+      "schema": "public",
+      "idx_scan": 5
+    },
+    {
+      "index": "idx_app_perfis_chave",
+      "table": "app_perfis_acesso",
+      "schema": "public",
+      "idx_scan": 4328
+    },
+    {
+      "index": "idx_app_perfis_ativo",
+      "table": "app_perfis_acesso",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "app_usuarios_perfis_pkey",
+      "table": "app_usuarios_perfis",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "app_usuarios_perfis_usuario_id_key",
+      "table": "app_usuarios_perfis",
+      "schema": "public",
+      "idx_scan": 31
+    },
+    {
+      "index": "idx_app_usuarios_perfis_usuario_id",
+      "table": "app_usuarios_perfis",
+      "schema": "public",
+      "idx_scan": 144221
+    },
+    {
+      "index": "idx_app_usuarios_perfis_perfil_id",
+      "table": "app_usuarios_perfis",
+      "schema": "public",
+      "idx_scan": 117
+    },
+    {
+      "index": "app_permissoes_perfil_pkey",
+      "table": "app_permissoes_perfil",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "app_permissoes_perfil_perfil_id_modulo_id_key",
+      "table": "app_permissoes_perfil",
+      "schema": "public",
+      "idx_scan": 52330
+    },
+    {
+      "index": "idx_app_permissoes_perfil_perfil_id",
+      "table": "app_permissoes_perfil",
+      "schema": "public",
+      "idx_scan": 4045
+    },
+    {
+      "index": "idx_app_permissoes_perfil_modulo_id",
+      "table": "app_permissoes_perfil",
+      "schema": "public",
+      "idx_scan": 2208
+    },
+    {
+      "index": "app_janelas_acesso_perfil_pkey",
+      "table": "app_janelas_acesso_perfil",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "app_janelas_acesso_perfil_perfil_id_tipo_key",
+      "table": "app_janelas_acesso_perfil",
+      "schema": "public",
+      "idx_scan": 50855
+    },
+    {
+      "index": "idx_app_janelas_perfil_perfil_id",
+      "table": "app_janelas_acesso_perfil",
+      "schema": "public",
+      "idx_scan": 4326
+    },
+    {
+      "index": "idx_app_janelas_perfil_tipo",
+      "table": "app_janelas_acesso_perfil",
+      "schema": "public",
+      "idx_scan": 1
+    },
+    {
+      "index": "digisac_fechamentos_automaticos_pkey",
+      "table": "digisac_fechamentos_automaticos",
+      "schema": "public",
+      "idx_scan": 5523
+    },
+    {
+      "index": "digisac_fechamentos_automaticos_ticket_unique",
+      "table": "digisac_fechamentos_automaticos",
+      "schema": "public",
+      "idx_scan": 151
+    },
+    {
+      "index": "idx_dfa_ticket_id",
+      "table": "digisac_fechamentos_automaticos",
+      "schema": "public",
+      "idx_scan": 3613
+    },
+    {
+      "index": "idx_dfa_contact_id",
+      "table": "digisac_fechamentos_automaticos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_dfa_protocolo",
+      "table": "digisac_fechamentos_automaticos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_dfa_service_id",
+      "table": "digisac_fechamentos_automaticos",
+      "schema": "public",
+      "idx_scan": 24
+    },
+    {
+      "index": "idx_dfa_status",
+      "table": "digisac_fechamentos_automaticos",
+      "schema": "public",
+      "idx_scan": 360
+    },
+    {
+      "index": "idx_dfa_finalizado_em",
+      "table": "digisac_fechamentos_automaticos",
+      "schema": "public",
+      "idx_scan": 187
+    },
+    {
+      "index": "idx_dfa_created_at",
+      "table": "digisac_fechamentos_automaticos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_dfa_ultima_mensagem",
+      "table": "digisac_fechamentos_automaticos",
+      "schema": "public",
+      "idx_scan": 20
+    },
+    {
+      "index": "digisac_conexoes_automacao_pkey",
+      "table": "digisac_conexoes_automacao",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "digisac_conexoes_automacao_service_id_key",
+      "table": "digisac_conexoes_automacao",
+      "schema": "public",
+      "idx_scan": 230
+    },
+    {
+      "index": "idx_digisac_conexoes_automacao_ativo",
+      "table": "digisac_conexoes_automacao",
+      "schema": "public",
+      "idx_scan": 79
+    },
+    {
+      "index": "atendimento_automatico_sessoes_pkey",
+      "table": "atendimento_automatico_sessoes",
+      "schema": "public",
+      "idx_scan": 6231
+    },
+    {
+      "index": "idx_atendimento_auto_sessoes_ticket_id",
+      "table": "atendimento_automatico_sessoes",
+      "schema": "public",
+      "idx_scan": 27076
+    },
+    {
+      "index": "idx_atendimento_auto_sessoes_status",
+      "table": "atendimento_automatico_sessoes",
+      "schema": "public",
+      "idx_scan": 12420
+    },
+    {
+      "index": "idx_atendimento_auto_sessoes_contact_id",
+      "table": "atendimento_automatico_sessoes",
+      "schema": "public",
+      "idx_scan": 1
+    },
+    {
+      "index": "atendimento_automatico_mensagens_pkey",
+      "table": "atendimento_automatico_mensagens",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_atendimento_auto_msgs_message_id",
+      "table": "atendimento_automatico_mensagens",
+      "schema": "public",
+      "idx_scan": 27171
+    },
+    {
+      "index": "idx_atendimento_auto_msgs_sessao_id",
+      "table": "atendimento_automatico_mensagens",
+      "schema": "public",
+      "idx_scan": 3
+    },
+    {
+      "index": "idx_atendimento_auto_msgs_status",
+      "table": "atendimento_automatico_mensagens",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "atendimento_automatico_eventos_pkey",
+      "table": "atendimento_automatico_eventos",
+      "schema": "public",
+      "idx_scan": 50
+    },
+    {
+      "index": "idx_atendimento_auto_eventos_sessao_id",
+      "table": "atendimento_automatico_eventos",
+      "schema": "public",
+      "idx_scan": 2
+    },
+    {
+      "index": "atendimento_automatico_bloqueios_pkey",
+      "table": "atendimento_automatico_bloqueios",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_atendimento_auto_bloqueios_contact_id",
+      "table": "atendimento_automatico_bloqueios",
+      "schema": "public",
+      "idx_scan": 1277
+    },
+    {
+      "index": "idx_atendimento_auto_bloqueios_ativo",
+      "table": "atendimento_automatico_bloqueios",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "digisac_finalizacoes_execucoes_pkey",
+      "table": "digisac_finalizacoes_execucoes",
+      "schema": "public",
+      "idx_scan": 301
+    },
+    {
+      "index": "app_unidades_pkey",
+      "table": "app_unidades",
+      "schema": "public",
+      "idx_scan": 95164
+    },
+    {
+      "index": "app_unidades_chave_key",
+      "table": "app_unidades",
+      "schema": "public",
+      "idx_scan": 1465
+    },
+    {
+      "index": "app_usuarios_unidades_pkey",
+      "table": "app_usuarios_unidades",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "app_usuarios_unidades_usuario_id_unidade_id_key",
+      "table": "app_usuarios_unidades",
+      "schema": "public",
+      "idx_scan": 146
+    },
+    {
+      "index": "idx_app_usuarios_unidades_usuario",
+      "table": "app_usuarios_unidades",
+      "schema": "public",
+      "idx_scan": 3567
+    },
+    {
+      "index": "idx_app_usuarios_unidades_unidade",
+      "table": "app_usuarios_unidades",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "atendimento_presencial_clientes_pkey",
+      "table": "atendimento_presencial_clientes",
+      "schema": "public",
+      "idx_scan": 56498
+    },
+    {
+      "index": "idx_atendimento_presencial_clientes_nome",
+      "table": "atendimento_presencial_clientes",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_atendimento_presencial_clientes_telefone",
+      "table": "atendimento_presencial_clientes",
+      "schema": "public",
+      "idx_scan": 27
+    },
+    {
+      "index": "uq_atendimento_presencial_clientes_telefone_ativo",
+      "table": "atendimento_presencial_clientes",
+      "schema": "public",
+      "idx_scan": 1896
+    },
+    {
+      "index": "idx_atendimento_presencial_clientes_criado_por",
+      "table": "atendimento_presencial_clientes",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "atendimento_presencial_atendimentos_pkey",
+      "table": "atendimento_presencial_atendimentos",
+      "schema": "public",
+      "idx_scan": 78890
+    },
+    {
+      "index": "uq_atendimento_presencial_atendimentos_draft_client_id",
+      "table": "atendimento_presencial_atendimentos",
+      "schema": "public",
+      "idx_scan": 1475
+    },
+    {
+      "index": "idx_atendimento_presencial_atendimentos_status_expira",
+      "table": "atendimento_presencial_atendimentos",
+      "schema": "public",
+      "idx_scan": 2820
+    },
+    {
+      "index": "idx_atendimento_presencial_atendimentos_consultora",
+      "table": "atendimento_presencial_atendimentos",
+      "schema": "public",
+      "idx_scan": 2106
+    },
+    {
+      "index": "idx_atendimento_presencial_atendimentos_unidade",
+      "table": "atendimento_presencial_atendimentos",
+      "schema": "public",
+      "idx_scan": 1784
+    },
+    {
+      "index": "idx_atendimento_presencial_atendimentos_cliente",
+      "table": "atendimento_presencial_atendimentos",
+      "schema": "public",
+      "idx_scan": 2064
+    },
+    {
+      "index": "idx_atendimento_presencial_atendimentos_criado_por",
+      "table": "atendimento_presencial_atendimentos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_atendimento_presencial_atendimentos_atualizado_por",
+      "table": "atendimento_presencial_atendimentos",
+      "schema": "public",
+      "idx_scan": 1
+    },
+    {
+      "index": "atendimento_presencial_criancas_pkey",
+      "table": "atendimento_presencial_criancas",
+      "schema": "public",
+      "idx_scan": 27
+    },
+    {
+      "index": "atendimento_presencial_departamentos_pkey",
+      "table": "atendimento_presencial_departamentos",
+      "schema": "public",
+      "idx_scan": 21
+    },
+    {
+      "index": "atendimento_presencial_produtos_interesse_pkey",
+      "table": "atendimento_presencial_produtos_interesse",
+      "schema": "public",
+      "idx_scan": 21
+    },
+    {
+      "index": "atendimento_presencial_motivos_pkey",
+      "table": "atendimento_presencial_motivos",
+      "schema": "public",
+      "idx_scan": 21
+    },
+    {
+      "index": "atendimento_presencial_historico_pkey",
+      "table": "atendimento_presencial_historico",
+      "schema": "public",
+      "idx_scan": 22
+    },
+    {
+      "index": "uq_atendimento_presencial_criancas_ordem",
+      "table": "atendimento_presencial_criancas",
+      "schema": "public",
+      "idx_scan": 603
+    },
+    {
+      "index": "idx_atendimento_presencial_criancas_atendimento",
+      "table": "atendimento_presencial_criancas",
+      "schema": "public",
+      "idx_scan": 6810
+    },
+    {
+      "index": "uq_atendimento_presencial_departamentos_valor",
+      "table": "atendimento_presencial_departamentos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_atendimento_presencial_departamentos_atendimento",
+      "table": "atendimento_presencial_departamentos",
+      "schema": "public",
+      "idx_scan": 4451
+    },
+    {
+      "index": "idx_atendimento_presencial_produtos_atendimento",
+      "table": "atendimento_presencial_produtos_interesse",
+      "schema": "public",
+      "idx_scan": 3077
+    },
+    {
+      "index": "uq_atendimento_presencial_motivos_valor",
+      "table": "atendimento_presencial_motivos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_atendimento_presencial_motivos_atendimento",
+      "table": "atendimento_presencial_motivos",
+      "schema": "public",
+      "idx_scan": 2469
+    },
+    {
+      "index": "idx_atendimento_presencial_historico_atendimento",
+      "table": "atendimento_presencial_historico",
+      "schema": "public",
+      "idx_scan": 1074
+    },
+    {
+      "index": "idx_atendimento_presencial_historico_usuario",
+      "table": "atendimento_presencial_historico",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_atendimento_presencial_atendimentos_concluidos",
+      "table": "atendimento_presencial_atendimentos",
+      "schema": "public",
+      "idx_scan": 80
+    },
+    {
+      "index": "idx_atendimento_presencial_atendimentos_lancamento",
+      "table": "atendimento_presencial_atendimentos",
+      "schema": "public",
+      "idx_scan": 11
+    },
+    {
+      "index": "idx_atendimento_presencial_atendimentos_unidade_concluido",
+      "table": "atendimento_presencial_atendimentos",
+      "schema": "public",
+      "idx_scan": 220
+    },
+    {
+      "index": "idx_atendimento_presencial_atendimentos_consultora_concluido",
+      "table": "atendimento_presencial_atendimentos",
+      "schema": "public",
+      "idx_scan": 685
+    },
+    {
+      "index": "idx_atendimento_presencial_atendimentos_virada_cartao",
+      "table": "atendimento_presencial_atendimentos",
+      "schema": "public",
+      "idx_scan": 1
+    },
+    {
+      "index": "hub_vendas_leads_pkey",
+      "table": "hub_vendas_leads",
+      "schema": "public",
+      "idx_scan": 91438
+    },
+    {
+      "index": "hub_vendas_leads_telefone_ciclo_unique",
+      "table": "hub_vendas_leads",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_hub_vendas_leads_status_entrada",
+      "table": "hub_vendas_leads",
+      "schema": "public",
+      "idx_scan": 76507
+    },
+    {
+      "index": "idx_hub_vendas_leads_telefone_ddi",
+      "table": "hub_vendas_leads",
+      "schema": "public",
+      "idx_scan": 49440
+    },
+    {
+      "index": "idx_hub_vendas_leads_contact_hub",
+      "table": "hub_vendas_leads",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_hub_vendas_leads_ticket_hub",
+      "table": "hub_vendas_leads",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_hub_vendas_leads_conversao",
+      "table": "hub_vendas_leads",
+      "schema": "public",
+      "idx_scan": 221
+    },
+    {
+      "index": "hub_vendas_recuperacao_fila_pkey",
+      "table": "hub_vendas_recuperacao_fila",
+      "schema": "public",
+      "idx_scan": 175980
+    },
+    {
+      "index": "hub_vendas_fila_lead_unique",
+      "table": "hub_vendas_recuperacao_fila",
+      "schema": "public",
+      "idx_scan": 111
+    },
+    {
+      "index": "idx_hub_vendas_fila_status_programado",
+      "table": "hub_vendas_recuperacao_fila",
+      "schema": "public",
+      "idx_scan": 36662
+    },
+    {
+      "index": "idx_hub_vendas_fila_reservado_em",
+      "table": "hub_vendas_recuperacao_fila",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_hub_vendas_fila_conexao_enviado",
+      "table": "hub_vendas_recuperacao_fila",
+      "schema": "public",
+      "idx_scan": 12079
+    },
+    {
+      "index": "idx_hub_vendas_fila_lead",
+      "table": "hub_vendas_recuperacao_fila",
+      "schema": "public",
+      "idx_scan": 31814
+    },
+    {
+      "index": "idx_hub_vendas_fila_contact",
+      "table": "hub_vendas_recuperacao_fila",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_hub_vendas_fila_ticket",
+      "table": "hub_vendas_recuperacao_fila",
+      "schema": "public",
+      "idx_scan": 26297
+    },
+    {
+      "index": "hub_vendas_config_pkey",
+      "table": "hub_vendas_config",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "hub_vendas_config_chave_key",
+      "table": "hub_vendas_config",
+      "schema": "public",
+      "idx_scan": 4934
+    },
+    {
+      "index": "hub_vendas_eventos_processados_pkey",
+      "table": "hub_vendas_eventos_processados",
+      "schema": "public",
+      "idx_scan": 116512
+    },
+    {
+      "index": "hub_vendas_eventos_message_unique",
+      "table": "hub_vendas_eventos_processados",
+      "schema": "public",
+      "idx_scan": 6
+    },
+    {
+      "index": "idx_hub_vendas_eventos_status_reservado",
+      "table": "hub_vendas_eventos_processados",
+      "schema": "public",
+      "idx_scan": 7
+    },
+    {
+      "index": "idx_hub_vendas_eventos_lead",
+      "table": "hub_vendas_eventos_processados",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_hub_vendas_eventos_timestamp",
+      "table": "hub_vendas_eventos_processados",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_hub_vendas_eventos_service",
+      "table": "hub_vendas_eventos_processados",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_hub_vendas_fila_conexao_programado_capacidade",
+      "table": "hub_vendas_recuperacao_fila",
+      "schema": "public",
+      "idx_scan": 32028
+    },
+    {
+      "index": "idx_hub_vendas_fila_reserva_vencida",
+      "table": "hub_vendas_recuperacao_fila",
+      "schema": "public",
+      "idx_scan": 29602
+    },
+    {
+      "index": "hub_vendas_alertas_pkey",
+      "table": "hub_vendas_alertas",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_hub_vendas_fila_reservado_abandonado",
+      "table": "hub_vendas_recuperacao_fila",
+      "schema": "public",
+      "idx_scan": 14761
+    },
+    {
+      "index": "idx_hub_vendas_fila_enviando_abandonado",
+      "table": "hub_vendas_recuperacao_fila",
+      "schema": "public",
+      "idx_scan": 29520
+    },
+    {
+      "index": "idx_hub_vendas_fila_status_updated",
+      "table": "hub_vendas_recuperacao_fila",
+      "schema": "public",
+      "idx_scan": 61309
+    },
+    {
+      "index": "idx_hub_vendas_alertas_dedup",
+      "table": "hub_vendas_alertas",
+      "schema": "public",
+      "idx_scan": 215
+    },
+    {
+      "index": "idx_hub_vendas_alertas_enviado_em",
+      "table": "hub_vendas_alertas",
+      "schema": "public",
+      "idx_scan": 1671
+    },
+    {
+      "index": "idx_hub_vendas_alertas_resumo_unico",
+      "table": "hub_vendas_alertas",
+      "schema": "public",
+      "idx_scan": 29
+    },
+    {
+      "index": "idx_pedidos_personalizados_pedidos_telefone_normalizado",
+      "table": "pedidos_personalizados_pedidos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "sgi_produtos_cache_pkey",
+      "table": "sgi_produtos_cache",
+      "schema": "public",
+      "idx_scan": 1478
+    },
+    {
+      "index": "sgi_produtos_cache_codigo_key",
+      "table": "sgi_produtos_cache",
+      "schema": "public",
+      "idx_scan": 1
+    },
+    {
+      "index": "pedidos_personalizados_produtos_produto_id_sgi_uidx",
+      "table": "pedidos_personalizados_produtos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "pedidos_personalizados_pedidos_criador_idempotencia_unique",
+      "table": "pedidos_personalizados_pedidos",
+      "schema": "public",
+      "idx_scan": 24
+    },
+    {
+      "index": "pedidos_personalizados_moriah_tapetes_pedido_ordem_unique",
+      "table": "pedidos_personalizados_moriah_tapetes",
+      "schema": "public",
+      "idx_scan": 276
+    },
+    {
+      "index": "pedidos_personalizados_anexos_pkey",
+      "table": "pedidos_personalizados_anexos",
+      "schema": "public",
+      "idx_scan": 49
+    },
+    {
+      "index": "pedidos_personalizados_anexos_tapete_slot_unique",
+      "table": "pedidos_personalizados_anexos",
+      "schema": "public",
+      "idx_scan": 385
+    },
+    {
+      "index": "pedidos_personalizados_anexos_caminho_unique",
+      "table": "pedidos_personalizados_anexos",
+      "schema": "public",
+      "idx_scan": 6
+    },
+    {
+      "index": "pedidos_personalizados_storage_pendencias_pkey",
+      "table": "pedidos_personalizados_storage_pendencias",
+      "schema": "public",
+      "idx_scan": 5
+    },
+    {
+      "index": "idx_pedidos_personalizados_storage_pendencias_objeto_pendente",
+      "table": "pedidos_personalizados_storage_pendencias",
+      "schema": "public",
+      "idx_scan": 131
+    },
+    {
+      "index": "idx_pedidos_personalizados_storage_pendencias_proxima_tentativa",
+      "table": "pedidos_personalizados_storage_pendencias",
+      "schema": "public",
+      "idx_scan": 27
+    },
+    {
+      "index": "idx_pedidos_personalizados_anexos_created_by",
+      "table": "pedidos_personalizados_anexos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_pedidos_personalizados_anexos_updated_by",
+      "table": "pedidos_personalizados_anexos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "pedidos_personalizados_fornecedores_pkey",
+      "table": "pedidos_personalizados_fornecedores",
+      "schema": "public",
+      "idx_scan": 8643
+    },
+    {
+      "index": "pedidos_personalizados_fornecedores_chave_unique",
+      "table": "pedidos_personalizados_fornecedores",
+      "schema": "public",
+      "idx_scan": 4859
+    },
+    {
+      "index": "pedidos_personalizados_fornecedores_nome_unique",
+      "table": "pedidos_personalizados_fornecedores",
+      "schema": "public",
+      "idx_scan": 1
+    },
+    {
+      "index": "pedidos_personalizados_fornecedores_ordem_unique",
+      "table": "pedidos_personalizados_fornecedores",
+      "schema": "public",
+      "idx_scan": 6
+    },
+    {
+      "index": "pedidos_personalizados_produtos_pkey",
+      "table": "pedidos_personalizados_produtos",
+      "schema": "public",
+      "idx_scan": 11235
+    },
+    {
+      "index": "pedidos_personalizados_produtos_fornecedor_codigo_unique",
+      "table": "pedidos_personalizados_produtos",
+      "schema": "public",
+      "idx_scan": 3157
+    },
+    {
+      "index": "pedidos_personalizados_produtos_fornecedor_ordem_unique",
+      "table": "pedidos_personalizados_produtos",
+      "schema": "public",
+      "idx_scan": 1678
+    },
+    {
+      "index": "pedidos_personalizados_pedidos_pkey",
+      "table": "pedidos_personalizados_pedidos",
+      "schema": "public",
+      "idx_scan": 207
+    },
+    {
+      "index": "pedidos_personalizados_moriah_tapetes_pkey",
+      "table": "pedidos_personalizados_moriah_tapetes",
+      "schema": "public",
+      "idx_scan": 107
+    },
+    {
+      "index": "pedidos_personalizados_cores_pkey",
+      "table": "pedidos_personalizados_cores",
+      "schema": "public",
+      "idx_scan": 1046
+    },
+    {
+      "index": "pedidos_personalizados_cores_fornecedor_numero_unique",
+      "table": "pedidos_personalizados_cores",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "pedidos_personalizados_cores_fornecedor_codigo_unique",
+      "table": "pedidos_personalizados_cores",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "pedidos_personalizados_cores_fornecedor_ordem_unique",
+      "table": "pedidos_personalizados_cores",
+      "schema": "public",
+      "idx_scan": 895
+    },
+    {
+      "index": "pedidos_personalizados_tapete_cores_pkey",
+      "table": "pedidos_personalizados_tapete_cores",
+      "schema": "public",
+      "idx_scan": 2
+    },
+    {
+      "index": "pedidos_personalizados_tapete_cores_tapete_ordem_unique",
+      "table": "pedidos_personalizados_tapete_cores",
+      "schema": "public",
+      "idx_scan": 160
+    },
+    {
+      "index": "idx_pedidos_personalizados_pedidos_fornecedor",
+      "table": "pedidos_personalizados_pedidos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_pedidos_personalizados_pedidos_unidade_created_at",
+      "table": "pedidos_personalizados_pedidos",
+      "schema": "public",
+      "idx_scan": 38
+    },
+    {
+      "index": "idx_pedidos_personalizados_pedidos_status_created_at",
+      "table": "pedidos_personalizados_pedidos",
+      "schema": "public",
+      "idx_scan": 3
+    },
+    {
+      "index": "idx_pedidos_personalizados_pedidos_numero_lancamento",
+      "table": "pedidos_personalizados_pedidos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_pedidos_personalizados_pedidos_numero_pedido_compra",
+      "table": "pedidos_personalizados_pedidos",
+      "schema": "public",
+      "idx_scan": 1
+    },
+    {
+      "index": "idx_pedidos_personalizados_pedidos_created_by",
+      "table": "pedidos_personalizados_pedidos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_pedidos_personalizados_pedidos_updated_by",
+      "table": "pedidos_personalizados_pedidos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_pedidos_personalizados_moriah_tapetes_produto",
+      "table": "pedidos_personalizados_moriah_tapetes",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_pedidos_personalizados_moriah_tapetes_created_by",
+      "table": "pedidos_personalizados_moriah_tapetes",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_pedidos_personalizados_moriah_tapetes_updated_by",
+      "table": "pedidos_personalizados_moriah_tapetes",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_pedidos_personalizados_tapete_cores_cor",
+      "table": "pedidos_personalizados_tapete_cores",
+      "schema": "public",
+      "idx_scan": 2
+    },
+    {
+      "index": "pedidos_personalizados_status_historico_pkey",
+      "table": "pedidos_personalizados_status_historico",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_pedidos_personalizados_status_historico_pedido_created_at",
+      "table": "pedidos_personalizados_status_historico",
+      "schema": "public",
+      "idx_scan": 149
+    },
+    {
+      "index": "idx_atendimento_presencial_clientes_origem_consultora_nome",
+      "table": "atendimento_presencial_clientes",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_atendimento_presencial_clientes_origem_unidade",
+      "table": "atendimento_presencial_clientes",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_atendimento_presencial_clientes_created_id",
+      "table": "atendimento_presencial_clientes",
+      "schema": "public",
+      "idx_scan": 200
+    },
+    {
+      "index": "idx_hub_vendas_leads_data_encerrado",
+      "table": "hub_vendas_leads",
+      "schema": "public",
+      "idx_scan": 24
+    },
+    {
+      "index": "idx_hub_vendas_leads_data_fila_manual",
+      "table": "hub_vendas_leads",
+      "schema": "public",
+      "idx_scan": 48
+    },
+    {
+      "index": "idx_hub_vendas_leads_recuperacao_enviada",
+      "table": "hub_vendas_leads",
+      "schema": "public",
+      "idx_scan": 1564
+    },
+    {
+      "index": "idx_hub_vendas_leads_recuperacao_respondida",
+      "table": "hub_vendas_leads",
+      "schema": "public",
+      "idx_scan": 192
+    },
+    {
+      "index": "pedidos_personalizados_lebebe_exclusive_catalogo_pkey",
+      "table": "pedidos_personalizados_lebebe_exclusive_catalogo",
+      "schema": "public",
+      "idx_scan": 1873896
+    },
+    {
+      "index": "pedidos_personalizados_lebebe_exclusive_catalogo_origem_unique",
+      "table": "pedidos_personalizados_lebebe_exclusive_catalogo",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "pedidos_personalizados_lebebe_exclusive_itens_pkey",
+      "table": "pedidos_personalizados_lebebe_exclusive_itens",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "pedidos_personalizados_lebebe_exclusive_itens_pedido_ordem_uniq",
+      "table": "pedidos_personalizados_lebebe_exclusive_itens",
+      "schema": "public",
+      "idx_scan": 375
+    },
+    {
+      "index": "pedidos_personalizados_lebebe_exclusive_itens_pedido_produto_un",
+      "table": "pedidos_personalizados_lebebe_exclusive_itens",
+      "schema": "public",
+      "idx_scan": 337
+    },
+    {
+      "index": "idx_pedidos_personalizados_lebebe_exclusive_itens_produto",
+      "table": "pedidos_personalizados_lebebe_exclusive_itens",
+      "schema": "public",
+      "idx_scan": 1
+    },
+    {
+      "index": "pedidos_personalizados_lebebe_exclusive_sgi_pkey",
+      "table": "pedidos_personalizados_lebebe_exclusive_sgi",
+      "schema": "public",
+      "idx_scan": 429
+    },
+    {
+      "index": "idx_pp_lex_sgi_produto_id",
+      "table": "pedidos_personalizados_lebebe_exclusive_sgi",
+      "schema": "public",
+      "idx_scan": 2
+    },
+    {
+      "index": "idx_pp_lex_sgi_codigo",
+      "table": "pedidos_personalizados_lebebe_exclusive_sgi",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_pp_lex_sgi_fila",
+      "table": "pedidos_personalizados_lebebe_exclusive_sgi",
+      "schema": "public",
+      "idx_scan": 167693
+    },
+    {
+      "index": "idx_pp_lex_sgi_solicitado_por",
+      "table": "pedidos_personalizados_lebebe_exclusive_sgi",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_pp_lex_sgi_ultima_solicitacao_por",
+      "table": "pedidos_personalizados_lebebe_exclusive_sgi",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "pedidos_personalizados_lebebe_exclusive_sgi_worker_pkey",
+      "table": "pedidos_personalizados_lebebe_exclusive_sgi_worker",
+      "schema": "public",
+      "idx_scan": 492542
+    },
+    {
+      "index": "pedidos_personalizados_lebebe_exclusive_sgi_wo_token_sha256_key",
+      "table": "pedidos_personalizados_lebebe_exclusive_sgi_worker",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_pp_lex_sgi_renomeacao_fila",
+      "table": "pedidos_personalizados_lebebe_exclusive_sgi",
+      "schema": "public",
+      "idx_scan": 53275
+    },
+    {
+      "index": "pedidos_personalizados_observacoes_pkey",
+      "table": "pedidos_personalizados_observacoes",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_pedidos_personalizados_observacoes_pedido_created_at",
+      "table": "pedidos_personalizados_observacoes",
+      "schema": "public",
+      "idx_scan": 337
+    },
+    {
+      "index": "scim_users_pkey",
+      "table": "scim_users",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "scim_users_user_name_key",
+      "table": "scim_users",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "scim_users_external_id_key",
+      "table": "scim_users",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "scim_users_user_id_idx",
+      "table": "scim_users",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "scim_users_id_idx",
+      "table": "scim_users",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "scim_users_user_name_idx",
+      "table": "scim_users",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "scim_users_created_at_idx",
+      "table": "scim_users",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "scim_users_updated_at_idx",
+      "table": "scim_users",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "scim_users_sso_provider_id_idx",
+      "table": "scim_users",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "scim_users_deleted_at_idx",
+      "table": "scim_users",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "scim_tokens_pkey",
+      "table": "scim_tokens",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "scim_tokens_token_hash_key",
+      "table": "scim_tokens",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "scim_tokens_sso_provider_id_idx",
+      "table": "scim_tokens",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "scim_tokens_expires_at_idx",
+      "table": "scim_tokens",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "scim_tokens_revoked_at_idx",
+      "table": "scim_tokens",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "mfa_recovery_code_sets_pkey",
+      "table": "mfa_recovery_code_sets",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "mfa_recovery_code_sets_user_id_key",
+      "table": "mfa_recovery_code_sets",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "mfa_recovery_code_sets_mfa_factor_id_key",
+      "table": "mfa_recovery_code_sets",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "mfa_recovery_codes_pkey",
+      "table": "mfa_recovery_codes",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "mfa_recovery_codes_set_id_idx",
+      "table": "mfa_recovery_codes",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "recebimento_pausas_pkey",
+      "table": "recebimento_pausas",
+      "schema": "public",
+      "idx_scan": 28
+    },
+    {
+      "index": "recebimento_pausas_gap_unico",
+      "table": "recebimento_pausas",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "recebimento_pausas_recebimento_id_idx",
+      "table": "recebimento_pausas",
+      "schema": "public",
+      "idx_scan": 3923
+    },
+    {
+      "index": "recebimento_pausas_pendentes_idx",
+      "table": "recebimento_pausas",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "pedidos_personalizados_decorisi_referencias_pkey",
+      "table": "pedidos_personalizados_decorisi_referencias",
+      "schema": "public",
+      "idx_scan": 529
+    },
+    {
+      "index": "pedidos_personalizados_decorisi_re_fornecedor_id_referencia_key",
+      "table": "pedidos_personalizados_decorisi_referencias",
+      "schema": "public",
+      "idx_scan": 38
+    },
+    {
+      "index": "pedidos_personalizados_decorisi_itens_pkey",
+      "table": "pedidos_personalizados_decorisi_itens",
+      "schema": "public",
+      "idx_scan": 230
+    },
+    {
+      "index": "pedidos_personalizados_decorisi_itens_pedido_id_ordem_key",
+      "table": "pedidos_personalizados_decorisi_itens",
+      "schema": "public",
+      "idx_scan": 212
+    },
+    {
+      "index": "decorisi_itens_produto_idx",
+      "table": "pedidos_personalizados_decorisi_itens",
+      "schema": "public",
+      "idx_scan": 188
+    },
+    {
+      "index": "decorisi_itens_referencia_idx",
+      "table": "pedidos_personalizados_decorisi_itens",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "decorisi_catalogo_db_unico",
+      "table": "pedidos_personalizados_decorisi_itens",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "decorisi_catalogo_pf_unico",
+      "table": "pedidos_personalizados_decorisi_itens",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "pedidos_personalizados_decorisi_medidas_pkey",
+      "table": "pedidos_personalizados_decorisi_medidas",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "pedidos_personalizados_decorisi_medidas_item_id_ordem_key",
+      "table": "pedidos_personalizados_decorisi_medidas",
+      "schema": "public",
+      "idx_scan": 182
+    },
+    {
+      "index": "pedidos_personalizados_decorisi_anexos_pkey",
+      "table": "pedidos_personalizados_decorisi_anexos",
+      "schema": "public",
+      "idx_scan": 44
+    },
+    {
+      "index": "pedidos_personalizados_decorisi_anexos_path_key",
+      "table": "pedidos_personalizados_decorisi_anexos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "pedidos_personalizados_decorisi_anexos_item_id_slot_key",
+      "table": "pedidos_personalizados_decorisi_anexos",
+      "schema": "public",
+      "idx_scan": 632
+    },
+    {
+      "index": "pedidos_personalizados_decorisi_testadores_pkey",
+      "table": "pedidos_personalizados_decorisi_testadores",
+      "schema": "public",
+      "idx_scan": 494
+    },
+    {
+      "index": "atendimento_presencial_criancas_permanente",
+      "table": "atendimento_presencial_criancas",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "objects_bucket_id_name_version_key",
+      "table": "objects",
+      "schema": "storage",
+      "idx_scan": 13
+    },
+    {
+      "index": "idx_objects_current_version",
+      "table": "objects",
+      "schema": "storage",
+      "idx_scan": 5217
+    },
+    {
+      "index": "idx_objects_null_version",
+      "table": "objects",
+      "schema": "storage",
+      "idx_scan": 0
+    },
+    {
+      "index": "nfe_xml_chave_acesso_unique",
+      "table": "nfe",
+      "schema": "public",
+      "idx_scan": 3
+    },
+    {
+      "index": "idx_objects_delete_markers",
+      "table": "objects",
+      "schema": "storage",
+      "idx_scan": 0
+    },
+    {
+      "index": "procurar_datas_localizacao_meses_pkey",
+      "table": "procurar_datas_localizacao_meses",
+      "schema": "public",
+      "idx_scan": 844
+    },
+    {
+      "index": "procurar_datas_localizacao_consultas_pkey",
+      "table": "procurar_datas_localizacao_consultas",
+      "schema": "public",
+      "idx_scan": 674
+    },
+    {
+      "index": "procurar_datas_localizacao_consultas_mes_idx",
+      "table": "procurar_datas_localizacao_consultas",
+      "schema": "public",
+      "idx_scan": 27
+    },
+    {
+      "index": "atendimento_presencial_criancas_cadastro_pkey",
+      "table": "atendimento_presencial_criancas_cadastro",
+      "schema": "public",
+      "idx_scan": 7674
+    },
+    {
+      "index": "atendimento_presencial_clientes_criancas_pkey",
+      "table": "atendimento_presencial_clientes_criancas",
+      "schema": "public",
+      "idx_scan": 2276
+    },
+    {
+      "index": "atendimento_presencial_clientes_criancas_crianca",
+      "table": "atendimento_presencial_clientes_criancas",
+      "schema": "public",
+      "idx_scan": 5090
+    },
+    {
+      "index": "atendimento_presencial_criancas_correspondencias_pkey",
+      "table": "atendimento_presencial_criancas_correspondencias",
+      "schema": "public",
+      "idx_scan": 493
+    },
+    {
+      "index": "nfe_email_anexos_pkey",
+      "table": "nfe_email_anexos",
+      "schema": "public",
+      "idx_scan": 132
+    },
+    {
+      "index": "nfe_email_anexos_nfe_id_idx",
+      "table": "nfe_email_anexos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_atendimento_auto_eventos_transferencia_pos_venda",
+      "table": "atendimento_automatico_eventos",
+      "schema": "public",
+      "idx_scan": 114
+    },
+    {
+      "index": "atendimento_presencial_essenciais_config_pkey",
+      "table": "atendimento_presencial_essenciais_config",
+      "schema": "public",
+      "idx_scan": 998
+    },
+    {
+      "index": "atendimento_presencial_essenciais_estado_pkey",
+      "table": "atendimento_presencial_essenciais_estado",
+      "schema": "public",
+      "idx_scan": 8600
+    },
+    {
+      "index": "atendimento_presencial_essenciais_estado_atendimento_id_idx",
+      "table": "atendimento_presencial_essenciais_estado",
+      "schema": "public",
+      "idx_scan": 1948
+    },
+    {
+      "index": "atendimento_presencial_essenciais_snapshots_pkey",
+      "table": "atendimento_presencial_essenciais_snapshots",
+      "schema": "public",
+      "idx_scan": 2175
+    },
+    {
+      "index": "atendimento_presencial_essenc_cliente_id_registrado_em_aten_idx",
+      "table": "atendimento_presencial_essenciais_snapshots",
+      "schema": "public",
+      "idx_scan": 166
+    },
+    {
+      "index": "atendimento_presencial_essenciais_snapshots_crianca_id_idx",
+      "table": "atendimento_presencial_essenciais_snapshots",
+      "schema": "public",
+      "idx_scan": 4704
+    },
+    {
+      "index": "atendimento_presencial_essenciais_eventos_pkey",
+      "table": "atendimento_presencial_essenciais_eventos",
+      "schema": "public",
+      "idx_scan": 11
+    },
+    {
+      "index": "atendimento_presencial_essenc_crianca_id_produto_registrado_idx",
+      "table": "atendimento_presencial_essenciais_eventos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "atendimento_presencial_essenciais_eventos_executor_id_idx",
+      "table": "atendimento_presencial_essenciais_eventos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "atendimento_presencial_essenciais_revisoes_pkey",
+      "table": "atendimento_presencial_essenciais_revisoes",
+      "schema": "public",
+      "idx_scan": 8
+    },
+    {
+      "index": "atendimento_presencial_essenciais_revisoes_historico_item_uniqu",
+      "table": "atendimento_presencial_essenciais_revisoes",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "atendimento_presencial_essenciais_revisoes_historico_idx",
+      "table": "atendimento_presencial_essenciais_revisoes",
+      "schema": "public",
+      "idx_scan": 165
+    },
+    {
+      "index": "atendimento_presencial_essenciais_revisoes_atendimento_idx",
+      "table": "atendimento_presencial_essenciais_revisoes",
+      "schema": "public",
+      "idx_scan": 97
+    },
+    {
+      "index": "bucket_lifecycle_states_pkey",
+      "table": "bucket_lifecycle_states",
+      "schema": "storage",
+      "idx_scan": 0
+    },
+    {
+      "index": "bucket_lifecycle_states_due_idx",
+      "table": "bucket_lifecycle_states",
+      "schema": "storage",
+      "idx_scan": 0
+    },
+    {
+      "index": "atendimento_presencial_negociacao_encerram_venda_digital_id_idx",
+      "table": "atendimento_presencial_negociacao_encerramentos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "objects_archived_order_uq",
+      "table": "objects",
+      "schema": "storage",
+      "idx_scan": 0
+    },
+    {
+      "index": "objects_archived_due_idx",
+      "table": "objects",
+      "schema": "storage",
+      "idx_scan": 0
+    },
+    {
+      "index": "lifecycle_abandoned_artifacts_pkey",
+      "table": "lifecycle_abandoned_artifacts",
+      "schema": "storage",
+      "idx_scan": 0
+    },
+    {
+      "index": "lifecycle_abandoned_artifacts_attempted_at_idx",
+      "table": "lifecycle_abandoned_artifacts",
+      "schema": "storage",
+      "idx_scan": 0
+    },
+    {
+      "index": "atendimento_presencial_negociacoes_pkey",
+      "table": "atendimento_presencial_negociacoes",
+      "schema": "public",
+      "idx_scan": 107
+    },
+    {
+      "index": "atendimento_presencial_negociacoes_origem_id_key",
+      "table": "atendimento_presencial_negociacoes",
+      "schema": "public",
+      "idx_scan": 2404
+    },
+    {
+      "index": "atendimento_presencial_negociacoes_cliente_id_criado_em_idx",
+      "table": "atendimento_presencial_negociacoes",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "atendimento_presencial_negociacao_retornos_pkey",
+      "table": "atendimento_presencial_negociacao_retornos",
+      "schema": "public",
+      "idx_scan": 39695
+    },
+    {
+      "index": "atendimento_presencial_negociacao_retornos_negociacao_id_idx",
+      "table": "atendimento_presencial_negociacao_retornos",
+      "schema": "public",
+      "idx_scan": 20
+    },
+    {
+      "index": "atendimento_presencial_vendas_digitais_pkey",
+      "table": "atendimento_presencial_vendas_digitais",
+      "schema": "public",
+      "idx_scan": 8
+    },
+    {
+      "index": "atendimento_presencial_vendas_digitais_negociacao_id_idx",
+      "table": "atendimento_presencial_vendas_digitais",
+      "schema": "public",
+      "idx_scan": 25
+    },
+    {
+      "index": "atendimento_presencial_vendas__unidade_id_numero_lancamento_idx",
+      "table": "atendimento_presencial_vendas_digitais",
+      "schema": "public",
+      "idx_scan": 328
+    },
+    {
+      "index": "atendimento_presencial_negociacao_encerramentos_pkey",
+      "table": "atendimento_presencial_negociacao_encerramentos",
+      "schema": "public",
+      "idx_scan": 10
+    },
+    {
+      "index": "atendimento_presencial_negociacao_encerrament_negociacao_id_idx",
+      "table": "atendimento_presencial_negociacao_encerramentos",
+      "schema": "public",
+      "idx_scan": 172
+    },
+    {
+      "index": "atendimento_presencial_negociacao_encerramen_atendimento_id_idx",
+      "table": "atendimento_presencial_negociacao_encerramentos",
+      "schema": "public",
+      "idx_scan": 5
+    },
+    {
+      "index": "atendimento_presencial_negociacao_eventos_pkey",
+      "table": "atendimento_presencial_negociacao_eventos",
+      "schema": "public",
+      "idx_scan": 6
+    },
+    {
+      "index": "atendimento_presencial_negociacao_e_executor_id_operacao_id_key",
+      "table": "atendimento_presencial_negociacao_eventos",
+      "schema": "public",
+      "idx_scan": 37
+    },
+    {
+      "index": "atendimento_presencial_negociac_negociacao_id_registrado_em_idx",
+      "table": "atendimento_presencial_negociacao_eventos",
+      "schema": "public",
+      "idx_scan": 23
+    },
+    {
+      "index": "atendimento_presencial_vendas_digitais_atendimento_id_key",
+      "table": "atendimento_presencial_vendas_digitais",
+      "schema": "public",
+      "idx_scan": 2163
+    },
+    {
+      "index": "atendimento_presencial_atendi_natureza_unidade_id_iniciado__idx",
+      "table": "atendimento_presencial_atendimentos",
+      "schema": "public",
+      "idx_scan": 1335
+    },
+    {
+      "index": "atendimento_presencial_digital_config_pkey",
+      "table": "atendimento_presencial_digital_config",
+      "schema": "public",
+      "idx_scan": 2
+    },
+    {
+      "index": "promocoes_mes_pkey",
+      "table": "promocoes_mes",
+      "schema": "public",
+      "idx_scan": 60
+    },
+    {
+      "index": "promocoes_mes_arquivos_pkey",
+      "table": "promocoes_mes_arquivos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "promocoes_mes_arquivos_caminho_unique",
+      "table": "promocoes_mes_arquivos",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_promocoes_mes_arquivos_promocao",
+      "table": "promocoes_mes_arquivos",
+      "schema": "public",
+      "idx_scan": 1147
+    },
+    {
+      "index": "idx_promocoes_mes_vigencia",
+      "table": "promocoes_mes",
+      "schema": "public",
+      "idx_scan": 1103
+    },
+    {
+      "index": "promocoes_mes_storage_pendencias_pkey",
+      "table": "promocoes_mes_storage_pendencias",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "promocoes_mes_storage_pendencias_caminho_objeto_key",
+      "table": "promocoes_mes_storage_pendencias",
+      "schema": "public",
+      "idx_scan": 0
+    },
+    {
+      "index": "recebimento_categorias_decisoes_pkey",
+      "table": "recebimento_categorias_decisoes",
+      "schema": "public",
+      "idx_scan": 5
+    },
+    {
+      "index": "one_time_tokens_link_token_hash_hash_idx",
+      "table": "one_time_tokens",
+      "schema": "auth",
+      "idx_scan": 0
+    },
+    {
+      "index": "idx_multipart_uploads_parts_upload_part",
+      "table": "s3_multipart_uploads_parts",
+      "schema": "storage",
+      "idx_scan": 0
+    }
+  ],
+  "table_stats": [
+    {
+      "table": "subscription",
+      "schema": "realtime",
+      "idx_scan": 161173,
+      "seq_scan": 29,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "atendimento_presencial_clientes_criancas",
+      "schema": "public",
+      "idx_scan": 7366,
+      "seq_scan": 137,
+      "last_analyze": null,
+      "estimated_live": 321,
+      "last_autoanalyze": "2026-12-05T16:21:36.303087+00:00"
+    },
+    {
+      "table": "sessoes_logout_automatico",
+      "schema": "public",
+      "idx_scan": 2706,
+      "seq_scan": 33,
+      "last_analyze": null,
+      "estimated_live": 11,
+      "last_autoanalyze": "2026-12-06T22:04:13.228744+00:00"
+    },
+    {
+      "table": "atendimento_presencial_essenciais_eventos",
+      "schema": "public",
+      "idx_scan": 11,
+      "seq_scan": 11,
+      "last_analyze": null,
+      "estimated_live": 2202,
+      "last_autoanalyze": "2026-12-02T17:00:01.464271+00:00"
+    },
+    {
+      "table": "pedidos_personalizados_storage_pendencias",
+      "schema": "public",
+      "idx_scan": 163,
+      "seq_scan": 136,
+      "last_analyze": null,
+      "estimated_live": 10,
+      "last_autoanalyze": "2026-10-13T15:50:01.438441+00:00"
+    },
+    {
+      "table": "atendimento_automatico_mensagens",
+      "schema": "public",
+      "idx_scan": 27174,
+      "seq_scan": 9,
+      "last_analyze": null,
+      "estimated_live": 2664,
+      "last_autoanalyze": "2026-12-02T02:00:08.4032+00:00"
+    },
+    {
+      "table": "migrations",
+      "schema": "storage",
+      "idx_scan": 37,
+      "seq_scan": 12,
+      "last_analyze": null,
+      "estimated_live": 82,
+      "last_autoanalyze": "2026-02-27T15:33:19.485518+00:00"
+    },
+    {
+      "table": "app_usuarios_unidades",
+      "schema": "public",
+      "idx_scan": 3713,
+      "seq_scan": 39670,
+      "last_analyze": null,
+      "estimated_live": 27,
+      "last_autoanalyze": "2026-09-11T13:23:28.516879+00:00"
+    },
+    {
+      "table": "atendimento_automatico_sessoes",
+      "schema": "public",
+      "idx_scan": 45728,
+      "seq_scan": 615,
+      "last_analyze": null,
+      "estimated_live": 202,
+      "last_autoanalyze": "2026-12-08T14:01:01.560789+00:00"
+    },
+    {
+      "table": "nfe_itens",
+      "schema": "public",
+      "idx_scan": 1135157,
+      "seq_scan": 53310,
+      "last_analyze": null,
+      "estimated_live": 1123,
+      "last_autoanalyze": "2026-11-16T11:08:50.694635+00:00"
+    },
+    {
+      "table": "hub_vendas_recuperacao_fila",
+      "schema": "public",
+      "idx_scan": 450163,
+      "seq_scan": 53769,
+      "last_analyze": null,
+      "estimated_live": 381,
+      "last_autoanalyze": "2026-12-08T19:19:08.108524+00:00"
+    },
+    {
+      "table": "mfa_amr_claims",
+      "schema": "auth",
+      "idx_scan": 1443,
+      "seq_scan": 265740,
+      "last_analyze": null,
+      "estimated_live": 44,
+      "last_autoanalyze": "2026-12-03T01:36:12.585655+00:00"
+    },
+    {
+      "table": "app_permissoes_usuario",
+      "schema": "public",
+      "idx_scan": 62612,
+      "seq_scan": 7,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "venda_conversa_vinculos",
+      "schema": "public",
+      "idx_scan": 2575,
+      "seq_scan": 44,
+      "last_analyze": null,
+      "estimated_live": 980,
+      "last_autoanalyze": "2026-07-17T19:50:14.293744+00:00"
+    },
+    {
+      "table": "nfe_assistencias",
+      "schema": "public",
+      "idx_scan": 291434,
+      "seq_scan": 34,
+      "last_analyze": null,
+      "estimated_live": 138,
+      "last_autoanalyze": "2026-11-16T11:08:50.701675+00:00"
+    },
+    {
+      "table": "mfa_challenges",
+      "schema": "auth",
+      "idx_scan": 1,
+      "seq_scan": 2,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "pedidos_personalizados_moriah_tapetes",
+      "schema": "public",
+      "idx_scan": 383,
+      "seq_scan": 1769,
+      "last_analyze": null,
+      "estimated_live": 4,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "atendimento_presencial_digital_config",
+      "schema": "public",
+      "idx_scan": 2,
+      "seq_scan": 4,
+      "last_analyze": null,
+      "estimated_live": 1,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "app_auditoria_permissoes",
+      "schema": "public",
+      "idx_scan": 1,
+      "seq_scan": 5,
+      "last_analyze": null,
+      "estimated_live": 93,
+      "last_autoanalyze": "2026-07-22T17:46:24.984314+00:00"
+    },
+    {
+      "table": "atendimento_presencial_essenciais_snapshots",
+      "schema": "public",
+      "idx_scan": 7045,
+      "seq_scan": 13,
+      "last_analyze": null,
+      "estimated_live": 240,
+      "last_autoanalyze": "2026-12-08T14:02:01.758384+00:00"
+    },
+    {
+      "table": "recebimentos",
+      "schema": "public",
+      "idx_scan": 35652,
+      "seq_scan": 6485,
+      "last_analyze": null,
+      "estimated_live": 51,
+      "last_autoanalyze": "2026-12-07T13:13:32.094333+00:00"
+    },
+    {
+      "table": "promocoes_mes_arquivos",
+      "schema": "public",
+      "idx_scan": 1147,
+      "seq_scan": 3,
+      "last_analyze": null,
+      "estimated_live": 4,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "app_modulos",
+      "schema": "public",
+      "idx_scan": 58840,
+      "seq_scan": 5500,
+      "last_analyze": null,
+      "estimated_live": 26,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "sgi_documentos_saida_produtos",
+      "schema": "public",
+      "idx_scan": 14124,
+      "seq_scan": 47,
+      "last_analyze": null,
+      "estimated_live": 12271,
+      "last_autoanalyze": "2026-12-08T07:00:53.748008+00:00"
+    },
+    {
+      "table": "atendimento_presencial_atendimentos",
+      "schema": "public",
+      "idx_scan": 91472,
+      "seq_scan": 2177,
+      "last_analyze": null,
+      "estimated_live": 1194,
+      "last_autoanalyze": "2026-12-08T20:23:09.240197+00:00"
+    },
+    {
+      "table": "geo_cache",
+      "schema": "public",
+      "idx_scan": 128007,
+      "seq_scan": 36167,
+      "last_analyze": null,
+      "estimated_live": 1588,
+      "last_autoanalyze": "2026-10-27T20:25:27.379926+00:00"
+    },
+    {
+      "table": "geocoding_audit",
+      "schema": "public",
+      "idx_scan": 164,
+      "seq_scan": 191,
+      "last_analyze": null,
+      "estimated_live": 35783,
+      "last_autoanalyze": "2026-06-20T16:06:51.181071+00:00"
+    },
+    {
+      "table": "saml_relay_states",
+      "schema": "auth",
+      "idx_scan": 0,
+      "seq_scan": 474,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "atendimento_presencial_produtos_interesse",
+      "schema": "public",
+      "idx_scan": 3098,
+      "seq_scan": 90,
+      "last_analyze": null,
+      "estimated_live": 1613,
+      "last_autoanalyze": "2026-12-08T17:03:05.495534+00:00"
+    },
+    {
+      "table": "hub_vendas_leads",
+      "schema": "public",
+      "idx_scan": 219434,
+      "seq_scan": 15592,
+      "last_analyze": null,
+      "estimated_live": 1012,
+      "last_autoanalyze": "2026-12-07T14:14:33.277518+00:00"
+    },
+    {
+      "table": "messages",
+      "schema": "realtime",
+      "idx_scan": 0,
+      "seq_scan": 0,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "atendimento_presencial_vendas_digitais",
+      "schema": "public",
+      "idx_scan": 2524,
+      "seq_scan": 7,
+      "last_analyze": null,
+      "estimated_live": 1,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "audit_log_entries",
+      "schema": "auth",
+      "idx_scan": 0,
+      "seq_scan": 0,
+      "last_analyze": null,
+      "estimated_live": 20102,
+      "last_autoanalyze": "2026-11-25T22:38:26.979509+00:00"
+    },
+    {
+      "table": "recebimento_nfes",
+      "schema": "public",
+      "idx_scan": 40637,
+      "seq_scan": 1136,
+      "last_analyze": null,
+      "estimated_live": 386,
+      "last_autoanalyze": "2026-11-16T18:11:59.483296+00:00"
+    },
+    {
+      "table": "atendimento_presencial_clientes",
+      "schema": "public",
+      "idx_scan": 58621,
+      "seq_scan": 2130,
+      "last_analyze": null,
+      "estimated_live": 942,
+      "last_autoanalyze": "2026-12-08T20:48:09.903602+00:00"
+    },
+    {
+      "table": "app_janelas_acesso_usuario",
+      "schema": "public",
+      "idx_scan": 4241,
+      "seq_scan": 4,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "recebimento_itens",
+      "schema": "public",
+      "idx_scan": 46843,
+      "seq_scan": 550,
+      "last_analyze": null,
+      "estimated_live": 1061,
+      "last_autoanalyze": "2026-11-16T18:13:59.678024+00:00"
+    },
+    {
+      "table": "mfa_recovery_codes",
+      "schema": "auth",
+      "idx_scan": 0,
+      "seq_scan": 2,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "digisac_finalizacoes_execucoes",
+      "schema": "public",
+      "idx_scan": 301,
+      "seq_scan": 114,
+      "last_analyze": null,
+      "estimated_live": 151,
+      "last_autoanalyze": "2026-11-20T20:28:55.065267+00:00"
+    },
+    {
+      "table": "identities",
+      "schema": "auth",
+      "idx_scan": 4776,
+      "seq_scan": 259438,
+      "last_analyze": null,
+      "estimated_live": 15,
+      "last_autoanalyze": "2026-12-02T14:10:57.551548+00:00"
+    },
+    {
+      "table": "procurar_datas_config_snapshots",
+      "schema": "public",
+      "idx_scan": 78,
+      "seq_scan": 4,
+      "last_analyze": null,
+      "estimated_live": 1,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "buckets_analytics",
+      "schema": "storage",
+      "idx_scan": 0,
+      "seq_scan": 4,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "promocoes_mes",
+      "schema": "public",
+      "idx_scan": 1163,
+      "seq_scan": 33,
+      "last_analyze": null,
+      "estimated_live": 4,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "auditoria_acessos",
+      "schema": "public",
+      "idx_scan": 61,
+      "seq_scan": 60,
+      "last_analyze": null,
+      "estimated_live": 2984,
+      "last_autoanalyze": "2026-11-19T22:04:27.656304+00:00"
+    },
+    {
+      "table": "pedidos_personalizados_pedidos",
+      "schema": "public",
+      "idx_scan": 273,
+      "seq_scan": 10764,
+      "last_analyze": null,
+      "estimated_live": 18,
+      "last_autoanalyze": "2026-10-26T17:07:05.117145+00:00"
+    },
+    {
+      "table": "custom_oauth_providers",
+      "schema": "auth",
+      "idx_scan": 1,
+      "seq_scan": 6,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "forex_config",
+      "schema": "public",
+      "idx_scan": 22,
+      "seq_scan": 88,
+      "last_analyze": null,
+      "estimated_live": 1,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "schema_migrations",
+      "schema": "realtime",
+      "idx_scan": 0,
+      "seq_scan": 90,
+      "last_analyze": null,
+      "estimated_live": 81,
+      "last_autoanalyze": "2026-02-02T15:01:21.55912+00:00"
+    },
+    {
+      "table": "atendimento_presencial_essenciais_revisoes",
+      "schema": "public",
+      "idx_scan": 270,
+      "seq_scan": 9,
+      "last_analyze": null,
+      "estimated_live": 1,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "pedidos_personalizados_lebebe_exclusive_sgi",
+      "schema": "public",
+      "idx_scan": 221399,
+      "seq_scan": 817522,
+      "last_analyze": null,
+      "estimated_live": 6,
+      "last_autoanalyze": "2026-11-20T18:28:52.700353+00:00"
+    },
+    {
+      "table": "nfe_email_anexos",
+      "schema": "public",
+      "idx_scan": 132,
+      "seq_scan": 24,
+      "last_analyze": null,
+      "estimated_live": 76,
+      "last_autoanalyze": "2026-12-02T18:30:03.80229+00:00"
+    },
+    {
+      "table": "hub_vendas_alertas",
+      "schema": "public",
+      "idx_scan": 1915,
+      "seq_scan": 6,
+      "last_analyze": null,
+      "estimated_live": 431,
+      "last_autoanalyze": "2026-10-30T21:11:01.139974+00:00"
+    },
+    {
+      "table": "procurar_datas_config",
+      "schema": "public",
+      "idx_scan": 102,
+      "seq_scan": 10923,
+      "last_analyze": null,
+      "estimated_live": 45,
+      "last_autoanalyze": "2026-06-24T14:49:52.303858+00:00"
+    },
+    {
+      "table": "atendimento_presencial_essenciais_config",
+      "schema": "public",
+      "idx_scan": 998,
+      "seq_scan": 10,
+      "last_analyze": null,
+      "estimated_live": 1,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "inteligencia_comercial_observacoes",
+      "schema": "public",
+      "idx_scan": 1119,
+      "seq_scan": 7,
+      "last_analyze": null,
+      "estimated_live": 12,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "atendimento_presencial_criancas",
+      "schema": "public",
+      "idx_scan": 7440,
+      "seq_scan": 283,
+      "last_analyze": null,
+      "estimated_live": 379,
+      "last_autoanalyze": "2026-12-07T14:47:33.848732+00:00"
+    },
+    {
+      "table": "pedidos_personalizados_decorisi_referencias",
+      "schema": "public",
+      "idx_scan": 567,
+      "seq_scan": 218,
+      "last_analyze": null,
+      "estimated_live": 222,
+      "last_autoanalyze": "2026-10-13T20:50:07.807356+00:00"
+    },
+    {
+      "table": "procurar_datas_pesquisas_auditoria",
+      "schema": "public",
+      "idx_scan": 1693,
+      "seq_scan": 58,
+      "last_analyze": null,
+      "estimated_live": 1173,
+      "last_autoanalyze": "2026-11-24T18:20:53.399257+00:00"
+    },
+    {
+      "table": "search_execution_audit",
+      "schema": "public",
+      "idx_scan": 166,
+      "seq_scan": 257,
+      "last_analyze": null,
+      "estimated_live": 2185,
+      "last_autoanalyze": "2026-11-22T20:40:05.81453+00:00"
+    },
+    {
+      "table": "pedidos_personalizados_tapete_cores",
+      "schema": "public",
+      "idx_scan": 164,
+      "seq_scan": 197,
+      "last_analyze": null,
+      "estimated_live": 17,
+      "last_autoanalyze": "2026-08-10T19:35:53.767537+00:00"
+    },
+    {
+      "table": "digisac_conexoes_automacao",
+      "schema": "public",
+      "idx_scan": 309,
+      "seq_scan": 1068,
+      "last_analyze": null,
+      "estimated_live": 4,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "recebimento_problemas_pendentes",
+      "schema": "public",
+      "idx_scan": 115,
+      "seq_scan": 57,
+      "last_analyze": null,
+      "estimated_live": 7,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "s3_multipart_uploads_parts",
+      "schema": "storage",
+      "idx_scan": 0,
+      "seq_scan": 5,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "webauthn_challenges",
+      "schema": "auth",
+      "idx_scan": 0,
+      "seq_scan": 3,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "webauthn_credentials",
+      "schema": "auth",
+      "idx_scan": 0,
+      "seq_scan": 3,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "bucket_lifecycle_states",
+      "schema": "storage",
+      "idx_scan": 0,
+      "seq_scan": 2,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "digisac_chamados_analise_ia",
+      "schema": "public",
+      "idx_scan": 1206,
+      "seq_scan": 447,
+      "last_analyze": null,
+      "estimated_live": 117,
+      "last_autoanalyze": "2026-07-16T18:30:41.175746+00:00"
+    },
+    {
+      "table": "pedidos_personalizados_produtos",
+      "schema": "public",
+      "idx_scan": 16070,
+      "seq_scan": 3203,
+      "last_analyze": null,
+      "estimated_live": 3084,
+      "last_autoanalyze": "2026-08-13T16:42:13.801866+00:00"
+    },
+    {
+      "table": "recebimento_categorias_decisoes",
+      "schema": "public",
+      "idx_scan": 5,
+      "seq_scan": 3,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "atendimento_presencial_motivos",
+      "schema": "public",
+      "idx_scan": 2490,
+      "seq_scan": 170,
+      "last_analyze": null,
+      "estimated_live": 575,
+      "last_autoanalyze": "2026-12-04T14:16:03.109641+00:00"
+    },
+    {
+      "table": "atendimento_automatico_eventos",
+      "schema": "public",
+      "idx_scan": 166,
+      "seq_scan": 5,
+      "last_analyze": null,
+      "estimated_live": 1527,
+      "last_autoanalyze": "2026-11-13T16:35:00.693513+00:00"
+    },
+    {
+      "table": "vector_indexes",
+      "schema": "storage",
+      "idx_scan": 0,
+      "seq_scan": 2,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "usuarios_info",
+      "schema": "public",
+      "idx_scan": 397,
+      "seq_scan": 191,
+      "last_analyze": null,
+      "estimated_live": 96,
+      "last_autoanalyze": "2026-03-30T19:24:40.640763+00:00"
+    },
+    {
+      "table": "mfa_factors",
+      "schema": "auth",
+      "idx_scan": 262454,
+      "seq_scan": 7,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "atendimento_presencial_negociacao_encerramentos",
+      "schema": "public",
+      "idx_scan": 187,
+      "seq_scan": 111,
+      "last_analyze": null,
+      "estimated_live": 17,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "procurar_datas_pre_agendamentos_auditoria",
+      "schema": "public",
+      "idx_scan": 517,
+      "seq_scan": 29,
+      "last_analyze": null,
+      "estimated_live": 353,
+      "last_autoanalyze": "2026-11-21T14:33:18.163584+00:00"
+    },
+    {
+      "table": "sgi_produtos_classificacao_referencia",
+      "schema": "public",
+      "idx_scan": 23,
+      "seq_scan": 157,
+      "last_analyze": null,
+      "estimated_live": 640,
+      "last_autoanalyze": "2026-06-03T13:35:46.246486+00:00"
+    },
+    {
+      "table": "flow_state",
+      "schema": "auth",
+      "idx_scan": 2298,
+      "seq_scan": 183,
+      "last_analyze": null,
+      "estimated_live": 212,
+      "last_autoanalyze": "2026-12-08T15:28:03.560003+00:00"
+    },
+    {
+      "table": "hub_vendas_config",
+      "schema": "public",
+      "idx_scan": 4934,
+      "seq_scan": 147276,
+      "last_analyze": null,
+      "estimated_live": 5,
+      "last_autoanalyze": "2026-12-08T19:47:08.510334+00:00"
+    },
+    {
+      "table": "sgi_importacoes_documentos_saida",
+      "schema": "public",
+      "idx_scan": 3921,
+      "seq_scan": 419,
+      "last_analyze": null,
+      "estimated_live": 151,
+      "last_autoanalyze": "2026-11-30T07:01:24.761192+00:00"
+    },
+    {
+      "table": "matic_sku",
+      "schema": "public",
+      "idx_scan": 2660,
+      "seq_scan": 25114,
+      "last_analyze": null,
+      "estimated_live": 346,
+      "last_autoanalyze": "2026-11-16T20:07:01.651589+00:00"
+    },
+    {
+      "table": "scim_users",
+      "schema": "auth",
+      "idx_scan": 0,
+      "seq_scan": 10,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "app_unidades",
+      "schema": "public",
+      "idx_scan": 96629,
+      "seq_scan": 3851,
+      "last_analyze": null,
+      "estimated_live": 5,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "s3_multipart_uploads",
+      "schema": "storage",
+      "idx_scan": 0,
+      "seq_scan": 5,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "usuarios_permitidos",
+      "schema": "public",
+      "idx_scan": 1283,
+      "seq_scan": 1962120,
+      "last_analyze": null,
+      "estimated_live": 16,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "provider_costs",
+      "schema": "public",
+      "idx_scan": 5692,
+      "seq_scan": 25,
+      "last_analyze": null,
+      "estimated_live": 7,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "secrets",
+      "schema": "vault",
+      "idx_scan": 0,
+      "seq_scan": 286,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "inteligencia_comercial_clientes",
+      "schema": "public",
+      "idx_scan": 129,
+      "seq_scan": 6,
+      "last_analyze": null,
+      "estimated_live": 8,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "procurar_datas_config_auditoria",
+      "schema": "public",
+      "idx_scan": 26,
+      "seq_scan": 6,
+      "last_analyze": null,
+      "estimated_live": 45,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "oauth_authorizations",
+      "schema": "auth",
+      "idx_scan": 0,
+      "seq_scan": 14,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "procurar_datas_localizacao_meses",
+      "schema": "public",
+      "idx_scan": 844,
+      "seq_scan": 1392,
+      "last_analyze": null,
+      "estimated_live": 3,
+      "last_autoanalyze": "2026-12-07T13:46:32.534401+00:00"
+    },
+    {
+      "table": "atendimento_presencial_historico",
+      "schema": "public",
+      "idx_scan": 1096,
+      "seq_scan": 24,
+      "last_analyze": null,
+      "estimated_live": 1226,
+      "last_autoanalyze": "2026-12-08T20:50:09.887513+00:00"
+    },
+    {
+      "table": "venda_analise_comercial_ia",
+      "schema": "public",
+      "idx_scan": 538,
+      "seq_scan": 65,
+      "last_analyze": null,
+      "estimated_live": 35,
+      "last_autoanalyze": "2026-07-14T13:48:32.275202+00:00"
+    },
+    {
+      "table": "buckets",
+      "schema": "storage",
+      "idx_scan": 5147,
+      "seq_scan": 65,
+      "last_analyze": null,
+      "estimated_live": 4,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "pedidos_personalizados_observacoes",
+      "schema": "public",
+      "idx_scan": 337,
+      "seq_scan": 2,
+      "last_analyze": null,
+      "estimated_live": 8,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "oauth_clients",
+      "schema": "auth",
+      "idx_scan": 0,
+      "seq_scan": 7,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "google_oauth_setup",
+      "schema": "public",
+      "idx_scan": 35,
+      "seq_scan": 60,
+      "last_analyze": null,
+      "estimated_live": 174,
+      "last_autoanalyze": "2026-08-22T18:36:24.738649+00:00"
+    },
+    {
+      "table": "recebimento_os",
+      "schema": "public",
+      "idx_scan": 28731,
+      "seq_scan": 5880,
+      "last_analyze": null,
+      "estimated_live": 131,
+      "last_autoanalyze": "2026-09-30T19:09:21.656935+00:00"
+    },
+    {
+      "table": "sso_providers",
+      "schema": "auth",
+      "idx_scan": 0,
+      "seq_scan": 3,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "pedidos_personalizados_fornecedores",
+      "schema": "public",
+      "idx_scan": 13509,
+      "seq_scan": 32,
+      "last_analyze": null,
+      "estimated_live": 3,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "sgi_produtos_cache",
+      "schema": "public",
+      "idx_scan": 1479,
+      "seq_scan": 2041,
+      "last_analyze": null,
+      "estimated_live": 10,
+      "last_autoanalyze": "2026-12-06T13:01:01.887307+00:00"
+    },
+    {
+      "table": "atendimento_presencial_departamentos",
+      "schema": "public",
+      "idx_scan": 4472,
+      "seq_scan": 146,
+      "last_analyze": null,
+      "estimated_live": 1246,
+      "last_autoanalyze": "2026-12-08T19:36:08.48111+00:00"
+    },
+    {
+      "table": "schema_migrations",
+      "schema": "supabase_migrations",
+      "idx_scan": 111,
+      "seq_scan": 115,
+      "last_analyze": null,
+      "estimated_live": 117,
+      "last_autoanalyze": "2026-11-03T12:50:55.856075+00:00"
+    },
+    {
+      "table": "hub_vendas_eventos_processados",
+      "schema": "public",
+      "idx_scan": 116525,
+      "seq_scan": 12,
+      "last_analyze": null,
+      "estimated_live": 94379,
+      "last_autoanalyze": "2026-12-07T13:35:35.305054+00:00"
+    },
+    {
+      "table": "pedidos_personalizados_decorisi_medidas",
+      "schema": "public",
+      "idx_scan": 182,
+      "seq_scan": 741,
+      "last_analyze": null,
+      "estimated_live": 5,
+      "last_autoanalyze": "2026-10-14T20:54:38.131966+00:00"
+    },
+    {
+      "table": "atendimento_presencial_negociacao_eventos",
+      "schema": "public",
+      "idx_scan": 66,
+      "seq_scan": 8,
+      "last_analyze": null,
+      "estimated_live": 27,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "atendimento_presencial_negociacoes",
+      "schema": "public",
+      "idx_scan": 2511,
+      "seq_scan": 21,
+      "last_analyze": null,
+      "estimated_live": 18,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "atendimento_presencial_criancas_correspondencias",
+      "schema": "public",
+      "idx_scan": 493,
+      "seq_scan": 28,
+      "last_analyze": null,
+      "estimated_live": 2,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "mfa_recovery_code_sets",
+      "schema": "auth",
+      "idx_scan": 0,
+      "seq_scan": 3,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "nfe",
+      "schema": "public",
+      "idx_scan": 731821,
+      "seq_scan": 631,
+      "last_analyze": null,
+      "estimated_live": 269,
+      "last_autoanalyze": "2026-09-17T20:56:05.601595+00:00"
+    },
+    {
+      "table": "digisac_sync_fila",
+      "schema": "public",
+      "idx_scan": 2705,
+      "seq_scan": 18,
+      "last_analyze": null,
+      "estimated_live": 483,
+      "last_autoanalyze": "2026-08-21T14:42:34.699797+00:00"
+    },
+    {
+      "table": "atendimento_presencial_negociacao_retornos",
+      "schema": "public",
+      "idx_scan": 39715,
+      "seq_scan": 5,
+      "last_analyze": null,
+      "estimated_live": 6,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "app_janelas_acesso_perfil",
+      "schema": "public",
+      "idx_scan": 55182,
+      "seq_scan": 7,
+      "last_analyze": null,
+      "estimated_live": 15,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "pedidos_personalizados_anexos",
+      "schema": "public",
+      "idx_scan": 440,
+      "seq_scan": 79,
+      "last_analyze": null,
+      "estimated_live": 7,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "one_time_tokens",
+      "schema": "auth",
+      "idx_scan": 54,
+      "seq_scan": 5,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "app_perfis_acesso",
+      "schema": "public",
+      "idx_scan": 146308,
+      "seq_scan": 221,
+      "last_analyze": null,
+      "estimated_live": 5,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "oauth_client_states",
+      "schema": "auth",
+      "idx_scan": 0,
+      "seq_scan": 2,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "ia_analise_comercial_fila",
+      "schema": "public",
+      "idx_scan": 34294,
+      "seq_scan": 815,
+      "last_analyze": null,
+      "estimated_live": 67,
+      "last_autoanalyze": "2026-07-16T18:31:41.149747+00:00"
+    },
+    {
+      "table": "sso_domains",
+      "schema": "auth",
+      "idx_scan": 1,
+      "seq_scan": 3,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "scim_tokens",
+      "schema": "auth",
+      "idx_scan": 0,
+      "seq_scan": 5,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "pedidos_personalizados_cores",
+      "schema": "public",
+      "idx_scan": 1941,
+      "seq_scan": 17,
+      "last_analyze": null,
+      "estimated_live": 31,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "pedidos_personalizados_lebebe_exclusive_catalogo",
+      "schema": "public",
+      "idx_scan": 1873896,
+      "seq_scan": 662,
+      "last_analyze": null,
+      "estimated_live": 3077,
+      "last_autoanalyze": "2026-08-13T16:42:13.761459+00:00"
+    },
+    {
+      "table": "pedidos_personalizados_lebebe_exclusive_sgi_worker",
+      "schema": "public",
+      "idx_scan": 492542,
+      "seq_scan": 5,
+      "last_analyze": null,
+      "estimated_live": 1,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "pedidos_personalizados_status_historico",
+      "schema": "public",
+      "idx_scan": 149,
+      "seq_scan": 1120,
+      "last_analyze": null,
+      "estimated_live": 30,
+      "last_autoanalyze": "2026-10-14T21:02:38.323558+00:00"
+    },
+    {
+      "table": "users",
+      "schema": "auth",
+      "idx_scan": 270897,
+      "seq_scan": 5792,
+      "last_analyze": null,
+      "estimated_live": 13,
+      "last_autoanalyze": "2026-12-08T22:04:10.984813+00:00"
+    },
+    {
+      "table": "recebimento_item_volumes",
+      "schema": "public",
+      "idx_scan": 886772,
+      "seq_scan": 13,
+      "last_analyze": null,
+      "estimated_live": 2537,
+      "last_autoanalyze": "2026-11-16T18:11:59.501701+00:00"
+    },
+    {
+      "table": "pedidos_personalizados_decorisi_itens",
+      "schema": "public",
+      "idx_scan": 630,
+      "seq_scan": 948,
+      "last_analyze": null,
+      "estimated_live": 2,
+      "last_autoanalyze": "2026-10-14T12:48:28.050546+00:00"
+    },
+    {
+      "table": "lifecycle_abandoned_artifacts",
+      "schema": "storage",
+      "idx_scan": 0,
+      "seq_scan": 2,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "sgi_documentos_saida_pagamentos",
+      "schema": "public",
+      "idx_scan": 6177,
+      "seq_scan": 22,
+      "last_analyze": null,
+      "estimated_live": 3794,
+      "last_autoanalyze": "2026-12-08T07:00:53.052074+00:00"
+    },
+    {
+      "table": "sgi_documentos_saida",
+      "schema": "public",
+      "idx_scan": 37481,
+      "seq_scan": 571,
+      "last_analyze": null,
+      "estimated_live": 3051,
+      "last_autoanalyze": "2026-11-30T07:01:25.790117+00:00"
+    },
+    {
+      "table": "recebimento_pausas",
+      "schema": "public",
+      "idx_scan": 3951,
+      "seq_scan": 5,
+      "last_analyze": null,
+      "estimated_live": 10,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "pedidos_personalizados_decorisi_testadores",
+      "schema": "public",
+      "idx_scan": 494,
+      "seq_scan": 36,
+      "last_analyze": null,
+      "estimated_live": 1,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "digisac_cliente_historico_resumo",
+      "schema": "public",
+      "idx_scan": 1780,
+      "seq_scan": 533,
+      "last_analyze": null,
+      "estimated_live": 359,
+      "last_autoanalyze": "2026-08-21T14:43:34.72514+00:00"
+    },
+    {
+      "table": "refresh_tokens",
+      "schema": "auth",
+      "idx_scan": 43284,
+      "seq_scan": 542,
+      "last_analyze": null,
+      "estimated_live": 1306,
+      "last_autoanalyze": "2026-12-07T20:43:40.972087+00:00"
+    },
+    {
+      "table": "atendimento_presencial_criancas_cadastro",
+      "schema": "public",
+      "idx_scan": 7674,
+      "seq_scan": 33,
+      "last_analyze": null,
+      "estimated_live": 321,
+      "last_autoanalyze": "2026-12-03T19:23:34.60912+00:00"
+    },
+    {
+      "table": "buckets_vectors",
+      "schema": "storage",
+      "idx_scan": 0,
+      "seq_scan": 1,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "digisac_fechamentos_automaticos",
+      "schema": "public",
+      "idx_scan": 9878,
+      "seq_scan": 239,
+      "last_analyze": null,
+      "estimated_live": 5284,
+      "last_autoanalyze": "2026-12-08T20:28:09.76381+00:00"
+    },
+    {
+      "table": "atendimento_automatico_bloqueios",
+      "schema": "public",
+      "idx_scan": 1277,
+      "seq_scan": 3,
+      "last_analyze": null,
+      "estimated_live": 2,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "pedidos_personalizados_decorisi_anexos",
+      "schema": "public",
+      "idx_scan": 676,
+      "seq_scan": 7,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "saml_providers",
+      "schema": "auth",
+      "idx_scan": 0,
+      "seq_scan": 3,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "schema_migrations",
+      "schema": "auth",
+      "idx_scan": 65,
+      "seq_scan": 2071,
+      "last_analyze": null,
+      "estimated_live": 85,
+      "last_autoanalyze": "2026-02-02T07:16:11.49619+00:00"
+    },
+    {
+      "table": "app_permissoes_perfil",
+      "schema": "public",
+      "idx_scan": 58583,
+      "seq_scan": 4732,
+      "last_analyze": null,
+      "estimated_live": 88,
+      "last_autoanalyze": "2026-10-19T14:51:50.424534+00:00"
+    },
+    {
+      "table": "digisac_conversas_resumo",
+      "schema": "public",
+      "idx_scan": 5259,
+      "seq_scan": 28,
+      "last_analyze": null,
+      "estimated_live": 915,
+      "last_autoanalyze": "2026-07-17T19:50:14.257248+00:00"
+    },
+    {
+      "table": "sessions",
+      "schema": "auth",
+      "idx_scan": 106368,
+      "seq_scan": 184432,
+      "last_analyze": null,
+      "estimated_live": 44,
+      "last_autoanalyze": "2026-12-08T17:28:05.965988+00:00"
+    },
+    {
+      "table": "objects",
+      "schema": "storage",
+      "idx_scan": 7803,
+      "seq_scan": 150,
+      "last_analyze": null,
+      "estimated_live": 177,
+      "last_autoanalyze": "2026-12-02T17:47:02.627883+00:00"
+    },
+    {
+      "table": "app_usuarios_perfis",
+      "schema": "public",
+      "idx_scan": 144369,
+      "seq_scan": 179,
+      "last_analyze": null,
+      "estimated_live": 13,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "digisac_triagem_loja",
+      "schema": "public",
+      "idx_scan": 6,
+      "seq_scan": 6,
+      "last_analyze": null,
+      "estimated_live": 3,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "atendimento_presencial_essenciais_estado",
+      "schema": "public",
+      "idx_scan": 10548,
+      "seq_scan": 162,
+      "last_analyze": null,
+      "estimated_live": 2144,
+      "last_autoanalyze": "2026-12-01T15:57:55.277033+00:00"
+    },
+    {
+      "table": "promocoes_mes_storage_pendencias",
+      "schema": "public",
+      "idx_scan": 0,
+      "seq_scan": 2,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "procurar_datas_localizacao_consultas",
+      "schema": "public",
+      "idx_scan": 701,
+      "seq_scan": 72,
+      "last_analyze": null,
+      "estimated_live": 727,
+      "last_autoanalyze": "2026-12-01T18:09:58.07873+00:00"
+    },
+    {
+      "table": "oauth_consents",
+      "schema": "auth",
+      "idx_scan": 9,
+      "seq_scan": 5,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "instances",
+      "schema": "auth",
+      "idx_scan": 0,
+      "seq_scan": 0,
+      "last_analyze": null,
+      "estimated_live": 0,
+      "last_autoanalyze": null
+    },
+    {
+      "table": "sgi_documentos_saida_contatos",
+      "schema": "public",
+      "idx_scan": 11458,
+      "seq_scan": 114,
+      "last_analyze": null,
+      "estimated_live": 3728,
+      "last_autoanalyze": "2026-11-08T07:00:53.355152+00:00"
+    },
+    {
+      "table": "pedidos_personalizados_lebebe_exclusive_itens",
+      "schema": "public",
+      "idx_scan": 713,
+      "seq_scan": 397,
+      "last_analyze": null,
+      "estimated_live": 72,
+      "last_autoanalyze": "2026-10-09T14:45:42.474186+00:00"
+    }
+  ],
+  "auth_structure": [
+    {
+      "type": "text",
+      "table": "identities",
+      "column": "provider_id"
+    },
+    {
+      "type": "uuid",
+      "table": "identities",
+      "column": "user_id"
+    },
+    {
+      "type": "jsonb",
+      "table": "identities",
+      "column": "identity_data"
+    },
+    {
+      "type": "text",
+      "table": "identities",
+      "column": "provider"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "identities",
+      "column": "last_sign_in_at"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "identities",
+      "column": "created_at"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "identities",
+      "column": "updated_at"
+    },
+    {
+      "type": "text",
+      "table": "identities",
+      "column": "email"
+    },
+    {
+      "type": "uuid",
+      "table": "identities",
+      "column": "id"
+    },
+    {
+      "type": "uuid",
+      "table": "mfa_factors",
+      "column": "id"
+    },
+    {
+      "type": "uuid",
+      "table": "mfa_factors",
+      "column": "user_id"
+    },
+    {
+      "type": "text",
+      "table": "mfa_factors",
+      "column": "friendly_name"
+    },
+    {
+      "type": "USER-DEFINED",
+      "table": "mfa_factors",
+      "column": "factor_type"
+    },
+    {
+      "type": "USER-DEFINED",
+      "table": "mfa_factors",
+      "column": "status"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "mfa_factors",
+      "column": "created_at"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "mfa_factors",
+      "column": "updated_at"
+    },
+    {
+      "type": "text",
+      "table": "mfa_factors",
+      "column": "secret"
+    },
+    {
+      "type": "text",
+      "table": "mfa_factors",
+      "column": "phone"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "mfa_factors",
+      "column": "last_challenged_at"
+    },
+    {
+      "type": "jsonb",
+      "table": "mfa_factors",
+      "column": "web_authn_credential"
+    },
+    {
+      "type": "uuid",
+      "table": "mfa_factors",
+      "column": "web_authn_aaguid"
+    },
+    {
+      "type": "jsonb",
+      "table": "mfa_factors",
+      "column": "last_webauthn_challenge_data"
+    },
+    {
+      "type": "uuid",
+      "table": "refresh_tokens",
+      "column": "instance_id"
+    },
+    {
+      "type": "bigint",
+      "table": "refresh_tokens",
+      "column": "id"
+    },
+    {
+      "type": "character varying",
+      "table": "refresh_tokens",
+      "column": "token"
+    },
+    {
+      "type": "character varying",
+      "table": "refresh_tokens",
+      "column": "user_id"
+    },
+    {
+      "type": "boolean",
+      "table": "refresh_tokens",
+      "column": "revoked"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "refresh_tokens",
+      "column": "created_at"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "refresh_tokens",
+      "column": "updated_at"
+    },
+    {
+      "type": "character varying",
+      "table": "refresh_tokens",
+      "column": "parent"
+    },
+    {
+      "type": "uuid",
+      "table": "refresh_tokens",
+      "column": "session_id"
+    },
+    {
+      "type": "uuid",
+      "table": "sessions",
+      "column": "id"
+    },
+    {
+      "type": "uuid",
+      "table": "sessions",
+      "column": "user_id"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "sessions",
+      "column": "created_at"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "sessions",
+      "column": "updated_at"
+    },
+    {
+      "type": "uuid",
+      "table": "sessions",
+      "column": "factor_id"
+    },
+    {
+      "type": "USER-DEFINED",
+      "table": "sessions",
+      "column": "aal"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "sessions",
+      "column": "not_after"
+    },
+    {
+      "type": "timestamp without time zone",
+      "table": "sessions",
+      "column": "refreshed_at"
+    },
+    {
+      "type": "text",
+      "table": "sessions",
+      "column": "user_agent"
+    },
+    {
+      "type": "inet",
+      "table": "sessions",
+      "column": "ip"
+    },
+    {
+      "type": "text",
+      "table": "sessions",
+      "column": "tag"
+    },
+    {
+      "type": "uuid",
+      "table": "sessions",
+      "column": "oauth_client_id"
+    },
+    {
+      "type": "text",
+      "table": "sessions",
+      "column": "refresh_token_hmac_key"
+    },
+    {
+      "type": "bigint",
+      "table": "sessions",
+      "column": "refresh_token_counter"
+    },
+    {
+      "type": "text",
+      "table": "sessions",
+      "column": "scopes"
+    },
+    {
+      "type": "uuid",
+      "table": "users",
+      "column": "instance_id"
+    },
+    {
+      "type": "uuid",
+      "table": "users",
+      "column": "id"
+    },
+    {
+      "type": "character varying",
+      "table": "users",
+      "column": "aud"
+    },
+    {
+      "type": "character varying",
+      "table": "users",
+      "column": "role"
+    },
+    {
+      "type": "character varying",
+      "table": "users",
+      "column": "email"
+    },
+    {
+      "type": "character varying",
+      "table": "users",
+      "column": "encrypted_password"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "users",
+      "column": "email_confirmed_at"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "users",
+      "column": "invited_at"
+    },
+    {
+      "type": "character varying",
+      "table": "users",
+      "column": "confirmation_token"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "users",
+      "column": "confirmation_sent_at"
+    },
+    {
+      "type": "character varying",
+      "table": "users",
+      "column": "recovery_token"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "users",
+      "column": "recovery_sent_at"
+    },
+    {
+      "type": "character varying",
+      "table": "users",
+      "column": "email_change_token_new"
+    },
+    {
+      "type": "character varying",
+      "table": "users",
+      "column": "email_change"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "users",
+      "column": "email_change_sent_at"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "users",
+      "column": "last_sign_in_at"
+    },
+    {
+      "type": "jsonb",
+      "table": "users",
+      "column": "raw_app_meta_data"
+    },
+    {
+      "type": "jsonb",
+      "table": "users",
+      "column": "raw_user_meta_data"
+    },
+    {
+      "type": "boolean",
+      "table": "users",
+      "column": "is_super_admin"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "users",
+      "column": "created_at"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "users",
+      "column": "updated_at"
+    },
+    {
+      "type": "text",
+      "table": "users",
+      "column": "phone"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "users",
+      "column": "phone_confirmed_at"
+    },
+    {
+      "type": "text",
+      "table": "users",
+      "column": "phone_change"
+    },
+    {
+      "type": "character varying",
+      "table": "users",
+      "column": "phone_change_token"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "users",
+      "column": "phone_change_sent_at"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "users",
+      "column": "confirmed_at"
+    },
+    {
+      "type": "character varying",
+      "table": "users",
+      "column": "email_change_token_current"
+    },
+    {
+      "type": "smallint",
+      "table": "users",
+      "column": "email_change_confirm_status"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "users",
+      "column": "banned_until"
+    },
+    {
+      "type": "character varying",
+      "table": "users",
+      "column": "reauthentication_token"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "users",
+      "column": "reauthentication_sent_at"
+    },
+    {
+      "type": "boolean",
+      "table": "users",
+      "column": "is_sso_user"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "users",
+      "column": "deleted_at"
+    },
+    {
+      "type": "boolean",
+      "table": "users",
+      "column": "is_anonymous"
+    }
+  ],
+  "data_api_limit": null
+}

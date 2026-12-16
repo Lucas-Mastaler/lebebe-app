@@ -1,5 +1,7 @@
 'use client'
 
+import { usePermissoes } from '@/lib/hooks/usePermissoes'
+
 import { useCallback, useEffect, useState } from 'react'
 import { CalendarDays, Eye, FileText, Megaphone } from 'lucide-react'
 import { Badge, Button, Dialog, DialogContent, DialogHeader, LoadingLeBebe, PageContainer, PageHeader } from '@/components/design-system'
@@ -7,12 +9,16 @@ import { CarrosselArquivos } from '@/components/promocoes-mes/CarrosselArquivos'
 import type { Promocao } from '@/lib/promocoes-mes/repositorio'
 
 export default function PageClient() {
+  const { error: erroPermissoes, capacidades } = usePermissoes()
+  const podeConsultar = !erroPermissoes && capacidades['promocoes_mes.vigentes_visualizar'] !== false
+
   const [promocoes, setPromocoes] = useState<Promocao[]>([])
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState(false)
   const [selecionadaId, setSelecionadaId] = useState<string | null>(null)
   const selecionada = promocoes.find((promocao) => promocao.id === selecionadaId)
   const carregar = useCallback(async () => {
+    if (!podeConsultar) return
     setErro(false)
     try {
       const resposta = await fetch('/api/promocoes-mes/vigentes', { cache: 'no-store' })
@@ -28,7 +34,7 @@ export default function PageClient() {
     } finally {
       setCarregando(false)
     }
-  }, [])
+  }, [podeConsultar])
 
   useEffect(() => {
     void carregar()
@@ -42,6 +48,8 @@ export default function PageClient() {
       window.clearInterval(timer)
     }
   }, [carregar])
+
+  if (!podeConsultar) return <PageContainer><p role="alert">Acesso às promoções não disponível.</p></PageContainer>
 
   return <PageContainer>
     <PageHeader icon={<Megaphone aria-hidden="true" />} title="Promoções do mês" description="Escolha uma promoção para consultar os detalhes e arquivos." />

@@ -1,8 +1,11 @@
+import { criarVerificadorPermissoesRecebimento } from '@/lib/recebimento/permissoes-servidor'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createServiceClient } from '@/lib/supabase/service'
 import { validateMaticUser } from '@/lib/auth/matic-auth'
 import { registrarAtividadeConferencia } from '@/lib/recebimento/timer-activity'
+import { escritasAtomicasDevAtivas, falhaEscritaAtomica } from '@/lib/recebimento/escritas-atomicas'
+import { fronteiraTemporalRecebimentoHabilitada } from '@/lib/recebimento/acesso-temporal'
 
 // PATCH /api/recebimento/[id]/item/[itemId] — update local or divergência
 export async function PATCH(
@@ -11,25 +14,28 @@ export async function PATCH(
 ) {
   const auth = await validateMaticUser()
   if (!auth.authorized) {
-    return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
+    return NextResponse.json({ error: auth.status === 503 ? auth.message : 'Acesso negado' }, { status: auth.status ?? 403 })
   }
 
   const { id, itemId } = await params
+  const auxiliar = fronteiraTemporalRecebimentoHabilitada() ? (await import('@/lib/recebimento/auxiliar-continuado')).criarAuxiliarContinuado('item', id) : null
+  const exigirRecebimento = auxiliar?.exigir ?? criarVerificadorPermissoesRecebimento()
   const body = await request.json()
 
-  const supabase = await createClient()
-
-  // Verify recebimento is open
-  const { data: rec } = await supabase
-    .from('recebimentos')
-    .select('status')
-    .eq('id', id)
-    .single()
-
-  if (!rec || rec.status !== 'aberto') {
-    return NextResponse.json({ error: 'Recebimento não está aberto' }, { status: 400 })
+  const modificaLocal = ['corredor_final','nivel_final','prateleira_final','volumes_por_item'].some(campo => body[campo] !== undefined)
+  const modificaDivergencia = ['divergencia_tipo','divergencia_obs','avaria_foto_url'].some(campo => body[campo] !== undefined)
+  if (modificaLocal) {
+    const negativa = await exigirRecebimento('recebimento.sku_editar','/recebimento/[id]')
+    if (negativa) return negativa
   }
-
+  if (modificaDivergencia) {
+    const negativa = await exigirRecebimento('recebimento.divergencias_gerenciar','/recebimento/[id]')
+    if (negativa) return negativa
+  }
+  if (!modificaLocal && !modificaDivergencia) {
+    const negativa = await exigirRecebimento('recebimento.visualizar','/recebimento/[id]')
+    if (negativa) return negativa
+  }
   // Build update object with only allowed fields
   const updateFields: Record<string, unknown> = {}
   if (body.corredor_final !== undefined) updateFields.corredor_final = body.corredor_final
@@ -43,15 +49,46 @@ export async function PATCH(
     ? Math.max(1, parseInt(body.volumes_por_item) || 1)
     : null
 
+  if (auxiliar) {
+    const resultado = await auxiliar.executar({ tipo:'item', recebimentoId:id, itemId, campos:{ ...updateFields,...(newVolumesPorItem===null?{}:{volumes_por_item:newVolumesPorItem}) } })
+    if ('response' in resultado && resultado.response) return resultado.response
+    const {data,error} = resultado
+    if (error || !data || typeof data!=='object' || Array.isArray(data) || typeof data.id!=='string' || !('pausa_criada' in data)) return falhaEscritaAtomica(error?.code)
+    return NextResponse.json(data)
+  }
+
+  const supabase = await createClient()
+  if (!escritasAtomicasDevAtivas()) {
+    const { data: rec } = await supabase.from('recebimentos').select('status').eq('id', id).single()
+    if (!rec || rec.status !== 'aberto') return NextResponse.json({ error: 'Recebimento não está aberto' }, { status: 400 })
+  }
+
+  if (escritasAtomicasDevAtivas()) {
+    try {
+      const {data,error} = await supabase.rpc('editar_recebimento_item_atomico',{
+        p_recebimento:id,p_item:itemId,p_campos:{...updateFields,...(newVolumesPorItem===null?{}:{volumes_por_item:newVolumesPorItem})},
+      })
+      if (error || !data || typeof data.id!=='string' || !('pausa_criada' in data)) return falhaEscritaAtomica(error?.code)
+      return NextResponse.json(data)
+    } catch { return falhaEscritaAtomica() }
+  }
+
   // Handle volumes_por_item change FIRST (before updating item)
   // CRITICAL: Only reset if volumes_por_item CHANGED, not just if it was sent
   if (newVolumesPorItem !== null) {
     // Get current volumes_por_item and volumes_previstos_total to check if it changed
-    const { data: currentItem } = await supabase
+    const { data: currentItem, error: currentItemError } = await supabase
       .from('recebimento_itens')
       .select('volumes_por_item, volumes_previstos_total')
       .eq('id', itemId)
+      .eq('recebimento_id', id)
       .single()
+
+    // Nunca excluir volumes pelo ID antes de comprovar o vínculo com o pai.
+    // Leitura inconclusiva não equivale a item com configuração padrão.
+    if (currentItemError || !currentItem) {
+      return NextResponse.json({ error: 'Não foi possível confirmar o produto neste recebimento.' }, { status: currentItemError ? 503 : 404 })
+    }
 
     const currentVolumesPorItem = currentItem?.volumes_por_item || 1
     const currentVolumesPrevistosTotal = currentItem?.volumes_previstos_total || 0

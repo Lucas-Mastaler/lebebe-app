@@ -1,0 +1,13 @@
+{
+  "state":"IMPLANTADO_DEV_HOMOLOGACAO_EM_CURSO",
+  "source":"20261210214848_recebimento_controles_continuidade_entidade.sql",
+  "applied":"20261210220152_recebimento_controles_continuidade_entidade",
+  "project":"lwsahhiivxewvwlctppx",
+  "rootTests":{"command":"node --test scripts/permissoes/ensaiar-fronteira-controles-continuados.test.mjs","engine":"PGlite17.5","passed":26,"failed":0,"skipped":0},
+  "nativeEvidence":"verificacoes-controles-continuados-r03-d030.json",
+  "prePost":{"coreOffEpoch1AtDdl":true,"caps":0,"priorPublicHash":"ba5b7795b4e1aa04bf1c2eec9e5adc24","canonicalTimerHash":"f73c751707816cd5b9b1348a2aab5d35","canonicalPauseHash":"ebc28c71d45fc065b11aa0b1de40a8d1","priorPublicPreserved":true},
+  "installed":{"protegerDmlHash":"f42c0cfce4884578c62e705546f118fa","timerWrapperHash":"e979c5c888be638b7e56f0bfde9a5765","pauseWrapperHash":"15dcf81ede860de31a770d003ca194f6","privateTableRls":true,"aclSearchPathReviewed":true,"domainInvokers":true},
+  "negativeMcp":[{"role":"anon","target":"timer wrapper","code":"42501"},{"role":"authenticated","target":"private.controles SELECT","code":"42501"}],
+  "authRealDev":{"coreOffHttpTimer":503,"temporaryCoreOnEpoch":2,"sameSessionAfterCutTimer":200,"differentSessionSameUserTimer":403,"deactivatedSyntheticUserTimer":403,"reviewPauseAfterCut":200,"editedPauseAfterCut":200},
+  "limits":["ON temporario somente durante homologacao isolada R01", "Nenhuma ativacao operacional ou concessao em PROD", "Cron e SELECT RLS ainda em implementacao", "Nao e aceite humano"]
+}

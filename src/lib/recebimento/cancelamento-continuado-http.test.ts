@@ -1,0 +1,16 @@
+import {beforeEach,afterEach,it,expect,vi}from'vitest'
+const m=vi.hoisted(()=>({auth:vi.fn(),legacy:vi.fn(),guard:vi.fn(),factory:vi.fn(),call:vi.fn(),execute:vi.fn()}))
+vi.mock('@/lib/auth/matic-auth',()=>({validateMaticUser:m.auth}))
+vi.mock('@/lib/supabase/server',()=>({createClient:m.legacy}))
+vi.mock('@/lib/recebimento/permissoes-servidor',()=>({exigirPermissaoRecebimento:vi.fn(),criarVerificadorPermissoesRecebimento:m.factory}))
+vi.mock('@/lib/auth/sessao-confiavel',()=>({criarLeitorSessaoConfiavelPorRequisicao:()=>({comCancelamentoAutenticado:m.call})}))
+import{GET,POST}from'@/app/api/recebimento/[id]/cancelar/route'
+const id='00000000-0000-4000-8000-000000000005'
+const run=(get=false)=>(get?GET:POST)(new Request('http://localhost')as never,{params:Promise.resolve({id})})
+beforeEach(()=>{vi.resetAllMocks();for(const[k,v]of Object.entries({NODE_ENV:'development',VERCEL:'',VERCEL_ENV:'',LEBEBE_ENV:'development',LEBEBE_EXPECTED_SUPABASE_REF:'lwsahhiivxewvwlctppx',NEXT_PUBLIC_SUPABASE_URL:'https://lwsahhiivxewvwlctppx.supabase.co',LEBEBE_CONTINUIDADE_RECEBIMENTO_LAB:'true'}))vi.stubEnv(k,v);m.auth.mockResolvedValue({authorized:true});m.factory.mockReturnValue(m.guard);m.guard.mockResolvedValue(null);m.execute.mockResolvedValue({ok:true,recebimentoId:id,confirmado:true,efeitoNovo:true});m.call.mockImplementation(async(_c,cb)=>({ok:true,valor:await cb({executar:m.execute})}))})
+afterEach(()=>vi.unstubAllEnvs())
+it.each([true,false])('POST SQL efeito novo=%j não lê nem escreve pelo cliente legado',async efeitoNovo=>{m.execute.mockResolvedValue({ok:true,recebimentoId:id,confirmado:true,efeitoNovo});const r=await run();expect(r.status).toBe(200);expect(await r.json()).toMatchObject({status:'cancelado',efeito_novo:efeitoNovo,reconciliado:!efeitoNovo});expect(m.call.mock.calls[0][0]).toEqual({tipo:'cancelar',recebimentoId:id});expect(m.factory.mock.calls[0][0]).toEqual({tipo:'cancel_sql',recebimentoId:id});expect(m.legacy).not.toHaveBeenCalled()})
+it.each([true,false])('GET confirmado=%j só retorna fato own, sem POST novo',async confirmado=>{m.execute.mockResolvedValue({ok:true,recebimentoId:id,confirmado,efeitoNovo:false});const r=await run(true);expect(await r.json()).toEqual({recebimento_id:id,confirmado});expect(r.headers.get('Cache-Control')).toBe('no-store');expect(m.call.mock.calls[0][0]).toEqual({tipo:'consultar',recebimentoId:id});expect(m.factory.mock.calls[0][0]).toEqual({tipo:'cancelreceipt',recebimentoId:id});expect(m.legacy).not.toHaveBeenCalled()})
+it.each([401,403,404,409,503])('falha%s não repete comando nem cai no legado',async status=>{m.execute.mockResolvedValue({ok:false,status,codigo:'PT503'});expect((await run()).status).toBe(status);expect(m.call).toHaveBeenCalledTimes(1);expect(m.legacy).not.toHaveBeenCalled()})
+it('permissão negada não consulta ou cancela',async()=>{m.guard.mockResolvedValue(Response.json({},{status:403}));expect((await run()).status).toBe(403);expect(m.call).not.toHaveBeenCalled()})
+it.each([['NODE_ENV','production'],['VERCEL','1'],['LEBEBE_CONTINUIDADE_RECEBIMENTO_LAB','false']])('GET OFF/%s ausente',async(k,v)=>{vi.stubEnv(k,v);expect((await run(true)).status).toBe(404);expect(m.auth).not.toHaveBeenCalled();expect(m.call).not.toHaveBeenCalled()})

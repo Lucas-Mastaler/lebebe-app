@@ -1,0 +1,21 @@
+{
+  "rodada": "D-030",
+  "ambiente": "DEV lwsahhiivxewvwlctppx",
+  "aplicador": "integracao central via MCP Supabase",
+  "controleDuranteDdl": {"habilitado": false, "epoch": 5},
+  "migrations": [
+    {"source":"20261210222131_recebimento_leitura_temporal_entidade.sql","versionDev":"20261210225024","testesRoot":{"passed":23,"failed":0,"skipped":0,"engine":"PG17.5"}},
+    {"source":"20261210221628_recebimento_auxiliares_continuidade_comprovada.sql","versionDev":"20261210225030","testesRoot":{"passed":37,"failed":0,"skipped":0,"engine":"PG17.5"}},
+    {"source":"20261210223824_recebimento_cancelamento_continuidade_comprovada.sql","versionDev":"20261210225220","testesRoot":{"passed":30,"failed":0,"skipped":0,"engine":"PG17.5"},"testesAgente":{"passed":4,"failed":0,"engine":"PG17.12 nativo","cenarios":"finalizar/cancelar nos dois sentidos; replay factual; COMMIT sem recibo reverte"}}
+  ],
+  "prePosMcp": {
+    "policiesOriginaisHashAntesDepois":"60af50e5eb49c7ecbcbdcf749992e105",
+    "novasPoliciesSelectRestritivas":11,
+    "projecao":{"login":false,"bypassRls":false,"authenticatedMembro":false},
+    "reader":{"securityInvoker":true,"aclPreservada":true,"hashAntes":"97be3423f52629a96918ec7c0b1c7d60","hashDepois":"116e9750cc3bc8a57a6b4945afa95f4c"},
+    "funcoesPublicasPreexistentesCancelamentoHashAntesDepois":"7030a82c5c90766455fee0acc77b5807",
+    "grantsTabelaPrivadaAnonAuthenticatedService":0,
+    "capacidadesAuxiliaresFinalizacaoCancelamentoPersistentes":0
+  },
+  "limites": ["Instalacao DEV nao e ativacao PROD", "Auth real dos novos recortes ainda em execucao", "Aceite humano nao concedido", "Origem auxiliar e protecao de filhos apos encerramento em integracao"]
+}

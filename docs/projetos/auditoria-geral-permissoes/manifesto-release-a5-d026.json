@@ -1,0 +1,613 @@
+{
+  "candidato": "A5 click de observacao desktop",
+  "estado": "PUBLICADO_READY_POS_CHECK_AMOSTRAL_APROVADO",
+  "base": "f564724aabefa90606b7fedc06c8a280e2d889ca",
+  "branch": "codex/release-a5-observacoes",
+  "allowlist": [
+    {
+      "file": "src/components/chamados/CelulaObservacao.tsx",
+      "sha256": "d6578ee516e13f397d5f9a0f5de41a350e99e2d2160c52e84388fb2d7c1623e3",
+      "gitBlob": "a976b2bc0ed01b8f6f23bcfa875702ec01733771"
+    }
+  ],
+  "baselineCellBlob": "a235177aea094bfa2f9090ded2aaec13c300c4cd",
+  "change": "Uma linha data-no-drag=\"\" no wrapper com onClick sempre editavel da Cell OLD; sem hooks/gates/matriz novos.",
+  "browser": {
+    "success": true,
+    "base": "f564724aabefa90606b7fedc06c8a280e2d889ca",
+    "cellBaselineBlob": "a235177aea094bfa2f9090ded2aaec13c300c4cd",
+    "cellSha256LF": "5cee195222d701d3b111b198825c2d561f3dafa08e3047ee68ebf31c34f545ca",
+    "hashes": [
+      {
+        "file": "src/components/chamados/TabelaChamadosFinalizados.tsx",
+        "sha256LF": "f09f3a095f882c1a139b1d99657c4180baa6476d271813ea68a0f7041bfa6e1f",
+        "unchanged": true
+      },
+      {
+        "file": "src/components/design-system/ResponsiveTable.tsx",
+        "sha256LF": "a5a6b7a2ea3da4ed1f75882f5c74600e17961f368e021468a9a6837787831fe0",
+        "unchanged": true
+      },
+      {
+        "file": "src/components/design-system/useHorizontalDragScroll.ts",
+        "sha256LF": "5e750988288da4684e5187e926466fe203b3c9912a0aacbfca2531e6c3e8757a",
+        "unchanged": true
+      },
+      {
+        "file": "src/lib/design-system/horizontal-drag-scroll.ts",
+        "sha256LF": "97b5c9f9f633ceb795094bcb4ff69bb576e9bf34eb8f0f411206f94850e788f1",
+        "unchanged": true
+      }
+    ],
+    "results": [
+      {
+        "variant": "baseline",
+        "viewport": {
+          "width": 1365,
+          "height": 900
+        },
+        "physicalOpened": false,
+        "domClickDiagnosticOpened": true,
+        "overflow": {
+          "scrollWidth": 1492,
+          "clientWidth": 1024
+        },
+        "events": [
+          {
+            "tipo": "pointerdown",
+            "tag": "SPAN",
+            "celula": true
+          },
+          {
+            "tipo": "pointerup",
+            "tag": "DIV",
+            "celula": false
+          },
+          {
+            "tipo": "click",
+            "tag": "DIV",
+            "celula": false
+          }
+        ],
+        "commands": 0
+      },
+      {
+        "variant": "baseline",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "physicalOpened": true,
+        "domClickDiagnosticOpened": false,
+        "overflow": null,
+        "events": [
+          {
+            "tipo": "pointerdown",
+            "tag": "SPAN",
+            "celula": true
+          },
+          {
+            "tipo": "pointerup",
+            "tag": "SPAN",
+            "celula": true
+          },
+          {
+            "tipo": "click",
+            "tag": "SPAN",
+            "celula": true
+          }
+        ],
+        "commands": 0
+      },
+      {
+        "variant": "fixed",
+        "viewport": {
+          "width": 1365,
+          "height": 900
+        },
+        "physicalOpened": true,
+        "cancel": true,
+        "save": true,
+        "escape": true,
+        "enter": true,
+        "overflow": {
+          "scrollWidth": 1492,
+          "clientWidth": 1024
+        },
+        "drag": {
+          "before": 0,
+          "after": 100
+        },
+        "events": [
+          {
+            "tipo": "pointerdown",
+            "tag": "SPAN",
+            "celula": true
+          },
+          {
+            "tipo": "pointerup",
+            "tag": "SPAN",
+            "celula": true
+          },
+          {
+            "tipo": "click",
+            "tag": "SPAN",
+            "celula": true
+          }
+        ],
+        "commands": [
+          {
+            "contactId": "00000000-0000-4000-8000-000000000515",
+            "texto": "Salvo somente RAM"
+          },
+          {
+            "contactId": "00000000-0000-4000-8000-000000000515",
+            "texto": "Teclado RAM"
+          }
+        ]
+      },
+      {
+        "variant": "fixed",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "physicalOpened": true,
+        "cancel": true,
+        "save": true,
+        "escape": true,
+        "enter": true,
+        "overflow": null,
+        "drag": null,
+        "events": [
+          {
+            "tipo": "pointerdown",
+            "tag": "SPAN",
+            "celula": true
+          },
+          {
+            "tipo": "pointerup",
+            "tag": "SPAN",
+            "celula": true
+          },
+          {
+            "tipo": "click",
+            "tag": "SPAN",
+            "celula": true
+          }
+        ],
+        "commands": [
+          {
+            "contactId": "00000000-0000-4000-8000-000000000515",
+            "texto": "Salvo somente RAM"
+          },
+          {
+            "contactId": "00000000-0000-4000-8000-000000000515",
+            "texto": "Teclado RAM"
+          }
+        ]
+      }
+    ],
+    "failures": [],
+    "transport": "Somente GET de módulos/assets loopback; nenhuma API/provedor/Auth",
+    "httpExterno": false,
+    "dbWrite": false
+  },
+  "peerRO": {
+    "agent": "comercial_datas",
+    "findings": 0,
+    "method": "leitura do unico diff; contrato DS e estado/Save/teclado preservados"
+  },
+  "checks": {
+    "lintDirigido": {
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 0,
+      "files": 1
+    },
+    "typecheck": {
+      "durationSeconds": 160.0777388,
+      "exitCode": 0
+    },
+    "lintCompleto": {
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 60,
+      "baseline": {
+        "baseline": "A2 lint-geral.json",
+        "warnings": 60,
+        "baselineWarnings": 60,
+        "same": true,
+        "hash": "de373e4be1d268e97587e8a57b0d4bcde8f99e3ae023012fe04937a3862d642c"
+      }
+    },
+    "suite": {
+      "success": true,
+      "passed": 4731,
+      "failed": 0,
+      "skipped": 8,
+      "files": 327,
+      "durationSeconds": 363.9,
+      "skips": [
+        {
+          "file": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "test": "consulta-datas-mere resolve coordenadas por CEP + numero e nao tenta outras estrategias",
+          "status": "skipped"
+        },
+        {
+          "file": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "test": "consulta-datas-mere usa endereco completo quando CEP + numero nao encontra",
+          "status": "skipped"
+        },
+        {
+          "file": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "test": "consulta-datas-mere usa logradouro + numero + cidade + UF quando endereco completo nao encontra",
+          "status": "skipped"
+        },
+        {
+          "file": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "test": "consulta-datas-mere nao escolhe aleatoriamente quando CEP retorna multiplos candidatos",
+          "status": "skipped"
+        },
+        {
+          "file": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "test": "consulta-datas-mere rejeita lat/lng invalidos do geo_cache",
+          "status": "skipped"
+        },
+        {
+          "file": "src/lib/atendimento-automatico/consulta-datas-mere.test.ts",
+          "test": "consulta-datas-mere retorna geo_cache_nao_resolvido quando nenhuma estrategia encontra",
+          "status": "skipped"
+        },
+        {
+          "file": "src/lib/google/drive-xml.integration.test.ts",
+          "test": "Drive real: grava, verifica bytes, repete e reconhece FEITO sem duplicar",
+          "status": "skipped"
+        },
+        {
+          "file": "src/lib/recebimento/dfe-limites.integration.test.ts",
+          "test": "Lua em Redis real isolado bloqueia concorrência, repetições, 21ª consulta e CNPJ bloqueado",
+          "status": "skipped"
+        }
+      ]
+    },
+    "auditProducao": {
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 9,
+        "high": 8,
+        "critical": 0,
+        "total": 17
+      },
+      "error": false,
+      "ranges": [
+        {
+          "name": "brace-expansion",
+          "severity": "high",
+          "range": "2.0.0 - 2.1.6"
+        },
+        {
+          "name": "gaxios",
+          "severity": "moderate",
+          "range": "7.1.3"
+        },
+        {
+          "name": "glob",
+          "severity": "moderate",
+          "range": "<=14.0.5"
+        },
+        {
+          "name": "google-auth-library",
+          "severity": "moderate",
+          "range": "10.6.1"
+        },
+        {
+          "name": "linkify-it",
+          "severity": "high",
+          "range": "<=5.0.1"
+        },
+        {
+          "name": "lodash",
+          "severity": "high",
+          "range": "4.0.0 - 4.17.23"
+        },
+        {
+          "name": "mailparser",
+          "severity": "high",
+          "range": "<=3.9.10"
+        },
+        {
+          "name": "minimatch",
+          "severity": "moderate",
+          "range": "7.0.0 - 11.0.7"
+        },
+        {
+          "name": "node-forge",
+          "severity": "high",
+          "range": "<=1.4.3"
+        },
+        {
+          "name": "nodemailer",
+          "severity": "high",
+          "range": "<=10.1.3"
+        },
+        {
+          "name": "qs",
+          "severity": "moderate",
+          "range": "2.2.5 - 6.16.0"
+        },
+        {
+          "name": "resend",
+          "severity": "moderate",
+          "range": "6.2.0-canary.0 - 6.12.2"
+        },
+        {
+          "name": "rimraf",
+          "severity": "moderate",
+          "range": "4.2.0 - 6.1.1"
+        },
+        {
+          "name": "source-map-js",
+          "severity": "high",
+          "range": "1.0.0 - 1.2.1"
+        },
+        {
+          "name": "svix",
+          "severity": "moderate",
+          "range": "1.68.0 - 1.91.1"
+        },
+        {
+          "name": "uuid",
+          "severity": "moderate",
+          "range": "<11.1.1"
+        },
+        {
+          "name": "ws",
+          "severity": "high",
+          "range": "8.0.0 - 8.22.2"
+        }
+      ],
+      "exitCode": 1
+    },
+    "build": {
+      "durationSeconds": 97.5098244,
+      "finishedUtc": "2026-12-10T03:53:46.6653972Z",
+      "startedUtc": "2026-12-10T03:52:09.1601738Z",
+      "exitCode": 0,
+      "compileSeconds": 22.9,
+      "typecheckSeconds": 60,
+      "staticPages": 128,
+      "baseline": {
+        "baseline": "A4",
+        "a5Routes": [
+          "/agendamentos",
+          "/chamados-finalizados",
+          "/configuracoes/procurar-datas",
+          "/dashboard",
+          "/digisac/finalizacoes-automaticas",
+          "/horarios-agendamentos",
+          "/hub-vendas",
+          "/inicio",
+          "/inteligencia-comercial",
+          "/pos-venda",
+          "/pos-venda/atendimento-automatico",
+          "/pos-venda/importar-nfe",
+          "/pos-venda/importar-nfe-matic",
+          "/procurar-datas",
+          "/procurar-datas/auditoria",
+          "/promocoes-do-mes",
+          "/promocoes-mes/view"
+        ],
+        "baselineRoutes": [
+          "/agendamentos",
+          "/chamados-finalizados",
+          "/configuracoes/procurar-datas",
+          "/dashboard",
+          "/digisac/finalizacoes-automaticas",
+          "/horarios-agendamentos",
+          "/hub-vendas",
+          "/inicio",
+          "/inteligencia-comercial",
+          "/pos-venda",
+          "/pos-venda/atendimento-automatico",
+          "/pos-venda/importar-nfe",
+          "/pos-venda/importar-nfe-matic",
+          "/procurar-datas",
+          "/procurar-datas/auditoria",
+          "/promocoes-do-mes",
+          "/promocoes-mes/view"
+        ],
+        "newDynamicRoutes": [],
+        "upstashLocalGuardWarningA5": true,
+        "upstashLocalGuardWarningBaseline": true
+      }
+    },
+    "smoke": {
+      "success": true,
+      "transport": "HTTP loopback sem cookies/sessao; guard DEV fechado; VERCEL_ENV production",
+      "statuses": [
+        {
+          "path": "/login",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/361w87mea3yxc.css",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/44u_5jaby_1tt.css",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/3uh0otvl5rml7.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/1thuqo8sw02q0.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/2ftncwtppwkfx.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/0x7a6egeu7efb.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/0ur1gf9pj4r1b.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/08qrzthaa92uu.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/1yowe-u_3kl7d.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/18qzdioimi7vt.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/3nasdr9jr786c.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/38ndco2bggt8o.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/2p870z_l-azx3.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/0yjh4d6quvqhe.js",
+          "status": 200
+        },
+        {
+          "path": "/_next/static/chunks/0cz1d0mv5g_q7.js",
+          "status": 200
+        },
+        {
+          "path": "/design-system",
+          "status": 404
+        },
+        {
+          "path": "/atendimento-presencial/prancheta/teste-produtos-essenciais",
+          "status": 404
+        },
+        {
+          "path": "/preview-pv-batido",
+          "status": 404
+        },
+        {
+          "path": "/procurar-datas/dev-v2",
+          "status": 404
+        },
+        {
+          "path": "/chamados-finalizados",
+          "status": 307,
+          "redirectPath": "/login"
+        },
+        {
+          "path": "/superadmin",
+          "status": 307,
+          "redirectPath": "/login"
+        },
+        {
+          "path": "/recebimento",
+          "status": 307,
+          "redirectPath": "/login"
+        },
+        {
+          "path": "/pos-venda",
+          "status": 307,
+          "redirectPath": "/login"
+        },
+        {
+          "path": "/dashboard",
+          "status": 307,
+          "redirectPath": "/login"
+        },
+        {
+          "path": "/procurar-datas",
+          "status": 307,
+          "redirectPath": "/login"
+        },
+        {
+          "path": "/procurar-datas/performance",
+          "status": 307,
+          "redirectPath": "/login"
+        },
+        {
+          "path": "/api/me/permissoes",
+          "status": 401
+        }
+      ],
+      "assets": 16,
+      "serverPid": 32856,
+      "logs": {
+        "ready": true,
+        "errorLines": 0
+      },
+      "dbWrite": false,
+      "authCreated": false,
+      "providers": false,
+      "buildLocal": true,
+      "serverClosed": true
+    },
+    "diffcheck": {
+      "exitCode": 0,
+      "checkoutClean": true,
+      "changedFiles": 1,
+      "insertions": 1
+    }
+  },
+  "gatesPendentes": [],
+  "rollback": "Reverter somente o commit da linha ou voltar ao deployment anterior; sem DDL/configuracao/identidades alteradas.",
+  "limitations": [
+    "Browser headless msedge com toque emulado, nao aparelho fisico",
+    "Fixture com tabela/Cell/DS reais e callbacks soRAM; sem Auth/HTTP API/provedor real",
+    "PGlite runtime local usa PostgreSQL18.3, nao replica PostgreSQL17 de PROD; este candidato nao altera SQL/DDL"
+  ],
+  "createdAt": "2026-12-10T03:45:39.687Z",
+  "runtimePGlite": [
+    {
+      "version": "PostgreSQL 18.3 (PGlite 0.5.8) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.74 (1092ec30a3fb1d46b1782ff1b4db5094d3d06ae5), 32-bit"
+    }
+  ],
+  "commit": "bf6eb163ed81b5770798eb7cc14c13a00769aca7",
+  "gitTree": "89e2d7c9f703353167e74df121e24c25d85615aa",
+  "proofPaths": {
+    "browser": "node_modules/.cache/a5-browser/proof.json",
+    "runner": "node_modules/.cache/a5-browser/validar.mjs",
+    "desktop": "node_modules/.cache/a5-browser/fixed-1365-editando.png",
+    "mobile": "node_modules/.cache/a5-browser/fixed-390-editando.png",
+    "smoke": ".env.a5-qa/smoke-http.json",
+    "suite": ".env.a5-qa/suite.json"
+  },
+  "finishedAt": "2026-12-10T03:55:20.069Z",
+  "manifestoOrigemSha256": "d4f20e5747219282243f50a13b32f3c127404448086962acf4873c1cbc2d95f6",
+  "pr": "https://github.com/Lucas-Mastaler/lebebe-app/pull/10",
+  "shaMerge": "bfeb7b1f4023280f9b87aece2e10e43bd50cfb64",
+  "producaoPublicada": true,
+  "preview": {
+    "id": "dpl_J8Cs8ePRyX9rzESH8DbjV8Z9rjV4",
+    "state": "READY",
+    "checks": "SUCCESS"
+  },
+  "deployment": {
+    "id": "dpl_CqCiPt4UDuaDdyapxwaHautf5yRi",
+    "url": "lebebe-6yy8d6jnx-lebebes-projects.vercel.app",
+    "state": "READY",
+    "target": "production"
+  },
+  "posCheck": "verificacoes-pos-publicacao-a5-d026.json"
+}

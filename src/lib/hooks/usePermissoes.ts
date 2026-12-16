@@ -1,62 +1,16 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { usePermissoesCentrais } from '@/lib/auth/permissoes/ProviderPermissoes'
 
-type PermissoesState = {
-  loading: boolean
-  error: boolean
-  acessoTotal: boolean
-  chavesPermitidas: string[]
-  /** Chave de `app_perfis_acesso` (ex.: "gestao", "pos_venda", "consultora"). null para superadmin (acessoTotal) ou usuário sem perfil ativo. */
-  perfilChave: string | null
-}
-
-const INITIAL_STATE: PermissoesState = {
-  loading: true,
-  error: false,
-  acessoTotal: false,
-  chavesPermitidas: [],
-  perfilChave: null,
-}
-
-export function usePermissoes(): PermissoesState {
-  const [state, setState] = useState<PermissoesState>(INITIAL_STATE)
-
-  useEffect(() => {
-    let cancelled = false
-
-    async function fetchPermissoes() {
-      try {
-        const res = await fetch('/api/me/permissoes')
-        if (!res.ok) {
-          if (!cancelled) {
-            setState({ loading: false, error: true, acessoTotal: false, chavesPermitidas: [], perfilChave: null })
-          }
-          return
-        }
-        const data = await res.json()
-        if (!cancelled) {
-          setState({
-            loading: false,
-            error: false,
-            acessoTotal: data.acessoTotal === true,
-            chavesPermitidas: Array.isArray(data.chavesPermitidas) ? data.chavesPermitidas : [],
-            perfilChave: typeof data.perfilAtual?.chave === 'string' ? data.perfilAtual.chave : null,
-          })
-        }
-      } catch {
-        if (!cancelled) {
-          setState({ loading: false, error: true, acessoTotal: false, chavesPermitidas: [], perfilChave: null })
-        }
-      }
-    }
-
-    fetchPermissoes()
-
-    return () => {
-      cancelled = true
-    }
-  }, [])
-
-  return state
+// Uma sessão compartilhada; o backend relê autorização em cada requisição.
+export function usePermissoes(entrada?: { modulo: string; rota: string }) {
+  const { estado, dados } = usePermissoesCentrais()
+  return {
+    loading: estado === 'carregando',
+    error: estado === 'erro',
+    acessoTotal: dados?.modulos?.acessoTotal ?? false,
+    chavesPermitidas: dados?.modulos?.chavesPermitidas ?? [],
+    perfilChave: dados?.modulos?.perfilChave ?? null,
+    capacidades: { ...dados?.funcionais, ...(entrada ? dados?.funcionaisPorEntrada?.[`${entrada.modulo}:${entrada.rota}`] : {}) },
+  }
 }

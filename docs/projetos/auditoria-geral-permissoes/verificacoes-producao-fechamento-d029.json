@@ -1,0 +1,41 @@
+{
+  "checkedUTC": "2026-12-10 20:56:59 UTC",
+  "readOnly": true,
+  "production": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"result\": {\n    \"deployment\": {\n      \"id\": \"dpl_3Y8zitYQiJPRXGJGgEgjTfUjRZBv\",\n      \"name\": \"lebebe-app\",\n      \"url\": \"lebebe-pekehp7ia-lebebes-projects.vercel.app\",\n      \"type\": \"LAMBDAS\",\n      \"state\": \"READY\",\n      \"createdAt\": 1796903682247,\n      \"creator\": {\n        \"uid\": \"PnjXn75AqVOlT5UffrS2OefV\",\n        \"username\": \"lucas-mastaler\"\n      },\n      \"project\": {\n        \"id\": \"prj_2FG9ZqbGLBU4ffzFZIWPIfdefEIJ\",\n        \"name\": \"lebebe-app\",\n        \"framework\": \"nextjs\"\n      },\n      \"meta\": {\n        \"githubCommitRef\": \"main\",\n        \"githubCommitSha\": \"51b41f142fcc04633a2c56b076c202784bffe96a\",\n        \"githubCommitMessage\": \"Merge pull request #13 from Lucas-Mastaler/codex/release-a3-canonica\\n\\nfix: proteger origem e elegibilidade da recuperação de senha (A3)\",\n        \"githubRepo\": \"lebebe-app\",\n        \"githubOrg\": \"Lucas-Mastaler\"\n      },\n      \"alias\": [\n        \"lebebe.cloud\",\n        \"lebebe-app.vercel.app\",\n        \"lebebe-app-lebebes-projects.vercel.app\",\n        \"lebebe-app-git-main-lebebes-projects.vercel.app\"\n      ],\n      \"target\": \"production\",\n      \"regions\": [\n        \"iad1\"\n      ],\n      \"buildingAt\": 1796903683376,\n      \"ready\": 1796903817002,\n      \"readyState\": \"READY\",\n      \"source\": \"git\",\n      \"aliasError\": null\n    }\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "runtimeErrors15m": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "## Runtime Errors\n\n**Project:** prj_2FG9ZqbGLBU4ffzFZIWPIfdefEIJ\n\nNo runtime errors found in the selected time range."
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "gitMainAndBranchProtection": {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "2e95c5",
+      "wall_time_seconds": 2.8904722,
+      "exit_code": 0,
+      "original_token_count": 194,
+      "output": "51b41f142fcc04633a2c56b076c202784bffe96a\trefs/heads/main\n docs/projetos/auditoria-geral-permissoes/DECISOES.md | 10 ++++++++++\n docs/projetos/auditoria-geral-permissoes/ESCOPO.md   |  6 ++++++\n docs/projetos/auditoria-geral-permissoes/PLANO.md    |  9 +++++++++\n docs/projetos/auditoria-geral-permissoes/STATUS.md   |  2 ++\n 4 files changed, 27 insertions(+)\n{\n  \"crons\": [\n    {\n      \"path\": \"/api/cron/auto-logout\",\n      \"schedule\": \"0 22 * * *\"\n    },\n    {\n      \"path\": \"/api/cron/digisac-finalizacoes-automaticas\",\n      \"schedule\": \"0 20 * * *\"\n    },\n    {\n      \"path\": \"/api/cron/atendimento-presencial-limpar-rascunhos\",\n      \"schedule\": \"0 9 * * *\"\n    }\n  ],\n  \"git\": {\n    \"deploymentEnabled\": {\n      \"codex/auditoria-geral-permissoes\": false\n    }\n  }\n}\n"
+    }
+  },
+  "limits": "Amostra de erros agregados de15min; não é monitoramento contínuo nem novo teste autenticado/comercial. Nenhuma publicação, migration PROD ou rollback nesta etapa."
+}

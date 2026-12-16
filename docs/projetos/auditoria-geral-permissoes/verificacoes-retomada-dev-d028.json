@@ -1,0 +1,901 @@
+{
+  "sourceRoot": "0fe2d8f1017b249ab59bd9bf4a1647be18c22879",
+  "sourceOrigins": [
+    "a59c5b35ab85a5d295996dd5dca9ab0023f68787",
+    "20689fc99dd543435c196bd948d447754c09319a"
+  ],
+  "project": "lwsahhiivxewvwlctppx",
+  "engine": "17.12.0.002",
+  "remoteVersion": "20261210153412",
+  "migration": "supabase/migrations/20261210150938_leitura_factual_retomada_recebimento.sql",
+  "source": {
+    "query": "-- Leitura factual apenas. Não ativa configuração, não altera core aplicado,\n-- tabelas/ACLs anteriores, Auth ou domínio. Sem mint/renovação/atividade.\n-- Snapshot de leitura não reserva direito: o mutador revalida no seu commit.\ndo $preflight$ begin\n if current_user<>'postgres' or to_regprocedure('public.consultar_retomada_recebimento(uuid)') is not null\n  or to_regprocedure('recebimento_continuidade_privado.ler_retomada_recebimento(uuid)') is not null then\n  raise exception 'Owner/ausência da leitura de retomada não confirmado';end if;\n if exists(select 1 from(values('configuracao'),('operacoes'),('comandos'),('auditoria')) t(nome)\n  where not exists(select 1 from pg_catalog.pg_class c where c.oid=to_regclass('recebimento_continuidade_privado.'||t.nome) and c.relrowsecurity and c.relowner=(select oid from pg_catalog.pg_roles where rolname='postgres'))) then\n  raise exception 'Núcleo de continuidade ausente ou divergente';end if;\n if not exists(select 1 from pg_catalog.pg_proc p where p.oid=to_regprocedure('recebimento_continuidade_privado.ator_atual()')\n  and p.prosecdef and md5(replace(p.prosrc,chr(13),''))='6744a6d7f51f69f749f8f9e79062b520'\n  and pg_catalog.pg_get_userbyid(p.proowner)='postgres' and coalesce('search_path=\"\"'=any(p.proconfig),false))\n  or not has_schema_privilege('authenticated','recebimento_continuidade_privado','USAGE') then\n  raise exception 'Own bridge canônico não confirmado';end if;\nend $preflight$;\n\ncreate function recebimento_continuidade_privado.ler_retomada_recebimento(p_recebimento uuid) returns jsonb\nlanguage plpgsql volatile security definer set search_path='' set timezone='UTC' as $$\ndeclare a jsonb;instante timestamptz;permitido boolean:=false;\nbegin\n if p_recebimento is null then raise sqlstate 'PT400' using message='recebimento_invalido';end if;\n if not coalesce(public.is_matic_user(),false) then raise sqlstate 'PT403' using message='Acesso negado';end if;\n a:=recebimento_continuidade_privado.ator_atual();\n instante:=recebimento_continuidade_privado.agora();\n -- O bridge já travou o par próprio. A passagem do tempo ainda pode vencer\n -- exp/not_after antes da decisão; revalidar no mesmo instante, sem novo lock.\n if (auth.jwt()->>'exp')::numeric<=extract(epoch from instante) or not exists(\n  select 1 from auth.sessions s where s.id=(a->>'sessao')::uuid and s.user_id=(a->>'auth')::uuid and (s.not_after is null or s.not_after>instante)\n ) then raise sqlstate 'PT403' using message='sessao_nao_confirmada';end if;\n if not (a->>'habilitado')::boolean then return jsonb_build_object('recebimento_id',p_recebimento,'permitido',false);end if;\n -- Somente SELECT sobre domínio/contexto/origem. Não adicionar locks aqui.\n -- ator_atual mantém seu próprio contrato de locks/identidade/gates existentes.\n select exists(\n  select 1 from recebimento_continuidade_privado.operacoes o\n  join public.recebimentos r on r.id=o.recebimento_id and r.status='aberto'\n  join recebimento_continuidade_privado.comandos c on c.id=o.inicio_comando_id\n   and c.contexto_id=o.id and c.recebimento_id=o.recebimento_id and c.aceito_em=o.iniciado_em\n  join recebimento_continuidade_privado.auditoria aud on aud.contexto_id=o.id\n   and aud.comando_id=c.id and aud.acao='delta_aceito' and aud.criado_em=c.aceito_em\n  where o.recebimento_id=p_recebimento and o.ator_id=(a->>'ator')::uuid and o.auth_user_id=(a->>'auth')::uuid\n   and o.sessao_id=(a->>'sessao')::uuid and o.perfil_id=(a->>'perfil')::uuid\n   and o.etapa='conferencia_delta_normal' and o.epoch=(a->>'epoch')::bigint\n   and o.encerrado_em is null and o.revogado_em is null and o.iniciado_em<=instante\n   and o.timezone='America/Sao_Paulo' and o.data_brt=(o.iniciado_em at time zone 'America/Sao_Paulo')::date\n   and (o.iniciado_em at time zone 'America/Sao_Paulo')::time>=o.hora_inicio\n   and (o.iniciado_em at time zone 'America/Sao_Paulo')::time<o.hora_fim\n   and ((o.origem_tipo='perfil' and exists(select 1 from public.app_janelas_acesso_perfil w\n    where w.id=o.origem_id and w.perfil_id=o.perfil_id and w.ativo and w.timezone='America/Sao_Paulo'\n     and w.tipo=case extract(isodow from o.iniciado_em at time zone 'America/Sao_Paulo')::integer when 6 then 'sabado' when 7 then 'domingo' else 'seg_sex' end))\n    or(o.origem_tipo='ampliacao' and exists(select 1 from public.app_janelas_acesso_usuario w\n     where w.id=o.origem_id and w.usuario_id=o.ator_id and w.ativo and w.revogado_em is null and w.timezone='America/Sao_Paulo')))\n ) into permitido;\n return jsonb_build_object('recebimento_id',p_recebimento,'permitido',permitido);\nend$$;\n\ncreate function public.consultar_retomada_recebimento(p_recebimento uuid) returns jsonb\nlanguage sql volatile security invoker set search_path='' as $$\n select recebimento_continuidade_privado.ler_retomada_recebimento(p_recebimento)\n$$;\nrevoke all on function public.consultar_retomada_recebimento(uuid),recebimento_continuidade_privado.ler_retomada_recebimento(uuid) from public,anon,authenticated,service_role;\ngrant execute on function public.consultar_retomada_recebimento(uuid),recebimento_continuidade_privado.ler_retomada_recebimento(uuid) to authenticated;\n\ndo $poscheck$ begin\n if exists(select 1 from pg_catalog.pg_proc p where p.oid in('public.consultar_retomada_recebimento(uuid)'::regprocedure,'recebimento_continuidade_privado.ler_retomada_recebimento(uuid)'::regprocedure)\n  and(has_function_privilege('anon',p.oid,'EXECUTE') or has_function_privilege('service_role',p.oid,'EXECUTE') or not has_function_privilege('authenticated',p.oid,'EXECUTE'))) then\n  raise exception 'ACL efetiva da retomada divergente';end if;\nend $poscheck$;\n",
+    "sha256LF": "79913732e42487083bf0373638054a59b740ee9865fc7d8d0de062b4fa545188",
+    "rawSha256": "e6857e5d6a039ad687033d47ea881ddedeee9a83d1c6fa0f3e604b7ad989fb07",
+    "funcs": {
+      "recebimento_continuidade_privado.ler_retomada_recebimento": "57a7188286543a239075a69e431b3626",
+      "public.consultar_retomada_recebimento": "1a71fbeec4b65751a3d99995146e4145"
+    }
+  },
+  "after": {
+    "history": [
+      {
+        "name": "leitura_factual_retomada_recebimento",
+        "version": "20261210153412"
+      }
+    ],
+    "config": [
+      {
+        "id": true,
+        "epoch": 1,
+        "habilitado": false
+      }
+    ],
+    "functions": [
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+        "name": "public.consultar_retomada_recebimento",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "body_md5_lf": "1a71fbeec4b65751a3d99995146e4145",
+        "anon_execute": false,
+        "auth_execute": true,
+        "service_execute": false
+      },
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+        "name": "recebimento_continuidade_privado.ler_retomada_recebimento",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\"",
+          "TimeZone=UTC"
+        ],
+        "definer": true,
+        "body_md5_lf": "57a7188286543a239075a69e431b3626",
+        "anon_execute": false,
+        "auth_execute": true,
+        "service_execute": false
+      }
+    ]
+  },
+  "beforeOldBaseline": {
+    "base": {
+      "user": "postgres",
+      "engine": "170012",
+      "timezone": "UTC",
+      "isolation": "read committed",
+      "auth_grants": [
+        [
+          "anon",
+          "auth.sessions",
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          "anon",
+          "auth.users",
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          "authenticated",
+          "auth.sessions",
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          "authenticated",
+          "auth.users",
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          "postgres",
+          "auth.sessions",
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          "postgres",
+          "auth.users",
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          "service_role",
+          "auth.sessions",
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          "service_role",
+          "auth.users",
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          "supabase_auth_admin",
+          "auth.sessions",
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          "supabase_auth_admin",
+          "auth.users",
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "search_path": "\"\\$user\", public, extensions",
+      "domain_state": {
+        "itens": "d41d8cd98f00b204e9800998ecf8427e",
+        "volumes": "d41d8cd98f00b204e9800998ecf8427e",
+        "recebimentos": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "public_actor": {
+        "hash": "89b794c1e8867b66e24740074ced90cc",
+        "count": 4
+      },
+      "domain_counts": {
+        "nfe": 0,
+        "sku": 0,
+        "itens": 0,
+        "links": 0,
+        "volumes": 0,
+        "nfe_itens": 0,
+        "recebimentos": 0,
+        "janelas_perfil": 3,
+        "janelas_usuario": 0
+      },
+      "canonical_md5_lf": "8f1deb18dcc24b6876a6eee2f3a3df4b",
+      "legacy_functions": {
+        "auth.jwt()": {
+          "acl": "{=X/supabase_auth_admin,postgres=X/supabase_auth_admin,supabase_auth_admin=X/supabase_auth_admin,dashboard_user=X/supabase_auth_admin}",
+          "owner": "supabase_auth_admin",
+          "config": null,
+          "definer": false,
+          "body_md5_lf": "2db09c3fc855ba90e71d3ae28cfadae3",
+          "definition_md5_lf": "20054548ba2003f61a6bcb472175700b"
+        },
+        "auth.uid()": {
+          "acl": "{=X/supabase_auth_admin,supabase_auth_admin=X/supabase_auth_admin,dashboard_user=X/supabase_auth_admin}",
+          "owner": "supabase_auth_admin",
+          "config": null,
+          "definer": false,
+          "body_md5_lf": "cdef18c69c4f4cbbced2eaf81e628b49",
+          "definition_md5_lf": "ea3b41bf29e2ad573067939329aa088e"
+        },
+        "public.is_matic_user()": {
+          "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+          "owner": "postgres",
+          "config": [
+            "search_path=public, extensions, pg_temp"
+          ],
+          "definer": true,
+          "body_md5_lf": "bc2b3ac1249a75af5e0ebb08060741b3",
+          "definition_md5_lf": "6da45baae489164e8725907da65979b0"
+        },
+        "permissoes_privado.modos_homologacao(p_usuario uuid)": {
+          "acl": "{postgres=X/postgres,service_role=X/postgres}",
+          "owner": "postgres",
+          "config": [
+            "search_path=\"\""
+          ],
+          "definer": true,
+          "body_md5_lf": "e73fe4eacb00fa26d424da45aca77089",
+          "definition_md5_lf": "e7611957132cc4490e3808827a2870e6"
+        },
+        "public.consultar_contexto_permissoes(p_usuario uuid)": {
+          "acl": "{postgres=X/postgres,service_role=X/postgres}",
+          "owner": "postgres",
+          "config": [
+            "search_path=\"\""
+          ],
+          "definer": false,
+          "body_md5_lf": "1f8104ae91248b173803ac3c945f016e",
+          "definition_md5_lf": "c7b4d4ed35d29ac2ade9e21552bfb938"
+        },
+        "recebimento_autorizacao_privado.usuario_matic_nao_desativado()": {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "owner": "postgres",
+          "config": [
+            "search_path=\"\""
+          ],
+          "definer": true,
+          "body_md5_lf": "3393724549b1812182baec384d7540c5",
+          "definition_md5_lf": "ed732e2aa72285f4814ffb9c567956fc"
+        },
+        "recebimento_autorizacao_privado.usuario_nao_desativado(p_email text)": {
+          "acl": "{postgres=X/postgres,service_role=X/postgres}",
+          "owner": "postgres",
+          "config": [
+            "search_path=\"\""
+          ],
+          "definer": true,
+          "body_md5_lf": "6167c14690a5297d2c89bf8fb4dad298",
+          "definition_md5_lf": "55465c424ce6f962594ada135f48b3eb"
+        },
+        "public.consultar_ampliacoes_horario_usuario(p_ator uuid, p_usuario uuid)": {
+          "acl": "{postgres=X/postgres,service_role=X/postgres}",
+          "owner": "postgres",
+          "config": [
+            "search_path=\"\"",
+            "TimeZone=UTC"
+          ],
+          "definer": false,
+          "body_md5_lf": "a642420115e342459b97c897f0793190",
+          "definition_md5_lf": "2757e68681c7c076f42519e30d7cd159"
+        },
+        "public.salvar_recebimento_os(p_recebimento_id uuid, p_os_numero text, p_alteracao jsonb)": {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "owner": "postgres",
+          "config": [
+            "search_path=\"\""
+          ],
+          "definer": false,
+          "body_md5_lf": "ab0395fce6e3ef8aef5a8db3f8142fa0",
+          "definition_md5_lf": "6bf38b39e92bf3e3121373599aca9450"
+        },
+        "public.criar_recebimento_atomico(p_dados jsonb, p_nfe_ids uuid[], p_itens jsonb, p_operacao uuid)": {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "owner": "postgres",
+          "config": [
+            "search_path=\"\""
+          ],
+          "definer": false,
+          "body_md5_lf": "b6c644c02e347e61c767717ec5ea7070",
+          "definition_md5_lf": "a50dd1bcfff304c8bfeabb3775f60fd0"
+        },
+        "public.conferir_recebimento_item(p_recebimento_id uuid, p_item_id uuid, p_volume_numero integer, p_delta integer)": {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "owner": "postgres",
+          "config": [
+            "search_path=\"\""
+          ],
+          "definer": false,
+          "body_md5_lf": "8f1deb18dcc24b6876a6eee2f3a3df4b",
+          "definition_md5_lf": "283a55841aa56632bec5f6b519f34e72"
+        },
+        "public.operar_ampliacao_horario_usuario(p_ator uuid, p_usuario uuid, p_operacao text, p_janela uuid, p_dados jsonb, p_revisao_esperada text)": {
+          "acl": "{postgres=X/postgres,service_role=X/postgres}",
+          "owner": "postgres",
+          "config": [
+            "search_path=\"\"",
+            "TimeZone=UTC"
+          ],
+          "definer": false,
+          "body_md5_lf": "540c83a0759c984ff9e4ce3f9e927acb",
+          "definition_md5_lf": "83f5a7c03f2404236b1e49be496c915e"
+        },
+        "public.fechar_recebimento_com_pendencia(p_recebimento uuid, p_data_fim timestamp with time zone, p_duracao_segundos integer, p_correcao_manual boolean, p_manual_inicio timestamp with time zone, p_manual_fim timestamp with time zone, p_problema text)": {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "owner": "postgres",
+          "config": [
+            "search_path=\"\""
+          ],
+          "definer": false,
+          "body_md5_lf": "b93613a96f3b022542624ce6084b9cf7",
+          "definition_md5_lf": "d685b7a61629804881276db6b7c20928"
+        }
+      },
+      "legacy_structure": {
+        "auth.users": {
+          "acl": "{supabase_auth_admin=arwdDxtm/supabase_auth_admin,dashboard_user=arwdDxtm/supabase_auth_admin,postgres=ar*wdDxtm/supabase_auth_admin}",
+          "rls": true,
+          "owner": "supabase_auth_admin",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "19b31c7553ca1f2b790c1636843de52b",
+          "indexes_md5": "b5ed1b046bc04e5672664a26caba9c51",
+          "policies_md5": null,
+          "constraints_md5": "6d897987ac0ffb9bd0e402a4f07b9858",
+          "legacy_triggers_md5": null
+        },
+        "public.nfe": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "1df54b502d629f23b70f880868c725ea",
+          "indexes_md5": "b39846b3e7406f83063380b4b5938e40",
+          "policies_md5": "91d566e7a40f4ccc124ef69e6daa682e",
+          "constraints_md5": "194766fefabfb33071a5bf66c6478d6e",
+          "legacy_triggers_md5": null
+        },
+        "auth.sessions": {
+          "acl": "{postgres=ar*wdDxtm/supabase_auth_admin,supabase_auth_admin=arwdDxtm/supabase_auth_admin,dashboard_user=arwdDxtm/supabase_auth_admin}",
+          "rls": true,
+          "owner": "supabase_auth_admin",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "c96485670979ac698b179e6e48abb549",
+          "indexes_md5": "618b70dcefb15d948a205d2cbb27b8c2",
+          "policies_md5": null,
+          "constraints_md5": "9e2ce8c1565ab79f3c5280dd5350c209",
+          "legacy_triggers_md5": null
+        },
+        "public.matic_sku": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "546bc6d1135666d1f939da30a27096d3",
+          "indexes_md5": "add610e273d83207ae4b8408949681c5",
+          "policies_md5": "01006118a6be150641296fb2fc828368",
+          "constraints_md5": "722fc3044f177f53d8bbeb326c46f978",
+          "legacy_triggers_md5": null
+        },
+        "public.nfe_itens": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "470d1ef4f1852ba0c137685b6583c97a",
+          "indexes_md5": "e04934290747142fea2f3c50678ed12b",
+          "policies_md5": "4ced6935743ddf40f1c6d7d567377092",
+          "constraints_md5": "2c18835bf301cb6cc2c6b0b8e291fca2",
+          "legacy_triggers_md5": null
+        },
+        "public.app_modulos": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "e39278dd5932c7fc9562bd8d36bf80a0",
+          "indexes_md5": "8cee6bfa4444d7f56010cb1a6f564760",
+          "policies_md5": null,
+          "constraints_md5": "39b1cdfb141fa6aa75223991da7baaed",
+          "legacy_triggers_md5": "bf36bf282fb0c08cb552dc48c6c991f1"
+        },
+        "public.recebimentos": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "6df8ac33b6878ac511cfd60bf134d798",
+          "indexes_md5": "9767db711516c22a0ff73e720bcca2f4",
+          "policies_md5": "cf0b01f8942fada5196ced6cf0bb1dd2",
+          "constraints_md5": "bb30faec1cb0d03d263d12d42d3a4db0",
+          "legacy_triggers_md5": null
+        },
+        "public.recebimento_nfes": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "481eda040f900d2fba2a918c65a9ff91",
+          "indexes_md5": "2affdf48e8136d342a8adf727451c1b7",
+          "policies_md5": "5a35d1b1d4af2f4680a75bf20484c919",
+          "constraints_md5": "9291387f2cd75a7fd50d5c726647cac2",
+          "legacy_triggers_md5": null
+        },
+        "public.app_perfis_acesso": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "57b414211490fee60b7fab6735b9d138",
+          "indexes_md5": "e8e1d3fa788ee25672aeb6129ca05400",
+          "policies_md5": null,
+          "constraints_md5": "e4faf600208ae6959633056d967bd018",
+          "legacy_triggers_md5": "1b9171fb295c1db2a2f36842363800f3"
+        },
+        "public.recebimento_itens": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "d241937f2b7786b6d20bc04751520ca7",
+          "indexes_md5": "c156af87b72a7ff07bae786cb1a074f8",
+          "policies_md5": "e6a97467167df19cb0bb5ceee880a44a",
+          "constraints_md5": "fd22c249886084a6f49a3a8db6566164",
+          "legacy_triggers_md5": null
+        },
+        "public.app_usuarios_perfis": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "2aa2d06eda2a66276b67944ddb357e20",
+          "indexes_md5": "3a65f9553787055ae84ba685489b5981",
+          "policies_md5": null,
+          "constraints_md5": "3f822fc8bb9da6f99ed72c213e26d14c",
+          "legacy_triggers_md5": "93e8ab758ffc1b36d489e5747bdd1c38"
+        },
+        "public.usuarios_permitidos": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "e2a112781ac0c080a6f65f1f0f780745",
+          "indexes_md5": "ef2c8a5d5202d849d10e27de1723b38d",
+          "policies_md5": "ee3af4cb42117369f3d3c2fa3be2bc0d",
+          "constraints_md5": "a0c6fad2fe86970fac054c2ff1497c71",
+          "legacy_triggers_md5": "475cce37add252c007ff2702a3b085cd"
+        },
+        "public.app_permissoes_perfil": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "e7b962329a2a813c34a4bada07a95a3a",
+          "indexes_md5": "8cc116eb78254a68affc1cb68ed29e8a",
+          "policies_md5": null,
+          "constraints_md5": "6997267fe7e3a35155065ee449f7ebfe",
+          "legacy_triggers_md5": "ed0198edd0bd1d9eafb059f532d6d051"
+        },
+        "public.app_permissoes_usuario": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "0cdfa235d6641a9441486b10d80900d8",
+          "indexes_md5": "63bd4a4bfff597607875ad280e5dc3cb",
+          "policies_md5": null,
+          "constraints_md5": "b776f67e66b6d7e7c44f4412fb4bf379",
+          "legacy_triggers_md5": "be12391c3ab5ce168692fa8aff3c1011"
+        },
+        "public.recebimento_item_volumes": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "1d09240352cd39876fc07f31e1707dc5",
+          "indexes_md5": "7c5677d1bc1104c874fef35b0f5306c2",
+          "policies_md5": "6659d7acd86e9a378352a63b12062edd",
+          "constraints_md5": "2661397d48483a5ff257aeafa7f177da",
+          "legacy_triggers_md5": null
+        },
+        "public.app_janelas_acesso_perfil": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "bfa3d55b76050f09e60b9626c9ad5ae6",
+          "indexes_md5": "ef6475461e34e581da0d5f005a6105e9",
+          "policies_md5": null,
+          "constraints_md5": "2720a6323b422f98f414b56ad2fa6c36",
+          "legacy_triggers_md5": "22fdd1ac4e294b02860b22d82b56c85e"
+        },
+        "public.app_janelas_acesso_usuario": {
+          "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+          "rls": true,
+          "owner": "postgres",
+          "exists": true,
+          "forceRls": false,
+          "columns_md5": "4e3ea9f7b328aeac1953a4679de51b08",
+          "indexes_md5": "efc9866854f73c6caeae22aade220a15",
+          "policies_md5": null,
+          "constraints_md5": "34cd28037aaf6fedd21e1bc478cbcc08",
+          "legacy_triggers_md5": "2a2fe6036cee4c424923442e96160f6f"
+        }
+      },
+      "canonical_expected": true,
+      "sgi_function_metadata": {
+        "hash": "e14b07c72e589e9e20b529597043ddd5",
+        "count": 29
+      },
+      "migration_history_catalog": {
+        "columns": [
+          "version",
+          "statements",
+          "name",
+          "created_by",
+          "idempotency_key",
+          "rollback"
+        ],
+        "relation": "supabase_migrations.schema_migrations"
+      }
+    },
+    "fase": "post_off",
+    "config": [
+      {
+        "id": true,
+        "epoch": 1,
+        "habilitado": false
+      }
+    ],
+    "new_functions": [
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+        "oid": "26301",
+        "owner": "postgres",
+        "definer": false,
+        "body_md5": "7dd908dbc283279e22226fddc7430018",
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "prosecdef": false,
+        "signature": "public.conferir_delta_recebimento_com_continuidade(uuid,uuid,uuid,uuid,integer,integer)",
+        "actual_md5": "7dd908dbc283279e22226fddc7430018",
+        "actual_auth": true,
+        "anon_execute": false,
+        "auth_execute": true,
+        "service_execute": false
+      },
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+        "oid": "26300",
+        "owner": "postgres",
+        "definer": false,
+        "body_md5": "4cb699c6faef4089a03d4344167ee903",
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "prosecdef": false,
+        "signature": "public.consultar_comando_delta_recebimento(uuid,uuid,uuid,uuid,integer,integer)",
+        "actual_md5": "4cb699c6faef4089a03d4344167ee903",
+        "actual_auth": true,
+        "anon_execute": false,
+        "auth_execute": true,
+        "service_execute": false
+      },
+      {
+        "acl": "{postgres=X/postgres}",
+        "oid": "26281",
+        "owner": "postgres",
+        "definer": false,
+        "body_md5": "0f07466da6eaa28778c1857bfdde383d",
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "prosecdef": false,
+        "signature": "recebimento_continuidade_privado.agora()",
+        "actual_md5": "0f07466da6eaa28778c1857bfdde383d",
+        "actual_auth": false,
+        "anon_execute": false,
+        "auth_execute": false,
+        "service_execute": false
+      },
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+        "oid": "26286",
+        "owner": "postgres",
+        "definer": true,
+        "body_md5": "6744a6d7f51f69f749f8f9e79062b520",
+        "proconfig": [
+          "search_path=\"\"",
+          "TimeZone=UTC"
+        ],
+        "prosecdef": true,
+        "signature": "recebimento_continuidade_privado.ator_atual()",
+        "actual_md5": "6744a6d7f51f69f749f8f9e79062b520",
+        "actual_auth": true,
+        "anon_execute": false,
+        "auth_execute": true,
+        "service_execute": false
+      },
+      {
+        "acl": "{postgres=X/postgres}",
+        "oid": "26288",
+        "owner": "postgres",
+        "definer": true,
+        "body_md5": "c95e332dfd8b8fdc7af7f7d556132ffa",
+        "proconfig": [
+          "search_path=\"\"",
+          "TimeZone=UTC"
+        ],
+        "prosecdef": true,
+        "signature": "recebimento_continuidade_privado.capturar_delta()",
+        "actual_md5": "c95e332dfd8b8fdc7af7f7d556132ffa",
+        "actual_auth": false,
+        "anon_execute": false,
+        "auth_execute": false,
+        "service_execute": false
+      },
+      {
+        "acl": "{postgres=X/postgres}",
+        "oid": "26294",
+        "owner": "postgres",
+        "definer": true,
+        "body_md5": "8e03eef95cb940e80729bbdeae02851c",
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "prosecdef": true,
+        "signature": "recebimento_continuidade_privado.encerrar_operacoes()",
+        "actual_md5": "8e03eef95cb940e80729bbdeae02851c",
+        "actual_auth": false,
+        "anon_execute": false,
+        "auth_execute": false,
+        "service_execute": false
+      },
+      {
+        "acl": "{postgres=X/postgres}",
+        "oid": "26296",
+        "owner": "postgres",
+        "definer": false,
+        "body_md5": "56e5de12d76aad0d36c4597c35d6f2ff",
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "prosecdef": false,
+        "signature": "recebimento_continuidade_privado.impedir_mutacao_historico()",
+        "actual_md5": "56e5de12d76aad0d36c4597c35d6f2ff",
+        "actual_auth": false,
+        "anon_execute": false,
+        "auth_execute": false,
+        "service_execute": false
+      },
+      {
+        "acl": "{postgres=X/postgres}",
+        "oid": "26285",
+        "owner": "postgres",
+        "definer": true,
+        "body_md5": "07549b3f43fd1d6b5f493dfc6777d59d",
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "prosecdef": true,
+        "signature": "recebimento_continuidade_privado.item_normal(uuid,uuid)",
+        "actual_md5": "07549b3f43fd1d6b5f493dfc6777d59d",
+        "actual_auth": false,
+        "anon_execute": false,
+        "auth_execute": false,
+        "service_execute": false
+      },
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+        "oid": "26287",
+        "owner": "postgres",
+        "definer": true,
+        "body_md5": "c417248c93577fe6c5949e39244eeb50",
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "prosecdef": true,
+        "signature": "recebimento_continuidade_privado.ler_comando(uuid,uuid,uuid,uuid,integer,integer)",
+        "actual_md5": "c417248c93577fe6c5949e39244eeb50",
+        "actual_auth": true,
+        "anon_execute": false,
+        "auth_execute": true,
+        "service_execute": false
+      },
+      {
+        "acl": "{postgres=X/postgres}",
+        "oid": "26284",
+        "owner": "postgres",
+        "definer": false,
+        "body_md5": "c19490d5a308def8fa1b8cd61e9e7c4d",
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "prosecdef": false,
+        "signature": "recebimento_continuidade_privado.normalizar_codigo(text)",
+        "actual_md5": "c19490d5a308def8fa1b8cd61e9e7c4d",
+        "actual_auth": false,
+        "anon_execute": false,
+        "auth_execute": false,
+        "service_execute": false
+      },
+      {
+        "acl": "{postgres=X/postgres}",
+        "oid": "26282",
+        "owner": "postgres",
+        "definer": false,
+        "body_md5": "b84a458c842acda89525a9593167c36a",
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "prosecdef": false,
+        "signature": "recebimento_continuidade_privado.proteger_configuracao()",
+        "actual_md5": "b84a458c842acda89525a9593167c36a",
+        "actual_auth": false,
+        "anon_execute": false,
+        "auth_execute": false,
+        "service_execute": false
+      },
+      {
+        "acl": "{postgres=X/postgres}",
+        "oid": "26291",
+        "owner": "postgres",
+        "definer": true,
+        "body_md5": "49df985e4d451a25b5e6eab8a88448cf",
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "prosecdef": true,
+        "signature": "recebimento_continuidade_privado.validar_agregado()",
+        "actual_md5": "49df985e4d451a25b5e6eab8a88448cf",
+        "actual_auth": false,
+        "anon_execute": false,
+        "auth_execute": false,
+        "service_execute": false
+      }
+    ],
+    "private_counts": {
+      "comandos": 0,
+      "auditoria": 0,
+      "operacoes": 0,
+      "configuracao": 1
+    },
+    "private_tables": [
+      {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true,
+        "name": "auditoria",
+        "owner": "postgres",
+        "policies": 0,
+        "anon_grants": false,
+        "auth_grants": false,
+        "service_grants": false
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true,
+        "name": "comandos",
+        "owner": "postgres",
+        "policies": 0,
+        "anon_grants": false,
+        "auth_grants": false,
+        "service_grants": false
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true,
+        "name": "configuracao",
+        "owner": "postgres",
+        "policies": 0,
+        "anon_grants": false,
+        "auth_grants": false,
+        "service_grants": false
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true,
+        "name": "operacoes",
+        "owner": "postgres",
+        "policies": 0,
+        "anon_grants": false,
+        "auth_grants": false,
+        "service_grants": false
+      }
+    ],
+    "config_off_epoch1": true,
+    "domain_triggers_ok": true,
+    "private_tables_acl_ok": true,
+    "two_new_domain_triggers": [
+      {
+        "name": "recebimento_continuidade_capturar_delta",
+        "table": "recebimento_item_volumes",
+        "enabled": "O",
+        "definition_md5": "eb33d5c3836738c4785e7caa606be7a6"
+      },
+      {
+        "name": "recebimento_continuidade_encerrar_operacoes",
+        "table": "recebimentos",
+        "enabled": "O",
+        "definition_md5": "9f1785fa5f66d4cd48e41560e36939e4"
+      }
+    ],
+    "migration_history_target": 1,
+    "remote_version_configured": true,
+    "new_function_source_acl_ok": true
+  },
+  "oldBaselineIdenticalAfterDDLAndNegatives": true,
+  "newMetadataIdenticalAfterNegatives": true,
+  "negatives": [
+    {
+      "result": {
+        "turn_on": false,
+        "auth_fixture": false,
+        "private_after": [
+          0,
+          0,
+          0
+        ],
+        "negative_calls": [
+          {
+            "role": "anon",
+            "function": "public.consultar_retomada_recebimento",
+            "sqlstate": "42501"
+          },
+          {
+            "role": "anon",
+            "function": "recebimento_continuidade_privado.ler_retomada_recebimento",
+            "sqlstate": "42501"
+          },
+          {
+            "role": "authenticated",
+            "function": "public.consultar_retomada_recebimento",
+            "sqlstate": "PT403"
+          },
+          {
+            "role": "authenticated",
+            "function": "recebimento_continuidade_privado.ler_retomada_recebimento",
+            "sqlstate": "PT403"
+          }
+        ],
+        "positive_matic": "NOT_TESTED",
+        "private_before": [
+          0,
+          0,
+          0
+        ]
+      },
+      "guc_cleaned": true
+    }
+  ],
+  "queries": {
+    "newMetadata": "select (select jsonb_agg(jsonb_build_object('version',version,'name',name) order by version) from supabase_migrations.schema_migrations where name='leitura_factual_retomada_recebimento') history,\n(select jsonb_agg(to_jsonb(c)) from recebimento_continuidade_privado.configuracao c) config,\n(select jsonb_agg(jsonb_build_object('name',n.nspname||'.'||p.proname,'owner',pg_catalog.pg_get_userbyid(p.proowner),'definer',p.prosecdef,'config',p.proconfig,'body_md5_lf',md5(replace(p.prosrc,chr(13),'')),'acl',p.proacl::text,'auth_execute',has_function_privilege('authenticated',p.oid,'EXECUTE'),'anon_execute',has_function_privilege('anon',p.oid,'EXECUTE'),'service_execute',has_function_privilege('service_role',p.oid,'EXECUTE')) order by n.nspname,p.proname) from pg_catalog.pg_proc p join pg_catalog.pg_namespace n on n.oid=p.pronamespace where p.oid in('public.consultar_retomada_recebimento(uuid)'::regprocedure,'recebimento_continuidade_privado.ler_retomada_recebimento(uuid)'::regprocedure)) functions;",
+    "oldBaseline": "-- Fonte SQL SHA256=fbfa8618c0f2fbd811e5b2ce1c1f58ecaec110a8d87a222c6ffb6d40ef31214d; patch410 ainda nao aplicado remotamente.\n-- DEV SOMENTE. PREPARADO LOCALMENTE, NAO EXECUTADO PELO AGENTE.\n-- Após applyRoot mantendoOFF. Substituir 20261210144441 pelos14dígitos reais.\n-- Nome esperado no histórico: continuidade_delta_normal_recebimento. Se o apply\n-- tiver outro nome, Root deve usar O NOME REAL. Não inferir pelo arquivo local.\n-- Comparar base inteira com pré. Só dois triggers de domínio novos são esperados.\n-- Quatro tabelas técnicas novas: configuraçãoOFFepoch1, demais0; zero fixtures.\nwith\n nomes(nome) as(values ('auth.users'),('auth.sessions'),('public.usuarios_permitidos'),('public.app_perfis_acesso'),('public.app_usuarios_perfis'),('public.app_modulos'),('public.app_permissoes_usuario'),('public.app_permissoes_perfil'),('public.app_janelas_acesso_perfil'),('public.app_janelas_acesso_usuario'),('public.recebimentos'),('public.recebimento_itens'),('public.recebimento_item_volumes'),('public.nfe'),('public.nfe_itens'),('public.matic_sku'),('public.recebimento_nfes')),\n rels as(select n.nome,c.oid,c.relowner,c.relacl,c.relrowsecurity,c.relforcerowsecurity,c.relkind from nomes n left join pg_catalog.pg_class c on c.oid=to_regclass(n.nome)),\n colunas as(select r.nome,jsonb_agg(jsonb_build_array(a.attnum,a.attname,pg_catalog.format_type(a.atttypid,a.atttypmod),a.attnotnull,a.attidentity,a.attgenerated,md5(pg_catalog.pg_get_expr(d.adbin,d.adrelid))) order by a.attnum) valor from rels r join pg_catalog.pg_attribute a on a.attrelid=r.oid left join pg_catalog.pg_attrdef d on d.adrelid=a.attrelid and d.adnum=a.attnum where a.attnum>0 and not a.attisdropped and(r.nome not like 'auth.%' or a.attname in('id','email','user_id','not_after')) group by r.nome),\n constraints_meta as(select r.nome,jsonb_agg(jsonb_build_array(c.conname,c.contype,c.convalidated,c.condeferrable,md5(pg_catalog.pg_get_constraintdef(c.oid,true))) order by c.conname) valor from rels r join pg_catalog.pg_constraint c on c.conrelid=r.oid group by r.nome),\n indices as(select r.nome,jsonb_agg(jsonb_build_array(ic.relname,i.indisvalid,i.indisready,md5(pg_catalog.pg_get_indexdef(i.indexrelid))) order by ic.relname) valor from rels r join pg_catalog.pg_index i on i.indrelid=r.oid join pg_catalog.pg_class ic on ic.oid=i.indexrelid group by r.nome),\n policies as(select r.nome,jsonb_agg(jsonb_build_array(p.polname,p.polcmd::text,p.polroles::text,p.polpermissive,md5(pg_catalog.pg_get_expr(p.polqual,p.polrelid)),md5(pg_catalog.pg_get_expr(p.polwithcheck,p.polrelid))) order by p.polname) valor from rels r join pg_catalog.pg_policy p on p.polrelid=r.oid group by r.nome),\n triggers_legados as(select r.nome,jsonb_agg(jsonb_build_array(t.tgname,t.tgenabled::text,md5(pg_catalog.pg_get_triggerdef(t.oid,true)),t.tgfoid::text) order by t.tgname) valor from rels r join pg_catalog.pg_trigger t on t.tgrelid=r.oid where not t.tgisinternal and t.tgname not in('recebimento_continuidade_capturar_delta','recebimento_continuidade_encerrar_operacoes') group by r.nome),\n estrutura as(select r.nome,jsonb_build_object('exists',r.oid is not null,'owner',pg_catalog.pg_get_userbyid(r.relowner),'acl',r.relacl::text,'rls',r.relrowsecurity,'forceRls',r.relforcerowsecurity,'columns_md5',md5(c.valor::text),'constraints_md5',md5(k.valor::text),'indexes_md5',md5(i.valor::text),'policies_md5',md5(p.valor::text),'legacy_triggers_md5',md5(t.valor::text)) valor from rels r left join colunas c using(nome) left join constraints_meta k using(nome) left join indices i using(nome) left join policies p using(nome) left join triggers_legados t using(nome)),\n funcoes_legadas as(select pg_catalog.format('%I.%I(%s)',n.nspname,p.proname,pg_catalog.pg_get_function_identity_arguments(p.oid)) nome,jsonb_build_object('owner',pg_catalog.pg_get_userbyid(p.proowner),'definer',p.prosecdef,'config',p.proconfig,'acl',p.proacl::text,'body_md5_lf',md5(replace(p.prosrc,chr(13),'')),'definition_md5_lf',md5(replace(pg_catalog.pg_get_functiondef(p.oid),chr(13),''))) valor from pg_catalog.pg_proc p join pg_catalog.pg_namespace n on n.oid=p.pronamespace where\n  (n.nspname='public' and p.proname in('conferir_recebimento_item','consultar_contexto_permissoes','is_matic_user','salvar_recebimento_os','criar_recebimento_atomico','fechar_recebimento_com_pendencia','consultar_ampliacoes_horario_usuario','operar_ampliacao_horario_usuario'))\n  or(n.nspname='auth' and p.proname in('uid','jwt'))\n  or(n.nspname='recebimento_autorizacao_privado' and p.proname in('usuario_matic_nao_desativado','usuario_nao_desativado'))\n  or(n.nspname='permissoes_privado' and p.proname='modos_homologacao')),\n auth_grants as(select jsonb_agg(jsonb_build_array(r.rolname,t.nome,r.rolsuper,r.rolbypassrls,has_table_privilege(r.rolname,to_regclass(t.nome),'SELECT'),has_table_privilege(r.rolname,to_regclass(t.nome),'UPDATE'),has_table_privilege(r.rolname,to_regclass(t.nome),'INSERT'),has_table_privilege(r.rolname,to_regclass(t.nome),'DELETE')) order by r.rolname,t.nome) valor from pg_catalog.pg_roles r cross join(values('auth.users'),('auth.sessions'))t(nome) where r.rolname in('anon','authenticated','service_role','postgres','supabase_auth_admin')),\n sgi_catalogo as(select count(*) quantidade,md5(coalesce(string_agg(pg_catalog.format('%I.%I(%s)',n.nspname,p.proname,pg_catalog.pg_get_function_identity_arguments(p.oid))||'|'||md5(replace(p.prosrc,chr(13),''))||'|'||coalesce(p.proconfig::text,'')||'|'||coalesce(p.proacl::text,'')||'|'||p.proowner::text,E'\\n' order by n.nspname,p.proname,p.oid),'')) hash from pg_catalog.pg_proc p join pg_catalog.pg_namespace n on n.oid=p.pronamespace where p.prokind in('f','p') and(n.nspname in('sgi','sgi_privado') or(n.nspname='public' and left(p.proname,4)='sgi_'))),\n dominio as(select jsonb_build_object('recebimentos',(select count(*) from public.recebimentos),'itens',(select count(*) from public.recebimento_itens),'volumes',(select count(*) from public.recebimento_item_volumes),'nfe',(select count(*) from public.nfe),'nfe_itens',(select count(*) from public.nfe_itens),'sku',(select count(*) from public.matic_sku),'links',(select count(*) from public.recebimento_nfes),'janelas_perfil',(select count(*) from public.app_janelas_acesso_perfil),'janelas_usuario',(select count(*) from public.app_janelas_acesso_usuario)) valor),\n atores as(select count(*) quantidade,md5(coalesce(string_agg(jsonb_build_array(id,role,ativo,to_char(updated_at at time zone 'UTC','YYYY-MM-DD HH24:MI:SS.US'))::text,E'\\n' order by id),'')) hash from public.usuarios_permitidos),\n receb_estado as(select md5(coalesce(string_agg(jsonb_build_array(id,status,timer_rodando,timer_segundos_totais,to_char(timer_ultima_acao at time zone 'UTC','YYYY-MM-DD HH24:MI:SS.US'),to_char(ultima_atividade_conferencia at time zone 'UTC','YYYY-MM-DD HH24:MI:SS.US'),to_char(data_fim at time zone 'UTC','YYYY-MM-DD HH24:MI:SS.US'),tempo_correcao_manual,to_char(tempo_manual_inicio at time zone 'UTC','YYYY-MM-DD HH24:MI:SS.US'),to_char(tempo_manual_fim at time zone 'UTC','YYYY-MM-DD HH24:MI:SS.US'))::text,E'\\n' order by id),'')) hash from public.recebimentos),\n itens_estado as(select md5(coalesce(string_agg(jsonb_build_array(id,recebimento_id,nfe_item_id,volumes_por_item,volumes_previstos_total,volumes_recebidos_total,divergencia_tipo)::text,E'\\n' order by id),'')) hash from public.recebimento_itens),\n volumes_estado as(select md5(coalesce(string_agg(jsonb_build_array(id,recebimento_item_id,volume_numero,qtd_prevista,qtd_recebida)::text,E'\\n' order by id),'')) hash from public.recebimento_item_volumes),\n base as(select jsonb_build_object('engine',current_setting('server_version_num'),'timezone',current_setting('TimeZone'),'isolation',current_setting('transaction_isolation'),'search_path',current_setting('search_path'),'user',current_user,\n  'canonical_md5_lf',(select md5(replace(prosrc,chr(13),'')) from pg_catalog.pg_proc where oid=to_regprocedure('public.conferir_recebimento_item(uuid,uuid,integer,integer)')),\n  'canonical_expected',(select not prosecdef and md5(replace(prosrc,chr(13),''))='8f1deb18dcc24b6876a6eee2f3a3df4b' from pg_catalog.pg_proc where oid=to_regprocedure('public.conferir_recebimento_item(uuid,uuid,integer,integer)')),\n  'legacy_structure',(select jsonb_object_agg(nome,valor order by nome) from estrutura),'legacy_functions',(select jsonb_object_agg(nome,valor order by nome) from funcoes_legadas),'auth_grants',(select valor from auth_grants),'domain_counts',(select valor from dominio),'public_actor',(select jsonb_build_object('count',quantidade,'hash',hash) from atores),\n  'domain_state',jsonb_build_object('recebimentos',(select hash from receb_estado),'itens',(select hash from itens_estado),'volumes',(select hash from volumes_estado)),'sgi_function_metadata',(select jsonb_build_object('count',quantidade,'hash',hash) from sgi_catalogo),\n  'migration_history_catalog',jsonb_build_object('relation',to_regclass('supabase_migrations.schema_migrations')::text,'columns',(select jsonb_agg(attname order by attnum) from pg_catalog.pg_attribute where attrelid=to_regclass('supabase_migrations.schema_migrations') and attnum>0 and not attisdropped))) valor)\n,\n esperadas(signature,body_md5,definer,auth_execute) as(values ('recebimento_continuidade_privado.agora()','0f07466da6eaa28778c1857bfdde383d',false,false),\n('recebimento_continuidade_privado.proteger_configuracao()','b84a458c842acda89525a9593167c36a',false,false),\n('recebimento_continuidade_privado.normalizar_codigo(text)','c19490d5a308def8fa1b8cd61e9e7c4d',false,false),\n('recebimento_continuidade_privado.item_normal(uuid,uuid)','07549b3f43fd1d6b5f493dfc6777d59d',true,false),\n('recebimento_continuidade_privado.ator_atual()','6744a6d7f51f69f749f8f9e79062b520',true,true),\n('recebimento_continuidade_privado.ler_comando(uuid,uuid,uuid,uuid,integer,integer)','c417248c93577fe6c5949e39244eeb50',true,true),\n('recebimento_continuidade_privado.capturar_delta()','c95e332dfd8b8fdc7af7f7d556132ffa',true,false),\n('recebimento_continuidade_privado.validar_agregado()','49df985e4d451a25b5e6eab8a88448cf',true,false),\n('recebimento_continuidade_privado.encerrar_operacoes()','8e03eef95cb940e80729bbdeae02851c',true,false),\n('recebimento_continuidade_privado.impedir_mutacao_historico()','56e5de12d76aad0d36c4597c35d6f2ff',false,false),\n('public.consultar_comando_delta_recebimento(uuid,uuid,uuid,uuid,integer,integer)','4cb699c6faef4089a03d4344167ee903',false,true),\n('public.conferir_delta_recebimento_com_continuidade(uuid,uuid,uuid,uuid,integer,integer)','7dd908dbc283279e22226fddc7430018',false,true)),\n novas as(select e.*,p.oid,pg_catalog.pg_get_userbyid(p.proowner) owner,p.proconfig,p.prosecdef,p.proacl::text acl,md5(replace(p.prosrc,chr(13),'')) actual_md5,has_function_privilege('authenticated',p.oid,'EXECUTE') actual_auth,has_function_privilege('anon',p.oid,'EXECUTE') anon_execute,has_function_privilege('service_role',p.oid,'EXECUTE') service_execute from esperadas e left join pg_catalog.pg_proc p on p.oid=to_regprocedure(e.signature)),\n privadas as(select c.oid,c.relname,c.relrowsecurity,c.relacl::text acl,pg_catalog.pg_get_userbyid(c.relowner) owner from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid=c.relnamespace where n.nspname='recebimento_continuidade_privado' and c.relkind='r')\nselect jsonb_build_object('fase','post_off','base',(select valor from base),\n 'config',(select jsonb_agg(to_jsonb(c)) from recebimento_continuidade_privado.configuracao c),\n 'config_off_epoch1',(select count(*)=1 and bool_and(id and not habilitado and epoch=1) from recebimento_continuidade_privado.configuracao),\n 'private_counts',jsonb_build_object('configuracao',(select count(*) from recebimento_continuidade_privado.configuracao),'operacoes',(select count(*) from recebimento_continuidade_privado.operacoes),'comandos',(select count(*) from recebimento_continuidade_privado.comandos),'auditoria',(select count(*) from recebimento_continuidade_privado.auditoria)),\n 'new_functions',(select jsonb_agg(to_jsonb(n) order by signature) from novas n),\n 'new_function_source_acl_ok',(select count(*)=12 and bool_and(oid is not null and owner='postgres' and actual_md5=body_md5 and prosecdef=definer and actual_auth=auth_execute and not anon_execute and not service_execute and coalesce('search_path=\"\"'=any(proconfig),false)) from novas),\n 'private_tables',(select jsonb_agg(jsonb_build_object('name',relname,'owner',owner,'acl',acl,'rls',relrowsecurity,'auth_grants',has_table_privilege('authenticated',oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER'),'anon_grants',has_table_privilege('anon',oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER'),'service_grants',has_table_privilege('service_role',oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER'),'policies',(select count(*) from pg_catalog.pg_policy where polrelid=t.oid)) order by relname) from privadas t),\n 'private_tables_acl_ok',(select count(*)=4 and bool_and(owner='postgres' and relrowsecurity and not has_table_privilege('authenticated',oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') and not has_table_privilege('anon',oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') and not has_table_privilege('service_role',oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')) from privadas),\n 'two_new_domain_triggers',(select jsonb_agg(jsonb_build_object('name',tgname,'table',tgrelid::regclass::text,'enabled',tgenabled,'definition_md5',md5(pg_catalog.pg_get_triggerdef(oid,true))) order by tgname) from pg_catalog.pg_trigger where not tgisinternal and tgname in('recebimento_continuidade_capturar_delta','recebimento_continuidade_encerrar_operacoes')),\n 'domain_triggers_ok',(select count(*)=2 and bool_and((tgname='recebimento_continuidade_capturar_delta' and tgrelid='public.recebimento_item_volumes'::regclass) or(tgname='recebimento_continuidade_encerrar_operacoes' and tgrelid='public.recebimentos'::regclass)) from pg_catalog.pg_trigger where not tgisinternal and tgname in('recebimento_continuidade_capturar_delta','recebimento_continuidade_encerrar_operacoes')),\n 'remote_version_configured','20261210144441' ~ '^[0-9]{14}$',\n 'migration_history_target',(select count(*) from supabase_migrations.schema_migrations where version='20261210144441' and name='continuidade_delta_normal_recebimento')\n) verificacao;\n",
+    "negatives": "begin;\nset local TimeZone='UTC';\nselect set_config('request.jwt.claim','',true),set_config('request.jwt.claims','',true),set_config('request.jwt.claim.sub','',true),set_config('request.jwt.claim.email','',true),set_config('request.jwt.claim.role','',true);\ndo $negative$ declare papel text;fn text;codigo text;esperado text;resultados jsonb:='[]'::jsonb;antes bigint[];depois bigint[];\nbegin\n if current_user<>'postgres' or not exists(select 1 from recebimento_continuidade_privado.configuracao where id and not habilitado and epoch=1) then raise exception 'Destino/configOFF não confirmado';end if;\n select array[(select count(*) from recebimento_continuidade_privado.operacoes),(select count(*) from recebimento_continuidade_privado.comandos),(select count(*) from recebimento_continuidade_privado.auditoria)] into antes;\n if antes<>array[0,0,0]::bigint[] then raise exception 'História não vazia; não ajustar';end if;\n foreach papel in array array['anon','authenticated'] loop\n  foreach fn in array array['public.consultar_retomada_recebimento','recebimento_continuidade_privado.ler_retomada_recebimento'] loop\n   execute format('set local role %I',papel);\n   begin execute format('select %s($1)',fn) using '00000000-0000-4000-8000-0000000000b1'::uuid;codigo:='SUCESSO_INDEVIDO';\n   exception when others then codigo:=sqlstate;end;\n   execute 'reset role';esperado:=case papel when 'anon' then '42501' else 'PT403' end;\n   if codigo<>esperado then raise exception 'Negativo divergente%/%:%',papel,fn,codigo;end if;\n   resultados:=resultados||jsonb_build_array(jsonb_build_object('role',papel,'function',fn,'sqlstate',codigo));\n  end loop;\n end loop;\n select array[(select count(*) from recebimento_continuidade_privado.operacoes),(select count(*) from recebimento_continuidade_privado.comandos),(select count(*) from recebimento_continuidade_privado.auditoria)] into depois;\n if antes is distinct from depois then raise exception 'História mudou';end if;\n perform set_config('recebimento_continuidade.qa_retomada_resultado',jsonb_build_object('negative_calls',resultados,'private_before',antes,'private_after',depois,'turn_on',false,'auth_fixture',false,'positive_matic','NOT_TESTED')::text,false);\nend $negative$;\ncommit;\nwith captured as materialized(select current_setting('recebimento_continuidade.qa_retomada_resultado',true)::jsonb result),cleaned as materialized(select set_config('recebimento_continuidade.qa_retomada_resultado','',false) cleaned from captured)\nselect captured.result,cleaned.cleaned='' guc_cleaned from captured cross join cleaned;"
+  },
+  "peer": {
+    "agent": "comercial_datas",
+    "findings": 0,
+    "origin": "20689fc99dd543435c196bd948d447754c09319a",
+    "rootReadMigration": true
+  },
+  "effects": {
+    "configEnabled": false,
+    "epoch": 1,
+    "authIdentitiesCreated": 0,
+    "commercialFixtures": 0,
+    "productionChanges": 0
+  },
+  "rollback": "Keep core OFF and environment flags disabled; leave additive reader unused with prior app. No history cleanup, data restore or applied-migration edit.",
+  "limits": [
+    "Local93SQL PG17.5 use fixture Auth/clock/whitelist; native17.12 is metadata/ACL and four negatives only.",
+    "One public RPC and one private helper each tested with anon/authenticated-without-claims; not two public RPCs.",
+    "Positive legitimate Matic/Auth continuation and native contention are not tested.",
+    "No cron/middleware/session preservation enabled; read snapshot does not reserve a future write right."
+  ]
+}

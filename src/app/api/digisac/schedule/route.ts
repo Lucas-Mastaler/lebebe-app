@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { fetchDigisac } from '@/lib/digisac/clienteDigisac';
 import { requireModuleAccess } from '@/lib/auth/module-access';
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor';
 import { checkRateLimit } from '@/lib/ratelimit';
 
 const ALLOWED_SERVICE_IDS = new Set(['4af28025-c210-4336-a560-785d2fb8a778']);
@@ -44,6 +45,8 @@ export async function GET(request: NextRequest) {
     try {
         const access = await requireModuleAccess('horarios_agendamentos');
         if (!access.ok) return access.response;
+        const negada = await exigirCapacidade(access, 'horarios_agendamentos.visualizar');
+        if (negada) return negada;
 
         // Rate Limit Check
         const { success } = await checkRateLimit(request);

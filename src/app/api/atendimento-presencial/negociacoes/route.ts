@@ -1,3 +1,5 @@
+import type { ChavePermissao } from '@/lib/auth/permissoes-app'
+import { criarMigracaoServidor, exigirCapacidade, gatesConsulta } from '@/lib/auth/permissoes/migracao-servidor'
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/service'
 import { requireAtendimentoPresencialHistoricoAccess } from '@/lib/atendimento-presencial/api-auth'
@@ -59,31 +61,45 @@ export async function GET(request: Request) {
   }
   if (resumoDaOrigem && data?.negociacoes?.length) data.negociacoes = data.negociacoes.map((linha: { origem_id: string }) => ({...linha, ...resumoDaOrigem}))
   const mutacao = await autorizarMutacao()
-  const ficha = await requireAtendimentoPresencialFichaAccess()
+  const ficha = await requireAtendimentoPresencialFichaAccess('atendimento_presencial.negociacoes_operar')
   return NextResponse.json({ ok: true, ...data, unidades, podeGerir: mutacao.ok, podeCriarRetorno: ficha.ok }, { headers: { 'Cache-Control': 'private, no-store' } })
 }
 
-async function autorizarMutacao() {
+async function autorizarMutacao(capacidade: ChavePermissao | null = 'atendimento_presencial.negociacoes_corrigir', anterior?: Extract<Awaited<ReturnType<typeof requireModuleAccess>>, { ok: true }>) {
+  let migracao: ReturnType<typeof criarMigracaoServidor> | undefined
   for (const chave of ['atendimento_presencial_ficha', 'atendimento_presencial_registros'] as const) {
-    const auth = await requireModuleAccess(chave)
+    const auth = anterior?.moduleKey === chave ? anterior : await requireModuleAccess(chave, anterior)
     if (!auth.ok) {
       if (auth.response.status === 401 || auth.response.status >= 500) return auth
       continue
     }
     const janela = await checkAccessWindowForUser({ usuarioId: auth.allowedUser.id, role: auth.allowedUser.role as 'user' | 'superadmin' })
     if (!janela.ok) return { ok: false as const, response: erro('Fora da janela de acesso.', 403) }
+    if (capacidade) {
+      migracao ??= criarMigracaoServidor(auth)
+      const negado = await migracao.exigir(capacidade, gatesConsulta(true), { modulo: chave, rota: chave === 'atendimento_presencial_ficha' ? '/atendimento-presencial/prancheta' : '/atendimento-presencial/registros' })
+      if (negado) {
+        if (negado.status !== 403) return { ok: false as const, response: negado }
+        continue
+      }
+    }
     return auth
   }
   return { ok: false as const, response: erro('Sem permissão para atualizar negociações.', 403) }
 }
 
 export async function POST(request: Request) {
-  const auth = await autorizarMutacao()
+  let auth = await autorizarMutacao(null)
   if (!auth.ok) return auth.response
   let valor: unknown
   try { valor = await request.json() } catch { return erro('Pedido inválido.', 400) }
   if (!valor || typeof valor !== 'object' || Array.isArray(valor)) return erro('Pedido inválido.', 400)
   const p = valor as Record<string, unknown>
+  if (p.acao !== 'retorno' && p.acao !== 'digital_integral') {
+    const aprovado = await autorizarMutacao('atendimento_presencial.negociacoes_corrigir', auth)
+    if (!aprovado.ok) return aprovado.response
+    auth = aprovado
+  }
   if (!isUuid(p.origemId) || !isUuid(p.operacaoId)) return erro('Identifique a negociação e a operação.', 422)
   const supabase = createServiceClient()
   let rpc: string
@@ -107,7 +123,7 @@ export async function POST(request: Request) {
     rpc = 'atendimento_presencial_negociacao_associar_atendimento'
     args = { p_origem: p.origemId, p_atendimento: p.atendimentoId, p_executor: auth.allowedUser.id, p_operacao: p.operacaoId, p_version: p.version }
   } else if (p.acao === 'retorno' || p.acao === 'digital_integral') {
-    const fichaAccess = await requireAtendimentoPresencialFichaAccess()
+    const fichaAccess = await requireAtendimentoPresencialFichaAccess('atendimento_presencial.negociacoes_operar')
     if (!fichaAccess.ok) return fichaAccess.response
     if (!isUuid(p.unidadeId) || typeof p.consultora !== 'string' || !normalizarNomeConsultora(p.consultora)) return erro('Confirme a filial e a consultora do retorno.', 422)
     const resultados = await Promise.all([
@@ -117,6 +133,10 @@ export async function POST(request: Request) {
       supabase.from('atendimento_presencial_produtos_interesse').select('*').eq('atendimento_id', p.origemId).order('ordem'),
     ])
     if (resultados.some(r => r.error)) return erro('Não foi possível preparar o retorno.', 503)
+    if (resultados[1].data?.length) {
+      const criancasNegadas = await exigirCapacidade(fichaAccess, 'atendimento_presencial.criancas_gerenciar', gatesConsulta(true), { modulo: 'atendimento_presencial_ficha', rota: '/atendimento-presencial/prancheta' })
+      if (criancasNegadas) return criancasNegadas
+    }
     if (!resultados[0].data) return erro('Atendimento de origem não encontrado.', 404)
     const atendimento = serializarAtendimentoPresencial(resultados[0].data as AtendimentoPresencialRow)
     if (atendimento.resultadoAtendimento !== 'negociacao') return erro('Selecione um atendimento em negociação.', 422)

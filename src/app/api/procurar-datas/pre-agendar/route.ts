@@ -12,7 +12,7 @@ export async function POST(request: NextRequest) {
   console.log('[PROCURAR_DATAS][pre-agendar] inicio')
 
   try {
-    const acesso = await validarAcessoProcurarDatas()
+    const acesso = await validarAcessoProcurarDatas('procurar_datas.pre_agendar')
     if (acesso.response) return acesso.response
 
     const body = (await request.json()) as {

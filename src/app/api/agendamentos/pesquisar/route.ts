@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { buscarAgendamentosFormatados } from '@/lib/digisac/agendamentos';
 import { requireAuthenticatedUser } from '@/lib/auth/api-auth';
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor';
 import { TABLE_PAGE_SIZE, clampPageSize } from '@/lib/design-system/pagination';
 
 export async function POST(request: NextRequest) {
@@ -11,6 +12,8 @@ export async function POST(request: NextRequest) {
         });
 
         if (!auth.ok) return auth.response;
+        const negada = await exigirCapacidade(auth, 'agendamentos.visualizar');
+        if (negada) return negada;
 
         const body = await request.json();
         const {

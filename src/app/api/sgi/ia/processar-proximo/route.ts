@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createServiceClient } from '@/lib/supabase/service'
-import { validateComercialUser } from '@/lib/auth/sgi-auth'
+import { validarAcessoComercial } from '@/lib/inteligencia-comercial/acesso'
 import { montarTranscriptChamado } from '@/lib/ia/transcript'
 import { extrairTrechosFatuais } from '@/lib/ia/extrair-trechos-fatuais'
 import { analisarChamadoIA, analisarConsolidadoIA } from '@/lib/ia/deepseek-client'
@@ -22,10 +22,8 @@ export const runtime = 'nodejs'
 export const maxDuration = 60
 
 export async function POST(request: NextRequest) {
-  const auth = await validateComercialUser()
-  if (!auth.authorized) {
-    return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
-  }
+  const acesso = await validarAcessoComercial('inteligencia_comercial.ia_executar')
+  if (!acesso.ok) return acesso.response
 
   let body: { jobId?: string }
   try {

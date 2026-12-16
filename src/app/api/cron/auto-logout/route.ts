@@ -1,10 +1,13 @@
 import { createClient } from '@supabase/supabase-js'
 import { NextRequest, NextResponse } from 'next/server'
+import { processarCron19hDev } from '@/lib/auth/cron-19h-dev'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
 
 export async function GET(request: NextRequest) {
+  const piloto = await processarCron19hDev(request)
+  if (piloto) return piloto
   const horarioInicioUTC = new Date().toISOString()
   const horarioInicioBRT = new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })
   console.log(`[AUTO-LOGOUT] ========================================`)
@@ -57,7 +60,8 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ 
         success: true, 
         message: 'Nenhum usuário para desconectar',
-        disconnected: 0 
+        disconnected: 0,
+        revocationConfirmed: false,
       })
     }
 
@@ -96,7 +100,8 @@ export async function GET(request: NextRequest) {
 
         console.log(`[AUTO-LOGOUT] → Usuário ${usuario.email} encontrado (ID: ${authUser.id})`)
 
-        // Ban temporário de 1s invalida TODAS as sessões/refresh tokens do usuário
+        // Protocolo legado de ban/unban. Não comprova revogação de sessões:
+        // o ensaio Auth DEV confirmou sessões mantidas após essa sequência.
         const { error: banError } = await supabaseAdmin.auth.admin.updateUserById(authUser.id, {
           ban_duration: '1s'
         })
@@ -113,12 +118,12 @@ export async function GET(request: NextRequest) {
         })
 
         if (unbanError) {
-          console.error(`[AUTO-LOGOUT] ⚠️ Erro ao desbanir ${usuario.email} (sessão invalidada, mas ban pode persistir):`, unbanError.message)
+          console.error(`[AUTO-LOGOUT] ⚠️ Erro ao desbanir ${usuario.email} (revogação não confirmada; ban pode persistir):`, unbanError.message)
           errors.push({ email: usuario.email, error: `unban: ${unbanError.message}` })
-          // NÃO damos continue aqui - o logout já aconteceu, só o unban falhou
+          // Preservar a sequência legada; ban/unban não confirma logout.
         }
 
-        console.log(`[AUTO-LOGOUT] ✓ Sessão invalidada para ${usuario.email} (ban/unban)`)
+        console.log(`[AUTO-LOGOUT] Ban/unban executados para ${usuario.email}; revogação não confirmada`)
         sessionsDisconnected++
 
         const { error: upsertError } = await supabaseAdmin
@@ -170,7 +175,7 @@ export async function GET(request: NextRequest) {
       }
     }
 
-    const summary = `[AUTO-LOGOUT] 19h BRT: desconectando ${sessionsDisconnected} sessões (exceto superadmin)`
+    const summary = `[AUTO-LOGOUT] 19h BRT: protocolo legado executado em ${sessionsDisconnected} contas; revogação não confirmada (exceto superadmin)`
     console.log(summary)
 
     if (errors.length > 0) {
@@ -181,6 +186,8 @@ export async function GET(request: NextRequest) {
       success: true,
       message: summary,
       disconnected: sessionsDisconnected,
+      banUnbanProcessed: sessionsDisconnected,
+      revocationConfirmed: false,
       totalUsuarios: usuariosPermitidos.length,
       errors: errors.length > 0 ? errors : undefined,
       timestamp: agora,

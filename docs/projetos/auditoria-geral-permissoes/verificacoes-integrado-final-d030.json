@@ -1,0 +1,111 @@
+{
+  "rodada": "D-030",
+  "runtimeSource": "f5b46884a94523b16b560737cdfb4f708335e12b",
+  "integratedSource": "4e8b103312608ba42f10874fd94cc00b82632971",
+  "applicationAndSqlUnchangedAfterRuntimeSource": true,
+  "laterChanges": [
+    "Remocao de duas constantes sem uso em reprodutor nativo",
+    "Assercao do guard alinhada ao quarto argumento opcional undefined",
+    "Merge da main b51e62626 preservando os dois conjuntos de testes do cron"
+  ],
+  "generalExecution": {
+    "command": "npm run test:safe -- --maxWorkers=1 --reporter=default --reporter=json --outputFile=.env.d030-geral.json",
+    "engine": "PG17.5 PGlite",
+    "files": 444,
+    "passed": 7816,
+    "failed": 1,
+    "skipped": 8,
+    "durationSeconds": 1083.64,
+    "rawReportPreserved": true,
+    "failure": {
+      "file": "src/lib/recebimento/permissoes-rotas.test.ts",
+      "cause": "Assercao esperava3args; adapter SKU novo passa4args, sendo o leitor undefined com piloto OFF. Resposta403 e ausencia de banco/provedores estavam corretas.",
+      "fix": "Expectativa exata inclui undefined, sem remover qualquer verificacao de whitelist/capacidade/negacao/efeitos.",
+      "directedRerun": {
+        "passed": 26,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "publishedTestsIntegration": {
+    "newFile": "src/app/api/cron/auto-logout/route-secret.test.ts",
+    "newUniqueTests": 13,
+    "directedWithDevCron": {
+      "passed": 48,
+      "failed": 0,
+      "files": 3
+    },
+    "note": "Preserva13testes da release e35do piloto. DTO legado da branch inclui revocationConfirmed:false; mock explicito do piloto OFF."
+  },
+  "consolidated": {
+    "passed": 7830,
+    "failed": 0,
+    "skipped": 8,
+    "files": 445,
+    "derivation": "7816geral+1contrato corrigido revalidado+13novos unicos da release; nao somar as suites dirigidas sobrepostas.",
+    "singleFullRunAfterTestOnlyChanges": false,
+    "reason": "Nenhuma mudanca no codigo da aplicacao, SQL, config ou dependencias; tres alteracoes posteriores sao de testes/reprodutor. Bateria integral nao repetida desnecessariamente."
+  },
+  "node": {
+    "command": "node --test --test-concurrency=2 scripts/dev-safety/*.test.mjs scripts/permissoes/*.test.mjs",
+    "passed": 809,
+    "failed": 0,
+    "skipped": 0,
+    "suites": 7,
+    "durationMs": 173319.8712,
+    "separateFromVitest": true
+  },
+  "typescript": {
+    "exit": 0,
+    "command": "npm run typecheck:safe",
+    "finalAfterContractFix": true,
+    "postMainMerge": true,
+    "postMergeLog": ".env.d030-typecheck-postmerge.log"
+  },
+  "lint": {
+    "exit": 0,
+    "errors": 0,
+    "baselineWarnings": 59,
+    "command": "npm run lint:safe -- --format=json --output-file=.env.d030-lint-final.json",
+    "postMainMerge": true,
+    "postMergeLog": ".env.d030-lint-postmerge.json"
+  },
+  "build": {
+    "exit": 0,
+    "engine": "Next16.5.1 Turbopack",
+    "command": "npm run build:safe",
+    "productionBuildWithDevIsolatedConfig": true,
+    "publishedPrebuilt": false
+  },
+  "knownSkips": [
+    "6casos consulta-datas-mere",
+    "Drive XML real opt-in",
+    "DFE Redis real opt-in"
+  ],
+  "nativeTests": "Ensaios PG17.12 em evidencias de cada tarefa, Auth/whitelist/clock fixtures. Nao somar com Vitest/Node e nao chamar Auth remoto.",
+  "realDevAuth": "verificacoes-homologacao-final-dev-d030.json",
+  "humanAcceptance": false,
+  "productionFunctionalPilotEnabled": false,
+  "rawArtifactsSha256": {
+    ".env.d030-geral.json": "e14c6f62d872a569e8a96df21b88e04d7fd47dba96eefad770014936210c11ee",
+    ".env.d030-node-final.log": "10210acc1efca9041c100a89f5318838f6b0c7087ef97a1216341b4a1d3e6371",
+    ".env.d030-guard-contract.log": "c36d8ee7e2d211fa65b160ab74d9676b8318480fc3c0bd264192a6fd260fbd61",
+    ".env.d030-cron-merge.log": "2a076177eadfc77116e9c626710ce86a83a8774ba189d2d8d9a14f6f724d8146",
+    ".env.d030-build.log": "21b9cfc5570a0b563f4edb9830486ee09e40e58c243814602361b5c807f2523a"
+  },
+  "runtimeDiffCheck": {
+    "onlyTheseNonRuntimeFilesChanged": [
+      "scripts/permissoes/ensaiar-catalogo-detalhe-nativo.mjs",
+      "src/app/api/cron/auto-logout/route-secret.test.ts",
+      "src/lib/recebimento/permissoes-rotas.test.ts"
+    ],
+    "applicationSqlConfigDependencyDiffEmpty": true
+  },
+  "finalPeerReview": {
+    "scope": "Harness e evidencias finais, R03 independente",
+    "materialFindings": 1,
+    "fixed": "Redacao sem segredo valido substituida por sem chamada com segredo valido",
+    "remaining": 0
+  }
+}

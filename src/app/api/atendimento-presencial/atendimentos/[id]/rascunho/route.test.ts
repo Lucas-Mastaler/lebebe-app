@@ -1,10 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { NextResponse } from 'next/server'
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor'
 import { PATCH } from './route'
 import { createServiceClient } from '@/lib/supabase/service'
 import { requireModuleAccess } from '@/lib/auth/module-access'
 import { checkAccessWindowForUser } from '@/lib/auth/access-window'
 import { migrarFichaDadosRascunho } from '@/lib/atendimento-presencial/ficha-schema'
 
+vi.mock('@/lib/auth/permissoes/migracao-servidor', async importOriginal => ({ ...await importOriginal<typeof import('@/lib/auth/permissoes/migracao-servidor')>(), exigirCapacidade: vi.fn(async () => null) }))
 vi.mock('@/lib/supabase/service', () => ({
   createServiceClient: vi.fn(),
 }))
@@ -104,6 +107,7 @@ describe('api rascunho por id', () => {
   })
   beforeEach(() => {
     vi.clearAllMocks()
+    vi.mocked(exigirCapacidade).mockResolvedValue(null)
     vi.mocked(requireModuleAccess).mockResolvedValue({
       ok: true,
       user: {} as never,
@@ -126,6 +130,32 @@ describe('api rascunho por id', () => {
       agoraLocal: '15/07/2026 10:00:00 BRT',
       janelaAplicada: null,
     })
+  })
+
+  it('não cadastra/vincula criança pelo autosave quando a capacidade está negada', async () => {
+    vi.mocked(exigirCapacidade).mockImplementation(async (_auth, chave) => chave === 'atendimento_presencial.criancas_gerenciar' ? NextResponse.json({ ok: false, message: 'Negado' }, { status: 403 }) : null)
+    const from = mockSupabase({
+      app_usuarios_perfis: [{ data: { app_perfis_acesso: { chave: 'consultora', ativo: true } }, error: null }],
+      app_usuarios_unidades: [{ data: [{ app_unidades: { id: unidadeId, ativo: true } }], error: null }],
+      atendimento_presencial_atendimentos: [{ data: rascunhoRow, error: null }],
+    })
+    const response = await PATCH(new Request('http://local', { method: 'PATCH', body: JSON.stringify({ version: 2, dadosRascunho: { criancas: [{ id: 'crianca-teste', situacao: 'gestacao', nome: 'Sintética', sexo: 'menina', dataPrevistaNascimento: '2027-02-15' }] } }) }), { params: Promise.resolve({ id: rascunhoId }) })
+    expect(response.status).toBe(403)
+    expect(from.mock.calls.filter(([table]) => table === 'atendimento_presencial_atendimentos')).toHaveLength(1)
+  })
+
+  it('nega duplicação de IDs que tenta substituir um vínculo mantendo a quantidade', async () => {
+    vi.mocked(exigirCapacidade).mockImplementation(async (_auth, chave) => chave === 'atendimento_presencial.criancas_gerenciar' ? NextResponse.json({ ok: false, message: 'Negado' }, { status: 403 }) : null)
+    const a = { id: 'a', situacao: 'gestacao', nome: 'Sintética A', sexo: 'menina', dataPrevistaNascimento: '2027-02-15' }
+    const b = { ...a, id: 'b', nome: 'Sintética B' }
+    const from = mockSupabase({
+      app_usuarios_perfis: [{ data: { app_perfis_acesso: { chave: 'consultora', ativo: true } }, error: null }],
+      app_usuarios_unidades: [{ data: [{ app_unidades: { id: unidadeId, ativo: true } }], error: null }],
+      atendimento_presencial_atendimentos: [{ data: { ...rascunhoRow, dados_rascunho: { criancas: [a, b] } }, error: null }],
+    })
+    const response = await PATCH(new Request('http://local', { method: 'PATCH', body: JSON.stringify({ version: 2, dadosRascunho: { criancas: [a, a] } }) }), { params: Promise.resolve({ id: rascunhoId }) })
+    expect(response.status).toBe(403)
+    expect(from.mock.calls.filter(([table]) => table === 'atendimento_presencial_atendimentos')).toHaveLength(1)
   })
 
   it('retorna 409 quando update condicional por version nao encontra linha', async () => {

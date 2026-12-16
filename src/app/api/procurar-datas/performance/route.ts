@@ -3,6 +3,7 @@ import { requireAuthenticatedUser } from '@/lib/auth/api-auth';
 import { requireModuleAccess } from '@/lib/auth/module-access';
 import { createServiceClient } from '@/lib/supabase/service';
 import { lerConsultaCompleta } from '@/lib/supabase/ler-consulta-completa';
+import { exigirCapacidade } from '@/lib/auth/permissoes/migracao-servidor';
 import { normalizarListaBairros } from '@/lib/procurar-datas/normalizar-bairro';
 import type { PerformanceResponse, FiltrosPerformance } from '@/types/procurar-datas-performance';
 
@@ -37,6 +38,8 @@ export async function POST(request: NextRequest) {
 
     const moduleAccess = await requireModuleAccess('procurar_datas_performance');
     if (!moduleAccess.ok) return moduleAccess.response;
+    const negada = await exigirCapacidade(auth, 'procurar_datas_performance.visualizar');
+    if (negada) return negada;
 
     const body = await request.json();
     const filtros: FiltrosPerformance = {

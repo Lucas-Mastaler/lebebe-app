@@ -1,7 +1,9 @@
+import { editorDevHabilitado } from '@/lib/auth/permissoes/editor-ambiente'
 import { redirect } from 'next/navigation'
 import SuperAdminPageClient from './PageClient'
 import { requireAuthenticatedUser } from '@/lib/auth/api-auth'
 import { checkModuleAccess } from '@/lib/auth/module-access'
+import { listarAlvosAmpliacoesParaUI } from '@/lib/superadmin/ampliacoes-horario-escopo'
 
 const VALID_TABS = ['usuarios', 'perfis', 'auditoria'] as const
 type SuperAdminTab = (typeof VALID_TABS)[number]
@@ -51,5 +53,6 @@ export default async function SuperAdminPage({ searchParams }: { searchParams: S
     }
   }
 
-  return <SuperAdminPageClient initialTab={requestedTab} acessoTotal={isSuperadmin} />
+  const alvosAmpliacoes = isSuperadmin ? await listarAlvosAmpliacoesParaUI() : []
+  return <SuperAdminPageClient initialTab={requestedTab} acessoTotal={isSuperadmin} editorCapacidadesDev={editorDevHabilitado()} alvosAmpliacoes={alvosAmpliacoes} />
 }

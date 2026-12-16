@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server'
 import { headers } from 'next/headers'
 import { requireAuthenticatedUser } from '@/lib/auth/api-auth'
 import { requireSuperadminUsersAccess } from '@/lib/auth/superadmin-users-access'
+import { exigirCapacidadeUsuarios } from '@/lib/superadmin/permissoes-usuarios'
 import { createServiceClient } from '@/lib/supabase/service'
 import { PATCH as role } from '@/app/api/superadmin/usuarios/[id]/role/route'
 import { PATCH as status } from '@/app/api/superadmin/usuarios/[id]/status/route'
@@ -11,6 +12,7 @@ vi.mock('server-only', () => ({}))
 vi.mock('next/headers', () => ({ headers: vi.fn() }))
 vi.mock('@/lib/auth/api-auth', () => ({ requireAuthenticatedUser: vi.fn() }))
 vi.mock('@/lib/auth/superadmin-users-access', () => ({ requireSuperadminUsersAccess: vi.fn() }))
+vi.mock('@/lib/superadmin/permissoes-usuarios', () => ({ exigirCapacidadeUsuarios: vi.fn() }))
 vi.mock('@/lib/supabase/service', () => ({ createServiceClient: vi.fn() }))
 const ator='00000000-0000-4000-8000-000000000001',alvo='00000000-0000-4000-8000-000000000003'
 const auth = (limitado=false) => ({ ok:true,allowedUser:{id:ator,role:limitado?'user':'superadmin'},email:'ator@example.invalid',user:{id:'auth-id-nao-e-ator'},acessoLimitadoUsuarios:limitado })
@@ -26,6 +28,7 @@ beforeEach(() => {
   vi.spyOn(console,'error').mockImplementation(() => {})
   vi.mocked(requireAuthenticatedUser).mockResolvedValue(auth() as never)
   vi.mocked(requireSuperadminUsersAccess).mockResolvedValue(auth() as never)
+  vi.mocked(exigirCapacidadeUsuarios).mockResolvedValue(null)
   vi.mocked(headers).mockResolvedValue(new Headers({'x-forwarded-for':'192.0.2.10, 192.0.2.11','x-real-ip':'192.0.2.12','user-agent':'fixture-UA'}) as never)
   from.mockImplementation((tabela:string) => {
     expect(tabela).toBe('usuarios_permitidos')
@@ -50,7 +53,7 @@ describe('CON-001 role/status: handlers e helper reais, transportes declaradamen
       const negado={ok:false as const,response:NextResponse.json({ok:false},{status:codigo})}
       vi.mocked(requireAuthenticatedUser).mockResolvedValue(negado as never);vi.mocked(requireSuperadminUsersAccess).mockResolvedValue(negado)
       expect((await c.handler(req(c.body),params)).status).toBe(codigo)
-      expect(createServiceClient).not.toHaveBeenCalled();expect(headers).not.toHaveBeenCalled()
+      expect(createServiceClient).not.toHaveBeenCalled();expect(headers).not.toHaveBeenCalled();expect(exigirCapacidadeUsuarios).not.toHaveBeenCalled()
     })
     it.each([null,[],{},c.tipo==='role'?{role:'admin'}:{ativo:'false'}])(`${c.tipo}: payload inválido %j mantém 400`,async body=>{
       expect((await c.handler(req(body),params)).status).toBe(400)
@@ -108,9 +111,15 @@ describe('CON-001 role/status: handlers e helper reais, transportes declaradamen
       expect(rpc.mock.calls[0][1]).toMatchObject({p_ip:'x-real-ip' in h?'192.0.2.12':'unknown',p_user_agent:'unknown'})
     })
   }
-  it('role mantém o guard superadmin legado',async()=>{
+  it('role mantém guard superadmin e não passa pelo gate funcional de status',async()=>{
     await role(req({role:'superadmin'}),params)
     expect(requireAuthenticatedUser).toHaveBeenCalledWith({requireAllowedUser:true,requireActive:true,requiredRole:'superadmin'})
+    expect(exigirCapacidadeUsuarios).not.toHaveBeenCalled()
+  })
+  it.each([403,503])('status: gate funcional %i permanece antes de leitura/headers/RPC',async codigo=>{
+    vi.mocked(exigirCapacidadeUsuarios).mockResolvedValue(NextResponse.json({ok:false,message:'fixture negada'},{status:codigo}))
+    expect((await status(req({ativo:false}),params)).status).toBe(codigo)
+    expect(createServiceClient).not.toHaveBeenCalled();expect(headers).not.toHaveBeenCalled()
   })
   it.each(['proprio','superadmin'])('status: delegado não altera %s',async caso=>{
     vi.mocked(requireSuperadminUsersAccess).mockResolvedValue(auth(true) as never)
@@ -121,5 +130,6 @@ describe('CON-001 role/status: handlers e helper reais, transportes declaradamen
     vi.mocked(requireSuperadminUsersAccess).mockResolvedValue(auth(true) as never)
     const response=await status(req({ativo:true}),params)
     expect(response.status).toBe(200);expect(await response.json()).toEqual({ok:true,message:'Usuário desbloqueado com sucesso'})
+    expect(exigirCapacidadeUsuarios).toHaveBeenCalledWith(expect.objectContaining({acessoLimitadoUsuarios:true}),'usuarios.status_alterar')
   })
 })

@@ -1,0 +1,88 @@
+{
+  "data": "2026-12-09",
+  "destino": "DEV lwsahhiivxewvwlctppx",
+  "conexoes_reais": true,
+  "concorrencia_demonstrada": true,
+  "sql_a": {
+    "pid": 116893,
+    "writer": "a",
+    "fim_sql": "2026-12-10T00:45:08.228928+00:00",
+    "rpc_fim": "2026-12-10T00:45:08.228544+00:00",
+    "sqlstate": "00000",
+    "inicio_sql": "2026-12-10T00:45:00.200963+00:00",
+    "rpc_inicio": "2026-12-10T00:45:08.219381+00:00",
+    "antes_lock_pai": "2026-12-10T00:45:00.2042+00:00",
+    "duracao_rpc_ms": 9.163,
+    "lock_pai_obtido": "2026-12-10T00:45:00.204454+00:00",
+    "http_equivalente": 200,
+    "revisao_esperada": "510aaa3f6c8613fb28a3d32e2e1db239d673012849b4a140aa407da5a523e0bb",
+    "revisao_resultante": "57335ead40f0e0a0016a53cb05d85911778640b64499cdc1cefa03878e81b9f2",
+    "bloqueados_observados": [
+      {
+        "pid": 116897,
+        "observado_em": "2026-12-10T00:45:05.214618+00:00"
+      },
+      {
+        "pid": 116897,
+        "observado_em": "2026-12-10T00:45:05.715403+00:00"
+      },
+      {
+        "pid": 116897,
+        "observado_em": "2026-12-10T00:45:06.216188+00:00"
+      },
+      {
+        "pid": 116897,
+        "observado_em": "2026-12-10T00:45:06.716841+00:00"
+      },
+      {
+        "pid": 116897,
+        "observado_em": "2026-12-10T00:45:07.217624+00:00"
+      },
+      {
+        "pid": 116897,
+        "observado_em": "2026-12-10T00:45:07.718399+00:00"
+      },
+      {
+        "pid": 116897,
+        "observado_em": "2026-12-10T00:45:08.219257+00:00"
+      }
+    ]
+  },
+  "http_b": {
+    "httpStatus": 500,
+    "code": "40001",
+    "startedAt": "2026-12-10T00:45:01.570Z",
+    "finishedAt": "2026-12-10T00:45:06.024Z",
+    "durationMs": 4453.13
+  },
+  "post_check": [
+    {
+      "verificacao": {
+        "audits": 1,
+        "grants": 1,
+        "permitido": true
+      }
+    }
+  ],
+  "limpeza": [
+    {
+      "residuos": {
+        "atores": 0,
+        "perfil": 0,
+        "auditoria": 0,
+        "permissoes": 0,
+        "outros_superadmins_ativos": 1
+      }
+    }
+  ],
+  "escopo_expirado": true,
+  "escopo_consumido": true,
+  "observacao": "B via PostgREST retornou HTTP500/código40001. O adapter HTTP da aplicação mapeia40001 para409; esse ensaio não é uma sessão Auth de operador na aplicação.",
+  "metodo": "Processo Node iniciado antes de A, com espera controlada14s e uma única chamada, enquanto A segura somente o perfil fixture por8s. pg_blocking_pids observou backendB aguardando A em sete amostras; refresh apenas do snapshot local de estatísticas.",
+  "fonte_monitor": "https://www.postgresql.org/docs/17/monitoring-stats.html",
+  "limites": [
+    "Durações HTTP medidas no cliente; timestamps de hosts não foram usados para provar overlap.",
+    "Duas tentativas HTTP anteriores sem PID observado foram inconclusivas e limpas; não somadas como prova.",
+    "Um grant/auditoria, revisão obsoleta recusada, todos os alvos removidos; não comprova ausência global de deadlocks ou proteção em outros writers."
+  ]
+}

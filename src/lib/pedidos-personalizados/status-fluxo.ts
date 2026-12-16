@@ -83,9 +83,8 @@ export function podeCancelarPedido(
 
 /**
  * Chaves de `app_perfis_acesso` (ver AGENTS.md/módulo permissões) cujos usuários operam as etapas
- * pós-Venda Fechada. Regra apenas de UI/UX: perfis fora desta lista continuam podendo chamar a API
- * normalmente (nenhum bloqueio novo de backend) — só deixam de ver o botão de avanço para reduzir
- * confusão sobre quem realmente opera essas etapas.
+ * pós-Venda Fechada. Regra de etapa aprovada em D-026, compartilhada pela interface
+ * e pela API. Não concede acesso ao módulo nem substitui os demais gates.
  */
 export const PERFIS_OPERACIONAIS_AVANCO_STATUS = ['gestao', 'pos_venda'] as const
 
@@ -94,13 +93,18 @@ export const PERFIS_OPERACIONAIS_AVANCO_STATUS = ['gestao', 'pos_venda'] as cons
  * Fechada (regra inalterada). A partir de Venda Fechada (inclusive), só perfis operacionais
  * (`PERFIS_OPERACIONAIS_AVANCO_STATUS`) ou acesso total (superadmin) veem o botão.
  */
-export function permiteVerAvancoStatus(
+export function permiteAvancoStatus(
   status: StatusPedidoPersonalizado,
   perfilChave: string | null,
   acessoTotal: boolean
 ) {
   if (status === 'RASCUNHO') return true
   return acessoTotal || (perfilChave !== null && (PERFIS_OPERACIONAIS_AVANCO_STATUS as readonly string[]).includes(perfilChave))
+}
+
+/** Compatibilidade da interface: usa a mesma regra de etapa aplicada pela API. */
+export function permiteVerAvancoStatus(status: StatusPedidoPersonalizado, perfilChave: string | null, acessoTotal: boolean) {
+  return permiteAvancoStatus(status, perfilChave, acessoTotal)
 }
 
 export function operacoesAnexoGestao(status: StatusPedidoPersonalizado) {

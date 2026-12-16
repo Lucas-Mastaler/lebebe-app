@@ -1,0 +1,118 @@
+{
+  "method": "Existing optional API+PGlite suite; in-memory database, synthetic fixtures, real SQL engine, mocked API auth/services; runtime already installed in local output, no dependency installed or changed. Helper reads validar-entrega2.mjs as fixture text, does not execute it.",
+  "command": "PRANCHETA_PGLITE_RUNTIME=<existing local PGlite>/dist/index.js vitest run src/app/api/atendimento-presencial/negociacoes/route.test.ts --reporter=json",
+  "summary": {
+    "numTotalTestSuites": 2,
+    "numPassedTestSuites": 2,
+    "numFailedTestSuites": 0,
+    "numPendingTestSuites": 0,
+    "numTotalTests": 25,
+    "numPassedTests": 25,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "numTodoTests": 0,
+    "success": true
+  },
+  "tests": [
+    {
+      "name": "API e PostgreSQL isolado de negociações (runtime SQL opcional) D-063 associa atendimento existente sim sem criar visita ou alterar histórico",
+      "status": "passed"
+    },
+    {
+      "name": "API e PostgreSQL isolado de negociações (runtime SQL opcional) D-063 associa atendimento existente nao sem criar visita ou alterar histórico",
+      "status": "passed"
+    },
+    {
+      "name": "API e PostgreSQL isolado de negociações (runtime SQL opcional) D-063 associa atendimento existente negociacao sem criar visita ou alterar histórico",
+      "status": "passed"
+    },
+    {
+      "name": "API e PostgreSQL isolado de negociações (runtime SQL opcional) D-063 consulta candidatos entre filiais, antes de paginar, sem misturar clientes ou rascunhos",
+      "status": "passed"
+    },
+    {
+      "name": "API e PostgreSQL isolado de negociações (runtime SQL opcional) D-063 rejeita identidade, cronologia, rascunho e acompanhamento próprio",
+      "status": "passed"
+    },
+    {
+      "name": "API e PostgreSQL isolado de negociações (runtime SQL opcional) D-063 concorrência não permite o mesmo atendimento em duas negociações",
+      "status": "passed"
+    },
+    {
+      "name": "API e PostgreSQL isolado de negociações (runtime SQL opcional) conclui digital com marcador informativo sem contá-lo como produto vendido",
+      "status": "passed"
+    },
+    {
+      "name": "API e PostgreSQL isolado de negociações (runtime SQL opcional) retorna negociação antiga antes de materializar e pagina no servidor",
+      "status": "passed"
+    },
+    {
+      "name": "API e PostgreSQL isolado de negociações (runtime SQL opcional) recusa digital sem vendido e preserva contagens presenciais",
+      "status": "passed"
+    },
+    {
+      "name": "API e PostgreSQL isolado de negociações (runtime SQL opcional) grava e reabre rascunhos digitais distintos da mesma negociação",
+      "status": "passed"
+    },
+    {
+      "name": "API e PostgreSQL isolado de negociações (runtime SQL opcional) corrige lançamento/produtos e anula com auditoria, reabrindo negociação",
+      "status": "passed"
+    },
+    {
+      "name": "API e PostgreSQL isolado de negociações (runtime SQL opcional) apenas um dos dois encerramentos concorrentes enviados é efetivado",
+      "status": "passed"
+    },
+    {
+      "name": "API e PostgreSQL isolado de negociações (runtime SQL opcional) idempotência repete a operação, sem duplicar venda ou aceitar outro pedido",
+      "status": "passed"
+    },
+    {
+      "name": "API e PostgreSQL isolado de negociações (runtime SQL opcional) cliente diferente é recusada no banco mesmo com dados válidos na API",
+      "status": "passed"
+    },
+    {
+      "name": "API e PostgreSQL isolado de negociações (runtime SQL opcional) nega módulo e janela antes de executar SQL",
+      "status": "passed"
+    },
+    {
+      "name": "API e PostgreSQL isolado de negociações (runtime SQL opcional) cria dois retornos pela API em filiais diferentes sem exclusividade e sem copiar resultado",
+      "status": "passed"
+    },
+    {
+      "name": "API e PostgreSQL isolado de negociações (runtime SQL opcional) vincula venda entre filiais sem criar visita e corrige vínculo transacionalmente",
+      "status": "passed"
+    },
+    {
+      "name": "API e PostgreSQL isolado de negociações (runtime SQL opcional) perda sem retorno não cria visita e dispensa essenciais",
+      "status": "passed"
+    },
+    {
+      "name": "API e PostgreSQL isolado de negociações (runtime SQL opcional) conclui um retorno e preserva o outro; exige confirmação para conclusão independente",
+      "status": "passed"
+    },
+    {
+      "name": "API e PostgreSQL isolado de negociações (runtime SQL opcional) conta e pagina antes de retornar resultados, inclusive ao combinar filtros",
+      "status": "passed"
+    },
+    {
+      "name": "API e PostgreSQL isolado de negociações (runtime SQL opcional) protege dados da visita original e recusa duplicação de digital na conclusão presencial",
+      "status": "passed"
+    },
+    {
+      "name": "API e PostgreSQL isolado de negociações (runtime SQL opcional) autosave e exclusão/expiração de um retorno não alteram outro",
+      "status": "passed"
+    },
+    {
+      "name": "API e PostgreSQL isolado de negociações (runtime SQL opcional) RLS/ACL bloqueiam acesso direto e deixam somente RPCs ao serviço",
+      "status": "passed"
+    },
+    {
+      "name": "API e PostgreSQL isolado de negociações (runtime SQL opcional) consulta compartilhada não concede alteração de digital a outra consultora ou gestão",
+      "status": "passed"
+    },
+    {
+      "name": "API e PostgreSQL isolado de negociações (runtime SQL opcional) suspensão de emergência conserva dados/consulta e permite reativação explícita",
+      "status": "passed"
+    }
+  ]
+}

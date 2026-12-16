@@ -1,0 +1,110 @@
+{
+  "base": "ad7ea5442574cb9f450aa64b9a6202e059e4637e",
+  "branch": "codex/release-b2-performance",
+  "origem_des005": "eb5dcdf8e5f5dcd2992359f2938d061bc878f538",
+  "frente": 0,
+  "allowlist": [
+    {
+      "arquivo": "src/app/api/procurar-datas/performance/route.ts",
+      "sha256": "72572631ec046db58bd311170081a4b461a4e52693b785c08f59091c1b0410bd",
+      "git_blob": "b59f6ab976c38a654bb259ef0b94a3ca35c68707"
+    },
+    {
+      "arquivo": "src/app/api/procurar-datas/performance/route.test.ts",
+      "sha256": "5b3eac6d671a23ec951b7324517546bb05c0da5df30ebc813b4e00bc286e3a66",
+      "git_blob": "eb4ea5a2e1bcdd6a84f215d60f132b68ee8c041a"
+    },
+    {
+      "arquivo": "src/lib/supabase/ler-consulta-completa.ts",
+      "sha256": "db61003c9cca61b14904e8f238ad7e30c101c0bbc40f3e03de8af438e58202ab",
+      "git_blob": "9c6c77905e0fa2b9a16cd44d780e8ab229e2a2b7"
+    },
+    {
+      "arquivo": "src/lib/supabase/ler-consulta-completa.test.ts",
+      "sha256": "1d02890be8b11d49d742859165bb4600ab3284c50c27b3b09d8a7de3c9b5cf0e",
+      "git_blob": "9f0484c3fc4dcd2d6cd452fb4d8e1c2e6d02d062"
+    }
+  ],
+  "ddl": false,
+  "grants_modos": false,
+  "interface_consumidores": false,
+  "auth": "mesmas chamadas requireAuthenticatedUser + requireModuleAccess do main",
+  "escopo": "apenas leituras, paginação e reutilização das bases equivalentes; economia global preservada",
+  "limites": [
+    "sem snapshot transacional entre páginas ou entre tabelas",
+    "count exact/ordenação podem alterar trabalho SQL; redução de leituras-base não comprova ganho de latência",
+    "comparação de1501 linhas usa handler antigo com dados completos, não sua resposta truncada emPROD",
+    "nenhuma consulta autenticada real nem browser/CUA/integração comercial",
+    "build QA com ambienteDEV/transportes bloqueados; .next local não deve ser promovido prebuilt paraPROD",
+    "artefatos e runtimeQA/env ignorados; allowlist commit4arquivos sem capabilities/CON008/DEV"
+  ],
+  "commit": "ed87d9ad483b6a6fb7535b1574f4e452017804f0",
+  "validacao": {
+    "geral": {
+      "aprovados": 4601,
+      "falhas": 0,
+      "nao_executados": 8,
+      "workers": 1
+    },
+    "dirigidos": {
+      "aprovados": 15,
+      "falhas": 0
+    },
+    "paridade_handlers": {
+      "cenarios": 12,
+      "paridade_json": true,
+      "linhas_por_tabela": [
+        37,
+        1501
+      ],
+      "oracle": "handler main com dados completos; B2 sob limite REST1000"
+    },
+    "lint_integral": {
+      "erros": 0,
+      "avisos": 60
+    },
+    "lint_dirigido": {
+      "erros": 0,
+      "avisos": 1,
+      "nota": "aviso legado da rota"
+    },
+    "typecheck_exit": 0,
+    "build_exit": 0,
+    "build_typescript_incluido": true,
+    "diff_check": true
+  },
+  "runtime": {
+    "next": "16.5.1",
+    "sharp": "0.35.6",
+    "eslint-config-next": "16.1.4",
+    "package_lock_sha256": "eb567bec6f09c4e619266c21710585fe7395e4a5672eee23274b2a9114d476de",
+    "origem": "dependências físicas já existentes de releaseB; lock idêntico",
+    "instalacao_nova": false
+  },
+  "schema_mcp_ro": {
+    "destino": "PROD phsoawbdvhurroryfnok",
+    "tabelas": [
+      "search_execution_audit",
+      "geocoding_audit",
+      "geo_cache"
+    ],
+    "ids": [
+      "bigint PK",
+      "bigint PK",
+      "uuid PK"
+    ],
+    "colunas_selecionadas_confirmadas": true,
+    "rls": true,
+    "policies": 0,
+    "acl": "somente postgres/service_role; preservada",
+    "sem_leitura_pii": true,
+    "explain_sem_analyze": "planos-prod.json"
+  },
+  "publicacao": {
+    "push": false,
+    "deploy": false,
+    "ddl": false,
+    "write_db_provedor": false,
+    "gate": "candidato técnico local; não publicar enquanto Auth positiva B pendente"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "data": "2026-12-09",
+  "codigo": "eb5dcdf8e5f5dcd2992359f2938d061bc878f538",
+  "next": "16.5.1",
+  "eslint_config_next": "16.1.4",
+  "legado_operacional": true,
+  "capacidade_integradas": 75,
+  "checks": {
+    "geral": {
+      "comando": "PRANCHETA_PGLITE_RUNTIME=<runtime existente> node scripts/dev-safety/run.mjs test --maxWorkers=1 --reporter=json",
+      "total": 5111,
+      "aprovados": 5103,
+      "falhas": 0,
+      "nao_executados": 8,
+      "arquivos": 357,
+      "pglite": true
+    },
+    "lint": {
+      "comando": "node scripts/dev-safety/run.mjs lint --format json",
+      "erros": 0,
+      "avisos": 59
+    },
+    "build": {
+      "comando": "node scripts/dev-safety/run.mjs build",
+      "exit_code": 0,
+      "typescript_incluido": true
+    },
+    "node_isolamento_catalogo": {
+      "aprovados": 14,
+      "falhas": 0
+    }
+  },
+  "migrations_dev": [
+    {
+      "arquivo": "supabase/migrations/20261209205740_salvar_recebimento_os_com_versao.sql",
+      "registro": "20261209210532"
+    },
+    {
+      "arquivo": "supabase/migrations/20261209210506_atendimento_automatico_controle_transacional.sql",
+      "registro": "20261209211907"
+    },
+    {
+      "arquivo": "supabase/migrations/20261209210453_criar_recebimento_atomico_idempotente.sql",
+      "registro": "20261209212121"
+    },
+    {
+      "arquivo": "environments/supabase-dev/supabase/migrations/20261209212342_dev_preparar_conferencia_recebimento.sql",
+      "registro": "20261209212815",
+      "exclusiva_dev": true
+    },
+    {
+      "arquivo": "supabase/migrations/20261209215513_perfis_legados_transacionais.sql",
+      "registro": "20261209220536"
+    }
+  ],
+  "dev_pos_check": {
+    "ref": "lwsahhiivxewvwlctppx",
+    "modos_legados": 26,
+    "reservas": 0,
+    "grants_funcionais_perfil": 0,
+    "grants_funcionais_usuario": 0,
+    "hash_funcoes_sgi": "bd49b7f44208a1081b71109702e276ba",
+    "fixtures_auth_storage_limpeza": "dirigida e conferida; escopos expirados",
+    "con001_integracao": "RPCs reais sob service_role; GET/PUT/CAS/auditoria cliente antigo; BEGIN/ROLLBACK; cinco contadores de fixture zero, conferidos novamente",
+    "quarentena_d020": "cadastro sintético sem Auth/perfil/grants/reserva; proteção de último superadmin preservada",
+    "promocoes_http": "Auth e HTTP Next reais; quatro capacidades e CRUD/PDF privado completos; limpeza MCP com todos os contadores reservados zero; escopo expirado e fonte fixture restaurada",
+    "con001_dois_requests": "PIDs distintos mas sem overlap SQL; CAS serial real, uma escrita/uma auditoria; lock concorrente não demonstrado; cleanup zero"
+  },
+  "camadas": {
+    "auth_dev_real": true,
+    "storage_dev_real": true,
+    "browser_componentes_reais_fixture": "desktop/mobile; zero pageerrors nos cenários relatados",
+    "provedores_positivos": "mocks/simuladores; sem mensagens ou comandos operacionais",
+    "ativacao_operacional": false,
+    "homologacao_matic_representativa": false,
+    "locks_duas_conexoes_reais": false,
+    "promocoes_http_auth_crud_dev_real": true
+  },
+  "publicacoes": "manifestos e verificacoes de releases A/B separados; PR4 nao e pacote PROD",
+  "limites": [
+    "CON001 demais escritas administrativas não atômicas",
+    "CON004 clientes antigos/DML direto sem CAS",
+    "CON005/006 e DES002 pendentes",
+    "constraint DEV de tempo manual divergente",
+    "C pendente lifecycle FKRESTRICT",
+    "D004/D007/D013, carga/ativação real pendentes",
+    "migração do linter novo com137 diagnósticos adicionais adiada explicitamente",
+    "17 alertas omit=dev altos/moderados restantes"
+  ]
+}

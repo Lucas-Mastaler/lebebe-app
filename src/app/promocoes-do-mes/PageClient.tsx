@@ -45,6 +45,7 @@ import { CarrosselArquivos } from '@/components/promocoes-mes/CarrosselArquivos'
 import { dateToIso, parseBrDate } from '@/lib/design-system/dates'
 import { countActiveFilters } from '@/lib/design-system/filters'
 import type { Promocao } from '@/lib/promocoes-mes/repositorio'
+import { usePermissoes } from '@/lib/hooks/usePermissoes'
 import type { SituacaoPromocao } from '@/lib/promocoes-mes/vigencia'
 
 const MAX_ARQUIVOS = 10
@@ -124,6 +125,11 @@ function LinhaArquivo({ nome, mimeType, tamanhoBytes, novo, onRemover }: { nome:
 }
 
 export default function PromocoesDoMesPageClient() {
+  const { loading: permissoesCarregando, error: erroPermissoes, capacidades } = usePermissoes()
+  const podeConsultar = !erroPermissoes && capacidades['promocoes_mes.visualizar'] !== false
+  const podeCriar = !permissoesCarregando && !erroPermissoes && capacidades['promocoes_mes.criar'] !== false
+  const podeEditar = !permissoesCarregando && !erroPermissoes && capacidades['promocoes_mes.editar'] !== false
+  const podeExcluir = !permissoesCarregando && !erroPermissoes && capacidades['promocoes_mes.excluir'] !== false
   const [promocoes, setPromocoes] = useState<Promocao[]>([])
   const [meta, setMeta] = useState<Meta>(META_INICIAL)
   const [hoje, setHoje] = useState('')
@@ -145,6 +151,7 @@ export default function PromocoesDoMesPageClient() {
   const consultaAtual = useRef<{ filtros: Filtros; page: number }>({ filtros: FILTROS_INICIAL, page: 1 })
 
   const carregar = useCallback(async (f: Filtros, page: number) => {
+    if (!podeConsultar) return
     consultaAtual.current = { filtros: f, page }
     setCarregando(true)
     try {
@@ -172,7 +179,7 @@ export default function PromocoesDoMesPageClient() {
     } finally {
       setCarregando(false)
     }
-  }, [])
+  }, [podeConsultar])
 
   useEffect(() => { void carregar(FILTROS_INICIAL, 1) }, [carregar])
 
@@ -202,12 +209,14 @@ export default function PromocoesDoMesPageClient() {
   }
 
   function abrirNovo() {
+    if (!podeCriar) return
     setRascunho({ ...RASCUNHO_VAZIO })
     setErros({})
     setErroForm(null)
   }
 
   function abrirEdicao(p: Promocao) {
+    if (!podeEditar) return
     setRascunho({ id: p.id, titulo: p.titulo, inicio: isoParaBr(p.inicio), fim: isoParaBr(p.fim), existentes: p.arquivos, removidos: [], novos: [] })
     setErros({})
     setErroForm(null)
@@ -326,6 +335,8 @@ export default function PromocoesDoMesPageClient() {
   const inicioRegistro = meta.total === 0 ? 0 : (meta.page - 1) * meta.pageSize + 1
   const fimRegistro = Math.min(meta.page * meta.pageSize, meta.total)
 
+  if (!podeConsultar) return <PageContainer><Alert tone="danger">Acesso às promoções não disponível.</Alert></PageContainer>
+
   return (
     <PageContainer>
       <div className="mx-auto max-w-5xl space-y-6">
@@ -333,7 +344,7 @@ export default function PromocoesDoMesPageClient() {
           icon={<Megaphone className="size-6" aria-hidden="true" />}
           title="Promoções do Mês"
           description="Cadastre as promoções que as consultoras veem na Prancheta Virtual durante a vigência."
-          action={<Button type="button" onClick={abrirNovo}><Plus aria-hidden="true" />Adicionar</Button>}
+          action={podeCriar ? <Button type="button" onClick={abrirNovo}><Plus aria-hidden="true" />Adicionar</Button> : undefined}
         />
         {aviso && <Alert tone="success" title={aviso} />}
 
@@ -400,8 +411,8 @@ export default function PromocoesDoMesPageClient() {
           rowActions={(p) => (
             <div className="flex justify-end gap-1">
               <Button type="button" size="sm" variant="ghost" aria-label={`Visualizar ${p.titulo}`} onClick={() => void visualizar(p)}><Eye aria-hidden="true" />Visualizar</Button>
-              <Button type="button" size="sm" variant="ghost" aria-label={`Editar ${p.titulo}`} onClick={() => abrirEdicao(p)}><Pencil aria-hidden="true" />Editar</Button>
-              <Button type="button" size="sm" variant="destructive" aria-label={`Excluir ${p.titulo}`} onClick={() => setExcluindo(p)}><Trash2 aria-hidden="true" />Excluir</Button>
+              {podeEditar && <Button type="button" size="sm" variant="ghost" aria-label={`Editar ${p.titulo}`} onClick={() => abrirEdicao(p)}><Pencil aria-hidden="true" />Editar</Button>}
+              {podeExcluir && <Button type="button" size="sm" variant="destructive" aria-label={`Excluir ${p.titulo}`} onClick={() => setExcluindo(p)}><Trash2 aria-hidden="true" />Excluir</Button>}
             </div>
           )}
           renderMobileCard={(p) => (
@@ -413,8 +424,8 @@ export default function PromocoesDoMesPageClient() {
               <p className="text-sm text-slate-600">{periodo(p)} · {p.arquivos.length} arquivo(s)</p>
               <div className="flex flex-wrap gap-2">
                 <Button type="button" size="sm" variant="secondary" onClick={() => void visualizar(p)}><Eye aria-hidden="true" />Visualizar</Button>
-                <Button type="button" size="sm" variant="secondary" onClick={() => abrirEdicao(p)}><Pencil aria-hidden="true" />Editar</Button>
-                <Button type="button" size="sm" variant="destructive" onClick={() => setExcluindo(p)}><Trash2 aria-hidden="true" />Excluir</Button>
+                {podeEditar && <Button type="button" size="sm" variant="secondary" onClick={() => abrirEdicao(p)}><Pencil aria-hidden="true" />Editar</Button>}
+                {podeExcluir && <Button type="button" size="sm" variant="destructive" onClick={() => setExcluindo(p)}><Trash2 aria-hidden="true" />Excluir</Button>}
               </div>
             </div>
           )}
@@ -439,7 +450,7 @@ export default function PromocoesDoMesPageClient() {
         )}
       </div>
 
-      <Dialog open={rascunho !== null} onOpenChange={(aberto) => { if (!aberto && !salvando) setRascunho(null) }}>
+      <Dialog open={rascunho !== null && capacidades[rascunho?.id ? 'promocoes_mes.editar' : 'promocoes_mes.criar'] !== false} onOpenChange={(aberto) => { if (!aberto && !salvando) setRascunho(null) }}>
         <DialogContent className="w-[calc(100vw-1rem)] max-w-xl">
           <DialogHeader
             className="bg-gradient-to-br from-primary/10 via-white to-white"
@@ -526,7 +537,7 @@ export default function PromocoesDoMesPageClient() {
           )}
           <DialogFooter className="border-t bg-white p-4">
             <Button type="button" variant="ghost" disabled={salvando} onClick={() => setRascunho(null)}>Cancelar</Button>
-            <Button type="button" loading={salvando} onClick={() => void salvar()}><Save aria-hidden="true" />Salvar</Button>
+            <Button type="button" loading={salvando} disabled={rascunho?.id ? !podeEditar : !podeCriar} onClick={() => void salvar()}><Save aria-hidden="true" />Salvar</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -539,7 +550,7 @@ export default function PromocoesDoMesPageClient() {
       </Dialog>
 
       <ConfirmDialog
-        open={excluindo !== null}
+        open={excluindo !== null && capacidades['promocoes_mes.excluir'] !== false}
         onOpenChange={(aberto) => { if (!aberto && !excluindoEmAndamento) setExcluindo(null) }}
         title="Excluir promoção?"
         description={excluindo ? `"${excluindo.titulo}" e seus ${excluindo.arquivos.length} arquivo(s) serão removidos. Esta ação não pode ser desfeita.` : undefined}

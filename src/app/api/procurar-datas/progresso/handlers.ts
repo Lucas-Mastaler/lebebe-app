@@ -19,7 +19,7 @@ export async function GET(request: NextRequest) {
   console.log(`[PROCURAR_DATAS][progresso] inicio clientToken=${clientToken || '-'}`)
 
   try {
-    const acesso = await validarAcessoProcurarDatas()
+    const acesso = await validarAcessoProcurarDatas('procurar_datas.pesquisar')
     if (acesso.response) return acesso.response
 
     if (!clientToken) {

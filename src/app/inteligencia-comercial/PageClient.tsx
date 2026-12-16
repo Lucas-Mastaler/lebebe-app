@@ -1,8 +1,9 @@
 'use client'
 
+import { usePermissoes } from '@/lib/hooks/usePermissoes'
 import { useCallback, useState } from 'react'
 import { TrendingUp } from 'lucide-react'
-import { Alert, EmptyState, PageContainer, PageHeader } from '@/components/design-system'
+import { Alert, EmptyState, LoadingLeBebe, PageContainer, PageHeader } from '@/components/design-system'
 import { FiltrosSGI } from '@/components/inteligencia-comercial/FiltrosSGI'
 import { CardsSGI } from '@/components/inteligencia-comercial/CardsSGI'
 import { TabelaVendas } from '@/components/inteligencia-comercial/TabelaVendas'
@@ -13,6 +14,15 @@ import { useSyncLote } from '@/hooks/useSyncLote'
 import type { SgiCards, SgiDocumento, SgiFiltros, SgiVendasResponse } from '@/types/sgi'
 
 export default function InteligenciaComercialPage() {
+  const permissoes = usePermissoes()
+  const podeConsultar = !permissoes.loading && !permissoes.error && permissoes.capacidades['inteligencia_comercial.visualizar'] !== false
+  const podeConversas = podeConsultar && permissoes.capacidades['inteligencia_comercial.conversas_visualizar'] !== false
+  const podeIa = podeConsultar && permissoes.capacidades['inteligencia_comercial.ia_visualizar'] !== false
+  const podeExecutarIa = podeIa && permissoes.capacidades['inteligencia_comercial.ia_executar'] !== false
+  const podeSincronizar = podeConsultar && permissoes.capacidades['inteligencia_comercial.sincronizar'] !== false
+  const podeLote = podeSincronizar && permissoes.capacidades['inteligencia_comercial.sincronizar_lote'] !== false
+  const podeCriarObservacao = podeConsultar && permissoes.capacidades['inteligencia_comercial.observacoes_criar'] !== false
+  const podeExcluirObservacao = podeConsultar && permissoes.capacidades['inteligencia_comercial.observacoes_excluir'] !== false
   const [vendas, setVendas] = useState<SgiDocumento[]>([])
   const [total, setTotal] = useState(0)
   const [cards, setCards] = useState<SgiCards | null>(null)
@@ -28,6 +38,7 @@ export default function InteligenciaComercialPage() {
   const [modalObsAberto, setModalObsAberto] = useState(false)
 
   const buscar = useCallback(async (filtros: SgiFiltros) => {
+    if (!podeConsultar) return
     setIsLoading(true)
     setError(null)
 
@@ -56,7 +67,7 @@ export default function InteligenciaComercialPage() {
     } finally {
       setIsLoading(false)
     }
-  }, [])
+  }, [podeConsultar])
 
   const recarregarPaginaAtual = useCallback(() => {
     buscar({ ...filtrosAtivos, page })
@@ -80,10 +91,14 @@ export default function InteligenciaComercialPage() {
   }
 
   function handleIniciarLote(forcar: boolean) {
+    if (!podeLote) return
     iniciarLote(vendas, forcar).then(() => {
       recarregarPaginaAtual()
     })
   }
+
+  if (permissoes.loading) return <LoadingLeBebe />
+  if (!podeConsultar) return <Alert tone="danger">Acesso não confirmado.</Alert>
 
   return (
     <PageContainer className="space-y-5">
@@ -108,7 +123,7 @@ export default function InteligenciaComercialPage() {
       )}
 
       {/* Sync em lote — só exibe após primeira busca */}
-      {buscouUmaVez && (
+      {buscouUmaVez && podeLote && (
         <SyncLotePanel
           vendas={vendas}
           estado={estadoLote}
@@ -122,6 +137,8 @@ export default function InteligenciaComercialPage() {
       {(buscouUmaVez || isLoading) && (
         <TabelaVendas
           vendas={vendas}
+          podeConversas={podeConversas}
+          podeIa={podeIa}
           total={total}
           page={page}
           isLoading={isLoading}
@@ -139,6 +156,11 @@ export default function InteligenciaComercialPage() {
       {/* Modal de detalhe */}
       <ModalDetalheVenda
         venda={vendaSelecionada}
+        podeConversas={podeConversas}
+        podeIa={podeIa}
+        podeExecutarIa={podeExecutarIa}
+        podeSincronizar={podeSincronizar}
+        podeCriarObservacao={podeCriarObservacao}
         open={modalAberto}
         onOpenChange={setModalAberto}
         onSyncCompleted={() => buscar({ ...filtrosAtivos, page })}
@@ -147,7 +169,9 @@ export default function InteligenciaComercialPage() {
       {/* Modal de observações */}
       {vendaObs && (
         <ModalObservacoes
-          open={modalObsAberto}
+          open={modalObsAberto && podeConsultar}
+          podeCriar={podeCriarObservacao}
+          podeExcluir={podeExcluirObservacao}
           onOpenChange={setModalObsAberto}
           numeroLancamento={vendaObs.numero_lancamento}
           clienteNome={vendaObs.cliente ?? null}

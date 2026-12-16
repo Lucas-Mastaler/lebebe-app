@@ -80,6 +80,15 @@ try {
         const canvas = document.querySelector('[data-pdf-detalhe="1"]')
         return canvas.width * canvas.height <= 8_010_000 && canvas.width / parseFloat(canvas.style.width) >= 1
       }), 'Detalhe nítido e memória limitada em 400%')
+      await page.evaluate(() => {
+        const scroller = document.querySelector('[data-zoom-scroller]')
+        scroller.scrollTop = 600
+        scroller.scrollLeft = 0
+      })
+      await page.waitForFunction(() => {
+        const canvas = document.querySelector('[data-pdf-detalhe="1"]')
+        return canvas && canvas.style.visibility !== 'hidden' && parseFloat(canvas.style.top) <= 600
+      })
       await page.screenshot({ path: `${output}/pdf-desktop-400.png` })
       await page.getByRole('button', { name: 'Zoom 100%' }).click()
     }

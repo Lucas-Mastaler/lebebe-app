@@ -21,6 +21,9 @@ requisitos aprovados?** Não é uma segunda auditoria do módulo.
 5. Build/typecheck/lint quando pertinentes à mudança.
 6. Regressão plausível no fluxo diretamente tocado — não em módulos não
    relacionados.
+7. Se houver entrega de link de Preview, siga o gate de login humano em
+   `.agents/skills/autenticacao-tecnica-agentes/SKILL.md` antes de anunciá-lo
+   como pronto para uso; deployment `READY` não valida o retorno do OAuth.
 
 ## O que não fazer
 

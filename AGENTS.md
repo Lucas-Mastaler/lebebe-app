@@ -192,10 +192,10 @@ nesta ordem, cada um só se aplicável ao estado atual:
    não é auditoria geral do módulo.
 6. Qualquer tarefa em `/procurar-datas` → rule (§7) +
    `.agents/skills/procurar-datas/SKILL.md`.
-7. Qualquer validação visual, browser test/E2E, screenshot, rota protegida ou
-   teste autenticado no Preview →
-   `.agents/skills/autenticacao-tecnica-agentes/SKILL.md`. Não carregue essa
-   skill para tarefas que não precisam abrir a aplicação.
+7. Qualquer validação visual, browser test/E2E, screenshot, rota protegida,
+   teste autenticado ou entrega de link de Preview ao usuário →
+   `.agents/skills/autenticacao-tecnica-agentes/SKILL.md`. Dispense essa skill
+   quando não houver validação visual/autenticada nem entrega de Preview.
 
 `auditar → planejar → executar → validar` é um fluxo **possível**, não
 obrigatório para toda tarefa — cada skill decide sozinha quando pode ser

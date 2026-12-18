@@ -1,5 +1,6 @@
 import { gerarVariacoesTelefone } from '@/lib/digisac/sgi-sync'
 import { normalizarTelefone } from './telefone'
+import { nomeFilialAtual } from '@/lib/filiais/nomes'
 import { getDepartamentoLabel, getResultadoLabel, normalizarNomeConsultora, type DepartamentoInteresse, type ResultadoAtendimento } from './ficha-schema'
 
 type SupabaseLike = {
@@ -179,7 +180,7 @@ export async function buscarVendasSgiPorTelefone(
         documentoId: doc.id,
         numeroLancamento: String(doc.numero_lancamento ?? ''),
         data: doc.data_fechamento,
-        filial: doc.filial,
+        filial: nomeFilialAtual(doc.filial) ?? null,
         vendedor: doc.vendedor,
         status: doc.status,
         departamentos,

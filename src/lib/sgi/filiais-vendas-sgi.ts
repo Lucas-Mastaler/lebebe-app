@@ -28,16 +28,16 @@
 // consultado continua sendo uma opção válida de filtro; ela só não deve
 // retornar resultados, nunca desaparecer da lista de opções.
 //
-// Valores confirmados por consulta direta ao banco em 2026-09-15
-// (`select distinct filial from sgi_documentos_saida`): só existem estas
-// 4 grafias, todas com o prefixo "LEBEBE " e acentuação real (não
+// Consulta direta em 2026-12-18 confirmou HAUER e MARECHAL no histórico.
+// São a mesma filial: HAUER é exibido e ambos os nomes entram no filtro.
+// As filiais usam o prefixo "LEBEBE " e acentuação real (não
 // "PORTAO" sem acento). Não são os mesmos valores de `app_unidades`
 // (cadastro de escopo de acesso do superadmin: chaves como "portao"/nome
 // "PORTAO", sem "LEBEBE " e sem acento, e inclui "pos_venda", que ali é
 // uma unidade de escopo de acesso, não uma filial de venda SGI).
 //
 // "LEBEBE DEPÓSITO (CD)" NÃO está incluído: a coluna `filial` de
-// `sgi_documentos_saida` só tem as 4 grafias abaixo (consulta `distinct`
+// `sgi_documentos_saida` só tem as filiais abaixo e o alias MARECHAL (consulta `distinct`
 // direta, sem paginação/corte). O único lugar onde "Depósito"/"C.D."
 // aparece hoje no SGI é `local_estocagem` em
 // `sgi_documentos_saida_produtos` ("Depósito C.D.", 1742 linhas) — local
@@ -47,11 +47,18 @@
 // de venda.
 // ============================================================
 
+import { ehNomeFilialHauer } from '@/lib/filiais/nomes'
+
 export const FILIAIS_VENDAS_SGI = [
   'LEBEBE PORTÃO',
   'LEBEBE BIGORRILHO',
-  'LEBEBE MARECHAL',
+  'LEBEBE HAUER',
   'LEBEBE FEIRA',
 ] as const
 
 export type FilialVendaSgi = (typeof FILIAIS_VENDAS_SGI)[number]
+
+export function expandirFiliaisVendaSgi(filiais: readonly string[]): string[] {
+  return [...new Set(filiais.flatMap(filial => ehNomeFilialHauer(filial)
+    ? ['LEBEBE HAUER', 'LEBEBE MARECHAL'] : [filial]))]
+}

@@ -2,6 +2,7 @@ import { FLOW_TIMEZONE, STORE_IDS, validDay, type ExternalFlow } from '@/lib/alt
 import { normalizarNomeConsultora } from './ficha-schema'
 import { consultoraDeHomologacao } from './registros'
 import { TABLE_PAGE_SIZE } from '@/lib/design-system/pagination'
+import { nomeFilialAtual } from '@/lib/filiais/nomes'
 
 export type FlowUnit = { id: string; chave: string; nome: string }
 export type FlowFilters = { de: string; ate: string; unidadeId: string; horaDe: number; horaAte: number; tipo: string; consultora: string; situacao: string }
@@ -33,7 +34,7 @@ export function readFlowFilters(params: URLSearchParams, now = new Date()): Flow
   if (!['', 'cliente', 'nao_cliente'].includes(tipo) || !['', 'sim', 'nao', 'negociacao'].includes(situacao)) throw new Error('Filtro de atendimento inválido.')
   return { de, ate, horaDe, horaAte, unidadeId: params.get('unidadeId') ?? '', tipo, situacao, consultora: normalizarNomeConsultora(params.get('consultora')) }
 }
-export function mappedUnits(units: FlowUnit[]) { return units.filter(unit => Object.hasOwn(STORE_IDS, unit.chave)) }
+export function mappedUnits(units: FlowUnit[]) { return units.filter(unit => Object.hasOwn(STORE_IDS, unit.chave)).map(unit => ({ ...unit, nome: nomeFilialAtual(unit.nome) })) }
 export function allowedUnits(perfil: string, all: FlowUnit[], linked: FlowUnit[]) {
   if (perfil === 'superadmin' || perfil === 'gestao') return mappedUnits(all)
   if (perfil === 'supervisora_loja') return mappedUnits(linked)
@@ -59,7 +60,7 @@ export function selectRecords(rows: FlowRow[], units: FlowUnit[], filters: FlowF
       || (filters.consultora && normalizarNomeConsultora(row.consultora_nome) !== filters.consultora)
       || (filters.situacao && row.resultado_atendimento !== filters.situacao)) continue
     const finished = row.concluido_em && Number.isFinite(Date.parse(row.concluido_em)) ? row.concluido_em : null
-    selected.push({ id: row.id, unidadeId: unit.id, filial: unit.nome, iniciadoEm: row.iniciado_em, concluidoEm: finished,
+    selected.push({ id: row.id, unidadeId: unit.id, filial: nomeFilialAtual(unit.nome), iniciadoEm: row.iniciado_em, concluidoEm: finished,
       consultora: normalizarNomeConsultora(row.consultora_nome) || 'Não informada', tipo, resultado: row.resultado_atendimento, motivo: row.motivo_visita,
       duracaoMinutos: finished ? Math.round((Date.parse(finished) - Date.parse(row.iniciado_em)) / 60000) : null,
       conclusaoOutroDia: Boolean(finished && localParts(finished).day !== started.day) })
@@ -112,8 +113,8 @@ export function compare(records: FlowRecord[], units: FlowUnit[], filters: FlowF
   const avisoRecorte = Boolean(filters.tipo || filters.consultora || filters.situacao)
   const { hourly: _hourly, daily: _daily, adjusted: _adjusted, ...metadata } = external
   void _hourly; void _daily; void _adjusted
-  return { filtros: filters, unidades: units, consultoras: [], resumo: metric('total', 'Total'),
-    porFilial: scope.map(unit => ({ ...metric(unit.id, unit.nome, [unit]), unidadeId: unit.id })),
+  return { filtros: filters, unidades: units.map(unit => ({ ...unit, nome: nomeFilialAtual(unit.nome) })), consultoras: [], resumo: metric('total', 'Total'),
+    porFilial: scope.map(unit => ({ ...metric(unit.id, nomeFilialAtual(unit.nome), [unit]), unidadeId: unit.id })),
     porHora: Array.from({length: filters.horaAte - filters.horaDe}, (_,index) => { const hour = filters.horaDe + index; return { ...metric(String(hour), `${hour}h–${hour+1}h`, scope, hour), hora: hour } }),
     externo: metadata, diario, avisos: [ ...(avisoRecorte ? ['Comparação com Pranchetas filtradas; o fluxo inclui todos os grupos.'] : []),
       'O horário é o início do preenchimento; não comprova o instante de entrada na loja.',

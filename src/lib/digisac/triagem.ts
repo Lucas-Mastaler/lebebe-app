@@ -10,7 +10,7 @@ export type RespostaTriagem =
 
 const MAPA_LOJAS: Record<LojaTriagem, string[]> = {
   bigorrilho: ['1', 'bigorrilho', 'bigo', 'loja bigorrilho'],
-  hauer: ['2', 'hauer', 'loja hauer'],
+  hauer: ['2', 'hauer', 'loja hauer', 'marechal', 'loja marechal', 'lebebe marechal', 'le bebe marechal', 'lebebe hauer', 'le bebe hauer'],
   portao: ['3', 'portao', 'loja portao'],
 };
 

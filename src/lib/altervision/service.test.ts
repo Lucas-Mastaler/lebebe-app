@@ -24,6 +24,22 @@ async function setup() {
 }
 beforeEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals() })
 describe('cache e orquestração REST com fixtures', () => {
+  it('a configuração Marechal continua recebendo Hauer nas três fontes', async () => {
+    const {service,fetcher} = await setup()
+    vi.stubEnv('ALTERVISION_STORE_IDENTIFIERS_JSON',JSON.stringify({timezone:'America/Sao_Paulo',hourly:{'Le Bébé - Marechal':1510},daily:{'Le Bébé - Marechal':1510},adjusted:{'Le Bébé - Hauer':1510}}))
+    fetcher.mockImplementation(async url => {
+      const path = new URL(String(url)).pathname
+      return Response.json(path.endsWith('getStores') ? [{id:1510,name:'Le Bébé - Hauer'}]
+        : path.endsWith('countPerHour') ? [{store_identifier:'Le Bébé - Hauer',day:'2026-12-17',hour:10,count:5}]
+        : path.endsWith('countAdjusted') ? {'2026-12-17':{'Le Bébé - Marechal':7}} : {'2026-12-17':{'Le Bébé - Hauer':5}})
+    })
+    const result = await service.getExternalFlow('2026-12-17','2026-12-17')
+    expect(result.state).toBe('ok')
+    expect(result.hourly).toEqual([{storeId:1510,day:'2026-12-17',hour:10,count:5}])
+    expect(result.daily).toEqual([{storeId:1510,day:'2026-12-17',count:5}])
+    expect(result.adjusted).toEqual([{storeId:1510,day:'2026-12-17',count:7}])
+    expect(result.warnings.join(' ')).not.toContain('não reconhecidos')
+  })
   it('sem credencial mantém configuração pendente sem chamadas', async () => {
     const {service,fetcher} = await setup(); vi.stubEnv('ALTERVISION_BASIC_AUTH_TOKEN','')
     expect((await service.getExternalFlow('2026-10-19','2026-10-19')).state).toBe('not_configured'); expect(fetcher).not.toHaveBeenCalled()

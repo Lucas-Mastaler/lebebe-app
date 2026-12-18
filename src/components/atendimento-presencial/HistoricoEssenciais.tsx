@@ -4,6 +4,7 @@ import { ClipboardCheck } from 'lucide-react'
 import { Badge, Button, Section } from '@/components/design-system'
 import { ESSENCIAIS_HABILITADOS, PRODUTOS_ESSENCIAIS, rotuloFaseEssenciais, type SnapshotEssenciais } from '@/lib/atendimento-presencial/essenciais'
 import { requisicaoLimitada } from '@/lib/atendimento-presencial/requisicao-limitada'
+import { nomeFilialAtual } from '@/lib/filiais/nomes'
 
 export function ResumoEssenciais({ itens }: { itens: SnapshotEssenciais[] }) {
   if (!itens.length) return null
@@ -11,7 +12,7 @@ export function ResumoEssenciais({ itens }: { itens: SnapshotEssenciais[] }) {
     <Section title="Produtos essenciais" description="Respostas e confirmações registradas no atendimento" icon={<ClipboardCheck className="size-4" aria-hidden="true" />} tone="section-2">
       {itens.map(item => <article key={`${item.atendimentoId}/${item.criancaId}`} className="rounded-xl border border-white bg-white/85 p-3 text-sm shadow-sm">
         <p><strong>{item.nome || 'Nome não informado'}</strong> · {rotuloFaseEssenciais(item.fase)}</p>
-        <p className="text-xs text-slate-600">{new Date(item.registradoEm).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })} · {item.filial} · {item.consultora}</p>
+        <p className="text-xs text-slate-600">{new Date(item.registradoEm).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })} · {nomeFilialAtual(item.filial)} · {item.consultora}</p>
         {item.respostas.length ? <ul className="mt-2 grid grid-cols-1 gap-1.5 min-[400px]:grid-cols-2">
           {item.respostas.map(r => <li key={r.produto} className="min-w-0 rounded-lg border border-slate-100 bg-white/50 px-2 py-1.5">
             <div className="flex flex-wrap items-center gap-1.5">

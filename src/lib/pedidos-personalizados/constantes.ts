@@ -47,7 +47,7 @@ export const AVISO_MUITAS_ALTERACOES_LAYOUT =
 export const UNIDADE_PARA_EXIBICAO: Record<UnidadePedidoPersonalizado, string> = {
   bigorrilho: 'BIGORRILHO',
   portao: 'PORTÃO',
-  marechal: 'MARECHAL',
+  marechal: 'HAUER',
   feira: 'FEIRA',
 }
 

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { nomeFilialAtual } from '@/lib/filiais/nomes'
 import { createClient } from '@/lib/supabase/server'
 import { validateComercialUser } from '@/lib/auth/sgi-auth'
 import type { SgiVendaDetalhe, SgiVendaClienteResumo } from '@/types/sgi'
@@ -112,7 +113,7 @@ export async function GET(
               numero_lancamento: v.numero_lancamento,
               data_fechamento: v.data_fechamento,
               cliente: v.cliente,
-              filial: v.filial,
+              filial: nomeFilialAtual(v.filial),
               vendedor: v.vendedor,
               operacao: v.operacao,
               status: v.status,
@@ -196,7 +197,7 @@ export async function GET(
       numero_lancamento: doc.numero_lancamento,
       data_fechamento: doc.data_fechamento,
       cliente: doc.cliente,
-      filial: doc.filial,
+      filial: nomeFilialAtual(doc.filial),
       vendedor: doc.vendedor,
       operacao: doc.operacao,
       status: doc.status,
@@ -219,6 +220,7 @@ export async function GET(
 
   const detalhe: SgiVendaDetalhe = {
     ...doc,
+    filial: nomeFilialAtual(doc.filial),
     contatos_lista: contatosResult.data ?? [],
     produtos: produtosResult.data ?? [],
     pagamentos: pagamentosResult.data ?? [],

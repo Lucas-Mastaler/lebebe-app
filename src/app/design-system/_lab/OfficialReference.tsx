@@ -104,7 +104,7 @@ function FilterDemo() {
   const filters = useFilterState({ cliente: '', status: 'todos', dataInicio: '' })
   const [resultCount, setResultCount] = React.useState(2)
   const [filiais, setFiliais] = React.useState<string[]>([])
-  const filiaisDemo = ['Bigorrilho', 'Feira', 'Marechal', 'Portão', 'Centro', 'Cabral', 'Juvevê', 'Mercês', 'Batel', 'Água Verde', 'Santa Felicidade', 'Cajuru']
+  const filiaisDemo = ['Bigorrilho', 'Feira', 'Hauer', 'Portão', 'Centro', 'Cabral', 'Juvevê', 'Mercês', 'Batel', 'Água Verde', 'Santa Felicidade', 'Cajuru']
   return (
     <FilterPanel
       variant="v1"
@@ -148,7 +148,7 @@ const FILTROS_V2_INICIAL = { cliente: '', telefone: '', status: '', tipo: '', da
 
 function FilterV2Demo() {
   const filters = useFilterState(FILTROS_V2_INICIAL)
-  const filiaisDemo = ['Bigorrilho', 'Feira', 'Marechal', 'Portão']
+  const filiaisDemo = ['Bigorrilho', 'Feira', 'Hauer', 'Portão']
   return (
     <FilterPanel
       activeCount={countActiveFilters(filters.applied, FILTROS_V2_INICIAL)}

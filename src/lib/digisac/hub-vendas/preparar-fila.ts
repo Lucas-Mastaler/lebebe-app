@@ -204,7 +204,7 @@ function nomeConexao(serviceId: string): string {
   const loja = HUB_VENDAS_SERVICE_ID_PARA_LOJA.get(serviceId)
   if (loja === 'portao') return 'Portao'
   if (loja === 'bigorrilho') return 'Bigorrilho'
-  if (loja === 'hauer_marechal') return 'Hauer/Marechal'
+  if (loja === 'hauer_marechal') return 'Hauer'
   return serviceId
 }
 

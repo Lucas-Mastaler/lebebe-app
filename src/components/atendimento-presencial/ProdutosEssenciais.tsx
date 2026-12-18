@@ -7,6 +7,7 @@ import { faseEssenciais, pendenciaEssenciais, PRODUTOS_ESSENCIAIS, produtosEssen
 import type { ConfirmacoesEssenciaisEdicao } from '@/lib/atendimento-presencial/essenciais-edicao'
 import { chaveProduto, descricaoProduto, type ProdutoCompativel } from '@/lib/atendimento-presencial/produtos'
 import styles from './essenciais.module.css'
+import { nomeFilialAtual } from '@/lib/filiais/nomes'
 
 type Props = {
   criancas: FichaCriancaRascunho[]; respostas: EssenciaisRascunho; anteriores: EstadoEssenciais; hoje: string;
@@ -62,7 +63,7 @@ export function ProdutosEssenciais(props: Props) {
         {!semColeta && <div className={styles.grade}>{linhas.map(l => <div key={l.produto} className={styles.item} role="group" aria-label={PRODUTOS_ESSENCIAIS[l.produto]}>
           <div className={styles.linha}><span className={styles.produto}>{PRODUTOS_ESSENCIAIS[l.produto]}</span><div className={styles.opcoes}>{(['sim', 'nao'] as const).map(valor => <button type="button" key={valor} aria-pressed={l.resposta === valor} aria-label={`${PRODUTOS_ESSENCIAIS[l.produto]}: ${valor === 'sim' ? 'Sim' : 'Não'}`} className={`${styles.opcao} ${l.resposta === valor ? styles.ativa : ''}`} onClick={() => props.responder(c.id, l.produto, valor)}>{valor === 'sim' ? 'Sim' : 'Não'}</button>)}</div></div>
           {props.edicaoHistorica && l.resposta && <span className={styles.pendente}>{l.confirmada ? 'Resposta confirmada neste atendimento' : 'Resposta anterior não confirmada neste atendimento'}</span>}
-          {l.anterior && !props.respostas[c.id]?.[l.produto] && <details className={styles.pendente}><summary>{l.anterior.resposta === 'nao' ? 'Não anterior · confirme novamente' : 'Sim informado anteriormente'}</summary><p>{l.anterior.consultora} · {l.anterior.filial} · {new Date(l.anterior.registradoEm).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })}</p></details>}
+          {l.anterior && !props.respostas[c.id]?.[l.produto] && <details className={styles.pendente}><summary>{l.anterior.resposta === 'nao' ? 'Não anterior · confirme novamente' : 'Sim informado anteriormente'}</summary><p>{l.anterior.consultora} · {nomeFilialAtual(l.anterior.filial)} · {new Date(l.anterior.registradoEm).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })}</p></details>}
           {l.resposta === 'nao' && (props.interesses.some(item => chaveProduto(descricaoProduto(item)) === chaveProduto(PRODUTOS_ESSENCIAIS[l.produto]))
             ? <span className={styles.interesseAdicionado} role="status"><CheckCircle2 size={14} aria-hidden="true" />Adicionado aos interesses</span>
             : <button type="button" className={styles.interesseProduto} onClick={() => setFeedback(props.adicionar(PRODUTOS_ESSENCIAIS[l.produto]) ?? '')}><Plus size={14} aria-hidden="true" />Adicionar aos interesses</button>)}

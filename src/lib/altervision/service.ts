@@ -50,7 +50,7 @@ export async function getExternalFlow(begin: string, end: string, force = false)
     if (configuredStores.some(id => !stores.includes(id))) return { ...empty, state: 'mapping_pending' }
     for (const [from, to] of dateChunks(begin, end)) {
       for (const source of ['hourly', 'daily', 'adjusted'] as const) {
-        const key = `av-v1-${account}-${contract}-${source}-${from}-${to}`
+        const key = `av-v2-${account}-${contract}-${source}-${from}-${to}`
         const mapping = resolution[source]
         if (!Object.keys(mapping).length) continue
         if (force) revalidateTag(key, { expire: 0 })

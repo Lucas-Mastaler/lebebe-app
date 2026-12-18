@@ -3,6 +3,8 @@ import { createClient } from '@/lib/supabase/server'
 import { validateComercialUser } from '@/lib/auth/sgi-auth'
 import { TABLE_PAGE_SIZE } from '@/lib/design-system/pagination'
 import type { SgiCards, SgiVendasResponse } from '@/types/sgi'
+import { expandirFiliaisVendaSgi } from '@/lib/sgi/filiais-vendas-sgi'
+import { nomeFilialAtual } from '@/lib/filiais/nomes'
 
 export const runtime = 'nodejs'
 
@@ -41,7 +43,7 @@ export async function POST(request: NextRequest) {
   } = body || {}
 
   // Backward compatibility: accept old single-value fields
-  const filiaisArr = filiais ?? (filial ? [filial] : [])
+  const filiaisArr = expandirFiliaisVendaSgi(filiais ?? (filial ? [filial] : []))
   const vendedoresArr = vendedores ?? (vendedor ? [vendedor] : [])
   const operacoesArr = operacoes ?? (operacao ? [operacao] : [])
   const statusArr = statusArray ?? (status ? [status] : [])
@@ -403,6 +405,7 @@ export async function POST(request: NextRequest) {
     const ia = iaMap.get(lancamento)
     return {
       ...v,
+      filial: typeof v.filial === 'string' ? nomeFilialAtual(v.filial) : v.filial,
       digisac_chamados_ciclo: d?.chamados_ciclo ?? null,
       digisac_interacoes_ciclo: d?.interacoes_ciclo ?? null,
       digisac_chamados_janela_90: d?.chamados_janela_90 ?? null,

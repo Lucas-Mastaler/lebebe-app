@@ -103,7 +103,7 @@ describe('API real com Supabase e REST simulados: isolamento por unidade',()=>{
     state.perfil='supervisora_loja'
     const response=await originalGET(new Request(url),{params:Promise.resolve({id:base.id})})
     const body=await response.json();expect(body.registro.conclusaoOutroDia).toBe(true);expect(body.registro.id).toBe(base.id)
-    expect(body.detalhe.atendimento.id).toBe(base.id);expect(body.detalhe.cliente.nome).toBe('Cliente sintética');expect(body.detalhe.podeEditar).toBe(false);expect(body.unidadeNome).toBe('Marechal')
+    expect(body.detalhe.atendimento.id).toBe(base.id);expect(body.detalhe.cliente.nome).toBe('Cliente sintética');expect(body.detalhe.podeEditar).toBe(false);expect(body.unidadeNome).toBe('Hauer')
     expect((await originalGET(new Request(url),{params:Promise.resolve({id:'c75501a1-e4dc-4a32-985a-266900d3c36f'})})).status).toBe(404)
     state.rows=[{...base,consultora_nome:'HOMOLOGACAO TESTE'}]
     expect((await originalGET(new Request(url),{params:Promise.resolve({id:base.id})})).status).toBe(404)

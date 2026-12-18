@@ -7,6 +7,17 @@ const base: FlowRow = {id:'a',unidade_id:'m',status:'concluido',versao_fluxo:2,t
 const now = new Date('2026-10-20T18:00:00Z')
 const external: ExternalFlow = { state:'ok', hourly:[{storeId:1510,day:'2026-10-19',hour:10,count:0},{storeId:1510,day:'2026-10-19',hour:11,count:3}],daily:[{storeId:1510,day:'2026-10-19',count:3}],adjusted:[{storeId:1510,day:'2026-10-19',count:4}],fetchedAt:now.toISOString(),warnings:[] }
 describe('fluxo lojas: autorização, agregação e contagem', () => {
+  it.each(['marechal','hauer'])('a chave %s usa o ID 1510 e exibe Hauer preservando a autorização', chave => {
+    const unit = {...units[0],chave}
+    const permitidas = allowedUnits('supervisora_loja', [unit,units[1]], [unit])
+    expect(permitidas).toEqual([{...unit,nome:'Hauer'}])
+    const records = selectRecords([base],permitidas,filters).selected
+    expect(records[0].filial).toBe('Hauer')
+    const dashboard = compare(records,permitidas,filters,external,now)
+    expect(dashboard.porFilial[0]).toMatchObject({label:'Hauer',grupos:3,total:1,diferenca:2,cobertura:'complete'})
+    expect(dashboard.diario[0]).toMatchObject({medido:3,ajustado:4,somaHoraria:3})
+    expect(allowedUnits('supervisora_loja', [unit], [])).toEqual([])
+  })
   it('Gestão/superadmin nas mapeadas; supervisora apenas vínculos; demais bloqueados', () => {
     expect(allowedUnits('gestao',units,[]).map(u => u.id)).toEqual(['m','p'])
     expect(allowedUnits('superadmin',units,[])).toHaveLength(2)

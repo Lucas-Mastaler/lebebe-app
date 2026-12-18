@@ -8,11 +8,20 @@ const migration = readFileSync('supabase/migrations/20261021211003_atendimento_p
 const ajusteTelefone = readFileSync('supabase/migrations/20261021211542_atendimento_presencial_sgi_telefone_escopo_unidades.sql','utf8')
 const ajusteSnapshot = readFileSync('supabase/migrations/20261021212454_atendimento_presencial_sgi_telefone_snapshot.sql','utf8')
 const historicoCompartilhado = readFileSync('supabase/migrations/20261022140458_atendimento_presencial_sgi_historico_compartilhado.sql','utf8')
+const compatibilidadeHauer = readFileSync('supabase/migrations/20261218144310_filial_hauer_compatibilidade_marechal.sql','utf8')
 const id = n => `10000000-0000-4000-8000-${String(n).padStart(12,'0')}`
 const cliente=id(1), outro=id(2), unidade=id(3), outraUnidade=id(4), usuario=id(5), outroUsuario=id(6), atendimento=id(7), documento=id(8), importacao=id(9)
 await db.exec(`
 CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role BYPASSRLS;
-CREATE TABLE app_unidades(id uuid PRIMARY KEY,chave text);
+CREATE TABLE app_unidades(id uuid PRIMARY KEY,chave text,nome text,ativo boolean DEFAULT true);
+CREATE TABLE usuarios_permitidos(id uuid PRIMARY KEY,ativo boolean);
+CREATE TABLE pedidos_personalizados_fornecedores(id uuid PRIMARY KEY,chave text);
+CREATE TABLE pedidos_personalizados_pedidos(id uuid PRIMARY KEY,fornecedor_id uuid,unidade_id uuid,status text,cliente text);
+CREATE TABLE pedidos_personalizados_lebebe_exclusive_itens(pedido_id uuid,total_custo numeric,total_venda numeric);
+CREATE TABLE pedidos_personalizados_lebebe_exclusive_sgi(
+  pedido_id uuid PRIMARY KEY,unidade_snapshot text,cliente_snapshot text,numero_lancamento_snapshot text,nome_produto_sgi text,custo_enviado numeric,preco_enviado numeric,
+  operacao_pendente text,solicitado_por uuid,ultima_solicitacao_por uuid,eventos jsonb,status_integracao text,status_renomeacao text,erro_codigo text,erro_mensagem text,
+  erro_renomeacao_codigo text,erro_renomeacao_mensagem text,claim_token uuid,claim_expira_em timestamptz,solicitado_em timestamptz,lancamento_aplicado_em timestamptz,produto_id_sgi text);
 CREATE TABLE atendimento_presencial_clientes(id uuid PRIMARY KEY,nome text,status text,telefone_informado text,telefone_normalizado text,telefone_normalizado_ddi text);
 CREATE TABLE atendimento_presencial_atendimentos(id uuid PRIMARY KEY,cliente_id uuid,consultora_usuario_id uuid,unidade_id uuid,numero_lancamento int,iniciado_em timestamptz,status text,resultado_atendimento text);
 CREATE TABLE sgi_importacoes_documentos_saida(id uuid PRIMARY KEY,status text,total_erros int);
@@ -30,10 +39,12 @@ await db.exec(ajusteTelefone)
 await db.exec(ajusteSnapshot)
 await db.exec(historicoCompartilhado)
 await db.exec(historicoCompartilhado) // reexecução idempotente
+await db.exec(compatibilidadeHauer)
+await db.exec(compatibilidadeHauer) // cadastro e funções idempotentes
 const q = (sql,args=[])=>db.query(sql,args)
 async function reset() {
   await db.exec('TRUNCATE app_unidades,atendimento_presencial_clientes,atendimento_presencial_atendimentos,sgi_importacoes_documentos_saida,sgi_documentos_saida,sgi_documentos_saida_contatos,sgi_documentos_saida_produtos,sgi_documentos_saida_pagamentos')
-  await q('INSERT INTO app_unidades VALUES($1,\'bigorrilho\'),($2,\'portao\')',[unidade,outraUnidade])
+  await q('INSERT INTO app_unidades(id,chave) VALUES($1,\'bigorrilho\'),($2,\'portao\')',[unidade,outraUnidade])
   await q("INSERT INTO atendimento_presencial_clientes VALUES($1,'ANA','ativo',null,null,null),($2,'LARISSA','ativo',null,null,null)",[cliente,outro])
   await q("INSERT INTO atendimento_presencial_atendimentos VALUES($1,$2,$3,$4,30225,'2026-10-20 15:00-03','concluido','sim')",[atendimento,cliente,usuario,unidade])
   await q("INSERT INTO sgi_importacoes_documentos_saida VALUES($1,'concluido',0)",[importacao])
@@ -47,6 +58,47 @@ async function resolver({atendimentoId=null,perfil='gestao',unidades=[unidade],u
 let checks=0
 async function teste(nome,fn) { await reset(); await fn(); checks++; console.log('OK',nome) }
 const motivo = async esperado => { const r=await resolver(); assert.equal(r.vendas.length,0); assert.equal(r.diagnosticos[esperado],1) }
+await teste('nome Hauer preserva UUID, chave e vínculos existentes',async()=>{
+  await q("UPDATE app_unidades SET chave='marechal',nome='MARECHAL' WHERE id=$1",[unidade])
+  await db.exec(compatibilidadeHauer)
+  assert.deepEqual((await q('SELECT id,chave,nome FROM app_unidades WHERE id=$1',[unidade])).rows[0],{id:unidade,chave:'marechal',nome:'HAUER'})
+  assert.equal((await q('SELECT unidade_id FROM atendimento_presencial_atendimentos WHERE id=$1',[atendimento])).rows[0].unidade_id,unidade)
+})
+for(const filial of ['LEBEBE MARECHAL','LEBEBE HAUER']) await teste(`associa ${filial} à mesma unidade sem reescrever documento`,async()=>{
+  await q("UPDATE app_unidades SET chave='marechal' WHERE id=$1",[unidade])
+  await q('UPDATE sgi_documentos_saida SET filial=$1',[filial])
+  const r=await resolver({atendimentoId:atendimento})
+  assert.equal(r.vendas.length,1); assert.equal(r.vendas[0].filial,'LEBEBE HAUER'); assert.deepEqual(r.diagnosticos,{associado:1})
+  assert.equal((await q('SELECT filial FROM sgi_documentos_saida WHERE id=$1',[documento])).rows[0].filial,filial)
+})
+for(const filial of ['LEBEBE MARECHAL','LEBEBE HAUER']) await teste(`histórico por telefone também aceita ${filial}`,async()=>{
+  await q("UPDATE app_unidades SET chave='marechal' WHERE id=$1",[unidade])
+  await q("UPDATE sgi_documentos_saida SET filial=$1,cliente='ANA'",[filial])
+  await q("UPDATE atendimento_presencial_clientes SET telefone_normalizado='41912345678' WHERE id=$1",[cliente])
+  await q("INSERT INTO sgi_documentos_saida_contatos VALUES($1,$2,'41912345678',null)",[id(14),documento])
+  const r=await resolver({variacoes:['41912345678']})
+  assert.equal(r.vendas.length,1); assert.equal(r.vendas[0].filial,'LEBEBE HAUER'); assert.equal(r.vendas[0].origemAssociacao,'telefone')
+})
+await teste('Hauer não associa venda de outra filial nem libera detalhe sem vínculo',async()=>{
+  await q("UPDATE sgi_documentos_saida SET filial='LEBEBE HAUER'")
+  await motivo('filial_incompativel')
+  await q("UPDATE app_unidades SET chave='marechal' WHERE id=$1",[unidade])
+  assert.deepEqual(await resolver({perfil:'consultora',unidades:[outraUnidade],atendimentoId:atendimento}),{vendas:[],diagnosticos:{}})
+})
+await teste('novos produtos Exclusive usam Hauer e preservam o snapshot de uma solicitação antiga',async()=>{
+  await q("UPDATE app_unidades SET chave='marechal',nome='HAUER' WHERE id=$1",[unidade])
+  await q('INSERT INTO usuarios_permitidos VALUES($1,true)',[usuario])
+  await q("INSERT INTO pedidos_personalizados_fornecedores VALUES($1,'lebebe_exclusive')",[id(300)])
+  await q("INSERT INTO pedidos_personalizados_pedidos VALUES($1,$2,$3,'VENDA FECHADA','CLIENTE SINTETICO')",[id(301),id(300),unidade])
+  await q('INSERT INTO pedidos_personalizados_lebebe_exclusive_itens VALUES($1,10,20)',[id(301)])
+  const solicitar=()=>q('SELECT * FROM solicitar_produto_sgi_lebebe_exclusive($1,$2)',[id(301),usuario])
+  const novo=(await solicitar()).rows[0]
+  assert.equal(novo.unidade_snapshot,'HAUER'); assert.equal(novo.nome_produto_sgi,'LEBEBE EXCLUSIVE (HAUER CLIENTE SINTETICO)')
+  await q("UPDATE pedidos_personalizados_lebebe_exclusive_sgi SET unidade_snapshot='MARECHAL',nome_produto_sgi='LEBEBE EXCLUSIVE (MARECHAL CLIENTE SINTETICO)'")
+  assert.equal((await solicitar()).rows[0].unidade_snapshot,'MARECHAL')
+  const acl=(await q("SELECT has_function_privilege('anon',oid,'execute') anon,has_function_privilege('authenticated',oid,'execute') authenticated,has_function_privilege('service_role',oid,'execute') service FROM pg_proc WHERE proname='solicitar_produto_sgi_lebebe_exclusive'")).rows[0]
+  assert.deepEqual(acl,{anon:false,authenticated:false,service:true})
+})
 await teste('sem telefone: cadastro, detalhes e valores oficiais',async()=>{
   const r=await resolver(); assert.equal(r.vendas.length,1); assert.equal(r.vendas[0].documentoId,documento); assert.equal(r.vendas[0].origemAssociacao,'prancheta'); assert.equal(r.vendas[0].valorTotal,49.8); assert.equal(r.vendas[0].produtos[0].quantidade,2); assert.equal(r.vendas[0].pagamentos[0].valor,49.8)
   assert.deepEqual((await resolver({atendimentoId:atendimento})).vendas,r.vendas)
